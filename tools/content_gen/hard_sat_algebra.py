@@ -8,6 +8,7 @@ from fractions import Fraction as F
 from .ap_core import Degenerate, coef, m
 from .hard_tasks import ask, typed
 from .math_gen import NAMES, _lin as lin, _pm as pm
+from .util import grouped
 
 TYPED = 0.3        # share of the numeric questions that are typed
 WORD = {2: "twice", 3: "three times", 4: "four times", 5: "five times"}
@@ -49,6 +50,11 @@ def par(x):
     return f"({show(x)})" if x < 0 else show(x)
 
 
+def over(x):
+    """A number after a division sign: 5, (−5), (3/2)."""
+    return f"({show(x)})" if x < 0 or F(x).denominator > 1 else show(x)
+
+
 def nz(rng, lo, hi):
     return rng.choice([v for v in range(lo, hi + 1) if v])
 
@@ -85,7 +91,12 @@ def number(rng, prompt, val, wrong, why, *, fmt=show, stim=None, pos=False, whol
     often the smallest option as the largest. ``kind`` is the chance of a typed answer."""
     val = F(val)
     if rng.random() < kind and len(m(val).lstrip("−")) <= 5 and fmt in (show, dec, cents, tenth, money):
-        return typed(prompt, val, why, stim)
+        slips = {}
+        for v, note in wrong:
+            v = F(v)
+            if v != val and not (pos and v <= 0 or whole and v.denominator > 1 or below is not None and v >= below):
+                slips.setdefault(v, note)
+        return typed(grouped(prompt), val, grouped(why), stim, mistakes=[(v, grouped(note)) for v, note in slips.items()][:4])
     seen, less, more, like = {fmt(val)}, [], [], {}
     for v, note in wrong:
         v = F(v)
@@ -122,7 +133,7 @@ def _plain(rng, side, k, val):
 
 def words(rng, prompt, right, wrong, why, stim=None):
     """A question whose options are expressions or statements."""
-    return ask(rng, prompt, right, wrong, why, stim, rank=False)
+    return ask(rng, grouped(prompt), grouped(right), [(grouped(o), grouped(note)) for o, note in wrong], grouped(why), stim, rank=False)
 
 
 # ------------------------------------------------------------------- linear equations
@@ -163,7 +174,7 @@ def le_line(rng, d):
         need(k)
         return number(rng, f"In the xy-plane, line ℓ passes through the point ({show(x1)}, {show(y1)}) and is perpendicular to the line {two(p, q)} = {r}. The point (k, {show(y2)}) also lies on line ℓ. What is the value of k?", k,
                       [(x1 - p * t, "The slope has the wrong sign: the slopes of perpendicular lines multiply to −1."), (x1 + q * t, "This takes the change in y for the change in x."), (p * t, f"This is the change in x. Add it to {show(x1)}."), (x1 - q * t, "This takes the change in y for the change in x, with the opposite sign."), (x1 + 2 * p * t, "This moves twice as far along the line as the change in y allows.")],
-                      f"The given line has slope {show(F(-p, q))}, so line ℓ has slope {show(F(q, p))}. From y = {show(y1)} to y = {show(y2)} the change is {show(q * t)}, so x changes by {show(q * t)} ÷ {par(F(q, p))} = {show(p * t)}. Then k = {show(x1)} + {par(p * t)} = {show(k)}.")
+                      f"The given line has slope {show(F(-p, q))}, so line ℓ has slope {show(F(q, p))}. From y = {show(y1)} to y = {show(y2)} the change is {show(q * t)}, so x changes by {show(q * t)} ÷ {over(F(q, p))} = {show(p * t)}. Then k = {show(x1)} + {par(p * t)} = {show(k)}.")
     if form == "multiple":
         k, slope, n, a = nz(rng, -9, 9), nz(rng, -6, 6), rng.choice((2, 3, 4, 5)), nz(rng, -6, 6)
         b = n * k - slope * (k - a)
@@ -189,16 +200,19 @@ def le_line(rng, d):
                   f"Moving the graph to the {move} replaces x with x {'−' if way > 0 else '+'} {h}: {a}{inside('x')} {'+' if b > 0 else '−'} {coef(abs(b), 'y')} = {show(c)}. At x = 0 this gives {show(b)}y = {show(b * y0)}, so y = {show(y0)}.")
 
 
-_BILLS = [("an electric bill", "kilowatt-hours", "month in which {n} kilowatt-hours are used", "kilowatt-hour"), ("a one-day van rental", "miles", "rental in which the van is driven {n} miles", "mile"),
-          ("a water bill", "gallons", "month in which {n} gallons are used", "gallon"), ("a print order", "pages", "print order of {n} pages", "page")]
+# what is billed, its unit, a bill for {n} units, one unit; what the first price covers, that price in dollars, cents for each unit after it
+_BILLS = [("an electric bill", "kilowatt-hours", "month in which {n} kilowatt-hours are used", "kilowatt-hour", (200, 900, 50), (30, 95), (8, 35)),
+          ("a one-day van rental", "miles", "rental in which the van is driven {n} miles", "mile", (100, 350, 50), (45, 95), (15, 60)),
+          ("a water bill", "gallons", "month in which {n} gallons are used", "gallon", (1000, 5000, 500), (18, 60), (1, 3)),
+          ("a print order", "pages", "print order of {n} pages", "page", (100, 900, 50), (18, 90), (4, 16))]
 _DRAINS = [("A tank drains", "gallons of water"), ("A pond is emptied", "cubic meters of water"), ("A hopper empties", "pounds of grain")]
 
 
 def le_context(rng, d):
     form = rng.choice(("bill", "empty", "start", "scales"))
     if form == "bill":
-        what, units, at, unit = rng.choice(_BILLS)
-        n0, base, rate = rng.randrange(100, 900, 50), rng.randrange(18, 90), rng.randrange(5, 60)
+        what, units, at, unit, size, price, cents = rng.choice(_BILLS)
+        n0, base, rate = f"{rng.randrange(*size):,}", rng.randrange(*price), rng.randrange(*cents)
         prompt = f"For n ≥ {n0}, the equation C = {base} + 0.{rate:02d}(n − {n0}) gives the cost C, in dollars, of {what} for n {units}. What is the best interpretation of the number "
         at_base, each_after = f"The cost, in dollars, of a {at.format(n=n0)}", f"The cost, in dollars, of each {unit} after the first {n0}"
         each_first = f"The cost, in dollars, of each of the first {n0} {units}"
@@ -337,7 +351,8 @@ def sy_count(rng, d):
             "no solution": (std(a * t, b * t, w), f"The left side is {show(t)} times the first one but the right side is not, so the lines are parallel and never meet."),
             "exactly one solution": (std(a * t, -b * t, c * t), "This line has a different slope, so the two lines cross once.")}
     if kind == "exactly one solution":
-        extra = (std(-a * t, -b * t, -c * t), f"Multiplying the first equation by {show(-t)} gives this one: it is the same line.")
+        extra = (std(-a * t, -b * t, w), f"The left side is {show(-t)} times the first one but the right side is not, so the lines are parallel and never meet.")
+        need(w + c * t)
     else:
         extra = (std(b * t, a * t, c * t), "Swapping the coefficients changes the slope, so the two lines cross once.")
     return words(rng, f"One of the two equations in a system of linear equations is {std(a, b, c)}. The system has {kind}. Which equation could be the other one?", opts[kind][0], [v for q, v in opts.items() if q != kind] + [extra],
@@ -460,6 +475,7 @@ def wp_tiers(rng, d):
     n0, c, over, w, fee = rng.randrange(10, 60, 5), rng.randint(2, 6), rng.randint(3, 20), rng.choice((2, 3)), rng.randrange(20, 80, 5)
     u, X = n0 + over, fee + c * over
     val = fee + c * (w * u - n0)
+    need(unit != "gigabytes" or val <= 250)                                   # a phone bill
     return number(rng, text.format(F=fee, n=n0, c=c, X=X, who=rng.choice(NAMES), w=WORD[w]) + f" What was the cost, in dollars, {which}?", val,
                   [(w * X, f"The number of {unit} is multiplied, not the cost."), (fee + c * w * over, f"This multiplies only the {unit} past the first {n0}."), (fee + c * w * u, f"The first {n0} are covered by the ${fee}."), (c * (w * u - n0), f"This leaves out the ${fee}."), (w * fee + c * (w * u - n0), f"The ${fee} is charged only once.")],
                   f"The first time, ({X} − {fee})/{c} = {over} {unit} were extra, so there were {n0} + {over} = {u}. The second time there were {w} × {u} = {w * u}, and {w * u} − {n0} = {w * u - n0} were extra. The cost was {fee} + {c} × {w * u - n0} = {val}.", pos=True)

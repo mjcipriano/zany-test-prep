@@ -10,38 +10,112 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 3x² − 2x − 1 on the interval [2, 4]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Add the sizes of the areas; do not let them cancel."
       },
       {
         "id": "B",
-        "text": "23",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "That is the average rate of change."
+        "text": "2.5",
+        "rationale": "The area of a triangle is half its base times its height, and all the regions count."
       },
       {
         "id": "D",
-        "text": "42",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "−1",
+        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(1/(2))·(integral from 2 to 4) = 42/2 = 21.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 2 on [0, 2], 3 on [2, 4]. The total is 5.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=21"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,2) (2,0) (3,-3) (4,0) (5,1) (7,0) (8,2). It is the graph of v: line segments joining (0, 2), (2, 0), (3, −3), (4, 0), (5, 1), (7, 0), (8, 2). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "5"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-medium-b0002",
@@ -54,38 +128,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 3x² − 2x on the interval [2, 6]?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 2t + 5 liters per hour, while 3 liters per hour leave. There are 10 liters in the tank at t = 0. How many liters are there at t = 4 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "176",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "34",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "52",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "58",
+        "rationale": "What goes out is subtracted."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "That is the average rate of change."
+        "text": "46",
+        "rationale": "Subtract what is lost: 3 per hour for 4 hours."
       },
       {
         "id": "D",
-        "text": "44",
-        "rationale": "Correct."
+        "text": "43",
+        "rationale": "3 per hour for 4 hours is 12, not 3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(1/(4))·(integral from 2 to 6) = 176/4 = 44.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 4 is 36, and 3·4 = 12 are lost: 10 + 36 − 12 = 34.",
     "estimated_time_seconds": 80,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=44"
+    "answer_verification": "34"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-medium-b0003",
@@ -98,39 +172,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 6t − 24. What is the total distance it travels from t = 0 to t = 6?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 2t + 2 liters per hour, while 4 liters per hour leave. There are 37 liters in the tank at t = 0. How many liters are there at t = 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Add the distance before the particle turns around."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "Add the distance after the particle turns around."
-      },
-      {
-        "id": "C",
-        "text": "60",
+        "text": "37",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "45",
+        "rationale": "Subtract what is lost: 4 per hour for 2 hours."
+      },
+      {
+        "id": "C",
+        "text": "41",
+        "rationale": "4 per hour for 2 hours is 8, not 4."
+      },
+      {
         "id": "D",
-        "text": "−36",
-        "rationale": "That is the displacement; distance counts motion in both directions."
+        "text": "0",
+        "rationale": "That is the change. Add the 37 at the start."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "v changes sign at t = 4. Distance = |integral on [0, 4]| + integral on [4, 6] = 48 + 12 = 60.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 2 is 8, and 4·2 = 8 are lost: 37 + 8 − 8 = 37.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "distance",
-      "family:ia_motion"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=60"
+    "answer_verification": "37"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-medium-b0004",
@@ -143,41 +216,417 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 3x² + 6x on the interval [1, 5]?",
+    "subskill": "accumulation",
+    "prompt": "Sand is added to a pile at a rate of r(t) = 8t + 9 tons per hour, while 2 tons per hour are taken away. There are 56 tons in the pile at t = 0. How many tons are there at t = 2 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "196",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "90",
+        "rationale": "Subtract what is lost: 2 per hour for 2 hours."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "That is the average rate of change."
+        "text": "94",
+        "rationale": "What goes out is subtracted."
       },
       {
         "id": "C",
-        "text": "57",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "86",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "49",
+        "text": "88",
+        "rationale": "2 per hour for 2 hours is 4, not 2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The integral of r from 0 to 2 is 34, and 2·2 = 4 are lost: 56 + 34 − 4 = 86.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "net-change",
+      "family:ia_accumulation"
+    ],
+    "answer_verification": "86"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0005",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 2t + 5 liters per hour, while 2 liters per hour leave. There are 26 liters in the tank at t = 0. How many liters are there at t = 2 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "Subtract what is lost: 2 per hour for 2 hours."
+      },
+      {
+        "id": "B",
+        "text": "44",
+        "rationale": "What goes out is subtracted."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "2 per hour for 2 hours is 4, not 2."
+      },
+      {
+        "id": "D",
+        "text": "36",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(1/(4))·(integral from 1 to 5) = 196/4 = 49.",
+    "explanation": "The integral of r from 0 to 2 is 14, and 2·2 = 4 are lost: 26 + 14 − 4 = 36.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "net-change",
+      "family:ia_accumulation"
+    ],
+    "answer_verification": "36"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9.5",
+        "rationale": "Add the sizes of the areas; do not let them cancel."
+      },
+      {
+        "id": "B",
+        "text": "−9.5",
+        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+      },
+      {
+        "id": "C",
+        "text": "23",
+        "rationale": "The area of a triangle is half its base times its height."
+      },
+      {
+        "id": "D",
+        "text": "11.5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 9 on [0, 4], 1 on [4, 6], 1.5 on [6, 7]. The total is 11.5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -3
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                -3
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,-3) (3,-3) (4,0) (5,1) (6,0) (7,-3) (8,0). It is the graph of v: line segments joining (0, 0), (1, −3), (3, −3), (4, 0), (5, 1), (6, 0), (7, −3), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "11.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4.5",
+        "rationale": "Add the sizes of the areas; do not let them cancel."
+      },
+      {
+        "id": "B",
+        "text": "3.75",
+        "rationale": "The area of a triangle is half its base times its height, and all the regions count."
+      },
+      {
+        "id": "C",
+        "text": "−4.5",
+        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+      },
+      {
+        "id": "D",
+        "text": "7.5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 6 on [0, 4], 1.5 on [4, 5]. The total is 7.5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -2
+              ],
+              [
+                3,
+                -2
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                -1
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,-2) (3,-2) (4,0) (5,3) (6,3) (7,0) (8,-1). It is the graph of v: line segments joining (0, 0), (1, −2), (3, −2), (4, 0), (5, 3), (6, 3), (7, 0), (8, −1). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "7.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0008",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation",
+    "prompt": "Customers enter a store at a rate of r(t) = 6t + 4 people per hour, while 1 person per hour leaves. There are 31 people in the store at t = 0. How many people are there at t = 4 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "95",
+        "rationale": "Subtract what is lost: 1 per hour for 4 hours."
+      },
+      {
+        "id": "B",
+        "text": "94",
+        "rationale": "1 per hour for 4 hours is 4, not 1."
+      },
+      {
+        "id": "C",
+        "text": "91",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "That is the change. Add the 31 at the start."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The integral of r from 0 to 4 is 64, and 1·4 = 4 leave: 31 + 64 − 4 = 91.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "net-change",
+      "family:ia_accumulation"
+    ],
+    "answer_verification": "91"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 3x² + 2x + 5 on the interval [2, 4]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "39",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "38",
+        "rationale": "That is the value at the middle of the interval. The graph is not a line."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "That is the average rate of change, not the average value."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "That is the value at the left end."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The integral is [x³ + x² + 5x] from 2 to 4 = 100 − 22 = 78. Dividing by the length of the interval, 2, gives 39.",
     "estimated_time_seconds": 80,
     "tags": [
       "average-value",
       "family:ia_average"
     ],
-    "answer_verification": "val=49"
+    "answer_verification": "39"
   },
   {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0005",
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0010",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -192,27 +641,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "2.5",
-        "rationale": "Check each area: half base times height for a triangle."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Find each area from the grid."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "8",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "1",
+        "id": "B",
+        "text": "−4",
         "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "The area of a triangle is half its base times its height."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Add the sizes of the areas; do not let them cancel."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total distance is the integral of |v|: add the sizes of the areas (−2 on [0, 4], 3 on [4, 6]). The total is 5.",
+    "correct_choice": "A",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 2 on [0, 2], 6 on [2, 6]. The total is 8.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -262,544 +711,7 @@
               ],
               [
                 1,
-                -1
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
                 2
-              ],
-              [
-                6,
-                2
-              ],
-              [
-                7,
-                0
-              ],
-              [
-                8,
-                -3
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,0) (1,-1) (4,0) (5,2) (6,2) (7,0) (8,-3). It is the graph of v: line segments joining (0, 0), (1, −1), (4, 0), (5, 2), (6, 2), (7, 0), (8, −3). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "5"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Customers enter a store at a rate of r(t) = 2t + 1 people per hour while 2 people per hour leave. There are 26 people at t = 0. How many people are there at t = 2 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "32",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "C",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "29",
-        "rationale": "Integrate the rates over the interval."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "26 + (integral of r from 0 to 2) − 2·2 = 26 + 6 − 4 = 28.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=28"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 3x² + 6x + 3 on the interval [1, 3]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "Divide the integral by the length of the interval."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "That is the average rate of change."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "(1/(2))·(integral from 1 to 3) = 56/2 = 28.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "average-value",
-      "family:ia_average"
-    ],
-    "answer_verification": "val=28"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 4t + 6 liters per hour while 1 liter per hour leaves. There are 48 liters at t = 0. How many liters are there at t = 4 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "69",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "B",
-        "text": "52",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "C",
-        "text": "100",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "104",
-        "rationale": "Subtract the amount that leaves."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "48 + (integral of r from 0 to 4) − 1·4 = 48 + 56 − 4 = 100.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 8. What is the total distance it travels from t = 0 to t = 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−12",
-        "rationale": "That is the displacement; distance counts motion in both directions."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Add the distance after the particle turns around."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Add the distance before the particle turns around."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "v changes sign at t = 4. Distance = |integral on [0, 4]| + integral on [4, 6] = 16 + 4 = 20.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "motion",
-      "distance",
-      "family:ia_motion"
-    ],
-    "answer_verification": "val=20"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Customers enter a store at a rate of r(t) = 6t + 7 people per hour while 2 people per hour leave. There are 54 people at t = 0. How many people are there at t = 3 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "77",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "B",
-        "text": "84",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "54 + (integral of r from 0 to 3) − 2·3 = 54 + 48 − 6 = 96.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "The area of a triangle is half its base times its height."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Find each area from the grid."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Total distance is the integral of |v|: add the sizes of the areas (−1 on [0, 1], 3 on [1, 4], 4 on [4, 8]). The total is 8.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "motion",
-      "distance",
-      "family:gm_velocity_distance"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                -2
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                3,
-                2
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
-                2
-              ],
-              [
-                8,
-                0
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,-2) (1,0) (3,2) (4,0) (5,2) (8,0). It is the graph of v: line segments joining (0, −2), (1, 0), (3, 2), (4, 0), (5, 2), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "8"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 6t + 6 liters per hour while 2 liters per hour leave. There are 50 liters at t = 0. How many liters are there at t = 4 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "114",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "122",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "C",
-        "text": "78",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Add the starting amount."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "50 + (integral of r from 0 to 4) − 2·4 = 50 + 72 − 8 = 114.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=114"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 3x² + 2x − 3 on the interval [2, 4]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "33",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
-      },
-      {
-        "id": "C",
-        "text": "62",
-        "rationale": "Divide the integral by the length of the interval."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "That is the average rate of change."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(1/(2))·(integral from 2 to 4) = 62/2 = 31.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "average-value",
-      "family:ia_average"
-    ],
-    "answer_verification": "val=31"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Find each area from the grid."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "The area of a triangle is half its base times its height."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Find each area from the grid."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Total distance is the integral of |v|: add the sizes of the areas (−1 on [0, 2], 1 on [2, 3]). The total is 2.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "motion",
-      "distance",
-      "family:gm_velocity_distance"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                0
-              ],
-              [
-                1,
-                -1
               ],
               [
                 2,
@@ -807,209 +719,28 @@
               ],
               [
                 3,
-                2
+                -3
               ],
               [
-                4,
+                6,
                 0
-              ],
-              [
-                7,
-                -2
               ],
               [
                 8,
-                0
+                -2
               ]
             ],
             "label_at": "none",
             "color": "accent"
           }
         ],
-        "alt": "Graph through (0,0) (1,-1) (2,0) (3,2) (4,0) (7,-2) (8,0). It is the graph of v: line segments joining (0, 0), (1, −1), (2, 0), (3, 2), (4, 0), (7, −2), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
+        "alt": "Graph through (0,0) (1,2) (2,0) (3,-3) (6,0) (8,-2). It is the graph of v: line segments joining (0, 0), (1, 2), (2, 0), (3, −3), (6, 0), (8, −2). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "2"
+    "answer_verification": "8"
   },
   {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 2t − 8. What is the total distance it travels from t = 0 to t = 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "Add the distance after the particle turns around."
-      },
-      {
-        "id": "B",
-        "text": "−15",
-        "rationale": "That is the displacement; distance counts motion in both directions."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Add the distance before the particle turns around."
-      },
-      {
-        "id": "D",
-        "text": "17",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "v changes sign at t = 4. Distance = |integral on [0, 4]| + integral on [4, 5] = 16 + 1 = 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "motion",
-      "distance",
-      "family:ia_motion"
-    ],
-    "answer_verification": "val=17"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Sand is added to a pile at a rate of r(t) = 6t + 1 kilograms per hour while 4 kilograms per hour leave. There are 18 kilograms at t = 0. How many kilograms are there at t = 3 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "33",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Add the starting amount."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "18 + (integral of r from 0 to 3) − 4·3 = 18 + 30 − 12 = 36.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=36"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = 6t + 1 liters per hour while 3 liters per hour leave. There are 45 liters at t = 0. How many liters are there at t = 2 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "53",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "59",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "D",
-        "text": "55",
-        "rationale": "Integrate the rates over the interval."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "45 + (integral of r from 0 to 2) − 3·2 = 45 + 14 − 6 = 53.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=53"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0018",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Sand is added to a pile at a rate of r(t) = 2t + 9 kilograms per hour while 3 kilograms per hour leave. There are 23 kilograms at t = 0. How many kilograms are there at t = 3 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "35",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "C",
-        "text": "59",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "D",
-        "text": "27",
-        "rationale": "Add the starting amount."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "23 + (integral of r from 0 to 3) − 3·3 = 23 + 36 − 9 = 50.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=50"
-  },
-  {
-    "question_id": "apcalcbc-calc-average-value-motion-medium-b0019",
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0011",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1024,27 +755,187 @@
     "choices": [
       {
         "id": "A",
-        "text": "9",
+        "text": "5",
         "rationale": "The area of a triangle is half its base times its height."
       },
       {
         "id": "B",
-        "text": "1.5",
-        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+        "text": "3.5",
+        "rationale": "The sizes of the areas are 1 on [0, 2], 1.5 on [2, 4]. Add them."
       },
       {
         "id": "C",
-        "text": "4.5",
+        "text": "2.5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5.5",
-        "rationale": "Find each area from the grid."
+        "text": "4.5",
+        "rationale": "The sizes of the areas are 1 on [0, 2], 1.5 on [2, 4]. Add them."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Total distance is the integral of |v|: add the sizes of the areas (3 on [0, 3], −1.5 on [3, 4]). The total is 4.5.",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 1 on [0, 2], 1.5 on [2, 4]. The total is 2.5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                -1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                -2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-1) (2,0) (3,1) (4,1) (5,0) (6,-2) (8,0). It is the graph of v: line segments joining (0, −1), (2, 0), (3, 1), (4, 1), (5, 0), (6, −2), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "2.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 6x² + 2x + 5 on the interval [2, 5]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "90",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "171/2",
+        "rationale": "That is the value at the middle of the interval. The graph is not a line."
+      },
+      {
+        "id": "C",
+        "text": "33",
+        "rationale": "That is the value at the left end."
+      },
+      {
+        "id": "D",
+        "text": "44",
+        "rationale": "That is the average rate of change, not the average value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The integral is [2x³ + x² + 5x] from 2 to 5 = 300 − 30 = 270. Dividing by the length of the interval, 3, gives 90.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "average-value",
+      "family:ia_average"
+    ],
+    "answer_verification": "90"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10.5",
+        "rationale": "The sizes of the areas are 1.5 on [0, 1], 1 on [1, 3], 6 on [3, 6]. Add them."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "The area of a triangle is half its base times its height."
+      },
+      {
+        "id": "C",
+        "text": "9.5",
+        "rationale": "The sizes of the areas are 1.5 on [0, 1], 1 on [1, 3], 6 on [3, 6]. Add them."
+      },
+      {
+        "id": "D",
+        "text": "8.5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 1.5 on [0, 1], 1 on [1, 3], 6 on [3, 6]. The total is 8.5.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -1090,7 +981,15 @@
             "points": [
               [
                 0,
-                2
+                -3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
               ],
               [
                 3,
@@ -1098,7 +997,177 @@
               ],
               [
                 4,
-                -3
+                3
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                -2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,-3) (1,0) (2,1) (3,0) (4,3) (5,3) (6,0) (7,-2) (8,0). It is the graph of v: line segments joining (0, −3), (1, 0), (2, 1), (3, 0), (4, 3), (5, 3), (6, 0), (7, −2), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "8.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 6x² + 4x + 2 on the interval [0, 4]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "168",
+        "rationale": "That is the integral. Divide it by the length of the interval, 4."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "That is the average of the two end values. The graph is not a line."
+      },
+      {
+        "id": "C",
+        "text": "42",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "114",
+        "rationale": "That is the value at the right end."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The integral is [2x³ + 2x² + 2x] from 0 to 4 = 168 − 0 = 168. Dividing by the length of the interval, 4, gives 42.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "average-value",
+      "family:ia_average"
+    ],
+    "answer_verification": "42"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "The sizes of the areas are 3 on [0, 4], 4.5 on [4, 7], 1.5 on [7, 8]. Add them."
+      },
+      {
+        "id": "D",
+        "text": "4.5",
+        "rationale": "The area of a triangle is half its base times its height, and all the regions count."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 3 on [0, 4], 4.5 on [4, 7], 1.5 on [7, 8]. The total is 9.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                3
               ],
               [
                 7,
@@ -1106,17 +1175,268 @@
               ],
               [
                 8,
-                1
+                -3
               ]
             ],
             "label_at": "none",
             "color": "accent"
           }
         ],
-        "alt": "Graph through (0,2) (3,0) (4,-3) (7,0) (8,1). It is the graph of v: line segments joining (0, 2), (3, 0), (4, −3), (7, 0), (8, 1). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph through (0,0) (1,-1) (3,-1) (4,0) (6,3) (7,0) (8,-3). It is the graph of v: line segments joining (0, 0), (1, −1), (3, −1), (4, 0), (6, 3), (7, 0), (8, −3). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "4.5"
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along a line with velocity v(t) = 8 − 2t. What is the total distance it travels from t = 0 to t = 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "That is the size of the displacement. The particle turns around, and distance counts both parts."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "48",
+        "rationale": "The speed is not constant, so multiplying it by the time does not work."
+      },
+      {
+        "id": "D",
+        "text": "40",
+        "rationale": "The antiderivative of t is t²/2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "v changes sign at t = 4. The particle covers 16 before that and 4 after it: 16 + 4 = 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "motion",
+      "distance",
+      "family:ia_motion"
+    ],
+    "answer_verification": "20"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation",
+    "prompt": "Sand is added to a pile at a rate of r(t) = 2t + 5 tons per hour, while 3 tons per hour are taken away. There are 37 tons in the pile at t = 0. How many tons are there at t = 4 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70",
+        "rationale": "3 per hour for 4 hours is 12, not 3."
+      },
+      {
+        "id": "B",
+        "text": "73",
+        "rationale": "Subtract what is lost: 3 per hour for 4 hours."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "That is the change. Add the 37 at the start."
+      },
+      {
+        "id": "D",
+        "text": "61",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The integral of r from 0 to 4 is 36, and 3·4 = 12 are lost: 37 + 36 − 12 = 61.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "net-change",
+      "family:ia_accumulation"
+    ],
+    "answer_verification": "61"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. What is the total distance the particle travels, in meters, from t = 0 to t = 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−4",
+        "rationale": "That is the displacement. Distance counts motion in both directions as positive."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "Add the sizes of the areas; do not let them cancel."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "The area of a triangle is half its base times its height."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Total distance is the integral of |v|: add the sizes of the areas, 3 on [0, 2], 1 on [2, 4], 6 on [4, 8]. The total is 10.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "motion",
+      "distance",
+      "family:gm_velocity_distance"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                -1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                -3
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,3) (2,0) (3,-1) (4,0) (6,-3) (8,0). It is the graph of v: line segments joining (0, 0), (1, 3), (2, 0), (3, −1), (4, 0), (6, −3), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apcalcbc-calc-average-value-motion-medium-b0019",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcbc-calc-average-value-motion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = −3x² + 2x + 2 on the interval [2, 4]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−40",
+        "rationale": "That is the integral. Divide it by the length of the interval, 2."
+      },
+      {
+        "id": "C",
+        "text": "−38",
+        "rationale": "That is the value at the right end."
+      },
+      {
+        "id": "D",
+        "text": "−22",
+        "rationale": "That is the average of the two end values. The graph is not a line."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The integral is [−x³ + x² + 2x] from 2 to 4 = −40 − 0 = −40. Dividing by the length of the interval, 2, gives −20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "average-value",
+      "family:ia_average"
+    ],
+    "answer_verification": "-20"
   },
   {
     "question_id": "apcalcbc-calc-average-value-motion-medium-b0020",
@@ -1129,38 +1449,37 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along a line with velocity v(t) = 4t − 12. What is the total distance it travels from t = 0 to t = 6?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 6t + 7 liters per hour, while 4 liters per hour leave. There are 42 liters in the tank at t = 0. How many liters are there at t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "That is the displacement; distance counts motion in both directions."
+        "text": "78",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "37",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "63",
+        "rationale": "That adds the net rate at t = 3. Integrate the rates."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Add the distance after the particle turns around."
+        "text": "36",
+        "rationale": "That is the change. Add the 42 at the start."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "What comes in is added, and what goes out is subtracted."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "v changes sign at t = 3. Distance = |integral on [0, 3]| + integral on [3, 6] = 18 + 18 = 36.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 3 is 48, and 4·3 = 12 are lost: 42 + 48 − 12 = 78.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "distance",
-      "family:ia_motion"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=36"
+    "answer_verification": "78"
   }
 ]

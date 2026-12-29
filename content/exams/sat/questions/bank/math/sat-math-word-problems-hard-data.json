@@ -18,7 +18,25 @@
       "accepted": [
         "540"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 9,
+          "note": "This is the number of hours that the second one travels."
+        },
+        {
+          "value": 405,
+          "note": "The first one travels 3 more hours than this counts."
+        },
+        {
+          "value": 135,
+          "note": "This is the first one's lead when the second one leaves."
+        },
+        {
+          "value": 720,
+          "note": "The second one travels for less time than the first."
+        }
+      ]
     },
     "explanation": "When the second one leaves, the first is 135 miles ahead. The gap closes at 60 − 45 = 15 miles per hour, so it takes 135/15 = 9 hours. The distance is 60 × 9 = 540.",
     "estimated_time_seconds": 120,
@@ -90,9 +108,27 @@
       "accepted": [
         "120"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 240,
+          "note": "This is the distance there and back."
+        },
+        {
+          "value": 60,
+          "note": "The equation already counts the two trips one by one, so nothing is halved."
+        },
+        {
+          "value": 128,
+          "note": "The two trips take different times, so the mean of the speeds does not apply."
+        },
+        {
+          "value": 256,
+          "note": "This uses the mean of the speeds and counts both trips."
+        }
+      ]
     },
-    "explanation": "If the distance is x, then x/80 + x/48 = 4. Multiplying by 3840 gives 128x = 15360, so x = 120.",
+    "explanation": "If the distance is x, then x/80 + x/48 = 4. Multiplying by 3,840 gives 128x = 15,360, so x = 120.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -243,37 +279,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A courier charges $60 to deliver a load of up to 20 pounds and $4 for each pound beyond that. The cost of Ravi's first delivery was $80. The second delivery was twice as many pounds. What was the cost, in dollars, of the second delivery?",
+    "prompt": "A courier charges $70 to deliver a load of up to 30 pounds and $2 for each pound beyond that. The cost of Ravi's first delivery was $102. The second delivery was three times as many pounds. What was the cost, in dollars, of the second delivery?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "This multiplies only the pounds past the first 20."
-      },
-      {
-        "id": "B",
-        "text": "180",
+        "text": "286",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "346",
+        "rationale": "The first 30 are covered by the $70."
+      },
+      {
         "id": "C",
-        "text": "160",
-        "rationale": "The number of pounds is multiplied, not the cost."
+        "text": "426",
+        "rationale": "The $70 is charged only once."
       },
       {
         "id": "D",
-        "text": "260",
-        "rationale": "The first 20 are covered by the $60."
+        "text": "306",
+        "rationale": "The number of pounds is multiplied, not the cost."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first time, (80 − 60)/4 = 5 pounds were extra, so there were 20 + 5 = 25. The second time there were 2 × 25 = 50, and 50 − 20 = 30 were extra. The cost was 60 + 4 × 30 = 180.",
+    "correct_choice": "A",
+    "explanation": "The first time, (102 − 70)/2 = 16 pounds were extra, so there were 30 + 16 = 46. The second time there were 3 × 46 = 138, and 138 − 30 = 108 were extra. The cost was 70 + 2 × 108 = 286.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:wp_tiers"
     ],
-    "answer_verification": "180"
+    "answer_verification": "286"
   },
   {
     "question_id": "sat-math-word-problems-hard-d0008",
@@ -285,38 +321,32 @@
     "lesson_id": "sat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "A phone plan charges $70 a month for up to 30 gigabytes of data and $5 for each gigabyte beyond that. In March Imani paid $85. In April Imani used twice as many gigabytes as in March. What was the cost, in dollars, for April?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "320",
-        "rationale": "The $70 is charged only once."
-      },
-      {
-        "id": "B",
-        "text": "250",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "400",
-        "rationale": "The first 30 are covered by the $70."
-      },
-      {
-        "id": "D",
-        "text": "180",
-        "rationale": "This leaves out the $70."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The first time, (85 − 70)/5 = 3 gigabytes were extra, so there were 30 + 3 = 33. The second time there were 2 × 33 = 66, and 66 − 30 = 36 were extra. The cost was 70 + 5 × 36 = 250.",
+    "prompt": "A phone plan charges $20 a month for up to 10 gigabytes of data and $2 for each gigabyte beyond that. In March Imani paid $26. In April Imani used twice as many gigabytes as in March. What was the cost, in dollars, for April?",
+    "answer": {
+      "type": "numeric",
+      "value": 52,
+      "accepted": [
+        "52"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 32,
+          "note": "This multiplies only the gigabytes past the first 10."
+        },
+        {
+          "value": 72,
+          "note": "The first 10 are covered by the $20."
+        }
+      ]
+    },
+    "explanation": "The first time, (26 − 20)/2 = 3 gigabytes were extra, so there were 10 + 3 = 13. The second time there were 2 × 13 = 26, and 26 − 10 = 16 were extra. The cost was 20 + 2 × 16 = 52.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:wp_tiers"
-    ],
-    "answer_verification": "250"
+    ]
   }
 ]

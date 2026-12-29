@@ -105,12 +105,19 @@ class BuildTests(unittest.TestCase):
             self.assertEqual([q["question_id"][-3:] for q in qs], [f"q{i:02d}" for i in range(1, 11)], tag)
             self.assertEqual(len({q["stimulus"]["text"] for q in qs}), 1, tag)
 
-    def test_the_practice_test_deals_five_essays_and_there_are_enough_for_two_tests(self):
+    def test_the_practice_test_deals_five_essays_and_there_are_enough_for_three_tests(self):
+        """One narrative, one argument, two informative and one of any kind; ACT's blueprint has
+        1, 1 to 2 and 2 to 3 (Design Framework R2519, Table 1.4)."""
         exam = yaml.safe_load((helpers.ROOT / "content" / "exams" / "act" / "exam.yaml").read_text())
         module = next(m for m in exam["timed_test"]["modules"] if m["domain"] == "english")
-        self.assertEqual(module["sets"], [{"count": 5}])
+        self.assertEqual(module["sets"], [{"tag": "genre:narrative", "count": 1}, {"tag": "genre:argument", "count": 1},
+                                          {"tag": "genre:informative", "count": 2}, {"count": 1}])
         self.assertEqual(module["count"], 50)
-        self.assertGreaterEqual(len(A.ESSAYS), 2 * module["sets"][0]["count"])
+        genres = collections.Counter(e["genre"] for e in A.ESSAYS)
+        for rule in module["sets"]:
+            if "tag" in rule:
+                self.assertGreaterEqual(genres[rule["tag"].split(":")[1]], 3 * rule["count"])
+        self.assertGreaterEqual(len(A.ESSAYS), 3 * sum(rule["count"] for rule in module["sets"]))
 
 
 if __name__ == "__main__":

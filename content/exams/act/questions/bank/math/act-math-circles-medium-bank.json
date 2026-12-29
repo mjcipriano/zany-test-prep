@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 154°. What is the measure of angle ABC?",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 40°. What is the measure of angle ABC?",
     "choices": [
       {
         "id": "A",
-        "text": "154",
-        "rationale": "That is the central angle; the inscribed angle is half."
-      },
-      {
-        "id": "B",
-        "text": "103",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
-      },
-      {
-        "id": "C",
-        "text": "77",
+        "text": "20",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "40",
+        "rationale": "That is the central angle; the inscribed angle is half."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "This doubles the arc; the angle is half of it."
+      },
+      {
         "id": "D",
-        "text": "308",
-        "rationale": "Halve, don't double."
+        "text": "160",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "An inscribed angle is half its intercepted arc: 154/2 = 77°.",
+    "correct_choice": "A",
+    "explanation": "An inscribed angle is half its intercepted arc: 40/2 = 20°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -43,7 +43,7 @@
       "inscribed",
       "family:ci_inscribed_angle"
     ],
-    "answer_verification": "val=77"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "act-math-circles-medium-b0002",
@@ -57,39 +57,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 21 and 41. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "prompt": "A circle has an area of 400π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "1240π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+        "text": "800",
+        "rationale": "This doubles 400. Find the radius, 20, first and then double it."
       },
       {
         "id": "B",
-        "text": "1681π/2",
-        "rationale": "Subtract the inner circle's part."
+        "text": "80",
+        "rationale": "Diameter is 2r."
       },
       {
         "id": "C",
-        "text": "620π",
-        "rationale": "Correct."
+        "text": "400",
+        "rationale": "Take the square root of 400."
       },
       {
         "id": "D",
-        "text": "200π",
-        "rationale": "Square each radius before subtracting."
+        "text": "40",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Ring area (1681 − 441)π = 1240π; a 180° sector is 1/2 of it: 620π.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "A = πr² = 400π gives r = 20; the diameter is 2r = 40.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "family:ci_reverse"
     ],
-    "answer_verification": "620π"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "act-math-circles-medium-b0003",
@@ -103,39 +102,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "PT is tangent to a circle with center O at T. If PT = 9 and OP = 15, what is the radius of the circle?",
+    "prompt": "A circle has an area of 1,225π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
+        "text": "70",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "Arithmetic slip."
+        "text": "35",
+        "rationale": "That is the radius; the diameter is twice it."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "1,225",
+        "rationale": "Take the square root of 1,225."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "2,450",
+        "rationale": "This doubles 1,225. Find the radius, 35, first and then double it."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Radius ⟂ tangent, so r² = 15² − 9² = 144; r = 12.",
-    "estimated_time_seconds": 85,
+    "explanation": "A = πr² = 1,225π gives r = 35; the diameter is 2r = 70.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "tangent",
-      "family:ci_tangent"
+      "family:ci_reverse"
     ],
-    "answer_verification": "triple 12,9,15"
+    "answer_verification": "val=70"
   },
   {
     "question_id": "act-math-circles-medium-b0004",
@@ -148,40 +146,52 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 9 and 25. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "A circle has radius 18. What is the length of an arc with a central angle of 40°, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "625π/2",
-        "rationale": "Subtract the inner circle's part."
+        "text": "2π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
         "id": "B",
-        "text": "128π",
-        "rationale": "Square each radius before subtracting."
+        "text": "36π",
+        "rationale": "This is the whole circumference, not the arc."
       },
       {
         "id": "C",
-        "text": "544π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+        "text": "5π",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "272π",
+        "text": "4π",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Ring area (625 − 81)π = 544π; a 180° sector is 1/2 of it: 272π.",
-    "estimated_time_seconds": 85,
+    "explanation": "Arc length = (θ/360)·2πr = (40/360)·2π·18 = 4π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "272π"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "18",
+          "angle": "40°"
+        },
+        "sector": 40
+      }
+    },
+    "answer_verification": "4π"
   },
   {
     "question_id": "act-math-circles-medium-b0005",
@@ -194,40 +204,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 78°. What is the measure of angle ABC?",
+    "subskill": "circumference_area",
+    "prompt": "A circle has an area of 2,116π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "39",
-        "rationale": "Correct."
+        "text": "2,116",
+        "rationale": "Take the square root of 2,116."
       },
       {
         "id": "B",
-        "text": "141",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "4,232",
+        "rationale": "This doubles 2,116. Find the radius, 46, first and then double it."
       },
       {
         "id": "C",
-        "text": "156",
-        "rationale": "Halve, don't double."
+        "text": "92",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "78",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "46",
+        "rationale": "That is the radius; the diameter is twice it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 78/2 = 39°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "A = πr² = 2,116π gives r = 46; the diameter is 2r = 92.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "family:ci_reverse"
     ],
-    "answer_verification": "val=39"
+    "answer_verification": "val=92"
   },
   {
     "question_id": "act-math-circles-medium-b0006",
@@ -251,7 +260,7 @@
       {
         "id": "B",
         "text": "(2, −4)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x + 2 is 0 at x = −2, and y − 4 is 0 at y = 4."
       },
       {
         "id": "C",
@@ -261,7 +270,7 @@
       {
         "id": "D",
         "text": "(−2, −4)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y − 4 is 0 at y = 4, not at y = −4."
       }
     ],
     "correct_choice": "C",
@@ -337,8 +346,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "59",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "1,600",
+        "rationale": "That is the square of the radius; take the square root."
       },
       {
         "id": "B",
@@ -347,17 +356,17 @@
       },
       {
         "id": "C",
-        "text": "41",
-        "rationale": "Arithmetic slip."
+        "text": "58",
+        "rationale": "That is the distance from P to the center."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "42",
+        "rationale": "That is the length of the tangent segment, not the radius."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Radius ⟂ tangent, so r² = 58² − 42² = 1600; r = 40.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 58² − 42² = 1,600, and r = 40.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -399,7 +408,7 @@
       {
         "id": "D",
         "text": "3π",
-        "rationale": "Recheck the formula and recompute."
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       }
     ],
     "correct_choice": "C",
@@ -452,12 +461,12 @@
       {
         "id": "C",
         "text": "136",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "D",
         "text": "146",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
     "correct_choice": "A",
@@ -488,7 +497,7 @@
       {
         "id": "A",
         "text": "143",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "B",
@@ -498,7 +507,7 @@
       {
         "id": "C",
         "text": "148",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "D",
@@ -538,12 +547,12 @@
       },
       {
         "id": "B",
-        "text": "2401π",
+        "text": "2,401π",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "117649π",
+        "text": "117,649π",
         "rationale": "Area uses r², not r³."
       },
       {
@@ -553,7 +562,7 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "Area = πr² = π·49² = 2401π.",
+    "explanation": "Area = πr² = π·49² = 2,401π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -651,13 +660,13 @@
       },
       {
         "id": "B",
-        "text": "105",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "30",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "C",
         "text": "300",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "D",
@@ -750,7 +759,7 @@
     "choices": [
       {
         "id": "A",
-        "text": "1681π/2",
+        "text": "1,681π/2",
         "rationale": "Subtract the inner circle's part."
       },
       {
@@ -760,7 +769,7 @@
       },
       {
         "id": "C",
-        "text": "1056π",
+        "text": "1,056π",
         "rationale": "Take the fraction 180/360 = 1/2 of the ring."
       },
       {
@@ -770,7 +779,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "Ring area (1681 − 625)π = 1056π; a 180° sector is 1/2 of it: 528π.",
+    "explanation": "Ring area (1,681 − 625)π = 1,056π; a 180° sector is 1/2 of it: 528π.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -855,7 +864,7 @@
       {
         "id": "A",
         "text": "157",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "B",
@@ -870,7 +879,7 @@
       {
         "id": "D",
         "text": "92",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       }
     ],
     "correct_choice": "C",
@@ -900,8 +909,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "25/2",
-        "rationale": "Take the square root, don't halve."
+        "text": "1",
+        "rationale": "This comes from a coordinate of the center, not from the radius."
       },
       {
         "id": "B",
@@ -957,12 +966,12 @@
       {
         "id": "C",
         "text": "(−9, 2)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 2 is 0 at y = −2, not at y = 2."
       },
       {
         "id": "D",
         "text": "(9, 2)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x + 9 is 0 at x = −9, and y + 2 is 0 at y = −2."
       }
     ],
     "correct_choice": "A",
@@ -998,7 +1007,7 @@
       {
         "id": "B",
         "text": "76",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "C",
@@ -1008,7 +1017,7 @@
       {
         "id": "D",
         "text": "161",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
     "correct_choice": "A",
@@ -1053,12 +1062,12 @@
       },
       {
         "id": "D",
-        "text": "1225π/2",
+        "text": "1,225π/2",
         "rationale": "Subtract the inner circle's part."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Ring area (1225 − 576)π = 649π; a 180° sector is 1/2 of it: 649π/2.",
+    "explanation": "Ring area (1,225 − 576)π = 649π; a 180° sector is 1/2 of it: 649π/2.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1084,7 +1093,7 @@
     "choices": [
       {
         "id": "A",
-        "text": "9261π",
+        "text": "9,261π",
         "rationale": "Area uses r², not r³."
       },
       {
@@ -1144,22 +1153,22 @@
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "4",
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Arithmetic slip."
+        "text": "5",
+        "rationale": "That is the distance from P to the center."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "9",
+        "rationale": "That is the square of the radius; take the square root."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Radius ⟂ tangent, so r² = 5² − 4² = 9; r = 3.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 5² − 4² = 9, and r = 3.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1190,13 +1199,13 @@
       },
       {
         "id": "B",
-        "text": "44",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "37",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
         "text": "28",
-        "rationale": "That is the tangent length, not the radius."
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "D",
@@ -1205,7 +1214,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "Radius ⟂ tangent, so r² = 53² − 28² = 2025; r = 45.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 53² − 28² = 2,025, and r = 45.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1232,7 +1241,7 @@
       {
         "id": "A",
         "text": "5π",
-        "rationale": "Recheck the formula and recompute."
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "B",
@@ -1285,31 +1294,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 40°. What is the measure of angle ABC?",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 104°. What is the measure of angle ABC?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "Halve, don't double."
+        "text": "208",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "B",
-        "text": "20",
+        "text": "52",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "40",
+        "text": "104",
         "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "D",
-        "text": "160",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "128",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
     "correct_choice": "B",
-    "explanation": "An inscribed angle is half its intercepted arc: 40/2 = 20°.",
+    "explanation": "An inscribed angle is half its intercepted arc: 104/2 = 52°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1317,68 +1326,10 @@
       "inscribed",
       "family:ci_inscribed_angle"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "val=52"
   },
   {
     "question_id": "act-math-circles-medium-b0028",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "circles",
-    "lesson_id": "act-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 18 and the central angle of the highlighted arc is 60°. What is the length of the arc, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "54π",
-        "rationale": "That's the sector area, not the arc length."
-      },
-      {
-        "id": "B",
-        "text": "6π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "36π",
-        "rationale": "This is the whole circumference, not the arc."
-      },
-      {
-        "id": "D",
-        "text": "3π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Arc length = (θ/360)·2πr = (60/360)·2π·18 = 6π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "circle",
-      "sector",
-      "family:ci_arc_sector"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "18",
-          "angle": "60°"
-        },
-        "sector": 60
-      }
-    },
-    "answer_verification": "6π"
-  },
-  {
-    "question_id": "act-math-circles-medium-b0029",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1403,17 +1354,17 @@
       },
       {
         "id": "C",
-        "text": "2025π",
+        "text": "2,025π",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "91125π",
+        "text": "91,125π",
         "rationale": "Area uses r², not r³."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Area = πr² = π·45² = 2025π.",
+    "explanation": "Area = πr² = π·45² = 2,025π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -1433,7 +1384,7 @@
     "answer_verification": "2025π"
   },
   {
-    "question_id": "act-math-circles-medium-b0030",
+    "question_id": "act-math-circles-medium-b0029",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1479,7 +1430,7 @@
     "answer_verification": "r=5"
   },
   {
-    "question_id": "act-math-circles-medium-b0031",
+    "question_id": "act-math-circles-medium-b0030",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1494,13 +1445,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "63",
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Arithmetic slip."
+        "text": "65",
+        "rationale": "That is the distance from P to the center."
       },
       {
         "id": "C",
@@ -1509,12 +1460,12 @@
       },
       {
         "id": "D",
-        "text": "66",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "256",
+        "rationale": "That is the square of the radius; take the square root."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Radius ⟂ tangent, so r² = 65² − 63² = 256; r = 16.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 65² − 63² = 256, and r = 16.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1525,7 +1476,7 @@
     "answer_verification": "triple 16,63,65"
   },
   {
-    "question_id": "act-math-circles-medium-b0032",
+    "question_id": "act-math-circles-medium-b0031",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1545,7 +1496,7 @@
       },
       {
         "id": "B",
-        "text": "1089π/4",
+        "text": "1,089π/4",
         "rationale": "Subtract the inner circle's part."
       },
       {
@@ -1560,7 +1511,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "Ring area (1089 − 100)π = 989π; a 90° sector is 1/4 of it: 989π/4.",
+    "explanation": "Ring area (1,089 − 100)π = 989π; a 90° sector is 1/4 of it: 989π/4.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1571,7 +1522,7 @@
     "answer_verification": "989π/4"
   },
   {
-    "question_id": "act-math-circles-medium-b0033",
+    "question_id": "act-math-circles-medium-b0032",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1586,13 +1537,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "15",
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "Arithmetic slip."
+        "text": "64",
+        "rationale": "That is the square of the radius; take the square root."
       },
       {
         "id": "C",
@@ -1606,7 +1557,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "Radius ⟂ tangent, so r² = 17² − 15² = 64; r = 8.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 17² − 15² = 64, and r = 8.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1617,7 +1568,7 @@
     "answer_verification": "triple 8,15,17"
   },
   {
-    "question_id": "act-math-circles-medium-b0034",
+    "question_id": "act-math-circles-medium-b0033",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1638,7 +1589,7 @@
       {
         "id": "B",
         "text": "80",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "C",
@@ -1648,7 +1599,7 @@
       {
         "id": "D",
         "text": "160",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
     "correct_choice": "A",
@@ -1663,7 +1614,7 @@
     "answer_verification": "val=20"
   },
   {
-    "question_id": "act-math-circles-medium-b0035",
+    "question_id": "act-math-circles-medium-b0034",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1683,12 +1634,12 @@
       },
       {
         "id": "B",
-        "text": "1444π",
+        "text": "1,444π",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "54872π",
+        "text": "54,872π",
         "rationale": "Area uses r², not r³."
       },
       {
@@ -1698,7 +1649,7 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "Area = πr² = π·38² = 1444π.",
+    "explanation": "Area = πr² = π·38² = 1,444π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -1718,7 +1669,7 @@
     "answer_verification": "1444π"
   },
   {
-    "question_id": "act-math-circles-medium-b0036",
+    "question_id": "act-math-circles-medium-b0035",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1739,7 +1690,7 @@
       {
         "id": "B",
         "text": "5π",
-        "rationale": "Recheck the formula and recompute."
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
@@ -1776,7 +1727,7 @@
     "answer_verification": "4π"
   },
   {
-    "question_id": "act-math-circles-medium-b0037",
+    "question_id": "act-math-circles-medium-b0036",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1787,12 +1738,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circle has an area of 2304π. What is its diameter?",
+    "prompt": "A circle has an area of 2,304π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "4608",
-        "rationale": "Find r first, then double it."
+        "text": "4,608",
+        "rationale": "This doubles 2,304. Find the radius, 48, first and then double it."
       },
       {
         "id": "B",
@@ -1806,12 +1757,12 @@
       },
       {
         "id": "D",
-        "text": "2304",
-        "rationale": "Take the square root of 2304."
+        "text": "2,304",
+        "rationale": "Take the square root of 2,304."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A = πr² = 2304π gives r = 48; the diameter is 2r = 96.",
+    "explanation": "A = πr² = 2,304π gives r = 48; the diameter is 2r = 96.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -1821,7 +1772,7 @@
     "answer_verification": "val=96"
   },
   {
-    "question_id": "act-math-circles-medium-b0038",
+    "question_id": "act-math-circles-medium-b0037",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1841,13 +1792,13 @@
       },
       {
         "id": "B",
-        "text": "34",
-        "rationale": "Arithmetic slip."
+        "text": "1,089",
+        "rationale": "That is the square of the radius; take the square root."
       },
       {
         "id": "C",
-        "text": "66",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "56",
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "D",
@@ -1856,7 +1807,7 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "Radius ⟂ tangent, so r² = 65² − 56² = 1089; r = 33.",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 65² − 56² = 1,089, and r = 33.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1867,7 +1818,7 @@
     "answer_verification": "triple 33,56,65"
   },
   {
-    "question_id": "act-math-circles-medium-b0039",
+    "question_id": "act-math-circles-medium-b0038",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1898,7 +1849,7 @@
       {
         "id": "D",
         "text": "338",
-        "rationale": "Find r first, then double it."
+        "rationale": "This doubles 169. Find the radius, 13, first and then double it."
       }
     ],
     "correct_choice": "C",
@@ -1912,7 +1863,7 @@
     "answer_verification": "val=26"
   },
   {
-    "question_id": "act-math-circles-medium-b0040",
+    "question_id": "act-math-circles-medium-b0039",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -1970,7 +1921,7 @@
     "answer_verification": "10π"
   },
   {
-    "question_id": "act-math-circles-medium-b0041",
+    "question_id": "act-math-circles-medium-b0040",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2016,7 +1967,7 @@
     "answer_verification": "363π/4"
   },
   {
-    "question_id": "act-math-circles-medium-b0042",
+    "question_id": "act-math-circles-medium-b0041",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2037,12 +1988,12 @@
       {
         "id": "B",
         "text": "159",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "C",
         "text": "84",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "D",
@@ -2062,7 +2013,7 @@
     "answer_verification": "val=21"
   },
   {
-    "question_id": "act-math-circles-medium-b0043",
+    "question_id": "act-math-circles-medium-b0042",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2088,12 +2039,12 @@
       {
         "id": "C",
         "text": "(−6, 3)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 3 is 0 at y = −3, not at y = 3."
       },
       {
         "id": "D",
         "text": "(6, 3)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x + 6 is 0 at x = −6, and y + 3 is 0 at y = −3."
       }
     ],
     "correct_choice": "B",
@@ -2108,7 +2059,7 @@
     "answer_verification": "center (-6,-3)"
   },
   {
-    "question_id": "act-math-circles-medium-b0044",
+    "question_id": "act-math-circles-medium-b0043",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2119,7 +2070,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circle has an area of 1936π. What is its diameter?",
+    "prompt": "A circle has an area of 1,936π. What is its diameter?",
     "choices": [
       {
         "id": "A",
@@ -2133,17 +2084,17 @@
       },
       {
         "id": "C",
-        "text": "3872",
-        "rationale": "Find r first, then double it."
+        "text": "3,872",
+        "rationale": "This doubles 1,936. Find the radius, 44, first and then double it."
       },
       {
         "id": "D",
-        "text": "1936",
-        "rationale": "Take the square root of 1936."
+        "text": "1,936",
+        "rationale": "Take the square root of 1,936."
       }
     ],
     "correct_choice": "A",
-    "explanation": "A = πr² = 1936π gives r = 44; the diameter is 2r = 88.",
+    "explanation": "A = πr² = 1,936π gives r = 44; the diameter is 2r = 88.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -2153,7 +2104,7 @@
     "answer_verification": "val=88"
   },
   {
-    "question_id": "act-math-circles-medium-b0045",
+    "question_id": "act-math-circles-medium-b0044",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2199,7 +2150,7 @@
     "answer_verification": "117π/4"
   },
   {
-    "question_id": "act-math-circles-medium-b0046",
+    "question_id": "act-math-circles-medium-b0045",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2220,7 +2171,7 @@
       {
         "id": "B",
         "text": "5π",
-        "rationale": "Recheck the formula and recompute."
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
@@ -2257,7 +2208,7 @@
     "answer_verification": "4π"
   },
   {
-    "question_id": "act-math-circles-medium-b0047",
+    "question_id": "act-math-circles-medium-b0046",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2282,17 +2233,17 @@
       },
       {
         "id": "C",
-        "text": "125000π",
+        "text": "125,000π",
         "rationale": "Area uses r², not r³."
       },
       {
         "id": "D",
-        "text": "2500π",
+        "text": "2,500π",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Area = πr² = π·50² = 2500π.",
+    "explanation": "Area = πr² = π·50² = 2,500π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -2312,7 +2263,7 @@
     "answer_verification": "2500π"
   },
   {
-    "question_id": "act-math-circles-medium-b0048",
+    "question_id": "act-math-circles-medium-b0047",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2323,87 +2274,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circle has an area of 2116π. What is its diameter?",
+    "prompt": "A circle has an area of 2,209π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "4232",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "B",
-        "text": "92",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "46",
+        "text": "47",
         "rationale": "That is the radius; the diameter is twice it."
       },
       {
+        "id": "B",
+        "text": "4,418",
+        "rationale": "This doubles 2,209. Find the radius, 47, first and then double it."
+      },
+      {
+        "id": "C",
+        "text": "94",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "2116",
-        "rationale": "Take the square root of 2116."
+        "text": "2,209",
+        "rationale": "Take the square root of 2,209."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A = πr² = 2116π gives r = 46; the diameter is 2r = 92.",
+    "correct_choice": "C",
+    "explanation": "A = πr² = 2,209π gives r = 47; the diameter is 2r = 94.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
       "family:ci_reverse"
     ],
-    "answer_verification": "val=92"
+    "answer_verification": "val=94"
   },
   {
-    "question_id": "act-math-circles-medium-b0049",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "geometry",
-    "skill": "circles",
-    "lesson_id": "act-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 50°. What is the measure of angle ABC?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "50",
-        "rationale": "That is the central angle; the inscribed angle is half."
-      },
-      {
-        "id": "B",
-        "text": "155",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "100",
-        "rationale": "Halve, don't double."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "An inscribed angle is half its intercepted arc: 50/2 = 25°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
-    ],
-    "answer_verification": "val=25"
-  },
-  {
-    "question_id": "act-math-circles-medium-b0050",
+    "question_id": "act-math-circles-medium-b0048",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2419,12 +2324,12 @@
       {
         "id": "A",
         "text": "(8, 6)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x + 8 is 0 at x = −8, and y + 6 is 0 at y = −6."
       },
       {
         "id": "B",
         "text": "(−8, 6)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 6 is 0 at y = −6, not at y = 6."
       },
       {
         "id": "C",
@@ -2449,7 +2354,7 @@
     "answer_verification": "center (-8,-6)"
   },
   {
-    "question_id": "act-math-circles-medium-b0051",
+    "question_id": "act-math-circles-medium-b0049",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2465,7 +2370,7 @@
       {
         "id": "A",
         "text": "(9, 2)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x + 9 is 0 at x = −9, and y + 2 is 0 at y = −2."
       },
       {
         "id": "B",
@@ -2475,7 +2380,7 @@
       {
         "id": "C",
         "text": "(−9, 2)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 2 is 0 at y = −2, not at y = 2."
       },
       {
         "id": "D",
@@ -2495,7 +2400,7 @@
     "answer_verification": "center (-9,-2)"
   },
   {
-    "question_id": "act-math-circles-medium-b0052",
+    "question_id": "act-math-circles-medium-b0050",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2511,7 +2416,7 @@
       {
         "id": "A",
         "text": "(7, 1)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 1 is 0 at y = −1, not at y = 1."
       },
       {
         "id": "B",
@@ -2521,7 +2426,7 @@
       {
         "id": "C",
         "text": "(−7, 1)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x − 7 is 0 at x = 7, and y + 1 is 0 at y = −1."
       },
       {
         "id": "D",
@@ -2541,7 +2446,7 @@
     "answer_verification": "center (7,-1)"
   },
   {
-    "question_id": "act-math-circles-medium-b0053",
+    "question_id": "act-math-circles-medium-b0051",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2556,7 +2461,7 @@
     "choices": [
       {
         "id": "A",
-        "text": "2304π",
+        "text": "2,304π",
         "rationale": "Correct."
       },
       {
@@ -2566,7 +2471,7 @@
       },
       {
         "id": "C",
-        "text": "110592π",
+        "text": "110,592π",
         "rationale": "Area uses r², not r³."
       },
       {
@@ -2576,7 +2481,7 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "Area = πr² = π·48² = 2304π.",
+    "explanation": "Area = πr² = π·48² = 2,304π.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -2596,7 +2501,7 @@
     "answer_verification": "2304π"
   },
   {
-    "question_id": "act-math-circles-medium-b0054",
+    "question_id": "act-math-circles-medium-b0052",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2607,17 +2512,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circle has an area of 1156π. What is its diameter?",
+    "prompt": "A circle has an area of 1,156π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "1156",
-        "rationale": "Take the square root of 1156."
+        "text": "2,312",
+        "rationale": "This doubles 1,156. Find the radius, 34, first and then double it."
       },
       {
         "id": "B",
-        "text": "2312",
-        "rationale": "Find r first, then double it."
+        "text": "136",
+        "rationale": "Diameter is 2r."
       },
       {
         "id": "C",
@@ -2626,12 +2531,12 @@
       },
       {
         "id": "D",
-        "text": "34",
-        "rationale": "That is the radius; the diameter is twice it."
+        "text": "1,156",
+        "rationale": "Take the square root of 1,156."
       }
     ],
     "correct_choice": "C",
-    "explanation": "A = πr² = 1156π gives r = 34; the diameter is 2r = 68.",
+    "explanation": "A = πr² = 1,156π gives r = 34; the diameter is 2r = 68.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -2641,7 +2546,7 @@
     "answer_verification": "val=68"
   },
   {
-    "question_id": "act-math-circles-medium-b0055",
+    "question_id": "act-math-circles-medium-b0053",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2657,7 +2562,7 @@
       {
         "id": "A",
         "text": "244",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "B",
@@ -2667,7 +2572,7 @@
       {
         "id": "C",
         "text": "119",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "D",
@@ -2687,7 +2592,7 @@
     "answer_verification": "val=61"
   },
   {
-    "question_id": "act-math-circles-medium-b0056",
+    "question_id": "act-math-circles-medium-b0054",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2745,7 +2650,7 @@
     "answer_verification": "10π"
   },
   {
-    "question_id": "act-math-circles-medium-b0057",
+    "question_id": "act-math-circles-medium-b0055",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2766,7 +2671,7 @@
       {
         "id": "B",
         "text": "578",
-        "rationale": "Find r first, then double it."
+        "rationale": "This doubles 289. Find the radius, 17, first and then double it."
       },
       {
         "id": "C",
@@ -2790,7 +2695,7 @@
     "answer_verification": "val=34"
   },
   {
-    "question_id": "act-math-circles-medium-b0058",
+    "question_id": "act-math-circles-medium-b0056",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2806,7 +2711,7 @@
       {
         "id": "A",
         "text": "(2, 1)",
-        "rationale": "Check the sign of the y-coordinate."
+        "rationale": "y + 1 is 0 at y = −1, not at y = 1."
       },
       {
         "id": "B",
@@ -2821,7 +2726,7 @@
       {
         "id": "D",
         "text": "(−2, 1)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "rationale": "x − 2 is 0 at x = 2, and y + 1 is 0 at y = −1."
       }
     ],
     "correct_choice": "C",
@@ -2836,7 +2741,7 @@
     "answer_verification": "center (2,-1)"
   },
   {
-    "question_id": "act-math-circles-medium-b0059",
+    "question_id": "act-math-circles-medium-b0057",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2861,8 +2766,8 @@
       },
       {
         "id": "C",
-        "text": "49/2",
-        "rationale": "Take the square root, don't halve."
+        "text": "5",
+        "rationale": "This comes from a coordinate of the center, not from the radius."
       },
       {
         "id": "D",
@@ -2882,7 +2787,7 @@
     "answer_verification": "r=7"
   },
   {
-    "question_id": "act-math-circles-medium-b0060",
+    "question_id": "act-math-circles-medium-b0058",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -2898,7 +2803,7 @@
       {
         "id": "A",
         "text": "216",
-        "rationale": "Halve, don't double."
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "B",
@@ -2908,7 +2813,7 @@
       {
         "id": "C",
         "text": "126",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "D",
@@ -2926,5 +2831,109 @@
       "family:ci_inscribed_angle"
     ],
     "answer_verification": "val=54"
+  },
+  {
+    "question_id": "act-math-circles-medium-b0059",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "circles",
+    "lesson_id": "act-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_sector",
+    "prompt": "A circle has radius 16. What is the length of an arc with a central angle of 45°, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "32π",
+        "rationale": "This is the whole circumference, not the arc."
+      },
+      {
+        "id": "B",
+        "text": "5π",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "C",
+        "text": "4π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Arc length = (θ/360)·2πr = (45/360)·2π·16 = 4π.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "circle",
+      "sector",
+      "family:ci_arc_sector"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "16",
+          "angle": "45°"
+        },
+        "sector": 45
+      }
+    },
+    "answer_verification": "4π"
+  },
+  {
+    "question_id": "act-math-circles-medium-b0060",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "geometry",
+    "skill": "circles",
+    "lesson_id": "act-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x + 3)² + (y + 7)² = 9 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−3, 7)",
+        "rationale": "y + 7 is 0 at y = −7, not at y = 7."
+      },
+      {
+        "id": "B",
+        "text": "(3, 7)",
+        "rationale": "x + 3 is 0 at x = −3, and y + 7 is 0 at y = −7."
+      },
+      {
+        "id": "C",
+        "text": "(−3, −7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(−7, −3)",
+        "rationale": "The x-coordinate comes from the x-term."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (−3, −7).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "family:ci_equation"
+    ],
+    "answer_verification": "center (-3,-7)"
   }
 ]

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = 4, and the integral of f from 0 to 1 is 1. What is the integral of x·f′(x) from 0 to 1?",
+    "prompt": "A function f has a continuous derivative, f(3) = −1, and the integral of f from 0 to 3 is 7. What is the integral of x·f′(x) from 0 to 3?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Subtract the integral of f."
+        "text": "−24",
+        "rationale": "The integral of f is subtracted once. It is not multiplied by x."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "4",
+        "rationale": "The integral of f is subtracted, not added."
       },
       {
         "id": "C",
-        "text": "3",
+        "text": "−10",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "−8",
+        "rationale": "The first part is x·f(x) at x = 3, which is 3·(−1)."
       }
     ],
     "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(4) − (1) = 3.",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 3, minus the integral of f: 3·(−1) − 7 = −10.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "-10"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q02",
@@ -59,27 +59,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "ln(25/24)",
-        "rationale": "Correct."
+        "text": "ln(24/25)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "B",
-        "text": "ln(5/4)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "ln(3/2)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "C",
-        "text": "ln(3/2)",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "ln(5/4)",
+        "rationale": "That is only the part with 1/(x + 4). Subtract the part with 1/(x + 5)."
       },
       {
         "id": "D",
-        "text": "ln(24/25)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(25/24)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1/((x + 4)(x + 5)) = 1/(x + 4) − 1/(x + 5). Integrating from 0 to 1 gives ln(5/4) − ln(6/5) = ln(25/24).",
+    "correct_choice": "D",
+    "explanation": "1/((x + 4)(x + 5)) = 1/(x + 4) − 1/(x + 5). An antiderivative is ln[(x + 4)/(x + 5)]. From 0 to 1 this gives ln(5/6) − ln(4/5) = ln(25/24).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
@@ -99,37 +99,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/√x from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/x^(4/3) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "Divide by the new exponent; do not multiply."
+        "text": "−3",
+        "rationale": "That puts in the two limits as if the function were defined at 0. The antiderivative has no finite value there."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "The function is positive, so the value cannot be 0."
       },
       {
         "id": "C",
         "text": "The integral diverges.",
-        "rationale": "For powers less than 1 the integral converges at 0."
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Divide by the new exponent."
+        "text": "3",
+        "rationale": "The antiderivative does not approach a finite value as x approaches 0."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The antiderivative is x^(1/2)/(1/2), which is 0 at 0 and 2 at 1.",
+    "correct_choice": "C",
+    "explanation": "The exponent 4/3 is not less than 1. The antiderivative is unbounded as x approaches 0 from the right, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "2"
+    "answer_verification": "The integral diverges."
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q04",
@@ -143,37 +143,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 6, and the integral of f from 0 to 3 is 6. What is the integral of x·f′(x) from 0 to 3?",
+    "prompt": "What is the value of the integral of x ln x from x = 1 to x = e?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "(e² − 1)/4",
+        "rationale": "At x = 1 the second part is −1/4, and it is subtracted: that gives a plus."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "(3e² − 1)/4",
+        "rationale": "The integral of v du is subtracted, not added."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Subtract the integral of f."
+        "text": "(e² + 1)/4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "e²/2",
+        "rationale": "That is only uv. The integral of v du has to be subtracted."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(6) − (6) = 12.",
+    "correct_choice": "C",
+    "explanation": "Take u = ln x and dv = x dx. An antiderivative is (x²/2) ln x − x²/4. At e it is e²/4, and at 1 it is −1/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
+      "logarithm",
       "family:bi_parts"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "(e² + 1)/4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q05",
@@ -187,37 +188,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 2)(x + 3)) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/((x + 6)(x + 7)) from x = 0 to x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "ln(9/8)",
+        "text": "ln(28/27)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "ln 2",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "ln(12/7)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "C",
-        "text": "ln(3/2)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "ln(27/28)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "D",
-        "text": "ln(8/9)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(4/3)",
+        "rationale": "That is only the part with 1/(x + 6). Subtract the part with 1/(x + 7)."
       }
     ],
     "correct_choice": "A",
-    "explanation": "1/((x + 2)(x + 3)) = 1/(x + 2) − 1/(x + 3). Integrating from 0 to 1 gives ln(3/2) − ln(4/3) = ln(9/8).",
+    "explanation": "1/((x + 6)(x + 7)) = 1/(x + 6) − 1/(x + 7). An antiderivative is ln[(x + 6)/(x + 7)]. From 0 to 2 this gives ln(8/9) − ln(6/7) = ln(28/27).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln(9/8)"
+    "answer_verification": "ln(28/27)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q06",
@@ -231,31 +232,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x² from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 2/x from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "The integrand is positive."
+        "text": "2",
+        "rationale": "That is the function at x = 1, not the area."
       },
       {
         "id": "B",
-        "text": "The integral diverges.",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "ln 1 is 0, but ln x tends to −∞ as x approaches 0."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "The antiderivative is unbounded near 0."
+        "text": "4",
+        "rationale": "That is the value for 2/√x, whose exponent is less than 1."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "That is the value for 1/√x."
+        "text": "The integral diverges.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The antiderivative is unbounded as x approaches 0 from the right, so the integral diverges.",
+    "correct_choice": "D",
+    "explanation": "The exponent 1 is not less than 1. The antiderivative is unbounded as x approaches 0 from the right, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
@@ -275,37 +276,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = 5, and the integral of f from 0 to 1 is 5. What is the integral of x·f′(x) from 0 to 1?",
+    "prompt": "What is the value of the integral of x³ ln x from x = 1 to x = e?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
+        "text": "(3e⁴ + 1)/16",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "e⁴/4",
+        "rationale": "That is only uv. The integral of v du has to be subtracted."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Subtract the integral of f."
+        "text": "(5e⁴ − 1)/16",
+        "rationale": "The integral of v du is subtracted, not added."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "(3e⁴ − 1)/16",
+        "rationale": "At x = 1 the second part is −1/16, and it is subtracted: that gives a plus."
       }
     ],
     "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(5) − (5) = 0.",
+    "explanation": "Take u = ln x and dv = x³ dx. An antiderivative is (x⁴/4) ln x − x⁴/16. At e it is 3e⁴/16, and at 1 it is −1/16.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
+      "logarithm",
       "family:bi_parts"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "(3e⁴ + 1)/16"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q08",
@@ -319,37 +321,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 1)(x + 2)) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/((x + 1)(x + 2)) from x = 0 to x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "ln 2",
-        "rationale": "Subtract the second partial fraction's contribution."
-      },
-      {
-        "id": "B",
-        "text": "ln(3/4)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
-      },
-      {
-        "id": "C",
-        "text": "ln(4/3)",
+        "text": "ln(3/2)",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "ln 6",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
+      },
+      {
+        "id": "C",
         "text": "ln 3",
-        "rationale": "Evaluate both logarithms at both limits."
+        "rationale": "That is only the part with 1/(x + 1). Subtract the part with 1/(x + 2)."
+      },
+      {
+        "id": "D",
+        "text": "ln(2/3)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "1/((x + 1)(x + 2)) = 1/(x + 1) − 1/(x + 2). Integrating from 0 to 1 gives ln 2 − ln(3/2) = ln(4/3).",
+    "correct_choice": "A",
+    "explanation": "1/((x + 1)(x + 2)) = 1/(x + 1) − 1/(x + 2). An antiderivative is ln[(x + 1)/(x + 2)]. From 0 to 2 this gives ln(3/4) − ln(1/2) = ln(3/2).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln(4/3)"
+    "answer_verification": "ln(3/2)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q09",
@@ -363,37 +365,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x^(1/3) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/x² from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
-        "rationale": "Divide by the new exponent; do not multiply."
-      },
-      {
-        "id": "B",
-        "text": "3/2",
+        "text": "The integral diverges.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0",
+        "rationale": "The function is positive, so the value cannot be 0."
+      },
+      {
         "id": "C",
-        "text": "The integral diverges.",
-        "rationale": "For powers less than 1 the integral converges at 0."
+        "text": "1",
+        "rationale": "The antiderivative does not approach a finite value as x approaches 0."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Divide by the new exponent."
+        "text": "−1",
+        "rationale": "That puts in the two limits as if the function were defined at 0. The antiderivative has no finite value there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The antiderivative is x^(2/3)/(2/3), which is 0 at 0 and 3/2 at 1.",
+    "correct_choice": "A",
+    "explanation": "The exponent 2 is not less than 1. The antiderivative is unbounded as x approaches 0 from the right, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "3/2"
+    "answer_verification": "The integral diverges."
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q10",
@@ -407,37 +409,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = −3, and the integral of f from 0 to 1 is 3. What is the integral of x·f′(x) from 0 to 1?",
+    "prompt": "A function f has a continuous derivative, f(3) = 1, and the integral of f from 0 to 3 is 7. What is the integral of x·f′(x) from 0 to 3?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "The integral of f has to be subtracted."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "−6",
+        "rationale": "The first part is x·f(x) at x = 3, which is 3·1."
       },
       {
         "id": "C",
-        "text": "−2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "Subtract the integral of f."
+        "text": "10",
+        "rationale": "The integral of f is subtracted, not added."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(−3) − (3) = −6.",
+    "correct_choice": "C",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 3, minus the integral of f: 3·1 − 7 = −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "-4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q11",
@@ -451,37 +453,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 7)(x + 8)) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 2/((x + 2)(x + 4)) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "ln(9/7)",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "ln(3/2)",
+        "rationale": "That is only the part with 1/(x + 2). Subtract the part with 1/(x + 4)."
       },
       {
         "id": "B",
-        "text": "ln(64/63)",
-        "rationale": "Correct."
+        "text": "ln(5/6)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "C",
-        "text": "ln(63/64)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(15/8)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "D",
-        "text": "ln(8/7)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "ln(6/5)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "1/((x + 7)(x + 8)) = 1/(x + 7) − 1/(x + 8). Integrating from 0 to 1 gives ln(8/7) − ln(9/8) = ln(64/63).",
+    "correct_choice": "D",
+    "explanation": "2/((x + 2)(x + 4)) = 1/(x + 2) − 1/(x + 4). An antiderivative is ln[(x + 2)/(x + 4)]. From 0 to 1 this gives ln(3/5) − ln(1/2) = ln(6/5).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln(64/63)"
+    "answer_verification": "ln(6/5)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-q12",
@@ -495,36 +497,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x^(2/3) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/x^(3/4) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral diverges.",
-        "rationale": "For powers less than 1 the integral converges at 0."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Divide by the new exponent."
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 3/4 is less than 1, so the area is finite."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "Divide by the new exponent; do not multiply."
+        "text": "1/4",
+        "rationale": "Divide by the new exponent, 1/4. Do not multiply by it."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 1/4."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative is x^(1/3)/(1/3), which is 0 at 0 and 3 at 1.",
+    "correct_choice": "A",
+    "explanation": "An antiderivative is 4x^(1/4). At x = 0 it is 0, and at x = 1 it is 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "3"
+    "answer_verification": "4"
   }
 ]

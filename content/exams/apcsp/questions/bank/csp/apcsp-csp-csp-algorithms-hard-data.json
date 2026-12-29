@@ -11,66 +11,74 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?",
+    "prompt": "The pattern in the table goes on. How many steps does method Z need for 80 items?",
     "choices": [
       {
         "id": "A",
-        "text": "140 seconds",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "That is the row for 16 items; the steps grow with the items."
       },
       {
         "id": "B",
-        "text": "240 seconds",
-        "rationale": "Steps B, C and D can run at the same time."
+        "text": "240",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "113 seconds",
-        "rationale": "All of the steps after A must finish, so the longest one counts, not the average."
+        "text": "480",
+        "rationale": "Count the doublings again: that is one too many."
       },
       {
         "id": "D",
-        "text": "90 seconds",
-        "rationale": "The other steps must wait for Step A."
+        "text": "4,800",
+        "rationale": "20 times the items make only 20 times the steps here."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Step A takes 50 seconds. After it, the longest of the others, 90 seconds, sets the finish: 50 + 90 = 140.",
+    "correct_choice": "B",
+    "explanation": "Z needs 3 steps for each item: 3 × 80 = 240.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
       "computer_science",
-      "family:speedup"
+      "family:growth"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Time that each step of a program takes on one processor",
+        "caption": "Steps that four methods need for the same task",
         "headers": [
-          "Step",
-          "Seconds"
+          "Items",
+          "W",
+          "X",
+          "Y",
+          "Z"
         ],
         "rows": [
           [
-            "A",
-            "50"
+            "4",
+            "32",
+            "16",
+            "138",
+            "12"
           ],
           [
-            "B",
-            "90"
+            "8",
+            "128",
+            "256",
+            "138",
+            "24"
           ],
           [
-            "C",
-            "15"
-          ],
-          [
-            "D",
-            "85"
+            "16",
+            "512",
+            "65,536",
+            "138",
+            "48"
           ]
         ]
       }
     },
-    "answer_verification": "140 seconds"
+    "answer_verification": "240"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-hard-d0002",
@@ -84,66 +92,74 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?",
+    "prompt": "The pattern in the table goes on. How many steps does method X need for 40 items?",
     "choices": [
       {
         "id": "A",
-        "text": "65 seconds",
-        "rationale": "Step A has to run too."
+        "text": "12,288",
+        "rationale": "That is the pattern for 64 items."
       },
       {
         "id": "B",
-        "text": "90 seconds",
-        "rationale": "The other steps must wait for Step A."
-      },
-      {
-        "id": "C",
-        "text": "155 seconds",
+        "text": "4,800",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "9,600",
+        "rationale": "10 × 10 × 48 is half of that."
+      },
+      {
         "id": "D",
-        "text": "110 seconds",
-        "rationale": "The program ends when the last step ends, not the first."
+        "text": "6,400",
+        "rationale": "For 4 items the method needs 48 steps, 3 × 4 × 4."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Step A takes 90 seconds. After it, the longest of the others, 65 seconds, sets the finish: 90 + 65 = 155.",
+    "correct_choice": "B",
+    "explanation": "In X, twice the items make 4 times the steps, so the steps grow with the square of the items. 40 items are 10 times 4 items, and 10 × 10 × 48 = 4,800.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
       "computer_science",
-      "family:speedup"
+      "family:growth"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Time that each step of a program takes on one processor",
+        "caption": "Steps that four methods need for the same task",
         "headers": [
-          "Step",
-          "Seconds"
+          "Items",
+          "W",
+          "X",
+          "Y",
+          "Z"
         ],
         "rows": [
           [
-            "A",
-            "90"
+            "4",
+            "142",
+            "48",
+            "16",
+            "12"
           ],
           [
-            "B",
-            "55"
+            "8",
+            "142",
+            "192",
+            "256",
+            "24"
           ],
           [
-            "C",
-            "20"
-          ],
-          [
-            "D",
-            "65"
+            "16",
+            "142",
+            "768",
+            "65,536",
+            "48"
           ]
         ]
       }
     },
-    "answer_verification": "155 seconds"
+    "answer_verification": "4,800"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-hard-d0003",
@@ -157,66 +173,74 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?",
+    "prompt": "The pattern in the table goes on. How many steps does method X need for 80 items?",
     "choices": [
       {
         "id": "A",
-        "text": "75 seconds",
-        "rationale": "The other steps must wait for Step A."
+        "text": "960",
+        "rationale": "Count the doublings again: that is one too many."
       },
       {
         "id": "B",
-        "text": "55 seconds",
-        "rationale": "The program ends when the last step ends, not the first."
+        "text": "9,600",
+        "rationale": "20 times the items make only 20 times the steps here."
       },
       {
         "id": "C",
-        "text": "66 seconds",
-        "rationale": "All of the steps after A must finish, so the longest one counts, not the average."
+        "text": "480",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "85 seconds",
-        "rationale": "Correct."
+        "text": "4,800",
+        "rationale": "That is ten times too large: check the decimal point."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Step A takes 10 seconds. After it, the longest of the others, 75 seconds, sets the finish: 10 + 75 = 85.",
+    "correct_choice": "C",
+    "explanation": "X needs 6 steps for each item: 6 × 80 = 480.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
       "computer_science",
-      "family:speedup"
+      "family:growth"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Time that each step of a program takes on one processor",
+        "caption": "Steps that four methods need for the same task",
         "headers": [
-          "Step",
-          "Seconds"
+          "Items",
+          "W",
+          "X",
+          "Y",
+          "Z"
         ],
         "rows": [
           [
-            "A",
-            "10"
+            "4",
+            "167",
+            "24",
+            "48",
+            "16"
           ],
           [
-            "B",
-            "75"
+            "8",
+            "167",
+            "48",
+            "192",
+            "256"
           ],
           [
-            "C",
-            "50"
-          ],
-          [
-            "D",
-            "45"
+            "16",
+            "167",
+            "96",
+            "768",
+            "65,536"
           ]
         ]
       }
     },
-    "answer_verification": "85 seconds"
+    "answer_verification": "480"
   },
   {
     "question_id": "apcsp-csp-csp-algorithms-hard-d0004",
@@ -230,138 +254,73 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?",
+    "prompt": "The pattern in the table goes on. How many steps does method W need for 40 items?",
     "choices": [
       {
         "id": "A",
-        "text": "50 seconds",
-        "rationale": "Step A has to run too."
-      },
-      {
-        "id": "B",
-        "text": "110 seconds",
+        "text": "360",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "144",
+        "rationale": "That is the row for 16 items; the steps grow with the items."
+      },
+      {
         "id": "C",
-        "text": "190 seconds",
-        "rationale": "Steps B, C and D can run at the same time."
+        "text": "216",
+        "rationale": "The last two rows are not added; twice the items make twice the steps."
       },
       {
         "id": "D",
-        "text": "95 seconds",
-        "rationale": "The program ends when the last step ends, not the first."
+        "text": "168",
+        "rationale": "The steps do not go up by as much as the items do."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Step A takes 60 seconds. After it, the longest of the others, 50 seconds, sets the finish: 60 + 50 = 110.",
+    "correct_choice": "A",
+    "explanation": "W needs 9 steps for each item: 9 × 40 = 360.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
       "computer_science",
-      "family:speedup"
+      "family:growth"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Time that each step of a program takes on one processor",
+        "caption": "Steps that four methods need for the same task",
         "headers": [
-          "Step",
-          "Seconds"
+          "Items",
+          "W",
+          "X",
+          "Y",
+          "Z"
         ],
         "rows": [
           [
-            "A",
-            "60"
+            "4",
+            "36",
+            "16",
+            "89",
+            "16"
           ],
           [
-            "B",
-            "45"
+            "8",
+            "72",
+            "256",
+            "89",
+            "64"
           ],
           [
-            "C",
-            "50"
-          ],
-          [
-            "D",
-            "35"
+            "16",
+            "144",
+            "65,536",
+            "89",
+            "256"
           ]
         ]
       }
     },
-    "answer_verification": "110 seconds"
-  },
-  {
-    "question_id": "apcsp-csp-csp-algorithms-hard-d0005",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_algorithms",
-    "lesson_id": "apcsp-csp-csp-algorithms-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "reasoning",
-    "prompt": "Step A must finish before any other step can start. The other steps do not depend on one another, and there are enough processors to run them all at once. What is the least time the program can take?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "65 seconds",
-        "rationale": "Step A has to run too."
-      },
-      {
-        "id": "B",
-        "text": "100 seconds",
-        "rationale": "The program ends when the last step ends, not the first."
-      },
-      {
-        "id": "C",
-        "text": "210 seconds",
-        "rationale": "Steps B, C and D can run at the same time."
-      },
-      {
-        "id": "D",
-        "text": "150 seconds",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Step A takes 85 seconds. After it, the longest of the others, 65 seconds, sets the finish: 85 + 65 = 150.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "reasoning",
-      "computer_science",
-      "family:speedup"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Time that each step of a program takes on one processor",
-        "headers": [
-          "Step",
-          "Seconds"
-        ],
-        "rows": [
-          [
-            "A",
-            "85"
-          ],
-          [
-            "B",
-            "15"
-          ],
-          [
-            "C",
-            "65"
-          ],
-          [
-            "D",
-            "45"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "150 seconds"
+    "answer_verification": "360"
   }
 ]

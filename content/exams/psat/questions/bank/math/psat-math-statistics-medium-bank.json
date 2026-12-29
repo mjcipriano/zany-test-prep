@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 14, 18, 23, 28, 32, 35, 39 has mean 27. If the value 100 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "subskill": "spread",
+    "prompt": "Data set A: 36, 36, 39, 39, 40, 40\nData set B: 28, 32, 44, 44, 44, 53\nWhich statement about the standard deviations of the two data sets is true?",
     "choices": [
       {
         "id": "A",
-        "text": "12.5",
-        "rationale": "Compute the new mean, then subtract the old mean."
+        "text": "The standard deviation of data set A is greater because its values are larger.",
+        "rationale": "Standard deviation measures spread, not size."
       },
       {
         "id": "B",
-        "text": "9.12",
-        "rationale": "Correct."
+        "text": "The two data sets have the same standard deviation.",
+        "rationale": "The spreads clearly differ."
       },
       {
         "id": "C",
-        "text": "73",
-        "rationale": "The outlier's excess is shared among all 8 values."
+        "text": "The standard deviation of data set A is greater than that of data set B.",
+        "rationale": "Set A's values cluster tightly around 38; set B's are spread out."
       },
       {
         "id": "D",
-        "text": "36.12",
-        "rationale": "That is the new mean, not the increase."
+        "text": "The standard deviation of data set B is greater than that of data set A.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "New mean = (189 + 100)/8 = 289/8; increase = 289/8 − 27 = 73/8. ≈ 9.12.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
+    "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "standard-deviation",
+      "family:st_spread"
     ],
-    "answer_verification": "inc=73/8"
+    "answer_verification": "wide=B"
   },
   {
     "question_id": "psat-math-statistics-medium-b0002",
@@ -56,38 +56,72 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "Caleb's scores on the first 4 quizzes were 2, 29, 27, 10. What score does Caleb need on the fifth quiz for the mean of all 5 scores to be exactly 23?",
+    "prompt": "The table shows how many goals were scored in each of 25 games. What is the mean number of goals per game?",
     "answer": {
       "type": "numeric",
-      "value": 47,
+      "value": 2.16,
       "accepted": [
-        "47"
+        "2.16",
+        "54/25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 115,
-          "note": "That is the required total, not the last score."
+          "value": 2,
+          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
         },
         {
-          "value": 41,
-          "note": "Recompute: total needed minus total so far."
+          "value": 10.8,
+          "note": "Divide by the 25 games, not by the 5 rows."
         },
         {
-          "value": 23,
-          "note": "The missing score must balance the others; it isn't simply the target mean."
+          "value": 54,
+          "note": "This is the total number of goals. Divide by 25."
         }
       ]
     },
-    "explanation": "Required total = 23 × 5 = 115; 115 − 68 = 47.",
-    "estimated_time_seconds": 90,
+    "explanation": "Multiply each number of goals by its frequency and add: 0·8 + 1·2 + 2·1 + 3·6 + 4·8 = 54. Divide by 25: 54/25 = 2.16.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "statistics",
+      "data",
       "mean",
+      "table",
       "grid-in",
-      "family:ty_st_missing_value"
+      "family:ty_mean_table"
     ],
-    "answer_verification": "missing=47"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Goals per game",
+        "headers": [
+          "Goals scored",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "0",
+            "8"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=54/25"
   },
   {
     "question_id": "psat-math-statistics-medium-b0003",
@@ -99,33 +133,690 @@
     "lesson_id": "psat-math-statistics-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 21 readers. What is the median of the data?",
+    "question_type": "multiple_choice",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 80 bags of sand, the total was 4,160 pounds. The shipment holds 960 bags of sand in all. Based on the sample, about how many pounds is the whole shipment?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "That is the mode, not the median."
+        "text": "76,800",
+        "rationale": "Multiply the 960 by the mean, not by the size of the sample."
       },
       {
         "id": "B",
-        "text": "13/7",
-        "rationale": "That is the mean, not the median."
+        "text": "3,993,600",
+        "rationale": "The 4,160 pounds are the total of the sample, not the mean. Divide by 80 first."
       },
       {
         "id": "C",
-        "text": "1",
+        "text": "49,920",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "The median is the middle of the 21 responses, not the middle listed value."
+        "text": "332,800",
+        "rationale": "The total is 4,160 for 80 of them. The shipment holds 960, not 80 times 80."
       }
     ],
     "correct_choice": "C",
-    "explanation": "List the 21 responses in order using the frequencies; the middle value is 1.",
+    "explanation": "The mean is 4,160 ÷ 80 = 52 pounds, and 960 × 52 = 49,920.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "sample",
+      "family:ps_mean"
+    ],
+    "answer_verification": "49,920"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0004",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 80 bags of sand from a large shipment is 56 pounds per bag, with a margin of error of 0.2 pounds. Which of these is a plausible value for the mean of the whole shipment, in pounds?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "55.9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "55.5",
+        "rationale": "This is more than 0.2 away from 56."
+      },
+      {
+        "id": "C",
+        "text": "56.4",
+        "rationale": "This is more than 0.2 away from 56."
+      },
+      {
+        "id": "D",
+        "text": "56.6",
+        "rationale": "This is more than 0.2 away from 56."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The mean of the whole shipment is plausibly within 0.2 of 56: from 55.8 to 56.2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "margin-of-error",
+      "family:ps_margin"
+    ],
+    "answer_verification": "55.9"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0005",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "A data set consists of 10, 14, 26, 36, 39. If the value 74 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "74",
+        "rationale": "The mean is not the added value."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "That is the old mean."
+      },
+      {
+        "id": "C",
+        "text": "199/5",
+        "rationale": "The count increases to 6 as well."
+      },
+      {
+        "id": "D",
+        "text": "33.17",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "New total = 125 + 74 = 199; new count = 6; mean = 199/6 ≈ 33.17.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "statistics",
+      "mean",
+      "change",
+      "family:st_change_effect"
+    ],
+    "answer_verification": "val=199/6"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0006",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The dot plot shows the number of goals in each of 10 games. What is the mean of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "That is the value with the most dots."
+      },
+      {
+        "id": "B",
+        "text": "3.9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6.5",
+        "rationale": "Divide by the number of dots, 10, not by the number of different values."
+      },
+      {
+        "id": "D",
+        "text": "4.5",
+        "rationale": "That is the median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each dot is one value. They add up to 2·1 + 3·2 + 4·1 + 5·3 + 6·2 = 39, and 39 ÷ 10 = 3.9.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "statistics",
+      "dot-plot",
+      "mean",
+      "family:sg_dot_plot"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Goals",
+        "x_min": 0,
+        "x_max": 9,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dots": {
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              2
+            ]
+          ]
+        },
+        "alt": "1 dot at 0, 1 dot at 2, 2 dots at 3, 1 dot at 4, 3 dots at 5 and 2 dots at 6, stacked above a number line (a dot plot). Horizontal axis: Goals, 0 to 9."
+      }
+    },
+    "answer_verification": "val=39/10"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0007",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the median of the data set 10, 24, 20, 23, 32, 21?",
+    "answer": {
+      "type": "numeric",
+      "value": 22,
+      "accepted": [
+        "22"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Ordered: 10, 20, 21, 23, 24, 32; the median is the average of 21 and 23: 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "grid-in",
+      "family:st_gridin"
+    ],
+    "answer_verification": "val=22"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0008",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "The box plots show waiting times (minutes) for two groups, A and B. Which statement is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The median is greater for B, and the range is greater for A.",
+        "rationale": "The medians are 40 and 50. The ranges are 70 − 20 = 50 and 90 − 30 = 60."
+      },
+      {
+        "id": "B",
+        "text": "The median is greater for B, and the range is greater for B.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The median is greater for A, and the range is greater for A.",
+        "rationale": "The medians are 40 and 50. The ranges are 70 − 20 = 50 and 90 − 30 = 60."
+      },
+      {
+        "id": "D",
+        "text": "The median is greater for A, and the range is greater for B.",
+        "rationale": "The medians are 40 and 50. The ranges are 70 − 20 = 50 and 90 − 30 = 60."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The medians are 40 and 50. The ranges are 70 − 20 = 50 and 90 − 30 = 60. So the median is greater for B, and the range is greater for B.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "box-plot",
+      "compare",
+      "family:sg_box_plot"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Waiting times (minutes)",
+        "x_min": 0,
+        "x_max": 100,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "boxes": [
+          {
+            "label": "A",
+            "min": 20,
+            "q1": 34,
+            "median": 40,
+            "q3": 51,
+            "max": 70
+          },
+          {
+            "label": "B",
+            "min": 30,
+            "q1": 44,
+            "median": 50,
+            "q3": 70,
+            "max": 90
+          }
+        ],
+        "alt": "A: minimum 20, first quartile 34, median 40, third quartile 51, maximum 70. B: minimum 30, first quartile 44, median 50, third quartile 70, maximum 90. Box plots on one axis. Horizontal axis: Waiting times (minutes), 0 to 100."
+      }
+    },
+    "answer_verification": "The median is greater for B, and the range is greater for B."
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "The box plots show daily high temperatures (°F) for two groups, A and B. Which statement is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The median is greater for A, and the range is greater for B.",
+        "rationale": "The medians are 60 and 30. The ranges are 90 − 30 = 60 and 50 − 10 = 40."
+      },
+      {
+        "id": "B",
+        "text": "The median is greater for B, and the range is greater for B.",
+        "rationale": "The medians are 60 and 30. The ranges are 90 − 30 = 60 and 50 − 10 = 40."
+      },
+      {
+        "id": "C",
+        "text": "The median is greater for A, and the range is greater for A.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The median is greater for B, and the range is greater for A.",
+        "rationale": "The medians are 60 and 30. The ranges are 90 − 30 = 60 and 50 − 10 = 40."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The medians are 60 and 30. The ranges are 90 − 30 = 60 and 50 − 10 = 40. So the median is greater for A, and the range is greater for A.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "box-plot",
+      "compare",
+      "family:sg_box_plot"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Daily high temperatures (°F)",
+        "x_min": 0,
+        "x_max": 100,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "boxes": [
+          {
+            "label": "A",
+            "min": 30,
+            "q1": 42,
+            "median": 60,
+            "q3": 73,
+            "max": 90
+          },
+          {
+            "label": "B",
+            "min": 10,
+            "q1": 24,
+            "median": 30,
+            "q3": 44,
+            "max": 50
+          }
+        ],
+        "alt": "A: minimum 30, first quartile 42, median 60, third quartile 73, maximum 90. B: minimum 10, first quartile 24, median 30, third quartile 44, maximum 50. Box plots on one axis. Horizontal axis: Daily high temperatures (°F), 0 to 100."
+      }
+    },
+    "answer_verification": "The median is greater for A, and the range is greater for A."
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sample_estimates",
+    "prompt": "In a random sample of 150 of the 3,750 students at a school, 17 ride the bus, 35 come by car, and the rest walk or cycle. Based on the sample, how many of all the students would be expected to walk or cycle?",
+    "answer": {
+      "type": "numeric",
+      "value": 2450,
+      "accepted": [
+        "2450"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 98,
+          "note": "This is the count in the sample. Scale it up to the population."
+        },
+        {
+          "value": 425,
+          "note": "This is the estimate for those who ride the bus."
+        },
+        {
+          "value": 875,
+          "note": "This is the estimate for those who come by car."
+        },
+        {
+          "value": 1300,
+          "note": "This is the estimate for the first two groups together."
+        }
+      ]
+    },
+    "explanation": "In the sample, 150 − 17 − 35 = 98 walk or cycle. The population is 25 times as large as the sample, so 98 × 25 = 2,450.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "statistics",
+      "sample",
+      "family:ps_gridin"
+    ]
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "spread",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 16 responses, Group B: 12). Which statement about the means and standard deviations is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The two groups have the same mean and the same standard deviation.",
+        "rationale": "At least the spreads differ: one group clusters, the other does not."
+      },
+      {
+        "id": "B",
+        "text": "The mean of Group A is less than the mean of Group B, and Group B has the larger standard deviation.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The mean of Group A is greater than the mean of Group B, and Group B has the larger standard deviation.",
+        "rationale": "Mean A ≈ 2.88, and mean B = 3.25."
+      },
+      {
+        "id": "D",
+        "text": "The mean of Group A is less than the mean of Group B, and Group A has the larger standard deviation.",
+        "rationale": "Group A's data clusters near the center, so its standard deviation is smaller."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Mean A ≈ 2.88, and mean B = 3.25. Group B has many responses far from its mean, so its standard deviation is larger.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "table",
+      "standard-deviation",
+      "family:st_compare_tables"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Number of responses by value",
+        "headers": [
+          "Value",
+          "Group A",
+          "Group B"
+        ],
+        "rows": [
+          [
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "4",
+            "1"
+          ],
+          [
+            "3",
+            "8",
+            "0"
+          ],
+          [
+            "4",
+            "2",
+            "2"
+          ],
+          [
+            "5",
+            "1",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "margin_of_error",
+    "prompt": "The mean of a random sample of 100 boxes of tiles from a large shipment is 36.6 pounds per box, with a margin of error of 0.9 pounds. Which of these is a plausible value for the mean of the whole shipment, in pounds?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "34.7",
+        "rationale": "This is more than 0.9 away from 36.6."
+      },
+      {
+        "id": "B",
+        "text": "36.3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "34.9",
+        "rationale": "This is more than 0.9 away from 36.6."
+      },
+      {
+        "id": "D",
+        "text": "35.5",
+        "rationale": "This is more than 0.9 away from 36.6."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The mean of the whole shipment is plausibly within 0.9 of 36.6: from 35.7 to 37.5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "margin-of-error",
+      "family:ps_margin"
+    ],
+    "answer_verification": "36.3"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 11, 16, 18, 26, 32, 34, 45 has mean 26. If the value 92 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "66",
+        "rationale": "That is how far 92 lies above the old mean. The 8 values share it."
+      },
+      {
+        "id": "B",
+        "text": "8.25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "11.5",
+        "rationale": "This divides 92 by 8 but leaves out the change in the count of the other values."
+      },
+      {
+        "id": "D",
+        "text": "34.25",
+        "rationale": "That is the new mean, not the increase."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "New mean = (182 + 92)/8 = 137/4; increase = 137/4 − 26 = 33/4 ≈ 8.25.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "inc=33/4"
+  },
+  {
+    "question_id": "psat-math-statistics-medium-b0014",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "psat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 22 readers. What is the median of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "That is the position of the middle, not its value."
+      },
+      {
+        "id": "B",
+        "text": "5/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "The median is the middle of the 22 responses, not the middle listed value."
+      },
+      {
+        "id": "D",
+        "text": "63/22",
+        "rationale": "That is the mean, not the median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Of 22 values in order, the median is halfway between the 11th and the 12th. Adding up the frequencies row by row gives 7, 11, 14, 15, 22, so those values are 2 and 3, and the median is 5/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -142,592 +833,29 @@
         ],
         "rows": [
           [
-            "0",
-            "4"
-          ],
-          [
             "1",
             "7"
           ],
           [
             "2",
-            "3"
-          ],
-          [
-            "3",
-            "2"
-          ],
-          [
-            "4",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0004",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of employees of a hospital system, 66% prefer the new logo. The margin of error for the estimate is 5 percentage points. Which conclusion is best supported?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exactly 66% of all the hospital system's employees prefer the new logo.",
-        "rationale": "A sample estimate is not exact."
-      },
-      {
-        "id": "B",
-        "text": "At least 71% of all the hospital system's employees prefer the new logo.",
-        "rationale": "The plausible values run from below the estimate to above it."
-      },
-      {
-        "id": "C",
-        "text": "The survey proves that most people everywhere prefer the new logo.",
-        "rationale": "The sample represents only the population it was drawn from."
-      },
-      {
-        "id": "D",
-        "text": "It is unlikely that 78% of all the hospital system's employees prefer the new logo.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Plausible values lie between 61% and 71%; 78% falls outside that range.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "margin-of-error",
-      "family:si_margin"
-    ],
-    "answer_verification": "It is unlikely that 78% of all the hospital system's employees prefer the new logo."
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0005",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "In a random sample of employees of a hospital system, 74% read at least one book a month. The margin of error for the estimate is 4 percentage points. Which conclusion is best supported?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The survey proves that most people everywhere read at least one book a month.",
-        "rationale": "The sample represents only the population it was drawn from."
-      },
-      {
-        "id": "B",
-        "text": "Exactly 74% of all the hospital system's employees read at least one book a month.",
-        "rationale": "A sample estimate is not exact."
-      },
-      {
-        "id": "C",
-        "text": "At least 78% of all the hospital system's employees read at least one book a month.",
-        "rationale": "The plausible values run from below the estimate to above it."
-      },
-      {
-        "id": "D",
-        "text": "It is unlikely that 83% of all the hospital system's employees read at least one book a month.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Plausible values lie between 70% and 78%; 83% falls outside that range.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inference",
-      "margin-of-error",
-      "family:si_margin"
-    ],
-    "answer_verification": "It is unlikely that 83% of all the hospital system's employees read at least one book a month."
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 25 crates of oranges, the total was 300 kilograms. The shipment holds 375 in all. Based on the sample, about how many kilograms is the whole shipment?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2,250",
-        "rationale": "Check the mean: the total of the sample divided by its size."
-      },
-      {
-        "id": "B",
-        "text": "4,500",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7,500",
-        "rationale": "Divide by the size of the sample first, to find the mean of one."
-      },
-      {
-        "id": "D",
-        "text": "675",
-        "rationale": "Scale the sample up; do not add."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The mean is 300 ÷ 25 = 12 kilograms, and 375 × 12 = 4,500.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "sample",
-      "family:ps_mean"
-    ],
-    "answer_verification": "4,500"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0007",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The table shows the results of a survey of 25 readers. What is the mean number of books per reader?",
-    "answer": {
-      "type": "numeric",
-      "value": 2.72,
-      "accepted": [
-        "2.72",
-        "68/25"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 3,
-          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
-        },
-        {
-          "value": 13.6,
-          "note": "Divide by the 25 readers, not by the 5 rows."
-        },
-        {
-          "value": 68,
-          "note": "This is the total number of books. Divide by 25."
-        }
-      ]
-    },
-    "explanation": "Multiply each number of books by its frequency and add: 1·8 + 2·6 + 3·1 + 4·5 + 5·5 = 68. Divide by 25: 68/25 = 2.72.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "mean",
-      "table",
-      "grid-in",
-      "family:ty_mean_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "Books read",
-          "Frequency"
-        ],
-        "rows": [
-          [
-            "1",
-            "8"
-          ],
-          [
-            "2",
-            "6"
-          ],
-          [
-            "3",
-            "1"
-          ],
-          [
-            "4",
-            "5"
-          ],
-          [
-            "5",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=68/25"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 25, 31, 34, 35, 40. If the value 47 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "47",
-        "rationale": "The mean is not the added value."
-      },
-      {
-        "id": "B",
-        "text": "35.33",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "33",
-        "rationale": "That is the old mean."
-      },
-      {
-        "id": "D",
-        "text": "212/5",
-        "rationale": "The count increases to 6 as well."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "New total = 165 + 47 = 212; new count = 6; mean = 106/3. ≈ 35.33.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=106/3"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 16, 17, 22, 28, 37 has mean 24. If the value 85 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10.17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "34.17",
-        "rationale": "That is the new mean, not the increase."
-      },
-      {
-        "id": "C",
-        "text": "61",
-        "rationale": "The outlier's excess is shared among all 6 values."
-      },
-      {
-        "id": "D",
-        "text": "14.17",
-        "rationale": "Compute the new mean, then subtract the old mean."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "New mean = (120 + 85)/6 = 205/6; increase = 205/6 − 24 = 61/6. ≈ 10.17.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "inc=61/6"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "Mila's scores on the first 4 quizzes were 8, 23, 35, 15. What score does Mila need on the fifth quiz for the mean of all 5 scores to be exactly 25?",
-    "answer": {
-      "type": "numeric",
-      "value": 44,
-      "accepted": [
-        "44"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 39.25,
-          "note": "Recompute: total needed minus total so far."
-        },
-        {
-          "value": 25,
-          "note": "The missing score must balance the others; it isn't simply the target mean."
-        },
-        {
-          "value": 125,
-          "note": "That is the required total, not the last score."
-        }
-      ]
-    },
-    "explanation": "Required total = 25 × 5 = 125; 125 − 81 = 44.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "grid-in",
-      "family:ty_st_missing_value"
-    ],
-    "answer_verification": "missing=44"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 16, 21, 33, 36, 39. If the value 77 is added to the set, what is the mean of the new data set?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "29",
-        "rationale": "That is the old mean."
-      },
-      {
-        "id": "B",
-        "text": "77",
-        "rationale": "The mean is not the added value."
-      },
-      {
-        "id": "C",
-        "text": "222/5",
-        "rationale": "The count increases to 6 as well."
-      },
-      {
-        "id": "D",
-        "text": "37",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "New total = 145 + 77 = 222; new count = 6; mean = 37.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=37"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 24 children. What is the median of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "43/24",
-        "rationale": "That is the mean, not the median."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That is the mode, not the median."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "That is the position of the middle, not its value."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "List the 24 responses in order using the frequencies; the middle two values average to 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Siblings",
-          "Number of children"
-        ],
-        "rows": [
-          [
-            "0",
-            "6"
-          ],
-          [
-            "1",
             "4"
           ],
           [
-            "2",
-            "8"
-          ],
-          [
             "3",
-            "1"
+            "3"
           ],
           [
             "4",
-            "5"
+            "1"
+          ],
+          [
+            "5",
+            "7"
           ]
         ]
       }
     },
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "margin_of_error",
-    "prompt": "The mean of a random sample of 100 crates of oranges from a large shipment is 13.3 kilograms per crate, with a margin of error of 0.6 kilograms. Which of these is a plausible value for the mean of the whole shipment, in kilograms?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11.5",
-        "rationale": "That is more than 0.6 away from 13.3."
-      },
-      {
-        "id": "B",
-        "text": "11.9",
-        "rationale": "That is more than 0.6 away from 13.3."
-      },
-      {
-        "id": "C",
-        "text": "13.6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "11.6",
-        "rationale": "That is more than 0.6 away from 13.3."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The mean of the whole shipment is plausibly within 0.6 of 13.3: from 12.7 to 13.9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "margin-of-error",
-      "family:ps_margin"
-    ],
-    "answer_verification": "13.6"
-  },
-  {
-    "question_id": "psat-math-statistics-medium-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "psat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 17, 22, 24, 26, 32, 33, 42 has mean 28. If the value 99 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12.38",
-        "rationale": "Compute the new mean, then subtract the old mean."
-      },
-      {
-        "id": "B",
-        "text": "36.88",
-        "rationale": "That is the new mean, not the increase."
-      },
-      {
-        "id": "C",
-        "text": "71",
-        "rationale": "The outlier's excess is shared among all 8 values."
-      },
-      {
-        "id": "D",
-        "text": "8.88",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "New mean = (196 + 99)/8 = 295/8; increase = 295/8 − 28 = 71/8. ≈ 8.88.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "inc=71/8"
+    "answer_verification": "val=5/2"
   },
   {
     "question_id": "psat-math-statistics-medium-b0015",
@@ -740,23 +868,73 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 150 of the 3,750 households of a town, 33 have a dog, 46 have a cat but no dog, and the rest have neither. Based on the sample, about how many of all the households have neither?",
+    "subskill": "mean_median_mode",
+    "prompt": "The table shows how many siblings each of 20 students has. What is the mean number of siblings per student?",
     "answer": {
       "type": "numeric",
-      "value": 1775,
+      "value": 1.95,
       "accepted": [
-        "1775"
+        "1.95",
+        "39/20"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
+        },
+        {
+          "value": 7.8,
+          "note": "Divide by the 20 students, not by the 5 rows."
+        },
+        {
+          "value": 39,
+          "note": "This is the total number of siblings. Divide by 20."
+        }
+      ]
     },
-    "explanation": "In the sample, 150 − 33 − 46 = 71 have neither. The population is 25 times the sample, so about 71 × 25 = 1,775.",
-    "estimated_time_seconds": 75,
+    "explanation": "Multiply each number of siblings by its frequency and add: 0·5 + 1·4 + 2·2 + 3·5 + 4·4 = 39. Divide by 20: 39/20 = 1.95.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "statistics",
-      "sample",
-      "family:ps_gridin"
-    ]
+      "data",
+      "mean",
+      "table",
+      "grid-in",
+      "family:ty_mean_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Siblings per student",
+        "headers": [
+          "Number of siblings",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "0",
+            "5"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "5"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=39/20"
   },
   {
     "question_id": "psat-math-statistics-medium-b0016",
@@ -769,39 +947,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "Data set A: 9, 9, 14, 18, 18, 39\nData set B: 22, 23, 24, 24, 25, 25\nWhich statement about the standard deviations of the two data sets is true?",
+    "subskill": "margin_of_error",
+    "prompt": "In a random sample of students at a large university, 31% work part time. The margin of error for the estimate is 6 percentage points. Which conclusion is best supported?",
     "choices": [
       {
         "id": "A",
-        "text": "The standard deviation of data set B is greater because its values are larger.",
-        "rationale": "Standard deviation measures spread, not size."
+        "text": "It is certain that 31% of all the university's students work part time.",
+        "rationale": "The percentage in a sample is an estimate. The true value can differ from it."
       },
       {
         "id": "B",
-        "text": "The standard deviation of data set B is greater than that of data set A.",
-        "rationale": "Set B's values cluster tightly around 24; set A's are spread out."
+        "text": "It is likely that fewer than 24% of all the university's students work part time.",
+        "rationale": "The plausible values run from 25% to 37%, so this is unlikely."
       },
       {
         "id": "C",
-        "text": "The standard deviation of data set A is greater than that of data set B.",
-        "rationale": "Correct."
+        "text": "It is unlikely that 35% of all the university's students work part time.",
+        "rationale": "35% is between 25% and 37%, so it is a plausible value."
       },
       {
         "id": "D",
-        "text": "The two data sets have the same standard deviation.",
-        "rationale": "The spreads clearly differ."
+        "text": "It is unlikely that 20% of all the university's students work part time.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set A's values are far from the center; set B's are within 2 of it. Larger spread means larger standard deviation.",
+    "correct_choice": "D",
+    "explanation": "Plausible values lie between 25% and 37%, and 20% is outside that range.",
     "estimated_time_seconds": 80,
     "tags": [
-      "statistics",
-      "standard-deviation",
-      "family:st_spread"
+      "inference",
+      "margin-of-error",
+      "family:si_margin"
     ],
-    "answer_verification": "wide=A"
+    "answer_verification": "It is unlikely that 20% of all the university's students work part time."
   },
   {
     "question_id": "psat-math-statistics-medium-b0017",
@@ -814,39 +992,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 90 of the 1,350 subscribers of a theater, 39 prefer comedies, 32 prefer musicals, and the rest prefer dramas. Based on the sample, about how many of all the subscribers prefer dramas?",
+    "subskill": "mean_median_mode",
+    "prompt": "Omar's scores on the first 5 quizzes were 18, 5, 3, 2, 18. What score does Omar need on the sixth quiz for the mean of all 6 scores to be exactly 17?",
     "choices": [
       {
         "id": "A",
-        "text": "19",
-        "rationale": "That is the count in the sample; scale it up to the population."
+        "text": "39",
+        "rationale": "The total must cover 6 scores, 17 × 6, not 5."
       },
       {
         "id": "B",
-        "text": "585",
-        "rationale": "That is the estimate for those who prefer comedies."
+        "text": "102",
+        "rationale": "That is the required total, not the last score."
       },
       {
         "id": "C",
-        "text": "285",
+        "text": "56",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "185",
-        "rationale": "Close, but not what the numbers give: work the last step again."
+        "text": "17",
+        "rationale": "The missing score must balance the others; it isn't simply the target mean."
       }
     ],
     "correct_choice": "C",
-    "explanation": "In the sample, 90 − 39 − 32 = 19 prefer dramas. The population is 15 times the sample, so about 19 × 15 = 285.",
-    "estimated_time_seconds": 80,
+    "explanation": "Required total = 17 × 6 = 102; 102 − 46 = 56.",
+    "estimated_time_seconds": 90,
     "tags": [
       "statistics",
-      "sample",
-      "family:ps_count"
+      "mean",
+      "family:st_missing_value"
     ],
-    "answer_verification": "285"
+    "answer_verification": "missing=56"
   },
   {
     "question_id": "psat-math-statistics-medium-b0018",
@@ -859,22 +1037,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "sample_estimates",
-    "prompt": "In a random sample of 150 of the 3,000 households of a town, 54 have a dog, 36 have a cat but no dog, and the rest have neither. Based on the sample, about how many of all the households have neither?",
+    "subskill": "mean_median_mode",
+    "prompt": "The table shows how many siblings each of 20 students has. What is the mean number of siblings per student?",
     "answer": {
       "type": "numeric",
-      "value": 1200,
+      "value": 2.9,
       "accepted": [
-        "1200"
+        "2.9",
+        "29/10"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
+        },
+        {
+          "value": 11.6,
+          "note": "Divide by the 20 students, not by the 5 rows."
+        },
+        {
+          "value": 58,
+          "note": "This is the total number of siblings. Divide by 20."
+        }
+      ]
     },
-    "explanation": "In the sample, 150 − 54 − 36 = 60 have neither. The population is 20 times the sample, so about 60 × 20 = 1,200.",
-    "estimated_time_seconds": 75,
+    "explanation": "Multiply each number of siblings by its frequency and add: 0·1 + 1·2 + 2·3 + 3·6 + 4·8 = 58. Divide by 20: 58/20 = 2.9.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "statistics",
-      "sample",
-      "family:ps_gridin"
-    ]
+      "data",
+      "mean",
+      "table",
+      "grid-in",
+      "family:ty_mean_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Siblings per student",
+        "headers": [
+          "Number of siblings",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "6"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=29/10"
   }
 ]

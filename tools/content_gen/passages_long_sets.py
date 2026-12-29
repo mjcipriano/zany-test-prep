@@ -27,7 +27,7 @@ LONG_PASSAGES = [
             "Okafor Cycle Repair from OPEN to CLOSED for the final time. Then, because he could "
             "not help himself, he turned it back. “Someone might have a flat,” he said, as though "
             "the whole town had spent forty-one years waiting for this particular afternoon to "
-            "need him. I was fifteen, and I had come to help him pack, which mostly meant "
+            "need him. I was fifteen, his oldest granddaughter, and I had come to help him pack, which mostly meant "
             "wrapping wrenches in newspaper while he told me where each one had come from.",
 
             "The shop was narrower than our kitchen at home and smelled of rubber and oil and "
@@ -94,18 +94,19 @@ LONG_PASSAGES = [
               "Correct. The ledger's circles lead the narrator to see why her grandfather let struggling customers take their bikes home.",
               "He shows no regret; he says he would rather customers came back than pay."],
              "The passage moves from packing up, to the ledger's unpaid entries, to the narrator understanding her grandfather's choice."),
-            ("detail",
-             "According to the passage, the narrator found the ledger:",
-             ["inside the box marked KEEP",
-              "wedged behind the register's drawer",
-              "in the coffee can of peppermints",
-              "under the calendar on the back wall"],
-             1,
-             ["The grandfather puts the ledger on the KEEP box later; that is not where it was found.",
-              "Correct. Paragraph 3 says it was wedged behind the drawer of the register.",
-              "The coffee can holds peppermints, not the ledger.",
-              "The calendar hangs above the workbench; the ledger was not there."],
-             "Paragraph 3: “It was wedged behind the drawer of the register.”"),
+            ("narrator",
+             "The passage is told from the point of view of a narrator who:",
+             ["took part in the events as a teenager and tells only what she saw, heard, and felt",
+              "worked beside the grandfather for most of the years that the shop was open",
+              "knows the private thoughts of every character, the woman with the bicycle included",
+              "heard the story from the grandfather years after the shop had closed"],
+             0,
+             ["Correct. “I was fifteen,” she says, and she has to ask her grandfather what the circles mean.",
+              "The shop was open for forty-one years, and the narrator is fifteen; she spent her summers there.",
+              "She learns what her grandfather thinks only from what he says and does.",
+              "She is in the shop on the last day, wrapping wrenches and finding the ledger."],
+             "The narrator is inside the story: she uses “I,” and she knows other people's minds only by "
+             "asking and watching."),
             ("detail",
              "According to the grandfather, the nurse he mentions in paragraph 5 rode a bicycle because:",
              ["she could not afford to keep a car of her own",
@@ -278,18 +279,19 @@ LONG_PASSAGES = [
               "The tide charts are part of Teo's scenery, not his mother's activity.",
               "Hollis does not say she sat with him in the engine room."],
              "Paragraph 3: “Your mother used to ride out with her algebra homework.”"),
-            ("detail",
-             "Which of the following changes to the island does Hollis NOT mention?",
-             ["The harbor has been dredged twice.",
-              "The bakery has come under new owners.",
-              "The church steeple has been rebuilt.",
-              "A postal worker has finally retired."],
-             2,
-             ["Hollis does mention this change, so it cannot be the answer.",
-              "Hollis does mention this change, so it cannot be the answer.",
-              "Correct. The steeple appears only as part of Teo's familiar scenery; Hollis never says it changed.",
-              "Hollis does mention this change (Mrs. Petrakis), so it cannot be the answer."],
-             "Hollis lists the harbor, the bakery and Mrs. Petrakis; the steeple is never described as changed."),
+            ("narrator",
+             "The passage is told from the point of view of a narrator who:",
+             ["is Teo himself, remembering the crossing as an older man",
+              "is outside the story and reports the thoughts of Teo but not of Hollis",
+              "is Hollis, guessing at what is on his passenger's mind",
+              "is outside the story and reports the private thoughts of both men"],
+             1,
+             ["The narrator calls him “Teo” and “he,” never “I.”",
+              "Correct. We are told what Teo had imagined and what he felt; Hollis is shown only from "
+              "outside, by his words and movements.",
+              "Hollis is described in the third person, and at first only as “a man in oil-stained coveralls.”",
+              "Hollis's thoughts are never given; the reader has only what he says aloud."],
+             "Ask whose mind the reader can see into. Here it is Teo's alone."),
             ("inference",
              "It can reasonably be inferred from paragraph 5 that the answer Teo had been giving all year was:",
              ["a deliberate lie meant to hide the fact that he was failing his classes",
@@ -442,18 +444,20 @@ LONG_PASSAGES = [
               "The landlord's office comes later.",
               "Conferences come later."],
              "“It began, as far as I can reconstruct, at the counter of a pharmacy when I was seven.”"),
-            ("detail",
-             "According to the father's account in paragraph 5, during his visit to the electric company he and the clerk:",
-             ["were helped by a second clerk who spoke his first language",
-              "had to start the conversation over twice before finishing",
-              "agreed to wait until the narrator could join them by phone",
-              "decided to leave the bill as it was and settle it later"],
-             1,
-             ["No second clerk or shared language is mentioned.",
-              "Correct. He says, “It was slow. Twice we had to start again.”",
-              "The phone call the narrator expected “never arrived.”",
-              "He came home with “a new figure written beside the old one,” so the bill was changed."],
-             "The father reports a slow conversation that had to restart twice."),
+            ("sequence",
+             "Which of the following did the narrator come to understand last?",
+             ["That adults often leave the most important thing until the end",
+              "That the person who carries the words has a small power over them",
+              "That her help had kept other people from speaking to her father directly",
+              "That a softened translation could spare her father and a stranger some friction"],
+             2,
+             ["She learned this as a child, in the banks and offices of paragraph 2.",
+              "She learned this too in the years described in paragraph 2.",
+              "Correct. It took her “many years, and in the end a single afternoon,” when she was nineteen, "
+              "to see what the cushion had cost.",
+              "This is what she believed while she was still translating, in paragraph 3."],
+             "The first six paragraphs follow her from seven to nineteen; the bridge that was also a wall "
+             "comes at the end of them."),
             ("inference",
              "In paragraph 3, the narrator's comparison of her softened translations to “the kind of lies that hold a roof up” suggests that she viewed them as:",
              ["careless mistakes caused by her limited childhood vocabulary",
@@ -550,8 +554,7 @@ LONG_PASSAGES = [
 
             "Some designers began to wonder whether the paths might be useful rather than merely "
             "annoying. If thousands of people independently chose the same shortcut, perhaps "
-            "they were collectively solving a problem the designers had missed. A few "
-            "universities have taken this idea to its logical conclusion. Rather than paving "
+            "they were collectively solving a problem the designers had missed. A few universities are said to have taken this idea to its logical conclusion. Rather than paving "
             "walkways when a new building opens, they plant the surrounding area with grass and "
             "wait. Over a season or two, students wear their own routes into the lawn. Only then "
             "do the planners pour concrete, following the lines the walkers have drawn. The "
@@ -613,30 +616,36 @@ LONG_PASSAGES = [
               "Correct. Paragraph 3: they plant grass, wait, then pour concrete along the worn lines.",
               "They wait before paving anything, rather than paving everything."],
              "Paragraph 3 describes planting grass and paving the worn routes later."),
-            ("detail",
-             "The passage states that rangers in national parks keep visitors on marked trails because shortcuts:",
-             ["make it harder for rangers to count foot traffic",
-              "can erode hillsides and damage slow-growing plants",
-              "cause visitors to become lost on unmarked routes",
-              "cost far more to maintain than the paved walkways do"],
+            ("paragraph_point",
+             "The main point of paragraph 5 is that desire paths:",
+             ["save walkers only a few seconds on most dry afternoons",
+              "are usually started by one careless person",
+              "ought to be replaced with ramps for wheelchairs and strollers",
+              "can mislead planners about which routes are good ones"],
+             3,
+             ["The few seconds saved are a detail in the example of the muddy shortcut.",
+              "The paragraph says that some paths begin with one person cutting a corner; it does not say "
+              "that most do or call the person careless.",
+              "Wheelchairs and strollers show that a route may not suit everyone; nothing is said of ramps.",
+              "Correct. Mud, steep ground, and habit are three reasons why a worn path may be a poor guide."],
+             "The first sentence states the point, “desire paths are not always a reliable guide,” and the "
+             "rest of the paragraph supports it."),
+            ("reasoning",
+             "Which of the following findings, if true, would most strengthen the claim in paragraph 4 that "
+             "the approach “produces paths that people will actually use”?",
+             ["Walkways laid over worn routes cost one campus about as much as its older walkways had.",
+              "On one campus, walkways laid over worn routes carried far more people than the older ones "
+              "nearby.",
+              "On one campus, few students could say who had chosen where the walkways would go.",
+              "The grass beside one campus's new walkways had to be replanted because walkers had worn it away."],
              1,
-             ["Counting foot traffic is mentioned for planners, not rangers.",
-              "Correct. Paragraph 6 says shortcuts can erode hillsides and damage plants that take decades to recover.",
-              "Getting lost is never mentioned.",
-              "Maintenance costs in parks are never discussed."],
-             "Paragraph 6 gives erosion and plant damage as the reason."),
-            ("inference",
-             "Based on paragraph 2, the author would most likely agree that earlier efforts to stop desire paths failed mainly because:",
-             ["groundskeepers did not post enough signs to inform passing pedestrians",
-              "pedestrians in the past were more careless than they are today",
-              "the paved routes did not match where people actually needed to go",
-              "hedges were too expensive for most parks and campuses to plant"],
-             2,
-             ["The author says signs can simply be ignored; more of them would not fix the design.",
-              "The author states “The trouble was not that people were careless.”",
-              "Correct. The paths were laid out to look orderly on a drawing, not to match real routes.",
-              "Cost is not given as the reason hedges failed; people wore gaps in them."],
-             "The author locates the problem in the design, not the people."),
+             ["This is about cost, not about whether people use the paths.",
+              "Correct. More people on the new walkways than on the old ones is direct evidence that people "
+              "use them.",
+              "Knowing who planned a path has nothing to do with walking on it.",
+              "Worn grass beside the walkways would mean that people were not keeping to them, which "
+              "weakens the claim."],
+             "To strengthen a claim about use, look for evidence of use."),
             ("inference",
              "The author suggests that a desire path formed because “one person cut a corner and others followed” is one that:",
              ["may reflect people's habit of following a trail more than a real need",
@@ -714,7 +723,7 @@ LONG_PASSAGES = [
             "did not build anything, are asked to price the same objects. Again and again, "
             "builders place a higher value on their own work than non-builders do. In some "
             "versions of the study, builders priced their own lopsided creations at nearly the "
-            "same level as versions made by skilled hobbyists. The effect appears even when the "
+            "same level as versions made by experts. The effect appears even when the "
             "builders' results are noticeably clumsy.",
 
             "Why should labor make an object seem more valuable? One explanation draws on an "
@@ -783,18 +792,20 @@ LONG_PASSAGES = [
               "Builders priced their own work near the experts' versions; no preference for experts is described.",
               "The effect appears “even when the builders' results are noticeably clumsy.”"],
              "Paragraph 2 reports that builders consistently valued their own creations more."),
-            ("detail",
-             "According to paragraph 4, participants who built an object and then took it apart:",
-             ["valued it even more than people who had kept theirs whole",
-              "asked to build a second, sturdier version of the object",
-              "valued it no more highly than people who never touched it",
-              "lost interest in the experiment and left before it ended"],
-             2,
-             ["The passage says the opposite: their valuation did not rise.",
-              "No second version is mentioned.",
-              "Correct. They valued it “no more highly than people who had never touched it.”",
-              "Nothing says anyone left the experiment."],
-             "Paragraph 4 uses this result to support the competence explanation."),
+            ("reasoning",
+             "Which of the following findings, if true, would most weaken the explanation given in paragraph 4?",
+             ["People valued a half-finished object as highly as one that they had completed.",
+              "People valued an object that they had completed more than one that they had bought.",
+              "People who finished quickly set about the same price as people who finished slowly.",
+              "People who had taken an object apart showed little interest in keeping the pieces."],
+             0,
+             ["Correct. The paragraph says that the effect “seems to depend on actually finishing.” If "
+              "unfinished work were prized as highly, that support would be gone.",
+              "This is the effect itself, which the explanation accounts for.",
+              "The explanation is about finishing, not about speed.",
+              "This agrees with the paragraph: once the object is gone, so is its value."],
+             "Find what the explanation rests on, which is completing the task, and then the finding that "
+             "takes it away."),
             ("inference",
              "The author's comment on the cake mix story in paragraph 5 suggests that the author:",
              ["considers the story plausible but doubts that it is as tidy as often told",
@@ -807,18 +818,20 @@ LONG_PASSAGES = [
               "The author attributes the story to historians and does not call it invented.",
               "The difficulty of baking is not discussed."],
              "The author repeats the story with a clear caution about the evidence."),
-            ("inference",
-             "Based on paragraph 6, the author would most likely say that a manager who keeps funding a failing project of her own design is:",
-             ["showing admirable loyalty to the employees on her team",
-              "letting her investment of effort distort her judgment",
-              "following the most reliable evidence that is available",
-              "unaware of how much money the project has already cost"],
-             1,
-             ["Loyalty to employees is not discussed.",
-              "Correct. The author says such managers overvalue their own projects because of the effort spent.",
-              "She continues “long after the evidence suggests” stopping, so she is not following it.",
-              "The problem described is biased judgment, not missing information."],
-             "Paragraph 6: judgments about our own work “are not entirely about the work itself.”"),
+            ("summary",
+             "Which of the following best summarizes the “typical experiment” described in paragraph 2?",
+             ["People build two objects, one alone and one with an expert, and choose which to keep.",
+              "People are given money for an object and are then asked to build a copy worth more.",
+              "Some people build an object and price it, others price it without building, and the prices "
+              "are compared.",
+              "People who dislike building practice until they are proud of the finished object."],
+             2,
+             ["No one builds with an expert; experts' objects are only a comparison.",
+              "No one is given money or asked to improve on an object.",
+              "Correct. One group builds, the other does not, and both say what they would pay for the same "
+              "objects.",
+              "The experiment does not choose people who dislike building, and it does not train them."],
+             "A summary keeps the steps and drops the examples: build or do not build, set a price, compare."),
             ("vocab",
              "As it is used in paragraph 3, the word “resolve” most nearly means:",
              ["firmly decide", "ease or settle", "break into parts", "make clearer to see"],
@@ -828,18 +841,20 @@ LONG_PASSAGES = [
               "Nothing is being separated into parts.",
               "The sense is not about sharpness of an image."],
              "To resolve a discomfort is to relieve or settle it."),
-            ("function",
-             "The author most likely includes the examples of meal kits and toys in paragraph 5 in order to:",
-             ["prove that most customers prefer to cook their own meals",
-              "contrast products that require assembly with those that do not",
-              "explain why the effect fades once an object has been completed",
-              "show how businesses build a small customer role into products"],
+            ("persuasion",
+             "By describing a bookcase with “a mysterious screw left over” (paragraph 1), the author most "
+             "likely tries to win the reader over by:",
+             ["quoting a person whose judgment the reader will trust",
+              "warning of the harm that badly built furniture can do",
+              "giving figures that show how common the feeling is",
+              "recalling an experience that many readers will know"],
              3,
-             ["Customer cooking preferences are not claimed.",
-              "No contrasting set of ready-made products is offered.",
-              "Paragraph 4 says the effect depends on finishing; it does not fade on completion.",
-              "Correct. Each example gives the customer “a small role in production.”"],
-             "The examples illustrate marketers' use of the effect."),
+             ["No one is quoted in the first paragraph.",
+              "The leaning shelves are treated with humor, not as a danger.",
+              "The first paragraph has no figures.",
+              "Correct. “Anyone who has spent an evening” with a flat box is invited to think of the same "
+              "screw and the same pride."],
+             "An opening that says “anyone who has” asks readers to supply the evidence from their own lives."),
             ("structure",
              "The last paragraph functions mainly to:",
              ["introduce a new experiment that contradicts the earlier findings",
@@ -851,7 +866,7 @@ LONG_PASSAGES = [
               "Correct. After the warning, it says pride is not foolish and narrows the point.",
               "The company is not discussed again.",
               "The author encourages enjoying the crooked bookcase."],
-             "“None of this means that pride in one's own labor is foolish. The point is narrower…”"),
+             "The paragraph opens, “None of this means that pride in one's own labor is foolish,” and then says that the point is “narrower.”"),
             ("view",
              "Which choice best describes the author's tone in the passage?",
              ["alarmed and urgent in its warnings",
@@ -954,18 +969,23 @@ LONG_PASSAGES = [
               "Dictionaries can preserve a language that is no longer spoken.",
               "Moving to cities is a cause of decline, not the measure of it."],
              "Paragraph 1 names transmission between generations as the crucial measure."),
-            ("detail",
-             "According to paragraph 4, immersion programs require all of the following EXCEPT:",
-             ["teachers who speak the language fluently",
-              "learning materials that are often newly written",
-              "families willing to commit to the program",
-              "approval from a national language authority"],
-             3,
-             ["Fluent teachers are listed, so this is not the exception.",
-              "Materials “written from scratch” are listed, so this is not the exception.",
-              "Committed families are listed, so this is not the exception.",
-              "Correct. No national authority is mentioned among the program's demands."],
-             "Paragraph 4 lists fluent teachers, new materials and committed families."),
+            ("paraphrase",
+             "Which of the following best paraphrases the statement that “a language spoken imperfectly by "
+             "children is in a far stronger position than one spoken perfectly by no one” (paragraph 5)?",
+             ["A language with young speakers who make mistakes has better prospects than one with no "
+              "speakers left.",
+              "Children learn a language more perfectly than adults do when no one corrects them.",
+              "A language stays strong only as long as most of its speakers avoid mistakes.",
+              "Since no one speaks perfectly, mistakes in a language should never be corrected."],
+             0,
+             ["Correct. The sentence compares a living language with errors to a flawless one that has died "
+              "out.",
+              "The sentence does not compare children with adults or say how children learn.",
+              "The sentence says nearly the opposite: mistakes do not keep a language from being strong.",
+              "“Perfectly by no one” means that no one speaks the language at all, not that every speaker "
+              "makes mistakes."],
+             "Put each half in plain words: mistakes but speakers, against no mistakes because there is no "
+             "one to make them."),
             ("inference",
              "It can reasonably be inferred from paragraph 2 that the author regards parents who stop speaking a heritage language to their children as:",
              ["careless about their family's traditions and history",
@@ -1011,18 +1031,20 @@ LONG_PASSAGES = [
               "The origins of linguists' interest are not discussed.",
               "Museums are a comparison here, not a proposal."],
              "The image prepares the distinction between documentation and revival."),
-            ("structure",
-             "Paragraph 6 primarily serves to:",
-             ["reject the linguists' view described in paragraph 5 as mistaken",
-              "describe the funding problems faced by immersion programs",
-              "present two community aims and how lasting programs balance them",
-              "summarize the reasons that languages become endangered at all"],
-             2,
-             ["The author says “Both positions reflect real values,” rather than rejecting one.",
-              "Funding is discussed in paragraph 4, not here.",
-              "Correct. It contrasts connection-to-ancestors with giving the language a future, and notes programs that make room for both.",
-              "Causes of endangerment are in paragraph 2."],
-             "Paragraph 6 lays out a disagreement and a way programs reconcile it."),
+            ("contrast",
+             "Based on paragraph 6, communities that want “to give the language a future” differ from those "
+             "that want “to recover a connection with ancestors” in being more:",
+             ["interested in recording the speech of elders",
+              "willing to let the language change",
+              "likely to keep the language for ceremonies",
+              "doubtful that children can learn the language"],
+             1,
+             ["Elders matter most to the communities that look to the ancestors.",
+              "Correct. For these communities “change is the price of that future”; for the others, a "
+              "language that has drifted may feel like a loss.",
+              "Ceremonies are not mentioned.",
+              "A future for the language depends on children learning it."],
+             "The two groups part over one thing: whether a changed language is a success or a loss."),
             ("view",
              "In the final paragraph, the author characterizes a revived language as:",
              ["an exact recovery of the language as it was once spoken long ago",
@@ -1128,30 +1150,36 @@ LONG_PASSAGES = [
               "Embroidered names identify people, not fabric dates.",
               "Census records are a separate source used alongside quilts."],
              "Paragraph 3: fabrics “can often be dated by their dyes and printing methods.”"),
-            ("detail",
-             "According to paragraph 4, quilts given to departing friends in some communities were special because:",
-             ["the traveler could sell them for money during the journey",
-              "each square had been contributed by a different person",
-              "they recorded the route the traveler was planning to take",
-              "only the traveler's closest relatives were allowed to sew them"],
-             1,
-             ["Selling the quilts is never mentioned.",
-              "Correct. Each square came from a different person, so the traveler “carried a whole neighborhood along.”",
-              "No route is recorded in the quilts.",
-              "The squares came from many people, not only relatives."],
-             "Paragraph 4: “each square contributed by a different person.”"),
-            ("inference",
-             "It can most reasonably be inferred from paragraph 2 that historians in earlier periods:",
-             ["overlooked sources that recorded the lives of women who worked at home",
-              "studied quilts more closely than they studied letters, laws, and ledgers",
-              "believed that rural women had written many diaries that were later lost",
-              "refused to visit small county museums to examine their collections"],
-             0,
-             ["Correct. The things these women made were treated as decoration rather than evidence.",
-              "The passage says the reverse: quilts were not taken seriously.",
-              "The passage says such diaries rarely existed or survived, not what historians believed.",
-              "Visits to museums are not discussed."],
-             "Paragraph 2 says women's lives were recorded in objects historians treated as decoration."),
+            ("fact_opinion",
+             "In the context of the passage, the statement that quilts “capture the texture of daily life "
+             "without the polish that people tend to apply when they know they are being recorded” "
+             "(paragraph 6) can best be described as:",
+             ["a fact, because it could be checked in census records and newspapers",
+              "an unsupported opinion, because the author offers no reason for it",
+              "a fact, because every historian in the passage agrees with it",
+              "a reasoned judgment, because the author gives a reason for it"],
+             3,
+             ["No record could settle whether a quilt has captured the texture of daily life.",
+              "A reason comes in the same sentence: quilts “were made for use rather than for posterity.”",
+              "No other historian is asked, and agreement would not make a judgment a fact.",
+              "Correct. It is the author's view, and it rests on what quilts were made for."],
+             "Ask two questions: could it be checked, and is a reason given? This cannot be checked, but it "
+             "is argued."),
+            ("connotation",
+             "Which of the following words, as it is used in the passage, has the most clearly negative "
+             "connotation?",
+             ["“ordinary” (paragraph 1)",
+              "“practical” (paragraph 6)",
+              "“invent” (paragraph 5)",
+              "“honest” (paragraph 7)"],
+             2,
+             ["“An ordinary object” only says that the quilt looks like many others.",
+              "The practical purpose of a quilt is part of what makes it valuable to historians.",
+              "Correct. Historians “must be careful not to invent stories”: here the word means to make up "
+              "what the evidence does not show.",
+              "“An honest gap” is praise."],
+             "A word can be neutral in a dictionary and take on a color from its sentence: an inventor "
+             "invents, and so does a liar."),
             ("inference",
              "The curators' decision to leave question marks on some squares (paragraph 7) suggests that they:",
              ["plan to remove the uncertain squares from the quilt soon",
@@ -1215,10 +1243,7 @@ LONG_PASSAGES = [
         "id": "music-for-silents", "genre": "humanities", "difficulty": "medium",
         "title": "Music for Silent Pictures",
         "paragraphs": [
-            "The phrase “silent film” has always been something of a misnomer. In the decades "
-            "before synchronized sound arrived in the late 1920s, almost no one watched a movie "
-            "in silence. In large city theaters, orchestras of thirty or more musicians played "
-            "elaborate scores. In small-town movie houses, a single pianist or organist sat "
+            "The phrase “silent film” has always been something of a misnomer. In the decades before synchronized sound arrived in the late 1920s, hardly anyone watched a movie in silence. In large city theaters, whole orchestras played elaborate scores; the Roxy in New York had 110 musicians. In small-town movie houses, a single pianist or organist sat "
             "below the screen, often playing for several hours a day, six or seven days a week. "
             "The pictures were silent; the experience of seeing them was anything but.",
 
@@ -1235,17 +1260,14 @@ LONG_PASSAGES = [
             "The work demanded an unusual combination of skills. An accompanist needed a large "
             "repertoire, a quick ear, and the stamina to play through a whole program without a "
             "break. Above all, he or she needed to watch the film as closely as any audience "
-            "member while performing for that audience at the same time. Accompanists spoke of "
-            "“catching” a film, as if it were something moving that had to be met at exactly the "
-            "right moment. A beat too late, and a joke fell flat; a mood held too long, and a "
+            "member while performing for that audience at the same time. The trick was to “catch” the film, as if it were something moving that had to be met at exactly the right moment. A beat too late, and a joke fell flat; a mood held too long, and a "
             "tragedy turned comic.",
 
             "When synchronized sound arrived, these musicians lost their jobs with remarkable "
             "speed. Within a few years, thousands of theater musicians across the country were "
             "out of work, replaced by recorded soundtracks that were identical at every showing. "
             "Some found work in radio or in the new sound studios, but they were the fortunate "
-            "few. Musicians' unions protested, sometimes with newspaper advertisements warning "
-            "audiences that “canned music” would make films colder and cheaper. The public, "
+            "few. The musicians' union protested, and in 1930 it began to run newspaper advertisements that warned audiences against “canned music.” The public, "
             "delighted by the novelty of hearing actors speak, largely did not listen.",
 
             "It would be easy to tell this story as a simple loss, and in many ways it was one. "
@@ -1260,8 +1282,7 @@ LONG_PASSAGES = [
             "live event, shaped in part by the person at the piano and by the room itself. An "
             "accompanist could respond to a particular audience, stretching a gag that was "
             "getting big laughs or hurrying through a scene that had the crowd restless. No two "
-            "screenings were quite the same. Musicians who played the same film all week often "
-            "said that no two audiences laughed in exactly the same places. The film was fixed; the performance around it was "
+            "screenings were quite the same. Even a comedy does not get its laughs in exactly the same places two nights running. The film was fixed; the performance around it was "
             "not.",
 
             "In recent decades, that older experience has enjoyed a modest revival. Film "
@@ -1281,7 +1302,7 @@ LONG_PASSAGES = [
               "Cue sheets allowed studios to control the music played in nearly every theater.",
               "Live music once made each silent film showing a unique performance, a quality largely lost with sound."],
              3,
-             ["The passage says the experience of silent films was “anything but” silent or dull.",
+             ["The passage does not say which films were more popular, and it never calls silent films dull.",
               "The author notes real gains from recorded scores; no regret is described.",
               "Cue sheets only suggested pieces, and many accompanists improvised.",
               "Correct. The passage describes live accompaniment, its disappearance, and what was lost and gained."],
@@ -1296,20 +1317,21 @@ LONG_PASSAGES = [
              ["Musicians are not named on cue sheets.",
               "Correct. Cue sheets suggested “appropriate pieces for each scene.”",
               "Audience reactions were not recorded.",
-              "Full scores are mentioned only for large orchestras, not as cue sheets."],
+              "The scores that orchestras played are mentioned apart from cue sheets."],
              "Paragraph 2 defines cue sheets as suggestions of pieces for each scene."),
-            ("detail",
-             "According to paragraph 4, musicians' unions responded to synchronized sound by:",
-             ["training their members to compose recorded soundtracks",
-              "persuading theaters to keep live musicians for comedies",
-              "warning audiences in advertisements about “canned music”",
-              "refusing to play in any theater that showed sound films"],
-             2,
-             ["Training for soundtracks is not mentioned.",
-              "No such agreement with theaters is described.",
-              "Correct. Unions ran newspaper ads warning that canned music would make films colder and cheaper.",
-              "No boycott is described."],
-             "Paragraph 4 describes the unions' newspaper advertisements."),
+            ("connotation",
+             "In the context of paragraph 4, the phrase “canned music” suggests something:",
+             ["lifeless and all alike, as if it had come from a factory",
+              "fresh and carefully kept, like good food in a pantry",
+              "old and precious, of the kind that a museum would store",
+              "simple and cheerful, of the kind that anyone can play"],
+             0,
+             ["Correct. The union wanted audiences to dislike recorded music, so it chose a word that goes "
+              "with a tin and a shelf.",
+              "The union was protesting against recorded music, so it would not have praised it.",
+              "Recorded soundtracks were new, and the union did not treat them as treasures.",
+              "The phrase is about how the music reaches the audience, not about how hard it is to play."],
+             "Ask who chose the phrase and why. A protest picks words that make the other side look bad."),
             ("inference",
              "Based on paragraph 3, an accompanist who held a mournful mood “too long” during a sad scene would most likely have:",
              ["made the audience cry harder than the scene alone would have",
@@ -1324,12 +1346,12 @@ LONG_PASSAGES = [
              "Mistimed music could turn tragedy into comedy."),
             ("inference",
              "It can reasonably be inferred that audiences at modern screenings with live music are surprised because they:",
-             ["did not know that silent films had ever been made",
+             ["had thought that silent films were shown without any music",
               "expected the musicians to play recorded scores",
               "are used to films that sound the same every time",
               "find most modern films less entertaining than old ones"],
              2,
-             ["They choose to attend screenings of silent films.",
+             ["The author does not say what they had thought; the reason given is habit, not a mistaken belief.",
               "Nothing suggests they expected recordings from live musicians.",
               "Correct. “We have grown so used to films that are identical every time.”",
               "Modern films are not compared for entertainment."],
@@ -1344,7 +1366,7 @@ LONG_PASSAGES = [
               "Misnomer does not refer to music."],
              "The passage immediately explains why the name is inaccurate."),
             ("function",
-             "The author's mention of accompanists “catching” a film (paragraph 3) primarily serves to:",
+             "The author writes that an accompanist had to “catch” the film (paragraph 3) primarily to:",
              ["suggest that films were often damaged during projection",
               "show that accompanists rarely paid attention to the screen",
               "emphasize how precisely the music had to match the action",
@@ -1355,18 +1377,19 @@ LONG_PASSAGES = [
               "Correct. The image of meeting something moving “at exactly the right moment” stresses timing.",
               "No sports comparison is made."],
              "The metaphor highlights split-second timing."),
-            ("structure",
-             "Paragraph 5 primarily serves to:",
-             ["argue that accompanists were paid far too little for their work",
-              "explain why the unions failed to protect theater musicians",
-              "acknowledge gains from recorded sound, complicating the loss",
-              "describe the training required to become an accompanist"],
-             2,
-             ["Pay is never discussed.",
-              "The unions' failure was covered in paragraph 4.",
-              "Correct. It notes what recorded scores made possible before paragraph 6 names what was lost.",
-              "Training is not described."],
-             "“It would be easy to tell this story as a simple loss…”"),
+            ("paragraph_point",
+             "The main point of paragraph 5 is that recorded sound:",
+             ["let small theaters charge as much as grand ones",
+              "brought real gains to film, whatever was lost",
+              "pleased composers but not the filmmakers who hired them",
+              "was less precise than a good live accompanist"],
+             1,
+             ["Small theaters are said to have sounded the same as grand ones; prices are not mentioned.",
+              "Correct. The paragraph turns to “what was gained along with what disappeared” and then lists "
+              "the gains.",
+              "The paragraph gives gains for filmmakers as well as for composers.",
+              "The paragraph says the opposite: recorded music was played “precisely the same way each time.”"],
+             "“But it is worth noticing what was gained” tells the reader what the whole paragraph is for."),
             ("view",
              "The author's attitude toward the arrival of recorded sound is best described as:",
              ["openly hostile, viewing it as a disaster for films",
@@ -1403,8 +1426,7 @@ LONG_PASSAGES = [
             "builders, he was willing to design and build what he believed its original makers "
             "would have built, had they been able.",
 
-            "On the other side stood the English critic John Ruskin, for whom this approach was "
-            "not merely mistaken but destructive. Restoration, Ruskin argued, was itself a kind of destruction, because it replaced the actual marks of "
+            "On the other side stood the English critic John Ruskin, for whom restoration of any kind was not merely mistaken but destructive. Restoration, Ruskin argued, was itself a kind of destruction, because it replaced the actual marks of "
             "the original builders, including their particular chisel strokes, their "
             "irregularities, and the wear of centuries, with a modern imitation. The value of an "
             "old building lay precisely in its age and in the labor of the specific people who "
@@ -1420,12 +1442,7 @@ LONG_PASSAGES = [
             "Ruskin, value resided in the physical object itself, in the irreplaceable material "
             "history that no design could reproduce.",
 
-            "The practical consequences of these views can still be seen. Some buildings "
-            "restored in the nineteenth century carry towers, spires, and ornaments that are, in "
-            "effect, Victorian-era additions dressed in medieval style. Many visitors cannot "
-            "tell the difference, and some of these additions have become beloved in their own "
-            "right; several cities have had to decide whether a celebrated nineteenth-century "
-            "addition is now old enough to deserve protection itself. Meanwhile, the movement "
+            "The practical consequences of these views can still be seen. Some buildings restored in the nineteenth century carry towers, spires, and ornaments that are, in effect, new work dressed in medieval style. Many visitors cannot tell the difference, and some of these additions have become beloved in their own right. When fire destroyed the nineteenth-century spire of Notre-Dame in Paris in 2019, it was rebuilt as it had been. Meanwhile, the movement "
             "Ruskin helped inspire, which favored repair over reinvention, shaped the "
             "conservation principles adopted in the following century, many of which call for "
             "new work to be clearly distinguishable from old.",
@@ -1458,18 +1475,23 @@ LONG_PASSAGES = [
               "Ruskin was a critic, and no competition for commissions is described.",
               "The churches' decay is only the opening context."],
              "Paragraph 1 names the argument “about what it means for an old building to be authentic.”"),
-            ("detail",
-             "According to the passage, Viollet-le-Duc believed that restoring a building meant:",
-             ["maintaining it with small repairs so that it never needed rebuilding",
-              "allowing it to fall once it could no longer stand safely on its own",
-              "bringing it to a finished state that may never actually have existed",
-              "copying exactly the building's appearance when it was first used"],
+            ("paraphrase",
+             "Which of the following best paraphrases Viollet-le-Duc's definition of restoration in "
+             "paragraph 2?",
+             ["Restoring a building means keeping it standing by small repairs and changing nothing else.",
+              "Restoring a building means returning it to the way it looked on the day that it was first used.",
+              "Restoring a building means making it complete, even if it never was complete before.",
+              "Restoring a building means replacing it with a better one once it can no longer be repaired."],
              2,
-             ["Careful maintenance is Ruskin's preference, not Viollet-le-Duc's.",
-              "Letting a building fall is Ruskin's position.",
-              "Correct. He wrote that restoration reestablishes a finished state “that may never have existed at any given moment.”",
-              "He was willing to build what the makers would have built, beyond any past appearance."],
-             "Paragraph 2 paraphrases his definition of restoration."),
+             ["He says that to restore is “not to maintain it or repair it”; careful maintenance is "
+              "Ruskin's advice.",
+              "The finished state he has in mind “may never have existed at any given moment,” so it need "
+              "not match any past day.",
+              "Correct. He would “reestablish it in a finished state that may never have existed at any "
+              "given moment.”",
+              "He completes the old building; he does not put another in its place."],
+             "“Finished” and “may never have existed” are the two halves of the definition, and a good "
+             "paraphrase keeps both."),
             ("detail",
              "According to paragraph 5, many conservation principles adopted in the twentieth century call for:",
              ["missing towers to be rebuilt in a medieval style",
@@ -1479,7 +1501,7 @@ LONG_PASSAGES = [
              1,
              ["Rebuilding in medieval style is closer to Viollet-le-Duc's approach.",
               "Correct. These principles “call for new work to be clearly distinguishable from old.”",
-              "The passage notes some additions are now valued and even protected.",
+              "The passage says that some of these additions “have become beloved in their own right.”",
               "Demolition is not among the principles mentioned."],
              "Paragraph 5 states the principle directly."),
             ("inference",
@@ -1494,18 +1516,19 @@ LONG_PASSAGES = [
               "Correct. Ruskin located value in “the irreplaceable material history” of the object.",
               "Ruskin called modern imitation “a kind of lie.”"],
              "For Ruskin, value resided in the physical object and its history."),
-            ("inference",
-             "The author suggests that Viollet-le-Duc's approach, “followed to its logical end,” could lead to:",
-             ["the loss of much architectural heritage through simple neglect",
-              "an architect's theory replacing the actual history of a building",
-              "a steady decline in public interest in visiting medieval buildings",
-              "a rule that every repair must be made in a modern style"],
-             1,
-             ["Crumbling heritage is the danger the author attributes to Ruskin's approach.",
-              "Correct. It “would allow a confident architect to replace history with his own theory of it.”",
-              "Public interest is not discussed as a risk.",
-              "Modern-style repair is not part of Viollet-le-Duc's approach."],
-             "Paragraph 6 names each approach's extreme consequence."),
+            ("figurative",
+             "Which of the following phrases from the passage is used more figuratively than literally?",
+             ["“a kind of lie” (paragraph 3)",
+              "“careful maintenance” (paragraph 3)",
+              "“towers, spires, and ornaments” (paragraph 5)",
+              "“case-by-case judgments” (paragraph 6)"],
+             0,
+             ["Correct. A church cannot speak, so it cannot lie; Ruskin means that new work passes itself "
+              "off as old.",
+              "This means exactly what it says: looking after the building.",
+              "These are real parts of real buildings.",
+              "Conservators do judge one case at a time."],
+             "A phrase is figurative when it could not be true word for word."),
             ("vocab",
              "As it is used in paragraph 4, the word “resided” most nearly means:",
              ["was located", "lived as a tenant", "stayed unchanged", "was paid for"],
@@ -1604,9 +1627,7 @@ LONG_PASSAGES = [
 
             "Weather influences how vivid the display will be. A run of sunny days and cool, but "
             "not freezing, nights tends to produce the most intense reds, because those "
-            "conditions favor the production of anthocyanins. A warm, cloudy autumn often yields "
-            "duller colors, and an early hard frost can kill leaves before they reach their peak. "
-            "Drought during the summer may cause leaves to change color and drop early. This is "
+            "conditions favor the production of anthocyanins. A warm, cloudy autumn often yields duller colors. A severe drought during the summer may cause many leaves to change color and drop early. This is "
             "why the same hillside can look spectacular one year and muted the next.",
 
             "Finally, at the base of each leaf stem, a layer of specialized cells forms a kind of "
@@ -1622,12 +1643,12 @@ LONG_PASSAGES = [
              ["argue that autumn tourism is harming the forests of eastern North America",
               "compare the leaves of maples, birches, and oaks during the summer months",
               "explain the processes that make many trees' leaves change color and fall",
-              "describe how farmers use carotenoids to improve the color of their crops"],
+              "predict which autumns will bring the brightest colors to a given valley"],
              2,
              ["Tourism is mentioned only as a sign of the spectacle's popularity.",
               "The trees are compared only by their autumn colors, and only briefly.",
               "Correct. The passage traces chlorophyll loss, revealed and new pigments, weather, and leaf drop.",
-              "Farming is never discussed."],
+              "Weather takes up one paragraph; the passage as a whole explains, and it makes no predictions."],
              "The opening question, “What is actually happening inside those leaves?”, sets the purpose."),
             ("detail",
              "According to the passage, chlorophyll makes healthy leaves look green because it:",
@@ -1641,15 +1662,20 @@ LONG_PASSAGES = [
               "The passage describes chlorophyll in maples, birches and oaks.",
               "Carotenoids are separate pigments hidden beneath the green."],
              "Paragraph 2 explains the color directly."),
-            ("detail",
-             "According to paragraph 3, before winter a tree moves nitrogen from its leaves into:",
-             ["the soil around its trunk", "its branches and roots", "its newest buds", "the nearest trees"],
-             1,
-             ["Nutrients reach the soil only later, as fallen leaves decay.",
-              "Correct. Nutrients go “back into its branches and roots, where they can be stored.”",
-              "Buds are not mentioned.",
-              "Other trees are not mentioned."],
-             "Paragraph 3 names branches and roots as storage."),
+            ("summary",
+             "Which of the following best summarizes the process described in paragraph 3?",
+             ["A tree makes extra chlorophyll in autumn, stores it in its roots, and sends it back in spring.",
+              "A tree drops its leaves while they are green so that snow cannot collect on them.",
+              "A tree sends nutrients up from its roots so that its leaves can last through the winter.",
+              "A tree stops renewing its chlorophyll, takes nutrients back out of its leaves, and stores "
+              "them until spring."],
+             3,
+             ["The tree stops making chlorophyll; what it stores are nutrients.",
+              "The leaves change before they fall, and the paragraph says that the tree does not simply "
+              "abandon what is in them.",
+              "The nutrients move the other way, out of the leaves and into the branches and roots.",
+              "Correct. Those are the three steps, in order: stop replacing, take back, store."],
+             "A summary of a process gives its steps in order and leaves out the examples."),
             ("inference",
              "Based on paragraph 4, the yellow of a birch leaf in autumn is best described as:",
              ["a pigment the tree makes in response to cool nights",
@@ -1659,7 +1685,7 @@ LONG_PASSAGES = [
              1,
              ["Making new pigment in autumn describes anthocyanins (reds), not carotenoids.",
               "Correct. The gold is “an old color finally allowed to show.”",
-              "Frost kills leaves; it does not create yellow.",
+              "The passage says nothing of frost turning leaves yellow; the color was there all summer.",
               "Nutrients flow out of the leaf, not into it."],
              "Carotenoids were present all along, masked by chlorophyll."),
             ("inference",
@@ -1670,7 +1696,7 @@ LONG_PASSAGES = [
               "a hot, dry summer followed by a cool and rainy autumn"],
              2,
              ["Warm, cloudy autumns yield “duller colors.”",
-              "A hard frost can kill leaves before their peak.",
+              "The passage asks for nights that are cool but not freezing.",
               "Correct. Sunny days and cool, not freezing, nights favor anthocyanin production.",
               "Summer drought makes leaves change and drop early."],
              "Paragraph 6 links sun and cool nights to the brightest reds."),
@@ -1683,18 +1709,19 @@ LONG_PASSAGES = [
               "Control over others does not apply to a color.",
               "The green fades in autumn, so it is not the longest lasting."],
              "The green stands out over, and hides, the carotenoids' colors."),
-            ("function",
-             "The author mentions carrots and corn in paragraph 4 most likely to:",
-             ["suggest that leaves and vegetables share a common ancestor",
-              "explain why carotenoids are important in the human diet",
-              "give familiar examples of the colors carotenoids produce",
-              "show that carotenoids appear only in a few kinds of plants"],
-             2,
-             ["Ancestry is not discussed.",
-              "Diet is not discussed.",
-              "Correct. Orange carrots and yellow corn help readers picture the carotenoid colors.",
-              "The examples show carotenoids are widespread, not rare."],
-             "The examples connect an unfamiliar pigment to familiar foods."),
+            ("sequence",
+             "According to the passage, which of the following happens first as autumn comes on?",
+             ["The layer of cells at the base of the leaf stem weakens.",
+              "The tree stops replacing the chlorophyll in its leaves.",
+              "Yellow pigments that had been hidden can be seen.",
+              "The scar left on the branch is sealed."],
+             1,
+             ["This happens “as the season progresses,” near the end of the leaf's life.",
+              "Correct. Everything else follows from it: the green fades, the yellow shows, and in the end "
+              "the leaf falls.",
+              "The yellow shows only as the chlorophyll disappears, after the tree has stopped replacing it.",
+              "The scar is there only once the leaf has gone, so this comes last."],
+             "Look for the step that the others depend on."),
             ("structure",
              "Which of the following best describes the organization of the passage?",
              ["It presents a theory and then lists the evidence against it.",
@@ -1763,8 +1790,7 @@ LONG_PASSAGES = [
             "dramatic conclusion. If glaciers in the Alps had once been larger, he argued, then "
             "perhaps ice had once covered vast areas of the Northern Hemisphere, including lands "
             "that are now temperate. The erratics of northern Europe and North America, the "
-            "jumbled deposits, the scratched bedrock: all of these could be explained by sheets "
-            "of ice far larger than any glacier then existing. The idea of an ice age met strong "
+            "jumbled deposits, the scratched bedrock: all of these could be explained by great sheets of ice like the one that still covers Greenland. The idea of an ice age met strong "
             "resistance at first. It required imagining a world dramatically different from the "
             "present one, and it challenged both the flood theory and the assumption that the "
             "earth's climate had always been roughly the same.",
@@ -1788,25 +1814,30 @@ LONG_PASSAGES = [
         "questions": [
             ("main_idea",
              "Which of the following best states the main idea of the passage?",
-             ["A great flood once carried boulders across the continents, as most geologists today still believe it did.",
+             ["Floods and icebergs carried the boulders that lie scattered over Europe and North America.",
               "Puzzling boulders and related clues led scientists to conclude that ice once covered much of the north.",
-              "Alpine glaciers have grown steadily larger over the past several thousand years.",
-              "Louis Agassiz proved that granite boulders are always younger than limestone."],
+              "Glaciers in the Alps can be seen to scratch bedrock and to drop their load unsorted.",
+              "Louis Agassiz was the first person to notice that boulders lay far from their source."],
              1,
-             ["The flood theory was abandoned in favor of the ice age.",
+             ["This is the older explanation, which the evidence overturned.",
               "Correct. The passage follows the evidence from erratics to the ice age theory.",
-              "The passage says Alpine glaciers were once larger, not that they are growing.",
-              "Rock ages are never compared."],
+              "This is one piece of the evidence, not the point that the whole passage makes.",
+              "The puzzle was centuries old, and Alpine residents had their answer before Agassiz spoke."],
              "The passage traces how erratics and related evidence established the ice age idea."),
-            ("detail",
-             "According to the passage, the word “erratic” comes from a Latin word meaning:",
-             ["to break apart", "to carry", "to wander", "to freeze"],
+            ("sequence",
+             "According to the passage, which of the following came first?",
+             ["Louis Agassiz argued that ice had covered much of the Northern Hemisphere.",
+              "Geologists traced erratics back to the places they had come from.",
+              "People in the Alps concluded that glaciers had once reached farther.",
+              "Most scientists accepted that there had been an ice age."],
              2,
-             ["Not the meaning given in the passage.",
-              "Not the meaning given in the passage.",
-              "Correct. Paragraph 2: “from a Latin word meaning ‘to wander.’”",
-              "Not the meaning given in the passage."],
-             "Paragraph 2 gives the meaning directly."),
+             ["Agassiz took up reasoning that others had already begun in the Alps, in the late 1830s.",
+              "This was part of the evidence gathered in the decades after Agassiz spoke.",
+              "Correct. Paragraph 4 says that Alpine residents “had long noticed” the boulders and drawn "
+              "this conclusion.",
+              "This came last, by the end of the nineteenth century."],
+             "“Had long noticed” places the Alpine residents before Agassiz, though both are described in "
+             "the middle of the passage."),
             ("detail",
              "According to paragraph 6, geologists who traced erratics to their sources found that the stones had:",
              ["all come from a single outcrop in each region",
@@ -1819,29 +1850,32 @@ LONG_PASSAGES = [
               "Correct. The stones “had moved in the directions the scratches indicated.”",
               "Paragraph 1 says some came from hundreds of kilometers away."],
              "Paragraph 6 reports that erratics and scratches told the same story."),
-            ("inference",
-             "Based on paragraph 3, unsorted deposits counted against the flood theory because moving water:",
-             ["cannot move boulders of any size at all",
-              "scratches only the softest kinds of bedrock",
-              "tends to separate heavy material from light",
-              "freezes before it can carry stones very far"],
-             2,
-             ["Rushing water can move stones; the issue is how it leaves them.",
-              "Scratches are a separate clue, not part of the sorting argument.",
-              "Correct. Water “drops heavy stones first,” leaving neat layers, unlike the jumbled deposits.",
-              "Freezing water is not part of this argument."],
-             "Jumbled deposits are not what sorting water leaves behind."),
+            ("reasoning",
+             "Which of the following discoveries, if true, would most weaken the first objection to the "
+             "flood theory in paragraph 3?",
+             ["A recent flood that left boulders, sand, and clay jumbled in one heap",
+              "A river that carries its sand much farther than its stones",
+              "A glacier whose melting edge has left an unsorted heap of rock",
+              "A region where all the scratches on the bedrock run the same way"],
+             0,
+             ["Correct. The objection is that moving water sorts what it carries. A flood that left a "
+              "jumble would show that it does not always do so.",
+              "This is what the objection says water does, so it supports the objection.",
+              "This helps the ice theory; it does not help the flood theory.",
+              "Scratches belong to the second objection, and this repeats what was already known."],
+             "The objection stands on one general claim about water. A single clear exception is what would "
+             "shake it."),
             ("inference",
              "It can reasonably be inferred from paragraph 5 that the ice age idea met resistance partly because:",
              ["many people assumed the earth's climate had always been much like today's",
               "Agassiz had never personally observed a glacier in the Alps or elsewhere",
               "the boulders in North America were too small to have been moved by ice",
-              "geologists had already mapped every scratch on the bedrock of Europe"],
+              "geologists had found scratches that ran in several different directions"],
              0,
              ["Correct. The idea challenged “the assumption that the earth's climate had always been roughly the same.”",
               "Agassiz was Swiss-born and reasoned from Alpine glaciers.",
               "Some erratics are as large as houses; size was not the objection.",
-              "Mapping the scratches came later and supported the theory."],
+              "The scratches fitted the theory when they were mapped, and they were mapped later."],
              "Paragraph 5 lists the assumptions the idea challenged."),
             ("vocab",
              "As it is used in paragraph 4, the word “plucks” most nearly means:",
@@ -1852,18 +1886,19 @@ LONG_PASSAGES = [
               "A glacier does not choose anything.",
               "This literal sense does not fit rocks."],
              "A glacier plucks rocks by tearing them free as it moves."),
-            ("function",
-             "The author describes glaciers in the Alps in paragraph 4 primarily to:",
-             ["argue that the Alps are the oldest mountains anywhere in Europe",
-              "describe the dangers that travelers face when crossing glaciers",
-              "explain why no erratics are found anywhere in the Alpine region",
-              "show processes that could be watched and that fit the evidence"],
+            ("fact_opinion",
+             "In the context of the passage, the statement that moving water “drops heavy stones first and "
+             "carries fine sand and silt farther” (paragraph 3) can best be described as:",
+             ["an opinion held mainly by people who favored the flood theory",
+              "a reasoned judgment about what an ancient flood must have been like",
+              "a guess that geologists later showed to be mistaken",
+              "a fact that can be checked by watching a river"],
              3,
-             ["The age of the Alps is not discussed.",
-              "Travel dangers are not discussed.",
-              "Alpine residents saw boulders below the glaciers, so erratics are found there.",
-              "Correct. Glaciers visibly plucked, carried, scratched and dumped unsorted debris."],
-             "The Alps offered living examples of what the flood theory could not explain."),
+             ["It is used against the flood theory, and it does not depend on anyone's view.",
+              "It is about moving water in general, not about one ancient flood.",
+              "Nothing in the passage says that it was mistaken; the argument depends on its being true.",
+              "Correct. Anyone can observe what a stream drops and where, so it is a fact and not a view."],
+             "A fact can be tested by looking; an opinion or a judgment cannot be settled that way."),
             ("structure",
              "Which of the following best describes the way the passage is organized?",
              ["It describes a modern experiment and then explains its results.",
@@ -1902,8 +1937,7 @@ LONG_PASSAGES = [
             "Researchers now know that many bacteria communicate with chemicals, and that by "
             "doing so they can act together in ways no single cell could manage.",
 
-            "Some of the earliest clues came from a glowing marine bacterium now called Vibrio "
-            "fischeri. In laboratory cultures, scientists noticed something odd: when the "
+            "Some of the earliest clues came from a glowing marine bacterium, Vibrio fischeri. In laboratory cultures, scientists noticed something odd: when the "
             "bacteria were sparse, they produced no light at all, but when the population grew "
             "dense, the entire culture began to glow, more or less at once. Individual cells were "
             "clearly capable of producing light. Why would they wait until there were many of "
@@ -1924,9 +1958,7 @@ LONG_PASSAGES = [
             "faint to matter. But billions of bacteria glowing together can produce light bright "
             "enough to have an effect, and in the case of V. fischeri, that effect is put to use "
             "by an animal. The bacteria live inside a special organ of a small squid found in "
-            "shallow Hawaiian waters. At night, the squid hunts near the surface, where moonlight "
-            "from above would ordinarily cast its shadow downward, revealing it to predators "
-            "below. The light produced by its bacterial partners is thought to cancel that "
+            "shallow Hawaiian waters. The squid hides in the sand by day and hunts at night, when moonlight from above would ordinarily cast its shadow downward, revealing it to predators below. The light produced by its bacterial partners is thought to cancel that "
             "shadow, helping to hide the squid. In return, the bacteria receive a protected, "
             "nutrient-rich home where they can reach the dense populations that switch on their "
             "glow.",
@@ -1980,18 +2012,23 @@ LONG_PASSAGES = [
               "The laboratory observation involved no squid.",
               "Nutrients are not mentioned as a trigger."],
              "Paragraph 2 describes glowing at high density."),
-            ("detail",
-             "According to paragraph 4, the squid benefits from the bacteria's light because the light:",
-             ["attracts small prey toward the squid at night",
-              "warns predators that the squid is poisonous",
-              "is thought to cancel the squid's moonlit shadow",
-              "helps the squid find its way back to the shore"],
-             2,
-             ["Attracting prey is not mentioned.",
-              "No poison is mentioned.",
-              "Correct. The light “is thought to cancel that shadow, helping to hide the squid.”",
-              "Navigation is not mentioned."],
-             "The bacterial light conceals the squid from predators below."),
+            ("summary",
+             "Which of the following best summarizes the process described in paragraph 3?",
+             ["Each cell stores up light until its neighbors signal that they are ready to release theirs.",
+              "Each cell gives off a molecule; as the cells multiply it builds up, and past a certain level "
+              "it switches on the light.",
+              "A few cells give off a molecule that makes the others divide until the culture is dense "
+              "enough to see.",
+              "A molecule builds up inside each cell and escapes all at once when the cells run out of room."],
+             1,
+             ["The cells do not store light; the genes for making it are switched off until the signal is "
+              "strong enough.",
+              "Correct. Release, buildup, threshold, and light are the steps, in that order.",
+              "Every cell releases the molecule, and it changes which genes are on, not how fast the cells "
+              "divide.",
+              "The molecule is released into the surroundings from the start."],
+             "Follow the molecule: out of the cell, up in concentration, past the threshold, and back in "
+             "effect."),
             ("inference",
              "Based on paragraph 3, if the signaling molecule were continually removed from a dense culture of V. fischeri, the bacteria would most likely:",
              ["fail to glow even though many cells were present",
@@ -2004,18 +2041,19 @@ LONG_PASSAGES = [
               "Division rates are not linked to the signal in the passage.",
               "The passage says each cell releases the molecule; nothing suggests removal stops that."],
              "Glowing depends on the molecule's concentration, not on cell numbers directly."),
-            ("inference",
-             "It can reasonably be inferred from paragraph 5 that some disease-causing bacteria “hold back” harmful substances in order to:",
-             ["save energy that they need for producing light",
-              "allow the host to grow stronger before an attack",
-              "avoid alerting the host's defenses too early",
-              "keep other kinds of bacteria from detecting them"],
+            ("figurative",
+             "Which of the following phrases from the passage is used more figuratively than literally?",
+             ["“a certain threshold” (paragraph 3)",
+              "“shallow Hawaiian waters” (paragraph 4)",
+              "“listening to their neighbors” (paragraph 7)",
+              "“stopping their growth” (paragraph 6)"],
              2,
-             ["Light production is discussed for V. fischeri, not these bacteria.",
-              "Strengthening the host would work against the bacteria.",
-              "Correct. Acting early “might simply alert the immune system without accomplishing much.”",
-              "Other bacteria are not mentioned."],
-             "Waiting lets them act when they can overwhelm the host."),
+             ["The passage means a real level of concentration that can be measured.",
+              "This is where the squid lives.",
+              "Correct. Bacteria have no ears; the phrase stands for detecting a chemical that other cells "
+              "release.",
+              "Antibiotics do stop bacteria from growing."],
+             "Try to take each phrase word for word. Only one of them cannot be true that way."),
             ("vocab",
              "As it is used in paragraph 2, the word “sparse” most nearly means:",
              ["few in number", "poorly fed", "widely admired", "unusually small"],

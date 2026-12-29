@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "That is the most likely value."
+        "text": "1.25",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "B",
-        "text": "3.67",
-        "rationale": "Weight each value by its probability."
+        "text": "2",
+        "rationale": "That is the most likely value."
       },
       {
         "id": "C",
-        "text": "5.4",
+        "text": "2.5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "2.33",
+        "rationale": "Weight each value by its probability."
       }
     ],
     "correct_choice": "C",
-    "explanation": "E(X) = 0(0.1) + 1(0.4) + 10(0.5) = 5.4.",
+    "explanation": "E(X) = 0(0.2) + 2(0.5) + 5(0.3) = 2.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -49,20 +49,20 @@
         "headers": [
           "x",
           "0",
-          "1",
-          "10"
+          "2",
+          "5"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
+            "0.2",
+            "0.5",
+            "0.3"
           ]
         ]
       }
     },
-    "answer_verification": "5.4"
+    "answer_verification": "2.5"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-q02",
@@ -76,22 +76,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_distributions",
-    "prompt": "X is the number of goals a team scores in a match. One probability is missing from the table. What is P(X = 0)?",
+    "prompt": "X is the number of goals a team scores in a match. One probability is missing from the table. What is P(X = 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.7",
+        "text": "0.75",
         "rationale": "That is the sum of the other four. Subtract it from 1."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "0.03",
         "rationale": "The five probabilities must add to 1."
+      },
+      {
+        "id": "C",
+        "text": "0.25",
+        "rationale": "Correct."
       },
       {
         "id": "D",
@@ -99,8 +99,8 @@
         "rationale": "The five values need not be equally likely."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The probabilities add to 1: 1 − (0.3 + 0.2 + 0.15 + 0.05) = 0.3.",
+    "correct_choice": "C",
+    "explanation": "The probabilities add to 1: 1 − (0.4 + 0.2 + 0.1 + 0.05) = 0.25.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -123,16 +123,16 @@
         "rows": [
           [
             "P(X = x)",
+            "0.4",
             "?",
-            "0.3",
             "0.2",
-            "0.15",
+            "0.1",
             "0.05"
           ]
         ]
       }
     },
-    "answer_verification": "0.3"
+    "answer_verification": "0.25"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-q03",
@@ -146,30 +146,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpretation",
-    "prompt": "X is the number of points a player scores in a game. The expected value of X is 18.6. Which interpretation is correct?",
+    "prompt": "X is the number of riders who get on a bus at one stop. The expected value of X is 6.8. Which interpretation is correct?",
     "choices": [
       {
         "id": "A",
-        "text": "X is above 18.6 in half of all games",
-        "rationale": "That describes a median."
-      },
-      {
-        "id": "B",
-        "text": "Over a great many games, X would average about 18.6 points",
+        "text": "Over a great many trips, X would average about 6.8 riders",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "6.8 riders is the single most likely value of X in any one trip",
+        "rationale": "The most likely value is the mode; the expected value is an average."
+      },
+      {
         "id": "C",
-        "text": "In the next game, X will be 18.6 points",
+        "text": "In the next trip, X will be 6.8 riders",
         "rationale": "An expected value describes the long run, not one outcome."
       },
       {
         "id": "D",
-        "text": "18.6 points is the single most likely value of X in any one game",
-        "rationale": "The most likely value is the mode; the expected value is an average."
+        "text": "X is above 6.8 in half of all trips",
+        "rationale": "That describes a median."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "The expected value of a random variable is its mean: the long-run average over many repetitions.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -177,7 +177,7 @@
       "interpretation",
       "family:rv_meaning"
     ],
-    "answer_verification": "Over a great many games, X would average about 18.6 points"
+    "answer_verification": "Over a great many trips, X would average about 6.8 riders"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-q04",
@@ -191,31 +191,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "Let X be the number of cars a dealer sells on a randomly chosen day. The graph shows the probability distribution of X. What is the probability that X is more than 3?",
+    "prompt": "Let X be the number of cars a dealer sells on a randomly chosen day. The graph shows the probability distribution of X. What is the probability that X is at most 2?",
     "choices": [
       {
         "id": "A",
-        "text": "0.50",
-        "rationale": "“More than 3” does not include X = 3 itself."
+        "text": "0.65",
+        "rationale": "That is the probability of the opposite event, that X is not at most 2."
       },
       {
         "id": "B",
-        "text": "0.80",
-        "rationale": "That is the probability of the opposite event, that X is not more than 3."
+        "text": "0.05",
+        "rationale": "That is P(X = 2) alone. Add the bars for every value that is at most 2."
       },
       {
         "id": "C",
-        "text": "0.20",
+        "text": "0.35",
         "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "0.30",
-        "rationale": "That is P(X = 3) alone. Add the bars for every value that is more than 3."
+        "rationale": "“At most 2” includes X = 2 itself."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P(X > 3) = 0.20 = 0.20, the sum of the bars for X = 4.",
+    "explanation": "P(X ≤ 2) = 0.05 + 0.25 + 0.05 = 0.35, the sum of the bars for X = 0, 1, 2.",
     "estimated_time_seconds": 90,
     "tags": [
       "random_variable",
@@ -235,12 +235,13 @@
         "x_label": "Number of cars sold",
         "y_label": "Probability",
         "y_min": 0,
-        "y_max": 0.3,
+        "y_max": 0.4,
         "y_ticks": [
           0,
           0.1,
           0.2,
-          0.3
+          0.3,
+          0.4
         ],
         "bars": {
           "categories": [
@@ -254,19 +255,19 @@
             {
               "label": "",
               "values": [
-                0.1,
-                0.15,
+                0.05,
                 0.25,
+                0.05,
                 0.3,
-                0.2
+                0.35
               ]
             }
           ]
         },
-        "alt": "0: 0.10; 1: 0.15; 2: 0.25; 3: 0.30; 4: 0.20. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of cars sold."
+        "alt": "0: 0.05; 1: 0.25; 2: 0.05; 3: 0.30; 4: 0.35. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of cars sold."
       }
     },
-    "answer_verification": "0.20"
+    "answer_verification": "0.35"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-q05",
@@ -284,27 +285,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That is the most likely value."
-      },
-      {
-        "id": "B",
-        "text": "1.75",
+        "text": "1.7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "8",
+        "rationale": "Multiply each value by its probability, then add."
+      },
+      {
         "id": "C",
-        "text": "2",
+        "text": "2.67",
         "rationale": "Weight each value by its probability."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Multiply each value by its probability, then add."
+        "text": "1",
+        "rationale": "That is the most likely value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "E(X) = 0(0.25) + 1(0.5) + 5(0.25) = 1.75.",
+    "correct_choice": "A",
+    "explanation": "E(X) = 1(0.6) + 2(0.3) + 5(0.1) = 1.7.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -317,21 +318,21 @@
         "caption": "Probability distribution of X",
         "headers": [
           "x",
-          "0",
           "1",
+          "2",
           "5"
         ],
         "rows": [
           [
             "P(X = x)",
-            "0.25",
-            "0.5",
-            "0.25"
+            "0.6",
+            "0.3",
+            "0.1"
           ]
         ]
       }
     },
-    "answer_verification": "1.75"
+    "answer_verification": "1.7"
   },
   {
     "question_id": "apstats-stat-stat-random-variables-easy-q06",
@@ -345,301 +346,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_distributions",
-    "prompt": "X is the number of goals a team scores in a match. One probability is missing from the table. What is P(X = 3)?",
+    "prompt": "X is the number of cars a randomly chosen household owns. One probability is missing from the table. What is P(X = 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "0.25",
-        "rationale": "Recheck which values of the variable qualify."
-      },
-      {
-        "id": "C",
-        "text": "0.8",
-        "rationale": "That is the sum of the other four. Subtract it from 1."
-      },
-      {
-        "id": "D",
-        "text": "0.6",
-        "rationale": "Recheck which values of the variable qualify."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The probabilities add to 1: 1 − (0.1 + 0.2 + 0.4 + 0.1) = 0.2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "table",
-      "family:rv_table_prob"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X, the number of goals a team scores in a match",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.1",
-            "0.2",
-            "0.4",
-            "?",
-            "0.1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.2"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpretation",
-    "prompt": "X is the number of emails a clerk receives in a day. The expected value of X is 46.5. Which interpretation is correct?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "46.5 emails is the single most likely value of X in any one day",
-        "rationale": "The most likely value is the mode; the expected value is an average."
-      },
-      {
-        "id": "B",
-        "text": "In the next day, X will be 46.5 emails",
-        "rationale": "An expected value describes the long run, not one outcome."
-      },
-      {
-        "id": "C",
-        "text": "X is above 46.5 in half of all days",
-        "rationale": "That describes a median."
-      },
-      {
-        "id": "D",
-        "text": "Over a great many days, X would average about 46.5 emails",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The expected value of a random variable is its mean: the long-run average over many repetitions.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "random_variable",
-      "interpretation",
-      "family:rv_meaning"
-    ],
-    "answer_verification": "Over a great many days, X would average about 46.5 emails"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "Let X be the number of items a randomly chosen customer buys at a kiosk. The graph shows the probability distribution of X. What is the probability that X is fewer than 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.05",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.15",
-        "rationale": "That is P(X = 2) alone. Add the bars for every value that is fewer than 2."
+        "text": "0.03",
+        "rationale": "The five probabilities must add to 1."
       },
       {
         "id": "C",
-        "text": "0.95",
-        "rationale": "That is the probability of the opposite event, that X is not fewer than 2."
-      },
-      {
-        "id": "D",
-        "text": "0.20",
-        "rationale": "“Fewer than 2” does not include X = 2 itself."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(X < 2) = 0.05 = 0.05, the sum of the bars for X = 1.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "random_variable",
-      "probability_distribution",
-      "probability",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_probdist",
-      "family:sf_probdist"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Items bought by a customer",
-        "x_label": "Number of items",
-        "y_label": "Probability",
-        "y_min": 0,
-        "y_max": 0.4,
-        "y_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4
-        ],
-        "bars": {
-          "categories": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "series": [
-            {
-              "label": "",
-              "values": [
-                0.05,
-                0.15,
-                0.25,
-                0.15,
-                0.4
-              ]
-            }
-          ]
-        },
-        "alt": "1: 0.05; 2: 0.15; 3: 0.25; 4: 0.15; 5: 0.40. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of items."
-      }
-    },
-    "answer_verification": "0.05"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_value",
-    "prompt": "What is the expected value of X?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.7",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "2.55",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "3.4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2.67",
-        "rationale": "Weight each value by its probability."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "E(X) = 1(0.1) + 2(0.4) + 5(0.5) = 3.4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "random_variable",
-      "family:rv_expected"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Probability distribution of X",
-        "headers": [
-          "x",
-          "1",
-          "2",
-          "5"
-        ],
-        "rows": [
-          [
-            "P(X = x)",
-            "0.1",
-            "0.4",
-            "0.5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "3.4"
-  },
-  {
-    "question_id": "apstats-stat-stat-random-variables-easy-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_random_variables",
-    "lesson_id": "apstats-stat-stat-random-variables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "probability_distributions",
-    "prompt": "X is the number of cars a randomly chosen household owns. One probability is missing from the table. What is P(X = 1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.75",
-        "rationale": "That is the sum of the other four. Subtract it from 1."
-      },
-      {
-        "id": "B",
         "text": "0.2",
         "rationale": "The five values need not be equally likely."
       },
       {
-        "id": "C",
-        "text": "0.25",
-        "rationale": "Correct."
-      },
-      {
         "id": "D",
-        "text": "0.05",
-        "rationale": "The five probabilities must add to 1."
+        "text": "0.75",
+        "rationale": "That is the sum of the other four. Subtract it from 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The probabilities add to 1: 1 − (0.2 + 0.3 + 0.15 + 0.1) = 0.25.",
+    "correct_choice": "A",
+    "explanation": "The probabilities add to 1: 1 − (0.05 + 0.25 + 0.35 + 0.1) = 0.25.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -662,10 +393,10 @@
         "rows": [
           [
             "P(X = x)",
-            "0.2",
+            "0.05",
+            "0.25",
+            "0.35",
             "?",
-            "0.3",
-            "0.15",
             "0.1"
           ]
         ]
@@ -674,7 +405,7 @@
     "answer_verification": "0.25"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-easy-q11",
+    "question_id": "apstats-stat-stat-random-variables-easy-q07",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -685,30 +416,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpretation",
-    "prompt": "X is the number of minutes a bus runs late on a trip. The expected value of X is 6.8. Which interpretation is correct?",
+    "prompt": "X is the number of eggs a flock lays in a day. The expected value of X is 21.3. Which interpretation is correct?",
     "choices": [
       {
         "id": "A",
-        "text": "Over a great many trips, X would average about 6.8 minutes",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "In the next trip, X will be 6.8 minutes",
+        "text": "In the next day, X will be 21.3 eggs",
         "rationale": "An expected value describes the long run, not one outcome."
       },
       {
+        "id": "B",
+        "text": "X is above 21.3 in half of all days",
+        "rationale": "That describes a median."
+      },
+      {
         "id": "C",
-        "text": "6.8 minutes is the single most likely value of X in any one trip",
+        "text": "21.3 eggs is the single most likely value of X in any one day",
         "rationale": "The most likely value is the mode; the expected value is an average."
       },
       {
         "id": "D",
-        "text": "X is above 6.8 in half of all trips",
-        "rationale": "That describes a median."
+        "text": "Over a great many days, X would average about 21.3 eggs",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "The expected value of a random variable is its mean: the long-run average over many repetitions.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -716,10 +447,10 @@
       "interpretation",
       "family:rv_meaning"
     ],
-    "answer_verification": "Over a great many trips, X would average about 6.8 minutes"
+    "answer_verification": "Over a great many days, X would average about 21.3 eggs"
   },
   {
-    "question_id": "apstats-stat-stat-random-variables-easy-q12",
+    "question_id": "apstats-stat-stat-random-variables-easy-q08",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -730,31 +461,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_value",
-    "prompt": "Let X be the number of pets in a randomly chosen household in a town. The graph shows the probability distribution of X. What is the probability that X is at least 3?",
+    "prompt": "Let X be the number of defective bulbs in a randomly chosen pack of four. The graph shows the probability distribution of X. What is the probability that X is fewer than 2?",
     "choices": [
       {
         "id": "A",
-        "text": "0.05",
-        "rationale": "“At least 3” includes X = 3 itself."
+        "text": "0.75",
+        "rationale": "That is the probability of the opposite event, that X is not fewer than 2."
       },
       {
         "id": "B",
-        "text": "0.15",
-        "rationale": "That is P(X = 3) alone. Add the bars for every value that is at least 3."
+        "text": "0.10",
+        "rationale": "That is P(X = 2) alone. Add the bars for every value that is fewer than 2."
       },
       {
         "id": "C",
-        "text": "0.20",
+        "text": "0.25",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.80",
-        "rationale": "That is the probability of the opposite event, that X is not at least 3."
+        "text": "0.15",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P(X ≥ 3) = 0.15 + 0.05 = 0.20, the sum of the bars for X = 3, 4.",
+    "explanation": "P(X < 2) = 0.15 + 0.10 = 0.25, the sum of the bars for X = 0, 1.",
     "estimated_time_seconds": 90,
     "tags": [
       "random_variable",
@@ -770,18 +501,17 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Pets in a household",
-        "x_label": "Number of pets",
+        "caption": "Defective bulbs in a pack",
+        "x_label": "Number of defective bulbs",
         "y_label": "Probability",
         "y_min": 0,
-        "y_max": 0.5,
+        "y_max": 0.4,
         "y_ticks": [
           0,
           0.1,
           0.2,
           0.3,
-          0.4,
-          0.5
+          0.4
         ],
         "bars": {
           "categories": [
@@ -795,18 +525,287 @@
             {
               "label": "",
               "values": [
-                0.45,
-                0.1,
-                0.25,
                 0.15,
-                0.05
+                0.1,
+                0.1,
+                0.35,
+                0.3
               ]
             }
           ]
         },
-        "alt": "0: 0.45; 1: 0.10; 2: 0.25; 3: 0.15; 4: 0.05. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.5. Horizontal axis: Number of pets."
+        "alt": "0: 0.15; 1: 0.10; 2: 0.10; 3: 0.35; 4: 0.30. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.4. Horizontal axis: Number of defective bulbs."
       }
     },
-    "answer_verification": "0.20"
+    "answer_verification": "0.25"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "What is the expected value of X?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "That is the most likely value."
+      },
+      {
+        "id": "B",
+        "text": "7.67",
+        "rationale": "Weight each value by its probability."
+      },
+      {
+        "id": "C",
+        "text": "10.9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "Multiply each value by its probability, then add."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "E(X) = 1(0.1) + 2(0.4) + 20(0.5) = 10.9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "family:rv_expected"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X",
+        "headers": [
+          "x",
+          "1",
+          "2",
+          "20"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.1",
+            "0.4",
+            "0.5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "10.9"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_distributions",
+    "prompt": "X is the number of customers in line at a bakery when a shopper arrives. One probability is missing from the table. What is P(X = 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.03",
+        "rationale": "The five probabilities must add to 1."
+      },
+      {
+        "id": "B",
+        "text": "0.2",
+        "rationale": "The five values need not be equally likely."
+      },
+      {
+        "id": "C",
+        "text": "0.65",
+        "rationale": "That is the sum of the other four. Subtract it from 1."
+      },
+      {
+        "id": "D",
+        "text": "0.35",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The probabilities add to 1: 1 − (0.05 + 0.25 + 0.25 + 0.1) = 0.35.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "random_variable",
+      "table",
+      "family:rv_table_prob"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Probability distribution of X, the number of customers in line at a bakery when a shopper arrives",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "P(X = x)",
+            "0.05",
+            "0.25",
+            "?",
+            "0.25",
+            "0.1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.35"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpretation",
+    "prompt": "X is the number of customers who come to a food truck in an hour. The expected value of X is 12.4. Which interpretation is correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "In the next hour, X will be 12.4 customers",
+        "rationale": "An expected value describes the long run, not one outcome."
+      },
+      {
+        "id": "B",
+        "text": "Over a great many hours, X would average about 12.4 customers",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "12.4 customers is the single most likely value of X in any one hour",
+        "rationale": "The most likely value is the mode; the expected value is an average."
+      },
+      {
+        "id": "D",
+        "text": "X is above 12.4 in half of all hours",
+        "rationale": "That describes a median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The expected value of a random variable is its mean: the long-run average over many repetitions.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "random_variable",
+      "interpretation",
+      "family:rv_meaning"
+    ],
+    "answer_verification": "Over a great many hours, X would average about 12.4 customers"
+  },
+  {
+    "question_id": "apstats-stat-stat-random-variables-easy-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_random_variables",
+    "lesson_id": "apstats-stat-stat-random-variables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_value",
+    "prompt": "Let X be the number of defective bulbs in a randomly chosen pack of four. The graph shows the probability distribution of X. What is the probability that X is more than 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.65",
+        "rationale": "That is the probability of the opposite event, that X is not more than 2."
+      },
+      {
+        "id": "B",
+        "text": "0.20",
+        "rationale": "That is P(X = 2) alone. Add the bars for every value that is more than 2."
+      },
+      {
+        "id": "C",
+        "text": "0.35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.25",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P(X > 2) = 0.05 + 0.30 = 0.35, the sum of the bars for X = 3, 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "random_variable",
+      "probability_distribution",
+      "probability",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_probdist",
+      "family:sf_probdist"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Defective bulbs in a pack",
+        "x_label": "Number of defective bulbs",
+        "y_label": "Probability",
+        "y_min": 0,
+        "y_max": 0.3,
+        "y_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3
+        ],
+        "bars": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "series": [
+            {
+              "label": "",
+              "values": [
+                0.25,
+                0.2,
+                0.2,
+                0.05,
+                0.3
+              ]
+            }
+          ]
+        },
+        "alt": "0: 0.25; 1: 0.20; 2: 0.20; 3: 0.05; 4: 0.30. These are the heights of the bars of a probability distribution. Vertical axis: Probability, 0 to 0.3. Horizontal axis: Number of defective bulbs."
+      }
+    },
+    "answer_verification": "0.35"
   }
 ]

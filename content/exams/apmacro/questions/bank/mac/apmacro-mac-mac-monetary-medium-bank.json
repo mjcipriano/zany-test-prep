@@ -11,39 +11,44 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "Which of the following best illustrates “open market operations”?",
+    "prompt": "Where bank reserves are limited, a central bank sells bonds to drain reserves and push interest rates up. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "The Fed cuts the share of deposits that banks must hold.",
-        "rationale": "That situation is close, but it lacks what defines open market operations."
+        "text": "Discount rate",
+        "rationale": "Discount rate: the interest rate the central bank charges on loans it makes to commercial banks."
       },
       {
         "id": "B",
-        "text": "The Fed lowers the rate it charges banks that borrow from it.",
-        "rationale": "That situation is close, but it lacks what defines open market operations."
-      },
-      {
-        "id": "C",
-        "text": "The Fed buys $50 billion of Treasury securities from banks, adding to their reserves.",
+        "text": "Open market operations",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Interest on reserves",
+        "rationale": "Interest on reserves: the rate the central bank pays banks on the balances they hold with it."
+      },
+      {
         "id": "D",
-        "text": "The Treasury sells newly issued bonds to investors in order to pay for a budget deficit.",
-        "rationale": "That situation is close, but it lacks what defines open market operations."
+        "text": "Loanable funds market",
+        "rationale": "Loanable funds market: the market in which savers supply funds and borrowers demand them, setting the real interest rate."
+      },
+      {
+        "id": "E",
+        "text": "Money demand",
+        "rationale": "Money demand: the amount of wealth people want to hold as cash and checking balances at each interest rate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Open market operations: the buying and selling of government bonds by the central bank to change bank reserves.",
+    "correct_choice": "B",
+    "explanation": "The situation illustrates “open market operations”: the buying and selling of government bonds by the central bank to change bank reserves.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "example",
-      "family:ma_moneta_example"
+      "application",
+      "family:ma_moneta_apply"
     ],
-    "answer_verification": "The Fed buys $50 billion of Treasury securities from banks, adding to their reserves."
+    "answer_verification": "Open market operations"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0002",
@@ -56,40 +61,113 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “expansionary monetary policy”?",
+    "subskill": "reserve_market",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 6%, and the central bank pays 4% interest on reserves. The central bank wants the policy rate to move from 5% to 6%. Which action would do it?",
     "choices": [
       {
         "id": "A",
-        "text": "Congress cuts income taxes and raises its own spending during a recession.",
-        "rationale": "That situation is close, but it lacks what defines expansionary monetary policy."
-      },
-      {
-        "id": "B",
-        "text": "During a recession the Fed cuts its target range for overnight rates by half a point.",
+        "text": "Sell bonds to remove $100 billion of reserves",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Sell bonds to remove $50 billion of reserves",
+        "rationale": "That is half the change needed: the rate would reach only 5.5%."
+      },
+      {
         "id": "C",
-        "text": "The Fed raises the share of deposits that banks must hold.",
-        "rationale": "That situation is close, but it lacks what defines expansionary monetary policy."
+        "text": "Raise the interest rate it pays on reserves from 4% to 5%",
+        "rationale": "SR crosses the sloping part of DR, above the interest paid on reserves, so the policy rate would stay at 5%."
       },
       {
         "id": "D",
-        "text": "The Fed sells bonds, and interest rates rise.",
-        "rationale": "That situation is close, but it lacks what defines expansionary monetary policy."
+        "text": "Buy bonds to add $100 billion of reserves",
+        "rationale": "That would move the policy rate to 4%."
+      },
+      {
+        "id": "E",
+        "text": "Lower the interest rate it pays on reserves from 4% to 3%",
+        "rationale": "SR crosses the sloping part of DR, above the interest paid on reserves, so the policy rate would stay at 5%."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Expansionary monetary policy: action by the central bank that lowers interest rates in order to raise total spending.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Reserves are limited: SR crosses the sloping part of DR, where the rate changes by 1 point for each $100 billion. Moving SR from $200 to $100 billion takes the policy rate from 5% to 6%.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "example",
-      "family:ma_moneta_example"
+      "graph",
+      "family:ag_reserves"
     ],
-    "answer_verification": "During a recession the Fed cuts its target range for overnight rates by half a point."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "The market for bank reserves",
+        "x_label": "Quantity of reserves ($ billions)",
+        "y_label": "Interest rate (%)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lines": [
+          {
+            "label": "DR",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                100,
+                6
+              ],
+              [
+                300,
+                4
+              ],
+              [
+                600,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "SR",
+            "points": [
+              [
+                200,
+                0
+              ],
+              [
+                200,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "DR runs from (0, 6) through (100, 6), (300, 4) to (600, 4). SR runs from (200, 0) to (200, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+      }
+    },
+    "answer_verification": "Sell bonds to remove $100 billion of reserves"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0003",
@@ -102,40 +180,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “interest on reserves”?",
+    "subskill": "quantity_theory",
+    "prompt": "An economy's money supply is $2 trillion and each dollar is spent 2 times a year on final goods and services. What is nominal GDP?",
     "choices": [
       {
         "id": "A",
-        "text": "The Treasury pays interest twice a year to the commercial banks that hold its ten-year bonds.",
-        "rationale": "That situation is close, but it lacks what defines interest on reserves."
+        "text": "$40 trillion",
+        "rationale": "That is ten times too large. PQ = MV = 2 × 2 = $4 trillion."
       },
       {
         "id": "B",
-        "text": "A bank pays its customers 3% on their savings accounts.",
-        "rationale": "That situation is close, but it lacks what defines interest on reserves."
+        "text": "$1 trillion",
+        "rationale": "Multiply the money supply by velocity; do not divide."
       },
       {
         "id": "C",
-        "text": "The Fed raises what it pays banks on their deposits at the Fed, so banks lend less to others.",
-        "rationale": "Correct."
+        "text": "$8 trillion",
+        "rationale": "Multiply by velocity once."
       },
       {
         "id": "D",
-        "text": "A bank short of funds borrows from the Fed and pays 5.5%.",
-        "rationale": "That situation is close, but it lacks what defines interest on reserves."
+        "text": "$4 trillion",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "$6 trillion",
+        "rationale": "Each dollar is spent 2 times in all, and the first time is one of the 2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Interest on reserves: the rate the central bank pays banks on the balances they hold with it.",
+    "correct_choice": "D",
+    "explanation": "PQ = MV = 2 × 2 = $4 trillion.",
     "estimated_time_seconds": 80,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "example",
-      "family:ma_moneta_example"
+      "velocity",
+      "family:ma_velocity"
     ],
-    "answer_verification": "The Fed raises what it pays banks on their deposits at the Fed, so banks lend less to others."
+    "answer_verification": "$4 trillion"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0004",
@@ -149,39 +230,44 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "A central bank's committee votes to move its target for overnight lending between banks up by a quarter point. Which statement describes the idea this situation illustrates?",
+    "prompt": "Which of the following best illustrates “quantity theory of money”?",
     "choices": [
       {
         "id": "A",
-        "text": "The rate of inflation that a central bank aims to achieve over time",
-        "rationale": "That changes a key part of the definition."
+        "text": "A central bank finds that the public wants more currency during the holidays.",
+        "rationale": "That situation is close, but it is not “quantity theory of money”: the theory that, in the long run, a change in the money supply causes a proportional change in the price level."
       },
       {
         "id": "B",
-        "text": "The interest rate that commercial banks charge their most reliable business borrowers",
-        "rationale": "That changes a key part of the definition."
+        "text": "A country doubles its money supply, and after some years prices have doubled while output is unchanged.",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The interest rate that the Treasury pays on newly issued ten-year bonds",
-        "rationale": "That changes a key part of the definition."
+        "text": "Oil becomes dearer, firms raise their prices, and the money supply does not change at all.",
+        "rationale": "That situation is close, but it is not “quantity theory of money”: the theory that, in the long run, a change in the money supply causes a proportional change in the price level."
       },
       {
         "id": "D",
-        "text": "The short-term interest rate that a central bank targets in order to carry out monetary policy",
-        "rationale": "Correct."
+        "text": "A country doubles its money supply, and its real output doubles while prices stay the same.",
+        "rationale": "That situation is close, but it is not “quantity theory of money”: the theory that, in the long run, a change in the money supply causes a proportional change in the price level."
+      },
+      {
+        "id": "E",
+        "text": "People hold less cash when interest rates climb.",
+        "rationale": "That situation is close, but it is not “quantity theory of money”: the theory that, in the long run, a change in the money supply causes a proportional change in the price level."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The situation shows policy rate: the short-term interest rate that a central bank targets in order to carry out monetary policy.",
+    "correct_choice": "B",
+    "explanation": "Quantity theory of money: the theory that, in the long run, a change in the money supply causes a proportional change in the price level.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "principle",
-      "family:ma_moneta_principle"
+      "example",
+      "family:ma_moneta_example"
     ],
-    "answer_verification": "The short-term interest rate that a central bank targets in order to carry out monetary policy"
+    "answer_verification": "A country doubles its money supply, and after some years prices have doubled while output is unchanged."
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0005",
@@ -194,38 +280,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quantity_theory",
-    "prompt": "An economy's money supply is $5 trillion and each dollar is spent 2 times a year on final goods and services. What is nominal GDP?",
+    "subskill": "applications",
+    "prompt": "An economist argues that printing more currency only raises prices in the long run. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "$10 trillion",
-        "rationale": "Correct."
+        "text": "Discount rate",
+        "rationale": "Discount rate: the interest rate the central bank charges on loans it makes to commercial banks."
       },
       {
         "id": "B",
-        "text": "$2.5 trillion",
-        "rationale": "Multiply the money supply by velocity."
+        "text": "Federal funds rate",
+        "rationale": "Federal funds rate: the interest rate banks charge one another on overnight loans of reserves."
       },
       {
         "id": "C",
-        "text": "$7 trillion",
-        "rationale": "Multiply; do not add."
+        "text": "Expansionary monetary policy",
+        "rationale": "Expansionary monetary policy: action by the central bank that lowers interest rates in order to raise total spending."
       },
       {
         "id": "D",
-        "text": "$20 trillion",
-        "rationale": "Multiply by velocity once."
+        "text": "Quantity theory of money",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "Central bank",
+        "rationale": "Central bank: the institution that conducts a nation's monetary policy and acts as banker to its banks."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "PQ = MV = 5 × 2 = $10 trillion.",
+    "correct_choice": "D",
+    "explanation": "The situation illustrates “quantity theory of money”: the theory that, in the long run, a change in the money supply causes a proportional change in the price level.",
     "estimated_time_seconds": 80,
     "tags": [
-      "velocity",
-      "family:ma_velocity"
+      "ma_moneta",
+      "macroeconomics",
+      "application",
+      "family:ma_moneta_apply"
     ],
-    "answer_verification": "$10 trillion"
+    "answer_verification": "Quantity theory of money"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0006",
@@ -238,38 +331,113 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quantity_theory",
-    "prompt": "An economy's money supply is $4 trillion and each dollar is spent 6 times a year on final goods and services. What is nominal GDP?",
+    "subskill": "reserve_market",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 7%, and the central bank pays 5% interest on reserves. The central bank wants the policy rate to move from 5% to 4%. Which action would do it?",
     "choices": [
       {
         "id": "A",
-        "text": "$144 trillion",
-        "rationale": "Multiply by velocity once."
+        "text": "Raise the interest rate it pays on reserves from 5% to 6%",
+        "rationale": "That would move the policy rate the other way."
       },
       {
         "id": "B",
-        "text": "$24 trillion",
-        "rationale": "Correct."
+        "text": "Lower the discount rate from 7% to 6%",
+        "rationale": "That moves the top of DR. With ample reserves SR crosses DR at the bottom, on the flat part."
       },
       {
         "id": "C",
-        "text": "$10 trillion",
-        "rationale": "Multiply; do not add."
+        "text": "Sell bonds to remove $100 billion of reserves",
+        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 5%."
       },
       {
         "id": "D",
-        "text": "$0.67 trillion",
-        "rationale": "Multiply the money supply by velocity."
+        "text": "Buy bonds to add $100 billion of reserves",
+        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 5%."
+      },
+      {
+        "id": "E",
+        "text": "Lower the interest rate it pays on reserves from 5% to 4%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "PQ = MV = 4 × 6 = $24 trillion.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "E",
+    "explanation": "Reserves are ample: SR crosses DR where it is flat, at the rate paid on reserves. Banks will not lend for less than they can earn at the central bank, so moving that rate to 4% moves the policy rate with it. A $100 billion change in reserves leaves SR on the flat part.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "velocity",
-      "family:ma_velocity"
+      "graph",
+      "family:ag_reserves"
     ],
-    "answer_verification": "$24 trillion"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "The market for bank reserves",
+        "x_label": "Quantity of reserves ($ billions)",
+        "y_label": "Interest rate (%)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lines": [
+          {
+            "label": "DR",
+            "points": [
+              [
+                0,
+                7
+              ],
+              [
+                100,
+                7
+              ],
+              [
+                300,
+                5
+              ],
+              [
+                600,
+                5
+              ]
+            ]
+          },
+          {
+            "label": "SR",
+            "points": [
+              [
+                400,
+                0
+              ],
+              [
+                400,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "DR runs from (0, 7) through (100, 7), (300, 5) to (600, 5). SR runs from (400, 0) to (400, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+      }
+    },
+    "answer_verification": "Lower the interest rate it pays on reserves from 5% to 4%"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0007",
@@ -282,76 +450,37 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "quantity_theory",
-    "prompt": "An economy's money supply is $4 trillion and each dollar is spent 3 times a year on final goods and services. What is nominal GDP?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "$36 trillion",
-        "rationale": "Multiply by velocity once."
-      },
-      {
-        "id": "B",
-        "text": "$1.33 trillion",
-        "rationale": "Multiply the money supply by velocity."
-      },
-      {
-        "id": "C",
-        "text": "$7 trillion",
-        "rationale": "Multiply; do not add."
-      },
-      {
-        "id": "D",
-        "text": "$12 trillion",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "PQ = MV = 4 × 3 = $12 trillion.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "velocity",
-      "family:ma_velocity"
-    ],
-    "answer_verification": "$12 trillion"
-  },
-  {
-    "question_id": "apmacro-mac-mac-monetary-medium-b0008",
-    "exam_id": "apmacro",
-    "exam_name": "AP Macro",
-    "domain": "macroeconomics",
-    "section": "mac_u4",
-    "skill": "mac_monetary",
-    "lesson_id": "apmacro-mac-mac-monetary-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "reserve_market",
-    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 4%, and the central bank pays 2% interest on reserves. The central bank wants the policy rate to move from 2% to 1%. Which action would do it?",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 4%, and the central bank pays 2% interest on reserves. The central bank wants the policy rate to move from 3% to 2%. Which action would do it?",
     "choices": [
       {
         "id": "A",
-        "text": "Lower the interest rate it pays on reserves from 2% to 1%",
-        "rationale": "Correct."
+        "text": "Buy bonds to add $50 billion of reserves",
+        "rationale": "That is half the change needed: the rate would reach only 2.5%."
       },
       {
         "id": "B",
-        "text": "Raise the interest rate it pays on reserves from 2% to 3%",
-        "rationale": "That would move the policy rate the other way."
+        "text": "Sell bonds to remove $100 billion of reserves",
+        "rationale": "That would move the policy rate to 4%."
       },
       {
         "id": "C",
-        "text": "Sell bonds to remove $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 2%."
+        "text": "Lower the interest rate it pays on reserves from 2% to 1%",
+        "rationale": "SR crosses the sloping part of DR, above the interest paid on reserves, so the policy rate would stay at 3%."
       },
       {
         "id": "D",
+        "text": "Raise the interest rate it pays on reserves from 2% to 3%",
+        "rationale": "SR crosses the sloping part of DR, above the interest paid on reserves, so the policy rate would stay at 3%."
+      },
+      {
+        "id": "E",
         "text": "Buy bonds to add $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 2%."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Reserves are ample: SR crosses DR where it is flat, at the rate paid on reserves. Banks will not lend for less than they can earn at the central bank, so moving that rate to 1% moves the policy rate with it. A $100 billion change in reserves leaves SR on the flat part.",
+    "correct_choice": "E",
+    "explanation": "Reserves are limited: SR crosses the sloping part of DR, where the rate changes by 1 point for each $100 billion. Moving SR from $200 to $300 billion takes the policy rate from 3% to 2%.",
     "estimated_time_seconds": 95,
     "tags": [
       "graph",
@@ -414,20 +543,71 @@
             "label": "SR",
             "points": [
               [
-                400,
+                200,
                 0
               ],
               [
-                400,
+                200,
                 8
               ]
             ]
           }
         ],
-        "alt": "DR runs from (0, 4) through (100, 4), (300, 2) to (600, 2). SR runs from (400, 0) to (400, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+        "alt": "DR runs from (0, 4) through (100, 4), (300, 2) to (600, 2). SR runs from (200, 0) to (200, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
       }
     },
-    "answer_verification": "Lower the interest rate it pays on reserves from 2% to 1%"
+    "answer_verification": "Buy bonds to add $100 billion of reserves"
+  },
+  {
+    "question_id": "apmacro-mac-mac-monetary-medium-b0008",
+    "exam_id": "apmacro",
+    "exam_name": "AP Macro",
+    "domain": "macroeconomics",
+    "section": "mac_u4",
+    "skill": "mac_monetary",
+    "lesson_id": "apmacro-mac-mac-monetary-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "applications",
+    "prompt": "A $20 trillion economy with a $5 trillion money supply turns each dollar over four times. Which statement describes the idea this situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The number of days that it takes for a payment to reach the seller's bank account",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "B",
+        "text": "The speed at which the central bank can change the money supply",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "C",
+        "text": "The number of times banks can lend each dollar of reserves",
+        "rationale": "That changes a key part of the definition."
+      },
+      {
+        "id": "D",
+        "text": "The average number of times a unit of currency is spent on final goods and services in a year",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "The rate at which a country's supply of currency and deposits grows from one year to the next",
+        "rationale": "That changes a key part of the definition."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The situation illustrates “velocity of money”: the average number of times a unit of currency is spent on final goods and services in a year.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "ma_moneta",
+      "macroeconomics",
+      "principle",
+      "family:ma_moneta_principle"
+    ],
+    "answer_verification": "The average number of times a unit of currency is spent on final goods and services in a year"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0009",
@@ -441,39 +621,44 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "applications",
-    "prompt": "The Fed announces a target range for the rate on overnight interbank loans. Which of the following does this best illustrate?",
+    "prompt": "Which of the following best illustrates “discount rate”?",
     "choices": [
       {
         "id": "A",
-        "text": "Ample reserves",
-        "rationale": "The situation does not show that."
+        "text": "A store takes 5% off the bill of any customer who pays in cash.",
+        "rationale": "That situation is close, but it is not “discount rate”: the interest rate the central bank charges on loans it makes to commercial banks."
       },
       {
         "id": "B",
-        "text": "Money demand",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Federal funds rate",
+        "text": "A bank short of reserves borrows directly from the Fed and pays 5.5%.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Banks lend spare reserves to each other overnight at 5%.",
+        "rationale": "That situation is close, but it is not “discount rate”: the interest rate the central bank charges on loans it makes to commercial banks."
+      },
+      {
         "id": "D",
-        "text": "Reserve requirement",
-        "rationale": "The situation does not show that."
+        "text": "The Fed pays banks 4.9% a year on the balances that they keep on deposit with it.",
+        "rationale": "That situation is close, but it is not “discount rate”: the interest rate the central bank charges on loans it makes to commercial banks."
+      },
+      {
+        "id": "E",
+        "text": "A bank charges its best corporate customers 6% on loans.",
+        "rationale": "That situation is close, but it is not “discount rate”: the interest rate the central bank charges on loans it makes to commercial banks."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The situation shows federal funds rate: the interest rate banks charge one another on overnight loans of reserves.",
+    "correct_choice": "B",
+    "explanation": "Discount rate: the interest rate the central bank charges on loans it makes to commercial banks.",
     "estimated_time_seconds": 80,
     "tags": [
       "ma_moneta",
       "macroeconomics",
-      "application",
-      "family:ma_moneta_apply"
+      "example",
+      "family:ma_moneta_example"
     ],
-    "answer_verification": "Federal funds rate"
+    "answer_verification": "A bank short of reserves borrows directly from the Fed and pays 5.5%."
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0010",
@@ -486,40 +671,113 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “contractionary monetary policy”?",
+    "subskill": "reserve_market",
+    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 6%, and the central bank pays 4% interest on reserves. The central bank wants the policy rate to move from 4% to 5%. Which action would do it?",
     "choices": [
       {
         "id": "A",
-        "text": "Congress raises taxes to cool an overheated economy.",
-        "rationale": "That situation is close, but it lacks what defines contractionary monetary policy."
+        "text": "Lower the interest rate it pays on reserves from 4% to 3%",
+        "rationale": "That would move the policy rate the other way."
       },
       {
         "id": "B",
-        "text": "The Fed buys bonds, and interest rates fall.",
-        "rationale": "That situation is close, but it lacks what defines contractionary monetary policy."
+        "text": "Raise the discount rate from 6% to 7%",
+        "rationale": "That moves the top of DR. With ample reserves SR crosses DR at the bottom, on the flat part."
       },
       {
         "id": "C",
-        "text": "To fight inflation the Fed lifts its target range for overnight rates three times in a year.",
+        "text": "Raise the interest rate it pays on reserves from 4% to 5%",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The Fed lowers the rate it pays banks on their reserves.",
-        "rationale": "That situation is close, but it lacks what defines contractionary monetary policy."
+        "text": "Sell bonds to remove $100 billion of reserves",
+        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 4%."
+      },
+      {
+        "id": "E",
+        "text": "Buy bonds to add $100 billion of reserves",
+        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 4%."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Contractionary monetary policy: action by the central bank that raises interest rates in order to reduce total spending.",
-    "estimated_time_seconds": 80,
+    "explanation": "Reserves are ample: SR crosses DR where it is flat, at the rate paid on reserves. Banks will not lend for less than they can earn at the central bank, so moving that rate to 5% moves the policy rate with it. A $100 billion change in reserves leaves SR on the flat part.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ma_moneta",
-      "macroeconomics",
-      "example",
-      "family:ma_moneta_example"
+      "graph",
+      "family:ag_reserves"
     ],
-    "answer_verification": "To fight inflation the Fed lifts its target range for overnight rates three times in a year."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "The market for bank reserves",
+        "x_label": "Quantity of reserves ($ billions)",
+        "y_label": "Interest rate (%)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "lines": [
+          {
+            "label": "DR",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                200,
+                6
+              ],
+              [
+                400,
+                4
+              ],
+              [
+                600,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "SR",
+            "points": [
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "DR runs from (0, 6) through (200, 6), (400, 4) to (600, 4). SR runs from (500, 0) to (500, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
+      }
+    },
+    "answer_verification": "Raise the interest rate it pays on reserves from 4% to 5%"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0011",
@@ -532,108 +790,43 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "reserve_market",
-    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 5%, and the central bank pays 3% interest on reserves. The central bank wants the policy rate to move from 3% to 2%. Which action would do it?",
+    "subskill": "quantity_theory",
+    "prompt": "An economy's money supply is $10 trillion and each dollar is spent 2 times a year on final goods and services. What is nominal GDP?",
     "choices": [
       {
         "id": "A",
-        "text": "Buy bonds to add $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 3%."
+        "text": "$5 trillion",
+        "rationale": "Multiply the money supply by velocity; do not divide."
       },
       {
         "id": "B",
-        "text": "Sell bonds to remove $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 3%."
+        "text": "$12 trillion",
+        "rationale": "Multiply; do not add."
       },
       {
         "id": "C",
-        "text": "Lower the interest rate it pays on reserves from 3% to 2%",
-        "rationale": "Correct."
+        "text": "$30 trillion",
+        "rationale": "Each dollar is spent 2 times in all, and the first time is one of the 2."
       },
       {
         "id": "D",
-        "text": "Raise the interest rate it pays on reserves from 3% to 4%",
-        "rationale": "That would move the policy rate the other way."
+        "text": "$40 trillion",
+        "rationale": "Multiply by velocity once."
+      },
+      {
+        "id": "E",
+        "text": "$20 trillion",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Reserves are ample: SR crosses DR where it is flat, at the rate paid on reserves. Banks will not lend for less than they can earn at the central bank, so moving that rate to 2% moves the policy rate with it. A $100 billion change in reserves leaves SR on the flat part.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "E",
+    "explanation": "PQ = MV = 10 × 2 = $20 trillion.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "family:ag_reserves"
+      "velocity",
+      "family:ma_velocity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "The market for bank reserves",
-        "x_label": "Quantity of reserves ($ billions)",
-        "y_label": "Interest rate (%)",
-        "x_min": 0,
-        "x_max": 600,
-        "y_min": 0,
-        "y_max": 8,
-        "x_ticks": [
-          0,
-          100,
-          200,
-          300,
-          400,
-          500,
-          600
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "lines": [
-          {
-            "label": "DR",
-            "points": [
-              [
-                0,
-                5
-              ],
-              [
-                100,
-                5
-              ],
-              [
-                300,
-                3
-              ],
-              [
-                600,
-                3
-              ]
-            ]
-          },
-          {
-            "label": "SR",
-            "points": [
-              [
-                400,
-                0
-              ],
-              [
-                400,
-                8
-              ]
-            ]
-          }
-        ],
-        "alt": "DR runs from (0, 5) through (100, 5), (300, 3) to (600, 3). SR runs from (400, 0) to (400, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
-      }
-    },
-    "answer_verification": "Lower the interest rate it pays on reserves from 3% to 2%"
+    "answer_verification": "$20 trillion"
   },
   {
     "question_id": "apmacro-mac-mac-monetary-medium-b0012",
@@ -646,107 +839,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "reserve_market",
-    "prompt": "DR is banks' demand for reserves and SR the supply set by the central bank. The discount rate is 4%, and the central bank pays 2% interest on reserves. The central bank wants the policy rate to move from 2% to 1%. Which action would do it?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “federal funds rate”?",
     "choices": [
       {
         "id": "A",
-        "text": "Sell bonds to remove $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 2%."
+        "text": "The federal government lends to college students at 5.5% a year for ten years.",
+        "rationale": "That situation is close, but it is not “federal funds rate”: the interest rate banks charge one another on overnight loans of reserves."
       },
       {
         "id": "B",
-        "text": "Buy bonds to add $100 billion of reserves",
-        "rationale": "SR would still cross the flat part of DR, so the rate would stay at 2%."
+        "text": "A bank that is short of reserves borrows directly from the Fed and pays 5.5%.",
+        "rationale": "That situation is close, but it is not “federal funds rate”: the interest rate banks charge one another on overnight loans of reserves."
       },
       {
         "id": "C",
-        "text": "Raise the interest rate it pays on reserves from 2% to 3%",
-        "rationale": "That would move the policy rate the other way."
+        "text": "One bank lends its spare reserves to another until tomorrow at 5.3%.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Lower the interest rate it pays on reserves from 2% to 1%",
-        "rationale": "Correct."
+        "text": "The Treasury pays 4% on its ten-year bonds.",
+        "rationale": "That situation is close, but it is not “federal funds rate”: the interest rate banks charge one another on overnight loans of reserves."
+      },
+      {
+        "id": "E",
+        "text": "A bank pays savers 3% on their deposits.",
+        "rationale": "That situation is close, but it is not “federal funds rate”: the interest rate banks charge one another on overnight loans of reserves."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Reserves are ample: SR crosses DR where it is flat, at the rate paid on reserves. Banks will not lend for less than they can earn at the central bank, so moving that rate to 1% moves the policy rate with it. A $100 billion change in reserves leaves SR on the flat part.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Federal funds rate: the interest rate banks charge one another on overnight loans of reserves.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "family:ag_reserves"
+      "ma_moneta",
+      "macroeconomics",
+      "example",
+      "family:ma_moneta_example"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "The market for bank reserves",
-        "x_label": "Quantity of reserves ($ billions)",
-        "y_label": "Interest rate (%)",
-        "x_min": 0,
-        "x_max": 600,
-        "y_min": 0,
-        "y_max": 8,
-        "x_ticks": [
-          0,
-          100,
-          200,
-          300,
-          400,
-          500,
-          600
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "lines": [
-          {
-            "label": "DR",
-            "points": [
-              [
-                0,
-                4
-              ],
-              [
-                200,
-                4
-              ],
-              [
-                400,
-                2
-              ],
-              [
-                600,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "SR",
-            "points": [
-              [
-                500,
-                0
-              ],
-              [
-                500,
-                8
-              ]
-            ]
-          }
-        ],
-        "alt": "DR runs from (0, 4) through (200, 4), (400, 2) to (600, 2). SR runs from (500, 0) to (500, 8). Horizontal axis: Quantity of reserves ($ billions), 0 to 600. Vertical axis: Interest rate (%), 0 to 8."
-      }
-    },
-    "answer_verification": "Lower the interest rate it pays on reserves from 2% to 1%"
+    "answer_verification": "One bank lends its spare reserves to another until tomorrow at 5.3%."
   }
 ]

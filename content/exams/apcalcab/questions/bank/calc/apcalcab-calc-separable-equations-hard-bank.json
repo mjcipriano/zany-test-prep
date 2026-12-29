@@ -10,38 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 5 when x = 0, what is y when x = 1? (y > 0)",
+    "subskill": "solutions",
+    "prompt": "For dy/dx = 4 − y with y(0) = 6, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Take the square root: the relation gives y²."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Separate the variables: y dy = x dx."
-      },
-      {
-        "id": "C",
-        "text": "√26",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0",
+        "rationale": "At y = 0 the slope is 4, so y does not stay there."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "y changes from its starting value, because the slope there is −2."
+      },
+      {
         "id": "D",
-        "text": "√77",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "−4",
+        "rationale": "Set 4 − y equal to 0 and check the sign."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 25, so y² = 26 and y = √26.",
+    "correct_choice": "A",
+    "explanation": "dy/dx is 0 at y = 4. Above that line the slope is negative, so the solution falls toward y = 4 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "family:de_separable"
+      "equilibrium",
+      "family:de_general"
     ],
-    "answer_verification": "√26"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0002",
@@ -54,39 +55,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 2 days, 1/3 of the original amount remains. What is k?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = x/y and y = 2 when x = 0, what is y when x = 2? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "−(ln 3)/2",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "√6",
+        "rationale": "Use the starting point: y² − x² = 4 there."
       },
       {
         "id": "B",
-        "text": "1/6",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "2",
+        "rationale": "y changes when x changes."
       },
       {
         "id": "C",
-        "text": "(ln 3)/2",
+        "text": "2√2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2 ln 3",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "8",
+        "rationale": "That is y². Take the square root."
       }
     ],
     "correct_choice": "C",
-    "explanation": "e^(−2k) = 1/3 gives −2k = −ln 3, so k = (ln 3)/2.",
+    "explanation": "y dy = x dx gives y² = x² + C. The starting point gives C = 4, so y² = 8 and y = 2√2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "family:de_separable"
     ],
-    "answer_verification": "(ln 3)/2"
+    "answer_verification": "2√2"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0003",
@@ -99,39 +99,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For dy/dx = 7 − y with y(0) = 0, what is the limit of y as x approaches ∞?",
+    "subskill": "exponential_models",
+    "prompt": "The quantity y satisfies dy/dt = ky. At t = 0, y = 6, and at t = 3, y = 12. What is y at t = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "∞",
-        "rationale": "The slope shrinks to 0 as y approaches the equilibrium."
+        "text": "96",
+        "rationale": "From t = 0 to t = 9 there are 3 such steps."
       },
       {
         "id": "B",
-        "text": "−7",
-        "rationale": "The equilibrium is where dy/dx = 0."
+        "text": "48",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "The solution moves away from 0 because the slope there is positive."
+        "text": "24",
+        "rationale": "That adds 6 every 3 units of time. The quantity is multiplied by 2 each time."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Correct."
+        "text": "54",
+        "rationale": "The quantity grows by a factor, not in proportion to t."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "y = 7 is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward 7 and levels off: y = 7(1 − e^(−x)).",
+    "correct_choice": "B",
+    "explanation": "In 3 units of time y is multiplied by 2. From t = 0 to t = 9 that happens 3 times: 6·2³ = 48.",
     "estimated_time_seconds": 80,
     "tags": [
-      "differential-equations",
-      "equilibrium",
-      "family:de_general"
+      "exponential",
+      "family:de_exponential"
     ],
-    "answer_verification": "7"
+    "answer_verification": "48"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0004",
@@ -145,37 +144,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 5 when x = 0, what is y when x = 7? (y > 0)",
+    "prompt": "If dy/dx = −x/y and y = 3 when x = 4, what is y when x = 2? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "5√5",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "3",
+        "rationale": "y changes when x changes."
       },
       {
         "id": "B",
-        "text": "74",
-        "rationale": "Take the square root: the relation gives y²."
+        "text": "√7",
+        "rationale": "Use the starting point: y² + x² = 25 there."
       },
       {
         "id": "C",
-        "text": "√74",
+        "text": "√21",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Separate the variables: y dy = x dx."
+        "text": "21",
+        "rationale": "That is y². Take the square root."
       }
     ],
     "correct_choice": "C",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 25, so y² = 74 and y = √74.",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 25, so y² = 21 and y = √21.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "family:de_separable"
     ],
-    "answer_verification": "√74"
+    "answer_verification": "√21"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0005",
@@ -188,39 +187,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 6 days, 1/2 of the original amount remains. What is k?",
+    "subskill": "solutions",
+    "prompt": "For dy/dx = 12 − 3y with y(0) = 7, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "(ln 2)/6",
-        "rationale": "Correct."
+        "text": "−4",
+        "rationale": "Set 12 − 3y equal to 0 and check the sign."
       },
       {
         "id": "B",
-        "text": "6 ln 2",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "0",
+        "rationale": "At y = 0 the slope is 12, so y does not stay there."
       },
       {
         "id": "C",
-        "text": "−(ln 2)/6",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "7",
+        "rationale": "y changes from its starting value, because the slope there is −9."
       },
       {
         "id": "D",
-        "text": "1/12",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "e^(−6k) = 1/2 gives −6k = −ln 2, so k = (ln 2)/6.",
+    "correct_choice": "D",
+    "explanation": "dy/dx is 0 at y = 4. Above that line the slope is negative, so the solution falls toward y = 4 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "equilibrium",
+      "family:de_general"
     ],
-    "answer_verification": "(ln 2)/6"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0006",
@@ -234,38 +233,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solutions",
-    "prompt": "For dy/dx = 3 − y with y(0) = 0, what is the limit of y as x approaches ∞?",
+    "prompt": "For dy/dx = 16 − 4y with y(0) = 3, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "The equilibrium is where dy/dx = 0."
+        "text": "0",
+        "rationale": "At y = 0 the slope is 16, so y does not stay there."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The solution moves away from 0 because the slope there is positive."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "3",
-        "rationale": "Correct."
+        "rationale": "y changes from its starting value, because the slope there is 4."
       },
       {
         "id": "D",
-        "text": "∞",
-        "rationale": "The slope shrinks to 0 as y approaches the equilibrium."
+        "text": "16",
+        "rationale": "Set 16 − 4y equal to 0 and solve for y."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y = 3 is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward 3 and levels off: y = 3(1 − e^(−x)).",
+    "correct_choice": "B",
+    "explanation": "dy/dx is 0 at y = 4. Below that line the slope is positive, so the solution rises toward y = 4 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "equilibrium",
       "family:de_general"
     ],
-    "answer_verification": "3"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0007",
@@ -279,37 +278,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 3 when x = 0, what is y when x = 1? (y > 0)",
+    "prompt": "If dy/dx = x/y and y = 3 when x = 1, what is y when x = 9? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "√10",
-        "rationale": "Correct."
+        "text": "2√21",
+        "rationale": "Use the starting point: y² − x² = 8 there."
       },
       {
         "id": "B",
-        "text": "√29",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "89",
+        "rationale": "That is y². Take the square root."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Separate the variables: y dy = x dx."
+        "text": "√89",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Take the square root: the relation gives y²."
+        "text": "3",
+        "rationale": "y changes when x changes."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 9, so y² = 10 and y = √10.",
+    "correct_choice": "C",
+    "explanation": "y dy = x dx gives y² = x² + C. The starting point gives C = 8, so y² = 89 and y = √89.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "family:de_separable"
     ],
-    "answer_verification": "√10"
+    "answer_verification": "√89"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0008",
@@ -323,38 +322,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solutions",
-    "prompt": "For dy/dx = 10 − y with y(0) = 0, what is the limit of y as x approaches ∞?",
+    "prompt": "For dy/dx = 12 − 3y with y(0) = 12, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "−10",
-        "rationale": "The equilibrium is where dy/dx = 0."
+        "text": "12",
+        "rationale": "y changes from its starting value, because the slope there is −24."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "The solution moves away from 0 because the slope there is positive."
-      },
-      {
-        "id": "C",
-        "text": "10",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "8",
+        "rationale": "The solution does not stop halfway. It keeps coming closer to the line where the slope is 0."
+      },
+      {
         "id": "D",
-        "text": "∞",
-        "rationale": "The slope shrinks to 0 as y approaches the equilibrium."
+        "text": "16",
+        "rationale": "The starting value is not added to the limit."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y = 10 is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward 10 and levels off: y = 10(1 − e^(−x)).",
+    "correct_choice": "B",
+    "explanation": "dy/dx is 0 at y = 4. Above that line the slope is negative, so the solution falls toward y = 4 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "equilibrium",
       "family:de_general"
     ],
-    "answer_verification": "10"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0009",
@@ -367,38 +366,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 4 when x = 0, what is y when x = 4? (y > 0)",
+    "subskill": "exponential_models",
+    "prompt": "The quantity y satisfies dy/dt = ky. At t = 0, y = 12, and at t = 3, y = 36. What is y at t = 12?",
     "choices": [
       {
         "id": "A",
-        "text": "4√2",
-        "rationale": "Correct."
+        "text": "108",
+        "rationale": "That adds 24 every 3 units of time. The quantity is multiplied by 3 each time."
       },
       {
         "id": "B",
-        "text": "√65",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "972",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "Take the square root: the relation gives y²."
+        "text": "2916",
+        "rationale": "From t = 0 to t = 12 there are 4 such steps."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Separate the variables: y dy = x dx."
+        "text": "144",
+        "rationale": "It is multiplied by 3 a total of 4 times, not by 3·4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 16, so y² = 32 and y = 4√2.",
+    "correct_choice": "B",
+    "explanation": "In 3 units of time y is multiplied by 3. From t = 0 to t = 12 that happens 4 times: 12·3⁴ = 972.",
     "estimated_time_seconds": 80,
     "tags": [
-      "differential-equations",
-      "family:de_separable"
+      "exponential",
+      "family:de_exponential"
     ],
-    "answer_verification": "4√2"
+    "answer_verification": "972"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0010",
@@ -411,38 +410,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 4 when x = 0, what is y when x = 2? (y > 0)",
+    "subskill": "solutions",
+    "prompt": "For dy/dx = 8 − 4y with y(0) = 10, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "√53",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "−2",
+        "rationale": "Set 8 − 4y equal to 0 and check the sign."
       },
       {
         "id": "B",
-        "text": "2√5",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Separate the variables: y dy = x dx."
+        "text": "0",
+        "rationale": "At y = 0 the slope is 8, so y does not stay there."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Take the square root: the relation gives y²."
+        "text": "10",
+        "rationale": "y changes from its starting value, because the slope there is −32."
       }
     ],
     "correct_choice": "B",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 16, so y² = 20 and y = 2√5.",
+    "explanation": "dy/dx is 0 at y = 2. Above that line the slope is negative, so the solution falls toward y = 2 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "family:de_separable"
+      "equilibrium",
+      "family:de_general"
     ],
-    "answer_verification": "2√5"
+    "answer_verification": "2"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0011",
@@ -455,39 +455,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 9 days, 1/4 of the original amount remains. What is k?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = −x/y and y = 3 when x = 4, what is y when x = 3? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "−(ln 4)/9",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/36",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "√2",
+        "rationale": "Check the sign of x² in the solution."
       },
       {
         "id": "C",
-        "text": "9 ln 4",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "16",
+        "rationale": "That is y². Take the square root."
       },
       {
         "id": "D",
-        "text": "(ln 4)/9",
-        "rationale": "Correct."
+        "text": "√6",
+        "rationale": "Use the starting point: y² + x² = 25 there."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "e^(−9k) = 1/4 gives −9k = −ln 4, so k = (ln 4)/9.",
+    "correct_choice": "A",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 25, so y² = 16 and y = 4.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "family:de_separable"
     ],
-    "answer_verification": "(ln 4)/9"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0012",
@@ -501,37 +500,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "separable",
-    "prompt": "If dy/dx = x/y and y = 2 when x = 0, what is y when x = 6? (y > 0)",
+    "prompt": "If dy/dx = −x/y and y = 3 when x = 4, what is y when x = 1? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Separate the variables: y dy = x dx."
+        "text": "2√2",
+        "rationale": "Use the starting point: y² + x² = 25 there."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "Take the square root: the relation gives y²."
+        "text": "2√6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Use the initial condition to find the constant."
+        "text": "24",
+        "rationale": "That is y². Take the square root."
       },
       {
         "id": "D",
-        "text": "2√10",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "y changes when x changes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "y dy = x dx gives y² = x² + C. The initial condition gives C = 4, so y² = 40 and y = 2√10.",
+    "correct_choice": "B",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 25, so y² = 24 and y = 2√6.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "family:de_separable"
     ],
-    "answer_verification": "2√10"
+    "answer_verification": "2√6"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0013",
@@ -544,39 +543,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 4 days, 1/5 of the original amount remains. What is k?",
+    "subskill": "solutions",
+    "prompt": "For dy/dx = 32 − 4y with y(0) = 12, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1/20",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "10",
+        "rationale": "The solution does not stop halfway. It keeps coming closer to the line where the slope is 0."
       },
       {
         "id": "B",
-        "text": "−(ln 5)/4",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
-      },
-      {
-        "id": "C",
-        "text": "(ln 5)/4",
+        "text": "8",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "32",
+        "rationale": "Set 32 − 4y equal to 0 and solve for y."
+      },
+      {
         "id": "D",
-        "text": "4 ln 5",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "12",
+        "rationale": "y changes from its starting value, because the slope there is −16."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "e^(−4k) = 1/5 gives −4k = −ln 5, so k = (ln 5)/4.",
+    "correct_choice": "B",
+    "explanation": "dy/dx is 0 at y = 8. Above that line the slope is negative, so the solution falls toward y = 8 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "equilibrium",
+      "family:de_general"
     ],
-    "answer_verification": "(ln 5)/4"
+    "answer_verification": "8"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0014",
@@ -590,38 +589,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solutions",
-    "prompt": "For dy/dx = 11 − y with y(0) = 0, what is the limit of y as x approaches ∞?",
+    "prompt": "For dy/dx = 18 − 2y with y(0) = 14, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "−11",
-        "rationale": "The equilibrium is where dy/dx = 0."
-      },
-      {
-        "id": "B",
-        "text": "∞",
-        "rationale": "The slope shrinks to 0 as y approaches the equilibrium."
-      },
-      {
-        "id": "C",
-        "text": "11",
+        "text": "9",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "23/2",
+        "rationale": "The solution does not stop halfway. It keeps coming closer to the line where the slope is 0."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Set 18 − 2y equal to 0 and solve for y."
+      },
+      {
         "id": "D",
-        "text": "0",
-        "rationale": "The solution moves away from 0 because the slope there is positive."
+        "text": "14",
+        "rationale": "y changes from its starting value, because the slope there is −10."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y = 11 is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward 11 and levels off: y = 11(1 − e^(−x)).",
+    "correct_choice": "A",
+    "explanation": "dy/dx is 0 at y = 9. Above that line the slope is negative, so the solution falls toward y = 9 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "equilibrium",
       "family:de_general"
     ],
-    "answer_verification": "11"
+    "answer_verification": "9"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0015",
@@ -634,39 +633,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solutions",
-    "prompt": "For dy/dx = 9 − y with y(0) = 0, what is the limit of y as x approaches ∞?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = −x/y and y = 4 when x = 0, what is y when x = 3? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "−9",
-        "rationale": "The equilibrium is where dy/dx = 0."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "The solution moves away from 0 because the slope there is positive."
-      },
-      {
-        "id": "C",
-        "text": "9",
+        "text": "√7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "√13",
+        "rationale": "Use the starting point: y² + x² = 16 there."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "That is y². Take the square root."
+      },
+      {
         "id": "D",
-        "text": "∞",
-        "rationale": "The slope shrinks to 0 as y approaches the equilibrium."
+        "text": "5",
+        "rationale": "Check the sign of x² in the solution."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y = 9 is an equilibrium (dy/dx = 0). Starting below it, the solution rises toward 9 and levels off: y = 9(1 − e^(−x)).",
+    "correct_choice": "A",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 16, so y² = 7 and y = √7.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
-      "equilibrium",
-      "family:de_general"
+      "family:de_separable"
     ],
-    "answer_verification": "9"
+    "answer_verification": "√7"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0016",
@@ -680,38 +678,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 3 days, 1/3 of the original amount remains. What is k?",
+    "prompt": "The quantity y satisfies dy/dt = ky. At t = 0, y = 4, and at t = 2, y = 12. What is y at t = 10?",
     "choices": [
       {
         "id": "A",
-        "text": "(ln 3)/3",
-        "rationale": "Correct."
+        "text": "44",
+        "rationale": "That adds 8 every 2 units of time. The quantity is multiplied by 3 each time."
       },
       {
         "id": "B",
-        "text": "1/9",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "972",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3 ln 3",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "60",
+        "rationale": "It is multiplied by 3 a total of 5 times, not by 3·5."
       },
       {
         "id": "D",
-        "text": "−(ln 3)/3",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "2916",
+        "rationale": "From t = 0 to t = 10 there are 5 such steps."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "e^(−3k) = 1/3 gives −3k = −ln 3, so k = (ln 3)/3.",
+    "correct_choice": "B",
+    "explanation": "In 2 units of time y is multiplied by 3. From t = 0 to t = 10 that happens 5 times: 4·3⁵ = 972.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
-      "decay",
       "family:de_exponential"
     ],
-    "answer_verification": "(ln 3)/3"
+    "answer_verification": "972"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0017",
@@ -724,39 +721,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 7 days, 1/4 of the original amount remains. What is k?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = x/y and y = 3 when x = 1, what is y when x = 3? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "1/28",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "17",
+        "rationale": "That is y². Take the square root."
       },
       {
         "id": "B",
-        "text": "7 ln 4",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "2√3",
+        "rationale": "Use the starting point: y² − x² = 8 there."
       },
       {
         "id": "C",
-        "text": "(ln 4)/7",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Check the sign of x² in the solution."
       },
       {
         "id": "D",
-        "text": "−(ln 4)/7",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "√17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "e^(−7k) = 1/4 gives −7k = −ln 4, so k = (ln 4)/7.",
+    "correct_choice": "D",
+    "explanation": "y dy = x dx gives y² = x² + C. The starting point gives C = 8, so y² = 17 and y = √17.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "family:de_separable"
     ],
-    "answer_verification": "(ln 4)/7"
+    "answer_verification": "√17"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0018",
@@ -769,39 +765,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 6 days, 1/5 of the original amount remains. What is k?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = −x/y and y = 2 when x = 0, what is y when x = 1? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "−(ln 5)/6",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
-      },
-      {
-        "id": "B",
-        "text": "(ln 5)/6",
+        "text": "√3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1",
+        "rationale": "The slope is not constant. Separate the variables first."
+      },
+      {
         "id": "C",
-        "text": "6 ln 5",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "√5",
+        "rationale": "Check the sign of x² in the solution."
       },
       {
         "id": "D",
-        "text": "1/30",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "3",
+        "rationale": "That is y². Take the square root."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "e^(−6k) = 1/5 gives −6k = −ln 5, so k = (ln 5)/6.",
+    "correct_choice": "A",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 4, so y² = 3 and y = √3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "family:de_separable"
     ],
-    "answer_verification": "(ln 5)/6"
+    "answer_verification": "√3"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0019",
@@ -814,39 +809,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 5 days, 1/2 of the original amount remains. What is k?",
+    "subskill": "solutions",
+    "prompt": "For dy/dx = 8 − 2y with y(0) = 6, what is the limit of y as x approaches ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "−(ln 2)/5",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "−4",
+        "rationale": "Set 8 − 2y equal to 0 and check the sign."
       },
       {
         "id": "B",
-        "text": "(ln 2)/5",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "Set 8 − 2y equal to 0 and solve for y."
       },
       {
         "id": "C",
-        "text": "5 ln 2",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/10",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "0",
+        "rationale": "At y = 0 the slope is 8, so y does not stay there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "e^(−5k) = 1/2 gives −5k = −ln 2, so k = (ln 2)/5.",
+    "correct_choice": "C",
+    "explanation": "dy/dx is 0 at y = 4. Above that line the slope is negative, so the solution falls toward y = 4 and levels off.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "equilibrium",
+      "family:de_general"
     ],
-    "answer_verification": "(ln 2)/5"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-separable-equations-hard-b0020",
@@ -859,38 +854,37 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A substance decays so that dy/dt = −ky. After 9 days, 1/2 of the original amount remains. What is k?",
+    "subskill": "separable",
+    "prompt": "If dy/dx = −x/y and y = 4 when x = 3, what is y when x = 1? (y > 0)",
     "choices": [
       {
         "id": "A",
-        "text": "1/18",
-        "rationale": "Solve e^(−kT) = 1/r with logarithms."
+        "text": "√15",
+        "rationale": "Use the starting point: y² + x² = 25 there."
       },
       {
         "id": "B",
-        "text": "9 ln 2",
-        "rationale": "Divide by the time, do not multiply."
+        "text": "2√6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−(ln 2)/9",
-        "rationale": "With dy/dt = −ky, the constant k itself is positive."
+        "text": "24",
+        "rationale": "That is y². Take the square root."
       },
       {
         "id": "D",
-        "text": "(ln 2)/9",
-        "rationale": "Correct."
+        "text": "2√2",
+        "rationale": "Check the sign of x² in the solution."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "e^(−9k) = 1/2 gives −9k = −ln 2, so k = (ln 2)/9.",
+    "correct_choice": "B",
+    "explanation": "y dy = −x dx gives y² = −x² + C. The starting point gives C = 25, so y² = 24 and y = 2√6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "decay",
-      "family:de_exponential"
+      "differential-equations",
+      "family:de_separable"
     ],
-    "answer_verification": "(ln 2)/9"
+    "answer_verification": "2√6"
   }
 ]

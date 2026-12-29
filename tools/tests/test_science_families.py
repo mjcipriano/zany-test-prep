@@ -77,16 +77,25 @@ def _num(text):
     return float(m.group()) if m else None
 
 
-def _direction(vals):
-    if all(b > a for a, b in zip(vals, vals[1:])):
-        return "inc"
-    if all(b < a for a, b in zip(vals, vals[1:])):
-        return "dec"
+def _turn(vals):
     i = max(range(len(vals)), key=lambda j: vals[j])
     if 0 < i < len(vals) - 1 and all(b > a for a, b in zip(vals[:i], vals[1:i + 1])) \
             and all(b < a for a, b in zip(vals[i:], vals[i + 1:])):
         return "peak"
     return "other"
+
+
+def _direction(vals):
+    if all(b > a for a, b in zip(vals, vals[1:])):
+        return "inc"
+    if all(b < a for a, b in zip(vals, vals[1:])):
+        return "dec"
+    if _turn(vals) == "peak":
+        return "peak"
+    if "peak" == _turn([-v for v in vals]):
+        return "valley"
+    unit = 10 ** -max(len(f"{v:g}".split(".")[1]) if "." in f"{v:g}" else 0 for v in vals)
+    return "flat" if max(vals) - min(vals) <= 2.01 * unit else "other"
 
 
 class ScienceFamilyTableTests(unittest.TestCase):
@@ -142,8 +151,9 @@ class ScienceFamilyTableTests(unittest.TestCase):
         hits = total = 0
         for skill, diff, fn in _all_families():
             for b in helpers.sample_family(fn, diff, 120, seed=41):
-                longest = max(len(c["text"]) for c in b["choices"])
-                hits += len(_correct_raw(b)) == longest
+                lengths = [len(c["text"]) for c in b["choices"]]
+                if len(_correct_raw(b)) == max(lengths):
+                    hits += 1 / lengths.count(max(lengths))     # four numbers of one length give nothing away
                 total += 1
         self.assertLessEqual(hits / total, 0.40, f"aggregate longest share {hits / total:.3f}")
 
@@ -170,7 +180,7 @@ class ScenarioLibraryTests(unittest.TestCase):
     def test_library_size_and_shapes(self):
         self.assertGreaterEqual(len(sg.SCENARIOS), 37)
         rng = random.Random(3)
-        for scen in sg.SCENARIOS:
+        for scen in sg.SCENARIOS + sg.SHAPE_SCENARIOS:
             ds = sg.build(rng, scen, n=5)
             self.assertIsNotNone(ds, scen["id"])
             self.assertEqual(len(ds["xs"]), 5)
@@ -179,7 +189,8 @@ class ScenarioLibraryTests(unittest.TestCase):
             for key in ("method", "controlled", "unrelated", "x_desc", "summary"):
                 self.assertTrue(scen.get(key), (scen["id"], key))
             self.assertGreaterEqual(len(scen["controlled"]), 3, scen["id"])
-            self.assertIn("{c}", scen["method"], scen["id"])
+            self.assertNotIn("{", scen["method"], scen["id"])
+            self.assertTrue(all(0 <= i < len(scen["controlled"]) for i in scen["loose"]), scen["id"])
             if scen.get("cond"):
                 ds2 = sg.build(rng, scen, cond="cond", n=5)
                 self.assertIsNotNone(ds2, scen["id"])
@@ -196,13 +207,41 @@ class ScenarioLibraryTests(unittest.TestCase):
             self.assertTrue(all(isinstance(c, str) for c in row))
 
     def test_figure_stimulus_keys(self):
-        ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID["pendulum"], n=5)
+        ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID["spring"], n=5)
         fig = sg.figure_stimulus(ds, with_line=True)["figure"]
         self.assertEqual(fig["kind"], "scatter")
         self.assertEqual(len(fig["points"]), 5)
         self.assertIn("xlabel", fig)
         self.assertIn("m", fig["line"])
         self.assertIn("b", fig["line"])
+        # a straight line is not drawn through points that lie on a curve
+        for curve in ("titcurve", "turbine", "seismic"):
+            ds = sg.build(random.Random(2), sg.SCENARIO_BY_ID[curve], n=5)
+            self.assertNotIn("line", sg.figure_stimulus(ds, with_line=True)["figure"], curve)
+
+    def test_nothing_is_asked_beyond_what_the_setting_allows(self):
+        """Liquid water at 120°C, 18 mg/L of oxygen in a stream."""
+        self.assertLessEqual(set(sg.X_LIMIT), set(sg.SCENARIO_BY_ID))
+        titles = {sg.SCENARIO_BY_ID[k]["title"]: v for k, v in sg.X_LIMIT.items()}
+        for fn in (sg.tr_reach_threshold, sg.tr_extrapolate_value, sg.tr_beyond_direction, sg.ed_predict_trial):
+            for k in range(250):
+                q = fn(random.Random(k), "medium")
+                x = re.search(r"\bx=([\d.]+)", q["answer_verification"])
+                limit = titles.get(q["stimulus"]["title"])
+                if limit and x:
+                    self.assertLessEqual(float(x.group(1)), limit, q["prompt"])
+                right = next(c["text"] for c in q["choices"] if c["id"] == q["correct_choice"])
+                if limit and fn is sg.tr_reach_threshold:
+                    self.assertLessEqual(float(re.search(r"[\d.]+", right).group()), limit, q["prompt"])
+
+    def test_percents_differ_by_percentage_points(self):
+        for fn in (sg.dr_difference, sg.dr_condition_compare, sg.dr_max_minus_min):
+            for k in range(400):
+                q = fn(random.Random(k), "medium")
+                if q["stimulus"]["title"] == sg.SCENARIO_BY_ID["seeds"]["title"]:
+                    for c in q["choices"]:
+                        self.assertIn("percentage point", c["text"])
+                        self.assertNotIn("%", c["text"])
 
 
 class ScienceCorrectnessTests(unittest.TestCase):
@@ -230,8 +269,8 @@ class ScienceCorrectnessTests(unittest.TestCase):
                     self.assertIn(sg._xstr(x), correct, where)
             else:
                 self.assertEqual(_direction(ys), kw["expect"], where)
-                self.assertIn({"inc": "increases", "dec": "decreases",
-                               "peak": "increases, then"}[kw["expect"]], correct, where)
+                self.assertIn({"inc": "increases only", "dec": "decreases only", "peak": "increases, then",
+                               "valley": "decreases, then", "flat": "about the same"}[kw["expect"]], correct, where)
             return True
         xs, cols, labels, decs = _table(body)
         col = int(kw["col"]) - 1 if "col" in kw else 0
@@ -254,7 +293,8 @@ class ScienceCorrectnessTests(unittest.TestCase):
             self.assertAlmostEqual(_num(correct), round(r, 1), places=6, msg=where)
         elif kind == "trend":
             self.assertEqual(_direction(vals), kw["expect"], where)
-            keys = {"inc": ("ncrease",), "dec": ("ecrease",), "peak": ("then", "intermediate")}[kw["expect"]]
+            keys = {"inc": ("ncrease",), "dec": ("ecrease",), "peak": ("then", "greatest at an intermediate"),
+                    "valley": ("then", "least at an intermediate"), "flat": ("about the same", "no effect")}[kw["expect"]]
             self.assertTrue(any(k in correct for k in keys), f"{where}: {correct!r}")
         elif kind == "count":
             thr = float(kw["v"])
@@ -281,8 +321,8 @@ class ScienceCorrectnessTests(unittest.TestCase):
         elif kind == "shape":
             expect = kw["expect"]
             diffs = [b - a for a, b in zip(vals, vals[1:])]
-            if expect == "peak":
-                self.assertEqual(_direction(vals), "peak", where)
+            if expect in ("peak", "valley"):
+                self.assertEqual(_direction(vals), expect, where)
             else:
                 base, pace = expect.split("_")
                 self.assertEqual(_direction(vals), base, where)
@@ -307,15 +347,17 @@ class ScienceCorrectnessTests(unittest.TestCase):
             self.assertAlmostEqual(nums[0], lo, places=6, msg=where)
             self.assertAlmostEqual(nums[1], hi, places=6, msg=where)
         elif kind == "beyond":
-            self.assertEqual(_direction(vals), "inc" if kw["expect"] == "gt" else "dec", where)
-            self.assertTrue(correct.startswith("greater" if kw["expect"] == "gt" else "less"), where)
-            self.assertAlmostEqual(_num(correct), vals[-1], places=6, msg=where)
+            back = float(kw["x"]) < float(xs[0])           # past the first row or past the last one
+            self.assertEqual(_direction(vals), "inc" if (kw["expect"] == "gt") != back else "dec", where)
+            self.assertTrue(correct.startswith("above" if kw["expect"] == "gt" else "below"), where)
+            self.assertAlmostEqual(_num(correct), vals[0 if back else -1], places=6, msg=where)
         elif kind == "interp":
             x = float(kw["x"])
             fx = [float(v) for v in xs]
             i = max(j for j in range(len(fx) - 1) if fx[j] < x < fx[j + 1])
             frac = (x - fx[i]) / (fx[i + 1] - fx[i])
-            est = round(vals[i] + frac * (vals[i + 1] - vals[i]), dec)
+            # a tie is rounded up, as students are taught
+            est = math.floor((vals[i] + frac * (vals[i + 1] - vals[i])) * 10 ** dec + 0.5 + 1e-9) / 10 ** dec
             self.assertAlmostEqual(_num(correct), est, places=6, msg=where)
         elif kind == "target":
             v = float(kw["v"])
@@ -363,7 +405,14 @@ class ScienceCorrectnessTests(unittest.TestCase):
             hi = int(kw["higher"])
             self.assertTrue(all((y > x) if hi == 2 else (x > y) for x, y in zip(a, b)), where)
             self.assertTrue(correct.startswith("Yes;"), where)
-            self.assertIn(f"higher for {labels[hi - 1]} than", correct, where)
+            when = next(s for s in sg.SCENARIOS + sg.SHAPE_SCENARIOS if s["title"] == stim["title"])["cond"]["when"]
+            self.assertIn(f"greater {when[hi - 1]} than", correct, where)
+        elif kind == "trend_both":
+            self.assertEqual([_direction(c) for c in cols], [kw["expect"]] * 2, where)
+            self.assertTrue(correct.startswith("No; in both" if kw["expect"] == "flat" else "Yes; in both"), where)
+        elif kind == "which":
+            self.assertTrue(correct.startswith({"both": "Both", "one": "Experiment 1", "two": "Experiment 2",
+                                                "neither": "An experiment that was not done"}[kw["ask"]]), where)
         elif kind == "convert":
             r = xs.index(kw["x"])
             self.assertAlmostEqual(_num(correct), vals[r] * float(kw["mult"]), places=4, msg=where)
@@ -415,7 +464,7 @@ class ScienceCorrectnessTests(unittest.TestCase):
             self.assertIn(f"({correct})", header, where)
         elif kind == "control_zero":
             self.assertEqual(xs[0], "0", where)
-            self.assertTrue(correct.startswith("The trial at 0"), where)
+            self.assertTrue(correct.startswith("The trial at 0") or "none of the treatment is given" in correct, where)
         elif kind == "unsupported":
             # every distractor must be a true statement about the table
             for c in body["choices"]:
@@ -477,13 +526,16 @@ class ScienceCorrectnessTests(unittest.TestCase):
         if len(cols) > 1 and not any(labels):
             return None   # two-series table: statements may concern either series
 
-        def col_for(label):
-            return cols[labels.index(label)] if label in labels else cols[0]
+        whens = next((c["when"] for sc in sg.SCENARIOS + sg.SHAPE_SCENARIOS for c in (sc.get("cond"), sc.get("null_cond"))
+                      if c and list(c["labels"]) == labels and any(w in text for w in c["when"])), labels)
+
+        def col_for(when):
+            return cols[list(whens).index(when)] if when in whens else cols[0]
 
         m = re.search(r"was (greatest|least) (?:at|in) (.+?)\.$", text)
         if m and "difference" not in text:
             col = cols[0]
-            if len(cols) > 1 and any(lab and lab in text for lab in labels):
+            if len(cols) > 1 and any(w and w in text for w in whens):
                 return None
             x = m.group(2).split(" ")[0].rstrip("%")
             if x not in xs:
@@ -497,8 +549,8 @@ class ScienceCorrectnessTests(unittest.TestCase):
                 if len(cols) == 1:
                     return cols[0][xs.index(xa)] > cols[0][xs.index(xb)]
                 # two-condition form: "<Desc> <labelA> at xa was greater than <desc> <labelB> at xb"
-                la = next((lab for lab in labels if f" {lab} at {xa}" in text), None)
-                lb = next((lab for lab in labels if f" {lab} at {xb}" in text), None)
+                la = next((w for w in whens if f" {w} at {xa}" in text), None)
+                lb = next((w for w in whens if f" {w} at {xb}" in text), None)
                 if la and lb:
                     return col_for(la)[xs.index(xa)] > col_for(lb)[xs.index(xb)]
         m = re.search(r"(?:at|in) (\S+?)(?: \S+)? was more than twice its value (?:at|in) (\S+?)(?: \S+)?\.$", text)
@@ -518,8 +570,8 @@ class ScienceCorrectnessTests(unittest.TestCase):
             if x in xs:
                 target = (max if m.group(1) == "greatest" else min)(gaps)
                 return gaps.count(target) == 1 and gaps[xs.index(x)] == target
-        m = re.search(r"^At every .* was higher (.+?) than (.+?)\.$", text)
-        if m and len(cols) == 2 and m.group(1) in labels and m.group(2) in labels:
+        m = re.search(r"^At every .* was greater (.+?) than (.+?)\.$", text)
+        if m and len(cols) == 2 and m.group(1) in whens and m.group(2) in whens:
             hi, lo = col_for(m.group(1)), col_for(m.group(2))
             return all(a > b for a, b in zip(hi, lo))
         m = re.search(r"^Under both conditions, .*? (increased, then decreased|decreased, then increased|increased|decreased) as", text)

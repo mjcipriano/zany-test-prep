@@ -10,40 +10,118 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A truck can carry at most 270 kilograms. It already holds a 74-kilogram toolbox, and each crate loaded weighs 13 kilograms. Which inequality gives the number of crates c that can be added?",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
     "choices": [
       {
         "id": "A",
-        "text": "74c + 13 ≤ 270",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "y < −2x + 2",
+        "rationale": "This describes the points below the line; the points above it are shaded."
       },
       {
         "id": "B",
-        "text": "13c + 74 ≤ 270",
-        "rationale": "Correct."
+        "text": "y ≥ −2x + 2",
+        "rationale": "The line is dashed, so its points are not solutions."
       },
       {
         "id": "C",
-        "text": "13c + 74 ≥ 270",
-        "rationale": "The load must stay at or below the limit."
+        "text": "y ≤ −2x + 2",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
       },
       {
         "id": "D",
-        "text": "13c ≤ 270 + 74",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "y > −2x + 2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total weight 13c + 74 must be at most 270: 13c + 74 ≤ 270.",
+    "correct_choice": "D",
+    "explanation": "The line is y = −2x + 2. The points above it are shaded, and the line is dashed, so the inequality is y > −2x + 2.",
     "estimated_time_seconds": 85,
     "tags": [
-      "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "graph",
+      "equation",
+      "family:sg_region"
     ],
-    "answer_verification": "model 13c + 74 ≤ 270"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4.0,
+                10.0
+              ],
+              [
+                6.0,
+                -10.0
+              ]
+            ],
+            "dashed": true,
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                6.0,
+                -10
+              ],
+              [
+                10,
+                -10
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                -4.0,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The dashed line runs from (−4, 10) to (6, −10). The area with corners (6, −10), (10, −10), (10, 10), (−4, 10) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y > −2x + 2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0002",
@@ -57,38 +135,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "If −9x + 13 ≤ −59, what is the least possible integer value of x?",
+    "prompt": "What is the least integer value of x for which −2x + 9 ≤ 3?",
     "answer": {
       "type": "numeric",
-      "value": 8,
+      "value": 3,
       "accepted": [
-        "8"
+        "3"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -8,
-          "note": "Sign slip; the solution is positive."
-        },
-        {
-          "value": 7,
-          "note": "This value does not satisfy the inequality."
-        },
-        {
-          "value": 9,
-          "note": "This works but is not the least such value."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 13: −9x ≤ −72. Dividing by −9 flips the sign: x ≥ 8. The least integer is 8.",
-    "estimated_time_seconds": 80,
+    "explanation": "−2x ≤ −6; dividing by −2 flips the sign: x ≥ 3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "-9x + 13 ≤ -59 -> least 8"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0003",
@@ -101,40 +165,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −4x − 9 > −45 EXCEPT",
+    "subskill": "graph_regions",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ −4x + 6?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "x = 1 satisfies x < 9."
+        "text": "(−1, −3)",
+        "rationale": "−3 ≥ 10 is false."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "x = 4 satisfies x < 9."
+        "text": "(−4, 7)",
+        "rationale": "7 ≥ 22 is false."
       },
       {
         "id": "C",
-        "text": "12",
+        "text": "(5, −9)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "x = 0 satisfies x < 9."
+        "text": "(−2, −6)",
+        "rationale": "−6 ≥ 14 is false."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Solving gives x < 9. The value 12 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "explanation": "At x = 5 the right side is −4(5) + 6 = −14, and −9 ≥ −14 is true.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "solution x < 9; not 12"
+    "answer_verification": "(5,-9) satisfies y ≥ -4x+6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0004",
@@ -148,38 +212,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality −6x + 8 < 56?",
+    "prompt": "Which of the following is NOT a solution to the inequality −3x + 9 > 24?",
     "choices": [
       {
         "id": "A",
-        "text": "x > −8",
+        "text": "−5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x < 8",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "−10",
+        "rationale": "x = −10 satisfies x < −5."
       },
       {
         "id": "C",
-        "text": "x > 8",
-        "rationale": "Sign slip on the boundary value."
+        "text": "−7",
+        "rationale": "x = −7 satisfies x < −5."
       },
       {
         "id": "D",
-        "text": "x < −8",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "−8",
+        "rationale": "x = −8 satisfies x < −5."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Subtract 8: −6x < 48. Dividing by −6 flips the inequality: x > −8.",
-    "estimated_time_seconds": 75,
+    "explanation": "Solving gives x < −5. The value −5 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "-6x + 8 < 56 -> x > -8"
+    "answer_verification": "solution x < -5; not -5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0005",
@@ -193,38 +258,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to −5x + 12 > 32?",
+    "prompt": "How many integer values of x satisfy 3 ≤ 8x + 3 ≤ 35?",
     "choices": [
       {
         "id": "A",
-        "text": "x > −4",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x < 4",
-        "rationale": "Sign slip on the boundary value."
+        "text": "6",
+        "rationale": "Count from 0 to 4 inclusive."
       },
       {
         "id": "C",
-        "text": "x > 4",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "33",
+        "rationale": "Divide by 8 before counting."
       },
       {
         "id": "D",
-        "text": "x < −4",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "Divide by 8 before counting."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 12: −5x > 20. Dividing by −5 flips the inequality: x < −4.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "Subtract 3 and divide by 8: 0 ≤ x ≤ 4, which contains 5 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "-5x + 12 > 32 -> x < -4"
+    "answer_verification": "0<=x<=4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0006",
@@ -238,39 +304,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 350 kilograms. It already holds a 70-kilogram toolbox, and each crate loaded weighs 29 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "Each of the following values of x satisfies −5x − 10 ≤ −15 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "70c + 29 ≤ 350",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "3",
+        "rationale": "x = 3 satisfies x ≥ 1."
       },
       {
         "id": "B",
-        "text": "29c ≤ 350 + 70",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
-      },
-      {
-        "id": "C",
-        "text": "29c + 70 ≤ 350",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "10",
+        "rationale": "x = 10 satisfies x ≥ 1."
+      },
+      {
         "id": "D",
-        "text": "29c + 70 ≥ 350",
-        "rationale": "The load must stay at or below the limit."
+        "text": "5",
+        "rationale": "x = 5 satisfies x ≥ 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total weight 29c + 70 must be at most 350: 29c + 70 ≤ 350.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Solving gives x ≥ 1. The value −1 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "model 29c + 70 ≤ 350"
+    "answer_verification": "solution x ≥ 1; not -1"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0007",
@@ -284,43 +350,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −59 ≤ 6x − 11 ≤ −41?",
+    "prompt": "What is the least integer value of x for which −6x + 17 ≤ 5?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 2,
       "accepted": [
-        "4"
+        "2"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -5,
-          "note": "Count the integers in the interval, not the endpoint."
-        },
-        {
-          "value": 5,
-          "note": "Count from −8 to −5 inclusive."
-        },
-        {
-          "value": 18,
-          "note": "Divide by 6 before counting."
-        },
-        {
-          "value": 3,
-          "note": "Both endpoints are included (≤)."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract −11 and divide by 6: −8 ≤ x ≤ −5, which contains 4 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "−6x ≤ −12; dividing by −6 flips the sign: x ≥ 2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
       "grid-in",
-      "family:ty_li_compound"
+      "family:li_gridin"
     ],
-    "answer_verification": "-8<=x<=-5"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0008",
@@ -333,40 +380,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ −4x − 6?",
+    "subskill": "one_variable",
+    "prompt": "Each of the following values of x satisfies −6x − 18 > −30 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 9)",
-        "rationale": "9 ≥ 10 is false."
+        "text": "−3",
+        "rationale": "x = −3 satisfies x < 2."
       },
       {
         "id": "B",
-        "text": "(−3, −5)",
-        "rationale": "−5 ≥ 6 is false."
-      },
-      {
-        "id": "C",
-        "text": "(0, 6)",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−8",
+        "rationale": "x = −8 satisfies x < 2."
+      },
+      {
         "id": "D",
-        "text": "(−4, 4)",
-        "rationale": "4 ≥ 10 is false."
+        "text": "−5",
+        "rationale": "x = −5 satisfies x < 2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Substitute (0, 6): 6 ≥ −4(0) − 6 = −6 is true.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Solving gives x < 2. The value 3 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "(0,6) satisfies y ≥ -4x+-6"
+    "answer_verification": "solution x < 2; not 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0009",
@@ -380,39 +427,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −48 ≤ 6x − 12 ≤ −6?",
+    "prompt": "What is the least integer value of x that satisfies −5x + 23 ≤ −57?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Count from −6 to 1 inclusive."
+        "text": "−16",
+        "rationale": "The sign is wrong: with x = −16 the left side is 103, not −57."
       },
       {
         "id": "B",
-        "text": "8",
+        "text": "16",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Both endpoints are included (≤)."
+        "text": "15",
+        "rationale": "This value does not satisfy the inequality."
       },
       {
         "id": "D",
-        "text": "42",
-        "rationale": "Divide by 6 before counting."
+        "text": "17",
+        "rationale": "This works but is not the least such value."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Subtract −12 and divide by 6: −6 ≤ x ≤ 1, which contains 8 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract 23: −5x ≤ −80. Dividing by −5 flips the sign: x ≥ 16. The least integer is 16.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "-6<=x<=1"
+    "answer_verification": "-5x + 23 ≤ -57 -> least 16"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0010",
@@ -426,37 +472,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies 49 < 8x + 1 < 81?",
+    "prompt": "How many integer values of x satisfy −22 ≤ 6x + 2 ≤ 14?",
     "answer": {
       "type": "numeric",
       "value": 7,
       "accepted": [
-        "7",
-        "8",
-        "9"
+        "7"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 6,
-          "note": "At x = 6 the middle part equals 49, and the sign < does not allow that."
+          "value": 37,
+          "note": "Divide by 6 before counting."
         },
         {
-          "value": 10,
-          "note": "At x = 10 the middle part equals 81, and the sign < does not allow that."
+          "value": 36,
+          "note": "Divide by 6 before counting."
+        },
+        {
+          "value": 6,
+          "note": "Both endpoints are included (≤)."
+        },
+        {
+          "value": 8,
+          "note": "Count from −4 to 2 inclusive."
         }
       ]
     },
-    "explanation": "Subtract 1 in all three parts: 48 < 8x < 80. Divide by 8: 6 < x < 10. The integers are 7, 8, and 9. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "Subtract 2 and divide by 6: −4 ≤ x ≤ 2, which contains 7 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "answer=7 or 8 or 9"
+    "answer_verification": "-4<=x<=2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0011",
@@ -468,41 +520,40 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $26 plus $46 per day. Mateo can spend at most $291. What is the maximum number of whole days Mateo can rent the car?",
+    "prompt": "If −9x + 3 < −24, what is the least possible integer value of x?",
     "choices": [
       {
         "id": "A",
         "text": "4",
-        "rationale": "One more day still fits the budget."
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "265",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "3",
+        "rationale": "Check whether the endpoint is included."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "That many days would exceed the budget."
+        "text": "−3",
+        "rationale": "The sign is wrong: with x = −3 the left side is 30, not −24."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "This value does not satisfy the inequality."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "26 + 46d ≤ 291 → d ≤ (291 − 26)/46 = 5.76, so d = 5.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Subtract 3: −9x < −27. Dividing by −9 flips the sign: x > 3. The least integer is 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "n=5"
+    "answer_verification": "-9x + 3 < -24 -> least 4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0012",
@@ -516,39 +567,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 179 kilograms. It already holds a 77-kilogram toolbox, and each crate loaded weighs 25 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "Which of the following describes all solutions to −7x + 15 > −13?",
     "choices": [
       {
         "id": "A",
-        "text": "25c + 77 ≥ 179",
-        "rationale": "The load must stay at or below the limit."
+        "text": "x > −4",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "B",
-        "text": "77c + 25 ≤ 179",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "x > 4",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "C",
-        "text": "25c + 77 ≤ 179",
-        "rationale": "Correct."
+        "text": "x < −4",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 4."
       },
       {
         "id": "D",
-        "text": "25c ≤ 179 + 77",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "x < 4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total weight 25c + 77 must be at most 179: 25c + 77 ≤ 179.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Subtract 15: −7x > −28. Dividing by −7 flips the inequality: x < 4.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "family:li_solution_set"
     ],
-    "answer_verification": "model 25c + 77 ≤ 179"
+    "answer_verification": "-7x + 15 > -13 -> x < 4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0013",
@@ -561,39 +611,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality −9x + 5 ≥ 23?",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y + x > 1?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ 2",
-        "rationale": "Both the direction and the sign are wrong."
-      },
-      {
-        "id": "B",
-        "text": "x ≤ 2",
-        "rationale": "Sign slip on the boundary value."
-      },
-      {
-        "id": "C",
-        "text": "x ≤ −2",
+        "text": "(−2, 8), (0, 7), (5, 0)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−2, 4), (0, 5), (5, −4)",
+        "rationale": "(5, −4) does not fit: −(5) + 1 = −4, and −4 > −4 is false."
+      },
+      {
+        "id": "C",
+        "text": "(−2, 3), (0, 4), (5, 0)",
+        "rationale": "(−2, 3) does not fit: −(−2) + 1 = 3, and 3 > 3 is false."
+      },
+      {
         "id": "D",
-        "text": "x ≥ −2",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "(−2, 7), (0, 0), (5, 1)",
+        "rationale": "(0, 0) does not fit: −(0) + 1 = 1, and 0 > 1 is false."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract 5: −9x ≥ 18. Dividing by −9 flips the inequality: x ≤ −2.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "Each pair has to be tested. For x = −2, 0, 5 the expression −x + 1 is 3, 1, −4, and in the right list each y is greater than its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "family:li_solution_set"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "-9x + 5 ≥ 23 -> x ≤ -2"
+    "answer_verification": "(−2, 8), (0, 7), (5, 0)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0014",
@@ -606,40 +656,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A truck can carry at most 274 kilograms. It already holds a 50-kilogram toolbox, and each crate loaded weighs 15 kilograms. Which inequality gives the number of crates c that can be added?",
+    "subskill": "graph_regions",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ −3x − 4?",
     "choices": [
       {
         "id": "A",
-        "text": "15c ≤ 274 + 50",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "(−5, 1)",
+        "rationale": "1 ≥ 11 is false."
       },
       {
         "id": "B",
-        "text": "15c + 50 ≥ 274",
-        "rationale": "The load must stay at or below the limit."
+        "text": "(−5, 8)",
+        "rationale": "8 ≥ 11 is false."
       },
       {
         "id": "C",
-        "text": "50c + 15 ≤ 274",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "(−5, −8)",
+        "rationale": "−8 ≥ 11 is false."
       },
       {
         "id": "D",
-        "text": "15c + 50 ≤ 274",
+        "text": "(−1, 3)",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Total weight 15c + 50 must be at most 274: 15c + 50 ≤ 274.",
-    "estimated_time_seconds": 85,
+    "explanation": "At x = −1 the right side is −3(−1) − 4 = −1, and 3 ≥ −1 is true.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "model 15c + 50 ≤ 274"
+    "answer_verification": "(-1,3) satisfies y ≥ -3x+-4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0015",
@@ -653,37 +703,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies −79 < 9x + 11 < −43?",
+    "prompt": "How many integer values of x satisfy 37 ≤ 7x + 9 ≤ 79?",
     "answer": {
       "type": "numeric",
-      "value": -9,
+      "value": 7,
       "accepted": [
-        "-9",
-        "-8",
-        "-7"
+        "7"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -10,
-          "note": "At x = −10 the middle part equals −79, and the sign < does not allow that."
+          "value": 43,
+          "note": "Divide by 7 before counting."
         },
         {
-          "value": -6,
-          "note": "At x = −6 the middle part equals −43, and the sign < does not allow that."
+          "value": 42,
+          "note": "Divide by 7 before counting."
+        },
+        {
+          "value": 8,
+          "note": "Count from 4 to 10 inclusive."
+        },
+        {
+          "value": 6,
+          "note": "Both endpoints are included (≤)."
         }
       ]
     },
-    "explanation": "Subtract 11 in all three parts: −90 < 9x < −54. Divide by 9: −10 < x < −6. The integers are −9, −8, and −7. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "Subtract 9 and divide by 7: 4 ≤ x ≤ 10, which contains 7 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "answer=-9 or -8 or -7"
+    "answer_verification": "4<=x<=10"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0016",
@@ -697,39 +753,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club pays $382 to rent a hall and $29 per attendee for food, with a total budget of at most $2597. The inequality 29n + 382 ≤ 2597 models the situation. Which of the following is the best interpretation of the number 382?",
+    "prompt": "Each of the following values of x satisfies −2x + 5 ≥ 17 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "the additional cost, in dollars, for each attendee beyond the first",
-        "rationale": "That describes the coefficient 29."
+        "text": "−10",
+        "rationale": "x = −10 satisfies x ≤ −6."
       },
       {
         "id": "B",
-        "text": "the fixed cost, in dollars, paid regardless of the number of attendees",
+        "text": "−5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "the greatest number of attendees that can be afforded within the budget",
-        "rationale": "That would be found by solving; it is 76."
+        "text": "−6",
+        "rationale": "x = −6 satisfies x ≤ −6."
       },
       {
         "id": "D",
-        "text": "the total amount, in dollars, that can be spent on the whole event",
-        "rationale": "That is the right side, 2597."
+        "text": "−13",
+        "rationale": "x = −13 satisfies x ≤ −6."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The constant term is paid once no matter how many attendees: the fixed cost, in dollars, paid regardless of the number of attendees.",
+    "explanation": "Solving gives x ≤ −6. The value −5 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "interpret 29n + 382 ≤ 2597"
+    "answer_verification": "solution x ≤ -6; not -5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0017",
@@ -743,39 +799,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −9x − 11 ≤ −2 EXCEPT",
+    "prompt": "How many integer values of x satisfy 31 ≤ 7x + 10 ≤ 45?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "x = 7 satisfies x ≥ −1."
+        "text": "15",
+        "rationale": "Divide by 7 before counting."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "x = 6 satisfies x ≥ −1."
-      },
-      {
-        "id": "C",
-        "text": "−3",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "14",
+        "rationale": "Divide by 7 before counting."
+      },
+      {
         "id": "D",
-        "text": "−1",
-        "rationale": "x = −1 satisfies x ≥ −1."
+        "text": "4",
+        "rationale": "Count from 3 to 5 inclusive."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving gives x ≥ −1. The value −3 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Subtract 10 and divide by 7: 3 ≤ x ≤ 5, which contains 3 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "solution x ≥ -1; not -3"
+    "answer_verification": "3<=x<=5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0018",
@@ -789,7 +845,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 31 ≤ 6x + 7 ≤ 67?",
+    "prompt": "If −5x + 9 > −31, what is the greatest possible integer value of x?",
     "answer": {
       "type": "numeric",
       "value": 7,
@@ -799,33 +855,32 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 36,
-          "note": "Divide by 6 before counting."
+          "value": -8,
+          "note": "The sign is wrong: with x = −8 the left side is 49, not −31."
         },
         {
-          "value": 10,
-          "note": "Count the integers in the interval, not the endpoint."
-        },
-        {
-          "value": 8,
-          "note": "Count from 4 to 10 inclusive."
+          "value": 9,
+          "note": "This value does not satisfy the inequality."
         },
         {
           "value": 6,
-          "note": "Both endpoints are included (≤)."
+          "note": "This works but is not the greatest such value."
+        },
+        {
+          "value": 8,
+          "note": "Check whether the endpoint is included."
         }
       ]
     },
-    "explanation": "Subtract 7 and divide by 6: 4 ≤ x ≤ 10, which contains 7 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract 9: −5x > −40. Dividing by −5 flips the sign: x < 8. The greatest integer is 7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
       "grid-in",
-      "family:ty_li_compound"
+      "family:ty_li_extreme_integer"
     ],
-    "answer_verification": "4<=x<=10"
+    "answer_verification": "-5x + 9 > -31 -> greatest 7"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0019",
@@ -837,41 +892,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A car rental costs $46 plus $65 per day. Elena can spend at most $707. What is the maximum number of whole days Elena can rent the car?",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ −x + 3?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "That many days would exceed the budget."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "One more day still fits the budget."
-      },
-      {
-        "id": "C",
-        "text": "10",
+        "text": "(−1, 4)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−2, −4)",
+        "rationale": "−4 ≥ 5 is false."
+      },
+      {
+        "id": "C",
+        "text": "(−2, 1)",
+        "rationale": "1 ≥ 5 is false."
+      },
+      {
         "id": "D",
-        "text": "661",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "(3, −3)",
+        "rationale": "−3 ≥ 0 is false."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "46 + 65d ≤ 707 → d ≤ (707 − 46)/65 = 10.17, so d = 10.",
+    "correct_choice": "A",
+    "explanation": "At x = −1 the right side is −(−1) + 3 = 4, and 4 ≥ 4 is true.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "n=10"
+    "answer_verification": "(-1,4) satisfies y ≥ -1x+3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0020",
@@ -885,39 +940,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 42 ≤ 6x + 12 ≤ 90?",
+    "prompt": "A truck can carry at most 362 kilograms. It already holds a 42-kilogram toolbox, and each crate loaded weighs 26 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "26c + 42 ≥ 362",
+        "rationale": "The load must stay at or below the limit."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "Divide by 6 before counting."
+        "text": "42c + 26 ≤ 362",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Both endpoints are included (≤)."
+        "text": "26c ≤ 362 + 42",
+        "rationale": "The toolbox uses up capacity; it doesn't add to it."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Count from 5 to 13 inclusive."
+        "text": "26c + 42 ≤ 362",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract 12 and divide by 6: 5 ≤ x ≤ 13, which contains 9 integers.",
+    "correct_choice": "D",
+    "explanation": "Total weight 26c + 42 must be at most 362: 26c + 42 ≤ 362.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "5<=x<=13"
+    "answer_verification": "model 26c + 42 ≤ 362"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0021",
@@ -931,39 +986,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ 2x − 4?",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y − x ≥ −6?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, −8)",
-        "rationale": "−8 ≥ −2 is false."
+        "text": "(2, −3), (3, −1), (4, −4)",
+        "rationale": "(4, −4) does not fit: (4) − 6 = −2, and −4 ≥ −2 is false."
       },
       {
         "id": "B",
-        "text": "(3, 8)",
+        "text": "(2, 1), (3, −1), (4, −2)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(5, 1)",
-        "rationale": "1 ≥ 6 is false."
+        "text": "(2, −5), (3, −2), (4, 2)",
+        "rationale": "(2, −5) does not fit: (2) − 6 = −4, and −5 ≥ −4 is false."
       },
       {
         "id": "D",
-        "text": "(2, −5)",
-        "rationale": "−5 ≥ 0 is false."
+        "text": "(2, −3), (3, −6), (4, 0)",
+        "rationale": "(3, −6) does not fit: (3) − 6 = −3, and −6 ≥ −3 is false."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute (3, 8): 8 ≥ 2(3) − 4 = 2 is true.",
-    "estimated_time_seconds": 90,
+    "explanation": "Each pair has to be tested. For x = 2, 3, 4 the expression x − 6 is −4, −3, −2, and in the right list each y is greater than or equal to its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "(3,8) satisfies y ≥ 2x+-4"
+    "answer_verification": "(2, 1), (3, −1), (4, −2)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0022",
@@ -977,39 +1031,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 274 kilograms. It already holds a 58-kilogram toolbox, and each crate loaded weighs 15 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "Which of the following describes all solutions to −6x + 16 < −32?",
     "choices": [
       {
         "id": "A",
-        "text": "58c + 15 ≤ 274",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "x > −8",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 8."
       },
       {
         "id": "B",
-        "text": "15c ≤ 274 + 58",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
-      },
-      {
-        "id": "C",
-        "text": "15c + 58 ≤ 274",
+        "text": "x > 8",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x < −8",
+        "rationale": "Both the direction and the sign are wrong."
+      },
+      {
         "id": "D",
-        "text": "15c + 58 ≥ 274",
-        "rationale": "The load must stay at or below the limit."
+        "text": "x < 8",
+        "rationale": "The direction of the inequality is reversed."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Total weight 15c + 58 must be at most 274: 15c + 58 ≤ 274.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Subtract 16: −6x < −48. Dividing by −6 flips the inequality: x > 8.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "family:li_solution_set"
     ],
-    "answer_verification": "model 15c + 58 ≤ 274"
+    "answer_verification": "-6x + 16 < -32 -> x > 8"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0023",
@@ -1023,43 +1076,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 21 ≤ 6x − 3 ≤ 39?",
+    "prompt": "What is the least integer value of x that satisfies −7x + 24 < −4?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 5,
       "accepted": [
-        "4"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5,
-          "note": "Count from 4 to 7 inclusive."
-        },
-        {
-          "value": 18,
-          "note": "Divide by 6 before counting."
-        },
-        {
           "value": 3,
-          "note": "Both endpoints are included (≤)."
+          "note": "This value does not satisfy the inequality."
         },
         {
-          "value": 7,
-          "note": "Count the integers in the interval, not the endpoint."
+          "value": -4,
+          "note": "The sign is wrong: with x = −4 the left side is 52, not −4."
+        },
+        {
+          "value": 4,
+          "note": "Check whether the endpoint is included."
+        },
+        {
+          "value": 6,
+          "note": "This works but is not the least such value."
         }
       ]
     },
-    "explanation": "Subtract −3 and divide by 6: 4 ≤ x ≤ 7, which contains 4 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract 24: −7x < −28. Dividing by −7 flips the sign: x > 4. The least integer is 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
       "grid-in",
-      "family:ty_li_compound"
+      "family:ty_li_extreme_integer"
     ],
-    "answer_verification": "4<=x<=7"
+    "answer_verification": "-7x + 24 < -4 -> least 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0024",
@@ -1071,41 +1123,40 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A car rental costs $19 plus $52 per day. Sora can spend at most $360. What is the maximum number of whole days Sora can rent the car?",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y + 4x > 2?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "(−2, 13), (0, −1), (4, −12)",
+        "rationale": "(0, −1) does not fit: −4(0) + 2 = 2, and −1 > 2 is false."
       },
       {
         "id": "B",
-        "text": "341",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "(−2, 15), (0, 4), (4, −8)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "One more day still fits the budget."
+        "text": "(−2, 11), (0, 5), (4, −14)",
+        "rationale": "(4, −14) does not fit: −4(4) + 2 = −14, and −14 > −14 is false."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "That many days would exceed the budget."
+        "text": "(−2, 10), (0, 4), (4, −9)",
+        "rationale": "(−2, 10) does not fit: −4(−2) + 2 = 10, and 10 > 10 is false."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "19 + 52d ≤ 360 → d ≤ (360 − 19)/52 = 6.56, so d = 6.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Each pair has to be tested. For x = −2, 0, 4 the expression −4x + 2 is 10, 2, −14, and in the right list each y is greater than its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "n=6"
+    "answer_verification": "(−2, 15), (0, 4), (4, −8)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0025",
@@ -1119,31 +1170,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −51 ≤ 6x − 9 ≤ 3?",
+    "prompt": "How many integer values of x satisfy −19 ≤ 3x + 5 ≤ −4?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Both endpoints are included (≤)."
-      },
-      {
-        "id": "B",
-        "text": "10",
+        "text": "6",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "15",
+        "rationale": "Divide by 3 before counting."
+      },
+      {
         "id": "C",
-        "text": "54",
-        "rationale": "Divide by 6 before counting."
+        "text": "5",
+        "rationale": "Both endpoints are included (≤)."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Count from −7 to 2 inclusive."
+        "text": "7",
+        "rationale": "Count from −8 to −3 inclusive."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract −9 and divide by 6: −7 ≤ x ≤ 2, which contains 10 integers.",
+    "correct_choice": "A",
+    "explanation": "Subtract 5 and divide by 3: −8 ≤ x ≤ −3, which contains 6 integers.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -1151,7 +1202,7 @@
       "compound",
       "family:li_compound"
     ],
-    "answer_verification": "-7<=x<=2"
+    "answer_verification": "-8<=x<=-3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0026",
@@ -1165,38 +1216,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the greatest integer value of x that satisfies −2x + 23 ≥ −5?",
+    "prompt": "How many integer values of x satisfy 22 ≤ 3x + 4 ≤ 37?",
     "answer": {
       "type": "numeric",
-      "value": 14,
+      "value": 6,
       "accepted": [
-        "14"
+        "6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 13,
-          "note": "This works but is not the greatest such value."
+          "value": 7,
+          "note": "Count from 6 to 11 inclusive."
+        },
+        {
+          "value": 5,
+          "note": "Both endpoints are included (≤)."
         },
         {
           "value": 15,
-          "note": "This value does not satisfy the inequality."
+          "note": "Divide by 3 before counting."
         },
         {
-          "value": -14,
-          "note": "Sign slip; the solution is positive."
+          "value": 16,
+          "note": "Divide by 3 before counting."
         }
       ]
     },
-    "explanation": "Subtract 23: −2x ≥ −28. Dividing by −2 flips the sign: x ≤ 14. The greatest integer is 14.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract 4 and divide by 3: 6 ≤ x ≤ 11, which contains 6 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "-2x + 23 ≥ -5 -> greatest 14"
+    "answer_verification": "6<=x<=11"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0027",
@@ -1210,39 +1266,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 302 kilograms. It already holds a 44-kilogram toolbox, and each crate loaded weighs 17 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "A club pays $253 to rent a hall and $19 per attendee for food, with a total budget of at most $1,064. The inequality 19n + 253 ≤ 1,064 models the situation. Which of the following is the best interpretation of the number 253?",
     "choices": [
       {
         "id": "A",
-        "text": "17c + 44 ≤ 302",
-        "rationale": "Correct."
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 1,064."
       },
       {
         "id": "B",
-        "text": "17c ≤ 302 + 44",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "the fixed cost, in dollars, paid regardless of the number of attendees",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "17c + 44 ≥ 302",
-        "rationale": "The load must stay at or below the limit."
+        "text": "the additional cost, in dollars, for each attendee beyond the first",
+        "rationale": "That describes the coefficient 19."
       },
       {
         "id": "D",
-        "text": "44c + 17 ≤ 302",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "the greatest number of attendees that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 42."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Total weight 17c + 44 must be at most 302: 17c + 44 ≤ 302.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "The constant term is paid once no matter how many attendees: the fixed cost, in dollars, paid regardless of the number of attendees.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "model 17c + 44 ≤ 302"
+    "answer_verification": "interpret 19n + 253 ≤ 1064"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0028",
@@ -1254,41 +1310,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −38 ≤ 4x − 10 ≤ −10?",
+    "prompt": "A car rental costs $29 plus $26 per day. Diego can spend at most $301. What is the maximum number of whole days Diego can rent the car?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Both endpoints are included (≤)."
+        "text": "11",
+        "rationale": "That many days would exceed the budget."
       },
       {
         "id": "B",
-        "text": "8",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "28",
-        "rationale": "Divide by 4 before counting."
+        "text": "9",
+        "rationale": "One more day still fits the budget."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Count from −7 to 0 inclusive."
+        "text": "272",
+        "rationale": "That is the money left for daily charges, not the number of days."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Subtract −10 and divide by 4: −7 ≤ x ≤ 0, which contains 8 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "29 + 26d ≤ 301 gives 26d ≤ 272. 272 ÷ 26 ≈ 10.46, so the greatest whole number of days is 10.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "-7<=x<=0"
+    "answer_verification": "n=10"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0029",
@@ -1300,41 +1356,40 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $26 plus $37 per day. Kwame can spend at most $140. What is the maximum number of whole days Kwame can rent the car?",
+    "prompt": "What is the least integer value of x that satisfies −9x + 18 < −108?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "Check whether the endpoint is included."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "One more day still fits the budget."
+        "text": "13",
+        "rationale": "This value does not satisfy the inequality."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That many days would exceed the budget."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "114",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "−14",
+        "rationale": "The sign is wrong: with x = −14 the left side is 144, not −108."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "26 + 37d ≤ 140 → d ≤ (140 − 26)/37 = 3.08, so d = 3.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Subtract 18: −9x < −126. Dividing by −9 flips the sign: x > 14. The least integer is 15.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "n=3"
+    "answer_verification": "-9x + 18 < -108 -> least 15"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0030",
@@ -1348,38 +1403,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to −6x + 18 > 66?",
+    "prompt": "A truck can carry at most 314 kilograms. It already holds a 46-kilogram toolbox, and each crate loaded weighs 20 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "x < −8",
-        "rationale": "Correct."
+        "text": "46c + 20 ≤ 314",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
       },
       {
         "id": "B",
-        "text": "x > −8",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "20c ≤ 314 + 46",
+        "rationale": "The toolbox uses up capacity; it doesn't add to it."
       },
       {
         "id": "C",
-        "text": "x < 8",
-        "rationale": "Sign slip on the boundary value."
+        "text": "20c + 46 ≤ 314",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x > 8",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "20c + 46 ≥ 314",
+        "rationale": "The load must stay at or below the limit."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract 18: −6x > 48. Dividing by −6 flips the inequality: x < −8.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Total weight 20c + 46 must be at most 314: 20c + 46 ≤ 314.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "-6x + 18 > 66 -> x < -8"
+    "answer_verification": "model 20c + 46 ≤ 314"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0031",
@@ -1393,37 +1449,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies 17 < 2x − 1 < 25?",
+    "prompt": "How many integer values of x satisfy 14 ≤ 6x + 8 ≤ 50?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 7,
       "accepted": [
-        "10",
-        "11",
-        "12"
+        "7"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 9,
-          "note": "At x = 9 the middle part equals 17, and the sign < does not allow that."
+          "value": 6,
+          "note": "Both endpoints are included (≤)."
         },
         {
-          "value": 13,
-          "note": "At x = 13 the middle part equals 25, and the sign < does not allow that."
+          "value": 37,
+          "note": "Divide by 6 before counting."
+        },
+        {
+          "value": 8,
+          "note": "Count from 1 to 7 inclusive."
+        },
+        {
+          "value": 36,
+          "note": "Divide by 6 before counting."
         }
       ]
     },
-    "explanation": "Add 1 in all three parts: 18 < 2x < 26. Divide by 2: 9 < x < 13. The integers are 10, 11, and 12. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "Subtract 8 and divide by 6: 1 ≤ x ≤ 7, which contains 7 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "answer=10 or 11 or 12"
+    "answer_verification": "1<=x<=7"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0032",
@@ -1437,39 +1499,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −8x + 11 > −37?",
+    "prompt": "How many integer values of x satisfy −11 ≤ 4x − 3 ≤ 13?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
-        "rationale": "x = −1 satisfies x < 6."
+        "text": "25",
+        "rationale": "Divide by 4 before counting."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "Divide by 4 before counting."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "x = −3 satisfies x < 6."
+        "text": "8",
+        "rationale": "Count from −2 to 4 inclusive."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "x = 2 satisfies x < 6."
+        "text": "7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives x < 6. The value 8 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Subtract −3 and divide by 4: −2 ≤ x ≤ 4, which contains 7 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "solution x < 6; not 8"
+    "answer_verification": "-2<=x<=4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0033",
@@ -1483,31 +1545,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −3x + 2 < 14?",
+    "prompt": "Which of the following is NOT a solution to the inequality −2x + 20 < 30?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Correct."
+        "text": "−3",
+        "rationale": "x = −3 satisfies x > −5."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "x = 7 satisfies x > −4."
+        "text": "−5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "x = 6 satisfies x > −4."
+        "text": "−2",
+        "rationale": "x = −2 satisfies x > −5."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "x = 2 satisfies x > −4."
+        "text": "3",
+        "rationale": "x = 3 satisfies x > −5."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving gives x > −4. The value −6 does not satisfy this, while the other choices do.",
+    "correct_choice": "B",
+    "explanation": "Solving gives x > −5. The value −5 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -1515,7 +1577,7 @@
       "not-solution",
       "family:li_not_solution"
     ],
-    "answer_verification": "solution x > -4; not -6"
+    "answer_verification": "solution x > -5; not -5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0034",
@@ -1529,43 +1591,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −5 ≤ 3x + 7 ≤ 22?",
+    "prompt": "What is one integer value of x that satisfies 27 < 4x + 15 < 43?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 4,
       "accepted": [
-        "10"
+        "4",
+        "5",
+        "6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 27,
-          "note": "Divide by 3 before counting."
+          "value": 3,
+          "note": "At x = 3 the middle part equals 27, and the sign < does not allow that."
         },
         {
-          "value": 9,
-          "note": "Both endpoints are included (≤)."
-        },
-        {
-          "value": 5,
-          "note": "Count the integers in the interval, not the endpoint."
-        },
-        {
-          "value": 11,
-          "note": "Count from −4 to 5 inclusive."
+          "value": 7,
+          "note": "At x = 7 the middle part equals 43, and the sign < does not allow that."
         }
       ]
     },
-    "explanation": "Subtract 7 and divide by 3: −4 ≤ x ≤ 5, which contains 10 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract 15 in all three parts: 12 < 4x < 28. Divide by 4: 3 < x < 7. The integers are 4, 5, and 6. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
       "grid-in",
-      "family:ty_li_compound"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "-4<=x<=5"
+    "answer_verification": "answer=4 or 5 or 6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0035",
@@ -1579,39 +1635,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A caterer charges $31 per guest and a setup fee of $196. Jonas can spend at most $988. The inequality 31g + 196 ≤ 988 models the situation. Which of the following is the best interpretation of the number 196?",
+    "prompt": "How many integer values of x satisfy −1 ≤ 3x + 5 ≤ 23?",
     "choices": [
       {
         "id": "A",
-        "text": "the greatest number of guests that can be afforded within the budget",
-        "rationale": "That would be found by solving; it is 25."
+        "text": "24",
+        "rationale": "Divide by 3 before counting."
       },
       {
         "id": "B",
-        "text": "the total amount, in dollars, that can be spent on the whole event",
-        "rationale": "That is the right side, 988."
+        "text": "9",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "the additional cost, in dollars, for each guest beyond the first",
-        "rationale": "That describes the coefficient 31."
+        "text": "10",
+        "rationale": "Count from −2 to 6 inclusive."
       },
       {
         "id": "D",
-        "text": "the fixed cost, in dollars, paid regardless of the number of guests",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "Both endpoints are included (≤)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The constant term is paid once no matter how many guests: the fixed cost, in dollars, paid regardless of the number of guests.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Subtract 5 and divide by 3: −2 ≤ x ≤ 6, which contains 9 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "interpret 31g + 196 ≤ 988"
+    "answer_verification": "-2<=x<=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0036",
@@ -1625,39 +1681,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 278 kilograms. It already holds a 46-kilogram toolbox, and each crate loaded weighs 27 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "Which of the following is NOT a solution to the inequality −3x − 4 > −7?",
     "choices": [
       {
         "id": "A",
-        "text": "27c + 46 ≥ 278",
-        "rationale": "The load must stay at or below the limit."
+        "text": "−7",
+        "rationale": "x = −7 satisfies x < 1."
       },
       {
         "id": "B",
-        "text": "27c + 46 ≤ 278",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "x = −2 satisfies x < 1."
       },
       {
         "id": "C",
-        "text": "27c ≤ 278 + 46",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "46c + 27 ≤ 278",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "−5",
+        "rationale": "x = −5 satisfies x < 1."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total weight 27c + 46 must be at most 278: 27c + 46 ≤ 278.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Solving gives x < 1. The value 2 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "model 27c + 46 ≤ 278"
+    "answer_verification": "solution x < 1; not 2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0037",
@@ -1670,40 +1726,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ 2x − 4?",
+    "subskill": "one_variable",
+    "prompt": "Each of the following values of x satisfies −4x − 1 > −37 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "(4, −4)",
-        "rationale": "−4 ≥ 4 is false."
-      },
-      {
-        "id": "B",
-        "text": "(4, 4)",
+        "text": "10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4",
+        "rationale": "x = 4 satisfies x < 9."
+      },
+      {
         "id": "C",
-        "text": "(3, −6)",
-        "rationale": "−6 ≥ 2 is false."
+        "text": "−1",
+        "rationale": "x = −1 satisfies x < 9."
       },
       {
         "id": "D",
-        "text": "(2, −5)",
-        "rationale": "−5 ≥ 0 is false."
+        "text": "5",
+        "rationale": "x = 5 satisfies x < 9."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Substitute (4, 4): 4 ≥ 2(4) − 4 = 4 is true.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Solving gives x < 9. The value 10 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "(4,4) satisfies y ≥ 2x+-4"
+    "answer_verification": "solution x < 9; not 10"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0038",
@@ -1717,38 +1773,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "What is the greatest integer value of x that satisfies −8x + 19 > −69?",
+    "prompt": "A ride-share costs $8 plus $2 per mile. Noah has budgeted at most $48 for the trip. The inequality 2m + 8 ≤ 48 models the situation. Which of the following is the best interpretation of the number 8?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This works but is not the greatest such value."
+        "text": "the additional cost, in dollars, for each mile beyond the first",
+        "rationale": "That describes the coefficient 2."
       },
       {
         "id": "B",
-        "text": "−11",
-        "rationale": "Sign slip; the solution is positive."
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 48."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "This value does not satisfy the inequality."
+        "text": "the greatest number of miles that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 20."
       },
       {
         "id": "D",
-        "text": "10",
+        "text": "the fixed cost, in dollars, paid regardless of the number of miles",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Subtract 19: −8x > −88. Dividing by −8 flips the sign: x < 11. The greatest integer is 10.",
+    "explanation": "The constant term is paid once no matter how many miles: the fixed cost, in dollars, paid regardless of the number of miles.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "-8x + 19 > -69 -> greatest 10"
+    "answer_verification": "interpret 2m + 8 ≤ 48"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0039",
@@ -1762,38 +1819,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the greatest integer value of x that satisfies −6x + 26 ≥ −70?",
+    "prompt": "How many integer values of x satisfy −17 ≤ 8x + 7 ≤ −1?",
     "answer": {
       "type": "numeric",
-      "value": 16,
+      "value": 3,
       "accepted": [
-        "16"
+        "3"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 15,
-          "note": "This works but is not the greatest such value."
+          "value": 4,
+          "note": "Count from −3 to −1 inclusive."
         },
         {
-          "value": -16,
-          "note": "Sign slip; the solution is positive."
+          "value": 16,
+          "note": "Divide by 8 before counting."
         },
         {
           "value": 17,
-          "note": "This value does not satisfy the inequality."
+          "note": "Divide by 8 before counting."
+        },
+        {
+          "value": 2,
+          "note": "Both endpoints are included (≤)."
         }
       ]
     },
-    "explanation": "Subtract 26: −6x ≥ −96. Dividing by −6 flips the sign: x ≤ 16. The greatest integer is 16.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract 7 and divide by 8: −3 ≤ x ≤ −1, which contains 3 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "-6x + 26 ≥ -70 -> greatest 16"
+    "answer_verification": "-3<=x<=-1"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0040",
@@ -1806,40 +1868,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y > 3x + 1?",
+    "subskill": "one_variable",
+    "prompt": "What is the solution set of the inequality −9x + 1 < −44?",
     "choices": [
       {
         "id": "A",
-        "text": "(0, 0)",
-        "rationale": "0 > 1 is false."
+        "text": "x > −5",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 5."
       },
       {
         "id": "B",
-        "text": "(4, 7)",
-        "rationale": "7 > 13 is false."
+        "text": "x < −5",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "C",
-        "text": "(2, 9)",
-        "rationale": "Correct."
+        "text": "x < 5",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "D",
-        "text": "(2, −2)",
-        "rationale": "−2 > 7 is false."
+        "text": "x > 5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Substitute (2, 9): 9 > 3(2) + 1 = 7 is true.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Subtract 1: −9x < −45. Dividing by −9 flips the inequality: x > 5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "family:li_solution_set"
     ],
-    "answer_verification": "(2,9) satisfies y > 3x+1"
+    "answer_verification": "-9x + 1 < -44 -> x > 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0041",
@@ -1852,40 +1913,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A truck can carry at most 207 kilograms. It already holds a 61-kilogram toolbox, and each crate loaded weighs 16 kilograms. Which inequality gives the number of crates c that can be added?",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y < x − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "61c + 16 ≤ 207",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "(0, −8), (2, −1), (5, −7)",
+        "rationale": "(2, −1) does not fit: (2) − 6 = −4, and −1 < −4 is false."
       },
       {
         "id": "B",
-        "text": "16c + 61 ≤ 207",
-        "rationale": "Correct."
+        "text": "(0, −10), (2, −10), (5, −1)",
+        "rationale": "(5, −1) does not fit: (5) − 6 = −1, and −1 < −1 is false."
       },
       {
         "id": "C",
-        "text": "16c ≤ 207 + 61",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "(0, −6), (2, −6), (5, −2)",
+        "rationale": "(0, −6) does not fit: (0) − 6 = −6, and −6 < −6 is false."
       },
       {
         "id": "D",
-        "text": "16c + 61 ≥ 207",
-        "rationale": "The load must stay at or below the limit."
+        "text": "(0, −8), (2, −7), (5, −4)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total weight 16c + 61 must be at most 207: 16c + 61 ≤ 207.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Each pair has to be tested. For x = 0, 2, 5 the expression x − 6 is −6, −4, −1, and in the right list each y is less than its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "model 16c + 61 ≤ 207"
+    "answer_verification": "(0, −8), (2, −7), (5, −4)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0042",
@@ -1899,24 +1959,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x for which −3x + 1 ≤ −8?",
+    "prompt": "What is one integer value of x that satisfies 52 < 8x + 12 < 84?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 6,
       "accepted": [
-        "3"
+        "6",
+        "7",
+        "8"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "At x = 5 the middle part equals 52, and the sign < does not allow that."
+        },
+        {
+          "value": 9,
+          "note": "At x = 9 the middle part equals 84, and the sign < does not allow that."
+        }
+      ]
     },
-    "explanation": "−3x ≤ −9; dividing by −3 flips the sign: x ≥ 3.",
-    "estimated_time_seconds": 75,
+    "explanation": "Subtract 12 in all three parts: 40 < 8x < 72. Divide by 8: 5 < x < 9. The integers are 6, 7, and 8. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:li_gridin"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "answer=6 or 7 or 8"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0043",
@@ -1929,40 +2002,114 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −7x − 8 > −50?",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "x = 0 satisfies x < 6."
+        "text": "y ≥ −x + 4",
+        "rationale": "The line is dashed, so its points are not solutions."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x = 2 satisfies x < 6."
-      },
-      {
-        "id": "C",
-        "text": "7",
+        "text": "y > −x + 4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "y < −x + 4",
+        "rationale": "This describes the points below the line; the points above it are shaded."
+      },
+      {
         "id": "D",
-        "text": "−2",
-        "rationale": "x = −2 satisfies x < 6."
+        "text": "y ≤ −x + 4",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving gives x < 6. The value 7 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The line is y = −x + 4. The points above it are shaded, and the line is dashed, so the inequality is y > −x + 4.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "graph",
+      "equation",
+      "family:sg_region"
     ],
-    "answer_verification": "solution x < 6; not 7"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -6.0,
+                10.0
+              ],
+              [
+                10.0,
+                -6.0
+              ]
+            ],
+            "dashed": true,
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                10,
+                -6.0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                -6.0,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The dashed line runs from (−6, 10) to (10, −6). The area with corners (10, −6), (10, 10), (−6, 10) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y > −x + 4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0044",
@@ -1974,41 +2121,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $43 plus $56 per day. Imani can spend at most $709. What is the maximum number of whole days Imani can rent the car?",
+    "prompt": "How many integer values of x satisfy −20 ≤ 3x − 2 ≤ 4?",
     "choices": [
       {
         "id": "A",
-        "text": "666",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "8",
+        "rationale": "Both endpoints are included (≤)."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Count from −6 to 2 inclusive."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "One more day still fits the budget."
+        "text": "24",
+        "rationale": "Divide by 3 before counting."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "That many days would exceed the budget."
+        "text": "9",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "43 + 56d ≤ 709 → d ≤ (709 − 43)/56 = 11.89, so d = 11.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Subtract −2 and divide by 3: −6 ≤ x ≤ 2, which contains 9 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "n=11"
+    "answer_verification": "-6<=x<=2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0045",
@@ -2021,40 +2168,117 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −8x + 2 > 34?",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
     "choices": [
       {
         "id": "A",
-        "text": "−13",
-        "rationale": "x = −13 satisfies x < −4."
+        "text": "y > −2x + 3",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
       },
       {
         "id": "B",
-        "text": "−11",
-        "rationale": "x = −11 satisfies x < −4."
-      },
-      {
-        "id": "C",
-        "text": "−3",
+        "text": "y ≤ −2x + 3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "y < −2x + 3",
+        "rationale": "The line is solid, so its points are solutions."
+      },
+      {
         "id": "D",
-        "text": "−10",
-        "rationale": "x = −10 satisfies x < −4."
+        "text": "y ≥ −2x + 3",
+        "rationale": "This describes the points above the line; the points below it are shaded."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving gives x < −4. The value −3 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The line is y = −2x + 3. The points below it are shaded, and the line is solid, so the inequality is y ≤ −2x + 3.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "graph",
+      "equation",
+      "family:sg_region"
     ],
-    "answer_verification": "solution x < -4; not -3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -3.5,
+                10.0
+              ],
+              [
+                6.5,
+                -10.0
+              ]
+            ],
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                -10,
+                -10
+              ],
+              [
+                6.5,
+                -10
+              ],
+              [
+                -3.5,
+                10
+              ],
+              [
+                -10,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The solid line runs from (−3.5, 10) to (6.5, −10). The area with corners (−10, −10), (6.5, −10), (−3.5, 10), (−10, 10) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y ≤ −2x + 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0046",
@@ -2068,38 +2292,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "If −2x + 13 > −3, what is the greatest possible integer value of x?",
+    "prompt": "What is the greatest integer value of x that satisfies −2x + 28 ≥ 16?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This value does not satisfy the inequality."
+        "text": "−6",
+        "rationale": "The sign is wrong: with x = −6 the left side is 40, not 16."
       },
       {
         "id": "B",
-        "text": "6",
+        "text": "5",
         "rationale": "This works but is not the greatest such value."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "Sign slip; the solution is positive."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "7",
-        "rationale": "Correct."
+        "rationale": "This value does not satisfy the inequality."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 13: −2x > −16. Dividing by −2 flips the sign: x < 8. The greatest integer is 7.",
+    "correct_choice": "C",
+    "explanation": "Subtract 28: −2x ≥ −12. Dividing by −2 flips the sign: x ≤ 6. The greatest integer is 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
       "family:li_extreme_integer"
     ],
-    "answer_verification": "-2x + 13 > -3 -> greatest 7"
+    "answer_verification": "-2x + 28 ≥ 16 -> greatest 6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0047",
@@ -2113,224 +2337,45 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies 64 < 5x + 9 < 84?",
+    "prompt": "What is the greatest integer value of x that satisfies −2x + 29 > −3?",
     "answer": {
       "type": "numeric",
-      "value": 12,
+      "value": 15,
       "accepted": [
-        "12",
-        "13",
-        "14"
+        "15"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 11,
-          "note": "At x = 11 the middle part equals 64, and the sign < does not allow that."
+          "value": 17,
+          "note": "This value does not satisfy the inequality."
         },
         {
-          "value": 15,
-          "note": "At x = 15 the middle part equals 84, and the sign < does not allow that."
+          "value": 14,
+          "note": "This works but is not the greatest such value."
+        },
+        {
+          "value": -16,
+          "note": "The sign is wrong: with x = −16 the left side is 61, not −3."
+        },
+        {
+          "value": 16,
+          "note": "Check whether the endpoint is included."
         }
       ]
     },
-    "explanation": "Subtract 9 in all three parts: 55 < 5x < 75. Divide by 5: 11 < x < 15. The integers are 12, 13, and 14. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "Subtract 29: −2x > −32. Dividing by −2 flips the sign: x < 16. The greatest integer is 15.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:ty_li_extreme_integer"
     ],
-    "answer_verification": "answer=12 or 13 or 14"
+    "answer_verification": "-2x + 29 > -3 -> greatest 15"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0048",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_inequalities",
-    "lesson_id": "psat-math-linear-inequalities-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A car rental costs $57 plus $55 per day. Kwame can spend at most $372. What is the maximum number of whole days Kwame can rent the car?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "One more day still fits the budget."
-      },
-      {
-        "id": "B",
-        "text": "315",
-        "rationale": "That is the money left for daily charges, not the number of days."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "That many days would exceed the budget."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "57 + 55d ≤ 372 → d ≤ (372 − 57)/55 = 5.73, so d = 5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "algebra",
-      "inequality",
-      "word-problem",
-      "family:li_word_max"
-    ],
-    "answer_verification": "n=5"
-  },
-  {
-    "question_id": "psat-math-linear-inequalities-medium-b0049",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_inequalities",
-    "lesson_id": "psat-math-linear-inequalities-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −9x + 2 ≤ −88 EXCEPT",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "x = 14 satisfies x ≥ 10."
-      },
-      {
-        "id": "B",
-        "text": "13",
-        "rationale": "x = 13 satisfies x ≥ 10."
-      },
-      {
-        "id": "C",
-        "text": "20",
-        "rationale": "x = 20 satisfies x ≥ 10."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Solving gives x ≥ 10. The value 8 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "inequality",
-      "not-solution",
-      "family:li_not_solution"
-    ],
-    "answer_verification": "solution x ≥ 10; not 8"
-  },
-  {
-    "question_id": "psat-math-linear-inequalities-medium-b0050",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_inequalities",
-    "lesson_id": "psat-math-linear-inequalities-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 19 ≤ 2x + 9 ≤ 23?",
-    "answer": {
-      "type": "numeric",
-      "value": 3,
-      "accepted": [
-        "3"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 7,
-          "note": "Count the integers in the interval, not the endpoint."
-        },
-        {
-          "value": 2,
-          "note": "Both endpoints are included (≤)."
-        },
-        {
-          "value": 4,
-          "note": "Count from 5 to 7 inclusive."
-        }
-      ]
-    },
-    "explanation": "Subtract 9 and divide by 2: 5 ≤ x ≤ 7, which contains 3 integers.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "algebra",
-      "inequality",
-      "compound",
-      "grid-in",
-      "family:ty_li_compound"
-    ],
-    "answer_verification": "5<=x<=7"
-  },
-  {
-    "question_id": "psat-math-linear-inequalities-medium-b0051",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "linear_inequalities",
-    "lesson_id": "psat-math-linear-inequalities-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −3x + 3 > 6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−7",
-        "rationale": "x = −7 satisfies x < −1."
-      },
-      {
-        "id": "B",
-        "text": "−3",
-        "rationale": "x = −3 satisfies x < −1."
-      },
-      {
-        "id": "C",
-        "text": "−5",
-        "rationale": "x = −5 satisfies x < −1."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Solving gives x < −1. The value 2 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "algebra",
-      "inequality",
-      "not-solution",
-      "family:li_not_solution"
-    ],
-    "answer_verification": "solution x < -1; not 2"
-  },
-  {
-    "question_id": "psat-math-linear-inequalities-medium-b0052",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2345,27 +2390,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "(−1, 4)",
-        "rationale": "4 < −1 is false."
+        "text": "(−4, 0)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(4, −5)",
-        "rationale": "−5 < −16 is false."
+        "text": "(4, 8)",
+        "rationale": "8 < −16 is false."
       },
       {
         "id": "C",
-        "text": "(2, −5)",
-        "rationale": "−5 < −10 is false."
+        "text": "(5, −6)",
+        "rationale": "−6 < −19 is false."
       },
       {
         "id": "D",
-        "text": "(−3, −2)",
-        "rationale": "Correct."
+        "text": "(−3, 9)",
+        "rationale": "9 < 5 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute (−3, −2): −2 < −3(−3) − 4 = 5 is true.",
+    "correct_choice": "A",
+    "explanation": "At x = −4 the right side is −3(−4) − 4 = 8, and 0 < 8 is true.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -2373,7 +2418,272 @@
       "graph",
       "family:li_ordered_pair"
     ],
-    "answer_verification": "(-3,-2) satisfies y < -3x+-4"
+    "answer_verification": "(-4,0) satisfies y < -3x+-4"
+  },
+  {
+    "question_id": "psat-math-linear-inequalities-medium-b0049",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_inequalities",
+    "lesson_id": "psat-math-linear-inequalities-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "Which of the following describes all solutions to −5x + 9 > −1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x < 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x < −2",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 2."
+      },
+      {
+        "id": "C",
+        "text": "x > 2",
+        "rationale": "The direction of the inequality is reversed."
+      },
+      {
+        "id": "D",
+        "text": "x > −2",
+        "rationale": "Both the direction and the sign are wrong."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Subtract 9: −5x > −10. Dividing by −5 flips the inequality: x < 2.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "algebra",
+      "inequality",
+      "family:li_solution_set"
+    ],
+    "answer_verification": "-5x + 9 > -1 -> x < 2"
+  },
+  {
+    "question_id": "psat-math-linear-inequalities-medium-b0050",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_inequalities",
+    "lesson_id": "psat-math-linear-inequalities-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "one_variable",
+    "prompt": "How many integer values of x satisfy −52 ≤ 8x + 12 ≤ 4?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 7,
+          "note": "Both endpoints are included (≤)."
+        },
+        {
+          "value": 57,
+          "note": "Divide by 8 before counting."
+        },
+        {
+          "value": 9,
+          "note": "Count from −8 to −1 inclusive."
+        },
+        {
+          "value": 56,
+          "note": "Divide by 8 before counting."
+        }
+      ]
+    },
+    "explanation": "Subtract 12 and divide by 8: −8 ≤ x ≤ −1, which contains 8 integers.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "algebra",
+      "inequality",
+      "compound",
+      "grid-in",
+      "family:ty_li_compound"
+    ],
+    "answer_verification": "-8<=x<=-1"
+  },
+  {
+    "question_id": "psat-math-linear-inequalities-medium-b0051",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_inequalities",
+    "lesson_id": "psat-math-linear-inequalities-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_variable",
+    "prompt": "A ride-share costs $7 plus $4 per mile. Omar has budgeted at most $40 for the trip. The inequality 4m + 7 ≤ 40 models the situation. Which of the following is the best interpretation of the number 7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 40."
+      },
+      {
+        "id": "B",
+        "text": "the additional cost, in dollars, for each mile beyond the first",
+        "rationale": "That describes the coefficient 4."
+      },
+      {
+        "id": "C",
+        "text": "the greatest number of miles that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 8."
+      },
+      {
+        "id": "D",
+        "text": "the fixed cost, in dollars, paid regardless of the number of miles",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The constant term is paid once no matter how many miles: the fixed cost, in dollars, paid regardless of the number of miles.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "algebra",
+      "inequality",
+      "interpret",
+      "family:li_interpret"
+    ],
+    "answer_verification": "interpret 4m + 7 ≤ 40"
+  },
+  {
+    "question_id": "psat-math-linear-inequalities-medium-b0052",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "linear_inequalities",
+    "lesson_id": "psat-math-linear-inequalities-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y < −(1/2)x − 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "y ≥ −(1/2)x − 3",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
+      },
+      {
+        "id": "C",
+        "text": "y ≤ −(1/2)x − 3",
+        "rationale": "The line is dashed, so its points are not solutions."
+      },
+      {
+        "id": "D",
+        "text": "y > −(1/2)x − 3",
+        "rationale": "This describes the points above the line; the points below it are shaded."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The line is y = −(1/2)x − 3. The points below it are shaded, and the line is dashed, so the inequality is y < −(1/2)x − 3.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "inequality",
+      "graph",
+      "equation",
+      "family:sg_region"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -10.0,
+                2.0
+              ],
+              [
+                10.0,
+                -8.0
+              ]
+            ],
+            "dashed": true,
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                -10,
+                -10
+              ],
+              [
+                10,
+                -10
+              ],
+              [
+                10,
+                -8.0
+              ],
+              [
+                -10,
+                2.0
+              ]
+            ]
+          }
+        ],
+        "alt": "The dashed line runs from (−10, 2) to (10, −8). The area with corners (−10, −10), (10, −10), (10, −8), (−10, 2) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y < −(1/2)x − 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0053",
@@ -2387,39 +2697,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 1 ≤ 2x + 11 ≤ 19?",
+    "prompt": "A truck can carry at most 307 kilograms. It already holds a 78-kilogram toolbox, and each crate loaded weighs 18 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Count from −5 to 4 inclusive."
+        "text": "18c + 78 ≤ 307",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "Divide by 2 before counting."
+        "text": "18c ≤ 307 + 78",
+        "rationale": "The toolbox uses up capacity; it doesn't add to it."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Both endpoints are included (≤)."
+        "text": "78c + 18 ≤ 307",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "18c + 78 ≥ 307",
+        "rationale": "The load must stay at or below the limit."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 11 and divide by 2: −5 ≤ x ≤ 4, which contains 10 integers.",
+    "correct_choice": "A",
+    "explanation": "Total weight 18c + 78 must be at most 307: 18c + 78 ≤ 307.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "-5<=x<=4"
+    "answer_verification": "model 18c + 78 ≤ 307"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0054",
@@ -2433,39 +2743,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 232 kilograms. It already holds a 43-kilogram toolbox, and each crate loaded weighs 28 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "Which of the following is NOT a solution to the inequality −6x − 8 ≤ −50?",
     "choices": [
       {
         "id": "A",
-        "text": "28c + 43 ≥ 232",
-        "rationale": "The load must stay at or below the limit."
-      },
-      {
-        "id": "B",
-        "text": "28c + 43 ≤ 232",
+        "text": "6",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "17",
+        "rationale": "x = 17 satisfies x ≥ 7."
+      },
+      {
         "id": "C",
-        "text": "28c ≤ 232 + 43",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "13",
+        "rationale": "x = 13 satisfies x ≥ 7."
       },
       {
         "id": "D",
-        "text": "43c + 28 ≤ 232",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "7",
+        "rationale": "x = 7 satisfies x ≥ 7."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total weight 28c + 43 must be at most 232: 28c + 43 ≤ 232.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Solving gives x ≥ 7. The value 6 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "model 28c + 43 ≤ 232"
+    "answer_verification": "solution x ≥ 7; not 6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0055",
@@ -2479,37 +2789,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies −84 < 9x + 6 < −48?",
+    "prompt": "How many integer values of x satisfy −39 ≤ 7x − 4 ≤ 24?",
     "answer": {
       "type": "numeric",
-      "value": -9,
+      "value": 10,
       "accepted": [
-        "-9",
-        "-8",
-        "-7"
+        "10"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -10,
-          "note": "At x = −10 the middle part equals −84, and the sign < does not allow that."
+          "value": 64,
+          "note": "Divide by 7 before counting."
         },
         {
-          "value": -6,
-          "note": "At x = −6 the middle part equals −48, and the sign < does not allow that."
+          "value": 9,
+          "note": "Both endpoints are included (≤)."
+        },
+        {
+          "value": 11,
+          "note": "Count from −5 to 4 inclusive."
+        },
+        {
+          "value": 63,
+          "note": "Divide by 7 before counting."
         }
       ]
     },
-    "explanation": "Subtract 6 in all three parts: −90 < 9x < −54. Divide by 9: −10 < x < −6. The integers are −9, −8, and −7. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "Subtract −4 and divide by 7: −5 ≤ x ≤ 4, which contains 10 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "answer=-9 or -8 or -7"
+    "answer_verification": "-5<=x<=4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0056",
@@ -2521,41 +2837,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $58 plus $52 per day. Maya can spend at most $507. What is the maximum number of whole days Maya can rent the car?",
+    "prompt": "A truck can carry at most 312 kilograms. It already holds a 51-kilogram toolbox, and each crate loaded weighs 22 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "22c + 51 ≥ 312",
+        "rationale": "The load must stay at or below the limit."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "One more day still fits the budget."
+        "text": "22c + 51 ≤ 312",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "449",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "51c + 22 ≤ 312",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "That many days would exceed the budget."
+        "text": "22c ≤ 312 + 51",
+        "rationale": "The toolbox uses up capacity; it doesn't add to it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "58 + 52d ≤ 507 → d ≤ (507 − 58)/52 = 8.63, so d = 8.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Total weight 22c + 51 must be at most 312: 22c + 51 ≤ 312.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "n=8"
+    "answer_verification": "model 22c + 51 ≤ 312"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0057",
@@ -2569,31 +2885,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 110 kilograms. It already holds a 53-kilogram toolbox, and each crate loaded weighs 12 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "A truck can carry at most 230 kilograms. It already holds an 80-kilogram toolbox, and each crate loaded weighs 26 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "53c + 12 ≤ 110",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "26c + 80 ≥ 230",
+        "rationale": "The load must stay at or below the limit."
       },
       {
         "id": "B",
-        "text": "12c + 53 ≤ 110",
+        "text": "26c + 80 ≤ 230",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12c + 53 ≥ 110",
-        "rationale": "The load must stay at or below the limit."
+        "text": "80c + 26 ≤ 230",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
       },
       {
         "id": "D",
-        "text": "12c ≤ 110 + 53",
+        "text": "26c ≤ 230 + 80",
         "rationale": "The toolbox uses up capacity; it doesn't add to it."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Total weight 12c + 53 must be at most 110: 12c + 53 ≤ 110.",
+    "explanation": "Total weight 26c + 80 must be at most 230: 26c + 80 ≤ 230.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -2601,7 +2917,7 @@
       "model",
       "family:li_model"
     ],
-    "answer_verification": "model 12c + 53 ≤ 110"
+    "answer_verification": "model 26c + 80 ≤ 230"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0058",
@@ -2615,38 +2931,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x that satisfies −2x + 7 ≤ −13?",
+    "prompt": "A car rental costs $43 plus $27 per day. Liam can spend at most $250. What is the maximum number of whole days Liam can rent the car?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 7,
       "accepted": [
-        "10"
+        "7"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
+          "value": 207,
+          "note": "That is the money left for daily charges, not the number of days."
+        },
+        {
+          "value": 8,
+          "note": "That many days would exceed the budget."
+        },
+        {
           "value": 9,
-          "note": "This value does not satisfy the inequality."
+          "note": "Subtract the fixed cost before dividing by the daily rate."
         },
         {
-          "value": -10,
-          "note": "Sign slip; the solution is positive."
-        },
-        {
-          "value": 11,
-          "note": "This works but is not the least such value."
+          "value": 6,
+          "note": "One more day still fits the budget."
         }
       ]
     },
-    "explanation": "Subtract 7: −2x ≤ −20. Dividing by −2 flips the sign: x ≥ 10. The least integer is 10.",
-    "estimated_time_seconds": 80,
+    "explanation": "43 + 27d ≤ 250 gives 27d ≤ 207. 207 ÷ 27 ≈ 7.67, so the greatest whole number of days is 7.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
+      "word-problem",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_word_max"
     ],
-    "answer_verification": "-2x + 7 ≤ -13 -> least 10"
+    "answer_verification": "n=7"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0059",
@@ -2658,41 +2979,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $17 plus $54 per day. Dmitri can spend at most $803. What is the maximum number of whole days Dmitri can rent the car?",
+    "prompt": "Which of the following is NOT a solution to the inequality −5x − 20 ≥ −40?",
     "choices": [
       {
         "id": "A",
-        "text": "786",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "One more day still fits the budget."
+        "text": "−1",
+        "rationale": "x = −1 satisfies x ≤ 4."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "That many days would exceed the budget."
+        "text": "0",
+        "rationale": "x = 0 satisfies x ≤ 4."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "x = 4 satisfies x ≤ 4."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "17 + 54d ≤ 803 → d ≤ (803 − 17)/54 = 14.56, so d = 14.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Solving gives x ≤ 4. The value 6 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "n=14"
+    "answer_verification": "solution x ≤ 4; not 6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0060",
@@ -2706,39 +3027,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −6x − 9 ≤ −57?",
+    "prompt": "What is the solution set of the inequality −8x + 9 > 33?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "x = 10 satisfies x ≥ 8."
+        "text": "x < 3",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = −3."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "x > −3",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "C",
-        "text": "17",
-        "rationale": "x = 17 satisfies x ≥ 8."
+        "text": "x > 3",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "x = 12 satisfies x ≥ 8."
+        "text": "x < −3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives x ≥ 8. The value 5 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Subtract 9: −8x > 24. Dividing by −8 flips the inequality: x < −3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "family:li_solution_set"
     ],
-    "answer_verification": "solution x ≥ 8; not 5"
+    "answer_verification": "-8x + 9 > 33 -> x < -3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0061",
@@ -2750,41 +3070,40 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A car rental costs $47 plus $65 per day. Kwame can spend at most $886. What is the maximum number of whole days Kwame can rent the car?",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y − 3x > −2?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "(−2, −5), (1, 1), (2, 6)",
+        "rationale": "(1, 1) does not fit: 3(1) − 2 = 1, and 1 > 1 is false."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "That many days would exceed the budget."
+        "text": "(−2, −6), (1, 5), (2, 9)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "One more day still fits the budget."
+        "text": "(−2, −4), (1, 2), (2, 0)",
+        "rationale": "(2, 0) does not fit: 3(2) − 2 = 4, and 0 > 4 is false."
       },
       {
         "id": "D",
-        "text": "839",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "(−2, −8), (1, 5), (2, 8)",
+        "rationale": "(−2, −8) does not fit: 3(−2) − 2 = −8, and −8 > −8 is false."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "47 + 65d ≤ 886 → d ≤ (886 − 47)/65 = 12.91, so d = 12.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Each pair has to be tested. For x = −2, 1, 2 the expression 3x − 2 is −8, 1, 4, and in the right list each y is greater than its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "n=12"
+    "answer_verification": "(−2, −6), (1, 5), (2, 9)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0062",
@@ -2798,38 +3117,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to −3x + 8 ≥ 29?",
+    "prompt": "A ride-share costs $8 plus $3 per mile. Arjun has budgeted at most $83 for the trip. The inequality 3m + 8 ≤ 83 models the situation. Which of the following is the best interpretation of the number 8?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ 7",
-        "rationale": "Sign slip on the boundary value."
+        "text": "the additional cost, in dollars, for each mile beyond the first",
+        "rationale": "That describes the coefficient 3."
       },
       {
         "id": "B",
-        "text": "x ≤ −7",
-        "rationale": "Correct."
+        "text": "the greatest number of miles that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 25."
       },
       {
         "id": "C",
-        "text": "x ≥ −7",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "the fixed cost, in dollars, paid regardless of the number of miles",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x ≥ 7",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 83."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract 8: −3x ≥ 21. Dividing by −3 flips the inequality: x ≤ −7.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "The constant term is paid once no matter how many miles: the fixed cost, in dollars, paid regardless of the number of miles.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "-3x + 8 ≥ 29 -> x ≤ -7"
+    "answer_verification": "interpret 3m + 8 ≤ 83"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0063",
@@ -2843,43 +3163,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −5 ≤ 7x + 9 ≤ 58?",
+    "prompt": "What is the least integer value of x for which −2x + 11 ≤ 7?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 2,
       "accepted": [
-        "10"
+        "2"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 7,
-          "note": "Count the integers in the interval, not the endpoint."
-        },
-        {
-          "value": 63,
-          "note": "Divide by 7 before counting."
-        },
-        {
-          "value": 9,
-          "note": "Both endpoints are included (≤)."
-        },
-        {
-          "value": 11,
-          "note": "Count from −2 to 7 inclusive."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 9 and divide by 7: −2 ≤ x ≤ 7, which contains 10 integers.",
-    "estimated_time_seconds": 85,
+    "explanation": "−2x ≤ −4; dividing by −2 flips the sign: x ≥ 2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
       "grid-in",
-      "family:ty_li_compound"
+      "family:li_gridin"
     ],
-    "answer_verification": "-2<=x<=7"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0064",
@@ -2893,31 +3194,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −5x + 4 < −21 EXCEPT",
+    "prompt": "Each of the following values of x satisfies −2x + 8 < 12 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "x = −1 satisfies x > −2."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "x = 13 satisfies x > 5."
+        "text": "−4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "x = 12 satisfies x > 5."
+        "text": "7",
+        "rationale": "x = 7 satisfies x > −2."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "x = 7 satisfies x > 5."
+        "text": "2",
+        "rationale": "x = 2 satisfies x > −2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving gives x > 5. The value 2 does not satisfy this, while the other choices do.",
+    "correct_choice": "B",
+    "explanation": "Solving gives x > −2. The value −4 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -2925,7 +3226,7 @@
       "not-solution",
       "family:li_not_solution"
     ],
-    "answer_verification": "solution x > 5; not 2"
+    "answer_verification": "solution x > -2; not -4"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0065",
@@ -2939,39 +3240,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −4x − 8 ≤ −20?",
+    "prompt": "A club pays $377 to rent a hall and $27 per attendee for food, with a total budget of at most $2,308. The inequality 27n + 377 ≤ 2,308 models the situation. Which of the following is the best interpretation of the number 377?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "x = 7 satisfies x ≥ 3."
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 2,308."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "the additional cost, in dollars, for each attendee beyond the first",
+        "rationale": "That describes the coefficient 27."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "x = 4 satisfies x ≥ 3."
+        "text": "the fixed cost, in dollars, paid regardless of the number of attendees",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "x = 12 satisfies x ≥ 3."
+        "text": "the greatest number of attendees that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 71."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives x ≥ 3. The value 0 does not satisfy this, while the other choices do.",
+    "correct_choice": "C",
+    "explanation": "The constant term is paid once no matter how many attendees: the fixed cost, in dollars, paid regardless of the number of attendees.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "solution x ≥ 3; not 0"
+    "answer_verification": "interpret 27n + 377 ≤ 2308"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0066",
@@ -2985,39 +3286,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $39 plus $48 per day. Omar can spend at most $710. What is the maximum number of whole days Omar can rent the car?",
+    "prompt": "What is one integer value of x that satisfies −23 < 2x − 13 < −15?",
     "answer": {
       "type": "numeric",
-      "value": 13,
+      "value": -4,
       "accepted": [
-        "13"
+        "-4",
+        "-3",
+        "-2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 14,
-          "note": "That many days would exceed the budget."
+          "value": -5,
+          "note": "At x = −5 the middle part equals −23, and the sign < does not allow that."
         },
         {
-          "value": 671,
-          "note": "That is the money left for daily charges, not the number of days."
-        },
-        {
-          "value": 12,
-          "note": "One more day still fits the budget."
+          "value": -1,
+          "note": "At x = −1 the middle part equals −15, and the sign < does not allow that."
         }
       ]
     },
-    "explanation": "39 + 48d ≤ 710 → d ≤ (710 − 39)/48 = 13.98, so d = 13.",
-    "estimated_time_seconds": 90,
+    "explanation": "Add 13 in all three parts: −10 < 2x < −2. Divide by 2: −5 < x < −1. The integers are −4, −3, and −2. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
       "grid-in",
-      "family:ty_li_word_max"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "n=13"
+    "answer_verification": "answer=-4 or -3 or -2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0067",
@@ -3031,39 +3330,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $13 plus $2 per mile. Kwame has budgeted at most $33 for the trip. The inequality 2m + 13 ≤ 33 models the situation. Which of the following is the best interpretation of the number 13?",
+    "prompt": "Each of the following values of x satisfies −5x − 18 > −3 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "the total amount, in dollars, that can be spent on the whole event",
-        "rationale": "That is the right side, 33."
+        "text": "−11",
+        "rationale": "x = −11 satisfies x < −3."
       },
       {
         "id": "B",
-        "text": "the greatest number of miles that can be afforded within the budget",
-        "rationale": "That would be found by solving; it is 10."
+        "text": "−12",
+        "rationale": "x = −12 satisfies x < −3."
       },
       {
         "id": "C",
-        "text": "the fixed cost, in dollars, paid regardless of the number of miles",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "the additional cost, in dollars, for each mile beyond the first",
-        "rationale": "That describes the coefficient 2."
+        "text": "−4",
+        "rationale": "x = −4 satisfies x < −3."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The constant term is paid once no matter how many miles: the fixed cost, in dollars, paid regardless of the number of miles.",
+    "explanation": "Solving gives x < −3. The value −1 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "interpret 2m + 13 ≤ 33"
+    "answer_verification": "solution x < -3; not -1"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0068",
@@ -3077,39 +3376,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 295 kilograms. It already holds a 52-kilogram toolbox, and each crate loaded weighs 24 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "How many integer values of x satisfy 7 ≤ 5x − 3 ≤ 27?",
     "choices": [
       {
         "id": "A",
-        "text": "24c + 52 ≥ 295",
-        "rationale": "The load must stay at or below the limit."
+        "text": "6",
+        "rationale": "Count from 2 to 6 inclusive."
       },
       {
         "id": "B",
-        "text": "52c + 24 ≤ 295",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "20",
+        "rationale": "Divide by 5 before counting."
       },
       {
         "id": "C",
-        "text": "24c ≤ 295 + 52",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "24c + 52 ≤ 295",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "Both endpoints are included (≤)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Total weight 24c + 52 must be at most 295: 24c + 52 ≤ 295.",
+    "correct_choice": "C",
+    "explanation": "Subtract −3 and divide by 5: 2 ≤ x ≤ 6, which contains 5 integers.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "model 24c + 52 ≤ 295"
+    "answer_verification": "2<=x<=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0069",
@@ -3121,40 +3420,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality −4x + 11 < 43?",
+    "prompt": "A car rental costs $42 plus $59 per day. Diego can spend at most $701. What is the maximum number of whole days Diego can rent the car?",
     "choices": [
       {
         "id": "A",
-        "text": "x < −8",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "11",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x < 8",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "659",
+        "rationale": "That is the money left for daily charges, not the number of days."
       },
       {
         "id": "C",
-        "text": "x > 8",
-        "rationale": "Sign slip on the boundary value."
+        "text": "10",
+        "rationale": "One more day still fits the budget."
       },
       {
         "id": "D",
-        "text": "x > −8",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "That many days would exceed the budget."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 11: −4x < 32. Dividing by −4 flips the inequality: x > −8.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "42 + 59d ≤ 701 gives 59d ≤ 659. 659 ÷ 59 ≈ 11.17, so the greatest whole number of days is 11.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "-4x + 11 < 43 -> x > -8"
+    "answer_verification": "n=11"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0070",
@@ -3166,40 +3466,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "If −2x + 18 ≤ 14, what is the least possible integer value of x?",
+    "prompt": "A car rental costs $15 plus $61 per day. Nina can spend at most $850. What is the maximum number of whole days Nina can rent the car?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "This value does not satisfy the inequality."
+        "text": "12",
+        "rationale": "One more day still fits the budget."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "This works but is not the least such value."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "13",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "14",
+        "rationale": "That many days would exceed the budget."
+      },
+      {
         "id": "D",
-        "text": "−2",
-        "rationale": "Sign slip; the solution is positive."
+        "text": "835",
+        "rationale": "That is the money left for daily charges, not the number of days."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract 18: −2x ≤ −4. Dividing by −2 flips the sign: x ≥ 2. The least integer is 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "15 + 61d ≤ 850 gives 61d ≤ 835. 835 ÷ 61 ≈ 13.69, so the greatest whole number of days is 13.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "-2x + 18 ≤ 14 -> least 2"
+    "answer_verification": "n=13"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0071",
@@ -3213,24 +3514,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x for which −6x + 5 ≤ −91?",
+    "prompt": "What is one integer value of x that satisfies 42 < 5x − 13 < 62?",
     "answer": {
       "type": "numeric",
-      "value": 16,
+      "value": 12,
       "accepted": [
-        "16"
+        "12",
+        "13",
+        "14"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 11,
+          "note": "At x = 11 the middle part equals 42, and the sign < does not allow that."
+        },
+        {
+          "value": 15,
+          "note": "At x = 15 the middle part equals 62, and the sign < does not allow that."
+        }
+      ]
     },
-    "explanation": "−6x ≤ −96; dividing by −6 flips the sign: x ≥ 16.",
-    "estimated_time_seconds": 75,
+    "explanation": "Add 13 in all three parts: 55 < 5x < 75. Divide by 5: 11 < x < 15. The integers are 12, 13, and 14. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:li_gridin"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "answer=12 or 13 or 14"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0072",
@@ -3243,39 +3557,117 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to −8x + 10 ≥ −70?",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ 10",
-        "rationale": "Correct."
+        "text": "y < 2x − 3",
+        "rationale": "The line is solid, so its points are solutions."
       },
       {
         "id": "B",
-        "text": "x ≥ −10",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "y ≥ 2x − 3",
+        "rationale": "This describes the points above the line; the points below it are shaded."
       },
       {
         "id": "C",
-        "text": "x ≤ −10",
-        "rationale": "Sign slip on the boundary value."
+        "text": "y ≤ 2x − 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x ≥ 10",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "y > 2x − 3",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract 10: −8x ≥ −80. Dividing by −8 flips the inequality: x ≤ 10.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "The line is y = 2x − 3. The points below it are shaded, and the line is solid, so the inequality is y ≤ 2x − 3.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "algebra",
       "inequality",
-      "family:li_solution_set"
+      "graph",
+      "equation",
+      "family:sg_region"
     ],
-    "answer_verification": "-8x + 10 ≥ -70 -> x ≤ 10"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -3.5,
+                -10.0
+              ],
+              [
+                6.5,
+                10.0
+              ]
+            ],
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                -3.5,
+                -10
+              ],
+              [
+                10,
+                -10
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                6.5,
+                10
+              ]
+            ]
+          }
+        ],
+        "alt": "The solid line runs from (−3.5, −10) to (6.5, 10). The area with corners (−3.5, −10), (10, −10), (10, 10), (6.5, 10) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y ≤ 2x − 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0073",
@@ -3289,39 +3681,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −5x − 10 ≤ 0?",
+    "prompt": "A club pays $85 to rent a hall and $24 per attendee for food, with a total budget of at most $653. The inequality 24n + 85 ≤ 653 models the situation. Which of the following is the best interpretation of the number 85?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
+        "text": "the fixed cost, in dollars, paid regardless of the number of attendees",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x = 2 satisfies x ≥ −2."
+        "text": "the additional cost, in dollars, for each attendee beyond the first",
+        "rationale": "That describes the coefficient 24."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "x = 7 satisfies x ≥ −2."
+        "text": "the greatest number of attendees that can be afforded within the budget",
+        "rationale": "That would be found by solving; it is 23."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "x = 9 satisfies x ≥ −2."
+        "text": "the total amount, in dollars, that can be spent on the whole event",
+        "rationale": "That is the right side, 653."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Solving gives x ≥ −2. The value −4 does not satisfy this, while the other choices do.",
+    "explanation": "The constant term is paid once no matter how many attendees: the fixed cost, in dollars, paid regardless of the number of attendees.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "solution x ≥ -2; not -4"
+    "answer_verification": "interpret 24n + 85 ≤ 653"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0074",
@@ -3335,37 +3727,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies 54 < 9x + 18 < 90?",
+    "prompt": "What is the least integer value of x for which −6x + 23 ≤ −79?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": 17,
       "accepted": [
-        "5",
-        "6",
-        "7"
+        "17"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 4,
-          "note": "At x = 4 the middle part equals 54, and the sign < does not allow that."
-        },
-        {
-          "value": 8,
-          "note": "At x = 8 the middle part equals 90, and the sign < does not allow that."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 18 in all three parts: 36 < 9x < 72. Divide by 9: 4 < x < 8. The integers are 5, 6, and 7. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "−6x ≤ −102; dividing by −6 flips the sign: x ≥ 17.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "answer=5 or 6 or 7"
+    "answer_verification": "val=17"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0075",
@@ -3379,38 +3758,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality −7x + 12 ≤ −65?",
+    "prompt": "A truck can carry at most 279 kilograms. It already holds a 62-kilogram toolbox, and each crate loaded weighs 20 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ −11",
-        "rationale": "Both the direction and the sign are wrong."
-      },
-      {
-        "id": "B",
-        "text": "x ≥ −11",
-        "rationale": "Sign slip on the boundary value."
-      },
-      {
-        "id": "C",
-        "text": "x ≥ 11",
+        "text": "20c + 62 ≤ 279",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "62c + 20 ≤ 279",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
+      },
+      {
+        "id": "C",
+        "text": "20c + 62 ≥ 279",
+        "rationale": "The load must stay at or below the limit."
+      },
+      {
         "id": "D",
-        "text": "x ≤ 11",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "20c ≤ 279 + 62",
+        "rationale": "The toolbox uses up capacity; it doesn't add to it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract 12: −7x ≤ −77. Dividing by −7 flips the inequality: x ≥ 11.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "Total weight 20c + 62 must be at most 279: 20c + 62 ≤ 279.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "-7x + 12 ≤ -65 -> x ≥ 11"
+    "answer_verification": "model 20c + 62 ≤ 279"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0076",
@@ -3424,39 +3804,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 22 ≤ 6x − 8 ≤ 70?",
+    "prompt": "Which of the following is NOT a solution to the inequality −7x − 9 > 12?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Both endpoints are included (≤)."
-      },
-      {
-        "id": "B",
-        "text": "9",
+        "text": "−3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−7",
+        "rationale": "x = −7 satisfies x < −3."
+      },
+      {
         "id": "C",
-        "text": "10",
-        "rationale": "Count from 5 to 13 inclusive."
+        "text": "−13",
+        "rationale": "x = −13 satisfies x < −3."
       },
       {
         "id": "D",
-        "text": "48",
-        "rationale": "Divide by 6 before counting."
+        "text": "−8",
+        "rationale": "x = −8 satisfies x < −3."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract −8 and divide by 6: 5 ≤ x ≤ 13, which contains 9 integers.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Solving gives x < −3. The value −3 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "5<=x<=13"
+    "answer_verification": "solution x < -3; not -3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0077",
@@ -3470,38 +3850,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "If −5x + 6 ≥ −59, what is the greatest possible integer value of x?",
+    "prompt": "How many integer values of x satisfy 37 ≤ 7x + 2 ≤ 72?",
     "choices": [
       {
         "id": "A",
-        "text": "−13",
-        "rationale": "Sign slip; the solution is positive."
+        "text": "35",
+        "rationale": "Divide by 7 before counting."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "This works but is not the greatest such value."
+        "text": "7",
+        "rationale": "Count from 5 to 10 inclusive."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "This value does not satisfy the inequality."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "Both endpoints are included (≤)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 6: −5x ≥ −65. Dividing by −5 flips the sign: x ≤ 13. The greatest integer is 13.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Subtract 2 and divide by 7: 5 ≤ x ≤ 10, which contains 6 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "-5x + 6 ≥ -59 -> greatest 13"
+    "answer_verification": "5<=x<=10"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0078",
@@ -3515,31 +3896,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A truck can carry at most 116 kilograms. It already holds a 67-kilogram toolbox, and each crate loaded weighs 6 kilograms. Which inequality gives the number of crates c that can be added?",
+    "prompt": "A truck can carry at most 411 kilograms. It already holds a 51-kilogram toolbox, and each crate loaded weighs 30 kilograms. Which inequality gives the number of crates c that can be added?",
     "choices": [
       {
         "id": "A",
-        "text": "67c + 6 ≤ 116",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
-      },
-      {
-        "id": "B",
-        "text": "6c + 67 ≤ 116",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6c + 67 ≥ 116",
+        "text": "30c + 51 ≥ 411",
         "rationale": "The load must stay at or below the limit."
       },
       {
+        "id": "B",
+        "text": "51c + 30 ≤ 411",
+        "rationale": "The crate weight, not the toolbox, multiplies c."
+      },
+      {
+        "id": "C",
+        "text": "30c + 51 ≤ 411",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "6c ≤ 116 + 67",
+        "text": "30c ≤ 411 + 51",
         "rationale": "The toolbox uses up capacity; it doesn't add to it."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Total weight 6c + 67 must be at most 116: 6c + 67 ≤ 116.",
+    "correct_choice": "C",
+    "explanation": "Total weight 30c + 51 must be at most 411: 30c + 51 ≤ 411.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -3547,7 +3928,7 @@
       "model",
       "family:li_model"
     ],
-    "answer_verification": "model 6c + 67 ≤ 116"
+    "answer_verification": "model 30c + 51 ≤ 411"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0079",
@@ -3561,37 +3942,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is one integer value of x that satisfies 20 < 3x + 17 < 32?",
+    "prompt": "What is the least integer value of x for which −5x + 20 ≤ −20?",
     "answer": {
       "type": "numeric",
-      "value": 2,
+      "value": 8,
       "accepted": [
-        "2",
-        "3",
-        "4"
+        "8"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1,
-          "note": "At x = 1 the middle part equals 20, and the sign < does not allow that."
-        },
-        {
-          "value": 5,
-          "note": "At x = 5 the middle part equals 32, and the sign < does not allow that."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 17 in all three parts: 3 < 3x < 15. Divide by 3: 1 < x < 5. The integers are 2, 3, and 4. Any one of them is a correct answer; type only one.",
-    "estimated_time_seconds": 70,
+    "explanation": "−5x ≤ −40; dividing by −5 flips the sign: x ≥ 8.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "several-answers",
-      "family:ty_one_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "answer=2 or 3 or 4"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0080",
@@ -3605,39 +3973,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 6 ≤ 7x − 8 ≤ 55?",
+    "prompt": "What is the solution set of the inequality −3x + 1 ≤ 7?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Both endpoints are included (≤)."
+        "text": "x ≤ 2",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "B",
-        "text": "49",
-        "rationale": "Divide by 7 before counting."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "x ≥ −2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x ≤ −2",
+        "rationale": "The direction of the inequality is reversed."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "Count from 2 to 9 inclusive."
+        "text": "x ≥ 2",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = −2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract −8 and divide by 7: 2 ≤ x ≤ 9, which contains 8 integers.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Subtract 1: −3x ≤ 6. Dividing by −3 flips the inequality: x ≥ −2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_solution_set"
     ],
-    "answer_verification": "2<=x<=9"
+    "answer_verification": "-3x + 1 ≤ 7 -> x ≥ -2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0081",
@@ -3650,40 +4017,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A ride-share costs $14 plus $4 per mile. Lucas has budgeted at most $75 for the trip. The inequality 4m + 14 ≤ 75 models the situation. Which of the following is the best interpretation of the number 14?",
+    "subskill": "graph_regions",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ 3x + 2?",
     "choices": [
       {
         "id": "A",
-        "text": "the additional cost, in dollars, for each mile beyond the first",
-        "rationale": "That describes the coefficient 4."
+        "text": "(4, 3)",
+        "rationale": "3 ≥ 14 is false."
       },
       {
         "id": "B",
-        "text": "the greatest number of miles that can be afforded within the budget",
-        "rationale": "That would be found by solving; it is 15."
+        "text": "(−1, −5)",
+        "rationale": "−5 ≥ −1 is false."
       },
       {
         "id": "C",
-        "text": "the fixed cost, in dollars, paid regardless of the number of miles",
+        "text": "(−4, 3)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "the total amount, in dollars, that can be spent on the whole event",
-        "rationale": "That is the right side, 75."
+        "text": "(5, −1)",
+        "rationale": "−1 ≥ 17 is false."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The constant term is paid once no matter how many miles: the fixed cost, in dollars, paid regardless of the number of miles.",
-    "estimated_time_seconds": 80,
+    "explanation": "At x = −4 the right side is 3(−4) + 2 = −10, and 3 ≥ −10 is true.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "interpret 4m + 14 ≤ 75"
+    "answer_verification": "(-4,3) satisfies y ≥ 3x+2"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0082",
@@ -3697,24 +4064,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x for which −9x + 11 ≤ −25?",
+    "prompt": "A car rental costs $44 plus $47 per day. Jonas can spend at most $285. What is the maximum number of whole days Jonas can rent the car?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 5,
       "accepted": [
-        "4"
+        "5"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 241,
+          "note": "That is the money left for daily charges, not the number of days."
+        },
+        {
+          "value": 4,
+          "note": "One more day still fits the budget."
+        },
+        {
+          "value": 6,
+          "note": "That many days would exceed the budget."
+        }
+      ]
     },
-    "explanation": "−9x ≤ −36; dividing by −9 flips the sign: x ≥ 4.",
-    "estimated_time_seconds": 75,
+    "explanation": "44 + 47d ≤ 285 gives 47d ≤ 241. 241 ÷ 47 ≈ 5.13, so the greatest whole number of days is 5.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
+      "word-problem",
       "grid-in",
-      "family:li_gridin"
+      "family:ty_li_word_max"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "n=5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0083",
@@ -3727,39 +4109,118 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to −9x + 4 ≤ −23?",
+    "subskill": "graph_regions",
+    "prompt": "The shaded region of the graph shows all solutions to a linear inequality. A dashed line does not belong to the solutions; a solid line does. Which inequality is it?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ −3",
-        "rationale": "Sign slip on the boundary value."
+        "text": "y ≤ −(1/2)x + 3",
+        "rationale": "The line is dashed, so its points are not solutions."
       },
       {
         "id": "B",
-        "text": "x ≤ 3",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "y < −(1/2)x + 3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x ≤ −3",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "y ≥ −(1/2)x + 3",
+        "rationale": "Both the direction and the sign for the line itself are wrong."
       },
       {
         "id": "D",
-        "text": "x ≥ 3",
-        "rationale": "Correct."
+        "text": "y > −(1/2)x + 3",
+        "rationale": "This describes the points above the line; the points below it are shaded."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Subtract 4: −9x ≤ −27. Dividing by −9 flips the inequality: x ≥ 3.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "The line is y = −(1/2)x + 3. The points below it are shaded, and the line is dashed, so the inequality is y < −(1/2)x + 3.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "algebra",
       "inequality",
-      "family:li_solution_set"
+      "graph",
+      "equation",
+      "family:sg_region"
     ],
-    "answer_verification": "-9x + 4 ≤ -23 -> x ≥ 3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -10.0,
+                8.0
+              ],
+              [
+                10.0,
+                -2.0
+              ]
+            ],
+            "dashed": true,
+            "arrows": "both"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "polygon",
+            "points": [
+              [
+                -10,
+                -10
+              ],
+              [
+                10,
+                -10
+              ],
+              [
+                10,
+                -2.0
+              ],
+              [
+                -10,
+                8.0
+              ]
+            ]
+          }
+        ],
+        "alt": "The dashed line runs from (−10, 8) to (10, −2). The area with corners (−10, −10), (10, −10), (10, −2), (−10, 8) is shaded. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y < −(1/2)x + 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0084",
@@ -3772,40 +4233,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A caterer charges $40 per guest and a setup fee of $194. Noah can spend at most $598. The inequality 40g + 194 ≤ 598 models the situation. Which of the following is the best interpretation of the number 194?",
+    "subskill": "graph_regions",
+    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≤ −3x − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "the fixed cost, in dollars, paid regardless of the number of guests",
-        "rationale": "Correct."
+        "text": "(5, −1)",
+        "rationale": "−1 ≤ −21 is false."
       },
       {
         "id": "B",
-        "text": "the additional cost, in dollars, for each guest beyond the first",
-        "rationale": "That describes the coefficient 40."
+        "text": "(3, −3)",
+        "rationale": "−3 ≤ −15 is false."
       },
       {
         "id": "C",
-        "text": "the greatest number of guests that can be afforded within the budget",
-        "rationale": "That would be found by solving; it is 10."
+        "text": "(0, 1)",
+        "rationale": "1 ≤ −6 is false."
       },
       {
         "id": "D",
-        "text": "the total amount, in dollars, that can be spent on the whole event",
-        "rationale": "That is the right side, 598."
+        "text": "(−4, 2)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The constant term is paid once no matter how many guests: the fixed cost, in dollars, paid regardless of the number of guests.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "At x = −4 the right side is −3(−4) − 6 = 6, and 2 ≤ 6 is true.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "interpret 40g + 194 ≤ 598"
+    "answer_verification": "(-4,2) satisfies y ≤ -3x+-6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0085",
@@ -3818,40 +4279,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A truck can carry at most 363 kilograms. It already holds a 49-kilogram toolbox, and each crate loaded weighs 25 kilograms. Which inequality gives the number of crates c that can be added?",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y ≥ 4x − 5?",
     "choices": [
       {
         "id": "A",
-        "text": "25c + 49 ≤ 363",
+        "text": "(0, −5), (2, 8), (5, 21)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "25c + 49 ≥ 363",
-        "rationale": "The load must stay at or below the limit."
+        "text": "(0, −2), (2, 0), (5, 19)",
+        "rationale": "(2, 0) does not fit: 4(2) − 5 = 3, and 0 ≥ 3 is false."
       },
       {
         "id": "C",
-        "text": "25c ≤ 363 + 49",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "(0, −9), (2, 5), (5, 20)",
+        "rationale": "(0, −9) does not fit: 4(0) − 5 = −5, and −9 ≥ −5 is false."
       },
       {
         "id": "D",
-        "text": "49c + 25 ≤ 363",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "(0, −3), (2, 5), (5, 12)",
+        "rationale": "(5, 12) does not fit: 4(5) − 5 = 15, and 12 ≥ 15 is false."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Total weight 25c + 49 must be at most 363: 25c + 49 ≤ 363.",
-    "estimated_time_seconds": 85,
+    "explanation": "Each pair has to be tested. For x = 0, 2, 5 the expression 4x − 5 is −5, 3, 15, and in the right list each y is greater than or equal to its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "model 25c + 49 ≤ 363"
+    "answer_verification": "(0, −5), (2, 8), (5, 21)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0086",
@@ -3863,41 +4323,40 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $21 plus $35 per day. Ivy can spend at most $205. What is the maximum number of whole days Ivy can rent the car?",
+    "prompt": "What is the solution set of the inequality −8x + 6 > 46?",
     "choices": [
       {
         "id": "A",
-        "text": "184",
-        "rationale": "That is the money left for daily charges, not the number of days."
+        "text": "x > −5",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "That many days would exceed the budget."
+        "text": "x < 5",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = −5."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "One more day still fits the budget."
+        "text": "x > 5",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "D",
-        "text": "5",
+        "text": "x < −5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "21 + 35d ≤ 205 → d ≤ (205 − 21)/35 = 5.26, so d = 5.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract 6: −8x > 40. Dividing by −8 flips the inequality: x < −5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "family:li_solution_set"
     ],
-    "answer_verification": "n=5"
+    "answer_verification": "-8x + 6 > 46 -> x < -5"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0087",
@@ -3911,38 +4370,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x that satisfies −7x + 22 ≤ 1?",
+    "prompt": "How many integer values of x satisfy 8 ≤ 2x + 2 ≤ 14?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 4,
       "accepted": [
-        "3"
+        "4"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2,
-          "note": "This value does not satisfy the inequality."
+          "value": 6,
+          "note": "Divide by 2 before counting."
         },
         {
-          "value": -3,
-          "note": "Sign slip; the solution is positive."
+          "value": 3,
+          "note": "Both endpoints are included (≤)."
         },
         {
-          "value": 4,
-          "note": "This works but is not the least such value."
+          "value": 7,
+          "note": "Divide by 2 before counting."
+        },
+        {
+          "value": 5,
+          "note": "Count from 3 to 6 inclusive."
         }
       ]
     },
-    "explanation": "Subtract 22: −7x ≤ −21. Dividing by −7 flips the sign: x ≥ 3. The least integer is 3.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract 2 and divide by 2: 3 ≤ x ≤ 6, which contains 4 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "compound",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_compound"
     ],
-    "answer_verification": "-7x + 22 ≤ 1 -> least 3"
+    "answer_verification": "3<=x<=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0088",
@@ -3954,41 +4418,41 @@
     "lesson_id": "psat-math-linear-inequalities-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −4x − 13 > −53?",
+    "prompt": "A car rental costs $45 plus $60 per day. Lena can spend at most $568. What is the maximum number of whole days Lena can rent the car?",
     "choices": [
       {
         "id": "A",
         "text": "8",
-        "rationale": "x = 8 satisfies x < 10."
-      },
-      {
-        "id": "B",
-        "text": "10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "7",
+        "rationale": "One more day still fits the budget."
+      },
+      {
         "id": "C",
-        "text": "9",
-        "rationale": "x = 9 satisfies x < 10."
+        "text": "523",
+        "rationale": "That is the money left for daily charges, not the number of days."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "x = 4 satisfies x < 10."
+        "text": "9",
+        "rationale": "That many days would exceed the budget."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives x < 10. The value 10 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "45 + 60d ≤ 568 gives 60d ≤ 523. 523 ÷ 60 ≈ 8.72, so the greatest whole number of days is 8.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "solution x < 10; not 10"
+    "answer_verification": "n=8"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0089",
@@ -4001,40 +4465,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≤ 3x + 6?",
+    "subskill": "one_variable",
+    "prompt": "Which of the following is NOT a solution to the inequality −7x + 18 ≤ −45?",
     "choices": [
       {
         "id": "A",
-        "text": "(−1, 4)",
-        "rationale": "4 ≤ 3 is false."
+        "text": "12",
+        "rationale": "x = 12 satisfies x ≥ 9."
       },
       {
         "id": "B",
-        "text": "(−5, −5)",
-        "rationale": "−5 ≤ −9 is false."
+        "text": "13",
+        "rationale": "x = 13 satisfies x ≥ 9."
       },
       {
         "id": "C",
-        "text": "(−1, 7)",
-        "rationale": "7 ≤ 3 is false."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(0, 3)",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "x = 14 satisfies x ≥ 9."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute (0, 3): 3 ≤ 3(0) + 6 = 6 is true.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Solving gives x ≥ 9. The value 8 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "(0,3) satisfies y ≤ 3x+6"
+    "answer_verification": "solution x ≥ 9; not 8"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0090",
@@ -4048,39 +4512,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A car rental costs $25 plus $70 per day. Maya can spend at most $778. What is the maximum number of whole days Maya can rent the car?",
+    "prompt": "What is one integer value of x that satisfies −8 < 2x − 20 < 0?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 7,
       "accepted": [
-        "10"
+        "7",
+        "8",
+        "9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 753,
-          "note": "That is the money left for daily charges, not the number of days."
+          "value": 6,
+          "note": "At x = 6 the middle part equals −8, and the sign < does not allow that."
         },
         {
-          "value": 11,
-          "note": "That many days would exceed the budget."
-        },
-        {
-          "value": 9,
-          "note": "One more day still fits the budget."
+          "value": 10,
+          "note": "At x = 10 the middle part equals 0, and the sign < does not allow that."
         }
       ]
     },
-    "explanation": "25 + 70d ≤ 778 → d ≤ (778 − 25)/70 = 10.76, so d = 10.",
-    "estimated_time_seconds": 90,
+    "explanation": "Add 20 in all three parts: 12 < 2x < 20. Divide by 2: 6 < x < 10. The integers are 7, 8, and 9. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
       "grid-in",
-      "family:ty_li_word_max"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "n=10"
+    "answer_verification": "answer=7 or 8 or 9"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0091",
@@ -4093,40 +4555,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "Which of the following ordered pairs (x, y) is a solution to the inequality y ≥ −4x + 4?",
+    "subskill": "one_variable",
+    "prompt": "How many integer values of x satisfy −18 ≤ 3x − 12 ≤ 6?",
     "choices": [
       {
         "id": "A",
-        "text": "(−2, 8)",
-        "rationale": "8 ≥ 12 is false."
+        "text": "8",
+        "rationale": "Both endpoints are included (≤)."
       },
       {
         "id": "B",
-        "text": "(5, −5)",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(−5, 2)",
-        "rationale": "2 ≥ 24 is false."
+        "text": "24",
+        "rationale": "Divide by 3 before counting."
       },
       {
         "id": "D",
-        "text": "(1, −7)",
-        "rationale": "−7 ≥ 0 is false."
+        "text": "10",
+        "rationale": "Count from −2 to 6 inclusive."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Substitute (5, −5): −5 ≥ −4(5) + 4 = −16 is true.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract −12 and divide by 3: −2 ≤ x ≤ 6, which contains 9 integers.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "(5,-5) satisfies y ≥ -4x+4"
+    "answer_verification": "-2<=x<=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0092",
@@ -4140,38 +4602,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "If −3x + 7 < −23, what is the least possible integer value of x?",
+    "prompt": "What is the greatest integer value of x that satisfies −6x + 8 ≥ −76?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "This value does not satisfy the inequality."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "This works but is not the least such value."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−10",
-        "rationale": "Sign slip; the solution is positive."
+        "text": "13",
+        "rationale": "This works but is not the greatest such value."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "This value does not satisfy the inequality."
+        "text": "−14",
+        "rationale": "The sign is wrong: with x = −14 the left side is 92, not −76."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract 7: −3x < −30. Dividing by −3 flips the sign: x > 10. The least integer is 11.",
+    "correct_choice": "B",
+    "explanation": "Subtract 8: −6x ≥ −84. Dividing by −6 flips the sign: x ≤ 14. The greatest integer is 14.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
       "family:li_extreme_integer"
     ],
-    "answer_verification": "-3x + 7 < -23 -> least 11"
+    "answer_verification": "-6x + 8 ≥ -76 -> greatest 14"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0093",
@@ -4184,40 +4646,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −3x − 7 ≥ 8 EXCEPT",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y − x < 6?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "x = −6 satisfies x ≤ −5."
+        "text": "(−1, 2), (0, 6), (1, 3)",
+        "rationale": "(0, 6) does not fit: (0) + 6 = 6, and 6 < 6 is false."
       },
       {
         "id": "B",
-        "text": "−4",
-        "rationale": "Correct."
+        "text": "(−1, −1), (0, 0), (1, 10)",
+        "rationale": "(1, 10) does not fit: (1) + 6 = 7, and 10 < 7 is false."
       },
       {
         "id": "C",
-        "text": "−11",
-        "rationale": "x = −11 satisfies x ≤ −5."
+        "text": "(−1, 3), (0, 0), (1, 6)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−7",
-        "rationale": "x = −7 satisfies x ≤ −5."
+        "text": "(−1, 5), (0, 5), (1, 6)",
+        "rationale": "(−1, 5) does not fit: (−1) + 6 = 5, and 5 < 5 is false."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives x ≤ −5. The value −4 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Each pair has to be tested. For x = −1, 0, 1 the expression x + 6 is 5, 6, 7, and in the right list each y is less than its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "solution x ≤ -5; not -4"
+    "answer_verification": "(−1, 3), (0, 0), (1, 6)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0094",
@@ -4230,40 +4691,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A truck can carry at most 126 kilograms. It already holds a 39-kilogram toolbox, and each crate loaded weighs 19 kilograms. Which inequality gives the number of crates c that can be added?",
+    "subskill": "graph_regions",
+    "prompt": "Which choice lists three ordered pairs (x, y) that are all solutions to y ≤ 3x − 1?",
     "choices": [
       {
         "id": "A",
-        "text": "39c + 19 ≤ 126",
-        "rationale": "The crate weight, not the toolbox, multiplies c."
+        "text": "(0, −2), (2, 0), (4, 11)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "19c + 39 ≥ 126",
-        "rationale": "The load must stay at or below the limit."
+        "text": "(0, 1), (2, 4), (4, 8)",
+        "rationale": "(0, 1) does not fit: 3(0) − 1 = −1, and 1 ≤ −1 is false."
       },
       {
         "id": "C",
-        "text": "19c ≤ 126 + 39",
-        "rationale": "The toolbox uses up capacity; it doesn't add to it."
+        "text": "(0, −7), (2, 0), (4, 12)",
+        "rationale": "(4, 12) does not fit: 3(4) − 1 = 11, and 12 ≤ 11 is false."
       },
       {
         "id": "D",
-        "text": "19c + 39 ≤ 126",
-        "rationale": "Correct."
+        "text": "(0, −5), (2, 7), (4, 6)",
+        "rationale": "(2, 7) does not fit: 3(2) − 1 = 5, and 7 ≤ 5 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Total weight 19c + 39 must be at most 126: 19c + 39 ≤ 126.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Each pair has to be tested. For x = 0, 2, 4 the expression 3x − 1 is −1, 5, 11, and in the right list each y is less than or equal to its number.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "table",
+      "family:li_table"
     ],
-    "answer_verification": "model 19c + 39 ≤ 126"
+    "answer_verification": "(0, −2), (2, 0), (4, 11)"
   },
   {
     "question_id": "psat-math-linear-inequalities-medium-b0095",
@@ -4277,23 +4737,36 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "What is the least integer value of x for which −6x + 27 ≤ −57?",
+    "prompt": "What is one integer value of x that satisfies −23 < 2x − 15 < −15?",
     "answer": {
       "type": "numeric",
-      "value": 14,
+      "value": -3,
       "accepted": [
-        "14"
+        "-3",
+        "-2",
+        "-1"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -4,
+          "note": "At x = −4 the middle part equals −23, and the sign < does not allow that."
+        },
+        {
+          "value": 0,
+          "note": "At x = 0 the middle part equals −15, and the sign < does not allow that."
+        }
+      ]
     },
-    "explanation": "−6x ≤ −84; dividing by −6 flips the sign: x ≥ 14.",
-    "estimated_time_seconds": 75,
+    "explanation": "Add 15 in all three parts: −8 < 2x < 0. Divide by 2: −4 < x < 0. The integers are −3, −2, and −1. Any one of them is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:li_gridin"
+      "several-answers",
+      "family:ty_one_integer"
     ],
-    "answer_verification": "val=14"
+    "answer_verification": "answer=-3 or -2 or -1"
   }
 ]

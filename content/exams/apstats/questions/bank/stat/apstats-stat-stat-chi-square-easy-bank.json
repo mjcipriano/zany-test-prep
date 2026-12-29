@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of shift and preferred length of break, from a random sample of employees, gives χ² = 6.4 with 2 degrees of freedom and a P-value of 0.041. At the 0.05 level, what should be concluded?",
+    "prompt": "A chi-square test for independence of region and way of getting to work, from a random sample of workers, gives χ² = 11.3 with 2 degrees of freedom and a P-value of 0.004. At the 0.05 level, what should be concluded?",
     "choices": [
       {
         "id": "A",
-        "text": "Reject the null hypothesis: there is convincing evidence that shift causes differences in preferred length of break",
-        "rationale": "An association in a sample survey does not show cause."
-      },
-      {
-        "id": "B",
-        "text": "Accept the null hypothesis: there is convincing evidence that shift and preferred length of break are independent",
-        "rationale": "A test cannot prove the null hypothesis."
-      },
-      {
-        "id": "C",
-        "text": "Reject the null hypothesis: there is convincing evidence that shift and preferred length of break are associated",
+        "text": "Reject the null hypothesis: there is convincing evidence that region and way of getting to work are associated",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that shift and preferred length of break are associated",
+        "id": "B",
+        "text": "Do not reject the null hypothesis: there is not convincing evidence that region and way of getting to work are associated",
         "rationale": "Compare the P-value with 0.05."
+      },
+      {
+        "id": "C",
+        "text": "Reject the null hypothesis: there is convincing evidence that region causes differences in way of getting to work",
+        "rationale": "An association in a sample survey does not show cause."
+      },
+      {
+        "id": "D",
+        "text": "Accept the null hypothesis: there is convincing evidence that region and way of getting to work are independent",
+        "rationale": "A test cannot prove the null hypothesis."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The P-value 0.041 is less than 0.05, so the null hypothesis of no association is rejected.",
+    "correct_choice": "A",
+    "explanation": "The P-value 0.004 is less than 0.05, so the null hypothesis of no association is rejected.",
     "estimated_time_seconds": 80,
     "tags": [
       "chi_square",
       "conclusion",
       "family:cs_conclude"
     ],
-    "answer_verification": "Reject the null hypothesis: there is convincing evidence that shift and preferred length of break are associated"
+    "answer_verification": "Reject the null hypothesis: there is convincing evidence that region and way of getting to work are associated"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0002",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "choosing_a_test",
-    "prompt": "A two-way table classifies a random sample of employees by shift (2 categories) and preferred length of break (4 categories). How many degrees of freedom does the chi-square test have?",
+    "prompt": "A two-way table classifies a random sample of workers by region (2 categories) and way of getting to work (3 categories). How many degrees of freedom does the chi-square test have?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "That is the number of cells."
-      },
-      {
-        "id": "B",
-        "text": "3",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5",
+        "rationale": "Use (rows − 1) × (columns − 1)."
+      },
+      {
         "id": "C",
-        "text": "4",
+        "text": "3",
         "rationale": "Multiply (rows − 1) by (columns − 1); do not add them."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Use (rows − 1) × (columns − 1)."
+        "text": "6",
+        "rationale": "That is the number of cells."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "df = (rows − 1)(columns − 1) = (2 − 1)(4 − 1) = 3.",
+    "correct_choice": "A",
+    "explanation": "df = (rows − 1)(columns − 1) = (2 − 1)(3 − 1) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -88,7 +88,7 @@
       "df",
       "family:cs_setup"
     ],
-    "answer_verification": "3"
+    "answer_verification": "2"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0003",
@@ -101,32 +101,205 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "expected_counts",
-    "prompt": "If type of bed and condition after a frost are not associated, what is the expected count for Raised, Healthy?",
+    "subskill": "conclusions",
+    "prompt": "A chi-square test for independence of type of bed and condition after a frost, from a random sample of seedlings, gives χ² = 2.9 with 2 degrees of freedom and a P-value of 0.235. At the 0.05 level, what should be concluded?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "That is the observed count."
+        "text": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "20",
+        "text": "Reject the null hypothesis: there is convincing evidence that type of bed and condition after a frost are associated",
+        "rationale": "Compare the P-value with 0.05."
+      },
+      {
+        "id": "C",
+        "text": "Accept the null hypothesis: there is convincing evidence that type of bed and condition after a frost are independent",
+        "rationale": "A test cannot prove the null hypothesis."
+      },
+      {
+        "id": "D",
+        "text": "Reject the null hypothesis: there is convincing evidence that type of bed causes differences in condition after a frost",
+        "rationale": "An association in a sample survey does not show cause."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The P-value 0.235 is greater than 0.05, so the null hypothesis of no association is not rejected.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chi_square",
+      "conclusion",
+      "family:cs_conclude"
+    ],
+    "answer_verification": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-easy-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_counts",
+    "prompt": "If region and way of getting to work are not associated, what is the expected count for Coast, Bike?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "33.3",
+        "rationale": "The hypothesis does not say that the six cells are equal."
+      },
+      {
+        "id": "B",
+        "text": "40",
         "rationale": "The rows are not the same size: use row total × column total ÷ table total."
       },
       {
         "id": "C",
-        "text": "16",
+        "text": "48",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33.3",
-        "rationale": "The hypothesis does not say that the six cells are equal."
+        "text": "33",
+        "rationale": "That is the observed count."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Expected count = row total × column total ÷ table total = 80 × 40 ÷ 200 = 16.",
+    "explanation": "Expected count = row total × column total ÷ table total = 120 × 80 ÷ 200 = 48.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "chi_square",
+      "expected",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "200 workers by region and way of getting to work",
+        "headers": [
+          "Region",
+          "Car",
+          "Bus",
+          "Bike",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coast",
+            "45",
+            "42",
+            "33",
+            "120"
+          ],
+          [
+            "Inland",
+            "15",
+            "18",
+            "47",
+            "80"
+          ],
+          [
+            "Total",
+            "60",
+            "60",
+            "80",
+            "200"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "48"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-easy-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "choosing_a_test",
+    "prompt": "A two-way table classifies a random sample of workers by region (4 categories) and way of getting to work (4 categories). How many degrees of freedom does the chi-square test have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "Subtract 1 from the columns as well."
+      },
+      {
+        "id": "B",
+        "text": "15",
+        "rationale": "Use (rows − 1) × (columns − 1)."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "That is the number of cells."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "df = (rows − 1)(columns − 1) = (4 − 1)(4 − 1) = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "chi_square",
+      "df",
+      "family:cs_setup"
+    ],
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-easy-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_counts",
+    "prompt": "If type of bed and condition after a frost are not associated, what is the expected count for Raised, Damaged?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "The columns are not the same size: use row total × column total ÷ table total."
+      },
+      {
+        "id": "C",
+        "text": "33.3",
+        "rationale": "The hypothesis does not say that the six cells are equal."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "That is the observed count."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Expected count = row total × column total ÷ table total = 60 × 70 ÷ 200 = 21.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -149,76 +322,31 @@
           [
             "Raised",
             "21",
-            "25",
-            "34",
-            "80"
+            "16",
+            "23",
+            "60"
           ],
           [
             "Ground",
-            "19",
-            "45",
-            "56",
-            "120"
+            "29",
+            "54",
+            "57",
+            "140"
           ],
           [
             "Total",
-            "40",
+            "50",
             "70",
-            "90",
+            "80",
             "200"
           ]
         ]
       }
     },
-    "answer_verification": "16"
+    "answer_verification": "21"
   },
   {
-    "question_id": "apstats-stat-stat-chi-square-easy-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_chi_square",
-    "lesson_id": "apstats-stat-stat-chi-square-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of grade and lunch choice, from a random sample of students, gives χ² = 11.3 with 2 degrees of freedom and a P-value of 0.004. At the 0.05 level, what should be concluded?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Reject the null hypothesis: there is convincing evidence that grade and lunch choice are associated",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that grade and lunch choice are associated",
-        "rationale": "Compare the P-value with 0.05."
-      },
-      {
-        "id": "C",
-        "text": "Reject the null hypothesis: there is convincing evidence that grade causes differences in lunch choice",
-        "rationale": "An association in a sample survey does not show cause."
-      },
-      {
-        "id": "D",
-        "text": "Accept the null hypothesis: there is convincing evidence that grade and lunch choice are independent",
-        "rationale": "A test cannot prove the null hypothesis."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The P-value 0.004 is less than 0.05, so the null hypothesis of no association is rejected.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chi_square",
-      "conclusion",
-      "family:cs_conclude"
-    ],
-    "answer_verification": "Reject the null hypothesis: there is convincing evidence that grade and lunch choice are associated"
-  },
-  {
-    "question_id": "apstats-stat-stat-chi-square-easy-b0005",
+    "question_id": "apstats-stat-stat-chi-square-easy-b0007",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -229,31 +357,113 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_counts",
-    "prompt": "If type of plan and rating of the service are not associated, what is the expected count for Yearly, Good?",
+    "prompt": "If region and way of getting to work are not associated, what is the expected count for Coast, Bike?",
     "choices": [
       {
         "id": "A",
-        "text": "44",
-        "rationale": "That is the observed count."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "80",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
         "text": "33.3",
         "rationale": "The hypothesis does not say that the six cells are equal."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "40",
-        "rationale": "Correct."
+        "rationale": "The rows are not the same size: use row total × column total ÷ table total."
+      },
+      {
+        "id": "D",
+        "text": "37",
+        "rationale": "That is the observed count."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Expected count = row total × column total ÷ table total = 100 × 80 ÷ 200 = 40.",
+    "correct_choice": "A",
+    "explanation": "Expected count = row total × column total ÷ table total = 60 × 80 ÷ 200 = 24.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "chi_square",
+      "expected",
+      "family:cs_counts"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "200 workers by region and way of getting to work",
+        "headers": [
+          "Region",
+          "Car",
+          "Bus",
+          "Bike",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coast",
+            "10",
+            "13",
+            "37",
+            "60"
+          ],
+          [
+            "Inland",
+            "40",
+            "57",
+            "43",
+            "140"
+          ],
+          [
+            "Total",
+            "50",
+            "70",
+            "80",
+            "200"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "24"
+  },
+  {
+    "question_id": "apstats-stat-stat-chi-square-easy-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_chi_square",
+    "lesson_id": "apstats-stat-stat-chi-square-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "expected_counts",
+    "prompt": "If type of plan and rating of the service are not associated, what is the expected count for Yearly, Fair?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "105",
+        "rationale": "That is three times the answer: check each step."
+      },
+      {
+        "id": "C",
+        "text": "70",
+        "rationale": "That is twice the answer: check each step."
+      },
+      {
+        "id": "D",
+        "text": "40",
+        "rationale": "That is the observed count."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Expected count = row total × column total ÷ table total = 100 × 70 ÷ 200 = 35.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -275,16 +485,16 @@
         "rows": [
           [
             "Monthly",
-            "34",
+            "32",
             "30",
-            "36",
+            "38",
             "100"
           ],
           [
             "Yearly",
-            "16",
+            "18",
             "40",
-            "44",
+            "42",
             "100"
           ],
           [
@@ -297,180 +507,7 @@
         ]
       }
     },
-    "answer_verification": "40"
-  },
-  {
-    "question_id": "apstats-stat-stat-chi-square-easy-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_chi_square",
-    "lesson_id": "apstats-stat-stat-chi-square-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "expected_counts",
-    "prompt": "If type of bed and condition after a frost are not associated, what is the expected count for Raised, Damaged?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "45",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "33.3",
-        "rationale": "The hypothesis does not say that the six cells are equal."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Expected count = row total × column total ÷ table total = 100 × 60 ÷ 200 = 30.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "chi_square",
-      "expected",
-      "family:cs_counts"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "200 seedlings by type of bed and condition after a frost",
-        "headers": [
-          "Bed",
-          "Healthy",
-          "Damaged",
-          "Dead",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Raised",
-            "26",
-            "25",
-            "49",
-            "100"
-          ],
-          [
-            "Ground",
-            "14",
-            "35",
-            "51",
-            "100"
-          ],
-          [
-            "Total",
-            "40",
-            "60",
-            "100",
-            "200"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "30"
-  },
-  {
-    "question_id": "apstats-stat-stat-chi-square-easy-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_chi_square",
-    "lesson_id": "apstats-stat-stat-chi-square-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of type of bed and condition after a frost, from a random sample of seedlings, gives χ² = 5.2 with 2 degrees of freedom and a P-value of 0.074. At the 0.05 level, what should be concluded?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of bed and condition after a frost are associated",
-        "rationale": "Compare the P-value with 0.05."
-      },
-      {
-        "id": "C",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of bed causes differences in condition after a frost",
-        "rationale": "An association in a sample survey does not show cause."
-      },
-      {
-        "id": "D",
-        "text": "Accept the null hypothesis: there is convincing evidence that type of bed and condition after a frost are independent",
-        "rationale": "A test cannot prove the null hypothesis."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The P-value 0.074 is greater than 0.05, so the null hypothesis of no association is not rejected.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chi_square",
-      "conclusion",
-      "family:cs_conclude"
-    ],
-    "answer_verification": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated"
-  },
-  {
-    "question_id": "apstats-stat-stat-chi-square-easy-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_chi_square",
-    "lesson_id": "apstats-stat-stat-chi-square-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "choosing_a_test",
-    "prompt": "A two-way table classifies a random sample of seedlings by type of bed (4 categories) and condition after a frost (4 categories). How many degrees of freedom does the chi-square test have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Multiply (rows − 1) by (columns − 1); do not add them."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "df = (rows − 1)(columns − 1) = (4 − 1)(4 − 1) = 9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "chi_square",
-      "df",
-      "family:cs_setup"
-    ],
-    "answer_verification": "9"
+    "answer_verification": "35"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0009",
@@ -484,7 +521,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "expected_counts",
-    "prompt": "If shift and preferred length of break are not associated, what is the expected count for Day, 30 min?",
+    "prompt": "If grade and lunch choice are not associated, what is the expected count for Grade 9, Salad?",
     "choices": [
       {
         "id": "A",
@@ -493,22 +530,22 @@
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "That is the observed count."
-      },
-      {
-        "id": "C",
-        "text": "30",
+        "text": "35",
         "rationale": "The rows are not the same size: use row total × column total ÷ table total."
       },
       {
-        "id": "D",
-        "text": "24",
+        "id": "C",
+        "text": "28",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "33",
+        "rationale": "That is the observed count."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Expected count = row total × column total ÷ table total = 80 × 60 ÷ 200 = 24.",
+    "correct_choice": "C",
+    "explanation": "Expected count = row total × column total ÷ table total = 80 × 70 ÷ 200 = 28.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -519,40 +556,40 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "200 employees by shift and preferred length of break",
+        "caption": "200 students by grade and lunch choice",
         "headers": [
-          "Shift",
-          "15 min",
-          "30 min",
-          "45 min",
+          "Grade",
+          "Pizza",
+          "Salad",
+          "Wrap",
           "Total"
         ],
         "rows": [
           [
-            "Day",
-            "14",
-            "29",
-            "37",
+            "Grade 9",
+            "23",
+            "33",
+            "24",
             "80"
           ],
           [
-            "Night",
-            "36",
-            "31",
-            "53",
+            "Grade 12",
+            "17",
+            "37",
+            "66",
             "120"
           ],
           [
             "Total",
-            "50",
-            "60",
+            "40",
+            "70",
             "90",
             "200"
           ]
         ]
       }
     },
-    "answer_verification": "24"
+    "answer_verification": "28"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0010",
@@ -565,39 +602,76 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of type of plan and rating of the service, from a random sample of subscribers, gives χ² = 1.2 with 2 degrees of freedom and a P-value of 0.549. At the 0.05 level, what should be concluded?",
+    "subskill": "expected_counts",
+    "prompt": "If region and way of getting to work are not associated, what is the expected count for Coast, Bike?",
     "choices": [
       {
         "id": "A",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of plan and rating of the service are associated",
-        "rationale": "Compare the P-value with 0.05."
+        "text": "20",
+        "rationale": "The columns are not the same size: use row total × column total ÷ table total."
       },
       {
         "id": "B",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that type of plan and rating of the service are associated",
-        "rationale": "Correct."
+        "text": "33.3",
+        "rationale": "The hypothesis does not say that the six cells are equal."
       },
       {
         "id": "C",
-        "text": "Accept the null hypothesis: there is convincing evidence that type of plan and rating of the service are independent",
-        "rationale": "A test cannot prove the null hypothesis."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of plan causes differences in rating of the service",
-        "rationale": "An association in a sample survey does not show cause."
+        "text": "13",
+        "rationale": "That is the observed count."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The P-value 0.549 is greater than 0.05, so the null hypothesis of no association is not rejected.",
+    "correct_choice": "C",
+    "explanation": "Expected count = row total × column total ÷ table total = 60 × 80 ÷ 200 = 24.",
     "estimated_time_seconds": 80,
     "tags": [
+      "statistics",
       "chi_square",
-      "conclusion",
-      "family:cs_conclude"
+      "expected",
+      "family:cs_counts"
     ],
-    "answer_verification": "Do not reject the null hypothesis: there is not convincing evidence that type of plan and rating of the service are associated"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "200 workers by region and way of getting to work",
+        "headers": [
+          "Region",
+          "Car",
+          "Bus",
+          "Bike",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coast",
+            "20",
+            "27",
+            "13",
+            "60"
+          ],
+          [
+            "Inland",
+            "30",
+            "43",
+            "67",
+            "140"
+          ],
+          [
+            "Total",
+            "50",
+            "70",
+            "80",
+            "200"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "24"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0011",
@@ -610,39 +684,76 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of type of bed and condition after a frost, from a random sample of seedlings, gives χ² = 2.9 with 2 degrees of freedom and a P-value of 0.235. At the 0.05 level, what should be concluded?",
+    "subskill": "expected_counts",
+    "prompt": "If type of plan and rating of the service are not associated, what is the expected count for Yearly, Fair?",
     "choices": [
       {
         "id": "A",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of bed causes differences in condition after a frost",
-        "rationale": "An association in a sample survey does not show cause."
+        "text": "42",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Accept the null hypothesis: there is convincing evidence that type of bed and condition after a frost are independent",
-        "rationale": "A test cannot prove the null hypothesis."
+        "text": "40",
+        "rationale": "The columns are not the same size: use row total × column total ÷ table total."
       },
       {
         "id": "C",
-        "text": "Reject the null hypothesis: there is convincing evidence that type of bed and condition after a frost are associated",
-        "rationale": "Compare the P-value with 0.05."
+        "text": "39",
+        "rationale": "That is the observed count."
       },
       {
         "id": "D",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated",
-        "rationale": "Correct."
+        "text": "35",
+        "rationale": "The rows are not the same size: use row total × column total ÷ table total."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The P-value 0.235 is greater than 0.05, so the null hypothesis of no association is not rejected.",
+    "correct_choice": "A",
+    "explanation": "Expected count = row total × column total ÷ table total = 120 × 70 ÷ 200 = 42.",
     "estimated_time_seconds": 80,
     "tags": [
+      "statistics",
       "chi_square",
-      "conclusion",
-      "family:cs_conclude"
+      "expected",
+      "family:cs_counts"
     ],
-    "answer_verification": "Do not reject the null hypothesis: there is not convincing evidence that type of bed and condition after a frost are associated"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "200 subscribers by type of plan and rating of the service",
+        "headers": [
+          "Plan",
+          "Poor",
+          "Fair",
+          "Good",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Monthly",
+            "22",
+            "31",
+            "27",
+            "80"
+          ],
+          [
+            "Yearly",
+            "18",
+            "39",
+            "63",
+            "120"
+          ],
+          [
+            "Total",
+            "40",
+            "70",
+            "90",
+            "200"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "42"
   },
   {
     "question_id": "apstats-stat-stat-chi-square-easy-b0012",
@@ -655,38 +766,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conclusions",
-    "prompt": "A chi-square test for independence of region and way of getting to work, from a random sample of workers, gives χ² = 4.1 with 2 degrees of freedom and a P-value of 0.129. At the 0.05 level, what should be concluded?",
+    "subskill": "choosing_a_test",
+    "prompt": "A two-way table classifies a random sample of subscribers by type of plan (2 categories) and rating of the service (3 categories). How many degrees of freedom does the chi-square test have?",
     "choices": [
       {
         "id": "A",
-        "text": "Do not reject the null hypothesis: there is not convincing evidence that region and way of getting to work are associated",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Reject the null hypothesis: there is convincing evidence that region and way of getting to work are associated",
-        "rationale": "Compare the P-value with 0.05."
+        "text": "6",
+        "rationale": "That is the number of cells."
       },
       {
         "id": "C",
-        "text": "Reject the null hypothesis: there is convincing evidence that region causes differences in way of getting to work",
-        "rationale": "An association in a sample survey does not show cause."
+        "text": "5",
+        "rationale": "Use (rows − 1) × (columns − 1)."
       },
       {
         "id": "D",
-        "text": "Accept the null hypothesis: there is convincing evidence that region and way of getting to work are independent",
-        "rationale": "A test cannot prove the null hypothesis."
+        "text": "3",
+        "rationale": "Multiply (rows − 1) by (columns − 1); do not add them."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The P-value 0.129 is greater than 0.05, so the null hypothesis of no association is not rejected.",
+    "explanation": "df = (rows − 1)(columns − 1) = (2 − 1)(3 − 1) = 2.",
     "estimated_time_seconds": 80,
     "tags": [
+      "statistics",
       "chi_square",
-      "conclusion",
-      "family:cs_conclude"
+      "df",
+      "family:cs_setup"
     ],
-    "answer_verification": "Do not reject the null hypothesis: there is not convincing evidence that region and way of getting to work are associated"
+    "answer_verification": "2"
   }
 ]

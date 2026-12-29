@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_2(4) − log_2(8)?",
+    "prompt": "What is the value of (log₂ 3)(log₃ 8)?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "The 3 drops out: it is the number inside one logarithm and the base of the other."
       },
       {
         "id": "B",
-        "text": "1/2",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "4",
+        "rationale": "2⁴ is 16, not 8."
       },
       {
         "id": "C",
-        "text": "2/3",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Check the operation."
+        "text": "8",
+        "rationale": "That is the number inside the second logarithm."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log_2(4) = 2 and log_2(8) = 3; 2 − 3 = −1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "By the change of base, log₃ 8 = (log₂ 8)/(log₂ 3). The product is log₂ 8 = 3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "change-of-base",
+      "family:lx_value"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q02",
@@ -55,39 +55,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convert_forms",
-    "prompt": "Which of the following is equivalent to 8^(2/3) = 4?",
+    "subskill": "features",
+    "prompt": "Which statement describes the behavior of f(x) = 2 log₅(x + 4) − 4?",
     "choices": [
       {
         "id": "A",
-        "text": "log_4(8) = 2/3",
-        "rationale": "The base of the power is the base of the log."
+        "text": "f(x) decreases without bound as x approaches −4 from the right, and f(x) approaches −4 as x grows.",
+        "rationale": "A logarithm has no horizontal asymptote. It grows slowly, but without bound."
       },
       {
         "id": "B",
-        "text": "log_8(4) = 3/2",
-        "rationale": "The log equals the exponent 2/3, not its reciprocal."
+        "text": "f(x) increases without bound as x approaches −4 from the right, and f(x) increases without bound as x grows.",
+        "rationale": "Close to x = −4 the logarithm itself decreases without bound, and it is multiplied by 2."
       },
       {
         "id": "C",
-        "text": "log_8(4) = 2/3",
+        "text": "f(x) decreases without bound as x approaches −4 from the right, and f(x) increases without bound as x grows.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "log_8(2/3) = 4",
-        "rationale": "The argument is 4."
+        "text": "f(x) increases without bound as x approaches −4 from the right, and f(x) approaches −4 as x grows.",
+        "rationale": "Close to x = −4 the logarithm decreases without bound, and for large x it increases without bound. Both are multiplied by 2."
       }
     ],
     "correct_choice": "C",
-    "explanation": "b^y = x ⇔ log_b(x) = y, so log_8(4) = 2/3.",
-    "estimated_time_seconds": 85,
+    "explanation": "log₅(x + 4) decreases without bound as x approaches −4 from the right and increases without bound as x increases without bound. The factor 2 keeps both directions.",
+    "estimated_time_seconds": 110,
     "tags": [
       "logarithms",
-      "convert",
-      "family:lg_convert"
+      "end-behavior",
+      "family:lx_features"
     ],
-    "answer_verification": "log_8(4) = 2/3"
+    "answer_verification": "f(x) decreases without bound as x approaches −4 from the right, and f(x) increases without bound as x grows."
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q03",
@@ -101,38 +101,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 4·log_2(a) + log_2(x) − log_2(a) for positive a and x?",
+    "prompt": "The graph of g(x) = log₂₇ x is the image of the graph of f(x) = log₃ x under which transformation?",
     "choices": [
       {
         "id": "A",
-        "text": "log_2(a^3·x)",
-        "rationale": "Correct."
+        "text": "A horizontal dilation by a factor of 3",
+        "rationale": "g(3) = 1/3 and f(3) = 1. Here the outputs are 1/3 as large for every input."
       },
       {
         "id": "B",
-        "text": "log_2(a^3 + x)",
-        "rationale": "Adding logs multiplies the arguments."
+        "text": "A vertical translation down 3 units",
+        "rationale": "Both graphs pass through (1, 0), so nothing is shifted."
       },
       {
         "id": "C",
-        "text": "log_2(a^4·x)",
-        "rationale": "The −log(a) term divides by a, lowering the exponent."
+        "text": "A vertical dilation by a factor of 1/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "log_2(a^4 + x − a)",
-        "rationale": "Sums of logs become products, not sums of arguments."
+        "text": "A vertical dilation by a factor of 3",
+        "rationale": "g(27) = 1 and f(27) = 3, so the outputs of g are smaller."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Combine: 4·log p − log p = 3·log p = log(p^3); adding log q gives log_2(a^3·x).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "By the change of base, log₂₇ x = (log₃ x)/(log₃ 27) = (1/3) log₃ x. All logarithmic functions are vertical dilations of each other.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "properties",
-      "family:lg_properties"
+      "change-of-base",
+      "transformations",
+      "family:lx_rewrite"
     ],
-    "answer_verification": "log_2(a^3·x)"
+    "answer_verification": "A vertical dilation by a factor of 1/3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q04",
@@ -145,39 +146,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "What is the solution to log_2(x) + log_2(3) = log_2(18)?",
+    "subskill": "solve",
+    "prompt": "What are all solutions of 2 log₅ x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "Divide by 3."
+        "text": "x = 2 only",
+        "rationale": "That is the value of log₅ x, not of x."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Logs add when arguments multiply: 3x = 18."
+        "text": "x = −25 and x = 25",
+        "rationale": "log₅ x is defined only for positive x."
       },
       {
         "id": "C",
-        "text": "54",
-        "rationale": "Divide by 3; don't multiply."
+        "text": "x = 25 only",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "x = 10 only",
+        "rationale": "log₅ x = 2 means x = 5²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log_2(x) + log_2(3) = log_2(3x), so 3x = 18 and x = 6.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Dividing by 2 gives log₅ x = 2, so x = 5² = 25. A negative x has no logarithm.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "solve",
-      "family:lg_solve"
+      "equations",
+      "extraneous",
+      "family:lx_solve"
     ],
-    "answer_verification": "x=6"
+    "answer_verification": "x = 25 only"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q05",
@@ -190,39 +192,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 3% interest compounded annually grows from $4000 to $4000(1.03)^t after t years. Which expression gives the number of years needed for the account to reach $12000?",
+    "subskill": "log_models",
+    "prompt": "The depth of a crack in a wall, in millimeters, is modeled by D(t) = p + q log₂ t, where t is the time in days. The model gives D(1) = 12 and D(8) = 21. What does it give for D(16)?",
     "choices": [
       {
         "id": "A",
-        "text": "t = log(3)/log(1.03)",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "That is the increase from D(1). Add 12."
       },
       {
         "id": "B",
-        "text": "t = log(3·1.03)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "22",
+        "rationale": "One more factor of 2 adds 3, not 1."
       },
       {
         "id": "C",
-        "text": "t = 3/1.03",
-        "rationale": "t is an exponent; use logarithms."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "t = log(1.03)/log(3)",
-        "rationale": "Solve (1.03)^t = 3 by taking logs: t·log(1.03) = log 3."
+        "text": "23",
+        "rationale": "2 is the factor of the input. The step of the output is 3."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "4000(1.03)^t = 12000 → (1.03)^t = 3 → t·log(1.03) = log 3 → t = log(3)/log(1.03).",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "From 1 to 8 the input is multiplied by 2³, and the output rises by 9, so each factor of 2 adds 3. 16 is 2 times 8, which adds 3: 21 + 3 = 24.",
+    "estimated_time_seconds": 130,
     "tags": [
       "logarithms",
-      "word-problem",
-      "family:lg_word"
+      "models",
+      "family:lx_model"
     ],
-    "answer_verification": "t = log(3)/log(1.03)"
+    "answer_verification": "24"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q06",
@@ -235,39 +237,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(8x + 4) = 42?",
+    "subskill": "estimate",
+    "prompt": "Suppose log 2 ≈ 0.301 and log 3 ≈ 0.477, where log stands for the logarithm with base 10. Which is closest to log 8?",
     "choices": [
       {
         "id": "A",
-        "text": "x = (ln(42) − 4)/8",
-        "rationale": "Correct."
+        "text": "1.903",
+        "rationale": "That is the logarithm of a number 10 times as large."
       },
       {
         "id": "B",
-        "text": "x = (ln(42) + 4)/8",
-        "rationale": "Subtract 4 after taking ln; the sign is wrong."
+        "text": "1.204",
+        "rationale": "That is the logarithm of a number twice as large."
       },
       {
         "id": "C",
-        "text": "x = ln(42 − 4)/8",
-        "rationale": "ln applies to 42 alone; move 4 afterward."
+        "text": "0.903",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x = ln(42)/8 + 4",
-        "rationale": "Divide the whole expression ln(42) − (4) by 8."
+        "text": "0.027",
+        "rationale": "The logarithm of a product is a sum, and that of a power is a multiple. Do not multiply the logarithms themselves."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ln both sides: 8x + 4 = ln(42), so x = (ln(42) − 4)/8.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "8 = 2³, so log 8 ≈ 3·0.301 = 0.903.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "natural",
-      "family:lg_natural"
+      "properties",
+      "family:lx_estimate"
     ],
-    "answer_verification": "x = (ln(42) − 4)/8"
+    "answer_verification": "0.903"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q07",
@@ -280,39 +282,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_3(27)?",
+    "subskill": "inequalities",
+    "prompt": "What are all solutions of 5^(3x − 2) ≥ 25ˣ?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "x ≤ 2",
+        "rationale": "5ˣ is increasing, so the exponents compare the same way: 3x − 2 ≥ 2x."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "x ≥ 2/5",
+        "rationale": "Collect the terms in x by subtracting."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "Check the operation."
+        "text": "x ≥ 2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "x ≥ −2",
+        "rationale": "Move −2 to the other side with the opposite sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "27 = 3^3, so the logarithm is 3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "25ˣ = 5^(2x), and 5ˣ is increasing, so 3x − 2 ≥ 2x. That gives x ≥ 2.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "exponential",
+      "inequalities",
+      "family:lx_inequality"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "x ≥ 2"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q08",
@@ -325,39 +327,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convert_forms",
-    "prompt": "If log_8(y) = 6, which of the following gives y?",
+    "subskill": "log_scale",
+    "prompt": "On a logarithmic scale, which number lies halfway between 2 and 18?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 6/8",
-        "rationale": "Rewrite as a power: y = 8^6."
+        "text": "3",
+        "rationale": "That is the factor for half the way. Multiply 2 by it."
       },
       {
         "id": "B",
-        "text": "y = 8·6",
-        "rationale": "A logarithm is an exponent."
+        "text": "10",
+        "rationale": "That is halfway on an ordinary scale, where equal steps are equal differences."
       },
       {
         "id": "C",
-        "text": "y = 6^8",
-        "rationale": "The log's base is the base of the power."
+        "text": "16",
+        "rationale": "That is the difference of the two numbers."
       },
       {
         "id": "D",
-        "text": "y = 8^6",
+        "text": "6",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "log_8(y) = 6 means 8^6 = y.",
-    "estimated_time_seconds": 85,
+    "explanation": "Halfway means the same factor twice. 18 is 9 times 2, so r² = 9 and r = 3. The number is 2·3 = 6.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "convert",
-      "family:lg_convert"
+      "scale",
+      "family:lx_scale"
     ],
-    "answer_verification": "y = 8^6"
+    "answer_verification": "6"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q09",
@@ -370,39 +372,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "Which of the following is equivalent to log_5(a^4/n^3) for positive a and n?",
+    "subskill": "evaluate",
+    "prompt": "What is the value of (log₅ 2)(log₂ 25)?",
     "choices": [
       {
         "id": "A",
-        "text": "4·log_5(a) + 3·log_5(n)",
-        "rationale": "A quotient gives a difference of logs."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4·log_5(a) / (3·log_5(n))",
-        "rationale": "Quotient inside becomes subtraction outside, not division."
+        "text": "3",
+        "rationale": "5³ is 125, not 25."
       },
       {
         "id": "C",
-        "text": "(4/3)·log_5(a/n)",
-        "rationale": "Each exponent applies to its own log."
+        "text": "25",
+        "rationale": "That is the number inside the second logarithm."
       },
       {
         "id": "D",
-        "text": "4·log_5(a) − 3·log_5(n)",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "The 2 drops out: it is the number inside one logarithm and the base of the other."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 4·log_5(a) − 3·log_5(n).",
+    "correct_choice": "A",
+    "explanation": "By the change of base, log₂ 25 = (log₅ 25)/(log₅ 2). The product is log₅ 25 = 2.",
     "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "properties",
-      "family:lg_properties"
+      "change-of-base",
+      "family:lx_value"
     ],
-    "answer_verification": "4·log_5(a) − 3·log_5(n)"
+    "answer_verification": "2"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q10",
@@ -415,39 +417,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to 3^x = 28?",
+    "subskill": "features",
+    "prompt": "Which statement describes the behavior of f(x) = −5 log₁₀(x − 4) + 3?",
     "choices": [
       {
         "id": "A",
-        "text": "x = log(28) − log(3)",
-        "rationale": "Divide the logs; don't subtract."
+        "text": "f(x) decreases without bound as x approaches 4 from the right, and f(x) approaches 3 as x grows.",
+        "rationale": "Close to x = 4 the logarithm decreases without bound, and for large x it increases without bound. Both are multiplied by −5."
       },
       {
         "id": "B",
-        "text": "x = log(28/3)",
-        "rationale": "x = log c ÷ log b, not log(c ÷ b)."
+        "text": "f(x) increases without bound as x approaches 4 from the right, and f(x) approaches 3 as x grows.",
+        "rationale": "A logarithm has no horizontal asymptote. It grows slowly, but without bound."
       },
       {
         "id": "C",
-        "text": "x = log(3)/log(28)",
-        "rationale": "Taking logs gives x·log(3) = log(28), so x = log(28)/log(3)."
+        "text": "f(x) increases without bound as x approaches 4 from the right, and f(x) decreases without bound as x grows.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x = log(28)/log(3)",
-        "rationale": "Correct."
+        "text": "f(x) decreases without bound as x approaches 4 from the right, and f(x) decreases without bound as x grows.",
+        "rationale": "Close to x = 4 the logarithm itself decreases without bound, and it is multiplied by −5."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Take the log of both sides: x·log 3 = log 28, so x = log(28)/log(3).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "log₁₀(x − 4) decreases without bound as x approaches 4 from the right and increases without bound as x increases without bound. The factor −5 reverses both directions.",
+    "estimated_time_seconds": 110,
     "tags": [
       "logarithms",
-      "solve",
-      "family:lg_solve"
+      "end-behavior",
+      "family:lx_features"
     ],
-    "answer_verification": "x = log(28)/log(3)"
+    "answer_verification": "f(x) increases without bound as x approaches 4 from the right, and f(x) decreases without bound as x grows."
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q11",
@@ -460,39 +462,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "An account earning 6% interest compounded annually grows from $2000 to $2000(1.06)^t after t years. Which expression gives the number of years needed for the account to reach $6000?",
+    "subskill": "properties",
+    "prompt": "If log₂ x = 5, what is log₄ x?",
     "choices": [
       {
         "id": "A",
-        "text": "t = log(3·1.06)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "10",
+        "rationale": "4 is a greater base than 2, so the exponent needed is smaller, not greater."
       },
       {
         "id": "B",
-        "text": "t = log(1.06)/log(3)",
-        "rationale": "Solve (1.06)^t = 3 by taking logs: t·log(1.06) = log 3."
+        "text": "5/2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "t = 3/1.06",
-        "rationale": "t is an exponent; use logarithms."
+        "text": "5",
+        "rationale": "The base matters: a greater base needs a smaller exponent."
       },
       {
         "id": "D",
-        "text": "t = log(3)/log(1.06)",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "log₄ x = (log₂ x)/2. The change of base divides."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "2000(1.06)^t = 6000 → (1.06)^t = 3 → t·log(1.06) = log 3 → t = log(3)/log(1.06).",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "x = 2⁵ and 4 = 2². The change of base gives log₄ x = (log₂ x)/(log₂ 4) = 5/2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "word-problem",
-      "family:lg_word"
+      "change-of-base",
+      "family:lx_rewrite"
     ],
-    "answer_verification": "t = log(3)/log(1.06)"
+    "answer_verification": "5/2"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-hard-q12",
@@ -505,38 +507,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(4x − 6) = 26?",
+    "subskill": "solve",
+    "prompt": "What are all solutions of 2 log₃ x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(26 + 6)/4",
-        "rationale": "ln applies to 26 alone; move −6 afterward."
+        "text": "x = 6 only",
+        "rationale": "log₃ x = 2 means x = 3²."
       },
       {
         "id": "B",
-        "text": "x = ln(26)/4 − 6",
-        "rationale": "Divide the whole expression ln(26) − (−6) by 4."
+        "text": "x = 2 only",
+        "rationale": "That is the value of log₃ x, not of x."
       },
       {
         "id": "C",
-        "text": "x = (ln(26) − 6)/4",
-        "rationale": "Subtract −6 after taking ln; the sign is wrong."
+        "text": "x = −9 and x = 9",
+        "rationale": "log₃ x is defined only for positive x."
       },
       {
         "id": "D",
-        "text": "x = (ln(26) + 6)/4",
+        "text": "x = 9 only",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "ln both sides: 4x − 6 = ln(26), so x = (ln(26) + 6)/4.",
-    "estimated_time_seconds": 90,
+    "explanation": "Dividing by 2 gives log₃ x = 2, so x = 3² = 9. A negative x has no logarithm.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "natural",
-      "family:lg_natural"
+      "equations",
+      "extraneous",
+      "family:lx_solve"
     ],
-    "answer_verification": "x = (ln(26) + 6)/4"
+    "answer_verification": "x = 9 only"
   }
 ]

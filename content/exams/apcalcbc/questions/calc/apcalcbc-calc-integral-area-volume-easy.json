@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "What is the area of the region bounded by y = 4x + 2, the x-axis, x = 0 and x = 2?",
+    "prompt": "What is the area of the region bounded by y = 2x + 3, the x-axis, x = 0 and x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "That is a rectangle 2 by 7. The line starts at 3, lower than 7."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "The region is a trapezoid, not a rectangle."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Include the constant term."
+        "text": "20",
+        "rationale": "A trapezoid's area is the width times the average of the two heights."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "That is the height at the right edge."
+        "text": "4",
+        "rationale": "The constant 3 adds a rectangle, 3 by 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The integral of 4x + 2 from 0 to 2 is 12.",
+    "correct_choice": "B",
+    "explanation": "The area is [x² + 3x] from 0 to 2 = 10 − 0 = 10.",
     "estimated_time_seconds": 80,
     "tags": [
       "area",
       "family:ia_area"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "10"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-easy-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "The region bounded by y = 2x, the x-axis and x = 1 is revolved about the x-axis. What is the volume of the solid?",
+    "prompt": "The region bounded by y = 2x, the x-axis and x = 4 is revolved about the x-axis. What is the volume of the solid?",
     "choices": [
       {
         "id": "A",
-        "text": "4π/3",
-        "rationale": "Correct."
+        "text": "256/3",
+        "rationale": "A disc has area πr²: π is a factor."
       },
       {
         "id": "B",
-        "text": "4/3",
-        "rationale": "Disks have area πr²; keep the π."
+        "text": "256π/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "π",
-        "rationale": "Square the radius: integrate π(kx)²."
+        "text": "512π/3",
+        "rationale": "A disc has area πr², with no factor of 2."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "Integrating x² gives x³/3."
+        "text": "16π",
+        "rationale": "A disc has area πr²: square the radius before integrating."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "V = π·integral of (2x)² from 0 to 1 = π·4·1/3 = 4π/3.",
+    "correct_choice": "B",
+    "explanation": "A disc has radius 2x and area π·4x². The integral from 0 to 4 is π·4·64/3 = 256π/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "volume",
       "disk",
       "family:ia_volume"
     ],
-    "answer_verification": "4π/3"
+    "answer_verification": "256π/3"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-easy-q03",
@@ -100,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume_cross_sections",
-    "prompt": "The base of a solid is the region between the line y = 4x and the x-axis, from x = 0 to x = 1. Each cross section perpendicular to the x-axis is a square whose side lies in the base. What is the volume of the solid?",
+    "prompt": "A solid lies between x = 0 and x = 3. The area of its cross section at x is A(x) = 9x² + 4. What is the volume of the solid?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "That is the area of the base; integrate the area of each square."
+        "text": "81",
+        "rationale": "The constant 4 adds 12 to the volume."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "∫ x² dx = x³/3."
+        "text": "255",
+        "rationale": "The area is 85 only at x = 3. It has to be integrated."
       },
       {
         "id": "C",
-        "text": "4/3",
-        "rationale": "The square has side 4x, so its area is 16x²."
+        "text": "85",
+        "rationale": "That is the area of the cross section at x = 3, not the volume."
       },
       {
         "id": "D",
-        "text": "16/3",
+        "text": "93",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Each square has area (4x)² = 16x². V = ∫ 16x² dx from 0 to 1 = 16·1³/3 = 16/3.",
+    "explanation": "The volume is the integral of the area: [3x³ + 4x] from 0 to 3 = 93.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "volume",
       "family:ia_cross_section"
     ],
-    "answer_verification": "val=16/3"
+    "answer_verification": "93"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-easy-q04",
@@ -149,26 +149,799 @@
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 0 to 4 of (f(x) + g(x)) dx",
-        "rationale": "The height of the region is the difference of the two functions."
+        "text": "The integral from −2 to 0 of (f(x) − g(x)) dx",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The integral from 0 to 4 of (f(x) − g(x)) dx",
+        "text": "The integral from −2 to 0 of (g(x) − f(x)) dx",
+        "rationale": "Subtract the lower graph from the upper one: f is on top between the crossing points."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −2 to 2 of (f(x) − g(x)) dx",
+        "rationale": "The limits are the x-values where the graphs cross, not the y-values."
+      },
+      {
+        "id": "D",
+        "text": "The integral from −4 to 2 of (f(x) − g(x)) dx",
+        "rationale": "The region runs only between the two crossing points: read both limits there."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The graphs cross at x = −2 and x = 0, and between them f lies above g. The area is the integral of the upper function minus the lower one over that interval.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "integration",
+      "area-between",
+      "family:gb_area_between"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 2,
+        "y_min": -8,
+        "y_max": 6,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "y_ticks": [
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6
+        ],
+        "lines": [
+          {
+            "label": "g",
+            "points": [
+              [
+                -4,
+                6
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                2,
+                -6
+              ]
+            ],
+            "curve": true,
+            "color": "ink"
+          },
+          {
+            "label": "f",
+            "points": [
+              [
+                -4,
+                -2
+              ],
+              [
+                -3.85,
+                -1.42
+              ],
+              [
+                -3.7,
+                -0.89
+              ],
+              [
+                -3.55,
+                -0.4
+              ],
+              [
+                -3.4,
+                0.04
+              ],
+              [
+                -3.25,
+                0.44
+              ],
+              [
+                -3.1,
+                0.79
+              ],
+              [
+                -2.95,
+                1.1
+              ],
+              [
+                -2.8,
+                1.36
+              ],
+              [
+                -2.65,
+                1.58
+              ],
+              [
+                -2.5,
+                1.75
+              ],
+              [
+                -2.35,
+                1.88
+              ],
+              [
+                -2.2,
+                1.96
+              ],
+              [
+                -2,
+                2
+              ],
+              [
+                -1.9,
+                1.99
+              ],
+              [
+                -1.75,
+                1.94
+              ],
+              [
+                -1.6,
+                1.84
+              ],
+              [
+                -1.45,
+                1.7
+              ],
+              [
+                -1.3,
+                1.51
+              ],
+              [
+                -1.15,
+                1.28
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                -0.85,
+                0.68
+              ],
+              [
+                -0.7,
+                0.31
+              ],
+              [
+                -0.55,
+                -0.1
+              ],
+              [
+                -0.4,
+                -0.56
+              ],
+              [
+                -0.25,
+                -1.06
+              ],
+              [
+                -0.1,
+                -1.61
+              ],
+              [
+                0.05,
+                -2.2
+              ],
+              [
+                0.2,
+                -2.84
+              ],
+              [
+                0.35,
+                -3.52
+              ],
+              [
+                0.5,
+                -4.25
+              ],
+              [
+                0.65,
+                -5.02
+              ],
+              [
+                0.8,
+                -5.84
+              ],
+              [
+                0.95,
+                -6.7
+              ],
+              [
+                1.1,
+                -7.61
+              ],
+              [
+                1.162,
+                -8
+              ]
+            ],
+            "curve": true,
+            "color": "accent"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "between",
+            "lines": [
+              "g",
+              "f"
+            ],
+            "from": -2,
+            "to": 0,
+            "label": "R"
+          }
+        ],
+        "alt": "Line g through (−2, 2) and (0, −2); parabola f opening down with vertex (−2, 2), through the same two points. Between x = −2 and x = 0 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −4 to 2. Vertical axis: y, −8 to 6. Grid lines every 1 and 2."
+      }
+    },
+    "answer_verification": "The integral from −2 to 0 of (f(x) − g(x)) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "What is the area of the region bounded by y = 2x + 2, the x-axis, x = 0 and x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "The constant 2 adds a rectangle, 2 by 3."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "That is the height at the right side, not an area."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "That is only the rectangle under the starting height."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The area is [x² + 2x] from 0 to 3 = 15 − 0 = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "area",
+      "family:ia_area"
+    ],
+    "answer_verification": "15"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "The region bounded by y = 4x, the x-axis and x = 2 is revolved about the x-axis. What is the volume of the solid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "256π/3",
+        "rationale": "A disc has area πr², with no factor of 2."
+      },
+      {
+        "id": "B",
+        "text": "8π",
+        "rationale": "A disc has area πr²: square the radius before integrating."
+      },
+      {
+        "id": "C",
+        "text": "128/3",
+        "rationale": "A disc has area πr²: π is a factor."
+      },
+      {
+        "id": "D",
+        "text": "128π/3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A disc has radius 4x and area π·16x². The integral from 0 to 2 is π·16·8/3 = 128π/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "volume",
+      "disk",
+      "family:ia_volume"
+    ],
+    "answer_verification": "128π/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume_cross_sections",
+    "prompt": "A solid lies between x = 0 and x = 1. The area of its cross section at x is A(x) = 3x² + 3. What is the volume of the solid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/2",
+        "rationale": "The area does not grow at a constant rate, so the average of the two ends does not work."
+      },
+      {
+        "id": "B",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "C",
+        "text": "1",
+        "rationale": "The constant 3 adds 3 to the volume."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "That is the area of the cross section at x = 1, not the volume."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The volume is the integral of the area: [x³ + 3x] from 0 to 1 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "volume",
+      "family:ia_cross_section"
+    ],
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The graphs of the functions f and g are shown. Which integral gives the area of the shaded region R?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from −1 to 1 of (g(x) − f(x)) dx",
+        "rationale": "Subtract the lower graph from the upper one: f is on top between the crossing points."
+      },
+      {
+        "id": "B",
+        "text": "The integral from −1 to 1 of (f(x) − g(x)) dx",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −3 to 3 of (f(x) − g(x)) dx",
+        "rationale": "The region runs only between the two crossing points: read both limits there."
+      },
+      {
+        "id": "D",
+        "text": "The integral from −1 to 1 of (f(x) + g(x)) dx",
+        "rationale": "The height of the region is the difference of the two functions."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The graphs cross at x = −1 and x = 1, and between them f lies above g. The area is the integral of the upper function minus the lower one over that interval.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "integration",
+      "area-between",
+      "family:gb_area_between"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -3,
+        "x_max": 3,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "label": "f",
+            "points": [
+              [
+                -3,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                3,
+                -1
+              ]
+            ],
+            "curve": true,
+            "color": "ink"
+          },
+          {
+            "label": "g",
+            "points": [
+              [
+                -2.236,
+                3
+              ],
+              [
+                -2.1,
+                2.41
+              ],
+              [
+                -1.95,
+                1.802
+              ],
+              [
+                -1.8,
+                1.24
+              ],
+              [
+                -1.65,
+                0.722
+              ],
+              [
+                -1.5,
+                0.25
+              ],
+              [
+                -1.35,
+                -0.177
+              ],
+              [
+                -1.2,
+                -0.56
+              ],
+              [
+                -1.05,
+                -0.897
+              ],
+              [
+                -0.9,
+                -1.19
+              ],
+              [
+                -0.75,
+                -1.438
+              ],
+              [
+                -0.6,
+                -1.64
+              ],
+              [
+                -0.45,
+                -1.797
+              ],
+              [
+                -0.3,
+                -1.91
+              ],
+              [
+                -0.15,
+                -1.978
+              ],
+              [
+                0,
+                -2
+              ],
+              [
+                0.15,
+                -1.978
+              ],
+              [
+                0.3,
+                -1.91
+              ],
+              [
+                0.45,
+                -1.797
+              ],
+              [
+                0.6,
+                -1.64
+              ],
+              [
+                0.75,
+                -1.438
+              ],
+              [
+                0.9,
+                -1.19
+              ],
+              [
+                1.05,
+                -0.898
+              ],
+              [
+                1.2,
+                -0.56
+              ],
+              [
+                1.35,
+                -0.178
+              ],
+              [
+                1.5,
+                0.25
+              ],
+              [
+                1.65,
+                0.723
+              ],
+              [
+                1.8,
+                1.24
+              ],
+              [
+                1.95,
+                1.803
+              ],
+              [
+                2.1,
+                2.41
+              ],
+              [
+                2.236,
+                3
+              ]
+            ],
+            "curve": true,
+            "color": "accent"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "between",
+            "lines": [
+              "f",
+              "g"
+            ],
+            "from": -1,
+            "to": 1,
+            "label": "R"
+          }
+        ],
+        "alt": "Line f through (−1, −1) and (1, −1); parabola g opening up with vertex (0, −2), through the same two points. Between x = −1 and x = 1 the line is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −3 to 3. Vertical axis: y, −3 to 3. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "The integral from −1 to 1 of (f(x) − g(x)) dx"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "What is the area of the region bounded by y = 3x + 3, the x-axis, x = 0 and x = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "18",
+        "rationale": "That is a rectangle 2 by 9. The line starts at 3, lower than 9."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "That is the height at the right side, not an area."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "The constant 3 adds a rectangle, 3 by 2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The area is [(3/2)x² + 3x] from 0 to 2 = 12 − 0 = 12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "area",
+      "family:ia_area"
+    ],
+    "answer_verification": "12"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q10",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "The region bounded by y = 2x, the x-axis and x = 2 is revolved about the x-axis. What is the volume of the solid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "64π/3",
+        "rationale": "A disc has area πr², with no factor of 2."
+      },
+      {
+        "id": "B",
+        "text": "32/3",
+        "rationale": "A disc has area πr²: π is a factor."
+      },
+      {
+        "id": "C",
+        "text": "32π/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4π",
+        "rationale": "A disc has area πr²: square the radius before integrating."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A disc has radius 2x and area π·4x². The integral from 0 to 2 is π·4·8/3 = 32π/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "volume",
+      "disk",
+      "family:ia_volume"
+    ],
+    "answer_verification": "32π/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q11",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume_cross_sections",
+    "prompt": "A solid lies between x = 0 and x = 4. The area of its cross section at x is A(x) = 12x² + 1. What is the volume of the solid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "260",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "256",
+        "rationale": "The constant 1 adds 4 to the volume."
+      },
+      {
+        "id": "C",
+        "text": "96",
+        "rationale": "That is the derivative of A. The volume is its integral."
+      },
+      {
+        "id": "D",
+        "text": "193",
+        "rationale": "That is the area of the cross section at x = 4, not the volume."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The volume is the integral of the area: [4x³ + x] from 0 to 4 = 260.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "volume",
+      "family:ia_cross_section"
+    ],
+    "answer_verification": "260"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-easy-q12",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The graphs of the functions f and g are shown. Which integral gives the area of the shaded region R?",
+    "choices": [
+      {
+        "id": "A",
         "text": "The integral from 0 to 4 of (g(x) − f(x)) dx",
         "rationale": "Subtract the lower graph from the upper one: f is on top between the crossing points."
       },
       {
+        "id": "B",
+        "text": "The integral from 0 to 4 of (f(x) + g(x)) dx",
+        "rationale": "The height of the region is the difference of the two functions."
+      },
+      {
+        "id": "C",
+        "text": "The integral from −9 to −1 of (f(x) − g(x)) dx",
+        "rationale": "The limits are the x-values where the graphs cross, not the y-values."
+      },
+      {
         "id": "D",
-        "text": "The integral from −2 to 6 of (f(x) − g(x)) dx",
-        "rationale": "The region runs only between the two crossing points: read both limits there."
+        "text": "The integral from 0 to 4 of (f(x) − g(x)) dx",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "The graphs cross at x = 0 and x = 4, and between them f lies above g. The area is the integral of the upper function minus the lower one over that interval.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -186,8 +959,8 @@
         "y_label": "y",
         "x_min": -2,
         "x_max": 6,
-        "y_min": -8,
-        "y_max": 3,
+        "y_min": -18,
+        "y_max": 2,
         "x_ticks": [
           -2,
           -1,
@@ -200,34 +973,33 @@
           6
         ],
         "y_ticks": [
+          -18,
+          -16,
+          -14,
+          -12,
+          -10,
           -8,
-          -7,
           -6,
-          -5,
           -4,
-          -3,
           -2,
-          -1,
           0,
-          1,
-          2,
-          3
+          2
         ],
         "lines": [
           {
             "label": "g",
             "points": [
               [
-                -2,
-                -2
+                -1.5,
+                2
               ],
               [
                 2,
-                -2
+                -5
               ],
               [
                 6,
-                -2
+                -13
               ]
             ],
             "curve": true,
@@ -237,136 +1009,156 @@
             "label": "f",
             "points": [
               [
-                -1.162,
-                -8
+                -2,
+                -9
+              ],
+              [
+                -1.8,
+                -7.84
+              ],
+              [
+                -1.6,
+                -6.76
+              ],
+              [
+                -1.4,
+                -5.76
+              ],
+              [
+                -1.2,
+                -4.84
               ],
               [
                 -1,
-                -7
+                -4
               ],
               [
                 -0.8,
-                -5.84
+                -3.24
               ],
               [
                 -0.6,
-                -4.76
+                -2.56
               ],
               [
                 -0.4,
-                -3.76
+                -1.96
               ],
               [
                 -0.2,
-                -2.84
+                -1.44
               ],
               [
                 0,
-                -2
+                -1
               ],
               [
                 0.2,
-                -1.24
+                -0.64
               ],
               [
                 0.4,
-                -0.56
+                -0.36
               ],
               [
                 0.6,
-                0.04
+                -0.16
               ],
               [
                 0.8,
-                0.56
+                -0.04
               ],
               [
                 1,
-                1
+                0
               ],
               [
                 1.2,
-                1.36
+                -0.04
               ],
               [
                 1.4,
-                1.64
+                -0.16
               ],
               [
                 1.6,
-                1.84
+                -0.36
               ],
               [
                 1.8,
-                1.96
+                -0.64
               ],
               [
                 2,
-                2
+                -1
               ],
               [
                 2.2,
-                1.96
+                -1.44
               ],
               [
                 2.4,
-                1.84
+                -1.96
               ],
               [
                 2.6,
-                1.64
+                -2.56
               ],
               [
                 2.8,
-                1.36
+                -3.24
               ],
               [
                 3,
-                1
+                -4
               ],
               [
                 3.2,
-                0.56
+                -4.84
               ],
               [
                 3.4,
-                0.04
+                -5.76
               ],
               [
                 3.6,
-                -0.56
+                -6.76
               ],
               [
                 3.8,
-                -1.24
+                -7.84
               ],
               [
                 4,
-                -2
+                -9
               ],
               [
                 4.2,
-                -2.84
+                -10.24
               ],
               [
                 4.4,
-                -3.76
+                -11.56
               ],
               [
                 4.6,
-                -4.76
+                -12.96
               ],
               [
                 4.8,
-                -5.84
+                -14.44
               ],
               [
                 5,
-                -7
+                -16
               ],
               [
-                5.162,
-                -8
+                5.2,
+                -17.64
+              ],
+              [
+                5.243,
+                -18
               ]
             ],
             "curve": true,
@@ -385,820 +1177,9 @@
             "label": "R"
           }
         ],
-        "alt": "Line g through (0, −2) and (4, −2); parabola f opening down with vertex (2, 2), through the same two points. Between x = 0 and x = 4 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −2 to 6. Vertical axis: y, −8 to 3. Grid lines every 1 and 1."
+        "alt": "Line g through (0, −1) and (4, −9); parabola f opening down with vertex (1, 0), through the same two points. Between x = 0 and x = 4 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −2 to 6. Vertical axis: y, −18 to 2. Grid lines every 1 and 2."
       }
     },
     "answer_verification": "The integral from 0 to 4 of (f(x) − g(x)) dx"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "What is the area of the region bounded by y = 2x + 6, the x-axis, x = 0 and x = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "The region is a trapezoid, not a rectangle."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Include the constant term."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "That is the height at the right edge."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The integral of 2x + 6 from 0 to 3 is 27.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "area",
-      "family:ia_area"
-    ],
-    "answer_verification": "val=27"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The region bounded by y = 3x, the x-axis and x = 2 is revolved about the x-axis. What is the volume of the solid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "72π",
-        "rationale": "Integrating x² gives x³/3."
-      },
-      {
-        "id": "B",
-        "text": "24π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6π",
-        "rationale": "Square the radius: integrate π(kx)²."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Disks have area πr²; keep the π."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "V = π·integral of (3x)² from 0 to 2 = π·9·8/3 = 24π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "volume",
-      "disk",
-      "family:ia_volume"
-    ],
-    "answer_verification": "24π"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume_cross_sections",
-    "prompt": "The base of a solid is the region between the line y = x and the x-axis, from x = 0 to x = 1. Each cross section perpendicular to the x-axis is a square whose side lies in the base. What is the volume of the solid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/2",
-        "rationale": "That is the area of the base; integrate the area of each square."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "7/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "∫ x² dx = x³/3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Each square has area (x)² = x². V = ∫ x² dx from 0 to 1 = 1³/3 = 1/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "volume",
-      "family:ia_cross_section"
-    ],
-    "answer_verification": "val=1/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The graphs of the functions f and g are shown. Which integral gives the area of the shaded region R?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 1 to 3 of (f(x) − g(x)) dx",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 1 to 3 of (g(x) − f(x)) dx",
-        "rationale": "Subtract the lower graph from the upper one: f is on top between the crossing points."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 1 to 3 of (f(x) + g(x)) dx",
-        "rationale": "The height of the region is the difference of the two functions."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 1 to 5 of (f(x) − g(x)) dx",
-        "rationale": "The limits are the x-values where the graphs cross, not the y-values."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The graphs cross at x = 1 and x = 3, and between them f lies above g. The area is the integral of the upper function minus the lower one over that interval.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "integration",
-      "area-between",
-      "family:gb_area_between"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graphs of f and g",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -1,
-        "x_max": 5,
-        "y_min": -2,
-        "y_max": 12,
-        "x_ticks": [
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -2,
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12
-        ],
-        "lines": [
-          {
-            "label": "f",
-            "points": [
-              [
-                -1,
-                9
-              ],
-              [
-                2,
-                3
-              ],
-              [
-                4.5,
-                -2
-              ]
-            ],
-            "curve": true,
-            "color": "ink"
-          },
-          {
-            "label": "g",
-            "points": [
-              [
-                -0.317,
-                12
-              ],
-              [
-                -0.25,
-                11.56
-              ],
-              [
-                -0.1,
-                10.61
-              ],
-              [
-                0.05,
-                9.7
-              ],
-              [
-                0.2,
-                8.84
-              ],
-              [
-                0.35,
-                8.02
-              ],
-              [
-                0.5,
-                7.25
-              ],
-              [
-                0.65,
-                6.52
-              ],
-              [
-                0.8,
-                5.84
-              ],
-              [
-                0.95,
-                5.2
-              ],
-              [
-                1.1,
-                4.61
-              ],
-              [
-                1.25,
-                4.06
-              ],
-              [
-                1.4,
-                3.56
-              ],
-              [
-                1.55,
-                3.1
-              ],
-              [
-                1.7,
-                2.69
-              ],
-              [
-                1.85,
-                2.32
-              ],
-              [
-                2,
-                2
-              ],
-              [
-                2.15,
-                1.72
-              ],
-              [
-                2.3,
-                1.49
-              ],
-              [
-                2.45,
-                1.3
-              ],
-              [
-                2.6,
-                1.16
-              ],
-              [
-                2.75,
-                1.06
-              ],
-              [
-                2.9,
-                1.01
-              ],
-              [
-                3,
-                1
-              ],
-              [
-                3.2,
-                1.04
-              ],
-              [
-                3.35,
-                1.12
-              ],
-              [
-                3.5,
-                1.25
-              ],
-              [
-                3.65,
-                1.42
-              ],
-              [
-                3.8,
-                1.64
-              ],
-              [
-                3.95,
-                1.9
-              ],
-              [
-                4.1,
-                2.21
-              ],
-              [
-                4.25,
-                2.56
-              ],
-              [
-                4.4,
-                2.96
-              ],
-              [
-                4.55,
-                3.4
-              ],
-              [
-                4.7,
-                3.89
-              ],
-              [
-                4.85,
-                4.42
-              ],
-              [
-                5,
-                5
-              ]
-            ],
-            "curve": true,
-            "color": "accent"
-          }
-        ],
-        "regions": [
-          {
-            "kind": "between",
-            "lines": [
-              "f",
-              "g"
-            ],
-            "from": 1,
-            "to": 3,
-            "label": "R"
-          }
-        ],
-        "alt": "Line f through (1, 5) and (3, 1); parabola g opening up with vertex (3, 1), through the same two points. Between x = 1 and x = 3 the line is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −1 to 5. Vertical axis: y, −2 to 12. Grid lines every 1 and 2."
-      }
-    },
-    "answer_verification": "The integral from 1 to 3 of (f(x) − g(x)) dx"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q09",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "What is the area of the region bounded by y = 3x + 6, the x-axis, x = 0 and x = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27/2",
-        "rationale": "Include the constant term."
-      },
-      {
-        "id": "B",
-        "text": "45",
-        "rationale": "The region is a trapezoid, not a rectangle."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "That is the height at the right edge."
-      },
-      {
-        "id": "D",
-        "text": "63/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The integral of 3x + 6 from 0 to 3 is 63/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "area",
-      "family:ia_area"
-    ],
-    "answer_verification": "val=63/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q10",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The region bounded by y = x, the x-axis and x = 1 is revolved about the x-axis. What is the volume of the solid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "Disks have area πr²; keep the π."
-      },
-      {
-        "id": "B",
-        "text": "π/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "π/2",
-        "rationale": "Square the radius: integrate π(kx)²."
-      },
-      {
-        "id": "D",
-        "text": "π",
-        "rationale": "Integrating x² gives x³/3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "V = π·integral of (x)² from 0 to 1 = π·1/3 = π/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "volume",
-      "disk",
-      "family:ia_volume"
-    ],
-    "answer_verification": "π/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q11",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume_cross_sections",
-    "prompt": "The base of a solid is the region between the line y = x and the x-axis, from x = 0 to x = 3. Each cross section perpendicular to the x-axis is a square whose side lies in the base. What is the volume of the solid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27/2",
-        "rationale": "∫ x² dx = x³/3, not x³/2."
-      },
-      {
-        "id": "B",
-        "text": "9/2",
-        "rationale": "That is the area of the base; integrate the area of each square."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "27",
-        "rationale": "∫ x² dx = x³/3."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each square has area (x)² = x². V = ∫ x² dx from 0 to 3 = 3³/3 = 9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "volume",
-      "family:ia_cross_section"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-easy-q12",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The graphs of the functions f and g are shown. Which integral gives the area of the shaded region R?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from −1 to 3 of (g(x) − f(x)) dx",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The integral from −1 to 3 of (f(x) − g(x)) dx",
-        "rationale": "Subtract the lower graph from the upper one: g is on top between the crossing points."
-      },
-      {
-        "id": "C",
-        "text": "The integral from −9 to −1 of (g(x) − f(x)) dx",
-        "rationale": "The limits are the x-values where the graphs cross, not the y-values."
-      },
-      {
-        "id": "D",
-        "text": "The integral from −1 to 3 of (g(x) + f(x)) dx",
-        "rationale": "The height of the region is the difference of the two functions."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The graphs cross at x = −1 and x = 3, and between them g lies above f. The area is the integral of the upper function minus the lower one over that interval.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "integration",
-      "area-between",
-      "family:gb_area_between"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graphs of f and g",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -3,
-        "x_max": 5,
-        "y_min": -18,
-        "y_max": 2,
-        "x_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -18,
-          -16,
-          -14,
-          -12,
-          -10,
-          -8,
-          -6,
-          -4,
-          -2,
-          0,
-          2
-        ],
-        "lines": [
-          {
-            "label": "f",
-            "points": [
-              [
-                -3,
-                -13
-              ],
-              [
-                1,
-                -5
-              ],
-              [
-                4.5,
-                2
-              ]
-            ],
-            "curve": true,
-            "color": "ink"
-          },
-          {
-            "label": "g",
-            "points": [
-              [
-                -2.243,
-                -18
-              ],
-              [
-                -2.2,
-                -17.64
-              ],
-              [
-                -2,
-                -16
-              ],
-              [
-                -1.8,
-                -14.44
-              ],
-              [
-                -1.6,
-                -12.96
-              ],
-              [
-                -1.4,
-                -11.56
-              ],
-              [
-                -1.2,
-                -10.24
-              ],
-              [
-                -1,
-                -9
-              ],
-              [
-                -0.8,
-                -7.84
-              ],
-              [
-                -0.6,
-                -6.76
-              ],
-              [
-                -0.4,
-                -5.76
-              ],
-              [
-                -0.2,
-                -4.84
-              ],
-              [
-                0,
-                -4
-              ],
-              [
-                0.2,
-                -3.24
-              ],
-              [
-                0.4,
-                -2.56
-              ],
-              [
-                0.6,
-                -1.96
-              ],
-              [
-                0.8,
-                -1.44
-              ],
-              [
-                1,
-                -1
-              ],
-              [
-                1.2,
-                -0.64
-              ],
-              [
-                1.4,
-                -0.36
-              ],
-              [
-                1.6,
-                -0.16
-              ],
-              [
-                1.8,
-                -0.04
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                2.2,
-                -0.04
-              ],
-              [
-                2.4,
-                -0.16
-              ],
-              [
-                2.6,
-                -0.36
-              ],
-              [
-                2.8,
-                -0.64
-              ],
-              [
-                3,
-                -1
-              ],
-              [
-                3.2,
-                -1.44
-              ],
-              [
-                3.4,
-                -1.96
-              ],
-              [
-                3.6,
-                -2.56
-              ],
-              [
-                3.8,
-                -3.24
-              ],
-              [
-                4,
-                -4
-              ],
-              [
-                4.2,
-                -4.84
-              ],
-              [
-                4.4,
-                -5.76
-              ],
-              [
-                4.6,
-                -6.76
-              ],
-              [
-                4.8,
-                -7.84
-              ],
-              [
-                5,
-                -9
-              ]
-            ],
-            "curve": true,
-            "color": "accent"
-          }
-        ],
-        "regions": [
-          {
-            "kind": "between",
-            "lines": [
-              "f",
-              "g"
-            ],
-            "from": -1,
-            "to": 3,
-            "label": "R"
-          }
-        ],
-        "alt": "Line f through (−1, −9) and (3, −1); parabola g opening down with vertex (2, 0), through the same two points. Between x = −1 and x = 3 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −3 to 5. Vertical axis: y, −18 to 2. Grid lines every 1 and 2."
-      }
-    },
-    "answer_verification": "The integral from −1 to 3 of (g(x) − f(x)) dx"
   }
 ]

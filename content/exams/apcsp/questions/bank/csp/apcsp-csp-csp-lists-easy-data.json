@@ -16,17 +16,17 @@
       {
         "id": "A",
         "text": "NOT(item > 4)",
-        "rationale": "NOT turns the condition round."
+        "rationale": "NOT turns the condition around: that counts 4 and the numbers below it."
       },
       {
         "id": "B",
         "text": "item = 4",
-        "rationale": "That counts only one value."
+        "rationale": "That counts only the number 4."
       },
       {
         "id": "C",
         "text": "item < 4",
-        "rationale": "That counts the numbers on the other side."
+        "rationale": "That counts the numbers below 4."
       },
       {
         "id": "D",
@@ -72,7 +72,7 @@
       {
         "id": "B",
         "text": "item > 9",
-        "rationale": "That counts the numbers on the other side."
+        "rationale": "That counts the numbers above 9."
       },
       {
         "id": "C",
@@ -82,7 +82,7 @@
       {
         "id": "D",
         "text": "NOT(item < 9)",
-        "rationale": "NOT turns the condition round."
+        "rationale": "NOT turns the condition around: that counts 9 and the numbers above it."
       }
     ],
     "correct_choice": "C",
@@ -118,7 +118,7 @@
       {
         "id": "A",
         "text": "item = 9",
-        "rationale": "That counts only one value."
+        "rationale": "That counts only the number 9."
       },
       {
         "id": "B",
@@ -133,7 +133,7 @@
       {
         "id": "D",
         "text": "item < 9",
-        "rationale": "That counts the numbers on the other side."
+        "rationale": "That counts the numbers below 9."
       }
     ],
     "correct_choice": "B",
@@ -220,7 +220,7 @@
       {
         "id": "A",
         "text": "item < 5",
-        "rationale": "That counts the numbers on the other side."
+        "rationale": "That counts the numbers below 5."
       },
       {
         "id": "B",
@@ -230,7 +230,7 @@
       {
         "id": "C",
         "text": "NOT(item > 5)",
-        "rationale": "NOT turns the condition round."
+        "rationale": "NOT turns the condition around: that counts 5 and the numbers below it."
       },
       {
         "id": "D",
@@ -253,5 +253,209 @@
       "text": "count ← 0\nFOR EACH item IN scores\n{\n   IF(<MISSING CONDITION>)\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
     },
     "answer_verification": "item > 5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-easy-d0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[10, 12, 7, 2]",
+        "rationale": "The loop still runs when i is 4."
+      },
+      {
+        "id": "B",
+        "text": "[6, 12, 7, 6]",
+        "rationale": "i starts at 1, the first element."
+      },
+      {
+        "id": "C",
+        "text": "[10, 12, 7, 6]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[10, 8, 3, 2]",
+        "rationale": "The loop goes on until i is greater than 4."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "i takes the values 1, 2, 3 and 4, so 4 is added to every element.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "marks ← [6, 8, 3, 2]\ni ← 1\nREPEAT UNTIL(i > 4)\n{\n   marks[i] ← marks[i] + 4\n   i ← i + 1\n}\nDISPLAY(marks)"
+    },
+    "answer_verification": "[10, 12, 7, 6]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-easy-d0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[11, 12, 7, 2]",
+        "rationale": "The loop still runs when i is 4."
+      },
+      {
+        "id": "B",
+        "text": "[11, 9, 4, 2]",
+        "rationale": "The loop goes on until i is greater than 4."
+      },
+      {
+        "id": "C",
+        "text": "[11, 12, 7, 5]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[8, 12, 7, 5]",
+        "rationale": "i starts at 1, the first element."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "i takes the values 1, 2, 3 and 4, so 3 is added to every element.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [8, 9, 4, 2]\ni ← 1\nREPEAT UNTIL(i > 4)\n{\n   nums[i] ← nums[i] + 3\n   i ← i + 1\n}\nDISPLAY(nums)"
+    },
+    "answer_verification": "[11, 12, 7, 5]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-easy-d0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[2, 9, 7, 11]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "[7, 9, 12, 11]",
+        "rationale": "i takes the values 2 and 4, so only two elements change."
+      },
+      {
+        "id": "C",
+        "text": "[2, 9, 7, 6]",
+        "rationale": "The loop goes on until i is greater than 4."
+      },
+      {
+        "id": "D",
+        "text": "[2, 4, 7, 6]",
+        "rationale": "Each pass stores a new value in the list."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "i takes the values 2 and 4, so 5 is added to the second and the fourth element only.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [2, 4, 7, 6]\ni ← 2\nREPEAT UNTIL(i > 4)\n{\n   nums[i] ← nums[i] + 5\n   i ← i + 2\n}\nDISPLAY(nums)"
+    },
+    "answer_verification": "[2, 9, 7, 11]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-easy-d0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[7, 6, 3, 5]",
+        "rationale": "The loop goes on until i is greater than 4."
+      },
+      {
+        "id": "B",
+        "text": "[7, 6, 3, 7]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "[9, 6, 5, 7]",
+        "rationale": "i takes the values 2 and 4, so only two elements change."
+      },
+      {
+        "id": "D",
+        "text": "[7, 4, 3, 5]",
+        "rationale": "Each pass stores a new value in the list."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "i takes the values 2 and 4, so 2 is added to the second and the fourth element only.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "points ← [7, 4, 3, 5]\ni ← 2\nREPEAT UNTIL(i > 4)\n{\n   points[i] ← points[i] + 2\n   i ← i + 2\n}\nDISPLAY(points)"
+    },
+    "answer_verification": "[7, 6, 3, 7]"
   }
 ]

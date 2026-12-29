@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the combined number of millimeters of rain for Feb and Mar?",
+    "prompt": "According to the table, which is the greatest number of points recorded for a single team?",
     "choices": [
       {
         "id": "A",
-        "text": "109",
-        "rationale": "Add only the two requested rows."
+        "text": "32",
+        "rationale": "This is the second-largest value."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Add the two values; don't subtract."
+        "text": "28",
+        "rationale": "This is the average, not the maximum."
       },
       {
         "id": "C",
-        "text": "173",
-        "rationale": "Only two of the months are asked about."
+        "text": "12",
+        "rationale": "This is the least value."
       },
       {
         "id": "D",
-        "text": "73",
+        "text": "36",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "36 + 37 = 73.",
+    "explanation": "The largest value in the table is 36 (Otters).",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -45,32 +45,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Points scored",
         "headers": [
-          "Month",
-          "Rainfall (mm)"
+          "Team",
+          "Points scored"
         ],
         "rows": [
           [
-            "Jan",
-            "43"
+            "Hawks",
+            "32"
           ],
           [
-            "Feb",
+            "Bears",
+            "12"
+          ],
+          [
+            "Otters",
             "36"
           ],
           [
-            "Mar",
-            "37"
-          ],
-          [
-            "Apr",
-            "57"
+            "Lynx",
+            "32"
           ]
         ]
       }
     },
-    "answer_verification": "val=73"
+    "answer_verification": "val=36"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q02",
@@ -84,31 +84,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows bikes for 4 stores, but the value for North is missing. If the total for all 4 is 143, what is the missing value?",
+    "prompt": "The table shows the number of points for 4 teams, but the value for Bears is missing. If the total for all 4 is 136, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "35",
+        "text": "34",
         "rationale": "That is the mean, not necessarily the missing value."
       },
       {
+        "id": "B",
+        "text": "50",
+        "rationale": "This leaves one of the known rows out of the subtraction."
+      },
+      {
         "id": "C",
-        "text": "132",
-        "rationale": "That is the sum of the other rows, not the missing one."
+        "text": "33",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "48",
-        "rationale": "Subtract every known row from the total."
+        "text": "103",
+        "rationale": "That is the sum of the other rows, not the missing one."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "143 − (42 + 37 + 53) = 11.",
+    "correct_choice": "C",
+    "explanation": "136 − (54 + 32 + 17) = 33.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -118,32 +118,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Points scored",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Team",
+          "Points scored"
         ],
         "rows": [
           [
-            "North",
+            "Hawks",
+            "54"
+          ],
+          [
+            "Bears",
             "?"
           ],
           [
-            "South",
-            "42"
+            "Otters",
+            "32"
           ],
           [
-            "East",
-            "37"
-          ],
-          [
-            "West",
-            "53"
+            "Lynx",
+            "17"
           ]
         ]
       }
     },
-    "answer_verification": "missing=11"
+    "answer_verification": "missing=33"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q03",
@@ -157,26 +157,26 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more cars were repaired in February than in March?",
+    "prompt": "Based on the table, how many more cars were repaired in March than in April?",
     "answer": {
       "type": "numeric",
-      "value": 12,
+      "value": 6,
       "accepted": [
-        "12"
+        "6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 58,
-          "note": "This is the number for February alone. Subtract the number for March."
+          "value": 21,
+          "note": "This is the number for March alone. Subtract the number for April."
         },
         {
-          "value": 104,
+          "value": 36,
           "note": "This is the sum. The question asks for the difference."
         }
       ]
     },
-    "explanation": "The table shows 58 for February and 46 for March. The difference is 58 − 46 = 12.",
+    "explanation": "The table shows 21 for March and 15 for April. The difference is 21 − 15 = 6.",
     "estimated_time_seconds": 65,
     "tags": [
       "data",
@@ -195,28 +195,28 @@
         "rows": [
           [
             "January",
-            "25"
+            "52"
           ],
           [
             "February",
-            "58"
+            "55"
           ],
           [
             "March",
-            "46"
+            "21"
           ],
           [
             "April",
-            "16"
+            "15"
           ],
           [
             "May",
-            "24"
+            "30"
           ]
         ]
       }
     },
-    "answer_verification": "answer=12"
+    "answer_verification": "answer=6"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q04",
@@ -230,31 +230,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of bikes for 4 stores in 2023 and 2024 (a total of 255 in 2023 and 242 in 2024). Which store had the greatest increase in bikes from 2023 to 2024?",
+    "prompt": "The table shows the number of tickets for 4 days in 2023 and 2024 (a total of 210 in 2023 and 219 in 2024). Which day had the greatest increase in tickets from 2023 to 2024?",
     "choices": [
       {
         "id": "A",
-        "text": "South",
-        "rationale": "South changed by 13, which is not the greatest increase."
+        "text": "Tue",
+        "rationale": "Tue changed by 13, which is not the greatest increase."
       },
       {
         "id": "B",
-        "text": "West",
-        "rationale": "West changed by −20, which is not the greatest increase."
+        "text": "Thu",
+        "rationale": "Thu changed by −6, which is not the greatest increase."
       },
       {
         "id": "C",
-        "text": "North",
-        "rationale": "Correct."
+        "text": "Wed",
+        "rationale": "Wed changed by −19, which is not the greatest increase."
       },
       {
         "id": "D",
-        "text": "East",
-        "rationale": "East changed by −21, which is not the greatest increase."
+        "text": "Mon",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Compute 2024 − 2023 for each row; North increased by 15, the most.",
+    "correct_choice": "D",
+    "explanation": "Compute 2024 − 2023 for each row; Mon increased by 21, the most.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -265,37 +265,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store, 2023 and 2024",
+        "caption": "Daily ticket sales, 2023 and 2024",
         "headers": [
-          "Store",
+          "Day",
           "2023",
           "2024"
         ],
         "rows": [
           [
-            "North",
-            "46",
-            "61"
-          ],
-          [
-            "South",
-            "72",
-            "85"
-          ],
-          [
-            "East",
+            "Mon",
             "67",
-            "46"
+            "88"
           ],
           [
-            "West",
-            "70",
-            "50"
+            "Tue",
+            "52",
+            "65"
+          ],
+          [
+            "Wed",
+            "33",
+            "14"
+          ],
+          [
+            "Thu",
+            "58",
+            "52"
           ]
         ]
       }
     },
-    "answer_verification": "North"
+    "answer_verification": "Mon"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q05",
@@ -309,31 +309,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "graphs",
-    "prompt": "The table shows a constant rate. What is the rate, in dollars per item?",
+    "prompt": "The table shows a constant rate. What is the rate, in miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "1/8",
+        "text": "1/3",
         "rationale": "Divide the second column by the first, not the reverse."
       },
       {
         "id": "B",
-        "text": "8",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16",
+        "text": "24",
         "rationale": "That is a value from the table, not the rate."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Arithmetic slip."
+        "text": "6",
+        "rationale": "That is a value from the table, not the rate."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Divide any row: 16 ÷ 2 = 8 dollars per item.",
+    "explanation": "Divide any row: 6 ÷ 2 = 3 miles per hour.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -346,30 +346,30 @@
       "table": {
         "caption": "Recorded values",
         "headers": [
-          "Number of items",
-          "Cost (dollars)"
+          "Time (hours)",
+          "Distance (miles)"
         ],
         "rows": [
           [
             "2",
-            "16"
-          ],
-          [
-            "3",
-            "24"
+            "6"
           ],
           [
             "4",
-            "32"
+            "12"
           ],
           [
-            "9",
-            "72"
+            "6",
+            "18"
+          ],
+          [
+            "8",
+            "24"
           ]
         ]
       }
     },
-    "answer_verification": "r=8,val=8"
+    "answer_verification": "r=3,val=3"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q06",
@@ -383,31 +383,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain recorded for 4 months, 192 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of tickets recorded for 4 days, 224 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "The total number of millimeters of rain for all 4 months is 198.",
-        "rationale": "The values sum to 192."
-      },
-      {
-        "id": "B",
-        "text": "Mar recorded the greatest number of millimeters of rain of any month.",
-        "rationale": "Apr has 61, more than Mar."
-      },
-      {
-        "id": "C",
-        "text": "Apr recorded more millimeters of rain than any other month.",
+        "text": "Mon recorded more tickets than any other day.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Tue recorded more tickets than any other day.",
+        "rationale": "Tue has the least value, 31."
+      },
+      {
+        "id": "C",
+        "text": "The total number of tickets for all 4 days is 241.",
+        "rationale": "The values sum to 224."
+      },
+      {
         "id": "D",
-        "text": "Feb recorded more millimeters of rain than any other month.",
-        "rationale": "Feb has the least value, 35."
+        "text": "Thu recorded the greatest number of tickets of any day.",
+        "rationale": "Mon has 73, more than Thu."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Apr has the largest value in the table (61).",
+    "correct_choice": "A",
+    "explanation": "Mon has the largest value in the table (73).",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -418,27 +418,27 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Month",
-          "Rainfall (mm)"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "Jan",
-            "46"
+            "Mon",
+            "73"
           ],
           [
-            "Feb",
-            "35"
+            "Tue",
+            "31"
           ],
           [
-            "Mar",
-            "50"
+            "Wed",
+            "58"
           ],
           [
-            "Apr",
-            "61"
+            "Thu",
+            "62"
           ]
         ]
       }
@@ -457,31 +457,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 48 members by age. How many members have a age of at least 140?",
+    "prompt": "The table groups 39 members by age. How many members are at least 20 years old?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "That counts the intervals below the cutoff."
+        "text": "3",
+        "rationale": "That is the number of members in the intervals below 20."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "The interval 130–139 is below the cutoff."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "36",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "7",
+        "rationale": "That is only the interval 20–29. Include the higher ones too."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "39",
+        "rationale": "The interval 10–19 is below the cutoff."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Add the frequencies of the intervals from 140–149 upward: 8 = 8.",
+    "correct_choice": "B",
+    "explanation": "Add the frequencies of the intervals from 20–29 upward: 7 + 14 + 10 + 5 = 36.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -494,34 +494,34 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Age",
+          "Age (years)",
           "Number of members"
         ],
         "rows": [
           [
-            "100–109",
-            "4"
+            "10–19",
+            "3"
           ],
           [
-            "110–119",
-            "10"
+            "20–29",
+            "7"
           ],
           [
-            "120–129",
+            "30–39",
             "14"
           ],
           [
-            "130–139",
-            "12"
+            "40–49",
+            "10"
           ],
           [
-            "140–149",
-            "8"
+            "50–59",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "val=8"
+    "answer_verification": "val=36"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q08",
@@ -535,26 +535,26 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "graphs",
-    "prompt": "Based on the bar graph, how many more cars were repaired in May than in April?",
+    "prompt": "Based on the bar graph, how many more visitors came in July than in April?",
     "answer": {
       "type": "numeric",
-      "value": 60,
+      "value": 20,
       "accepted": [
-        "60"
+        "20"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 200,
-          "note": "This is the number for May alone. Subtract the number for April."
+          "value": 100,
+          "note": "This is the number for July alone. Subtract the number for April."
         },
         {
-          "value": 340,
+          "value": 180,
           "note": "This is the sum. The question asks for the difference."
         }
       ]
     },
-    "explanation": "The bar graph shows 200 for May and 140 for April. The difference is 200 − 140 = 60.",
+    "explanation": "The bar graph shows 100 for July and 80 for April. The difference is 100 − 80 = 20.",
     "estimated_time_seconds": 65,
     "tags": [
       "data",
@@ -566,49 +566,49 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Cars repaired",
+        "caption": "Visitors to a museum",
         "x_label": "Month",
-        "y_label": "Cars",
+        "y_label": "Visitors",
         "y_min": 0,
-        "y_max": 200,
+        "y_max": 100,
         "y_ticks": [
           0,
+          10,
           20,
+          30,
           40,
+          50,
           60,
+          70,
           80,
-          100,
-          120,
-          140,
-          160,
-          180,
-          200
+          90,
+          100
         ],
         "bars": {
           "categories": [
-            "Jan",
-            "Feb",
-            "Mar",
             "Apr",
-            "May"
+            "May",
+            "Jun",
+            "Jul",
+            "Aug"
           ],
           "series": [
             {
               "label": "",
               "values": [
-                100,
                 80,
-                40,
-                140,
-                200
+                70,
+                30,
+                100,
+                60
               ]
             }
           ]
         },
-        "alt": "Jan: 100; Feb: 80; Mar: 40; Apr: 140; May: 200. These are the bars of a bar chart. Vertical axis: Cars, 0 to 200. Horizontal axis: Month."
+        "alt": "Apr: 80; May: 70; Jun: 30; Jul: 100; Aug: 60. These are the bars of a bar chart. Vertical axis: Visitors, 0 to 100. Horizontal axis: Month."
       }
     },
-    "answer_verification": "answer=60"
+    "answer_verification": "answer=20"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q09",
@@ -622,31 +622,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of bikes that each of 4 stores sold, in two parts. The values add up to 316. What is the total of the two parts for South?",
+    "prompt": "The table shows the number of books borrowed from a library in each of 4 months, in two parts. The values add up to 379. What is the total of the two parts for Apr?",
     "choices": [
       {
         "id": "A",
-        "text": "33",
-        "rationale": "That is only the “In store” value."
+        "text": "26",
+        "rationale": "That is only the “Nonfiction” value."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "That is only the “Online” value."
+        "text": "66",
+        "rationale": "That is only the “Fiction” value."
       },
       {
         "id": "C",
-        "text": "58",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "Add the two columns; don't subtract."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Add the two columns; don't subtract."
+        "text": "92",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "25 + 33 = 58.",
+    "correct_choice": "D",
+    "explanation": "66 + 26 = 92.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -657,37 +657,37 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Books borrowed by month",
         "headers": [
-          "Store",
-          "Online",
-          "In store"
+          "Month",
+          "Fiction",
+          "Nonfiction"
         ],
         "rows": [
           [
-            "North",
-            "55",
-            "33"
+            "Jan",
+            "68",
+            "58"
           ],
           [
-            "South",
-            "25",
-            "33"
+            "Feb",
+            "19",
+            "40"
           ],
           [
-            "East",
-            "36",
-            "74"
+            "Mar",
+            "70",
+            "32"
           ],
           [
-            "West",
-            "11",
-            "49"
+            "Apr",
+            "66",
+            "26"
           ]
         ]
       }
     },
-    "answer_verification": "val=58"
+    "answer_verification": "val=92"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q10",
@@ -699,68 +699,110 @@
     "lesson_id": "sat-math-data-analysis-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the total number of centimeters for all 4 plants combined?",
+    "question_type": "multiple_choice",
+    "subskill": "graphs",
+    "prompt": "Felix takes a bus to the library. The graph shows the distance from home, in miles, x minutes after the start. During which part of the trip did Felix stand still?",
     "choices": [
       {
         "id": "A",
-        "text": "107",
-        "rationale": "This omits the smallest value."
+        "text": "from 0 to 30 minutes",
+        "rationale": "The distance grows from 0 to 3 miles there."
       },
       {
         "id": "B",
-        "text": "127",
-        "rationale": "Correct."
+        "text": "from 80 to 100 minutes",
+        "rationale": "The distance grows from 8 to 11 miles there."
       },
       {
         "id": "C",
-        "text": "45",
-        "rationale": "This is only the largest single value."
+        "text": "from 30 to 60 minutes",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "That is the mean, not the total."
+        "text": "from 60 to 80 minutes",
+        "rationale": "The distance grows from 3 to 8 miles there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Add the values: 45 + 23 + 20 + 39 = 127.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "C",
+    "explanation": "While Felix stands still, the distance does not change and the graph is level. That is from 30 to 60 minutes, at 3 miles.",
+    "estimated_time_seconds": 65,
     "tags": [
       "data",
-      "table",
-      "family:da_read"
+      "graph",
+      "rate",
+      "family:sg_journey"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (minutes)",
+        "y_label": "Distance (miles)",
+        "x_min": 0,
+        "x_max": 110,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110
         ],
-        "rows": [
-          [
-            "A",
-            "45"
-          ],
-          [
-            "B",
-            "23"
-          ],
-          [
-            "C",
-            "20"
-          ],
-          [
-            "D",
-            "39"
-          ]
-        ]
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                30,
+                3
+              ],
+              [
+                60,
+                3
+              ],
+              [
+                80,
+                8
+              ],
+              [
+                100,
+                11
+              ]
+            ],
+            "markers": true
+          }
+        ],
+        "alt": "Straight lines join the points (0, 0), (30, 3), (60, 3), (80, 8), (100, 11). Horizontal axis: Time (minutes), 0 to 110. Vertical axis: Distance (miles), 0 to 12."
       }
     },
-    "answer_verification": "val=127"
+    "answer_verification": "from 30 to 60 minutes"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q11",
@@ -774,34 +816,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows centimeters for 4 plants, but the value for A is missing. If the total for all 4 is 175, what is the missing value?",
+    "prompt": "The table shows the number of bikes for 4 stores, but the value for North is missing. If the total for all 4 is 139, what is the missing value?",
     "answer": {
       "type": "numeric",
-      "value": 23,
+      "value": 10,
       "accepted": [
-        "23"
+        "10"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 43,
+          "value": 46,
+          "note": "This leaves one of the known rows out of the subtraction."
+        },
+        {
+          "value": 34,
           "note": "That is the mean, not necessarily the missing value."
         },
         {
-          "value": 71,
-          "note": "Subtract every known row from the total."
-        },
-        {
-          "value": 152,
-          "note": "That is the sum of the other rows, not the missing one."
-        },
-        {
-          "value": 175,
+          "value": 139,
           "note": "That is the total, not the missing value."
+        },
+        {
+          "value": 129,
+          "note": "That is the sum of the other rows, not the missing one."
         }
       ]
     },
-    "explanation": "175 − (48 + 56 + 48) = 23.",
+    "explanation": "139 − (56 + 37 + 36) = 10.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -812,32 +854,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Plant heights",
+        "caption": "Bike sales by store",
         "headers": [
-          "Plant",
-          "Height (cm)"
+          "Store",
+          "Bikes sold"
         ],
         "rows": [
           [
-            "A",
+            "North",
             "?"
           ],
           [
-            "B",
-            "48"
-          ],
-          [
-            "C",
+            "South",
             "56"
           ],
           [
-            "D",
-            "48"
+            "East",
+            "37"
+          ],
+          [
+            "West",
+            "36"
           ]
         ]
       }
     },
-    "answer_verification": "missing=23"
+    "answer_verification": "missing=10"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q12",
@@ -851,66 +893,66 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows centimeters for 4 plants, but the value for B is missing. If the total for all 4 is 151, what is the missing value?",
+    "prompt": "Based on the table, how many more tickets are recorded for the day with the most than for the day with the fewest?",
     "choices": [
       {
         "id": "A",
         "text": "37",
-        "rationale": "That is the mean, not necessarily the missing value."
+        "rationale": "This is only the greatest value."
       },
       {
         "id": "B",
-        "text": "57",
-        "rationale": "Subtract every known row from the total."
+        "text": "53",
+        "rationale": "Subtract; don't add."
       },
       {
         "id": "C",
-        "text": "46",
+        "text": "21",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "105",
-        "rationale": "That is the sum of the other rows, not the missing one."
+        "text": "16",
+        "rationale": "This is only the least value."
       }
     ],
     "correct_choice": "C",
-    "explanation": "151 − (11 + 38 + 56) = 46.",
-    "estimated_time_seconds": 75,
+    "explanation": "Greatest 37 − least 16 = 21.",
+    "estimated_time_seconds": 70,
     "tags": [
       "data",
       "table",
-      "family:da_mean_from_table"
+      "family:da_read"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Plant heights",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Plant",
-          "Height (cm)"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "A",
-            "11"
+            "Mon",
+            "16"
           ],
           [
-            "B",
-            "?"
+            "Tue",
+            "27"
           ],
           [
-            "C",
-            "38"
+            "Wed",
+            "31"
           ],
           [
-            "D",
-            "56"
+            "Thu",
+            "37"
           ]
         ]
       }
     },
-    "answer_verification": "missing=46"
+    "answer_verification": "val=21"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q13",
@@ -924,31 +966,104 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of tickets for 4 days in 2022 and 2023 (a total of 200 in 2022 and 216 in 2023). Which day had the greatest increase in tickets from 2022 to 2023?",
+    "prompt": "The table shows the number of points for 4 teams, but the value for Lynx is missing. If the total for all 4 is 95, what is the missing value?",
     "choices": [
       {
         "id": "A",
-        "text": "Tue",
-        "rationale": "Tue changed by −14, which is not the greatest increase."
-      },
-      {
-        "id": "B",
-        "text": "Wed",
+        "text": "25",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "95",
+        "rationale": "That is the total, not the missing value."
+      },
+      {
         "id": "C",
-        "text": "Thu",
-        "rationale": "Thu changed by 2, which is not the greatest increase."
+        "text": "40",
+        "rationale": "This leaves one of the known rows out of the subtraction."
       },
       {
         "id": "D",
-        "text": "Mon",
-        "rationale": "Mon changed by 5, which is not the greatest increase."
+        "text": "70",
+        "rationale": "That is the sum of the other rows, not the missing one."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Compute 2023 − 2022 for each row; Wed increased by 23, the most.",
+    "correct_choice": "A",
+    "explanation": "95 − (36 + 19 + 15) = 25.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "36"
+          ],
+          [
+            "Bears",
+            "19"
+          ],
+          [
+            "Otters",
+            "15"
+          ],
+          [
+            "Lynx",
+            "?"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "missing=25"
+  },
+  {
+    "question_id": "sat-math-data-analysis-easy-q14",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of cans for 4 clubs in 2023 and 2024 (a total of 200 in 2023 and 201 in 2024). Which club had the greatest increase in cans from 2023 to 2024?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Choir",
+        "rationale": "Choir changed by −19, which is not the greatest increase."
+      },
+      {
+        "id": "B",
+        "text": "Drama",
+        "rationale": "Drama changed by 18, which is not the greatest increase."
+      },
+      {
+        "id": "C",
+        "text": "Robotics",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Chess",
+        "rationale": "Chess changed by −20, which is not the greatest increase."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Compute 2024 − 2023 for each row; Robotics increased by 22, the most.",
     "estimated_time_seconds": 80,
     "tags": [
       "data",
@@ -959,40 +1074,40 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales, 2022 and 2023",
+        "caption": "Cans collected by club, 2023 and 2024",
         "headers": [
-          "Day",
-          "2022",
-          "2023"
+          "Club",
+          "2023",
+          "2024"
         ],
         "rows": [
           [
-            "Mon",
-            "32",
-            "37"
+            "Chess",
+            "62",
+            "42"
           ],
           [
-            "Tue",
-            "71",
-            "57"
+            "Drama",
+            "58",
+            "76"
           ],
           [
-            "Wed",
-            "40",
-            "63"
+            "Robotics",
+            "31",
+            "53"
           ],
           [
-            "Thu",
-            "57",
-            "59"
+            "Choir",
+            "49",
+            "30"
           ]
         ]
       }
     },
-    "answer_verification": "Wed"
+    "answer_verification": "Robotics"
   },
   {
-    "question_id": "sat-math-data-analysis-easy-q14",
+    "question_id": "sat-math-data-analysis-easy-q15",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1007,27 +1122,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "1/9",
-        "rationale": "Divide the second column by the first, not the reverse."
+        "text": "84",
+        "rationale": "Divide by the change in the first column too."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18",
+        "text": "108",
         "rationale": "That is a value from the table, not the rate."
       },
       {
+        "id": "C",
+        "text": "12",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "10",
-        "rationale": "Arithmetic slip."
+        "text": "24",
+        "rationale": "That is a value from the table, not the rate."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Divide any row: 18 ÷ 2 = 9 dollars per item.",
+    "correct_choice": "C",
+    "explanation": "Divide any row: 24 ÷ 2 = 12 dollars per item.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -1046,98 +1161,24 @@
         "rows": [
           [
             "2",
-            "18"
-          ],
-          [
-            "3",
-            "27"
-          ],
-          [
-            "7",
-            "63"
-          ],
-          [
-            "9",
-            "81"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "r=9,val=9"
-  },
-  {
-    "question_id": "sat-math-data-analysis-easy-q15",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points recorded for 4 teams, 186 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Bears recorded more points than any other team.",
-        "rationale": "Bears has the least value, 24."
-      },
-      {
-        "id": "B",
-        "text": "The total number of points for all 4 teams is 198.",
-        "rationale": "The values sum to 186."
-      },
-      {
-        "id": "C",
-        "text": "Otters recorded the greatest number of points of any team.",
-        "rationale": "Lynx has 81, more than Otters."
-      },
-      {
-        "id": "D",
-        "text": "Lynx recorded more points than any other team.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Lynx has the largest value in the table (81).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "Points scored"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "28"
-          ],
-          [
-            "Bears",
             "24"
           ],
           [
-            "Otters",
-            "53"
+            "4",
+            "48"
           ],
           [
-            "Lynx",
-            "81"
+            "8",
+            "96"
+          ],
+          [
+            "9",
+            "108"
           ]
         ]
       }
     },
-    "answer_verification": "statement"
+    "answer_verification": "r=12,val=12"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q16",
@@ -1151,26 +1192,26 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more bicycles were rented on Monday than on Friday?",
+    "prompt": "Based on the table, how many more cars were repaired in January than in March?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 22,
       "accepted": [
-        "10"
+        "22"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 73,
-          "note": "This is the number for Monday alone. Subtract the number for Friday."
+          "value": 40,
+          "note": "This is the number for January alone. Subtract the number for March."
         },
         {
-          "value": 136,
+          "value": 58,
           "note": "This is the sum. The question asks for the difference."
         }
       ]
     },
-    "explanation": "The table shows 73 for Monday and 63 for Friday. The difference is 73 − 63 = 10.",
+    "explanation": "The table shows 40 for January and 18 for March. The difference is 40 − 18 = 22.",
     "estimated_time_seconds": 65,
     "tags": [
       "data",
@@ -1181,36 +1222,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bicycles rented",
+        "caption": "Cars repaired",
         "headers": [
-          "Day",
-          "Bicycles rented"
+          "Month",
+          "Cars repaired"
         ],
         "rows": [
           [
-            "Monday",
-            "73"
+            "January",
+            "40"
           ],
           [
-            "Tuesday",
-            "61"
+            "February",
+            "21"
           ],
           [
-            "Wednesday",
-            "35"
+            "March",
+            "18"
           ],
           [
-            "Thursday",
-            "51"
+            "April",
+            "30"
           ],
           [
-            "Friday",
-            "63"
+            "May",
+            "52"
           ]
         ]
       }
     },
-    "answer_verification": "answer=10"
+    "answer_verification": "answer=22"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q17",
@@ -1224,71 +1265,67 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 35 members by age. How many members have a age of at least 30?",
+    "prompt": "The table shows the number of borrowed books recorded for 4 months, 231 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "That excludes only one interval."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "C",
-        "text": "31",
+        "text": "Jan recorded more borrowed books than any other month.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Mar recorded more borrowed books than any other month.",
+        "rationale": "Mar has the least value, 17."
+      },
+      {
+        "id": "C",
+        "text": "Feb recorded the greatest number of borrowed books of any month.",
+        "rationale": "Jan has 86, more than Feb."
+      },
+      {
         "id": "D",
-        "text": "8",
-        "rationale": "Include all higher intervals too."
+        "text": "The total number of borrowed books for all 4 months is 236.",
+        "rationale": "The values sum to 231."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Add the frequencies of the intervals from 30–49 upward: 8 + 10 + 10 + 3 = 31.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Jan has the largest value in the table (86).",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "histogram",
-      "family:da_interval_table"
+      "statement",
+      "family:da_statement"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Frequency table",
+        "caption": "Books borrowed by month",
         "headers": [
-          "Age",
-          "Number of members"
+          "Month",
+          "Books borrowed"
         ],
         "rows": [
           [
-            "10–29",
-            "4"
+            "Jan",
+            "86"
           ],
           [
-            "30–49",
-            "8"
+            "Feb",
+            "73"
           ],
           [
-            "50–69",
-            "10"
+            "Mar",
+            "17"
           ],
           [
-            "70–89",
-            "10"
-          ],
-          [
-            "90–109",
-            "3"
+            "Apr",
+            "55"
           ]
         ]
       }
     },
-    "answer_verification": "val=31"
+    "answer_verification": "statement"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q18",
@@ -1302,72 +1339,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of points that each of 4 teams scored, in two parts. The values add up to 451. What is the total of the two parts for Lynx?",
+    "prompt": "The table groups 58 students by score. How many students have a score of at least 90?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "That is only the “First half” value."
+        "text": "23",
+        "rationale": "The interval 80–89 is below the cutoff."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Add the two columns; don't subtract."
-      },
-      {
-        "id": "C",
-        "text": "95",
+        "text": "11",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "47",
+        "rationale": "That is the number of students in the intervals below 90."
+      },
+      {
         "id": "D",
-        "text": "60",
-        "rationale": "That is only the “Second half” value."
+        "text": "58",
+        "rationale": "That is the number of all students."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "35 + 60 = 95.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "Add the frequencies of the intervals from 90–99 upward: 11 = 11.",
+    "estimated_time_seconds": 80,
     "tags": [
       "data",
       "table",
-      "two-series",
-      "family:da_two_series"
+      "histogram",
+      "family:da_interval_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Frequency table",
         "headers": [
-          "Team",
-          "First half",
-          "Second half"
+          "Score",
+          "Number of students"
         ],
         "rows": [
           [
-            "Hawks",
-            "62",
-            "40"
+            "50–59",
+            "9"
           ],
           [
-            "Bears",
-            "52",
-            "73"
+            "60–69",
+            "13"
           ],
           [
-            "Otters",
-            "53",
-            "76"
+            "70–79",
+            "13"
           ],
           [
-            "Lynx",
-            "35",
-            "60"
+            "80–89",
+            "12"
+          ],
+          [
+            "90–99",
+            "11"
           ]
         ]
       }
     },
-    "answer_verification": "val=95"
+    "answer_verification": "val=11"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q19",
@@ -1381,26 +1417,26 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "graphs",
-    "prompt": "Based on the bar graph, how many more visitors came in June than in April?",
+    "prompt": "Based on the bar graph, how many more bicycles were rented on Monday than on Thursday?",
     "answer": {
       "type": "numeric",
-      "value": 40,
+      "value": 5,
       "accepted": [
-        "40"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 180,
-          "note": "This is the number for June alone. Subtract the number for April."
+          "value": 50,
+          "note": "This is the number for Monday alone. Subtract the number for Thursday."
         },
         {
-          "value": 320,
+          "value": 95,
           "note": "This is the sum. The question asks for the difference."
         }
       ]
     },
-    "explanation": "The bar graph shows 180 for June and 140 for April. The difference is 180 − 140 = 40.",
+    "explanation": "The bar graph shows 50 for Monday and 45 for Thursday. The difference is 50 − 45 = 5.",
     "estimated_time_seconds": 65,
     "tags": [
       "data",
@@ -1412,49 +1448,49 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Visitors to a museum",
-        "x_label": "Month",
-        "y_label": "Visitors",
+        "caption": "Bicycles rented",
+        "x_label": "Day",
+        "y_label": "Bicycles",
         "y_min": 0,
-        "y_max": 200,
+        "y_max": 50,
         "y_ticks": [
           0,
+          5,
+          10,
+          15,
           20,
+          25,
+          30,
+          35,
           40,
-          60,
-          80,
-          100,
-          120,
-          140,
-          160,
-          180,
-          200
+          45,
+          50
         ],
         "bars": {
           "categories": [
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug"
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
           ],
           "series": [
             {
               "label": "",
               "values": [
-                140,
-                20,
-                180,
+                50,
+                10,
                 40,
-                100
+                45,
+                35
               ]
             }
           ]
         },
-        "alt": "Apr: 140; May: 20; Jun: 180; Jul: 40; Aug: 100. These are the bars of a bar chart. Vertical axis: Visitors, 0 to 200. Horizontal axis: Month."
+        "alt": "Mon: 50; Tue: 10; Wed: 40; Thu: 45; Fri: 35. These are the bars of a bar chart. Vertical axis: Bicycles, 0 to 50. Horizontal axis: Day."
       }
     },
-    "answer_verification": "answer=40"
+    "answer_verification": "answer=5"
   },
   {
     "question_id": "sat-math-data-analysis-easy-q20",
@@ -1468,36 +1504,37 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more bikes does the greatest store have than the least?",
+    "prompt": "The table shows the number of bikes that each of 4 stores sold, in two parts. The values add up to 442. What is the total of the two parts for East?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
+        "text": "87",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "52",
-        "rationale": "This is only the greatest value."
+        "text": "21",
+        "rationale": "Add the two columns; don't subtract."
       },
       {
         "id": "C",
-        "text": "75",
-        "rationale": "Subtract; don't add."
+        "text": "54",
+        "rationale": "That is only the “Adult” value."
       },
       {
         "id": "D",
-        "text": "149",
-        "rationale": "This is the total, not the difference."
+        "text": "33",
+        "rationale": "That is only the “Child” value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Greatest 52 − least 23 = 29.",
+    "explanation": "54 + 33 = 87.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
       "table",
-      "family:da_read"
+      "two-series",
+      "family:da_two_series"
     ],
     "stimulus": {
       "type": "table",
@@ -1505,28 +1542,33 @@
         "caption": "Bike sales by store",
         "headers": [
           "Store",
-          "Bikes sold"
+          "Adult",
+          "Child"
         ],
         "rows": [
           [
             "North",
-            "30"
+            "77",
+            "69"
           ],
           [
             "South",
-            "23"
+            "41",
+            "42"
           ],
           [
             "East",
-            "44"
+            "54",
+            "33"
           ],
           [
             "West",
-            "52"
+            "52",
+            "74"
           ]
         ]
       }
     },
-    "answer_verification": "val=29"
+    "answer_verification": "val=87"
   }
 ]

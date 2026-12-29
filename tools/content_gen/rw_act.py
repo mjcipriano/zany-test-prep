@@ -85,18 +85,18 @@ _CONF = [
       ("had affect on", "'had affect on' is not idiomatic; the noun is 'effect'.")],
      "As a verb, 'effect' means 'to bring about,' which is the sense here.", "hard"),
     # fewer / less
-    ("The new checkout lane is for shoppers with ten items or ___.", "fewer",
-     [("less", "'less' is for quantities that cannot be counted; items are counted, so 'fewer'."),
+    ("This lane has ___ customers in it than the other two.", "fewer",
+     [("less", "'less' is for amounts that cannot be counted; customers are counted, so careful writers use 'fewer'."),
       ("lesser", "'lesser' means 'smaller in importance,' not 'a smaller number.'"),
-      ("few", "'ten items or few' is ungrammatical; the comparative is needed.")],
-     "Countable nouns like 'items' take 'fewer.'", "easy"),
+      ("few", "'few customers than' is ungrammatical; the comparative is needed.")],
+     "Countable nouns like 'customers' take 'fewer.'", "easy"),
     ("The reservoir held ___ water in August than at any time since 1988.", "less",
      [("fewer", "'fewer' is for things you count; water is measured, not counted, so 'less'."),
       ("lesser", "'lesser' means 'smaller in importance,' not a smaller amount."),
       ("least", "'least' is a superlative, but only two times are being compared.")],
      "Uncountable nouns like 'water' take 'less.'", "medium"),
     ("The survey took ___ than fifteen minutes, so most students completed it.", "less",
-     [("fewer", "A span of time is treated as a single amount, so 'less than fifteen minutes'."),
+     [("least", "'least' is the superlative; 'than' needs the comparative."),
       ("lesser", "'lesser' is not used for amounts of time."),
       ("few", "'few than' is ungrammatical.")],
      "Periods of time, money, and distance are treated as amounts and take 'less.'", "hard"),
@@ -109,8 +109,8 @@ _CONF = [
     ("The agreement ___ the two villages has lasted for a century.", "between",
      [("among", "'among' is for three or more; two villages take 'between'."),
       ("amid", "'amid' means 'surrounded by,' not a relationship of two parties."),
-      ("betwixt", "'betwixt' is archaic and not standard written English.")],
-     "'Between' is used for exactly two.", "easy"),
+      ("besides", "'besides' means 'in addition to', which makes no sense of an agreement.")],
+     "Two villages have made the agreement, so it stands between them.", "easy"),
     # lie / lay
     ("Exhausted, the hikers decided to ___ down beside the stream.", "lie",
      [("lay", "'lay' needs an object (you lay something down); the hikers themselves recline, so 'lie'."),
@@ -156,10 +156,10 @@ _CONF = [
      "'Compliment' is an expression of praise.", "medium"),
     # farther / further
     ("The trailhead is two miles ___ down the valley than the map shows.", "farther",
-     [("further", "'further' is preferred for degree; a physical distance takes 'farther'."),
+     [("more far", "'more far' is not standard English; the comparative is 'farther'."),
       ("farthest", "A comparison of two points needs the comparative, not the superlative."),
       ("far", "'far down the valley than' is ungrammatical; the comparative is needed.")],
-     "Physical distance takes 'farther.'", "hard"),
+     "The comparative of 'far' for a distance is 'farther' ('further' is also used).", "hard"),
     ("The board refused to discuss the merger any ___ until the audit was complete.", "further",
      [("farther", "'farther' is for physical distance; degree or extent takes 'further'."),
       ("furthest", "Only two situations are compared, so the comparative is needed."),
@@ -176,11 +176,11 @@ _CONF = [
       ("illuded", "'illuded' is not a standard word."),
       ("eluding", "An -ing form cannot be the main verb here.")],
      "'Elude' means to escape or evade.", "hard"),
-    ("Please ___ that the gate is locked before you leave.", "ensure",
-     [("insure", "'insure' refers to insurance policies; to make certain is 'ensure'."),
-      ("assure", "'assure' takes a person as its object ('assure me that...')."),
-      ("ensuring", "An -ing form cannot be the main verb of a request.")],
-     "'Ensure' means to make certain.", "medium"),
+    ("The speaker made an ___ to a play that few listeners knew.", "allusion",
+     [("illusion", "An 'illusion' is a false impression; an indirect reference is an 'allusion'."),
+      ("elusion", "'elusion' means an escape; an indirect reference is an 'allusion'."),
+      ("allude", "'allude' is a verb, and a noun is needed after 'an'.")],
+     "An 'allusion' is an indirect reference.", "medium"),
     ("A short film will ___ the main feature at tonight's screening.", "precede",
      [("proceed", "'proceed' means to go forward; coming before is 'precede'."),
       ("proceeds", "'proceeds' means money earned and is the wrong word."),
@@ -208,12 +208,13 @@ _CONF = [
 def ui_confused(rng, difficulty):
     """Commonly confused word pairs in a single sentence."""
     tiers = {"easy": ["easy"], "medium": ["easy", "medium"], "hard": ["medium", "hard"]}[difficulty]
-    pool = [c for c in _CONF if c[4] in tiers]
+    pool = [c for c in _CONF + _CONF_MORE if c[4] in tiers]
     text, right, wrongs, why, _ = rng.choice(pool)
     name = rng.choice(NAMES)
     text = text.format(N=name)
     if difficulty == "hard":
-        text = rng.choice(["According to the minutes, ", "As the newsletter notes, ", "In the end, "]) + soft_low(text)
+        if not text.startswith("Please"):
+            text = rng.choice(["As it turned out, ", "As the newsletter notes, ", "In the end, "]) + soft_low(text)
     correct = (right, f"Correct. {why}")
     return build(rng, fill(text, _stem(rng)), correct, wrongs, subskill="confused_words",
                  explanation=why, tags=["usage", "confused-words"])
@@ -224,7 +225,7 @@ def ui_confused(rng, difficulty):
 # (frame with ___, correct preposition, wrong preps, rule)
 # --------------------------------------------------------------------------- #
 _PREP = [
-    ("The new recipe is different ___ the one my grandmother used.", "from", ["of", "to", "with"],
+    ("The new recipe is different ___ the one my grandmother used.", "from", ["of", "by", "with"],
      "'different from' is the standard idiom."),
     ("The intern proved capable ___ running the lab on her own.", "of", ["to", "for", "in"],
      "'capable of' is the idiom."),
@@ -242,19 +243,19 @@ _PREP = [
      "'surprised by' is the idiom; 'surprised at' also occurs, but it is not offered."),
     ("The new policy complies ___ state regulations.", "with", ["to", "by", "for"],
      "'comply with' is the idiom."),
-    ("{N} apologized ___ arriving late to the rehearsal.", "for", ["of", "about", "at"],
+    ("{N} apologized ___ arriving late to the rehearsal.", "for", ["of", "on", "at"],
      "'apologize for' is the idiom."),
-    ("The design was based ___ sketches from the 1920s.", "on", ["off of", "from", "in"],
-     "'based on' is the idiom; 'based off of' is nonstandard."),
+    ("The design was based ___ sketches from the 1920s.", "on", ["at", "from", "in"],
+     "'based on' is the idiom."),
     ("The bakery is adjacent ___ the old post office.", "to", ["of", "with", "from"],
      "'adjacent to' is the idiom."),
-    ("The coach was pleased ___ the team's effort in the second half.", "with", ["of", "for", "at"],
+    ("The coach was pleased ___ the team's effort in the second half.", "with", ["of", "for", "to"],
      "'pleased with' is the idiom."),
     ("The museum was named in honor ___ its first curator.", "of", ["for", "to", "by"],
      "'in honor of' is the idiom."),
     ("The scientists agreed ___ a single method for counting the nests.", "on", ["with", "for", "in"],
      "'agree on (a plan)' is the idiom; 'agree with' takes a person."),
-    ("The sculpture consists ___ three bronze rings.", "of", ["in", "with", "from"],
+    ("The sculpture consists ___ three bronze rings.", "of", ["by", "with", "from"],
      "'consist of' is the idiom."),
     ("The town has been independent ___ the county since 1902.", "of", ["to", "by", "with"],
      "'independent of' is the idiom."),
@@ -281,30 +282,42 @@ def ui_preposition(rng, difficulty):
                  explanation=rule, tags=["usage", "idiom", "preposition"])
 
 
-_PREP_PAIRS = [
-    ("different", "from", "than"), ("capable", "of", "to"), ("interested", "in", "about"),
-    ("consistent", "with", "to"), ("responsible", "for", "of"), ("independent", "of", "from"),
-]
 _PREP_PASS = [
     ("The harbor festival began in 1961 as a one-day boat parade.",
-     "Today's event is very different ___ that first parade", "from", ["of", "to", "with"],
-     "It now runs for three days and fills every dock."),
+     "Today's event is very different ___ that first parade", "from", ["of", "by", "with"], "It now runs for three days and fills every dock."),
     ("Amara joined the observatory as a volunteer at sixteen.",
-     "Within a year she was capable ___ operating the main telescope alone", "of", ["to", "in", "for"],
-     "She now trains the newer volunteers."),
+     "Within a year she was capable ___ operating the main telescope alone", "of", ["to", "in", "for"], "She now trains the newer volunteers."),
     ("The mill's water wheel has turned since the 1840s.",
-     "Engineers were surprised ___ how little the oak gears had worn", "by", ["of", "on", "for"],
-     "The wheel still grinds flour every Saturday."),
+     "Engineers were surprised ___ how little the oak gears had worn", "by", ["of", "on", "for"], "The wheel still grinds flour every Saturday."),
     ("The town council debated the park plan for months.",
-     "Members finally agreed ___ a design with two playgrounds", "on", ["with", "for", "in"],
-     "Construction begins in the spring."),
+     "Members finally agreed ___ a design with two playgrounds", "on", ["with", "for", "in"], "Construction begins in the spring."),
     ("The new bakery opened beside the station in May.",
-     "Its owners prefer local flour ___ imported brands", "to", ["than", "over than", "from"],
-     "Customers say they can taste the difference."),
+     "Its owners prefer local flour ___ imported brands", "to", ["than", "from", "before"], "Customers say they can taste the difference."),
     ("Nadia's documentary follows three lighthouse keepers.",
-     "The film is based ___ interviews she recorded over two winters", "on", ["off of", "from", "in"],
-     "It premiered at a festival last fall."),
+     "The film is based ___ interviews she recorded over two winters", "on", ["at", "from", "in"], "It was first shown at a festival last fall."),
+    ("The museum's oldest clock stopped in 1955.",
+     "The curator insists ___ winding it every morning anyway", "on", ["in", "to", "for"], "Visitors like the sound."),
+    ("The new ferry was tested for a month.",
+     "Its engine complies ___ every rule on noise", "with", ["to", "by", "for"], "People on the shore can hardly hear it."),
+    ("The orchard lies at the edge of town.",
+     "It is adjacent ___ the old railroad station", "to", ["of", "with", "from"], "Apples are sold on the platform in October."),
+    ("Two teams dug at opposite ends of the hill.",
+     "Their findings are consistent ___ each other", "with", ["to", "of", "for"], "Both point to a fire around 1200."),
+    ("The library lends more than books.",
+     "One librarian is responsible ___ a collection of four hundred tools", "for", ["of", "to", "with"], "The most popular item is a ladder."),
+    ("Few people outside the valley know the village by name.",
+     "It is famous ___ a cheese that ripens in caves", "for", ["of", "by", "with"], "The caves stay cold all year."),
+    ("The bell tower has five bells.",
+     "The smallest was cast in honor ___ a ship's cook", "of", ["for", "to", "by"], "It rings at noon."),
+    ("The choir's new hall opened in May.",
+     "Singers are pleased ___ the way it carries their voices", "with", ["of", "for", "to"], "The old hall had carpet on the walls."),
+    ("The island governs itself.",
+     "It has been independent ___ the mainland since 1948", "of", ["to", "by", "with"], "Only its mail still comes from there."),
 ]
+
+
+_ADVERB = {"scenic": "scenically", "famous": "famously", "comfortable": "comfortably", "reliable": "reliably", "expensive": "expensively",
+           "ambitious": "ambitiously"}
 
 
 @family(fill_in=True, small_space=True)
@@ -334,7 +347,7 @@ _ADJ = {
     "towers": [("tall", "taller", "tallest"), ("old", "older", "oldest"),
                ("narrow", "narrower", "narrowest"), ("famous", "more famous", "most famous")],
     "trains": [("fast", "faster", "fastest"), ("early", "earlier", "earliest"),
-               ("crowded", "more crowded", "most crowded"), ("cheap", "cheaper", "cheapest"),
+               ("comfortable", "more comfortable", "most comfortable"), ("cheap", "cheaper", "cheapest"),
                ("reliable", "more reliable", "most reliable")],
     "bridges": [("old", "older", "oldest"), ("long", "longer", "longest"),
                 ("busy", "busier", "busiest"), ("expensive", "more expensive", "most expensive")],
@@ -353,109 +366,133 @@ _CMP_GROUPS = [("the three routes", "the coastal route", "routes"), ("the four t
 
 @family(fill_in=True)
 def ui_comparative(rng, difficulty):
-    """-er/more for two items; -est/most for three or more; no double forms."""
-    two = rng.random() < 0.5
-    if two:
-        a, b, plural = rng.choice(_CMP_PAIRS)
-        base, cmp_, sup = rng.choice(_ADJ[plural])
-        text = rng.choice([f"Of the two {plural}, {a} is ___.",
-                           f"{cap(a)} is ___ than {b}.",
-                           f"Between {a} and {b}, the first is clearly ___."])
-        correct = (cmp_, f"Correct. Two items are compared, so the comparative '{cmp_}' is needed.")
-        if " " not in cmp_:
-            more = (f"more {cmp_}", "This doubles up the comparative ('more' plus -er), which is nonstandard.")
-        else:
-            more = (f"the {sup}", "This uses the superlative, which is for three or more items.")
-        ds = [(sup, f"The superlative '{sup}' is for three or more items; only two are compared."),
-              more,
-              (base, f"The plain form '{base}' cannot complete a comparison of two items.")]
-        rule = "Use the comparative (-er or 'more') when exactly two things are compared."
+    """as tall as, taller than, the tallest of: the words around the blank ask for one form.
+
+    "The tallest of the two" is not offered as an error: usage guides record it in good writers."""
+    kind = rng.choices(["plain", "more", "most"], weights=[5, 7, 7])[0]       # the plain form is the shortest
+    a, b, key = rng.choice(_CMP_PAIRS)
+    group, item, gkey = rng.choice(_CMP_GROUPS)
+    base, cmp_, sup = rng.choice([w for w in _ADJ[gkey if kind == "most" else key] if (w[0], a) != ("old", "the old bridge")])
+    if kind == "plain":
+        text = rng.choice([f"{cap(a)} is just as ___ as {b}.", f"{cap(a)} is not as ___ as {b}."])
+        rule = "Between 'as' and 'as' stands the plain form of the adjective."
+    elif kind == "more":
+        text = rng.choice([f"{cap(a)} is ___ than {b}.", f"{cap(a)} turned out to be ___ than {b}."])
+        rule = "Before 'than' stands the comparative (-er, or 'more' with a longer adjective)."
     else:
-        group, item, key = rng.choice(_CMP_GROUPS)
-        base, cmp_, sup = rng.choice(_ADJ[key])
-        text = rng.choice([f"Of {group}, {item} is the ___.",
-                           f"{cap(item)} is the ___ of {group}.",
-                           f"Among {group}, {item} is by far the ___."])
-        correct = (sup, f"Correct. Three or more items are compared, so the superlative '{sup}' is needed.")
-        most = f"most {cmp_}"
-        ds = [(cmp_, f"The comparative '{cmp_}' is for two items; here there are three or more."),
-              (most, "This stacks two superlative markers, which is nonstandard."),
-              (base, f"The plain form '{base}' does not single out one item from the group.")]
-        rule = "Use the superlative (-est or 'most') when three or more things are compared."
+        text = rng.choice([f"Of {group}, {item} is the ___.", f"{cap(item)} is the ___ of {group}.", f"Among {group}, {item} is by far the ___."])
+        rule = "One of three or more is singled out here, so the superlative is needed (-est, or 'most' with a longer adjective)."
+    double = f"most {sup}" if " " not in sup else f"more {_ADVERB[base]}"
+    forms = {"plain": base, "more": cmp_, "most": sup, "double": double}
+    why = {"plain": f"'{base}' is the plain form.", "more": f"'{cmp_}' is the comparative, which goes with 'than'.",
+           "most": f"'{sup}' is the superlative, which picks one out of three or more.", "double": f"'{double}' marks the degree twice, which is not standard." if " " not in sup else
+           f"'{_ADVERB[base]}' is an adverb; after 'is' an adjective describes the thing."}
     if difficulty != "easy":
-        text = rng.choice(["According to the guidebook, ", "As most visitors agree, ", "In my experience, "]) + low(text)
+        who = {"drafts": "the editor", "ovens": "the baker"}.get(gkey if kind == "most" else key)
+        text = rng.choice([f"According to {who}, ", f"As {who} says, "] if who else ["According to the guidebook, ", "As most visitors agree, "]) + low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The others are rarely mentioned.", "Few would argue the point.",
-                                        "The difference is easy to see."])
-    return build(rng, fill(text, _stem(rng)), correct, ds, subskill="comparatives",
-                 explanation=rule, tags=["usage", "comparative"])
+        text = text + " " + rng.choice(["Few would argue the point.", "It was not always so."])
+    return build(rng, fill(text, _stem(rng)), (forms[kind], f"Correct. {rule}"), [(forms[k], f"{why[k]} {rule}") for k in forms if k != kind],
+                 subskill="comparatives", explanation=rule, tags=["usage", "comparative"])
 
 
 # --------------------------------------------------------------------------- #
 # Precision and redundancy
-# (text, precise word, [(wrong, rationale)], why)
+# (text, precise word, [(wrong, rationale)], why, a sentence that can follow). "Says", "looks at" and
+# "puts in seedlings" are plain good English, so they are not offered as errors.
 # --------------------------------------------------------------------------- #
 _PRECISE = [
     ("The study ___ that the moss can survive months without water.", "demonstrates",
-     [("says", "'says' is vague and informal for a scientific finding."),
+     [("suspects", "People suspect something; a study shows it or fails to."),
       ("shows off", "'shows off' means to display proudly, which does not fit the register."),
       ("tells", "'tells' needs a listener and is imprecise here.")],
-     "'Demonstrates' precisely states that the study provides evidence for the finding."),
+     "'Demonstrates' precisely states that the study provides evidence for the finding.", "The samples came from a cave in Norway."),
     ("The architect ___ the damaged wing rather than demolishing it.", "restored",
      [("fixed up", "'fixed up' is informal and vague for a formal description of architectural work."),
       ("redid", "'redid' is imprecise; it does not say the wing was returned to its original state."),
       ("remade", "'remade' suggests building something new, not returning it to its former condition.")],
-     "'Restored' precisely means returned to its original condition."),
+     "'Restored' precisely means returned to its original condition.", "The original stone came from a local quarry."),
     ("Because the data were ___, the team repeated the experiment.", "inconsistent",
      [("weird", "'weird' is informal and vague for a scientific report."),
       ("off", "'off' is slang and imprecise."),
       ("inconsistently", "An adverb cannot follow 'were' as a description of the data.")],
-     "'Inconsistent' precisely describes data that do not agree with one another."),
+     "'Inconsistent' precisely describes data that do not agree with one another.", "The second set of figures agreed."),
     ("The treaty ___ the border dispute that had simmered for decades.", "resolved",
      [("got rid of", "'got rid of' is informal and imprecise."),
-      ("solved", "'solved' is used for problems or puzzles; disputes are 'resolved'."),
+      ("answered", "'answered' is used for questions; disputes are 'resolved'."),
       ("dissolved", "'dissolved' means broke up or melted, not settled.")],
-     "'Resolved' precisely means settled or brought to an end."),
+     "'Resolved' precisely means settled or brought to an end.", "The two countries now share a river port."),
     ("Volunteers ___ more than two hundred native seedlings along the creek.", "planted",
-     [("put in", "'put in' is vague and informal."),
+     [("set up", "'set up' goes with equipment or a meeting, not with living plants."),
       ("installed", "'installed' is for equipment, not living plants."),
       ("inserted", "'inserted' is imprecise for placing plants in soil.")],
-     "'Planted' is the precise verb for placing seedlings in the ground."),
+     "'Planted' is the precise verb for placing seedlings in the ground.", "Most of them are willows."),
     ("The committee will ___ the proposal before voting next week.", "review",
-     [("look at", "'look at' is vague and informal."),
+     [("supervise", "'supervise' means to direct people or work, not to read and judge a document."),
       ("peek at", "'peek at' suggests a quick, casual glance, which does not fit a formal process."),
       ("overlook", "'overlook' means to fail to notice, the opposite of the intended meaning.")],
-     "'Review' precisely means to examine carefully."),
+     "'Review' precisely means to examine carefully.", "The chair has asked for two more copies."),
     ("The curator ___ the painting to the early 1600s based on its pigments.", "dated",
      [("guessed", "'guessed' suggests no evidence, but the curator used the pigments."),
       ("figured", "'figured' is informal."),
       ("aged", "'aged' means grew older; it does not mean assigned a date.")],
-     "'Dated' precisely means assigned a date to."),
+     "'Dated' precisely means assigned a date to.", "The frame is much younger."),
     ("Rising fuel costs ___ the ferry company to raise its fares.", "compelled",
      [("made it so", "'made it so' is wordy and informal."),
       ("told", "A cost cannot 'tell' a company anything."),
       ("compelling", "An -ing form cannot be the main verb.")],
-     "'Compelled' precisely means forced by circumstances."),
+     "'Compelled' precisely means forced by circumstances.", "A round-trip ticket now costs nine dollars."),
     ("The lighthouse keeper ___ the weather in a logbook every evening.", "recorded",
-     [("wrote about", "'wrote about' is vague; a logbook holds precise entries."),
+     [("signed", "'signed' means wrote a name under something."),
       ("jotted", "'jotted' suggests hasty notes, which does not fit a daily official log."),
       ("recited", "'recited' means spoke aloud from memory.")],
-     "'Recorded' precisely describes keeping a written log."),
+     "'Recorded' precisely describes keeping a written log.", "The book is now in the museum."),
     ("The new filter ___ nearly all of the sediment from the river water.", "removes",
      [("gets out", "'gets out' is informal and imprecise."),
       ("kills", "Sediment is not alive; 'kills' is the wrong word."),
       ("moves", "'moves' does not say the sediment is taken out.")],
-     "'Removes' precisely states that the sediment is taken out."),
+     "'Removes' precisely states that the sediment is taken out.", "It has to be cleaned once a month."),
     ("The biologist ___ the frogs by the pattern of spots on their backs.", "identified",
      [("found out", "'found out' is informal and vague."),
-      ("knew", "'knew' does not describe the act of telling the frogs apart."),
+      ("noticed", "'noticed' means became aware of; it does not say that the frogs were told apart."),
       ("identifying", "An -ing form cannot be the main verb.")],
-     "'Identified' precisely means recognized and named."),
+     "'Identified' precisely means recognized and named.", "No two of them were alike."),
     ("The drought ___ the region's wheat harvest by nearly half.", "reduced",
      [("shrunk down", "'shrunk down' is informal and redundant."),
-      ("lowered", "'lowered' is used for levels or prices, not harvests."),
+      ("shortened", "'shortened' is used for length or time, not harvests."),
       ("deducted", "'deducted' means subtracted from a total, which is the wrong sense.")],
-     "'Reduced' precisely describes making the harvest smaller."),
+     "'Reduced' precisely describes making the harvest smaller.", "The price of bread rose by winter."),
+]
+
+
+_CONF_MORE = [
+    ("The coach gave {N} some good ___ before the race.", "advice",
+     [("advise", "'advise' is a verb; after 'some good' a noun is needed."), ("advices", "'advice' is not counted, so it has no plural."),
+      ("advised", "'advised' is a verb form; after 'some good' a noun is needed.")],
+     "'Advice' is the noun, 'advise' the verb.", "easy"),
+    ("The riders ___ the old mill on their way to the coast.", "passed",
+     [("past", "'past' is not a verb; the sentence needs the past tense of 'pass'."), ("passes", "'passes' does not agree with the plural subject 'riders'."),
+      ("passing", "An -ing form alone cannot be the main verb.")],
+     "'Passed' is the verb; 'past' is a noun, an adjective or a preposition.", "medium"),
+    ("Last night the narrow path ___ us straight to the hidden lake.", "led",
+     [("lead", "The past tense of 'lead' is spelled 'led'."), ("leaded", "'leaded' describes glass or gasoline; the past tense of 'lead' is 'led'."),
+      ("leading", "An -ing form alone cannot be the main verb.")],
+     "'Led' is the past tense of 'lead'.", "easy"),
+    ("The bolts on the gate had come ___ after years of use.", "loose",
+     [("lose", "'lose' is a verb that means to misplace or not to win."), ("loosely", "After 'had come' an adjective describes the bolts; 'loosely' is an adverb."),
+      ("losing", "'losing' is a form of 'lose', which means to misplace.")],
+     "'Loose' means not tight; 'lose' means to misplace.", "easy"),
+    ("The weights kept the platform ___ while the crane moved.", "stationary",
+     [("stationery", "'stationery' is writing paper; 'stationary' means not moving."), ("stationed", "'stationed' means assigned to a post, like a soldier."),
+      ("station", "'station' is a noun or a verb; an adjective is needed here.")],
+     "'Stationary' means standing still.", "hard"),
+    ("After a long debate, the town ___ voted to repair the pier.", "council",
+     [("counsel", "'counsel' is advice, or a lawyer; a group that votes is a 'council'."), ("consul", "A 'consul' looks after a country's citizens abroad."),
+      ("consult", "'consult' is a verb that means to ask for advice.")],
+     "A 'council' is a group that meets and decides.", "medium"),
+    ("She led the walkers ___ the tunnel with a lantern.", "through",
+     [("threw", "'threw' is the past tense of 'throw'."), ("thorough", "'thorough' is an adjective that means complete."), ("though", "'though' introduces a contrast.")],
+     "'Through' means from one side to the other.", "easy"),
 ]
 # (text with ___, concise correct, [(redundant/imprecise, rationale)], why). Most rows have a
 # wrong choice shorter than the right one: a word that says something else or breaks the
@@ -466,99 +503,98 @@ _REDUND = [
       ("came to a mutual agreement together", "This is wordy and doubly redundant."),
       ("agreeable", "'agreeable' is an adjective; the sentence needs a verb."),
       ("OK'd", "'OK'd' is informal, and it cannot be followed by 'to share'.")],
-     "'Agreed' states the idea once, without repetition."),
+     "'Agreed' states the idea once, without repetition.", "Work begins in May."),
     ("The archive ___ every photograph before last year's move.", "cataloged",
      [("made a list and catalog of", "'list' and 'catalog' say the same thing twice."),
       ("cataloged and listed in order", "'listed in order' repeats what 'cataloged' means."),
       ("catalogs", "The present tense does not fit an action finished before last year's move."),
       ("orderly", "'orderly' describes something; the sentence needs a verb.")],
-     "'Cataloged' is precise and complete on its own."),
+     "'Cataloged' is precise and complete on its own.", "There were ninety thousand of them."),
     ("The museum will ___ its east wing in the spring.", "reopen",
      [("reopen again", "'reopen' already means 'open again.'"),
       ("open back up again", "'back up again' is doubly redundant with 'open'."),
       ("unclose", "'unclose' is not standard English."),
       ("opens", "After 'will,' the base form of the verb is needed.")],
-     "'Reopen' already contains the idea of 'again.'"),
+     "'Reopen' already contains the idea of 'again.'", "Admission will be free that week."),
     ("Not one plank was left after the storm ___ the harbor's wooden pier.", "destroyed",
      [("completely and totally destroyed", "'completely' and 'totally' add nothing to 'destroyed'."),
       ("destroyed to the point of ruin", "'to the point of ruin' repeats what 'destroyed' means."),
       ("damaged", "'damaged' understates it: not one plank was left."),
       ("hurt", "'hurt' is used for people and animals, and it understates the loss.")],
-     "'Destroyed' is already absolute; intensifiers are redundant."),
+     "'Destroyed' is already absolute; intensifiers are redundant.", "A new one is planned."),
     ("The council ___ the plan after a brief debate.", "approved",
      [("approved and gave its approval to", "This states the same action twice."),
       ("gave the go-ahead and approval for", "'go-ahead' and 'approval' are the same idea."),
       ("approve", "'approve' does not agree with the singular subject 'council'."),
       ("nodded", "'nodded' cannot take 'the plan' as its object.")],
-     "'Approved' is the precise formal word."),
+     "'Approved' is the precise formal word.", "Only one member voted no."),
     ("The ___ chapter of the novel takes place in a lighthouse.", "final",
      [("final and last", "'final' and 'last' mean the same thing."),
       ("last final", "This doubles the same idea."),
       ("terminal", "'terminal' is used for stations or illnesses, not chapters."),
       ("end", "'end' is a noun or a verb; it does not describe a chapter.")],
-     "'Final' alone is precise."),
+     "'Final' alone is precise.", "The sequel begins there too."),
     ("Scientists ___ the comet in 1986.", "observed",
      [("observed and saw", "'observed' and 'saw' are redundant together."),
       ("made observations and looked at", "This is wordy and repetitive."),
       ("eyeballed", "'eyeballed' is slang and does not fit a scientific sentence."),
       ("peeped", "'peeped' suggests a quick, secret look, and it needs 'at' before 'the comet'.")],
-     "'Observed' is precise and sufficient."),
+     "'Observed' is precise and sufficient.", "The photographs are in the library."),
     ("The new rule ___ to every employee.", "applies",
      [("applies to each and every one of", "'each and every one of' is redundant with 'every.'"),
       ("is applicable and applies", "This repeats the same idea."),
       ("belongs", "'belongs to' means ownership, not being governed by a rule."),
       ("apply", "'apply' does not agree with the singular subject 'rule'.")],
-     "'Applies' states the relationship once."),
+     "'Applies' states the relationship once.", "It takes effect on Monday."),
     ("The committee ___ its decision until spring.", "postponed",
      [("postponed until later", "'until later' repeats what 'postponed' means, and the sentence already gives the time."),
       ("put off and postponed", "'put off' and 'postponed' say the same thing."),
       ("canceled", "'canceled' means the decision will not happen at all, which contradicts 'until spring'."),
       ("ended", "'ended' does not go with 'until spring'.")],
-     "'Postponed' says it once and precisely."),
+     "'Postponed' says it once and precisely.", "Two members are still abroad."),
     ("The guide ___ the route on a map before the group set out.", "outlined",
      [("outlined and sketched an outline of", "'outlined' and 'sketched an outline of' are the same idea."),
       ("traced and outlined the line of", "'traced,' 'outlined,' and 'the line of' repeat one another."),
       ("lined", "'lined' means stood along the edge of or marked with lines, which is not what a guide does to a route."),
       ("out lined", "The verb is one word.")],
-     "'Outlined' says it once."),
+     "'Outlined' says it once.", "Each hiker got a copy."),
     ("The orchestra ___ the concert with a waltz.", "concluded",
      [("concluded and ended", "'concluded' and 'ended' mean the same thing."),
       ("brought to a final conclusion", "A conclusion is already final."),
       ("conclude", "'conclude' does not agree with the singular 'orchestra'."),
       ("ended up finishing off", "Three expressions for ending the concert are two too many.")],
-     "'Concluded' is complete on its own."),
+     "'Concluded' is complete on its own.", "The audience asked for one more."),
     ("The mill ___ in 1983, and the building is now a school.", "closed",
      [("closed down and shut", "'closed down' and 'shut' are the same idea."),
       ("ceased to go on operating any longer", "'any longer' and 'go on' repeat what 'ceased' says."),
       ("close", "The past tense is needed for 1983."),
       ("closing", "An -ing form alone cannot be the main verb.")],
-     "'Closed' says it once."),
+     "'Closed' says it once.", "The bell still rings at noon."),
     ("The city ___ the two parks with a footbridge.", "connected",
      [("connected together", "'together' repeats what 'connected' means."),
       ("joined and connected", "'joined' and 'connected' are the same idea."),
       ("connect", "'connect' does not agree with the singular subject 'city'."),
       ("linked up together", "'up' and 'together' add nothing to 'linked'.")],
-     "'Connected' is complete on its own."),
+     "'Connected' is complete on its own.", "It is lit at night."),
     ("The children were ___ to see the snow.", "delighted",
      [("happy and delighted", "'delighted' already means very happy."),
       ("delighted with joy and happiness", "'joy' and 'happiness' repeat what 'delighted' means."),
       ("delight", "'delight' is a noun or a base verb; after 'were' an adjective is needed."),
       ("full of glad delight", "'glad' repeats what 'delight' means.")],
-     "'Delighted' says it once."),
+     "'Delighted' says it once.", "Most of them had never seen any."),
 ]
 
 
 @family(fill_in=True)
 def ui_precision(rng, difficulty):
     """Choose the most precise word for the register."""
-    text, right, wrongs, why = rng.choice(_PRECISE)
+    text, right, wrongs, why, after = rng.choice(_PRECISE)
     correct = (right, f"Correct. {why}")
     if difficulty != "easy":
-        text = rng.choice(["According to the article, ", "As the report explains, ", "By most accounts, "]) + low(text) \
+        text = rng.choice(["According to the article, ", "As the report explains, "]) + low(text) \
             if not text.startswith("Because") else text
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The finding was not disputed.", "The detail appears in a footnote.",
-                                        "No one objected."])
+        text = f"{text} {after}"
     return build(rng, fill(text, rng.choice([
         "Which choice provides the most precise word in the context of the sentence?",
         "Which choice best fits the formal tone and precise meaning of the sentence?"])),
@@ -569,13 +605,12 @@ def ui_precision(rng, difficulty):
 @family(fill_in=True, small_space=True)
 def ui_redundancy(rng, difficulty):
     """Avoid redundant and wordy phrasing."""
-    text, right, wrongs, why = rng.choice(_REDUND)
+    text, right, wrongs, why, after = rng.choice(_REDUND)
     correct = (right, f"Correct. {why}")
     if difficulty != "easy":
-        text = rng.choice(["According to the newsletter, ", "In the end, ", "As it happens, "]) + low(text)
+        text = rng.choice(["According to the newsletter, ", "As it happens, "]) + low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The local paper reported it.", "Few people know this.",
-                                        "There is no dispute about it."])
+        text = f"{text} {after}"
     return build(rng, fill(text, rng.choice([
         "Which choice states the idea once, in a word that fits the sentence?",
         "Which choice completes the sentence correctly and without redundancy?"])),
@@ -621,7 +656,7 @@ _CONF_PASS = [
      "The posts are worn smooth."),
     ("The orchestra's conductor retired after thirty years.", "Her replacement's style is very different ___ hers", "from",
      [("of", "'different of' is not idiomatic."),
-      ("to", "'different to' is not standard in American English."),
+      ("by", "'different by' is not idiomatic here."),
       ("with", "'different with' is not idiomatic.")],
      "Audiences have warmed to it slowly."),
     ("The mill pond froze early this year.", "Skaters were ___ to try the ice before the town tested it", "eager",
@@ -630,6 +665,33 @@ _CONF_PASS = [
       ("eagerness", "A noun cannot complete 'were ___ to try'.")],
      "The town posted warnings on the bank."),
 ]
+
+
+_CONF_PASS.extend([
+    ("The bus route changed in March.", "It now runs ___ the old market square", "past",
+     [("passed", "'passed' is a verb; after 'runs' a preposition is needed."), ("passing", "'runs passing' is not idiomatic; the preposition is 'past'."),
+      ("pass", "'pass' is a verb or a noun; after 'runs' a preposition is needed.")],
+     "Riders had asked for the change."),
+    ("The hikers followed the stream for an hour.", "It ___ them to a pool under a cliff", "led",
+     [("lead", "The past tense of 'lead' is spelled 'led'."), ("leaded", "The past tense of 'lead' is 'led'."), ("leading", "An -ing form cannot be the main verb.")],
+     "They swam until dusk."),
+    ("The two novels share a hero.", "The second is ___ than the first but twice as long", "better",
+     [("best", "'than' needs the comparative, not the superlative."), ("good", "'good than' is ungrammatical; the comparative is 'better'."),
+      ("more good", "The comparative of 'good' is 'better'.")],
+     "Most readers finish it anyway."),
+    ("The hinge on the gate was old.", "One winter storm worked it ___", "loose",
+     [("lose", "'lose' is a verb that means to misplace."), ("losing", "'losing' is a form of 'lose', which means to misplace."),
+      ("loosely", "The word describes the hinge, so an adjective is needed, not an adverb.")],
+     "The gate now hangs by a rope."),
+    ("The town had one doctor.", "Patients trusted his ___ on everything from colds to crops", "advice",
+     [("advise", "'advise' is a verb; after 'his' a noun is needed."), ("advices", "'advice' is not counted, so it has no plural."),
+      ("advising", "The noun for what a doctor gives is 'advice'.")],
+     "He rarely sent a bill."),
+    ("The play was written in a week.", "Its last line is an ___ to an old folk song", "allusion",
+     [("illusion", "An 'illusion' is a false impression; an indirect reference is an 'allusion'."), ("elusion", "'elusion' means an escape."),
+      ("allude", "'allude' is a verb; after 'an' a noun is needed.")],
+     "Half the audience hums along."),
+])
 
 
 @family(fill_in=True, small_space=True)
@@ -642,8 +704,7 @@ def ui_passage(rng, difficulty):
     elif difficulty == "medium":
         text = f"{lead} {mid}. {close}"
     else:
-        text = f"{lead} " + rng.choice(["As regulars will tell you, ", "As it happens, ",
-                                        "According to the staff, "]) + soft_low(mid) + f". {close}"
+        text = f"{lead} " + rng.choice(["As it happens, ", "According to the newsletter, "]) + soft_low(mid) + f". {close}"
     return build(rng, fill(text, _stem(rng)), correct, wrongs, subskill="confused_words",
                  explanation=("Read the sentence around the blank for its meaning, then pick the word "
                               "whose standard meaning and form match it."),
@@ -666,8 +727,8 @@ _CONF.extend([
      "'Whether' is the standard choice before an alternative ('can attend or cannot').", "medium"),
     ("The ___ of volunteers doubled after the article appeared.", "number",
      [("amount", "'amount' is for things that cannot be counted; volunteers are counted, so 'number'."),
-      ("quantity", "'quantity' is used for measured material, not people."),
-      ("numbers", "The singular 'number' is needed after 'the ___ of'.")],
+      ("degree", "'degree' speaks of how strong or how hot something is."),
+      ("sum", "'sum' speaks of money or of an addition.")],
      "Countable nouns take 'number of'.", "easy"),
     ("A surprising ___ of rain fell in a single afternoon.", "amount",
      [("number", "'number' is for countable things; rain is measured, so 'amount'."),
@@ -701,7 +762,7 @@ _CONF.extend([
      "'Nobody' is already negative; the verb must stay positive.", "hard"),
     ("The new policy is quite different ___ the one it replaced.", "from",
      [("of", "'different of' is not idiomatic; 'different from' is the idiom."),
-      ("to", "'different to' is not standard American English."),
+      ("against", "'different against' is not idiomatic."),
       ("with", "'different with' is not idiomatic.")],
      "'Different from' is the standard comparison idiom.", "medium"),
     ("Compared ___ last year's harvest, this year's is small.", "with",
@@ -722,96 +783,111 @@ _CONF.extend([
 ])
 
 # (text, concise right answer, wordy wrong answers and, where one exists, a shorter one that
-# breaks the sentence)
+# breaks the sentence, a sentence that can follow)
 _WORDY = [
     ("___ the storm, the ferry stayed in port.", "Because of",
      [("Due to the fact of", "This phrase is padded; 'because of' says the same thing in two words."),
       ("In light of the fact that there was", "Wordy and awkward."),
       ("On account of the reason of", "Redundant and unidiomatic."),
-      ("Because", "'Because' needs a clause with a verb after it, not just 'the storm'.")]),
+      ("Because", "'Because' needs a clause with a verb after it, not just 'the storm'.")],
+     "The passengers slept in the terminal."),
     ("The committee will meet ___ to review the plan.", "tomorrow",
      [("at a later point in time tomorrow", "'At a later point in time' adds nothing to 'tomorrow'."),
       ("in the near future of tomorrow", "Padded and unidiomatic."),
-      ("tomorrow at some point in time", "'At some point in time' is empty filler.")]),
+      ("tomorrow at some point in time", "'At some point in time' is empty filler.")],
+     "The room is already booked."),
     ("___ the trail is closed, hikers must use the ridge road.", "If",
      [("In the event that", "'In the event that' is a wordy substitute for 'if'."),
       ("Under circumstances in which", "Wordy and stiff."),
-      ("Should it be the case that", "Padded phrasing for a simple condition.")]),
+      ("Should it be the case that", "Padded phrasing for a simple condition.")],
+     "It is two miles longer."),
     ("The library ___ its hours during exam week.", "extends",
      [("makes an extension of", "A noun phrase where a single verb does the job."),
       ("has a policy of extending", "Padded; the simple verb is clearer."),
       ("is in the practice of extending", "Wordy and indirect."),
-      ("extend", "'extend' does not agree with the singular subject 'library'.")]),
+      ("extend", "'extend' does not agree with the singular subject 'library'.")],
+     "The doors then close at midnight."),
     ("The report ___ three risks.", "identifies",
      [("makes an identification of", "A padded noun phrase for a simple verb."),
       ("serves to identify", "'serves to' adds nothing."),
       ("is identifying the existence of", "Wordy and vague."),
-      ("identify", "'identify' does not agree with the singular subject 'report'.")]),
+      ("identify", "'identify' does not agree with the singular subject 'report'.")],
+     "The first is the most serious."),
     ("___, the harvest was small.", "This year",
      [("At this point in time this year", "'At this point in time' is filler."),
       ("In the current year that we are in", "Redundant."),
       ("During the course of this present year", "Padded."),
-      ("Year", "'Year' alone needs a word such as 'this' or 'last' before it.")]),
+      ("Year", "'Year' alone needs a word such as 'this' or 'last' before it.")],
+     "The price of flour has risen."),
     ("The mayor spoke ___ about the budget.", "briefly",
      [("for a short period of time", "Six words where one adverb will do."),
       ("in a brief manner of speaking", "'Manner of speaking' is filler."),
       ("in a way that was brief", "Wordy."),
-      ("brief", "'brief' is an adjective; an adverb is needed to describe how the mayor spoke.")]),
+      ("brief", "'brief' is an adjective; an adverb is needed to describe how the mayor spoke.")],
+     "Nobody asked a question."),
     ("The divers ___ the wreck twice a month.", "inspect",
      [("conduct an inspection of", "A padded noun phrase for a simple verb."),
       ("make it a point to carry out inspections of", "Wordy."),
       ("are responsible for the inspecting of", "Indirect and wordy."),
-      ("look", "'look' needs 'at' before 'the wreck'.")]),
+      ("look", "'look' needs 'at' before 'the wreck'.")],
+     "Each dive takes forty minutes."),
     ("___ the price, the tickets sold out.", "Despite",
      [("In spite of the fact of", "'Despite' says it in one word."),
       ("Regardless of the fact that there was", "Wordy and ungrammatical here."),
       ("Notwithstanding the consideration of", "Stiff and padded."),
-      ("Though", "'Though' needs a clause with a verb after it, not just 'the price'.")]),
+      ("Though", "'Though' needs a clause with a verb after it, not just 'the price'.")],
+     "A second show was added."),
     ("The band ___ for two hours.", "rehearsed",
      [("held a rehearsal session lasting", "A padded noun phrase for a simple verb."),
       ("engaged in the activity of rehearsing", "Wordy."),
       ("did some rehearsing over a period of", "Vague and padded."),
-      ("rehearse", "'rehearse' does not agree with the singular subject 'band'.")]),
+      ("rehearse", "'rehearse' does not agree with the singular subject 'band'.")],
+     "The neighbors did not complain."),
     ("The trail is closed ___ the winter.", "during",
      [("for the whole entire duration of", "'whole,' 'entire,' and 'duration' repeat one another."),
       ("throughout the full length of", "Wordy; one preposition does the job."),
       ("over the course of the time of", "'the course of' and 'the time of' are filler."),
-      ("while", "'while' needs a clause with a verb after it, not just 'the winter'.")]),
+      ("while", "'while' needs a clause with a verb after it, not just 'the winter'.")],
+     "The gate opens again in April."),
     ("The museum ___ the painting in 1988.", "bought",
      [("made a purchase of", "A padded noun phrase for a simple verb."),
       ("went ahead and purchased", "'went ahead and' adds nothing."),
       ("completed the act of buying", "Wordy and indirect."),
-      ("buyed", "'buyed' is not a word; the past tense of 'buy' is 'bought'.")]),
+      ("buyed", "'buyed' is not a word; the past tense of 'buy' is 'bought'.")],
+     "It hangs in the east wing."),
     ("The council ___ the plan in May of last year.", "approved",
      [("gave its approval to", "Four words where one verb does the job."),
       ("came to a decision to approve", "Padded; the simple verb is clearer."),
       ("expressed its approval with regard to", "Wordy and indirect."),
-      ("approve", "The past tense is needed for an action in May of last year.")]),
+      ("approve", "The past tense is needed for an action in May of last year.")],
+     "Work began in the fall."),
     ("Visitors must register ___ entering the archive.", "before",
      [("prior to the time of", "'the time of' is filler."),
       ("in advance of the moment of", "Six words for 'before'."),
       ("at a time previous to", "Padded and stiff."),
-      ("until", "'until entering' reverses the order: visitors register first and then go in.")]),
+      ("until", "'until entering' reverses the order: visitors register first and then go in.")],
+     "The book lies on a table by the door."),
     ("The samples were stored in ice ___ the lab reopened.", "until",
      [("until such time as", "'such time as' is filler."),
       ("up to the point in time when", "Wordy; one word does the job."),
       ("for the period of time before", "Padded and indirect."),
-      ("by", "'by' cannot introduce a clause such as 'the lab reopened'.")]),
+      ("by", "'by' cannot introduce a clause such as 'the lab reopened'.")],
+     "Not one of them was lost."),
 ]
 
 
 @family(fill_in=True, small_space=True)
 def ui_wordy(rng, difficulty):
     """Replace a padded phrase with the precise short form."""
-    text, right, wrongs = rng.choice(_WORDY)
+    text, right, wrongs, after = rng.choice(_WORDY)
     # brevity is the idea tested, but the shortest choice must not simply be the right one
     brief = [w for w in wrongs if len(w[0]) < len(right)]
     must = brief if rng.random() < 0.4 else []
     correct = (right, f"Correct. '{right}' states the idea directly, without filler.")
     if difficulty != "easy" and not text.startswith("___"):
-        text = rng.choice(["As the minutes note, ", "In the end, ", "As usual, "]) + low(text)
+        text = rng.choice(["According to the newsletter, ", "As the notes show, ", "According to the article, "]) + low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["Nobody minded.", "The reason was never explained.", "The local paper mentioned it."])
+        text = f"{text} {after}"
     stem = rng.choice(["Which choice states the idea directly and fits the grammar of the sentence?",
                        "Which choice completes the sentence correctly and without extra words?"])
     return build(rng, fill(text, stem), correct, must, pool=wrongs, subskill="precision_redundancy",
@@ -820,67 +896,58 @@ def ui_wordy(rng, difficulty):
                  tags=["usage", "wordiness", "concision"], est=45)
 
 
+# (a person or a thing, what the clause says of it, which word opens the clause)
 _WHO_THAT = [
-    ("the engineer", "designed the dam", "p"), ("the violinist", "won the audition", "p"),
-    ("the baker", "opened the second shop", "p"), ("the guide", "led us through the caves", "p"),
-    ("the historian", "cataloged the letters", "p"),
-    ("the bridge", "spans the gorge", "t"), ("the recipe", "calls for rye flour", "t"),
-    ("the mural", "covers the north wall", "t"), ("the ferry", "crosses to the island", "t"),
-    ("the telescope", "sits on the plateau", "t"),
-    ("the engineer", "design saved the dam", "o"), ("the violinist", "solo won the audition", "o"),
-    ("the baker", "second shop opened in May", "o"), ("the guide", "maps show every cave", "o"),
-    ("the historian", "letters fill two shelves", "o"), ("the pilot", "log survived the crash", "o"),
+    ("the engineer", "designed the dam", "who"), ("the violinist", "won the audition", "who"), ("the baker", "opened the second shop", "who"),
+    ("the guide", "led us through the caves", "who"), ("the historian", "cataloged the letters", "who"),
+    ("the engineer", "the council hired", "whom"), ("the violinist", "the judges chose", "whom"), ("the baker", "the whole town knows", "whom"),
+    ("the guide", "our group trusted", "whom"), ("the pilot", "the reporters admired", "whom"),
+    ("the engineer", "design saved the dam", "whose"), ("the violinist", "solo won the audition", "whose"), ("the baker", "second shop opened in May", "whose"),
+    ("the guide", "maps show every cave", "whose"), ("the historian", "letters fill two shelves", "whose"), ("the pilot", "log survived the crash", "whose"),
+    ("the bridge", "spans the gorge", "which"), ("the recipe", "calls for rye flour", "which"), ("the mural", "covers the north wall", "which"),
+    ("the ferry", "crosses to the island", "which"), ("the telescope", "sits on the plateau", "which"),
 ]
 
 
 @family(fill_in=True)
 def ui_who_that(rng, difficulty):
-    """'who' for people; 'that'/'which' for things; 'whose' for an owner."""
-    noun, act, cat = rng.choice(_WHO_THAT)
+    """who, whom, whose, which: the same four words, one context for each."""
+    want = rng.choice(["who", "whom", "whose", "which"] if difficulty != "easy" else ["who", "whose", "which"])
+    noun, act, _ = rng.choice([x for x in _WHO_THAT if x[2] == want])
     name = rng.choice(NAMES)
-    frames = [f"{name} photographed {noun} ___ {act}.", f"Everyone remembers {noun} ___ {act}.",
-              f"The article describes {noun} ___ {act}."] if cat == "t" else \
-             [f"{name} thanked {noun} ___ {act}.", f"Everyone remembers {noun} ___ {act}.",
-              f"The article profiles {noun} ___ {act}."]
-    text = rng.choice(frames)
-    if cat == "p":
-        correct = ("who", f"Correct. '{noun}' is a person, so 'who' introduces the clause.")
-        ds = [("which", "'which' refers to things, not people."),
-              ("whom", "'whom' is objective, but the pronoun is the subject of the clause."),
-              ("what", "'what' cannot introduce a relative clause here.")]
-    elif cat == "o":
-        correct = ("whose", f"Correct. The noun after the blank belongs to '{noun}', so the possessive 'whose' is needed.")
-        ds = [("who's", "'who's' means 'who is' or 'who has'; it does not show ownership."),
-              ("who", "'who' does not show ownership of the noun that follows."),
-              ("whom", "'whom' does not show ownership of the noun that follows.")]
-    else:
-        correct = ("that", f"Correct. '{noun}' is a thing, so 'that' introduces the clause.")
-        ds = [("who", "'who' refers to people, not things."),
-              ("whom", "'whom' refers to people and is objective."),
-              ("what", "'what' cannot introduce a relative clause here.")]
+    comma = "," if want == "which" else ""
+    text = rng.choice([f"{name} photographed {noun}{comma} ___ {act}.", f"Everyone remembers {noun}{comma} ___ {act}.",
+                       f"The article describes {noun}{comma} ___ {act}."])
+    rule = {"who": f"'{cap(noun)}' is a person and the subject of the clause, so the word is 'who'.",
+            "whom": "The clause has a subject of its own, and the person is its object, so the word is 'whom'.",
+            "whose": f"The noun after the blank belongs to {noun}, so the word is the possessive 'whose'.",
+            "which": f"'{cap(noun)}' is a thing, so the clause begins with 'which'."}[want]
+    why = {"who": "'who' is a subject and refers to people.", "whom": "'whom' is an object and refers to people.",
+           "whose": "'whose' shows ownership of the noun after it.", "which": "'which' refers to things."}
     if difficulty != "easy":
         text = rng.choice(["As it happens, ", "By all accounts, ", "In the end, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The story is well known.", "Few people know the details.", "A plaque marks the spot."])
-    return build(rng, fill(text, _stem(rng)), correct, ds, subskill="confused_words",
-                 explanation="Use 'who' for people, 'that' or 'which' for things, and 'whose' to show ownership.",
-                 tags=["usage", "who-that"])
+        text = text + " " + rng.choice(["The story is well known.", "Few people know the details.", "The full account is in the library."])
+    return build(rng, fill(text, _stem(rng)), (want, f"Correct. {rule}"), [(w, f"{n} {rule}") for w, n in why.items() if w != want], subskill="confused_words",
+                 explanation=rule, tags=["usage", "who-that"])
 
 
 _CMP_PREP = [
-    ("The study compares the new vaccine ___ the older formula.", "with", ["than", "to of", "by"]),
-    ("The guide contrasted the limestone caves ___ the lava tubes to the south.", "with", ["than", "to", "by"]),
-    ("Her second novel differs ___ her first in almost every way.", "from", ["than", "to", "against"]),
+    ("The study compares the new vaccine ___ the older formula.", "with", ["than", "of", "by"]),
+    ("The guide contrasted the limestone caves ___ the lava tubes to the south.", "with", ["than", "of", "by"]),
+    ("Her second novel differs ___ her first in almost every way.", "from", ["than", "of", "against"]),
     ("The committee weighed the new plan ___ the old one for a month.", "against", ["than", "to", "from"]),
-    ("The lab contrasted the morning samples ___ those taken at dusk.", "with", ["than", "to", "by"]),
-    ("The new schedule varies ___ the old one only on Fridays.", "from", ["than", "to", "with"]),
+    ("The lab contrasted the morning samples ___ those taken at dusk.", "with", ["than", "of", "by"]),
+    ("The new schedule varies ___ the old one only on Fridays.", "from", ["than", "to", "of"]),
     ("The copy is identical ___ the original in every detail.", "to", ["of", "than", "as"]),
-    ("The brick oven is superior ___ the gas oven for bread.", "to", ["than", "over", "from"]),
+    ("The brick oven is superior ___ the gas oven for bread.", "to", ["than", "from", "against"]),
     ("The valley's climate is similar ___ that of the coast.", "to", ["with", "than", "as"]),
-    ("Nothing in the archive is comparable ___ the 1890 letters.", "to", ["than", "with of", "against"]),
-    ("The new route is preferable ___ the old one in winter.", "to", ["than", "over", "from"]),
+    ("Nothing in the archive is comparable ___ the 1890 letters.", "to", ["than", "of", "from"]),
+    ("The new route is preferable ___ the old one in winter.", "to", ["than", "of", "from"]),
     ("The sketch bears little resemblance ___ the finished mural.", "to", ["with", "of", "than"]),
-    ("Measured ___ last year's total, the harvest was small.", "against", ["than", "to", "by of"]),
+    ("Measured ___ last year's total, the harvest was small.", "against", ["than", "to", "of"]),
+    ("The reviewer compared the sequel ___ the first film.", "with", ["than", "of", "from"]),
+    ("The bill is separate ___ the plan approved in May.", "from", ["than", "to", "of"]),
 ]
 
 
@@ -905,46 +972,60 @@ _AGREE = "The verb does not agree with its subject."
 _DOUBLE_NEG = [
     ("The crew ___ the buoy through the fog.", "could hardly see",
      ["couldn't hardly see", "could not hardly see", "not hardly saw",
-      ("could hard see", "'hard' cannot stand for 'hardly': the sentence needs the adverb that means 'almost not'.")]),
+      ("could hard see", "'hard' cannot stand for 'hardly': the sentence needs the adverb that means 'almost not'.")],
+     "The horn on the pier guided them in."),
     ("The clinic ___ appointments left this week.", "doesn't have any",
-     ["doesn't have no", "doesn't have none", "hasn't got no", ("don't have any", _AGREE)]),
+     ["doesn't have no", "doesn't have none", "hasn't got no", ("don't have any", _AGREE)],
+     "The next opening is on Monday."),
     ("{N} ___ to the island.", "has never been",
      ["hasn't never been", "has not never been", "never hasn't been",
-      ("never been", "The helping verb 'has' is missing.")]),
+      ("never been", "The helping verb 'has' is missing.")],
+     "The ferry costs forty dollars."),
     ("There ___ left in the hall by midnight.", "was scarcely anyone",
-     ["wasn't scarcely anyone", "wasn't no one", "wasn't hardly no one", "was not scarcely no one"]),
+     ["wasn't scarcely anyone", "wasn't no one", "wasn't hardly no one", "was not scarcely no one"],
+     "The band was still playing."),
     ("The guide ___ about the closed trail.", "said nothing",
      ["didn't say nothing", "never said nothing", "said not nothing",
-      ("say nothing", _AGREE)]),
+      ("say nothing", _AGREE)],
+     "The group found out at the gate."),
     ("The mayor ___ about the budget.", "didn't say anything",
      ["didn't say nothing", "never said nothing", "didn't say not a thing",
-      ("don't say anything", _AGREE)]),
+      ("don't say anything", _AGREE)],
+     "The reporters had come for little else."),
     ("We ___ the key anywhere.", "couldn't find",
      ["couldn't never find", "couldn't hardly not find", "didn't never find",
-      ("not find", "The helping verb is missing.")]),
+      ("not find", "The helping verb is missing.")],
+     "It was in the lock."),
     ("The ferry ___ late in winter.", "rarely runs",
-     ["doesn't rarely run", "rarely doesn't never run", "don't rarely run", ("rarely run", _AGREE)]),
+     ["doesn't rarely run", "rarely doesn't never run", "don't rarely run", ("rarely run", _AGREE)],
+     "Sailors keep the channel free of ice."),
     ("The first letter was read aloud in class, but ___ the second one.", "nobody had seen",
      ["nobody hadn't seen", "nobody hadn't never seen", "not nobody had seen",
-      ("nobody seen", "The helping verb 'had' is missing.")]),
+      ("nobody seen", "The helping verb 'had' is missing.")],
+     "It is still in its envelope."),
     ("The valley ___ rain all summer.", "got hardly any",
-     ["didn't get hardly any", "got hardly no", "didn't get no", "hadn't got hardly any"]),
+     ["didn't get hardly any", "got hardly no", "didn't get no", "hadn't got hardly any"],
+     "The wells held out until October."),
     ("The bakery ___ flour left by noon on Saturday.", "had barely any",
-     ["hadn't barely any", "had barely no", "didn't have barely any", "hadn't no"]),
+     ["hadn't barely any", "had barely no", "didn't have barely any", "hadn't no"],
+     "The oven was cold by one."),
     ("{N} ___ a word during the meeting.", "scarcely said",
-     ["didn't scarcely say", "scarcely didn't say", "never scarcely said", ("scarcely say", _AGREE)]),
+     ["didn't scarcely say", "scarcely didn't say", "never scarcely said", ("scarcely say", _AGREE)],
+     "The minutes list only one question."),
     ("The old radio in the kitchen ___ anymore.", "doesn't work",
-     ["doesn't hardly work", "doesn't never work", "don't never work", ("don't work", _AGREE)]),
+     ["doesn't hardly work", "doesn't never work", "don't never work", ("don't work", _AGREE)],
+     "Nobody has the heart to throw it out."),
     ("Climbers who leave late ___ the summit before noon.", "seldom reach",
      ["don't seldom reach", "don't never reach", "seldom don't reach",
-      ("not reach", "The helping verb is missing.")]),
+      ("not reach", "The helping verb is missing.")],
+     "The snow is soft by then."),
 ]
 
 
 @family(fill_in=True)
 def ui_double_negative(rng, difficulty):
     """Avoid double negatives (hardly, never, any vs. no)."""
-    text, right, wrongs = rng.choice(_DOUBLE_NEG)
+    text, right, wrongs, after = rng.choice(_DOUBLE_NEG)
     name = rng.choice(NAMES)
     text = text.format(N=name)
     correct = (right, "Correct. A single negative expresses the meaning; adding another would cancel or muddle it.")
@@ -952,7 +1033,7 @@ def ui_double_negative(rng, difficulty):
     if difficulty != "easy":
         text = rng.choice(["As it turned out, ", "By all accounts, ", "In short, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["Nobody was surprised.", "That much was clear.", "The matter ended there."])
+        text = f"{text} {after}"
     return build(rng, fill(text, rng.choice(_ACT_STEMS[:2])), correct, [], pool=pool, subskill="confused_words",
                  explanation=("Words like 'hardly', 'never', and 'nobody' are already negative; pair them with "
                               "positive forms ('any', 'anything'), not with 'no' or 'not'."),
@@ -960,40 +1041,41 @@ def ui_double_negative(rng, difficulty):
 
 
 _NUM_AMT = [
-    ("The ___ of visitors doubled after the bridge opened.", "number", "visitors"),
-    ("A large ___ of sand washed onto the road overnight.", "amount", "sand"),
-    ("The ___ of applicants surprised the committee.", "number", "applicants"),
-    ("The ___ of water in the reservoir fell by a third.", "amount", "water"),
-    ("A small ___ of coins was found under the floor.", "number", "coins"),
-    ("The ___ of sunlight the garden receives varies by season.", "amount", "sunlight"),
-    ("The ___ of bridges in the county has not changed since 1950.", "number", "bridges"),
-    ("The ___ of flour in the recipe can be halved.", "amount", "flour"),
-    ("The ___ of volunteers grew every year.", "number", "volunteers"),
-    ("A surprising ___ of rain fell in a single afternoon.", "amount", "rain"),
-    ("The ___ of ferries crossing each day doubled in summer.", "number", "ferries"),
-    ("The ___ of honey from the hives varies with the weather.", "amount", "honey"),
-    ("A record ___ of kites filled the sky on Saturday.", "number", "kites"),
-    ("The ___ of gravel needed for the path surprised the crew.", "amount", "gravel"),
-    ("The ___ of letters in the archive exceeds ninety thousand.", "number", "letters"),
-    ("The ___ of snow on the ridge is measured every morning.", "amount", "snow"),
+    ("The ___ of visitors doubled after the bridge opened.", "number", "visitors", "The hotel had to hire more cooks."),
+    ("A large ___ of sand washed onto the road overnight.", "amount", "sand", "Plows were sent out at six."),
+    ("The ___ of applicants surprised the committee.", "number", "applicants", "There was only one position."),
+    ("The ___ of water in the reservoir fell by a third.", "amount", "water", "The old church tower came into view."),
+    ("The ___ of coins found under the floor surprised everyone.", "number", "coins", "The oldest was from 1712."),
+    ("The ___ of sunlight the garden receives varies by season.", "amount", "sunlight", "The roses are planted along the south wall."),
+    ("The ___ of bridges in the county has not changed since 1950.", "number", "bridges", "Most of them are made of stone."),
+    ("The ___ of flour in the recipe can be halved.", "amount", "flour", "The cake will be flatter but richer."),
+    ("The ___ of volunteers grew every year.", "number", "volunteers", "The kitchen had to be enlarged."),
+    ("A surprising ___ of rain fell in a single afternoon.", "amount", "rain", "The gutters overflowed."),
+    ("The ___ of ferries crossing each day doubled in summer.", "number", "ferries", "A second dock was built."),
+    ("The ___ of honey from the hives varies with the weather.", "amount", "honey", "The best year was 2016."),
+    ("A record ___ of kites filled the sky on Saturday.", "number", "kites", "The largest needed six people to hold it."),
+    ("The ___ of gravel needed for the path surprised the crew.", "amount", "gravel", "Four trucks were not enough."),
+    ("The ___ of letters in the archive exceeds ninety thousand.", "number", "letters", "Only a third of them have been read."),
+    ("The ___ of snow on the ridge is measured every morning.", "amount", "snow", "The ski patrol depends on it."),
 ]
+
+
+_NUM_AMT_WHY = {"number": "'number' goes with things that are counted", "amount": "'amount' goes with what is measured as a whole",
+                "degree": "'degree' speaks of how strong or how hot something is", "sum": "'sum' speaks of money or of an addition"}
 
 
 @family(fill_in=True)
 def ui_number_amount(rng, difficulty):
-    """number (countable) vs. amount (uncountable), with fewer/less companions."""
-    text, right, noun = rng.choice(_NUM_AMT)
+    """number (countable) vs. amount (measured)."""
+    text, right, noun, after = rng.choice(_NUM_AMT)
     countable = right == "number"
     correct = (right, f"Correct. '{noun}' is {'counted' if countable else 'measured, not counted'}, so '{right}' is the word.")
-    ds = [("amount" if countable else "number", f"'{'amount' if countable else 'number'}' is for "
-                                                 f"{'things that cannot be counted' if countable else 'things that are counted'}; '{noun}' is not."),
-          ("quantity" if countable else "sum", "This word does not fit the kind of thing being described."),
-          ("numbers" if countable else "amounts", "The singular is needed after 'the ___ of'.")]
+    ds = [(w, f"{cap(why)}, and '{noun}' is {'counted' if countable else 'measured as a whole'}.") for w, why in _NUM_AMT_WHY.items() if w != right]
     if difficulty != "easy":
         # (no "Last year, ": several sentences are in the present tense)
-        text = rng.choice(["According to the survey, ", "As the ranger noted, ", "As the report shows, "]) + low(text)
+        text = rng.choice(["According to the report, ", "As the newsletter notes, "]) + low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The trend continues.", "No one could explain it.", "The figure is now posted online."])
+        text = f"{text} {after}"
     return build(rng, fill(text, _stem(rng)), correct, ds, subskill="confused_words",
                  explanation="'Number' goes with things you count; 'amount' goes with things you measure.",
                  tags=["usage", "number-amount"])

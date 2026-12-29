@@ -249,7 +249,7 @@ def ex_radical(rng, d):
     mul = lambda k: coef(k, f"√{r}")
     return number(rng, f"What is the value of (√{B} {'+' if plus else '−'} √{A})²?", r * n * n,
                   [(A + B, "Squaring a sum or a difference gives a middle term as well."), (B - A, "This is the difference of the squares."), (r * (2 * v - n) ** 2, "Check the sign of the middle term."), (A + B + (1 if plus else -1) * r * u * v, "The middle term is twice the product of the roots."), (n * n, f"The common factor √{r} is squared too.")],
-                  f"√{B} is {mul(v)} and √{A} is {mul(u)}, so the expression in parentheses is {mul(n)}. Its square is {n * n} × {r} = {r * n * n}.", pos=True)
+                  f"√{B} is {mul(v)}{f' and √{A} is {mul(u)}' if u > 1 else ''}, so the expression in parentheses is {mul(n)}. Its square is {n * n} × {r} = {r * n * n}.", pos=True)
 
 
 # ------------------------------------------------------------------- polynomials

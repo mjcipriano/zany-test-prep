@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Fri to tickets for Mon?",
+    "prompt": "Based on the table, what is the ratio of borrowed books for Mar to borrowed books for Feb?",
     "choices": [
       {
         "id": "A",
-        "text": "17/19",
-        "rationale": "A ratio is a quotient, not a difference over a value."
+        "text": "7/99",
+        "rationale": "That compares Mar to the total, not to Feb."
       },
       {
         "id": "B",
-        "text": "19/36",
-        "rationale": "The ratio is in the wrong order."
+        "text": "8/99",
+        "rationale": "That compares Feb to the total, not Mar to Feb."
       },
       {
         "id": "C",
-        "text": "9/43",
-        "rationale": "That compares Fri to the total, not to Mon."
+        "text": "7/8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "36/19",
-        "rationale": "Correct."
+        "text": "8/7",
+        "rationale": "The ratio is in the wrong order."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "36:19 = 36:19, i.e. 36/19.",
+    "correct_choice": "C",
+    "explanation": "Mar has 14 and Feb has 16. The ratio is 14/16 = 7/8.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -46,36 +46,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Books borrowed by month",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Month",
+          "Books borrowed"
         ],
         "rows": [
           [
-            "Mon",
-            "19"
+            "Jan",
+            "59"
           ],
           [
-            "Tue",
-            "30"
+            "Feb",
+            "16"
           ],
           [
-            "Wed",
-            "40"
+            "Mar",
+            "14"
           ],
           [
-            "Thu",
-            "47"
+            "Apr",
+            "51"
           ],
           [
-            "Fri",
-            "36"
+            "May",
+            "58"
           ]
         ]
       }
     },
-    "answer_verification": "36/19"
+    "answer_verification": "14/16"
   },
   {
     "question_id": "sat-math-data-analysis-hard-q02",
@@ -89,828 +89,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more millimeters of rain than the mean per month were recorded for Jan?",
+    "prompt": "Based on the table, how many more points than the mean per team were recorded for Bears?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "56",
+        "rationale": "That is the value itself, not its excess over the mean."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "32",
+        "text": "17",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "36",
+        "rationale": "This compares to the least value, not the mean."
+      },
+      {
         "id": "D",
-        "text": "24",
+        "text": "39",
         "rationale": "That is the mean, not the amount above it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Mean = 120 ÷ 5 = 24; 56 − 24 = 32.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "mean",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "56"
-          ],
-          [
-            "Feb",
-            "24"
-          ],
-          [
-            "Mar",
-            "13"
-          ],
-          [
-            "Apr",
-            "15"
-          ],
-          [
-            "May",
-            "12"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "mean=24;val=32"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q03",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "tables",
-    "prompt": "One value in the table is missing. The value for 2020 is 40% of the sum of the values for 2022 and 2021. What is the missing value?",
-    "answer": {
-      "type": "numeric",
-      "value": 428,
-      "accepted": [
-        "428"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 620,
-          "note": "This is the sum for 2022 and 2021. Subtract the value for 2022."
-        },
-        {
-          "value": 99.2,
-          "note": "The value for 2020 is 40% of the sum, so divide by 0.4; do not multiply."
-        },
-        {
-          "value": 56,
-          "note": "This leaves out the percent."
-        }
-      ]
-    },
-    "explanation": "The value for 2020, 248, is 40% of the sum, so the sum is 248/0.4 = 620. The value for 2021 is 620 − 192 = 428.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "data",
-      "table",
-      "percent",
-      "grid-in",
-      "family:ty_table_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Trees planted",
-        "headers": [
-          "Year",
-          "Trees planted"
-        ],
-        "rows": [
-          [
-            "2019",
-            "216"
-          ],
-          [
-            "2020",
-            "248"
-          ],
-          [
-            "2021",
-            "?"
-          ],
-          [
-            "2022",
-            "192"
-          ],
-          [
-            "2023",
-            "88"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=428"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q04",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points for 5 teams in 2021 and 2022 (a total of 205 in 2021 and 180 in 2022). Which team had the greatest percent increase in points from 2021 to 2022?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Wolves",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Otters",
-        "rationale": "Otters changed by about −59%."
-      },
-      {
-        "id": "C",
-        "text": "Hawks",
-        "rationale": "Hawks changed by about −47%."
-      },
-      {
-        "id": "D",
-        "text": "Bears",
-        "rationale": "Bears changed by about −25%."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Percent change = (new − old)/old; Wolves: 15/29 ≈ 52%, the greatest.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:da_two_year"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored, 2021 and 2022",
-        "headers": [
-          "Team",
-          "2021",
-          "2022"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "34",
-            "18"
-          ],
-          [
-            "Bears",
-            "61",
-            "46"
-          ],
-          [
-            "Otters",
-            "34",
-            "14"
-          ],
-          [
-            "Lynx",
-            "47",
-            "58"
-          ],
-          [
-            "Wolves",
-            "29",
-            "44"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Wolves"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q05",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "y = 23x + 11",
-        "rationale": "The slope and the constant are swapped."
-      },
-      {
-        "id": "B",
-        "text": "y = 11x + 23",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "y = 11x + 34",
-        "rationale": "34 is y when x = 1, not when x = 0."
-      },
-      {
-        "id": "D",
-        "text": "y = 11x",
-        "rationale": "The relationship has a nonzero starting value; check x = 0."
-      }
-    ],
     "correct_choice": "B",
-    "explanation": "Between rows, y changes by 11 per unit of x, so the rate is 11; then 34 = 11·1 + b gives b = 23.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "linear",
-      "family:da_rate_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Recorded values",
-        "headers": [
-          "Number of items",
-          "Cost (dollars)"
-        ],
-        "rows": [
-          [
-            "1",
-            "34"
-          ],
-          [
-            "2",
-            "45"
-          ],
-          [
-            "7",
-            "100"
-          ],
-          [
-            "9",
-            "122"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "y=11x+23"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of centimeters recorded for 5 plants, 330 in all. Which of the following statements is supported by the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The median number of centimeters equals the mean.",
-        "rationale": "The median is 68 and the mean is 66.0."
-      },
-      {
-        "id": "B",
-        "text": "D accounts for more than half of the total centimeters.",
-        "rationale": "90 is less than half of 330."
-      },
-      {
-        "id": "C",
-        "text": "Exactly 4 of the plants recorded more centimeters than the mean.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Exactly 1 of the plants recorded more centimeters than the mean.",
-        "rationale": "The mean is 66.0; count the values above it: 4."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The mean is 330/5 = 66.0; the values above it are A, B, D, E (4 of them).",
-    "estimated_time_seconds": 105,
-    "tags": [
-      "data",
-      "table",
-      "statement",
-      "family:da_statement"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
-        ],
-        "rows": [
-          [
-            "A",
-            "87"
-          ],
-          [
-            "B",
-            "68"
-          ],
-          [
-            "C",
-            "18"
-          ],
-          [
-            "D",
-            "90"
-          ],
-          [
-            "E",
-            "67"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "statement"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 44 commuters by minutes. Approximately what percent of the commuters fall in the 105–109 interval?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "19%",
-        "rationale": "Divide by the total 44, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "7%",
-        "rationale": "That is the count, not a percent."
-      },
-      {
-        "id": "C",
-        "text": "45%",
-        "rationale": "That is the cumulative percent up to this interval."
-      },
-      {
-        "id": "D",
-        "text": "16%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "7/44 × 100 ≈ 16%.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "percent",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Minutes",
-          "Number of commuters"
-        ],
-        "rows": [
-          [
-            "100–104",
-            "13"
-          ],
-          [
-            "105–109",
-            "7"
-          ],
-          [
-            "110–114",
-            "9"
-          ],
-          [
-            "115–119",
-            "3"
-          ],
-          [
-            "120–124",
-            "12"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "7/44"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q08",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "tables",
-    "prompt": "The table shows five values. After two more values, equal to each other, are added to the data set, the mean of all 7 values is 264. What is the value of each added number?",
-    "answer": {
-      "type": "numeric",
-      "value": 364,
-      "accepted": [
-        "364"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 264,
-          "note": "Adding values equal to 264 would leave the mean between the old mean, 224, and 264."
-        },
-        {
-          "value": 728,
-          "note": "This is the sum of the two added values."
-        },
-        {
-          "value": 1848,
-          "note": "This is the total that all 7 values must have."
-        },
-        {
-          "value": 304,
-          "note": "The five old values count five times as much as one new value."
-        }
-      ]
-    },
-    "explanation": "The five values add up to 1,120. For 7 values with a mean of 264, the total must be 7 · 264 = 1,848. The two added values make up 1,848 − 1,120 = 728, so each is 364.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "data",
-      "table",
-      "mean",
-      "grid-in",
-      "family:ty_table_mean"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Trees planted",
-        "headers": [
-          "Year",
-          "Trees planted"
-        ],
-        "rows": [
-          [
-            "2019",
-            "272"
-          ],
-          [
-            "2020",
-            "304"
-          ],
-          [
-            "2021",
-            "308"
-          ],
-          [
-            "2022",
-            "168"
-          ],
-          [
-            "2023",
-            "68"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=364"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q09",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes that each of 5 stores sold, in two parts. The values add up to 452. Approximately what percent of the sum of all the values in the table is in the “Adult” column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "108%",
-        "rationale": "Divide by the grand total, not the other column."
-      },
-      {
-        "id": "B",
-        "text": "48%",
-        "rationale": "That is the share of the “Child” column."
-      },
-      {
-        "id": "C",
-        "text": "235%",
-        "rationale": "That is a count, not a percent."
-      },
-      {
-        "id": "D",
-        "text": "52%",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "235/(235 + 217) × 100 ≈ 52%.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Adult",
-          "Child"
-        ],
-        "rows": [
-          [
-            "North",
-            "47",
-            "34"
-          ],
-          [
-            "South",
-            "35",
-            "25"
-          ],
-          [
-            "East",
-            "69",
-            "61"
-          ],
-          [
-            "West",
-            "68",
-            "27"
-          ],
-          [
-            "Central",
-            "16",
-            "70"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "s1=235,s2=217"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q10",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of tickets for Fri to tickets for Thu?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "A ratio is a quotient, not a difference over a value."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9/41",
-        "rationale": "That compares Fri to the total, not to Thu."
-      },
-      {
-        "id": "D",
-        "text": "3/4",
-        "rationale": "The ratio is in the wrong order."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "36:27 = 4:3, i.e. 4/3.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "ratio",
-      "family:da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily ticket sales",
-        "headers": [
-          "Day",
-          "Tickets sold"
-        ],
-        "rows": [
-          [
-            "Mon",
-            "42"
-          ],
-          [
-            "Tue",
-            "17"
-          ],
-          [
-            "Wed",
-            "42"
-          ],
-          [
-            "Thu",
-            "27"
-          ],
-          [
-            "Fri",
-            "36"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "36/27"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q11",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of millimeters of rain for Apr to millimeters of rain for Feb?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.425531914893617,
-      "accepted": [
-        "20/47"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -0.574468085106383,
-          "note": "A ratio is a quotient, not a difference over a value."
-        },
-        {
-          "value": 0.4166666666666667,
-          "note": "Read the correct rows."
-        },
-        {
-          "value": 2.35,
-          "note": "The ratio is in the wrong order."
-        },
-        {
-          "value": 0.136986301369863,
-          "note": "That compares Apr to the total, not to Feb."
-        }
-      ]
-    },
-    "explanation": "20:47 = 20:47, i.e. 20/47.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "ratio",
-      "grid-in",
-      "family:ty_da_read"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "32"
-          ],
-          [
-            "Feb",
-            "47"
-          ],
-          [
-            "Mar",
-            "21"
-          ],
-          [
-            "Apr",
-            "20"
-          ],
-          [
-            "May",
-            "26"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "20/47"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q12",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "A sixth team is to be added to the table. How many points must it have so that the mean for all 6 teams is 26?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Use 6 rows after the addition, not 5."
-      },
-      {
-        "id": "C",
-        "text": "156",
-        "rationale": "That is the required total, not the added value."
-      },
-      {
-        "id": "D",
-        "text": "26",
-        "rationale": "The new value must pull the mean up; it is larger than the target mean."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Needed total = 26 × 6 = 156; minus the current total 125 gives 31.",
+    "explanation": "Mean = 195 ÷ 5 = 39; 56 − 39 = 17.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -929,31 +132,109 @@
         "rows": [
           [
             "Hawks",
-            "15"
+            "20"
           ],
           [
             "Bears",
-            "11"
+            "56"
           ],
           [
             "Otters",
-            "32"
+            "52"
           ],
           [
             "Lynx",
-            "41"
+            "20"
           ],
           [
             "Wolves",
-            "26"
+            "47"
           ]
         ]
       }
     },
-    "answer_verification": "mean=25;val=31"
+    "answer_verification": "mean=39;val=17"
   },
   {
-    "question_id": "sat-math-data-analysis-hard-q13",
+    "question_id": "sat-math-data-analysis-hard-q03",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "tables",
+    "prompt": "One value in the table is missing. The value for July is 75% of the sum of the values for April and May. What is the missing value?",
+    "answer": {
+      "type": "numeric",
+      "value": 80,
+      "accepted": [
+        "80"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 720,
+          "note": "This is the sum for April and May. Subtract the value for April."
+        },
+        {
+          "value": 405,
+          "note": "The value for July is 75% of the sum, so divide by 0.75; do not multiply."
+        },
+        {
+          "value": 100,
+          "note": "This leaves out the percent."
+        }
+      ]
+    },
+    "explanation": "The value for July, 540, is 75% of the sum, so the sum is 540/0.75 = 720. The value for May is 720 − 640 = 80.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "table",
+      "percent",
+      "grid-in",
+      "family:ty_table_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Visitors to a museum",
+        "headers": [
+          "Month",
+          "Visitors to a museum"
+        ],
+        "rows": [
+          [
+            "April",
+            "640"
+          ],
+          [
+            "May",
+            "?"
+          ],
+          [
+            "June",
+            "470"
+          ],
+          [
+            "July",
+            "540"
+          ],
+          [
+            "August",
+            "240"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=80"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q04",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -964,31 +245,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of centimeters for 5 plants in 2021 and 2022 (a total of 165 in 2021 and 156 in 2022). Which plant had the greatest percent increase in centimeters from 2021 to 2022?",
+    "prompt": "The table shows the number of bikes for 5 stores in 2023 and 2024 (a total of 248 in 2023 and 284 in 2024). Which store had the greatest percent increase in bikes from 2023 to 2024?",
     "choices": [
       {
         "id": "A",
-        "text": "B",
-        "rationale": "B changed by about −21%."
+        "text": "North",
+        "rationale": "North changed by about 32%, the largest raw increase but not the largest percent increase."
       },
       {
         "id": "B",
-        "text": "A",
-        "rationale": "A changed by about −81%."
+        "text": "West",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "D",
-        "rationale": "D changed by about −55%."
+        "text": "South",
+        "rationale": "South changed by about 36%."
       },
       {
         "id": "D",
-        "text": "C",
-        "rationale": "Correct."
+        "text": "East",
+        "rationale": "East changed by about 0%."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Percent change = (new − old)/old; C: 23/42 ≈ 55%, the greatest.",
+    "correct_choice": "B",
+    "explanation": "Divide each change by the 2023 value. For West that is 16/24, or about 67%, more than for any other store.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -999,45 +280,45 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Plant heights, 2021 and 2022",
+        "caption": "Bike sales by store, 2023 and 2024",
         "headers": [
-          "Plant",
-          "2021",
-          "2022"
+          "Store",
+          "2023",
+          "2024"
         ],
         "rows": [
           [
-            "A",
-            "26",
-            "5"
+            "North",
+            "69",
+            "91"
           ],
           [
-            "B",
-            "24",
-            "19"
-          ],
-          [
-            "C",
+            "South",
             "42",
-            "65"
+            "57"
           ],
           [
-            "D",
-            "40",
-            "18"
-          ],
-          [
-            "E",
+            "East",
             "33",
-            "49"
+            "33"
+          ],
+          [
+            "West",
+            "24",
+            "40"
+          ],
+          [
+            "Central",
+            "80",
+            "63"
           ]
         ]
       }
     },
-    "answer_verification": "C"
+    "answer_verification": "West"
   },
   {
-    "question_id": "sat-math-data-analysis-hard-q14",
+    "question_id": "sat-math-data-analysis-hard-q05",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1052,27 +333,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "y = 34x + 70",
-        "rationale": "The slope and the constant are swapped."
-      },
-      {
-        "id": "B",
-        "text": "y = 70x",
+        "text": "y = 3x",
         "rationale": "The relationship has a nonzero starting value; check x = 0."
       },
       {
+        "id": "B",
+        "text": "y = 3x + 30",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "y = 70x + 174",
-        "rationale": "174 is y when x = 2, not when x = 0."
+        "text": "y = 3x + 36",
+        "rationale": "36 is y when x = 2, not when x = 0."
       },
       {
         "id": "D",
-        "text": "y = 70x + 34",
-        "rationale": "Correct."
+        "text": "y = 30x + 3",
+        "rationale": "The slope and the constant are swapped."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Between rows, y changes by 70 per unit of x, so the rate is 70; then 174 = 70·2 + b gives b = 34.",
+    "correct_choice": "B",
+    "explanation": "From x = 2 to x = 9, y grows by 21, so the rate is 21/7 = 3. Then 36 = 3·2 + b gives b = 30.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1085,33 +366,33 @@
       "table": {
         "caption": "Recorded values",
         "headers": [
-          "Time (hours)",
-          "Distance (miles)"
+          "Number of items",
+          "Cost (dollars)"
         ],
         "rows": [
           [
             "2",
-            "174"
+            "36"
           ],
           [
-            "6",
-            "454"
+            "3",
+            "39"
           ],
           [
-            "7",
-            "524"
+            "8",
+            "54"
           ],
           [
             "9",
-            "664"
+            "57"
           ]
         ]
       }
     },
-    "answer_verification": "y=70x+34"
+    "answer_verification": "y=3x+30"
   },
   {
-    "question_id": "sat-math-data-analysis-hard-q15",
+    "question_id": "sat-math-data-analysis-hard-q06",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1122,31 +403,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of bikes recorded for 5 stores, 190 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table shows the number of tickets recorded for 5 days, 264 in all. Which of the following statements is supported by the data?",
     "choices": [
       {
         "id": "A",
-        "text": "Central accounts for more than half of the total bikes.",
-        "rationale": "61 is less than half of 190."
+        "text": "Thu accounts for more than half of the total tickets.",
+        "rationale": "67 is less than half of 264."
       },
       {
         "id": "B",
-        "text": "Exactly 3 of the stores recorded more bikes than the mean.",
-        "rationale": "The mean is 38.0; count the values above it: 2."
+        "text": "Exactly 2 of the days recorded more tickets than the mean.",
+        "rationale": "The mean is 52.8; count the values above it: 3."
       },
       {
         "id": "C",
-        "text": "Exactly 2 of the stores recorded more bikes than the mean.",
+        "text": "Exactly 3 of the days recorded more tickets than the mean.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The median number of bikes equals the mean.",
-        "rationale": "The median is 33 and the mean is 38.0."
+        "text": "The median number of tickets equals the mean.",
+        "rationale": "The median is 56 and the mean is 52.8."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The mean is 190/5 = 38.0; the values above it are East, Central (2 of them).",
+    "explanation": "The mean is 264/5 = 52.8. The days above it are Mon, Tue, Thu (3 in all).",
     "estimated_time_seconds": 105,
     "tags": [
       "data",
@@ -1157,31 +438,31 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "North",
-            "27"
+            "Mon",
+            "58"
           ],
           [
-            "South",
-            "21"
+            "Tue",
+            "56"
           ],
           [
-            "East",
+            "Wed",
+            "35"
+          ],
+          [
+            "Thu",
+            "67"
+          ],
+          [
+            "Fri",
             "48"
-          ],
-          [
-            "West",
-            "33"
-          ],
-          [
-            "Central",
-            "61"
           ]
         ]
       }
@@ -1189,85 +470,7 @@
     "answer_verification": "statement"
   },
   {
-    "question_id": "sat-math-data-analysis-hard-q16",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "tables",
-    "prompt": "One value in the table is missing. The value for Thursday is 80% of the sum of the values for Monday and Friday. What is the missing value?",
-    "answer": {
-      "type": "numeric",
-      "value": 35,
-      "accepted": [
-        "35"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 250,
-          "note": "This is the sum for Monday and Friday. Subtract the value for Monday."
-        },
-        {
-          "value": 160,
-          "note": "The value for Thursday is 80% of the sum, so divide by 0.8; do not multiply."
-        },
-        {
-          "value": 15,
-          "note": "This leaves out the percent."
-        }
-      ]
-    },
-    "explanation": "The value for Thursday, 200, is 80% of the sum, so the sum is 200/0.8 = 250. The value for Friday is 250 − 215 = 35.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "data",
-      "table",
-      "percent",
-      "grid-in",
-      "family:ty_table_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Meals served",
-        "headers": [
-          "Day",
-          "Meals served"
-        ],
-        "rows": [
-          [
-            "Monday",
-            "215"
-          ],
-          [
-            "Tuesday",
-            "300"
-          ],
-          [
-            "Wednesday",
-            "210"
-          ],
-          [
-            "Thursday",
-            "200"
-          ],
-          [
-            "Friday",
-            "?"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=35"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q17",
+    "question_id": "sat-math-data-analysis-hard-q07",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1278,31 +481,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table groups 43 students by score. Approximately what percent of the students fall in the 25–29 interval?",
+    "prompt": "The table groups 34 workers by commute. Approximately what percent of the workers are in the interval 10–14?",
     "choices": [
       {
         "id": "A",
-        "text": "9%",
-        "rationale": "Correct."
+        "text": "3%",
+        "rationale": "That is the count, not a percent."
       },
       {
         "id": "B",
         "text": "10%",
-        "rationale": "Divide by the total 43, not the rest."
+        "rationale": "Divide by the total 34, not by the rest."
       },
       {
         "id": "C",
-        "text": "88%",
-        "rationale": "That is the cumulative percent up to this interval."
+        "text": "9%",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4%",
-        "rationale": "That is the count, not a percent."
+        "text": "53%",
+        "rationale": "That is the percent of all intervals up to 10–14."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "4/43 × 100 ≈ 9%.",
+    "correct_choice": "C",
+    "explanation": "3/34 × 100 ≈ 9%.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1316,121 +519,37 @@
       "table": {
         "caption": "Frequency table",
         "headers": [
-          "Score",
-          "Number of students"
+          "Commute (minutes)",
+          "Number of workers"
         ],
         "rows": [
           [
-            "10–14",
+            "0–4",
+            "2"
+          ],
+          [
+            "5–9",
             "13"
           ],
           [
+            "10–14",
+            "3"
+          ],
+          [
             "15–19",
-            "9"
+            "2"
           ],
           [
             "20–24",
-            "12"
-          ],
-          [
-            "25–29",
-            "4"
-          ],
-          [
-            "30–34",
-            "5"
+            "14"
           ]
         ]
       }
     },
-    "answer_verification": "4/43"
+    "answer_verification": "3/34"
   },
   {
-    "question_id": "sat-math-data-analysis-hard-q18",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "sat-math-data-analysis-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of bikes that each of 5 stores sold, in two parts. The values add up to 333. Approximately what percent of the sum of all the values in the table is in the “Adult” column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "44%",
-        "rationale": "That is the share of the “Child” column."
-      },
-      {
-        "id": "B",
-        "text": "56%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "186%",
-        "rationale": "That is a count, not a percent."
-      },
-      {
-        "id": "D",
-        "text": "127%",
-        "rationale": "Divide by the grand total, not the other column."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "186/(186 + 147) × 100 ≈ 56%.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Bike sales by store",
-        "headers": [
-          "Store",
-          "Adult",
-          "Child"
-        ],
-        "rows": [
-          [
-            "North",
-            "42",
-            "11"
-          ],
-          [
-            "South",
-            "40",
-            "25"
-          ],
-          [
-            "East",
-            "59",
-            "12"
-          ],
-          [
-            "West",
-            "27",
-            "48"
-          ],
-          [
-            "Central",
-            "18",
-            "51"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "s1=186,s2=147"
-  },
-  {
-    "question_id": "sat-math-data-analysis-hard-q19",
+    "question_id": "sat-math-data-analysis-hard-q08",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1441,34 +560,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows five values. After two more values, equal to each other, are added to the data set, the mean of all 7 values is 347. What is the value of each added number?",
+    "prompt": "The table shows five values. After two more values, equal to each other, are added to the data set, the mean of all 7 values is 374. What is the value of each added number?",
     "answer": {
       "type": "numeric",
-      "value": 447,
+      "value": 424,
       "accepted": [
-        "447"
+        "424"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 347,
-          "note": "Adding values equal to 347 would leave the mean between the old mean, 307, and 347."
+          "value": 374,
+          "note": "Adding values equal to 374 would leave the mean between the old mean, 354, and 374."
         },
         {
-          "value": 894,
+          "value": 848,
           "note": "This is the sum of the two added values."
         },
         {
-          "value": 2429,
+          "value": 2618,
           "note": "This is the total that all 7 values must have."
         },
         {
-          "value": 387,
+          "value": 394,
           "note": "The five old values count five times as much as one new value."
         }
       ]
     },
-    "explanation": "The five values add up to 1,535. For 7 values with a mean of 347, the total must be 7 · 347 = 2,429. The two added values make up 2,429 − 1,535 = 894, so each is 447.",
+    "explanation": "The five values add up to 1,770. For 7 values with a mean of 374, the total must be 7 · 374 = 2,618. The two added values make up 2,618 − 1,770 = 848, so each is 424.",
     "estimated_time_seconds": 120,
     "tags": [
       "data",
@@ -1488,28 +607,930 @@
         "rows": [
           [
             "Monday",
-            "195"
+            "455"
           ],
           [
             "Tuesday",
-            "300"
+            "265"
           ],
           [
             "Wednesday",
-            "490"
+            "465"
           ],
           [
             "Thursday",
-            "205"
+            "200"
           ],
           [
             "Friday",
-            "345"
+            "385"
           ]
         ]
       }
     },
-    "answer_verification": "answer=447"
+    "answer_verification": "answer=424"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q09",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of tickets sold on each of 5 days, in two parts. The values add up to 547. Approximately what percent of the sum of all the values in the table is in the “Matinee” column?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "50%",
+        "rationale": "That would need two columns with equal totals."
+      },
+      {
+        "id": "B",
+        "text": "56%",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "44%",
+        "rationale": "That is the share of the “Evening” column."
+      },
+      {
+        "id": "D",
+        "text": "127%",
+        "rationale": "Divide by the grand total, not by the other column."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The “Matinee” column adds up to 306, and 306/(306 + 241) × 100 ≈ 56%.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "two-series",
+      "family:da_two_series"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Matinee",
+          "Evening"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "75",
+            "49"
+          ],
+          [
+            "Tue",
+            "52",
+            "33"
+          ],
+          [
+            "Wed",
+            "75",
+            "51"
+          ],
+          [
+            "Thu",
+            "37",
+            "58"
+          ],
+          [
+            "Fri",
+            "67",
+            "50"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "s1=306,s2=241"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q10",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "graphs",
+    "prompt": "Dmitri takes a bus to the library. The graph shows the distance from home, in miles, x minutes after the start. What was the average speed over the whole trip, the stop included, in miles per hour?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6.75",
+        "rationale": "This counts the time of the stop twice."
+      },
+      {
+        "id": "B",
+        "text": "5.25",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "That is the speed on the slowest part."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Dmitri covers 9 miles in 60 minutes. In an hour that would be 9 ÷ 60 × 60 = 9 miles.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "data",
+      "graph",
+      "average-speed",
+      "family:sg_journey"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (minutes)",
+        "y_label": "Distance (miles)",
+        "x_min": 0,
+        "x_max": 70,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                30,
+                1
+              ],
+              [
+                50,
+                6
+              ],
+              [
+                60,
+                9
+              ]
+            ],
+            "markers": true
+          }
+        ],
+        "alt": "Straight lines join the points (0, 0), (10, 1), (30, 1), (50, 6), (60, 9). Horizontal axis: Time (minutes), 0 to 70. Vertical axis: Distance (miles), 0 to 10."
+      }
+    },
+    "answer_verification": "val=9"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q11",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the ratio of tickets for Mon to tickets for Wed?",
+    "answer": {
+      "type": "numeric",
+      "value": 3.5454545454545454,
+      "accepted": [
+        "39/11"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2.5454545454545454,
+          "note": "This divides the difference of the two values, not the first value itself."
+        },
+        {
+          "value": 0.2805755395683453,
+          "note": "That compares Mon to the total, not to Wed."
+        },
+        {
+          "value": 0.28205128205128205,
+          "note": "The ratio is in the wrong order."
+        },
+        {
+          "value": 0.07913669064748201,
+          "note": "That compares Wed to the total, not Mon to Wed."
+        }
+      ]
+    },
+    "explanation": "Mon has 39 and Wed has 11. The ratio is 39/11.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "ratio",
+      "grid-in",
+      "family:ty_da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily ticket sales",
+        "headers": [
+          "Day",
+          "Tickets sold"
+        ],
+        "rows": [
+          [
+            "Mon",
+            "39"
+          ],
+          [
+            "Tue",
+            "31"
+          ],
+          [
+            "Wed",
+            "11"
+          ],
+          [
+            "Thu",
+            "13"
+          ],
+          [
+            "Fri",
+            "45"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "39/11"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q12",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the ratio of bikes for South to bikes for North?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/19",
+        "rationale": "The ratio is in the wrong order."
+      },
+      {
+        "id": "B",
+        "text": "19/72",
+        "rationale": "That compares South to the total, not to North."
+      },
+      {
+        "id": "C",
+        "text": "1/8",
+        "rationale": "That compares North to the total, not South to North."
+      },
+      {
+        "id": "D",
+        "text": "19/9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "South has 38 and North has 18. The ratio is 38/18 = 19/9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "ratio",
+      "family:da_read"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "18"
+          ],
+          [
+            "South",
+            "38"
+          ],
+          [
+            "East",
+            "48"
+          ],
+          [
+            "West",
+            "17"
+          ],
+          [
+            "Central",
+            "23"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "38/18"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q13",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "A sixth team is to be added to the table. How many points must it have so that the mean for all 6 teams is 41?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "Use 6 rows after the addition, not 5."
+      },
+      {
+        "id": "B",
+        "text": "41",
+        "rationale": "The new value must pull the mean up; it is larger than the target mean."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is how much the mean has to rise, not the added value."
+      },
+      {
+        "id": "D",
+        "text": "66",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Needed total = 41 × 6 = 246; minus the current total 180 gives 66.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "33"
+          ],
+          [
+            "Bears",
+            "54"
+          ],
+          [
+            "Otters",
+            "13"
+          ],
+          [
+            "Lynx",
+            "42"
+          ],
+          [
+            "Wolves",
+            "38"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "mean=36;val=66"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q14",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes for 5 stores in 2022 and 2023 (a total of 255 in 2022 and 240 in 2023). Which store had the greatest percent increase in bikes from 2022 to 2023?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Central",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "South",
+        "rationale": "South changed by about 0%."
+      },
+      {
+        "id": "C",
+        "text": "East",
+        "rationale": "East changed by about −43%."
+      },
+      {
+        "id": "D",
+        "text": "North",
+        "rationale": "North changed by about 14%."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Divide each change by the 2022 value. For Central that is 10/31, or about 32%, more than for any other store.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:da_two_year"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store, 2022 and 2023",
+        "headers": [
+          "Store",
+          "2022",
+          "2023"
+        ],
+        "rows": [
+          [
+            "North",
+            "43",
+            "49"
+          ],
+          [
+            "South",
+            "69",
+            "69"
+          ],
+          [
+            "East",
+            "46",
+            "26"
+          ],
+          [
+            "West",
+            "66",
+            "55"
+          ],
+          [
+            "Central",
+            "31",
+            "41"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Central"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q15",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "graphs",
+    "prompt": "The values in the table follow a linear relationship. Which equation gives the second quantity y in terms of the first quantity x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "y = 17x + 50",
+        "rationale": "The slope and the constant are swapped."
+      },
+      {
+        "id": "B",
+        "text": "y = 50x + 67",
+        "rationale": "67 is y when x = 1, not when x = 0."
+      },
+      {
+        "id": "C",
+        "text": "y = 50x",
+        "rationale": "The relationship has a nonzero starting value; check x = 0."
+      },
+      {
+        "id": "D",
+        "text": "y = 50x + 17",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "From x = 1 to x = 9, y grows by 400, so the rate is 400/8 = 50. Then 67 = 50·1 + b gives b = 17.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "linear",
+      "family:da_rate_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Recorded values",
+        "headers": [
+          "Time (hours)",
+          "Distance (miles)"
+        ],
+        "rows": [
+          [
+            "1",
+            "67"
+          ],
+          [
+            "5",
+            "267"
+          ],
+          [
+            "8",
+            "417"
+          ],
+          [
+            "9",
+            "467"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "y=50x+17"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q16",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "tables",
+    "prompt": "One value in the table is missing. The value for Tuesday is 40% of the sum of the values for Wednesday and Monday. What is the missing value?",
+    "answer": {
+      "type": "numeric",
+      "value": 540,
+      "accepted": [
+        "540"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 800,
+          "note": "This is the sum for Wednesday and Monday. Subtract the value for Wednesday."
+        },
+        {
+          "value": 128,
+          "note": "The value for Tuesday is 40% of the sum, so divide by 0.4; do not multiply."
+        },
+        {
+          "value": 60,
+          "note": "This leaves out the percent."
+        }
+      ]
+    },
+    "explanation": "The value for Tuesday, 320, is 40% of the sum, so the sum is 320/0.4 = 800. The value for Monday is 800 − 260 = 540.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "table",
+      "percent",
+      "grid-in",
+      "family:ty_table_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Meals served",
+        "headers": [
+          "Day",
+          "Meals served"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "?"
+          ],
+          [
+            "Tuesday",
+            "320"
+          ],
+          [
+            "Wednesday",
+            "260"
+          ],
+          [
+            "Thursday",
+            "110"
+          ],
+          [
+            "Friday",
+            "145"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=540"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q17",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes recorded for 5 stores, 235 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Exactly 2 of the stores recorded more bikes than the mean.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Exactly 3 of the stores recorded more bikes than the mean.",
+        "rationale": "The mean is 47; count the values above it: 2."
+      },
+      {
+        "id": "C",
+        "text": "The median number of bikes equals the mean.",
+        "rationale": "The median is 44 and the mean is 47."
+      },
+      {
+        "id": "D",
+        "text": "Central accounts for more than half of the total bikes.",
+        "rationale": "63 is less than half of 235."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The mean is 235/5 = 47. The stores above it are East, Central (2 in all).",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "25"
+          ],
+          [
+            "South",
+            "43"
+          ],
+          [
+            "East",
+            "60"
+          ],
+          [
+            "West",
+            "44"
+          ],
+          [
+            "Central",
+            "63"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q18",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table groups 37 workers by commute. Approximately what percent of the workers are in the interval 15–19?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84%",
+        "rationale": "That is the percent of all intervals up to 15–19."
+      },
+      {
+        "id": "B",
+        "text": "20%",
+        "rationale": "That would be an equal share for each of the 5 intervals."
+      },
+      {
+        "id": "C",
+        "text": "16%",
+        "rationale": "Divide by the total 37, not by the rest."
+      },
+      {
+        "id": "D",
+        "text": "14%",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "5/37 × 100 ≈ 14%.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "histogram",
+      "percent",
+      "family:da_interval_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Commute (minutes)",
+          "Number of workers"
+        ],
+        "rows": [
+          [
+            "0–4",
+            "13"
+          ],
+          [
+            "5–9",
+            "6"
+          ],
+          [
+            "10–14",
+            "7"
+          ],
+          [
+            "15–19",
+            "5"
+          ],
+          [
+            "20–24",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "5/37"
+  },
+  {
+    "question_id": "sat-math-data-analysis-hard-q19",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "sat-math-data-analysis-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "tables",
+    "prompt": "The table shows five values. After one more value is added to the data set, the mean of all 6 values is 518. What is the added value?",
+    "answer": {
+      "type": "numeric",
+      "value": 468,
+      "accepted": [
+        "468"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 518,
+          "note": "Adding a value equal to 518 would leave the mean between the old mean, 528, and 518."
+        },
+        {
+          "value": 3108,
+          "note": "This is the total that all 6 values must have."
+        },
+        {
+          "value": 508,
+          "note": "The five old values count five times as much as one new value."
+        }
+      ]
+    },
+    "explanation": "The five values add up to 2,640. For 6 values with a mean of 518, the total must be 6 · 518 = 3,108. The added value is 3,108 − 2,640 = 468.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "grid-in",
+      "family:ty_table_mean"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Visitors to a museum",
+        "headers": [
+          "Month",
+          "Visitors to a museum"
+        ],
+        "rows": [
+          [
+            "April",
+            "230"
+          ],
+          [
+            "May",
+            "880"
+          ],
+          [
+            "June",
+            "520"
+          ],
+          [
+            "July",
+            "390"
+          ],
+          [
+            "August",
+            "620"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=468"
   },
   {
     "question_id": "sat-math-data-analysis-hard-q20",
@@ -1523,70 +1544,76 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the ratio of millimeters of rain for May to millimeters of rain for Apr?",
+    "prompt": "The table shows the number of tickets sold on each of 5 days, in two parts. The values add up to 438. What is the mean of the “Online” values minus the mean of the “At the door” values?",
     "choices": [
       {
         "id": "A",
-        "text": "17/46",
-        "rationale": "The ratio is in the wrong order."
+        "text": "−78",
+        "rationale": "Divide the difference in totals by 5."
       },
       {
         "id": "B",
-        "text": "46/17",
+        "text": "−15.6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "23/105",
-        "rationale": "That compares May to the total, not to Apr."
+        "text": "−62.4",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "29/17",
-        "rationale": "A ratio is a quotient, not a difference over a value."
+        "text": "−70.2",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       }
     ],
     "correct_choice": "B",
-    "explanation": "46:17 = 46:17, i.e. 46/17.",
-    "estimated_time_seconds": 85,
+    "explanation": "The two means are 180/5 and 258/5. Their difference is (180 − 258)/5 = −15.6.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "ratio",
-      "family:da_read"
+      "two-series",
+      "family:da_two_series"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Month",
-          "Rainfall (mm)"
+          "Day",
+          "Online",
+          "At the door"
         ],
         "rows": [
           [
-            "Jan",
+            "Mon",
+            "71",
+            "11"
+          ],
+          [
+            "Tue",
+            "49",
+            "53"
+          ],
+          [
+            "Wed",
+            "13",
             "59"
           ],
           [
-            "Feb",
+            "Thu",
+            "11",
             "60"
           ],
           [
-            "Mar",
-            "28"
-          ],
-          [
-            "Apr",
-            "17"
-          ],
-          [
-            "May",
-            "46"
+            "Fri",
+            "36",
+            "75"
           ]
         ]
       }
     },
-    "answer_verification": "46/17"
+    "answer_verification": "s1=180,s2=258"
   }
 ]

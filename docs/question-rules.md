@@ -113,6 +113,17 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   all 559 such questions, so none of them needed the table. Offer true facts that agree with
   the claim as well, a smaller change in the same direction among them.
   `tools/tests/test_table_claims.py` reads every option back against the table.
+- Form: every form that a type offers is right in some of its questions. Until v3.21 the semicolon
+  before "however", the only verb of its number and the simplest of four openings were right every
+  time, so ten questions taught the eleventh. Write contexts in which each of the same four options
+  is right (a time in the sentence that rules out a verb of the right number; an adverb that
+  interrupts one clause) and draw the context first. `tools/tests/test_rw_tells.py` learns the
+  answers from the form of the options alone and must stay near chance for two live options; for
+  evidence questions the limit is 0.45.
+- A reason that would fit any wrong option ("This is accurate, but it does not ...") is not a reason.
+  Say what the option does instead of the goal, or what it leaves out.
+- A usage that careful writers accept is never offered as an error. The official lists and answer
+  explanations decide what is asked (`docs/fact-checks/v320-grammar.md`, `v321-satrw.md`).
 - Numbers: the right answer is not usually the smallest, the largest or the middle value.
   Calculation families pass their wrong answers through `ap_core.by_rank`, which picks
   three so the right answer's rank is spread. It uses the family's own wrong answers
@@ -199,6 +210,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong option in a draft question is a sentence a careful student might really write: on the
   topic, true, and failing for one reason that its note can state. An insult to the reader or a
   fact about something else is thrown out at sight (blind reading of December 2026).
+- Every wrong option has a note of its own, about this option in this text. Until v3.21 the short AP Lang sets
+  shared eight notes ("The passage does not support that reading ...") among 540 options, which teaches nothing.
+- A claim that a draft's evidence is said to support says no more than the evidence does. "One of the cheapest ways to
+  protect people from heat" was keyed for two temperatures that say nothing about cost.
 - Drafts by different students sound different. Nine drafts with the same plan (a relative, one
   poll, a fair concession, a short last line) read as one practised columnist.
 - A sentence offered to replace or join another in a draft is read with the sentence after it:
@@ -221,6 +236,16 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- 150 words is the official limit for the text of one question, both texts of a pair together, and a word counts as
+  six characters. It holds for every pair of the suite (`test_passages.py`); 13 pairs of about 200 words were cut to it.
+- Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
+  voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
+  the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
+- A note on a word question says what the other sense would fit ("A plumber lags a pipe by wrapping it"), not that the
+  sense "is not meant". When a passage is reworded, its notes are read again: `tools/tests/test_passage_quotes.py` finds
+  the ones that quote words the passage no longer has.
+- A figure from a famous study is taken from the study's own table. "A second mint raises tips by 23 percent" is
+  repeated everywhere; by accounts of its table, tips were 23 percent of the bill, a rise of 21 (`fact-checks/v321-sat-texts.md`).
 - ACT English essays (`act_essays.py`): about 250 to 340 words in five paragraphs, ten
   questions in the mix 4 Conventions, 2 Knowledge of Language, 4 Production of Writing.
   A tested portion is written `[3: wording as written]`, a point in the text `[3]`,
@@ -231,6 +256,12 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   before generating: it must read as clean prose. A pronoun question needs one possible
   antecedent: the first draft asked about "them" where both "the plot" and "the plants"
   could be meant, and was rewritten.
+  Knowledge of Language means concision, a precise word, tone, or style; a commonly confused
+  word counts as Conventions, and the enhanced ACT has no question on idiom alone ("opposed to").
+- ACT Reading sets (`passages_long_sets.py`, `passages_long_sets2.py`): each question has one of the
+  kinds in `passages_long.KINDS`, which are ACT's own question forms, and over all sets the three
+  reporting categories keep their official shares (a test counts them). What a note or an option
+  puts in quotation marks must stand in the passage word for word (a test reads them back).
 - When a "should the writer add this sentence" question is keyed Yes, read the sentence
   after the insertion point with the addition in place: a pronoun there ("It does not
   explain ...") must still point to what it pointed to before.
@@ -294,6 +325,10 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - Every pair of terms that one situation could illustrate is listed in the module's
   `OVERLAPS`, so the two are never offered against each other.
 - Situations are concrete cases, one or two sentences, that fit one term only.
+- Two wrong options never say the same thing in other words ("the same quantity whatever the price" beside "a
+  vertical line"): a student strikes out both at once. Compare meanings, not wording.
+- A special case and the wider term are not offered against each other: a supply that does not respond at all is
+  "perfectly inelastic" and also "inelastic"; consumer surplus is also a "surplus".
 
 - Public-domain texts are extracted by script from a Project Gutenberg edition
   (`lit_texts.py`), never typed from memory, and the title line carries the year. A test
@@ -302,6 +337,9 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   imitates no named writer. In a hard AP Literature set, one wrong option of each question
   is a reading that is partly true, and its note says which part; a line number is checked
   against the line (`tools/tests/test_lit3.py`).
+- Every AP Literature reading question carries the code of its skill in the course description ("pm4.C"),
+  and `content/coverage/aplit.json` counts them. The exam does not ask for the name of a form, a meter or a
+  rhyme scheme, so no question does: ask what the pattern does for the poem (`tools/tests/test_lit_skills.py`).
 
 ## 8. Teaching
 
@@ -394,6 +432,11 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong statement is not the right one turned round. "A is higher than B" beside "B is
   higher than A" tells the student that one of the pair is the answer; compare another
   pair in the wrong option.
+- The options alone must not give the point away: three points in one corner of the plane and
+  the right one in another can be told apart without the graph. Put a wrong point near the
+  right one and the others far from each other.
+- "Which form displays the minimum as a constant?" needs numbers of which no other form shows
+  the same one by chance: 3(x + 8)² − 3 beside 3x² + 48x + 189 shows a 3 in both. Draw again.
 - An axis title is short where the tick labels are wide. The title of the vertical axis is
   drawn beside the middle tick: beside "1,000" on a tenfold scale it has room for one
   word ("Survivors", "y"), and the unit goes in the prompt and the caption.
@@ -509,6 +552,52 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `accepted`, the explanation names them all, and it says to type only one.
 - A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
   not worth a note.
+- A note says what the wrong number is, in the question's own numbers ("This is y at the other
+  solution, where x = −3"), not in a formula with letters that the question does not show.
+- Numbers of 1,000 and more have a comma in the prompt, the explanation and the notes
+  (`util.grouped`). Years do not.
+- The explanation ends in a form that fits the answer field. If the key cannot be typed as the
+  explanation writes it (168/25), it says what to type (6.72).
+
+## A second right option
+
+- No wrong option says the same as the right one in other words: a list in another order ("6 and 0"
+  beside "0 and 6"), an expression in another form, an equation solved for the other letter.
+  `tools/audit/twins.py` looks for these in every exam. December 2026: 57 shipped questions had one.
+- A question that wants one particular form or order says so ("in factored form", "from top to
+  bottom"); then an equal option is a fair trap, and the check leaves it alone.
+- Judge every option from the prompt, not only the key: a family is solved when exactly one option
+  passes (`tools/tests/test_gaps_solved.py` is an example). Checking only the key missed all 57.
+- Two estimates whose ranges overlap a little may still differ. Ask only when the gap is within one
+  margin of error or beyond both, and give each sample a margin that its size can have.
+
+## Rules from the review of ACT Science (December 2026)
+
+- **No form of option is always wrong.** "The values are tied", "It would never reach it", "Neither; both were the same"
+  and "the color of the wires" were offered in every question of their family and never right, so they left three
+  options, and often two. Count, over a few hundred draws, how often each kind of option is right (numbers replaced by
+  one sign); a kind that is offered in one question of seven or more has to be right sometimes, or go.
+- **One right answer said in one way for every draw is a tell** ("Serve as a control ..."). Write three, of different
+  lengths, and more wrong ones than are needed, and let the length choose among them (`science_gen._by_length`).
+- **Two names for one thing are two right answers.** "The trial at 0 µg/mL" and "the trial with the greatest count" were the
+  same trial wherever the treatment lowers the result.
+- **No wrong range may share part of the right one.** "Between 5.3 cm and 7.2 cm" is true whenever "between 5.3 cm and
+  6.2 cm" is. Ranges may touch at an end and no more. In the same way 0.503 is "approximately half" and also "more than
+  half": do not offer both.
+- **A number beside a label must fit the label.** Volumes under "0.10 M base" came from a base drawn at random; a turbine
+  with 0.5 m blades gave more power than the wind holds. Work one row out by hand for every labeled condition.
+- **No ratio, percent change or "twice" of a temperature in °C or of a pH.** Their zero is not "none".
+- **A finding that is to support one view must fit that view's stage of events.** Butterflies missing on arrival at the
+  winter forest do not show deaths in winter.
+
+## Rules from the blind reading of the grammar types (December 2026)
+
+- **Every combination a type can draw must make sense:** the subject can do what the verb says, the time phrase fits, and the
+  sentences around the blank belong to that row. General filler ("It was the best news of the week") fits almost nothing.
+- **Look for the second reading of a wrong option.** "The jury has to choose" is English, "our musicians" can be thanked, and two
+  very short clauses may do without the comma.
+- **Measure length over the distinct questions,** not only over draws: the bank keeps each question once, so a kind with few
+  rows shrinks and the shares move.
 
 ## Checklist before a content change is done
 

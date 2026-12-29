@@ -11,16 +11,16 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_log_inverses",
-    "prompt": "If f(x) = 5ˣ, what is f⁻¹(625)?",
+    "prompt": "If f(x) = 5ˣ, what is f⁻¹(125)?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "125",
+        "rationale": "f⁻¹ returns the exponent, not the power."
       },
       {
         "id": "B",
-        "text": "4",
+        "text": "3",
         "rationale": "Correct."
       },
       {
@@ -30,19 +30,19 @@
       },
       {
         "id": "D",
-        "text": "625",
-        "rationale": "f⁻¹ returns the exponent, not the power."
+        "text": "1/125",
+        "rationale": "f⁻¹ is the inverse function, not the reciprocal."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f⁻¹(x) = log₅(x), and 5⁴ = 625, so the value is 4.",
+    "explanation": "f⁻¹(x) = log₅(x), and 5³ = 125, so the value is 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "inverse",
       "logarithm",
       "family:fc_exp_log"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "3"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_equations",
-    "prompt": "What value of x satisfies 2^(x + 4) = 16?",
+    "prompt": "What value of x satisfies 3^(x − 4) = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
+        "text": "−2",
         "rationale": "Subtract, do not add, when isolating x."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Write 16 as a power of 2 first."
+        "text": "13",
+        "rationale": "Write 9 as a power of 3 first."
       },
       {
         "id": "C",
-        "text": "4",
+        "text": "2",
         "rationale": "Account for the constant in the exponent."
       },
       {
         "id": "D",
-        "text": "0",
+        "text": "6",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "16 = 2⁴, so x + 4 = 4 and x = 0.",
+    "explanation": "9 = 3², so x − 4 = 2 and x = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
       "equations",
       "family:xm_equations"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "6"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q03",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "exponential_models",
-    "prompt": "A quantity starts at 300 and doubles every 3 hours. What is its value after 6 hours?",
+    "prompt": "A quantity starts at 50 and doubles every 3 hours. What is its value after 6 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "1204",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "200",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "600",
-        "rationale": "More than one period has passed."
+        "text": "100",
+        "rationale": "That is one period too few. Count the periods: 6 ÷ 3 = 2."
       },
       {
         "id": "C",
-        "text": "2400",
-        "rationale": "Count the periods: 6 ÷ 3."
+        "text": "400",
+        "rationale": "That is one period too many. Count the periods: 6 ÷ 3 = 2."
       },
       {
         "id": "D",
-        "text": "1200",
-        "rationale": "Correct."
+        "text": "150",
+        "rationale": "That adds 50 in every period. Doubling adds as much as is there already."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "6 hours is 2 periods, so the value is 300·2² = 1200.",
+    "correct_choice": "A",
+    "explanation": "6 hours is 2 periods, so the value is 50·2² = 200.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
       "models",
       "family:xm_growth"
     ],
-    "answer_verification": "val=1200"
+    "answer_verification": "200"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q04",
@@ -144,40 +144,79 @@
     "lesson_id": "apprecalc-precalc-exp-log-models-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "For x = 0, 1, 2 and 3, the values of y are 4, 40, 400, 4000. Which plot of these data is a straight line?",
+    "question_type": "data_interpretation",
+    "subskill": "model_validation",
+    "prompt": "An exponential model is fitted to data on the number of songs a player streams after x days. The table shows actual and predicted values. What is the residual at x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "y² against x",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "34",
+        "rationale": "That is the actual value."
       },
       {
         "id": "B",
-        "text": "y against x",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "3",
+        "rationale": "That is the residual at x = 2."
       },
       {
         "id": "C",
-        "text": "y against x²",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "33",
+        "rationale": "That is the predicted value."
       },
       {
         "id": "D",
-        "text": "log y against x",
+        "text": "1",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Each y is 10 times the one before, so y = 4·10ˣ is exponential and log y is linear in x.",
-    "estimated_time_seconds": 80,
+    "explanation": "The residual is actual minus predicted: 34 − 33 = 1.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "exponential",
-      "semi-log",
-      "family:xm_semilog"
+      "models",
+      "residuals",
+      "table",
+      "family:mv_errors"
     ],
-    "answer_verification": "log y against x"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Data and model",
+        "headers": [
+          "x",
+          "Actual",
+          "Predicted"
+        ],
+        "rows": [
+          [
+            "1",
+            "7",
+            "8"
+          ],
+          [
+            "2",
+            "16",
+            "13"
+          ],
+          [
+            "3",
+            "16",
+            "20"
+          ],
+          [
+            "4",
+            "34",
+            "33"
+          ],
+          [
+            "5",
+            "49",
+            "52"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "1"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q05",
@@ -190,32 +229,122 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "model_validation",
-    "prompt": "The scatterplot shows a set of data and a line of fit. What is the residual for the data point at x = 2?",
+    "subskill": "semi_log",
+    "prompt": "For x = 0, 1, 2 and 3, the values of y are 9, 18, 36, 72. Which plot of these data is a straight line?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
-        "rationale": "A residual is the actual value minus the predicted value, in that order."
+        "text": "y against x²",
+        "rationale": "From x² = 0 to 1 y rises by 9, and from 1 to 4 by 18. The slope is not constant."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "log y against x",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Read both heights from the grid."
+        "text": "y against log x",
+        "rationale": "That is a line when equal factors of x, not equal steps, add equal amounts to y."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "Read both heights from the grid."
+        "text": "y against x",
+        "rationale": "y rises by 9, then by 18: not by equal steps."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At x = 2 the data point is at height 10 and the line is at height 9. Residual = actual − predicted = 10 − 9 = 1.",
+    "explanation": "Each y is 2 times the one before, so y = 9·2ˣ is exponential and log y is linear in x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "exponential",
+      "semi-log",
+      "family:xm_semilog"
+    ],
+    "answer_verification": "log y against x"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-easy-q06",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverse_of_transformed",
+    "prompt": "What is the inverse function of f(x) = eˣ − 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f⁻¹(x) = 1/(eˣ − 8)",
+        "rationale": "That is the reciprocal, not the inverse function."
+      },
+      {
+        "id": "B",
+        "text": "f⁻¹(x) = ln x + 8",
+        "rationale": "The + 8 comes before the logarithm, so it is inside."
+      },
+      {
+        "id": "C",
+        "text": "f⁻¹(x) = ln(x + 8)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f⁻¹(x) = ln(x − 8)",
+        "rationale": "To undo − 8, add 8."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y = eˣ − 8 means eˣ = y + 8, so x = ln(y + 8). Then exchange x and y.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "inverse",
+      "exponential",
+      "family:iv_exp_log"
+    ],
+    "answer_verification": "f⁻¹(x) = ln(x + 8)"
+  },
+  {
+    "question_id": "apprecalc-precalc-exp-log-models-easy-q07",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exp_log_models",
+    "lesson_id": "apprecalc-precalc-exp-log-models-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "model_validation",
+    "prompt": "The scatterplot shows a set of data and a line of fit. What is the residual for the data point at x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The data point is at height 7 and the line at height 6."
+      },
+      {
+        "id": "B",
+        "text": "−2",
+        "rationale": "The data point is at height 7 and the line at height 6."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "A residual is the actual value minus the predicted value, in that order."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "At x = 3 the data point is at height 7 and the line is at height 6. Residual = actual − predicted = 7 − 6 = 1.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -269,11 +398,11 @@
             "points": [
               [
                 0,
-                11
+                3
               ],
               [
                 9,
-                2
+                12
               ]
             ],
             "color": "ink"
@@ -282,17 +411,17 @@
         "points": [
           {
             "x": 1,
-            "y": 12,
+            "y": 2,
             "color": "accent"
           },
           {
             "x": 2,
-            "y": 10,
+            "y": 6,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 8,
+            "y": 7,
             "color": "accent"
           },
           {
@@ -302,32 +431,32 @@
           },
           {
             "x": 5,
-            "y": 5,
+            "y": 9,
             "color": "accent"
           },
           {
             "x": 6,
-            "y": 4,
+            "y": 8,
             "color": "accent"
           },
           {
             "x": 7,
-            "y": 3,
+            "y": 9,
             "color": "accent"
           },
           {
             "x": 8,
-            "y": 2,
+            "y": 11,
             "color": "accent"
           }
         ],
-        "alt": "Scatterplot of the points (1, 12), (2, 10), (3, 8), (4, 8), (5, 5), (6, 4), (7, 3), (8, 2), with a line of fit through (0, 11) and (9, 2). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
+        "alt": "Scatterplot of the points (1, 2), (2, 6), (3, 7), (4, 8), (5, 9), (6, 8), (7, 9), (8, 11), with a line of fit through (0, 3) and (9, 12). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
       }
     },
     "answer_verification": "1"
   },
   {
-    "question_id": "apprecalc-precalc-exp-log-models-easy-q06",
+    "question_id": "apprecalc-precalc-exp-log-models-easy-q08",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -338,31 +467,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "semi_log",
-    "prompt": "The semi-log plot shows the number of trees infected by a blight, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. What is the value of y when x = 0?",
+    "prompt": "The semi-log plot shows the brightness of a cooling ember, in arbitrary units, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. What is the value of y when x = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "1,000",
-        "rationale": "Find x on the horizontal axis, go up to the point, then read across to the vertical scale."
+        "text": "30,000",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "Find x on the horizontal axis, go up to the point, then read across to the vertical scale."
+        "text": "100,000",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "C",
-        "text": "1",
+        "text": "10,000",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Find x on the horizontal axis, go up to the point, then read across to the vertical scale."
+        "text": "20,000",
+        "rationale": "That is double the answer: check each step of the calculation."
       }
     ],
     "correct_choice": "C",
-    "explanation": "At x = 0 the point is on the grid line for 1.",
+    "explanation": "At x = 0 the point is on the grid line for 10,000.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -420,11 +549,11 @@
             "points": [
               [
                 0,
-                0.0
+                4.0
               ],
               [
                 8,
-                4.0
+                0.0
               ]
             ],
             "label_at": "none",
@@ -434,22 +563,22 @@
         "points": [
           {
             "x": 0,
-            "y": 0.0,
+            "y": 4.0,
             "color": "accent"
           },
           {
             "x": 1,
-            "y": 0.5,
+            "y": 3.5,
             "color": "accent"
           },
           {
             "x": 2,
-            "y": 1.0,
+            "y": 3.0,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 1.5,
+            "y": 2.5,
             "color": "accent"
           },
           {
@@ -459,119 +588,29 @@
           },
           {
             "x": 5,
-            "y": 2.5,
+            "y": 1.5,
             "color": "accent"
           },
           {
             "x": 6,
-            "y": 3.0,
+            "y": 1.0,
             "color": "accent"
           },
           {
             "x": 7,
-            "y": 3.5,
+            "y": 0.5,
             "color": "accent"
           },
           {
             "x": 8,
-            "y": 4.0,
+            "y": 0.0,
             "color": "accent"
           }
         ],
-        "alt": "Points on a straight line: y = 1 at x = 0, y = 10 at x = 2, y = 100 at x = 4, y = 1,000 at x = 6, y = 10,000 at x = 8. The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to 8."
+        "alt": "Points on a straight line: y = 10,000 at x = 0, y = 1,000 at x = 2, y = 100 at x = 4, y = 10 at x = 6, y = 1 at x = 8. The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to 8."
       }
     },
-    "answer_verification": "1"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-easy-q07",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_log_inverses",
-    "prompt": "If f(x) = 3ˣ, what is f⁻¹(81)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Count the factors of the base."
-      },
-      {
-        "id": "B",
-        "text": "81",
-        "rationale": "f⁻¹ returns the exponent, not the power."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "That is the base."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f⁻¹(x) = log₃(x), and 3⁴ = 81, so the value is 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "inverse",
-      "logarithm",
-      "family:fc_exp_log"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apprecalc-precalc-exp-log-models-easy-q08",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exp_log_models",
-    "lesson_id": "apprecalc-precalc-exp-log-models-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "exponential_equations",
-    "prompt": "What value of x satisfies 5^(x − 2) = 25?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Account for the constant in the exponent."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "27",
-        "rationale": "Write 25 as a power of 5 first."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "Subtract, do not add, when isolating x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "25 = 5², so x − 2 = 2 and x = 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "exponential",
-      "equations",
-      "family:xm_equations"
-    ],
-    "answer_verification": "val=4"
+    "answer_verification": "10,000"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q09",
@@ -584,39 +623,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "exponential_models",
-    "prompt": "A quantity starts at 100 and doubles every 3 hours. What is its value after 6 hours?",
+    "subskill": "exponential_log_inverses",
+    "prompt": "If f(x) = 10ˣ, what is f⁻¹(100)?",
     "choices": [
       {
         "id": "A",
-        "text": "800",
-        "rationale": "Count the periods: 6 ÷ 3."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "200",
-        "rationale": "More than one period has passed."
+        "text": "100",
+        "rationale": "f⁻¹ returns the exponent, not the power."
       },
       {
         "id": "C",
-        "text": "404",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "10",
+        "rationale": "That is the base."
       },
       {
         "id": "D",
-        "text": "400",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "10³ = 1000. Count the factors of the base."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "6 hours is 2 periods, so the value is 100·2² = 400.",
+    "correct_choice": "A",
+    "explanation": "f⁻¹(x) = log₁₀(x), and 10² = 100, so the value is 2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "exponential",
-      "models",
-      "family:xm_growth"
+      "inverse",
+      "logarithm",
+      "family:fc_exp_log"
     ],
-    "answer_verification": "val=400"
+    "answer_verification": "2"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q10",
@@ -629,39 +668,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "For x = 0, 1, 2 and 3, the values of y are 7, 21, 63, 189. Which plot of these data is a straight line?",
+    "subskill": "exponential_equations",
+    "prompt": "What value of x satisfies 3^(x − 4) = 27?",
     "choices": [
       {
         "id": "A",
-        "text": "y against x²",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "31",
+        "rationale": "Write 27 as a power of 3 first."
       },
       {
         "id": "B",
-        "text": "y² against x",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "3",
+        "rationale": "Account for the constant in the exponent."
       },
       {
         "id": "C",
-        "text": "y against x",
-        "rationale": "Check whether y changes by a constant difference or by a constant factor."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "log y against x",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "Subtract, do not add, when isolating x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Each y is 3 times the one before, so y = 7·3ˣ is exponential and log y is linear in x.",
+    "correct_choice": "C",
+    "explanation": "27 = 3³, so x − 4 = 3 and x = 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "exponential",
-      "semi-log",
-      "family:xm_semilog"
+      "equations",
+      "family:xm_equations"
     ],
-    "answer_verification": "log y against x"
+    "answer_verification": "7"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q11",
@@ -674,141 +713,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "model_validation",
-    "prompt": "The scatterplot shows a set of data and a line of fit. What is the residual for the data point at x = 8?",
+    "subskill": "exponential_models",
+    "prompt": "A quantity starts at 100 and halves every 4 hours. What is its value after 16 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "A residual is the actual value minus the predicted value, in that order."
+        "text": "6.25",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "Read both heights from the grid."
+        "text": "3.125",
+        "rationale": "That is one period too many. Count the periods: 16 ÷ 4 = 4."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "Read both heights from the grid."
+        "text": "0",
+        "rationale": "Each period takes away half of what is left, not half of the starting amount."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "12.5",
+        "rationale": "That is one period too few. Count the periods: 16 ÷ 4 = 4."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "At x = 8 the data point is at height 4 and the line is at height 5. Residual = actual − predicted = 4 − 5 = −1.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "16 hours is 4 periods, so the value is 100·(1/2)⁴ = 6.25.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
+      "exponential",
       "models",
-      "residuals",
-      "family:pg_model_fit"
+      "family:xm_growth"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Data and a line of fit",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 9,
-        "y_min": 0,
-        "y_max": 15,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                13
-              ],
-              [
-                9,
-                4
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 11,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 10,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 10,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 11,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 7,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 8,
-            "color": "accent"
-          },
-          {
-            "x": 7,
-            "y": 6,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 4,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of the points (1, 11), (2, 10), (3, 10), (4, 11), (5, 7), (6, 8), (7, 6), (8, 4), with a line of fit through (0, 13) and (9, 4). Horizontal axis: x, 0 to 9. Vertical axis: y, 0 to 15. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−1"
+    "answer_verification": "6.25"
   },
   {
     "question_id": "apprecalc-precalc-exp-log-models-easy-q12",
@@ -820,139 +757,78 @@
     "lesson_id": "apprecalc-precalc-exp-log-models-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "semi_log",
-    "prompt": "The semi-log plot shows the number of visits to a website, y, against time x. The vertical scale is logarithmic, and the points lie on a straight line. What is the value of y when x = 4?",
+    "question_type": "data_interpretation",
+    "subskill": "model_validation",
+    "prompt": "An exponential model is fitted to data on the depth of snow, in inches, after x hours. The table shows actual and predicted values. What is the residual at x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "2,000",
-        "rationale": "That is double the answer: check each step of the calculation."
+        "text": "−2",
+        "rationale": "That is the residual at x = 2."
       },
       {
         "id": "B",
-        "text": "1,000",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10,000",
-        "rationale": "Find x on the horizontal axis, go up to the point, then read across to the vertical scale."
+        "text": "−4",
+        "rationale": "That is the residual at x = 5."
       },
       {
         "id": "D",
-        "text": "7,500",
-        "rationale": "The scale is not evenly spaced: each grid line is ten times the one below it."
+        "text": "1",
+        "rationale": "A residual is the actual value minus the predicted value, in that order."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At x = 4 the point is on the grid line for 1,000.",
-    "estimated_time_seconds": 90,
+    "explanation": "The residual is actual minus predicted: 13 − 14 = −1.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "graph",
-      "exponential",
-      "semi-log",
-      "reading",
-      "family:pg_semilog"
+      "models",
+      "residuals",
+      "table",
+      "family:mv_errors"
     ],
     "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "A semi-log plot",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 6,
-        "y_min": 0,
-        "y_max": 4,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
+      "type": "table",
+      "table": {
+        "caption": "Data and model",
+        "headers": [
+          "x",
+          "Actual",
+          "Predicted"
         ],
-        "y_ticks": [
-          {
-            "value": 0,
-            "label": "1"
-          },
-          {
-            "value": 1,
-            "label": "10"
-          },
-          {
-            "value": 2,
-            "label": "100"
-          },
-          {
-            "value": 3,
-            "label": "1,000"
-          },
-          {
-            "value": 4,
-            "label": "10,000"
-          }
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                1.0
-              ],
-              [
-                6,
-                4.0
-              ]
-            ],
-            "label_at": "none",
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 0,
-            "y": 1.0,
-            "color": "accent"
-          },
-          {
-            "x": 1,
-            "y": 1.5,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 2.0,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 2.5,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 3.0,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 3.5,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 4.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Points on a straight line: y = 10 at x = 0, y = 100 at x = 2, y = 1,000 at x = 4, y = 10,000 at x = 6. The vertical scale is logarithmic: its grid lines are at 1, 10, 100, 1,000 and 10,000. Horizontal axis: x, 0 to 6."
+        "rows": [
+          [
+            "1",
+            "13",
+            "14"
+          ],
+          [
+            "2",
+            "19",
+            "21"
+          ],
+          [
+            "3",
+            "34",
+            "32"
+          ],
+          [
+            "4",
+            "51",
+            "47"
+          ],
+          [
+            "5",
+            "67",
+            "71"
+          ]
+        ]
       }
     },
-    "answer_verification": "1,000"
+    "answer_verification": "−1"
   }
 ]

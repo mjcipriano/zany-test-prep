@@ -166,7 +166,7 @@ SKILL_TITLES = {
     "number_properties": "Number Properties", "coordinate_geometry": "Coordinate Geometry",
     "angles_polygons": "Angles & Polygons", "sequences": "Sequences",
     "logarithms": "Logarithms", "complex_numbers": "Complex Numbers",
-    "usage_idioms": "Usage & Idioms",
+    "usage_idioms": "Usage & Word Choice",
     "data_representation": "Reading Tables & Graphs",
     "trends_extrapolation": "Trends & Extrapolation",
     "experimental_design": "Experimental Design",
@@ -180,7 +180,7 @@ ACT_TITLE_OVERRIDES = {
     "rhetorical_synthesis": "Writer's Goal",
     "cross_text_connections": "Comparing Passages",
     "command_of_evidence": "Supporting Details",
-    "concision": "Concision & Precision",
+    "concision": "Concision, Precision & Tone",
 }
 
 # --------------------------------------------------------------------------- #
@@ -243,6 +243,11 @@ SAT_PLAN = ExamPlan(
     typed_slots={"math": (2, 7)},
     accept_body=typed_key_fits,
     suite=True,
+    # On no list of the suite (Appendix B): quartiles, the mode, counting, diagonals of polygons and
+    # absolute value inequalities. The ACT keeps them.
+    out_of_scope={"st_quartiles": "emh", "pb_counting": "eh", "ap_diagonals": "emh", "ab_inequality": "emh",
+                  "sg_two_spreads": "emh"},          # the PSAT 8/9's; st_spread and st_compare_tables ask it here
+    left_out=re.compile(r"quartile|\bmode\b", re.IGNORECASE),
     # Circles, right triangles and trigonometry have a practice bank of 60 a tier from
     # their own stream (SkillSpec.own_bank): half of the test's Geometry and Trigonometry
     # questions come from them.
@@ -303,7 +308,7 @@ ACT_SCIENCE = [
     SkillSpec("data_representation", tiers=SCI3),
     SkillSpec("trends_extrapolation", tiers=SCI3),
     SkillSpec("experimental_design", tiers=SCI3),
-    SkillSpec("conflicting_viewpoints", tiers=READ3),
+    SkillSpec("conflicting_viewpoints", tiers=READ3, bank_per_tier=30),   # 129 written questions in all
 ]
 
 
@@ -360,9 +365,14 @@ def act_no_change(body: dict, domain: str, rng: random.Random) -> dict:
     return out
 
 
+# The enhanced ACT has no "usage items testing idiomatic language" (Design Framework for the ACT
+# Enhancements, R2519, February 2026, section 1.5.1.2.4): "capable of", "superior to" and the like.
+ACT_DROPPED = {"ui_preposition", "ui_prep_passage", "ui_compare_prep"}
+
+
 def _act_exclude(fn: Callable, domain: str) -> bool:
     # Grid-in (student-produced) families are SAT-only; the ACT is all MC.
-    return bool(getattr(fn, "sat_only", False))
+    return bool(getattr(fn, "sat_only", False)) or getattr(fn, "__name__", "") in ACT_DROPPED
 
 
 def _act_accept(body: dict, domain: str) -> bool:
@@ -377,7 +387,6 @@ ACT_PLAN = ExamPlan(
     skill_titles={**SKILL_TITLES, **ACT_TITLE_OVERRIDES},
     # ACT Math has had four options, like the other sections, since the 2025 enhancements.
     bank_per_kind={"english": 200, "math": 160, "science": 150},
-    no_bank_skills=frozenset({"conflicting_viewpoints"}),
     transforms=[act_no_change],
     exclude_family=_act_exclude,
     accept_body=_act_accept,
@@ -433,15 +442,17 @@ PSAT_PLAN = replace(
     bank_per_kind={"math": 40, "reading_writing": 70},
     refile={"statistical_inference": "statistics"},
     out_of_scope={
-        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "e",
+        "tr_radians": "emh", "tr_complementary": "emh", "ap_diagonals": "emh", "pb_counting": "eh", "ab_inequality": "emh",
         "st_quartiles": "emh", "ne_expressions": "emh", "ne_quartic": "mh", "poly_divide": "emh", "poly_evaluate": "h",
         "ex_rewrite_radical": "h", "ex_evaluate": "h", "ex_gridin": "h", "ty_power_rule": "h",   # rational exponents
         # one step, or the medium question again: not a hard question on this test
         "le_two_step": "h", "sys_substitution": "h", "fn_evaluate": "h", "fn_gridin": "h", "poly_expand": "h",
         "av_gridin": "h", "rt_area_perimeter": "h", "pr_direct": "h", "wp_expression": "h", "ap_pairs": "h",
         "pb_gridin": "h",
+        # suite_math.py: the unit circle, ratios from similar triangles and roots as exponents are the SAT's
+        "tr_unit_circle": "emh", "tr_similar": "emh", "ex_which_form": "h", "sg_two_spreads": "emh",
     },
-    left_out=re.compile(r"randomly assign|random assignment|radian|four times as large|quartile|x⁴|\^\(1/|"
+    left_out=re.compile(r"randomly assign|random assignment|radian|second random sample|quartile|\bmode\b|x⁴|\^\(1/|"
                         r"(sin|cos)\([^)]*\)° = (sin|cos)", re.IGNORECASE),
 )
 
@@ -449,7 +460,7 @@ PSAT_PLAN = replace(
 # easy material, hard is two thirds medium, and the densest third of the reading passages is left
 # out. Official shares: Algebra 42.5, Advanced Math 20, Problem-Solving and Data Analysis 25,
 # Geometry 12.5. Left out besides the PSAT's own list: trigonometry, rational and radical equations,
-# absolute value, estimates from a sample, standard deviation, predictions from a line of best fit,
+# absolute value, estimates from a sample, predictions from a line of best fit,
 # models that the student makes (an exponential function for a context, linear against exponential
 # growth), graphs that are moved, the discriminant, equations and systems without a single solution,
 # polynomials beyond the quadratic, similar triangles, special right triangles and angle theorems other
@@ -470,9 +481,9 @@ PSAT89_PLAN = replace(
     out_of_scope={
         "le_literal": "h",                          # some have a letter in a denominator; psat_math.pl_formula instead
         "fn_undefined": "emh", "ex_radicals": "emh", "ex_radical_ops": "emh", "ex_rewrite_radical": "emh",
-        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "mh",
-        "ex_model": "emh", "ex_identify_type": "mh", "ty_growth_exponent": "h", "ty_power_rule": "h",
-        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "mh", "fn_compose_transform": "emh",
+        "ex_gridin": "mh", "ex_evaluate": "h", "ex_solve_exponential": "h", "ex_compound": "emh",
+        "ex_model": "emh", "ex_identify_type": "emh", "ty_growth_exponent": "h", "ty_power_rule": "h",
+        "poly_divide": "emh", "poly_evaluate": "h", "poly_zeros": "emh", "fn_compose_transform": "emh",
         "q_discriminant": "emh", "sys_dependent": "emh", "sys_solution_count": "emh",
         "st_spread": "mh", "st_compare_tables": "emh", "st_quartiles": "emh",
         "pb_compound": "mh", "pb_counting": "emh", "pb_expected": "h", "pb_geometric": "h",
@@ -482,8 +493,11 @@ PSAT89_PLAN = replace(
         "ap_transversal": "emh", "ap_polygon": "emh", "ap_diagonals": "emh", "ap_pairs": "h",
         "rt_special": "emh", "rt_similar": "emh", "rt_diagonal": "m",
         "ty_fit_context": "emh",                    # typed_gen.py: a prediction from a line of best fit
+        # suite_math.py
+        "le_solution_count": "emh", "sg_region": "mh", "li_table": "emh", "sg_parabola": "h", "sg_height": "mh", "q_which_form": "emh",
+        "sg_curve": "emh", "sg_exponential": "h", "ex_which_form": "emh", "sg_scatter_fit": "h", "an_congruent": "emh",
     },
-    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|standard deviation|"
+    left_out=re.compile(r"margin of error|randomly assign|random assignment|radian|random sample|quartile|\bmode\b|"
                         r"(?<!± )√|"
                         r"no solution|infinitely many|real solution|discriminant|similar|parallel lines|translated|"
                         r"\b(sin|cos|tan)\b|\bpredict", re.IGNORECASE),

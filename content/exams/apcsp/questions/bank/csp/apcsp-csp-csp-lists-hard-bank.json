@@ -10,40 +10,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "comparisons",
-    "prompt": "Situation 1: A procedure's body is rewritten to run faster, and the programs that call it need no changes. Situation 2: A procedure computes a total and hands it to the statement that asked for it. Which choice correctly names what each situation illustrates?",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Situation 1: parameter; Situation 2: return value",
-        "rationale": "Situation 2 is named correctly. Situation 1 shows procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside."
+        "text": "12",
+        "rationale": "b is multiplied by 3 first."
       },
       {
         "id": "B",
-        "text": "Situation 1: parameter; Situation 2: modularity",
-        "rationale": "Neither fits. Check each situation against the definitions; these concepts are easy to mix up."
+        "text": "−4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Situation 1: procedural abstraction; Situation 2: modularity",
-        "rationale": "Situation 1 is named correctly. Situation 2 shows return value: the result a procedure sends back to the code that called it."
+        "text": "24",
+        "rationale": "That is only the part that is taken away from a."
       },
       {
         "id": "D",
-        "text": "Situation 1: procedural abstraction; Situation 2: return value",
-        "rationale": "Correct."
+        "text": "36",
+        "rationale": "Multiplication is done before subtraction."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Situation 1 shows procedural abstraction: the use of a procedure by its name and purpose, without needing to know how it works inside. Situation 2 shows return value: the result a procedure sends back to the code that called it.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "a receives 20 and b receives 8. 20 − 8 × 3 = −4.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "comparison",
-      "family:cs_lists_pair"
+      "code",
+      "parameters",
+      "family:cp_proc"
     ],
-    "answer_verification": "Situation 1: procedural abstraction; Situation 2: return value"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 3)\n}\nx ← 8\ny ← 20\nDISPLAY(gap(y, x))"
+    },
+    "answer_verification": "−4"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0002",
@@ -56,40 +61,45 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "The definition of greet(name) uses name to stand for whatever the caller supplies. Which statement describes the idea this situation illustrates?",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "A value that the calling code supplies to a procedure at the moment the procedure is called",
-        "rationale": "That changes a key part of the definition."
+        "text": "18",
+        "rationale": "Subtract inside both calls."
       },
       {
         "id": "B",
-        "text": "A name that can be used anywhere in a program",
-        "rationale": "That changes a key part of the definition."
+        "text": "6",
+        "rationale": "The result of the inner call is passed to step a second time."
       },
       {
         "id": "C",
-        "text": "The result that a procedure sends back",
-        "rationale": "That changes a key part of the definition."
+        "text": "24",
+        "rationale": "The subtraction happens inside each call, before the next multiplication."
       },
       {
         "id": "D",
-        "text": "A name in a procedure's definition that receives a value when the procedure is called",
+        "text": "15",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The situation shows parameter: a name in a procedure's definition that receives a value when the procedure is called.",
-    "estimated_time_seconds": 80,
+    "explanation": "step(3) = 3 × 3 − 3 = 6. step(6) = 6 × 3 − 3 = 15.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "principle",
-      "family:cs_lists_principle"
+      "code",
+      "composition",
+      "family:cp_proc"
     ],
-    "answer_verification": "A name in a procedure's definition that receives a value when the procedure is called"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 3 − 3)\n}\nx ← 3\nDISPLAY(step(step(x)))"
+    },
+    "answer_verification": "15"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0003",
@@ -102,44 +112,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_answers",
-    "prompt": "Each line pairs a term with a definition or a situation. Which two pairings are correct?",
+    "subskill": "applications",
+    "prompt": "Which of the following best illustrates “return value”?",
     "choices": [
       {
         "id": "A",
-        "text": "II and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "A procedure displays \"done\" and hands nothing back to its caller.",
+        "rationale": "That situation is close, but it is not “return value”: the result a procedure sends back to the code that called it."
       },
       {
         "id": "B",
-        "text": "I and III",
-        "rationale": "Correct."
+        "text": "The names a and b appear in a procedure's definition.",
+        "rationale": "That situation is close, but it is not “return value”: the result a procedure sends back to the code that called it."
       },
       {
         "id": "C",
-        "text": "I and II",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "In the call max(3, 9), the numbers 3 and 9 are passed in.",
+        "rationale": "That situation is close, but it is not “return value”: the result a procedure sends back to the code that called it."
       },
       {
         "id": "D",
-        "text": "I and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "text": "A procedure computes a total and hands it to the statement that asked for it.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "I and III are correct. II: that situation is close, but index means a number that gives the position of a value in an ordered collection. IV: procedure means a named group of instructions that can be run whenever it is called.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Return value: the result a procedure sends back to the code that called it.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "cs_lists",
       "computer_science",
-      "select-two",
-      "family:cs_lists_two"
+      "example",
+      "family:cs_lists_example"
     ],
-    "stimulus": {
-      "type": "passage",
-      "text": "I. Return value: the result a procedure sends back to the code that called it.\nII. Index: In [3, 8, 5], the value 8 is the largest.\nIII. Argument: A program calls greet(\"Ada\"), handing the text \"Ada\" to the procedure.\nIV. Procedure: a single instruction that stores a value under a name.",
-      "title": "Pairings"
-    },
-    "answer_verification": "I and III"
+    "answer_verification": "A procedure computes a total and hands it to the statement that asked for it."
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0004",
@@ -152,145 +158,48 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "comparisons",
-    "prompt": "Situation 1: In PROCEDURE area(width, height), the names width and height stand for whatever values are supplied later. Situation 2: A programmer imports ready-made math functions instead of writing them. Which choice correctly names what each situation illustrates?",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "Situation 1: parameter; Situation 2: library",
+        "text": "1",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Situation 1: parameter; Situation 2: argument",
-        "rationale": "Situation 1 is named correctly. Situation 2 shows library: a collection of procedures written by others that can be used in new programs."
+        "text": "2",
+        "rationale": "30 itself is not greater than 30."
       },
       {
         "id": "C",
-        "text": "Situation 1: modularity; Situation 2: library",
-        "rationale": "Situation 2 is named correctly. Situation 1 shows parameter: a name in a procedure's definition that receives a value when the procedure is called."
+        "text": "0",
+        "rationale": "count starts at 0 and rises for every element that passes the IF."
       },
       {
         "id": "D",
-        "text": "Situation 1: modularity; Situation 2: argument",
-        "rationale": "Neither fits. Check each situation against the definitions; these concepts are easy to mix up."
+        "text": "38",
+        "rationale": "count rises by 1 for each such element; the elements are not added."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Situation 1 shows parameter: a name in a procedure's definition that receives a value when the procedure is called. Situation 2 shows library: a collection of procedures written by others that can be used in new programs.",
-    "estimated_time_seconds": 80,
+    "explanation": "The only element greater than 30 is 38, so count ends as 1.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "cs_lists",
       "computer_science",
-      "comparison",
-      "family:cs_lists_pair"
+      "code",
+      "traversal",
+      "family:cp_list"
     ],
-    "answer_verification": "Situation 1: parameter; Situation 2: library"
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [27, 26, 38, 30, 15]\ncount ← 0\nFOR EACH n IN nums\n{\n   IF(n > 30)\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
+    },
+    "answer_verification": "1"
   },
   {
     "question_id": "apcsp-csp-csp-lists-hard-b0005",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "The second call applies the rule to the first result; it does not double it."
-      },
-      {
-        "id": "C",
-        "text": "11",
-        "rationale": "The result of the inner call is passed to step a second time."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "step(4) = 4 × 3 − 1 = 11. step(11) = 11 × 3 − 1 = 32.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "composition",
-      "family:cp_proc"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 3 − 1)\n}\nx ← 4\nDISPLAY(step(step(x)))"
-    },
-    "answer_verification": "32"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0006",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "44",
-        "rationale": "The subtraction happens inside each call, before the next multiplication."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "Subtract inside both calls."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "step(3) = 3 × 4 − 4 = 8. step(8) = 8 × 4 − 4 = 28.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "composition",
-      "family:cp_proc"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 4 − 4)\n}\nx ← 3\nDISPLAY(step(step(x)))"
-    },
-    "answer_verification": "28"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0007",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -306,26 +215,26 @@
       {
         "id": "A",
         "text": "II and III",
-        "rationale": "Correct."
+        "rationale": "Neither II nor III is correct."
       },
       {
         "id": "B",
         "text": "I and II",
-        "rationale": "At least one of those two pairings is wrong."
+        "rationale": "II is not correct. IV is."
       },
       {
         "id": "C",
         "text": "I and III",
-        "rationale": "At least one of those two pairings is wrong."
+        "rationale": "III is not correct. IV is."
       },
       {
         "id": "D",
         "text": "I and IV",
-        "rationale": "At least one of those two pairings is wrong."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "II and III are correct. I: that situation is close, but traversal means the process of visiting each value of an ordered collection in turn. IV: argument means a value supplied to a procedure when it is called.",
+    "correct_choice": "D",
+    "explanation": "I and IV are correct. II: that situation does not show traversal, which means the process of visiting each value of an ordered collection in turn. III: parameter means a name in a procedure's definition that receives a value when the procedure is called.",
     "estimated_time_seconds": 100,
     "tags": [
       "computer_science",
@@ -334,202 +243,13 @@
     ],
     "stimulus": {
       "type": "passage",
-      "text": "I. Traversal: A program sorts names into alphabetical order.\nII. Procedure: A programmer writes drawSquare once and uses it in ten places.\nIII. Return value: the result a procedure sends back to the code that called it.\nIV. Argument: a comment that explains what a procedure needs.",
+      "text": "I. Library: A programmer imports ready-made math functions instead of writing them.\nII. Traversal: A value is removed from the middle of a collection.\nIII. Parameter: a value that the calling code supplies to a procedure at the moment the procedure is called.\nIV. Argument: a value supplied to a procedure when it is called.",
       "title": "Pairings"
     },
-    "answer_verification": "II and III"
+    "answer_verification": "I and IV"
   },
   {
-    "question_id": "apcsp-csp-csp-lists-hard-b0008",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "Which of the following best illustrates “parameter”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The call area(4, 7) gives back 28.",
-        "rationale": "That situation is close, but it lacks what defines parameter."
-      },
-      {
-        "id": "B",
-        "text": "The definition of greet(name) uses name to stand for whatever the caller supplies.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "In the call area(4, 7), the numbers 4 and 7 are the actual values supplied to the procedure at the moment it is used.",
-        "rationale": "That situation is close, but it lacks what defines parameter."
-      },
-      {
-        "id": "D",
-        "text": "The name total is used throughout a program.",
-        "rationale": "That situation is close, but it lacks what defines parameter."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Parameter: a name in a procedure's definition that receives a value when the procedure is called.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "example",
-      "family:cs_lists_example"
-    ],
-    "answer_verification": "The definition of greet(name) uses name to stand for whatever the caller supplies."
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0009",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "An app uses an existing package to draw charts. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A collection of procedures written by others that can be used in new programs",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A folder in which a programmer keeps her own unfinished programs",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A collection of data files, such as images and sounds, that a program reads while it runs",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "A document that explains how a program works",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The situation shows library: a collection of procedures written by others that can be used in new programs.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "principle",
-      "family:cs_lists_principle"
-    ],
-    "answer_verification": "A collection of procedures written by others that can be used in new programs"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0010",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A programmer reads that getWeather(city) needs a city's name and returns a temperature, without ever seeing its code. Which statement describes the idea this situation illustrates?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A collection of ready-made procedures that can be imported into a new program",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "B",
-        "text": "The screen through which a person gives a program its input and reads its output",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A program that translates code into instructions that a processor can carry out",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "A specification of how the procedures in a library behave and how they are to be used",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation shows application program interface (API): a specification of how the procedures in a library behave and how they are to be used.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "cs_lists",
-      "computer_science",
-      "principle",
-      "family:cs_lists_principle"
-    ],
-    "answer_verification": "A specification of how the procedures in a library behave and how they are to be used"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0011",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_lists",
-    "lesson_id": "apcsp-csp-csp-lists-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "procedures",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "The subtraction happens inside each call, before the next multiplication."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "The result of the inner call is passed to step a second time."
-      },
-      {
-        "id": "C",
-        "text": "-3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "The second call applies the rule to the first result; it does not double it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "step(3) = 3 × 2 − 5 = 1. step(1) = 1 × 2 − 5 = -3.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "composition",
-      "family:cp_proc"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 2 − 5)\n}\nx ← 3\nDISPLAY(step(step(x)))"
-    },
-    "answer_verification": "-3"
-  },
-  {
-    "question_id": "apcsp-csp-csp-lists-hard-b0012",
+    "question_id": "apcsp-csp-csp-lists-hard-b0006",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -544,26 +264,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "An app is offered in versions for phones, tablets and laptops.",
-        "rationale": "That situation is close, but it lacks what defines modularity."
-      },
-      {
-        "id": "B",
         "text": "A team divides a large program into parts that can each be written and tested alone.",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "A list is split into two shorter lists.",
-        "rationale": "That situation is close, but it lacks what defines modularity."
+        "rationale": "That situation is close, but it is not “modularity”: the division of a program into separate subprograms."
+      },
+      {
+        "id": "C",
+        "text": "An app is offered in versions for phones, tablets and laptops.",
+        "rationale": "That situation is close, but it is not “modularity”: the division of a program into separate subprograms."
       },
       {
         "id": "D",
         "text": "A programmer writes an entire 900-line program as a single block with no procedures at all.",
-        "rationale": "That situation is close, but it lacks what defines modularity."
+        "rationale": "That situation is close, but it is not “modularity”: the division of a program into separate subprograms."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "Modularity: the division of a program into separate subprograms.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -573,5 +293,304 @@
       "family:cs_lists_example"
     ],
     "answer_verification": "A team divides a large program into parts that can each be written and tested alone."
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "procedures",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "34",
+        "rationale": "The subtraction happens inside each call, before the next multiplication."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "The result of the inner call is passed to step a second time."
+      },
+      {
+        "id": "C",
+        "text": "28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "The second call applies the rule to the first result; it does not double it."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "step(4) = 4 × 3 − 2 = 10. step(10) = 10 × 3 − 2 = 28.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "composition",
+      "family:cp_proc"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 3 − 2)\n}\nx ← 4\nDISPLAY(step(step(x)))"
+    },
+    "answer_verification": "28"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "41",
+        "rationale": "Follow the program one line at a time: this is off by three."
+      },
+      {
+        "id": "B",
+        "text": "55",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "86",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "best always holds the largest element seen so far, so it ends as 38.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "traversal",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [17, 38, 6, 15, 10]\nbest ← nums[1]\nFOR EACH n IN nums\n{\n   IF(n > best)\n   {\n      best ← n\n   }\n}\nDISPLAY(best)"
+    },
+    "answer_verification": "38"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "comparisons",
+    "prompt": "Situation 1: A program stores a week's seven temperatures together as temps. Situation 2: A new name is placed third on a roster, and every later name moves down one place. Which choice correctly names what each situation illustrates?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Situation 1: list; Situation 2: traversal",
+        "rationale": "Situation 1 is named correctly. Situation 2 illustrates “insert”: the adding of a value at a chosen position in an ordered collection, shifting later values to the right."
+      },
+      {
+        "id": "B",
+        "text": "Situation 1: library; Situation 2: traversal",
+        "rationale": "Neither fits. Situation 1 illustrates “list,” and Situation 2 illustrates “insert.”"
+      },
+      {
+        "id": "C",
+        "text": "Situation 1: library; Situation 2: insert",
+        "rationale": "Situation 2 is named correctly. Situation 1 illustrates “list”: an ordered collection of values under one name."
+      },
+      {
+        "id": "D",
+        "text": "Situation 1: list; Situation 2: insert",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Situation 1 illustrates “list”: an ordered collection of values under one name. Situation 2 illustrates “insert”: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "cs_lists",
+      "computer_science",
+      "comparison",
+      "family:cs_lists_pair"
+    ],
+    "answer_verification": "Situation 1: list; Situation 2: insert"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lists",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "53",
+        "rationale": "n MOD 2 = 0 is true for even numbers."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "The program adds the elements themselves; it does not count them."
+      },
+      {
+        "id": "C",
+        "text": "41",
+        "rationale": "n is an element of the list, not its position."
+      },
+      {
+        "id": "D",
+        "text": "50",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The even elements are 22, 28; their sum is 50.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "traversal",
+      "family:cp_list"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [21, 22, 13, 19, 28]\ntotal ← 0\nFOR EACH n IN nums\n{\n   IF(n MOD 2 = 0)\n   {\n      total ← total + n\n   }\n}\nDISPLAY(total)"
+    },
+    "answer_verification": "50"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0011",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition or a situation. Which two pairings are correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "II and III",
+        "rationale": "II is not correct. I is."
+      },
+      {
+        "id": "B",
+        "text": "I and III",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "III and IV",
+        "rationale": "IV is not correct. I is."
+      },
+      {
+        "id": "D",
+        "text": "II and IV",
+        "rationale": "Neither II nor IV is correct."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "I and III are correct. II: that situation does not show index, which means a number that gives the position of a value in an ordered collection. IV: parameter means a name in a procedure's definition that receives a value when the procedure is called.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:cs_lists_two"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. List: The values [3, 8, 5] are kept in order and referred to by a single name.\nII. Index: A value is added to the end of a collection.\nIII. Insert: the adding of a value at a chosen position in an ordered collection, shifting later values to the right.\nIV. Parameter: the result that a procedure sends back.",
+      "title": "Pairings"
+    },
+    "answer_verification": "I and III"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-b0012",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "Each line pairs a term with a definition or a situation. Which two pairings are correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "I and II",
+        "rationale": "I is not correct. IV is."
+      },
+      {
+        "id": "B",
+        "text": "I and III",
+        "rationale": "Neither I nor III is correct."
+      },
+      {
+        "id": "C",
+        "text": "III and IV",
+        "rationale": "III is not correct. II is."
+      },
+      {
+        "id": "D",
+        "text": "II and IV",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "II and IV are correct. I: that situation does not show append, which means the adding of a value to the end of an ordered collection. III: that situation does not show modularity, which means the division of a program into separate subprograms.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:cs_lists_two"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. Append: A list that held [3, 8, 5] holds [9, 3, 8, 5] once a value has been added.\nII. Argument: a value supplied to a procedure when it is called.\nIII. Modularity: A programmer writes an entire 900-line program as a single block with no procedures at all.\nIV. Index: a number that gives the position of a value in an ordered collection.",
+      "title": "Pairings"
+    },
+    "answer_verification": "II and IV"
   }
 ]

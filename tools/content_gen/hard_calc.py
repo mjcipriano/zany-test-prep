@@ -44,9 +44,10 @@ def _pair(v, fmt):
     return v if isinstance(v, tuple) else (float(v), fmt(v))
 
 
-def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, **kw):
+def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, put=ask, **kw):
     """A question whose answer is one number. ``value`` and each wrong value is a number, or a
-    pair (float, text). Wrong answers equal to the right one or to each other are dropped."""
+    pair (float, text). Wrong answers equal to the right one or to each other are dropped. ``put``
+    builds the question from the options chosen (topics_calc.py brings its own)."""
     r, right = _pair(value, fmt)
     below, above, seen, signs = [], [], [r], {}
     for v, note in wrong:
@@ -69,7 +70,7 @@ def val(rng, prompt, value, wrong, why, stim=None, fmt=n_, **kw):
             break
     else:
         raise Degenerate(prompt)
-    return ask(rng, prompt, right, below[:k] + above[:3 - k], why, stim, rank=False, **kw)
+    return put(rng, prompt, right, below[:k] + above[:3 - k], why, stim, rank=False, **kw)
 
 
 def _whole(t):
@@ -200,8 +201,9 @@ def lim_unknowns(rng, d):
         if a == 0 or b == 0:
             raise Degenerate
         ans = a if want == "a" else b
-        wrong = [(L + 2 * c, "Check the sign: the numerator factors as (x − c)(x + a + c)."), (-c * c - c * L, "The numerator must be 0 at the point, which fixes b once a is known."), (-b if want == "b" else -a, "Check the sign of the constant."),
-                 (L - c, "The other factor is x + a + c, evaluated at x = c: that gives 2c + a."), (c * c, "That would make the numerator a perfect square, and the limit 0."), (L * c, "Use both facts: the numerator is 0 at the point, and the limit has the given value.")]
+        two = f"The numerator is ({xm(c)})({xm(c - L)})"
+        wrong = [(L + 2 * c, f"{two}. Check the sign of the sum of the two roots."), (-c * c - c * L, f"{two}. Check the signs in the product of the two constants."), (-b if want == "b" else -a, f"{two}. Expand it and check the sign of {want}."),
+                 (L - c, f"The factor that is left, x + {n_(L - c)}, equals {n_(L)} at x = {n_(c)}. That gives {n_(L - c)}, which is not {want}." if L - c > 0 else f"{two}. Expand it: neither a nor b is that number alone."), (c * c, "That would make the numerator a perfect square, and the limit 0."), (L * c, f"{two}. Expand it to find a and b.")]
         return val(rng, f"The limit of (x² + ax + b)/({xm(c)}) as x approaches {n_(c)} is {n_(L)}. What is the value of {want}?", ans, wrong,
                    f"The denominator approaches 0, so the numerator must too: it is ({xm(c)})(x − r) for some r. The limit is then {n_(c)} − r = {n_(L)}, so r = {n_(c - L)}. Expanding gives a = {n_(a)} and b = {n_(b)}.")
     if kind == "root":
@@ -216,7 +218,7 @@ def lim_unknowns(rng, d):
     if a <= 0 or a == k:
         raise Degenerate
     return val(rng, f"For a constant a > 0, the limit of (√(x + a) − {q})/(x − {k}) as x approaches {k} is a real number L. What is the value of L?", F(1, 2 * q),
-               [(F(1, q), "The conjugate √(x + a) + √(…) is a sum of two equal numbers."), (2 * q, "The limit is the reciprocal of the conjugate."), (0, "The numerator and the denominator both approach 0, so the limit has to be worked out."), (F(1, 2 * a), "Use the value of √(x + a) at the point, not a."), (F(1, q * q), "Use the root itself, not its square."), (q, "That is the value of √(x + a) at the point.")],
+               [(F(1, q), f"The conjugate, √(x + a) + {q}, tends to {q} + {q}."), (2 * q, "The limit is the reciprocal of the conjugate."), (0, "The numerator and the denominator both approach 0, so the limit has to be worked out."), (F(1, 2 * a), "Use the value of √(x + a) at the point, not a."), (F(1, q * q), "Use the root itself, not its square."), (q, "That is the value of √(x + a) at the point.")],
                f"The numerator must approach 0, so √({k} + a) = {q} and a = {a}. Multiplying by the conjugate leaves 1/(√(x + {a}) + {q}), whose limit is 1/{2 * q}.", fmt=frac)
 
 
@@ -1184,7 +1186,7 @@ def substitution_backward(rng, d):
         k2 = a * (n * n - 1)
         r = surd(1, k2)
         return val(rng, f"For k > 0, the integral from 0 to k of x/(x² + {a}) dx equals ln {n}. What is the value of k?", r,
-                   [(surd(1, a * (n - 1)), "The integral is half of a logarithm: (1/2) ln((k² + a)/a)."), (k2, "That is k². Take the square root."), (surd(1, n * n * a), f"Subtract {a} after you clear the logarithm."), (n, "Undo the logarithm, then solve for k."), (surd(1, a * (2 * n - 1)) if 2 * n - 1 != n * n - 1 else surd(1, k2 + a + 1), f"2 ln {n} is ln {n * n}, not ln {2 * n}."), (surd(1, k2 + 2 * a), "Subtract the constant, do not add it.")],
+                   [(surd(1, a * (n - 1)), "The integral is half of a logarithm: (1/2) ln((k² + a)/a)."), (k2, "That is k². Take the square root."), (surd(1, n * n * a), f"Subtract {a} after you clear the logarithm."), (n, "Undo the logarithm, then solve for k."), *([(surd(1, a * (2 * n - 1)), f"2 ln {n} is ln {n * n}, not ln {2 * n}.")] if n > 2 else []), (surd(1, k2 + 2 * a), "Subtract the constant, do not add it.")],
                    f"The integral is (1/2) ln({"k² + 1" if a == 1 else f"(k² + {a})/{a}"}). Setting it equal to ln {n} gives {"k² + 1" if a == 1 else f"(k² + {a})/{a}"} = {n * n}, so k² = {k2} and k = {r[1]}.")
     a, w, h, V = rng.randint(1, 4), rng.randint(2, 6), rng.randint(1, 5), nz(rng, -8, 15)
     k = rng.randint(2, 4)
@@ -1478,7 +1480,7 @@ def volume_setup(rng, d):
                    [(J(f"π∫ (√y + {k})²"), f"The solid has a hole of radius {k}."), (f"π∫ [(x² + {k})² − {k * k}] dx from 0 to {s}", "The axis is vertical, so slices at right angles to it have thickness dy."), (J(f"π∫ [(y² + {k})² − {k * k}]"), "Solve y = x² for x: the radius uses √y."), (J("π∫ y"), "That is the volume for rotation about the y-axis.")],
                    f"Slices at right angles to a vertical axis are washers of thickness dy. The curve is x = √y, so the outer radius is √y + {k} and the inner radius is {k}.")
     shape, lead, note = rng.choice([("squares", "∫", None), ("semicircles with their diameters in R", "(π/8)∫", None), ("equilateral triangles with one side in R", "(√3/4)∫", None), ("isosceles right triangles with one leg in R", "(1/2)∫", None), ("rectangles with the side in R half as long as the height", "2∫", None)])
-    notes = {"∫": "That gives square cross sections.", "(π/8)∫": "That gives semicircles with diameters in R.", "(√3/4)∫": "That gives equilateral triangles.", "(1/2)∫": "That gives right triangles with one leg in R, or half of each square.", "2∫": "That doubles the area of each square.", "(π/2)∫": "The side in R is the diameter, not the radius.", "π∫": "That is the solid formed by rotating R about the x-axis."}
+    notes = {"∫": "That gives square cross sections.", "(π/8)∫": "That gives semicircles with diameters in R.", "(√3/4)∫": "That gives equilateral triangles.", "(1/2)∫": "That gives right triangles with one leg in R, or half of each square.", "2∫": "That gives rectangles twice as tall as the side in R.", "(π/2)∫": "The side in R is the diameter, not the radius." if lead == "(π/8)∫" else "That gives semicircles whose radius lies in R.", "π∫": "That is the solid formed by rotating R about the x-axis."}
     # The wrong set-ups: the wrong constant twice, and a side that is not squared.
     pool = [l for l in ("∫", "(π/8)∫", "(√3/4)∫", "(1/2)∫", "2∫", "(π/2)∫", "π∫") if l != lead]
     if lead == "(π/8)∫":
@@ -2126,7 +2128,7 @@ def series_manipulation(rng, d):
             stem = f"1 − {u}²/2! + {u}⁴/4! − {u}⁶/6! + …" if t == "cos" else f"{u} − {u}³/3! + {u}⁵/5! − {u}⁷/7! + …"
             ex = (math.exp(-math.pi / den), f"e^(−π/{den})")
             return val(rng, f"What is the sum of the series {stem}?", right,
-                       [(other, f"That is the value of the {'sine' if t == 'cos' else 'cosine'}. Look at which powers appear.") if other else ((-right[0], "−" + right[1]), "The first term is 1, and the terms shrink quickly."), (ex, "The series for eˣ has every power of x."), ((-1.0, "−1"), "Compare the terms with the series for " + ("cos x." if t == "cos" else "sin x.")), ((math.pi / den, f"π/{den}"), "That is the number put in for x."), ((1.0, "1"), "The terms after the first do not cancel out."), (surd(1, 3), "That is a tangent."), ((0.0, "0"), "The terms after the first do not cancel it.")],
+                       [(other, f"That is the value of the {'sine' if t == 'cos' else 'cosine'}. Look at which powers appear.") if other else ((-right[0], "−" + right[1]), "The first term is 1, and the terms shrink quickly."), (ex, "The series for eˣ has every power of x."), ((-1.0, "−1"), "Compare the terms with the series for " + ("cos x." if t == "cos" else "sin x.")), ((math.pi / den, f"π/{den}"), "That is the number put in for x."), ((1.0, "1"), "The terms after the first do not cancel out."), (surd(1, 3), f"That is tan(π/3). The powers and signs here are those of the {'cosine' if t == 'cos' else 'sine'} series."), ((0.0, "0"), "The terms after the first do not cancel it.")],
                        f"This is the Maclaurin series for {'cos' if t == 'cos' else 'sin'} x at x = π/{den}, so the sum is {right[1]}.")
         r = F(1, rng.randint(2, 6))
         q = r.denominator
@@ -2164,7 +2166,8 @@ def rate_of_rates(rng, d):
     t, u = ("increasing", "decreasing") if more else ("decreasing", "increasing")
     opt = lambda a, b: f"f is {a}, and its average rates of change are {b}"
     return say(rng, "The table gives values of a function f at equally spaced inputs. Average rates of change are taken over successive intervals in the table. Which statement do the values support?", opt(rise, t),
-               [(opt(rise, u), "Work out the change in each interval, keep its sign, and compare the changes in order."), (opt(fall, t), "Read the outputs from left to right."), (opt(fall, u), "Read the outputs from left to right, then compare the changes in order.")],
+               [(opt(rise, u), f"The first change is {n_(steps[0])} and the last one is {n_(steps[-1])}. That is a {'greater' if more else 'smaller'} number, so the rates are {t}."),
+                (opt(fall, t), f"The outputs go from {n_(ys[0])} to {n_(ys[-1])}, so f is {rise}."), (opt(fall, u), f"The outputs {'rise' if up else 'fall'} from {n_(ys[0])} to {n_(ys[-1])}, and the changes go from {n_(steps[0])} to {n_(steps[-1])}.")],
                f"The outputs {'rise' if up else 'fall'}. The changes are " + ", ".join(n_(s) for s in steps) + f" over equal steps, and these numbers {'rise' if more else 'fall'}, so the average rates of change are {t}.",
                table("Values of f", ["x", "f(x)"], [[n_(x0 + w * i), n_(y)] for i, y in enumerate(ys)]))
 
@@ -2885,7 +2888,7 @@ def sinusoid_context(rng, d):
     ans = mid + amp * cosv
     line = hi - (hi - lo) * (fr if fr <= 1 else 2 - fr)
     return val(rng, f"{stem} What is the {noun} at t = {n_(T)}?", ans,
-               [(line, "The function does not change at a constant rate between its maximum and its minimum."), (mid - amp * cosv if cosv else mid + F(amp, 2), "Check on which side of the midline the value lies."), (mid, "That is the value on the midline."), (hi, f"That is the value at t = {t1} and at t = {t1 + 2 * half}."), (lo, f"That is the value at t = {t1 + half}."), (hi + 2 * amp * cosv if cosv else mid - F(amp, 2), "The amplitude is half the distance between the maximum and the minimum."), (amp * cosv if cosv else amp, "Add the height of the midline.")],
+               [(line, "The function does not change at a constant rate between its maximum and its minimum."), (mid - amp * cosv if cosv else mid + F(amp, 2), f"The cosine is {'positive' if cosv > 0 else 'negative'} there, so the value is {'above' if cosv > 0 else 'below'} the midline, {mid}." if cosv else f"The cosine is 0 there, so the value is on the midline, {mid}."), (mid, "That is the value on the midline."), (hi, f"That is the value at t = {t1} and at t = {t1 + 2 * half}."), (lo, f"That is the value at t = {t1 + half}."), (hi + 2 * amp * cosv if cosv else mid - F(amp, 2), "The amplitude is half the distance between the maximum and the minimum."), (amp * cosv if cosv else amp, "Add the height of the midline.")],
                f"The model is {amp} cos({B(F(1, half))}(t − {t1})) + {mid}. At t = {n_(T)} the angle is {rad(deg)}, whose cosine is {frac(cosv)}, so the value is {mid} {'+' if cosv >= 0 else '−'} {n_(abs(amp * cosv))} = {n_(ans)}.")
 
 
@@ -3163,16 +3166,16 @@ def complex_polar(rng, d):
         z = f"{n_(x)} {'+' if y > 0 else '−'} {'' if abs(y) == 1 else abs(y)}i"
         Rt = surd(k, 2)[1]
         g = lambda r, a: f"{r}·cos({rad(a % 360)}) + i·{r}·sin({rad(a % 360)})"
-        wrong = [(g(Rt, deg + 180), "The angle is in the opposite quadrant: tan θ alone does not settle it."), (g(str(k), deg), "The modulus is √(a² + b²)."), (g(Rt, 360 - deg), "Check the sign of the imaginary part."), (g(str(2 * k), deg), "The modulus is √(a² + b²), not a + b.")]
+        wrong = [(g(Rt, deg + 180), "This point is in the opposite quadrant. The tangent of its angle is the same, but both signs are wrong."), (g(str(k), deg), "r is √(a² + b²), the distance from the origin to the point (a, b)."), (g(Rt, 360 - deg), "This number has the opposite imaginary part."), (g(str(2 * k), deg), "r is √(a² + b²), not a + b.")]
         return say(rng, f"Which is a polar form of the complex number {z}?", g(Rt, deg), wrong,
-                   f"The modulus is √({x * x} + {y * y}) = {Rt}. The point ({n_(x)}, {n_(y)}) is in Quadrant {['I', 'II', 'III', 'IV'][deg // 90]}, so the angle is {rad(deg)}.")
+                   f"The distance from the origin is r = √({x * x} + {y * y}) = {Rt}. The point ({n_(x)}, {n_(y)}) is in Quadrant {['I', 'II', 'III', 'IV'][deg // 90]}, so the angle is {rad(deg)}.")
     X, Y = cos_exact(deg, R)[1], sin_exact(deg, R)[1]
     y = Y.lstrip("−")
     z = f"{X} {'−' if Y.startswith('−') else '+'} {'' if y == '1' else y}i"
     swap = {30: 60, 60: 30, 120: 150, 150: 120, 210: 240, 240: 210, 300: 330, 330: 300}[deg]
     return say(rng, f"Which is a polar form of the complex number {z}?", f(R, deg),
-               [(f(R, deg + 180), "The angle is in the opposite quadrant: tan θ alone does not settle it."), (f(R, swap), "The real part belongs to the cosine and the imaginary part to the sine."), (f(R, 360 - deg), "Check the sign of the imaginary part."), (f(R // 2 if R > 2 else 4, deg), "The modulus is √(a² + b²).")],
-               f"The modulus is {R}. cos θ = {cos_exact(deg)[1]} and sin θ = {sin_exact(deg)[1]}, so the angle is {rad(deg)}.")
+               [(f(R, deg + 180), "This point is in the opposite quadrant. The tangent of its angle is the same, but both signs are wrong."), (f(R, swap), "The real part belongs to the cosine and the imaginary part to the sine."), (f(R, 360 - deg), "This number has the opposite imaginary part."), (f(R // 2 if R > 2 else 4, deg), "r is √(a² + b²), the distance from the origin to the point (a, b).")],
+               f"The distance from the origin is r = {R}. cos θ = {cos_exact(deg)[1]} and sin θ = {sin_exact(deg)[1]}, so the angle is {rad(deg)}.")
 
 
 # =========================================================================== the three courses

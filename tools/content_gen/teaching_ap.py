@@ -288,7 +288,7 @@ TEACHING_AP = {
         ("How r changes", "As θ increases, the point moves away from the origin when |r| is increasing: r positive and "
          "increasing, or r negative and decreasing.",
          ["Track |r|, not r.", "r = 0 means the curve passes through the origin."]),
-        ("Limaçons", "r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
+        ("Limaçons", "Take a and b positive. Then r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
          ["a < b: inner loop.", "a = b: cardioid."])),
     # ---- SAT / ACT gap skills -------------------------------------------
     "nonlinear_equations": card(
@@ -320,21 +320,6 @@ TEACHING_AP = {
         ("Scaling up a sample", "If 18 of 120 sampled items have a property, estimate 18/120 = 15% of the whole "
          "population. Results apply only to the population the sample was drawn from.",
          ["Multiply the population size by the sample proportion.", "Do not generalize beyond the sampled population."])),
-    "matrices_vectors": card(
-        "Matrices & Vectors",
-        "A matrix is a rectangular array of numbers; a vector has a magnitude and a direction and is written by its "
-        "components.",
-        ["Add matrices entry by entry; a scalar multiplies every entry.",
-         "AB needs A's columns to equal B's rows; each entry is a row of A times a column of B.",
-         "det [a b; c d] = ad − bc.",
-         "⟨a, b⟩ + ⟨c, d⟩ = ⟨a + c, b + d⟩; |⟨a, b⟩| = √(a² + b²)."],
-        "[1 2; 3 4]·[5 6; 7 8]: the row 1, column 1 entry is 1·5 + 2·7 = 19.",
-        ("Matrix dimensions", "An m × n matrix times an n × p matrix is m × p. If the inner numbers do not match, the "
-         "product is undefined, and AB usually differs from BA.",
-         ["Inner dimensions must match.", "The outer dimensions give the result's size."]),
-        ("Vectors", "Parallel vectors are scalar multiples of each other. A position after t seconds is the starting "
-         "point plus t times the velocity vector.",
-         ["Scalar multiples are parallel.", "Magnitude uses the Pythagorean theorem."])),
     # ---- AP Physics 1 ------------------------------------------------------
     "kinematics": card(
         "Kinematics",
@@ -488,7 +473,7 @@ TEACHING_AP = {
         ("Photoelectron spectra", "Each peak in a photoelectron spectrum is one subshell. Its position shows how "
          "tightly those electrons are held, and its height shows how many electrons the subshell contains.",
          ["Add the electrons in all peaks to identify the element.",
-          "Peaks at higher binding energy are closer to the nucleus."])),
+          "Electrons in a peak at higher binding energy are closer to the nucleus."])),
     "bonding_structure": card(
         "Bonding & Molecular Structure",
         "Atoms bond by transferring electrons (ionic), sharing them (covalent) or pooling them (metallic). A Lewis "
@@ -628,7 +613,7 @@ TEACHING_AP = {
         ("Titrations", "At the equivalence point, moles of acid equal moles of base. Strong acid with strong base "
          "gives pH 7; a weak acid with a strong base gives pH above 7. Halfway to equivalence in a weak-acid "
          "titration, pH = pKa.",
-         ["MₐVₐ = M_bV_b for one-to-one reactions.", "Pick an indicator that changes near the equivalence-point pH."])),
+         ["For one-to-one reactions, M × V of the acid = M × V of the base.", "Pick an indicator that changes near the equivalence-point pH."])),
     "thermodynamics_electrochemistry": card(
         "Thermodynamics & Electrochemistry",
         "A process is thermodynamically favorable when ΔG = ΔH − TΔS is negative. Entropy rises when matter becomes "
@@ -788,8 +773,8 @@ TEACHING_AP = {
          "The Cold War ended with the fall of the Berlin Wall and the breakup of the Soviet Union.",
          "Globalization and technology changed work; trade deals such as NAFTA were contested.",
          "The September 11 attacks led to wars in Afghanistan and Iraq and to new security laws."],
-        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew: an effect the "
-        "exam often asks about.",
+        "The 1981 tax cuts lowered rates, but with higher defense spending the federal deficit grew. A "
+        "question may ask for either the aim of the law or its effect.",
         ("Debating government's role", "From welfare reform in 1996 to the Affordable Care Act in 2010, both parties "
          "argued over how much the federal government should do.",
          ["Conservatives distrusted programs begun under the New Deal and Great Society.", "Many of those programs nonetheless endured."]),
@@ -970,7 +955,7 @@ TEACHING_AP = {
         "A tide between 2 m and 8 m every 12 hours: amplitude 3, midline y = 5, b = 2π/12 = π/6."),
     "inverse_trig_equations": card(
         "Inverse Trig Functions & Trig Equations",
-        "Inverse trig functions return one angle from a restricted range: arcsin and arctan give angles in [−π/2, π/2], "
+        "Inverse trig functions return one angle from a restricted range: arcsin gives angles in [−π/2, π/2], arctan in (−π/2, π/2), "
         "arccos in [0, π]. A trig equation usually has more solutions than that.",
         ["On [0, 2π), sin x = c and cos x = c each have two solutions when −1 < c < 1.",
          "They have one solution when c = ±1 and none when |c| > 1.",
@@ -985,8 +970,8 @@ TEACHING_AP = {
         ["vₓ = v cos θ and v_y = v sin θ for an angle measured from the horizontal.",
          "Perpendicular vectors combine as √(a² + b²).",
          "A projectile's horizontal velocity is constant; its vertical motion is free fall.",
-         "Relative velocity: add the velocity of the object relative to the medium and the velocity of the medium."],
-        "A boat aims straight across a 60 m river at 3 m/s in a 2 m/s current: it takes 20 s and drifts 40 m downstream."),
+         "Speed partway through a flight: find vₓ and v_y at that moment, then √(vₓ² + v_y²)."],
+        "A ball leaves a 5 m high roof horizontally at 6 m/s. Falling 5 m takes 1 s, so it lands 6 m away. Then v_y = 10 m/s."),
     "friction_inclines": card(
         "Friction, Inclines & Springs",
         "Friction opposes sliding and depends on the normal force. On an incline, resolve the weight into a part along "
@@ -1154,7 +1139,7 @@ TEACHING_AP = {
         "Colonial Society & Conflict",
         "As the colonies grew, they fought Native nations for land, turned to enslaved African labor and developed a "
         "culture that was both more British and more self-governing.",
-        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for a decade.",
+        ["Wars over land: the Pequot War, King Philip's War; the Pueblo Revolt drove out the Spanish for twelve years.",
          "Bacon's Rebellion (1676) pushed planters from indentured servants toward enslaved Africans.",
          "The Middle Colonies were the most diverse, in religion and in national origin.",
          "The First Great Awakening and the Zenger trial encouraged colonists to question authority."],
@@ -1281,14 +1266,14 @@ TEACHING_AP = {
          "Montgomery, Little Rock, the sit-ins and the March on Washington built pressure for federal action.",
          "The Civil Rights Act (1964) and the Voting Rights Act (1965).",
          "The Great Society: Medicare, aid to education, immigration reform; later, environmental and women's movements."],
-        "The Voting Rights Act (1965) banned literacy tests and sent federal examiners to the South; Black voter "
+        "The Voting Rights Act (1965) suspended literacy tests and sent federal examiners to the South; Black voter "
         "registration there rose dramatically."),
 }
 
 for _old, (_new, _title, _keep) in {
     "rational_functions": ("rational_asymptotes", "Rational Functions: Asymptotes & End Behavior", False),
     "trig_equations_identities": ("trig_identities", "Trigonometric Identities", False),
-    "trig_functions": ("unit_circle_trig", "The Unit Circle & Radians", True),   # the ACT keeps the original
+    "trig_functions": ("unit_circle_trig", "The Unit Circle & Radians", False),
 }.items():
     _card = TEACHING_AP[_old] if _keep else TEACHING_AP.pop(_old)
     _card = {**_card, "screens": [dict(s) for s in _card["screens"]]}
@@ -1415,7 +1400,8 @@ _DROP = {
 # key points to replace outright, where too few of the originals were on topic
 _POINTS = {
     "torque_equilibrium": [
-        "τ = rF sin θ: only the part of the force perpendicular to the lever arm turns the object.",
+        "Only the part of the force at a right angle to r turns the object.",
+        "Lever arm: the distance from the pivot to the line of the force, r sin θ. Torque is force × lever arm.",
         "A force applied at the pivot, or directed through it, exerts no torque.",
         "Equilibrium: the net force and the net torque are both zero.",
         "Choose the pivot at an unknown force to remove it from the torque equation."],
@@ -1450,8 +1436,8 @@ _TEXT = {
         "calorimeter: by adding steps (Hess's law), from enthalpies of formation, or from bond enthalpies.",
         "CH₄ + 2O₂ → CO₂ + 2H₂O(l): ΔH° = [(−394) + 2(−286)] − [(−75) + 0] = −891 kJ."),
     "torque_equilibrium": (
-        "Torque is the turning effect of a force: τ = rF sin θ, largest when the force is perpendicular to the "
-        "lever arm. An object stays balanced when the torques on it cancel.", None),
+        "Torque is the turning effect of a force: τ = rF sin θ. Here r runs from the pivot to the point where the force "
+        "acts, and θ is the angle between r and the force. An object stays balanced when the torques on it cancel.", None),
     "limits_algebraic": (
         "A limit describes the value a function approaches near a point, whether or not the function is defined "
         "there. When substitution gives 0/0, rewrite the expression (factor, rationalize or use a known "

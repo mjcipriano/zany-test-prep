@@ -4,7 +4,7 @@ exam_name: "ACT"
 display_name: "ACT"
 tagline: "English, Math, Reading & Science"
 enabled: true
-content_version: "2.21.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
+content_version: "2.22.0"   # bump whenever content changes (tools/build_bundle.py enforces it)
 description: >
   Original, ACT-style practice covering all four sections: English, Math,
   Reading, and Science. All content is original and contains no copyrighted
@@ -37,12 +37,21 @@ timed_test:
     # essay holds 4 Conventions, 2 Knowledge of Language and 4 Production of Writing
     # questions, which is the official mix; the shares apply to any single questions
     # dealt when essays run short. Essays the student has not met are dealt first.
-    - { name: "English", domain: english, count: 50, minutes: 35, sets: [ { count: 5 } ],
+    # Of the five, one is a narrative, one an argument and two are informative; the fifth is any
+    # (ACT's blueprint for five essays: 1, 1 to 2, and 2 to 3).
+    - { name: "English", domain: english, count: 50, minutes: 35,
+        sets: [ { tag: "genre:narrative", count: 1 }, { tag: "genre:argument", count: 1 },
+                { tag: "genre:informative", count: 2 }, { count: 1 } ],
         shares: { production_of_writing: 40.5, knowledge_of_language: 20.5, conventions_of_standard_english: 40.5 } }
     # The last eight need several steps (hard_act.py), as the late questions of the test do.
     - { name: "Math", domain: math, count: 45, minutes: 50, quotas: [ { tag: multistep, count: 8 } ],
         shares: { number_and_quantity: 11, algebra: 18.5, functions: 18.5, geometry: 18.5, statistics_probability: 13.5 } }
-    - { name: "Reading", domain: reading, count: 36, minutes: 40 }
+    # Reading is four sets of nine questions, one literary narrative and one each from the
+    # social sciences, the humanities and the natural sciences (passages_long.py). Some sets
+    # are a pair of passages, and some have tables, as one passage of a real form may.
+    - { name: "Reading", domain: reading, count: 36, minutes: 40,
+        sets: [ { tag: "genre:literary", count: 1 }, { tag: "genre:social", count: 1 },
+                { tag: "genre:humanities", count: 1 }, { tag: "genre:natural", count: 1 } ] }
     # Science is six passage sets of six questions in the test's mix (act_science_sets.py):
     # two Data Representation, three Research Summaries, one Conflicting Viewpoints. Four
     # single questions make up the 40; the sets' questions count toward the shares.

@@ -57,18 +57,16 @@ class FamilyTableTests(unittest.TestCase):
                         stems |= {util.item_signature_stem(b) for b in helpers.sample_family(fn, diff, 80, seed=3)}
                     self.assertGreaterEqual(len(stems), 18, f"{skill}/{diff}")
 
-    def test_gap_families_fill_five_choices(self):
-        # nonlinear_equations, matrices_vectors and trig_functions are on the
-        # ACT, whose Math section has five choices.
-        util.set_option_count(5)
-        self.addCleanup(util.set_option_count, 4)
+    def test_gap_families_fill_their_choices(self):
+        # nonlinear_equations, matrices_vectors and trig_functions are on the ACT, whose Math section
+        # has had four choices since the enhanced ACT of 2025. No exam shows these types with five.
         table = {**{k: gaps_gen.FAMILIES[k] for k in ("nonlinear_equations", "matrices_vectors")},
                  "trig_functions": precalc_gen.FAMILIES["trig_functions"]}
         for skill, by_diff in table.items():
             for diff in helpers.DIFFICULTIES:
                 for fn in by_diff[diff]:
                     for b in helpers.sample_family(fn, diff, 40, seed=5):
-                        self.assertEqual(len(b["choices"]), 5, f"{skill}/{diff}/{registry.family_name(fn)}")
+                        self.assertEqual(len(b["choices"]), 4, f"{skill}/{diff}/{registry.family_name(fn)}")
 
     def test_ap_skill_ids_do_not_collide_with_other_exams(self):
         # registry.merge() extends a skill's family list, so an AP topic that

@@ -10,39 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave down on an interval containing x = 7. The tangent line at x = 7 is used to approximate f at a nearby point of the interval. The approximation is",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (1 − cos(2x)) / (3x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "an overestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "B",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
+        "text": "−2/3",
+        "rationale": "The derivative of −cos(2x) is +2 sin(2x)."
       },
       {
         "id": "C",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
+        "text": "2/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Correct."
+        "text": "1/3",
+        "rationale": "Each derivative brings out a factor of 2, so 2·2."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A concave-down graph lies below its tangent lines, so the tangent-line value is an overestimate.",
+    "correct_choice": "C",
+    "explanation": "Using L'Hôpital's rule twice gives 4 cos(2x) / 6, which tends to 4/6 = 2/3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "linearization",
-      "concavity",
-      "family:ca_linearization"
+      "limits",
+      "lhopital",
+      "trig",
+      "family:ca_lhopital_forms"
     ],
-    "answer_verification": "an overestimate, because the tangent line lies above the graph."
+    "answer_verification": "2/3"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0002",
@@ -55,38 +56,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of (e^(5x) − e^(6x)) / x as x approaches 0?",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (1 − cos(3x)) / (6x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Check the constants produced by the chain rule."
+        "text": "−3/4",
+        "rationale": "The derivative of −cos(3x) is +3 sin(3x)."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
+        "text": "3/4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
+        "text": "1/4",
+        "rationale": "Each derivative brings out a factor of 3, so 3·3."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The form is 0/0. Differentiating gives 5e^(5x) − 6e^(6x), which tends to 5 − 6.",
+    "correct_choice": "B",
+    "explanation": "Using L'Hôpital's rule twice gives 9 cos(3x) / 12, which tends to 9/12 = 3/4.",
     "estimated_time_seconds": 80,
     "tags": [
-      "lhospital",
-      "family:ca_lhopital"
+      "limits",
+      "lhopital",
+      "trig",
+      "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "3/4"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0003",
@@ -100,38 +103,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave down on an interval containing x = 5. The tangent line at x = 5 is used to approximate f at a nearby point of the interval. The approximation is",
+    "prompt": "The function f is twice differentiable. Near x = 4 it is decreasing, and its graph is concave down. The line tangent to the graph at x = 4 is used to approximate f(4.1). How does the approximation compare with f(4.1)?",
     "choices": [
       {
         "id": "A",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Correct."
+        "text": "It is less, because f is decreasing near x = 4.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
       },
       {
         "id": "B",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
+        "text": "It is less, because the tangent line lies below the graph.",
+        "rationale": "A graph that is concave down lies below its tangent lines."
       },
       {
         "id": "C",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
+        "text": "It is greater, because f is decreasing near x = 4.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
       },
       {
         "id": "D",
-        "text": "an overestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
+        "text": "It is greater, because the tangent line lies above the graph.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A concave-down graph lies below its tangent lines, so the tangent-line value is an overestimate.",
+    "correct_choice": "D",
+    "explanation": "A graph that is concave down lies below its tangent lines, so the value on the line is greater than f(4.1).",
     "estimated_time_seconds": 80,
     "tags": [
       "linearization",
       "concavity",
       "family:ca_linearization"
     ],
-    "answer_verification": "an overestimate, because the tangent line lies above the graph."
+    "answer_verification": "It is greater, because the tangent line lies above the graph."
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0004",
@@ -145,31 +148,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "lhopital",
-    "prompt": "What is the limit of (sin(4x) − 4x) / x³ as x approaches 0?",
+    "prompt": "What is the limit of (sin(7x) − 7x) / x³ as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "−2/3",
-        "rationale": "Each differentiation brings out another factor of 4."
+        "text": "−343/3",
+        "rationale": "The third derivative of x³ is 3·2·1 = 6."
       },
       {
         "id": "B",
-        "text": "−32/3",
+        "text": "−343/6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "32/3",
-        "rationale": "The third derivative of sin(4x) is −64cos(4x)."
+        "text": "0",
+        "rationale": "After one or two steps the form is still 0/0. Use the rule three times."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule three times."
+        "text": "343/6",
+        "rationale": "The third derivative of sin(7x) is −343 cos(7x)."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Three applications of L'Hôpital's rule give −64cos(4x) / 6, which tends to −32/3.",
+    "explanation": "Using L'Hôpital's rule three times gives −343 cos(7x) / 6, which tends to −343/6.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -177,101 +180,10 @@
       "trig",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=-32/3"
+    "answer_verification": "-343/6"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave up on an interval containing x = 9. The tangent line at x = 9 is used to approximate f at a nearby point of the interval. The approximation is",
-    "choices": [
-      {
-        "id": "A",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
-      },
-      {
-        "id": "C",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
-      },
-      {
-        "id": "D",
-        "text": "an underestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A concave-up graph lies above its tangent lines, so the tangent-line value is an underestimate.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "linearization",
-      "concavity",
-      "family:ca_linearization"
-    ],
-    "answer_verification": "an underestimate, because the tangent line lies below the graph."
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (1 − cos(2x)) / (5x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/5",
-        "rationale": "Each differentiation of cos(2x) brings out a factor of 2."
-      },
-      {
-        "id": "B",
-        "text": "4/5",
-        "rationale": "The second derivative of 5x² is 10."
-      },
-      {
-        "id": "C",
-        "text": "2/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Twice applying L'Hôpital's rule gives 4cos(2x) / 10, which tends to 2/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "trig",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=2/5"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0007",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -287,26 +199,26 @@
       {
         "id": "A",
         "text": "343/6",
-        "rationale": "The third derivative of sin(7x) is −343cos(7x)."
+        "rationale": "The third derivative of sin(7x) is −343 cos(7x)."
       },
       {
         "id": "B",
+        "text": "−7/6",
+        "rationale": "Each of the three derivatives brings out a factor of 7."
+      },
+      {
+        "id": "C",
         "text": "−343/6",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "−7/6",
-        "rationale": "Each differentiation brings out another factor of 7."
-      },
-      {
         "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule three times."
+        "text": "−49/6",
+        "rationale": "There are three derivatives, so the factor is 7·7·7."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Three applications of L'Hôpital's rule give −343cos(7x) / 6, which tends to −343/6.",
+    "correct_choice": "C",
+    "explanation": "Using L'Hôpital's rule three times gives −343 cos(7x) / 6, which tends to −343/6.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -314,7 +226,96 @@
       "trig",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=-343/6"
+    "answer_verification": "-343/6"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0006",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(8x) − e^(5x)) / (2x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13/2",
+        "rationale": "The two terms are subtracted."
+      },
+      {
+        "id": "B",
+        "text": "3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      },
+      {
+        "id": "D",
+        "text": "−3/2",
+        "rationale": "Keep the order: 8 − 5."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [8e^(8x) − 5e^(5x)]/2, which tends to (8 − 5)/2 = 3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "3/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0007",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "The function f is twice differentiable. Near x = −6 it is increasing, and its graph is concave up. The line tangent to the graph at x = −6 is used to approximate f(−6.1). How does the approximation compare with f(−6.1)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is less, because f is increasing near x = −6.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
+      },
+      {
+        "id": "B",
+        "text": "It is greater, because the tangent line lies above the graph.",
+        "rationale": "A graph that is concave up lies above its tangent lines."
+      },
+      {
+        "id": "C",
+        "text": "It is less, because the tangent line lies below the graph.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "It is greater, because f is increasing near x = −6.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A graph that is concave up lies above its tangent lines, so the value on the line is less than f(−6.1).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "concavity",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "It is less, because the tangent line lies below the graph."
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0008",
@@ -327,448 +328,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (1 − cos(4x)) / (5x²) as x approaches 0?",
+    "subskill": "linearization",
+    "prompt": "The function f is twice differentiable. Near x = 0 it is increasing, and its graph is concave down. The line tangent to the graph at x = 0 is used to approximate f(0.2). How does the approximation compare with f(0.2)?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "It is greater, because f is increasing near x = 0.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
       },
       {
         "id": "B",
-        "text": "8/5",
+        "text": "It is greater, because the tangent line lies above the graph.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16/5",
-        "rationale": "The second derivative of 5x² is 10."
+        "text": "It is less, because the tangent line lies below the graph.",
+        "rationale": "A graph that is concave down lies below its tangent lines."
       },
       {
         "id": "D",
-        "text": "2/5",
-        "rationale": "Each differentiation of cos(4x) brings out a factor of 4."
+        "text": "It is less, because f is increasing near x = 0.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Twice applying L'Hôpital's rule gives 16cos(4x) / 10, which tends to 8/5.",
+    "explanation": "A graph that is concave down lies below its tangent lines, so the value on the line is greater than f(0.2).",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
-      "lhopital",
-      "trig",
-      "family:ca_lhopital_forms"
+      "linearization",
+      "concavity",
+      "family:ca_linearization"
     ],
-    "answer_verification": "val=8/5"
+    "answer_verification": "It is greater, because the tangent line lies above the graph."
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave down on an interval containing x = −4. The tangent line at x = −4 is used to approximate f at a nearby point of the interval. The approximation is",
-    "choices": [
-      {
-        "id": "A",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
-      },
-      {
-        "id": "B",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
-      },
-      {
-        "id": "C",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "an overestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A concave-down graph lies below its tangent lines, so the tangent-line value is an overestimate.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "linearization",
-      "concavity",
-      "family:ca_linearization"
-    ],
-    "answer_verification": "an overestimate, because the tangent line lies above the graph."
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0010",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (1 − cos(6x)) / (4x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "The second derivative of 4x² is 8."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      },
-      {
-        "id": "D",
-        "text": "3/4",
-        "rationale": "Each differentiation of cos(6x) brings out a factor of 6."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Twice applying L'Hôpital's rule gives 36cos(6x) / 8, which tends to 9/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "trig",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=9/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0011",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (1 − cos(6x)) / (3x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Each differentiation of cos(6x) brings out a factor of 6."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "The second derivative of 3x² is 6."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Twice applying L'Hôpital's rule gives 36cos(6x) / 6, which tends to 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "trig",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of (e^(5x) − e^(4x)) / x as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5/4",
-        "rationale": "Both parts of the quotient contribute a constant."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Check the constants produced by the chain rule."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives 5e^(5x) − 4e^(4x), which tends to 5 − 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave up on an interval containing x = −3. The tangent line at x = −3 is used to approximate f at a nearby point of the interval. The approximation is",
-    "choices": [
-      {
-        "id": "A",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
-      },
-      {
-        "id": "B",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "an underestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
-      },
-      {
-        "id": "D",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A concave-up graph lies above its tangent lines, so the tangent-line value is an underestimate.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "linearization",
-      "concavity",
-      "family:ca_linearization"
-    ],
-    "answer_verification": "an underestimate, because the tangent line lies below the graph."
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of (e^(7x) − e^(5x)) / x as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Check the constants produced by the chain rule."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The form is 0/0. Differentiating gives 7e^(7x) − 5e^(5x), which tends to 7 − 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of (e^(4x) − e^(5x)) / x as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Check the constants produced by the chain rule."
-      },
-      {
-        "id": "C",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The form is 0/0. Differentiating gives 4e^(4x) − 5e^(5x), which tends to 4 − 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (sin(2x) − 2x) / x³ as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1/3",
-        "rationale": "Each differentiation brings out another factor of 2."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule three times."
-      },
-      {
-        "id": "C",
-        "text": "−4/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4/3",
-        "rationale": "The third derivative of sin(2x) is −8cos(2x)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Three applications of L'Hôpital's rule give −8cos(2x) / 6, which tends to −4/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "trig",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=-4/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "The graph of a twice-differentiable function f is concave up on an interval containing x = −6. The tangent line at x = −6 is used to approximate f at a nearby point of the interval. The approximation is",
-    "choices": [
-      {
-        "id": "A",
-        "text": "an underestimate, because the tangent line lies below the graph.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "an overestimate, because the tangent line lies above the graph.",
-        "rationale": "Check which side of a curve its tangent lies on."
-      },
-      {
-        "id": "C",
-        "text": "an underestimate, because f is increasing.",
-        "rationale": "Concavity, not the sign of the slope, decides this."
-      },
-      {
-        "id": "D",
-        "text": "exact, because the tangent line touches the graph.",
-        "rationale": "It is exact only at the point of tangency."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A concave-up graph lies above its tangent lines, so the tangent-line value is an underestimate.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "linearization",
-      "concavity",
-      "family:ca_linearization"
-    ],
-    "answer_verification": "an underestimate, because the tangent line lies below the graph."
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0018",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -783,27 +378,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "Each differentiation of cos(6x) brings out a factor of 6."
+        "text": "18",
+        "rationale": "The second derivative of 2x² is 4, not 2."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "The second derivative of 2x² is 4."
+        "text": "3/2",
+        "rationale": "Each derivative brings out a factor of 6, so 6·6."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "9",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Twice applying L'Hôpital's rule gives 36cos(6x) / 4, which tends to 9.",
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule twice gives 36 cos(6x) / 4, which tends to 36/4 = 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -811,7 +406,410 @@
       "trig",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (1 − cos(7x)) / (6x²) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
+      },
+      {
+        "id": "B",
+        "text": "7/12",
+        "rationale": "Each derivative brings out a factor of 7, so 7·7."
+      },
+      {
+        "id": "C",
+        "text": "−49/12",
+        "rationale": "The derivative of −cos(7x) is +7 sin(7x)."
+      },
+      {
+        "id": "D",
+        "text": "49/12",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule twice gives 49 cos(7x) / 12, which tends to 49/12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "lhopital",
+      "trig",
+      "family:ca_lhopital_forms"
+    ],
+    "answer_verification": "49/12"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(5x) − e^(6x)) / x as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "11",
+        "rationale": "The two terms are subtracted."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Keep the order: 5 − 6."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives 5e^(5x) − 6e^(6x), which tends to 5 − 6 = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "-1"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "The function f is twice differentiable. Near x = 3 it is increasing, and its graph is concave down. The line tangent to the graph at x = 3 is used to approximate f(2.9). How does the approximation compare with f(2.9)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is less, because the tangent line lies below the graph.",
+        "rationale": "A graph that is concave down lies below its tangent lines."
+      },
+      {
+        "id": "B",
+        "text": "It is greater, because the tangent line lies above the graph.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "It is greater, because f is increasing near x = 3.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
+      },
+      {
+        "id": "D",
+        "text": "It is equal, because the tangent line touches the graph.",
+        "rationale": "The two agree only at x = 3 itself."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A graph that is concave down lies below its tangent lines, so the value on the line is greater than f(2.9).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "concavity",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "It is greater, because the tangent line lies above the graph."
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(3x) − e^(4x)) / (3x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1/3",
+        "rationale": "Keep the order: 3 − 4."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "The derivative of the denominator is 3."
+      },
+      {
+        "id": "D",
+        "text": "7/3",
+        "rationale": "The two terms are subtracted."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [3e^(3x) − 4e^(4x)]/3, which tends to (3 − 4)/3 = −1/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "-1/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(7x) − e^(6x)) / x as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "The two terms are subtracted."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "The second term has a derivative too: −6e^(6x)."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives 7e^(7x) − 6e^(6x), which tends to 7 − 6 = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "1"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(2x) − e^(7x)) / x as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "The two terms are subtracted."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Keep the order: 2 − 7."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives 2e^(2x) − 7e^(7x), which tends to 2 − 7 = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "-5"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(8x) − e^(5x)) / x as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13",
+        "rationale": "The two terms are subtracted."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "The second term has a derivative too: −5e^(5x)."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives 8e^(8x) − 5e^(5x), which tends to 8 − 5 = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "3"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (1 − cos(6x)) / (6x²) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "The second derivative of 6x² is 12, not 6."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "The derivative of −cos(6x) is +6 sin(6x)."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule twice gives 36 cos(6x) / 12, which tends to 36/12 = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "lhopital",
+      "trig",
+      "family:ca_lhopital_forms"
+    ],
+    "answer_verification": "3"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (sin(2x) − 2x) / x³ as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "After one or two steps the form is still 0/0. Use the rule three times."
+      },
+      {
+        "id": "B",
+        "text": "−8/3",
+        "rationale": "The third derivative of x³ is 3·2·1 = 6."
+      },
+      {
+        "id": "C",
+        "text": "4/3",
+        "rationale": "The third derivative of sin(2x) is −8 cos(2x)."
+      },
+      {
+        "id": "D",
+        "text": "−4/3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule three times gives −8 cos(2x) / 6, which tends to −8/6 = −4/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "lhopital",
+      "trig",
+      "family:ca_lhopital_forms"
+    ],
+    "answer_verification": "-4/3"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0019",
@@ -824,38 +822,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of (e^(7x) − e^(6x)) / x as x approaches 0?",
+    "subskill": "linearization",
+    "prompt": "The function f is twice differentiable. Near x = 6 it is increasing, and its graph is concave up. The line tangent to the graph at x = 6 is used to approximate f(5.9). How does the approximation compare with f(5.9)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "It is greater, because the tangent line lies above the graph.",
+        "rationale": "A graph that is concave up lies above its tangent lines."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
+        "text": "It is equal, because the tangent line touches the graph.",
+        "rationale": "The two agree only at x = 6 itself."
       },
       {
         "id": "C",
-        "text": "7/6",
-        "rationale": "Both parts of the quotient contribute a constant."
+        "text": "It is less, because f is increasing near x = 6.",
+        "rationale": "Whether f increases or decreases does not decide this. The concavity does."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "Check the constants produced by the chain rule."
+        "text": "It is less, because the tangent line lies below the graph.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives 7e^(7x) − 6e^(6x), which tends to 7 − 6.",
+    "correct_choice": "D",
+    "explanation": "A graph that is concave up lies above its tangent lines, so the value on the line is less than f(5.9).",
     "estimated_time_seconds": 80,
     "tags": [
-      "lhospital",
-      "family:ca_lhopital"
+      "linearization",
+      "concavity",
+      "family:ca_linearization"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "It is less, because the tangent line lies below the graph."
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-hard-b0020",
@@ -869,31 +868,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "lhopital",
-    "prompt": "What is the limit of (1 − cos(3x)) / (4x²) as x approaches 0?",
+    "prompt": "What is the limit of (1 − cos(6x)) / (5x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "3/8",
-        "rationale": "Each differentiation of cos(3x) brings out a factor of 3."
+        "text": "3/5",
+        "rationale": "Each derivative brings out a factor of 6, so 6·6."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "36/5",
+        "rationale": "The second derivative of 5x² is 10, not 5."
       },
       {
         "id": "C",
-        "text": "9/8",
+        "text": "18/5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/4",
-        "rationale": "The second derivative of 4x² is 8."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Twice applying L'Hôpital's rule gives 9cos(3x) / 8, which tends to 9/8.",
+    "explanation": "Using L'Hôpital's rule twice gives 36 cos(6x) / 10, which tends to 36/10 = 18/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -901,6 +900,6 @@
       "trig",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=9/8"
+    "answer_verification": "18/5"
   }
 ]

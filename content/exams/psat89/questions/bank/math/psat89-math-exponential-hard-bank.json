@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 300(1.03)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 1.03 in this model?",
+    "prompt": "The number of views of a video is 800 and increases by 5% each day. How many views will there be after 3 days? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "Each year, the quantity is 1.03 times what it was the previous year.",
-        "rationale": "Correct."
+        "text": "972",
+        "rationale": "That is after 4 days."
       },
       {
         "id": "B",
-        "text": "When t = 0, the quantity is 1.03.",
-        "rationale": "The initial value is 300, the coefficient."
+        "text": "926",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Each year, the quantity rises by 103%.",
-        "rationale": "The change is 3%, the difference between 1.03 and 1."
+        "text": "920",
+        "rationale": "This takes 5% of the first 800 every time. Each day, the 5% is of the new number."
       },
       {
         "id": "D",
-        "text": "Each year, the quantity rises by 1.03.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
+        "text": "840",
+        "rationale": "That is after only one day."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "In f(t) = a·b^t, the base b = 1.03 is the factor applied each year: a 3% increase.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "An increase of 5% multiplies the number by 1.05 each day: 800 × 1.05^3 ≈ 926.",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "percent",
+      "family:ex_value"
     ],
-    "answer_verification": "base=1.03"
+    "answer_verification": "800*(21/20)^3=926.10"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0002",
@@ -57,38 +57,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The number of bacteria in a dish triples every 6 days. There are 8 at the start. How many are there after 30 days?",
+    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(0) = 50 and f(2) = 1,250. What is the value of b?",
     "answer": {
       "type": "numeric",
-      "value": 1944,
+      "value": 5,
       "accepted": [
-        "1944"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 120,
-          "note": "The number is multiplied by 3 each time, so use 3^5, not 3 · 5."
+          "value": 25,
+          "note": "This is b^2. Take the square root."
         },
         {
-          "value": 648,
-          "note": "There are 5 periods, not 4."
+          "value": 50,
+          "note": "This is the value of a."
         },
         {
-          "value": 5832,
-          "note": "There are 5 periods, not 6."
+          "value": 12.5,
+          "note": "b^2 means b multiplied by itself; do not divide by 2."
         }
       ]
     },
-    "explanation": "In 30 days there are 30/6 = 5 periods of 6 days. The number is 8 · 3^5 = 1944.",
-    "estimated_time_seconds": 90,
+    "explanation": "f(0) = a, so a = 50. Then 50·b^2 = 1,250, so b^2 = 25 and b = 5.",
+    "estimated_time_seconds": 85,
     "tags": [
       "exponential",
-      "model",
+      "function",
       "grid-in",
-      "family:ty_growth_periods"
+      "family:ty_growth_constant"
     ],
-    "answer_verification": "answer=1944"
+    "answer_verification": "answer=5"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0003",
@@ -102,39 +102,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 50 hours: every 50 hours, half of it decays. If the sample starts at 400 grams, how many grams remain after 100 hours?",
+    "prompt": "The function f(t) = 600(1.3)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "Correct."
+        "text": "70%",
+        "rationale": "Compare the factor 1.3 with 1. The difference is 0.3, or 30%."
       },
       {
         "id": "B",
-        "text": "106",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "300%",
+        "rationale": "0.3 as a percent is 30%."
       },
       {
         "id": "C",
-        "text": "200",
-        "rationale": "That is after one half-life only."
+        "text": "130%",
+        "rationale": "130% is the factor as a percent; the change is the part above or below 100%."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "30%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "100 hours is 2 half-lives; 400 ÷ 2^2 = 100 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "The factor 1.3 = 1 + 0.3, so the quantity grows by 30% per hour.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "400/2^2"
+    "answer_verification": "rate=30%"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0004",
@@ -148,31 +148,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of cells in a sample is 5000 and increases by 50% each hour. How many cells will there be after 2 hours? (Round to the nearest whole number if necessary.)",
+    "prompt": "The number of users of an app is 2,500 and increases by 25% each month. How many users will there be after 2 months? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "7500",
-        "rationale": "That is after only one hour."
+        "text": "156",
+        "rationale": "Multiply by 1.25 each month, not by 0.25."
       },
       {
         "id": "B",
-        "text": "11250",
+        "text": "3,906",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10000",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "3,125",
+        "rationale": "That is after only one month."
       },
       {
         "id": "D",
-        "text": "16875",
-        "rationale": "That is one hour too many."
+        "text": "3,750",
+        "rationale": "This takes 25% of the first 2,500 every time. Each month, the 25% is of the new number."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Each hour multiplies by 3/2: 5000 × (3/2)^2 ≈ 11250.",
+    "explanation": "An increase of 25% multiplies the number by 1.25 each month: 2,500 × 1.25^2 ≈ 3,906.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -180,7 +180,7 @@
       "percent",
       "family:ex_value"
     ],
-    "answer_verification": "5000*(3/2)^2=11250.00"
+    "answer_verification": "2500*(5/4)^2=3906.25"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0005",
@@ -194,39 +194,262 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 6 years: every 6 years, half of it decays. If the sample starts at 160 grams, how many grams remain after 12 years?",
+    "prompt": "The graph shows the number of bacteria in a dish x hours after it was first measured. Three points are marked. Which function models the value?",
     "choices": [
       {
         "id": "A",
-        "text": "122/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "f(x) = 50·2^x",
+        "rationale": "At x = 0 this gives 50, but the graph starts at 25."
       },
       {
         "id": "B",
-        "text": "40",
+        "text": "f(x) = 25·2^x",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "f(x) = 25 + 25x",
+        "rationale": "This changes by the same amount each hour. At x = 2 it gives 75, not 100."
       },
       {
         "id": "D",
-        "text": "80",
-        "rationale": "That is after one half-life only."
+        "text": "f(x) = 25·(1/2)^x",
+        "rationale": "This falls, but the graph rises."
       }
     ],
     "correct_choice": "B",
-    "explanation": "12 years is 2 half-lives; 160 ÷ 2^2 = 40 grams.",
+    "explanation": "At x = 0 the value is 25. From 25 to 50 and from 50 to 100 it becomes twice as great, so the factor is 2.",
     "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "graph",
+      "equation",
+      "family:sg_exponential"
     ],
-    "answer_verification": "160/2^2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (hours)",
+        "y_label": "Bacteria",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 900,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                25
+              ],
+              [
+                0.125,
+                27.3
+              ],
+              [
+                0.25,
+                29.7
+              ],
+              [
+                0.375,
+                32.4
+              ],
+              [
+                0.5,
+                35.4
+              ],
+              [
+                0.625,
+                38.6
+              ],
+              [
+                0.75,
+                42
+              ],
+              [
+                0.875,
+                45.9
+              ],
+              [
+                1,
+                50
+              ],
+              [
+                1.125,
+                54.5
+              ],
+              [
+                1.25,
+                59.5
+              ],
+              [
+                1.375,
+                64.8
+              ],
+              [
+                1.5,
+                70.7
+              ],
+              [
+                1.625,
+                77.1
+              ],
+              [
+                1.75,
+                84.1
+              ],
+              [
+                1.875,
+                91.7
+              ],
+              [
+                2,
+                100
+              ],
+              [
+                2.125,
+                109.1
+              ],
+              [
+                2.25,
+                118.9
+              ],
+              [
+                2.375,
+                129.7
+              ],
+              [
+                2.5,
+                141.4
+              ],
+              [
+                2.625,
+                154.2
+              ],
+              [
+                2.75,
+                168.2
+              ],
+              [
+                2.875,
+                183.4
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                3.125,
+                218.1
+              ],
+              [
+                3.25,
+                237.8
+              ],
+              [
+                3.375,
+                259.4
+              ],
+              [
+                3.5,
+                282.8
+              ],
+              [
+                3.625,
+                308.4
+              ],
+              [
+                3.75,
+                336.4
+              ],
+              [
+                3.875,
+                366.8
+              ],
+              [
+                4,
+                400
+              ],
+              [
+                4.125,
+                436.2
+              ],
+              [
+                4.25,
+                475.7
+              ],
+              [
+                4.375,
+                518.7
+              ],
+              [
+                4.5,
+                565.7
+              ],
+              [
+                4.625,
+                616.9
+              ],
+              [
+                4.75,
+                672.7
+              ],
+              [
+                4.875,
+                733.6
+              ],
+              [
+                5,
+                800
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 25.0,
+            "label": "(0, 25)"
+          },
+          {
+            "x": 1,
+            "y": 50.0,
+            "label": "(1, 50)"
+          },
+          {
+            "x": 2,
+            "y": 100.0,
+            "label": "(2, 100)"
+          }
+        ],
+        "alt": "The curve runs from (0, 25), up to (5, 800), passing through (1.25, 59.5), (2.5, 141.4), (3.75, 336.4). Point (0, 25) is at (0, 25). Point (1, 50) is at (1, 50). Point (2, 100) is at (2, 100). Horizontal axis: Time (hours), 0 to 6. Vertical axis: Bacteria, 0 to 900."
+      }
+    },
+    "answer_verification": "f(x) = 25·2^x"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0006",
@@ -240,39 +463,258 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 200(1.1)^t models the number of members of a club t months after it was first measured. By what percent does the quantity increase each month?",
+    "prompt": "The graph shows the number of bacteria in a dish x hours after it was first measured. Three points are marked. Which function models the value?",
     "choices": [
       {
         "id": "A",
-        "text": "110%",
-        "rationale": "110% is the factor as a percent; the change is the part above or below 100%."
+        "text": "f(x) = 25·(1/3)^x",
+        "rationale": "This falls, but the graph rises."
       },
       {
         "id": "B",
-        "text": "10%",
+        "text": "f(x) = 25·3^x",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "90%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "f(x) = 75·3^x",
+        "rationale": "At x = 0 this gives 75, but the graph starts at 25."
       },
       {
         "id": "D",
-        "text": "20%",
-        "rationale": "Arithmetic slip; 1.1 − 1 = ±0.1."
+        "text": "f(x) = 25 + 50x",
+        "rationale": "This changes by the same amount each hour. At x = 2 it gives 125, not 225."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The factor 1.1 = 1 + 0.1, so the quantity grows by 10% per month.",
-    "estimated_time_seconds": 80,
+    "explanation": "At x = 0 the value is 25. From 25 to 75 and from 75 to 225 it becomes three times as great, so the factor is 3.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "graph",
+      "equation",
+      "family:sg_exponential"
     ],
-    "answer_verification": "rate=10%"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (hours)",
+        "y_label": "Bacteria",
+        "x_min": 0,
+        "x_max": 4,
+        "y_min": 0,
+        "y_max": 700,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                25
+              ],
+              [
+                0.075,
+                27.1
+              ],
+              [
+                0.15,
+                29.5
+              ],
+              [
+                0.225,
+                32
+              ],
+              [
+                0.3,
+                34.8
+              ],
+              [
+                0.375,
+                37.7
+              ],
+              [
+                0.45,
+                41
+              ],
+              [
+                0.525,
+                44.5
+              ],
+              [
+                0.6,
+                48.3
+              ],
+              [
+                0.675,
+                52.5
+              ],
+              [
+                0.75,
+                57
+              ],
+              [
+                0.825,
+                61.9
+              ],
+              [
+                0.9,
+                67.2
+              ],
+              [
+                0.975,
+                73
+              ],
+              [
+                1.05,
+                79.2
+              ],
+              [
+                1.125,
+                86
+              ],
+              [
+                1.2,
+                93.4
+              ],
+              [
+                1.275,
+                101.5
+              ],
+              [
+                1.35,
+                110.2
+              ],
+              [
+                1.425,
+                119.6
+              ],
+              [
+                1.5,
+                129.9
+              ],
+              [
+                1.575,
+                141.1
+              ],
+              [
+                1.65,
+                153.2
+              ],
+              [
+                1.725,
+                166.3
+              ],
+              [
+                1.8,
+                180.6
+              ],
+              [
+                1.875,
+                196.1
+              ],
+              [
+                1.95,
+                213
+              ],
+              [
+                2.025,
+                231.3
+              ],
+              [
+                2.1,
+                251.1
+              ],
+              [
+                2.175,
+                272.7
+              ],
+              [
+                2.25,
+                296.1
+              ],
+              [
+                2.325,
+                321.5
+              ],
+              [
+                2.4,
+                349.2
+              ],
+              [
+                2.475,
+                379.2
+              ],
+              [
+                2.55,
+                411.7
+              ],
+              [
+                2.625,
+                447.1
+              ],
+              [
+                2.7,
+                485.5
+              ],
+              [
+                2.775,
+                527.2
+              ],
+              [
+                2.85,
+                572.4
+              ],
+              [
+                2.925,
+                621.6
+              ],
+              [
+                3,
+                675
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 25.0,
+            "label": "(0, 25)"
+          },
+          {
+            "x": 1,
+            "y": 75.0,
+            "label": "(1, 75)"
+          },
+          {
+            "x": 2,
+            "y": 225.0,
+            "label": "(2, 225)"
+          }
+        ],
+        "alt": "The curve runs from (0, 25), up to (3, 675), passing through (0.75, 57), (1.5, 129.9), (2.25, 296.1). Point (0, 25) is at (0, 25). Point (1, 75) is at (1, 75). Point (2, 225) is at (2, 225). Horizontal axis: Time (hours), 0 to 4. Vertical axis: Bacteria, 0 to 700."
+      }
+    },
+    "answer_verification": "f(x) = 25·3^x"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0007",
@@ -286,7 +728,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(2) = 48 and f(4) = 192. What is the value of a?",
+    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(2) = 192 and f(4) = 3,072. What is the value of a?",
     "answer": {
       "type": "numeric",
       "value": 12,
@@ -296,20 +738,20 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2,
+          "value": 4,
           "note": "This is the value of b."
         },
         {
-          "value": 48,
+          "value": 192,
           "note": "This is f(2). The value of a is f(0)."
         },
         {
-          "value": 3,
-          "note": "The value is multiplied by b each time x grows by 1, and b is 2, not 4."
+          "value": 0.75,
+          "note": "The value is multiplied by b each time x grows by 1, and b is 4, not 16."
         }
       ]
     },
-    "explanation": "From x = 2 to x = 4 the value is multiplied by b², and 192/48 = 4, so b = 2. Then a·2² = 48, and a = 48/4 = 12.",
+    "explanation": "From x = 2 to x = 4 the value is multiplied by b², and 3,072/192 = 16, so b = 4. Then a·4² = 192, and a = 192/16 = 12.",
     "estimated_time_seconds": 110,
     "tags": [
       "exponential",
@@ -331,39 +773,257 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 500(1.12)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity increase each year?",
+    "prompt": "The graph shows the number of views of a video x days after it was first measured. Three points are marked. Which function models the value?",
     "choices": [
       {
         "id": "A",
-        "text": "12%",
-        "rationale": "Correct."
+        "text": "f(x) = 60·3^x",
+        "rationale": "At x = 0 this gives 60, but the graph starts at 20."
       },
       {
         "id": "B",
-        "text": "88%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "f(x) = 20·3^x",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24%",
-        "rationale": "Arithmetic slip; 1.12 − 1 = ±0.12."
+        "text": "f(x) = 20 + 40x",
+        "rationale": "This changes by the same amount each day. At x = 2 it gives 100, not 180."
       },
       {
         "id": "D",
-        "text": "112%",
-        "rationale": "112% is the factor as a percent; the change is the part above or below 100%."
+        "text": "f(x) = 20·(1/3)^x",
+        "rationale": "This falls, but the graph rises."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The factor 1.12 = 1 + 0.12, so the quantity grows by 12% per year.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "At x = 0 the value is 20. From 20 to 60 and from 60 to 180 it becomes three times as great, so the factor is 3.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "graph",
+      "equation",
+      "family:sg_exponential"
     ],
-    "answer_verification": "rate=12%"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (days)",
+        "y_label": "Views",
+        "x_min": 0,
+        "x_max": 4,
+        "y_min": 0,
+        "y_max": 600,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                20
+              ],
+              [
+                0.075,
+                21.7
+              ],
+              [
+                0.15,
+                23.6
+              ],
+              [
+                0.225,
+                25.6
+              ],
+              [
+                0.3,
+                27.8
+              ],
+              [
+                0.375,
+                30.2
+              ],
+              [
+                0.45,
+                32.8
+              ],
+              [
+                0.525,
+                35.6
+              ],
+              [
+                0.6,
+                38.7
+              ],
+              [
+                0.675,
+                42
+              ],
+              [
+                0.75,
+                45.6
+              ],
+              [
+                0.825,
+                49.5
+              ],
+              [
+                0.9,
+                53.8
+              ],
+              [
+                0.975,
+                58.4
+              ],
+              [
+                1.05,
+                63.4
+              ],
+              [
+                1.125,
+                68.8
+              ],
+              [
+                1.2,
+                74.7
+              ],
+              [
+                1.275,
+                81.2
+              ],
+              [
+                1.35,
+                88.1
+              ],
+              [
+                1.425,
+                95.7
+              ],
+              [
+                1.5,
+                103.9
+              ],
+              [
+                1.575,
+                112.8
+              ],
+              [
+                1.65,
+                122.5
+              ],
+              [
+                1.725,
+                133.1
+              ],
+              [
+                1.8,
+                144.5
+              ],
+              [
+                1.875,
+                156.9
+              ],
+              [
+                1.95,
+                170.4
+              ],
+              [
+                2.025,
+                185
+              ],
+              [
+                2.1,
+                200.9
+              ],
+              [
+                2.175,
+                218.2
+              ],
+              [
+                2.25,
+                236.9
+              ],
+              [
+                2.325,
+                257.2
+              ],
+              [
+                2.4,
+                279.3
+              ],
+              [
+                2.475,
+                303.3
+              ],
+              [
+                2.55,
+                329.4
+              ],
+              [
+                2.625,
+                357.7
+              ],
+              [
+                2.7,
+                388.4
+              ],
+              [
+                2.775,
+                421.7
+              ],
+              [
+                2.85,
+                458
+              ],
+              [
+                2.925,
+                497.3
+              ],
+              [
+                3,
+                540
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 20.0,
+            "label": "(0, 20)"
+          },
+          {
+            "x": 1,
+            "y": 60.0,
+            "label": "(1, 60)"
+          },
+          {
+            "x": 2,
+            "y": 180.0,
+            "label": "(2, 180)"
+          }
+        ],
+        "alt": "The curve runs from (0, 20), up to (3, 540), passing through (0.75, 45.6), (1.5, 103.9), (2.25, 236.9). Point (0, 20) is at (0, 20). Point (1, 60) is at (1, 60). Point (2, 180) is at (2, 180). Horizontal axis: Time (days), 0 to 4. Vertical axis: Views, 0 to 600."
+      }
+    },
+    "answer_verification": "f(x) = 20·3^x"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0009",
@@ -377,39 +1037,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 25 years: every 25 years, half of it decays. If the sample starts at 400 grams, how many grams remain after 100 years?",
+    "prompt": "The number of users of an old app is 192 and halves every month. How many will there be after 3 months?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
-      },
-      {
-        "id": "B",
-        "text": "25/2",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
-      },
-      {
-        "id": "C",
-        "text": "25",
+        "text": "24",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "16",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "C",
+        "text": "12",
+        "rationale": "This is the number after 4 months."
+      },
+      {
         "id": "D",
-        "text": "200",
-        "rationale": "That is after one half-life only."
+        "text": "8",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "100 years is 4 half-lives; 400 ÷ 2^4 = 25 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Divide by 2 each month: 192 ÷ 2^3 = 24.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "family:ex_value"
     ],
-    "answer_verification": "400/2^4"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0010",
@@ -423,38 +1082,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(2) = 300 and f(4) = 30000. What is the value of a?",
+    "prompt": "An account balance of $200 grows by 50% each year. What is the balance, in dollars, after 2 years?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 450,
       "accepted": [
-        "3"
+        "450"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 10,
-          "note": "This is the value of b."
-        },
-        {
-          "value": 300,
-          "note": "This is f(2). The value of a is f(0)."
-        },
-        {
-          "value": 0.03,
-          "note": "The value is multiplied by b each time x grows by 1, and b is 10, not 100."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "From x = 2 to x = 4 the value is multiplied by b², and 30000/300 = 100, so b = 10. Then a·10² = 300, and a = 300/100 = 3.",
-    "estimated_time_seconds": 110,
+    "explanation": "Growth of 50% multiplies the balance by 1.5 each year: 200 × 1.5² = 450.",
+    "estimated_time_seconds": 85,
     "tags": [
+      "advanced-math",
       "exponential",
-      "function",
       "grid-in",
-      "family:ty_growth_constant"
+      "family:exp_gridin"
     ],
-    "answer_verification": "answer=3"
+    "answer_verification": "val=450"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0011",
@@ -468,39 +1113,261 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 10 hours: every 10 hours, half of it decays. If the sample starts at 80 grams, how many grams remain after 20 hours?",
+    "prompt": "The graph shows the number of views of a video x days after it was first measured. Three points are marked. Which function models the value?",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "That is after one half-life only."
+        "text": "f(x) = 10·(1/2)^x",
+        "rationale": "This falls, but the graph rises."
       },
       {
         "id": "B",
-        "text": "62/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "f(x) = 10 + 10x",
+        "rationale": "This changes by the same amount each day. At x = 2 it gives 30, not 40."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "f(x) = 20·2^x",
+        "rationale": "At x = 0 this gives 20, but the graph starts at 10."
       },
       {
         "id": "D",
-        "text": "20",
+        "text": "f(x) = 10·2^x",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "20 hours is 2 half-lives; 80 ÷ 2^2 = 20 grams.",
+    "explanation": "At x = 0 the value is 10. From 10 to 20 and from 20 to 40 it becomes twice as great, so the factor is 2.",
     "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "graph",
+      "equation",
+      "family:sg_exponential"
     ],
-    "answer_verification": "80/2^2"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (days)",
+        "y_label": "Views",
+        "x_min": 0,
+        "x_max": 5,
+        "y_min": 0,
+        "y_max": 180,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                10
+              ],
+              [
+                0.1,
+                10.7
+              ],
+              [
+                0.2,
+                11.5
+              ],
+              [
+                0.3,
+                12.3
+              ],
+              [
+                0.4,
+                13.2
+              ],
+              [
+                0.5,
+                14.1
+              ],
+              [
+                0.6,
+                15.2
+              ],
+              [
+                0.7,
+                16.2
+              ],
+              [
+                0.8,
+                17.4
+              ],
+              [
+                0.9,
+                18.7
+              ],
+              [
+                1,
+                20
+              ],
+              [
+                1.1,
+                21.4
+              ],
+              [
+                1.2,
+                23
+              ],
+              [
+                1.3,
+                24.6
+              ],
+              [
+                1.4,
+                26.4
+              ],
+              [
+                1.5,
+                28.3
+              ],
+              [
+                1.6,
+                30.3
+              ],
+              [
+                1.7,
+                32.5
+              ],
+              [
+                1.8,
+                34.8
+              ],
+              [
+                1.9,
+                37.3
+              ],
+              [
+                2,
+                40
+              ],
+              [
+                2.1,
+                42.9
+              ],
+              [
+                2.2,
+                45.9
+              ],
+              [
+                2.3,
+                49.2
+              ],
+              [
+                2.4,
+                52.8
+              ],
+              [
+                2.5,
+                56.6
+              ],
+              [
+                2.6,
+                60.6
+              ],
+              [
+                2.7,
+                65
+              ],
+              [
+                2.8,
+                69.6
+              ],
+              [
+                2.9,
+                74.6
+              ],
+              [
+                3,
+                80
+              ],
+              [
+                3.1,
+                85.7
+              ],
+              [
+                3.2,
+                91.9
+              ],
+              [
+                3.3,
+                98.5
+              ],
+              [
+                3.4,
+                105.6
+              ],
+              [
+                3.5,
+                113.1
+              ],
+              [
+                3.6,
+                121.3
+              ],
+              [
+                3.7,
+                130
+              ],
+              [
+                3.8,
+                139.3
+              ],
+              [
+                3.9,
+                149.3
+              ],
+              [
+                4,
+                160
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 10.0,
+            "label": "(0, 10)"
+          },
+          {
+            "x": 1,
+            "y": 20.0,
+            "label": "(1, 20)"
+          },
+          {
+            "x": 2,
+            "y": 40.0,
+            "label": "(2, 40)"
+          }
+        ],
+        "alt": "The curve runs from (0, 10), up to (4, 160), passing through (1, 20), (2, 40), (3, 80). Point (0, 10) is at (0, 10). Point (1, 20) is at (1, 20). Point (2, 40) is at (2, 40). Horizontal axis: Time (days), 0 to 5. Vertical axis: Views, 0 to 180."
+      }
+    },
+    "answer_verification": "f(x) = 10·2^x"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0012",
@@ -514,39 +1381,262 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 5 years: every 5 years, half of it decays. If the sample starts at 96 grams, how many grams remain after 15 years?",
+    "prompt": "The graph shows the number of views of a video x days after it was first measured. Three points are marked. Which function models the value?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "f(x) = 5·(1/2)^x",
+        "rationale": "This falls, but the graph rises."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "That is after one half-life only."
+        "text": "f(x) = 5·2^x",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+        "text": "f(x) = 10·2^x",
+        "rationale": "At x = 0 this gives 10, but the graph starts at 5."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "f(x) = 5 + 5x",
+        "rationale": "This changes by the same amount each day. At x = 2 it gives 15, not 20."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "15 years is 3 half-lives; 96 ÷ 2^3 = 12 grams.",
+    "correct_choice": "B",
+    "explanation": "At x = 0 the value is 5. From 5 to 10 and from 10 to 20 it becomes twice as great, so the factor is 2.",
     "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "graph",
+      "equation",
+      "family:sg_exponential"
     ],
-    "answer_verification": "96/2^3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (days)",
+        "y_label": "Views",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 180,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                5
+              ],
+              [
+                0.125,
+                5.5
+              ],
+              [
+                0.25,
+                5.9
+              ],
+              [
+                0.375,
+                6.5
+              ],
+              [
+                0.5,
+                7.1
+              ],
+              [
+                0.625,
+                7.7
+              ],
+              [
+                0.75,
+                8.4
+              ],
+              [
+                0.875,
+                9.2
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1.125,
+                10.9
+              ],
+              [
+                1.25,
+                11.9
+              ],
+              [
+                1.375,
+                13
+              ],
+              [
+                1.5,
+                14.1
+              ],
+              [
+                1.625,
+                15.4
+              ],
+              [
+                1.75,
+                16.8
+              ],
+              [
+                1.875,
+                18.3
+              ],
+              [
+                2,
+                20
+              ],
+              [
+                2.125,
+                21.8
+              ],
+              [
+                2.25,
+                23.8
+              ],
+              [
+                2.375,
+                25.9
+              ],
+              [
+                2.5,
+                28.3
+              ],
+              [
+                2.625,
+                30.8
+              ],
+              [
+                2.75,
+                33.6
+              ],
+              [
+                2.875,
+                36.7
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                3.125,
+                43.6
+              ],
+              [
+                3.25,
+                47.6
+              ],
+              [
+                3.375,
+                51.9
+              ],
+              [
+                3.5,
+                56.6
+              ],
+              [
+                3.625,
+                61.7
+              ],
+              [
+                3.75,
+                67.3
+              ],
+              [
+                3.875,
+                73.4
+              ],
+              [
+                4,
+                80
+              ],
+              [
+                4.125,
+                87.2
+              ],
+              [
+                4.25,
+                95.1
+              ],
+              [
+                4.375,
+                103.7
+              ],
+              [
+                4.5,
+                113.1
+              ],
+              [
+                4.625,
+                123.4
+              ],
+              [
+                4.75,
+                134.5
+              ],
+              [
+                4.875,
+                146.7
+              ],
+              [
+                5,
+                160
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 5.0,
+            "label": "(0, 5)"
+          },
+          {
+            "x": 1,
+            "y": 10.0,
+            "label": "(1, 10)"
+          },
+          {
+            "x": 2,
+            "y": 20.0,
+            "label": "(2, 20)"
+          }
+        ],
+        "alt": "The curve runs from (0, 5), up to (5, 160), passing through (1.25, 11.9), (2.5, 28.3), (3.75, 67.3). Point (0, 5) is at (0, 5). Point (1, 10) is at (1, 10). Point (2, 20) is at (2, 20). Horizontal axis: Time (days), 0 to 6. Vertical axis: Views, 0 to 180."
+      }
+    },
+    "answer_verification": "f(x) = 5·2^x"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0013",
@@ -558,69 +1648,41 @@
     "lesson_id": "psat89-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 5 and f(3) = 80. Which statement about f is supported by the table?",
+    "prompt": "The function f(t) = 750(0.8)^t models the mass, in grams, of a yeast culture t hours after it was first measured. Which statement best interprets the number 0.8 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "When t = 0, the quantity is 0.8.",
+        "rationale": "The initial value is 750, the coefficient."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output is 25 more than the previous output.",
-        "rationale": "Correct."
+        "text": "Each hour, the quantity falls by 80%.",
+        "rationale": "The change is 20%, the difference between 0.8 and 1."
       },
       {
         "id": "C",
-        "text": "f is exponential, because each output is 6 times the previous output.",
-        "rationale": "The ratios 6 and 11/6 differ, so the ratio isn't constant."
+        "text": "Each hour, the quantity is 0.8 times what it was the previous hour.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is linear, because each output is 25 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "After 0.8 hours have passed, the quantity is half what it was at the start.",
+        "rationale": "The base 0.8 is a factor. It is not a number of hours."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Differences of consecutive outputs: 25, 25, 25, a constant 25, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "In f(t) = a·b^t, the base b = 0.8 is the factor applied each hour: a 20% decrease.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "5"
-          ],
-          [
-            "1",
-            "30"
-          ],
-          [
-            "2",
-            "55"
-          ],
-          [
-            "3",
-            "80"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [5, 30, 55, 80]"
+    "answer_verification": "base=0.8"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0014",
@@ -634,39 +1696,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 750(0.94)^t models the number of members of a club t months after it was first measured. By what percent does the quantity decrease each month?",
+    "prompt": "A radioactive sample has a half-life of 50 hours: every 50 hours, half of it decays. If the sample starts at 96 grams, how many grams remain after 150 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "94%",
-        "rationale": "94% is the factor as a percent; the change is the part above or below 100%."
+        "text": "48",
+        "rationale": "That is after one half-life only."
       },
       {
         "id": "B",
-        "text": "106%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "C",
-        "text": "6%",
+        "text": "12",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "16",
+        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+      },
+      {
         "id": "D",
-        "text": "12%",
-        "rationale": "Arithmetic slip; 0.94 − 1 = ±0.06."
+        "text": "6",
+        "rationale": "That is after 4 half-lives."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The factor 0.94 = 1 − 0.06, so the quantity shrinks by 6% per month.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "150 hours is 3 half-lives; 96 ÷ 2^3 = 12 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "rate=6%"
+    "answer_verification": "96/2^3"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0015",
@@ -680,38 +1742,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 378 bacteria in a culture is cut to one-third every hour. How many will there be after 3 hours?",
+    "prompt": "The number of cells in a sample triples every 4 days. There are 25 at the start. How many are there after 16 days?",
     "answer": {
       "type": "numeric",
-      "value": 14,
+      "value": 2025,
       "accepted": [
-        "14"
+        "2025"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 42,
-          "note": "This divides once by r×time instead of repeatedly."
+          "value": 300,
+          "note": "The number is multiplied by 3 each time, so use 3^4, not 3 · 4."
         },
         {
-          "value": 369,
-          "note": "This subtracts instead of repeatedly dividing."
+          "value": 675,
+          "note": "There are 4 periods, not 3."
         },
         {
-          "value": 7,
-          "note": "This goes one period too far."
+          "value": 6075,
+          "note": "There are 4 periods, not 5."
         }
       ]
     },
-    "explanation": "Divide by 3 each hour: 378 ÷ 3^3 = 14.",
-    "estimated_time_seconds": 80,
+    "explanation": "In 16 days there are 16/4 = 4 periods of 4 days. The number is 25 · 3^4 = 2,025.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
+      "model",
       "grid-in",
-      "family:ty_ex_value"
+      "family:ty_growth_periods"
     ],
-    "answer_verification": "val=14"
+    "answer_verification": "answer=2025"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0016",
@@ -725,39 +1787,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 200(1.03)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.03 in this model?",
+    "prompt": "The number of bacteria in a culture is 400 and increases by 5% each hour. How many bacteria will there be after 3 hours? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "Each year, the quantity increases by 1.03 fish compared with the previous year.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
-      },
-      {
-        "id": "B",
-        "text": "After 1.03 years have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base 1.03 is a factor. It is not a number of years."
-      },
-      {
-        "id": "C",
-        "text": "Each year, the quantity is 1.03 times what it was the previous year.",
+        "text": "463",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "420",
+        "rationale": "That is after only one hour."
+      },
+      {
+        "id": "C",
+        "text": "486",
+        "rationale": "That is after 4 hours."
+      },
+      {
         "id": "D",
-        "text": "The quantity was 1.03 fish at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 200, the coefficient."
+        "text": "460",
+        "rationale": "This takes 5% of the first 400 every time. Each hour, the 5% is of the new number."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In f(t) = a·b^t, the base b = 1.03 is the factor applied each year: a 3% increase.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "An increase of 5% multiplies the number by 1.05 each hour: 400 × 1.05^3 ≈ 463.",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "percent",
+      "family:ex_value"
     ],
-    "answer_verification": "base=1.03"
+    "answer_verification": "400*(21/20)^3=463.05"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0017",
@@ -771,38 +1833,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 729 users of an app is cut to one-third every month. How many will there be after 4 months?",
+    "prompt": "The number of users of an old app is 54 and is cut to one-third every month. How many will there be after 3 months?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "45",
+        "rationale": "This subtracts 3 each month instead of dividing by 3."
       },
       {
         "id": "B",
-        "text": "60",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "18",
+        "rationale": "This is the number after 1 month."
       },
       {
         "id": "C",
-        "text": "717",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "6",
+        "rationale": "This divides by 3 and by 3 once each. The number is divided by 3 in each of the 3 months."
       },
       {
         "id": "D",
-        "text": "27",
-        "rationale": "This stops one period too early."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Divide by 3 each month: 729 ÷ 3^4 = 9.",
+    "correct_choice": "D",
+    "explanation": "Divide by 3 each month: 54 ÷ 3^3 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
       "family:ex_value"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0018",
@@ -816,34 +1878,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 2560 fruit flies in a jar is cut to one-quarter every week. How many will there be after 4 weeks?",
+    "prompt": "The number of subscribers to a newsletter is 64 and halves every month. How many will there be after 3 months?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 8,
       "accepted": [
-        "10"
+        "8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 160,
-          "note": "This divides once by r×time instead of repeatedly."
+          "value": 32,
+          "note": "This is the number after 1 month."
         },
         {
-          "value": 5,
-          "note": "This goes one period too far."
+          "value": 16,
+          "note": "This is the number after 2 months."
         },
         {
-          "value": 40,
-          "note": "This stops one period too early."
+          "value": 58,
+          "note": "This subtracts 2 each month instead of dividing by 2."
         },
         {
-          "value": 2544,
-          "note": "This subtracts instead of repeatedly dividing."
+          "value": 4,
+          "note": "This is the number after 4 months."
         }
       ]
     },
-    "explanation": "Divide by 4 each week: 2560 ÷ 4^4 = 10.",
+    "explanation": "Divide by 2 each month: 64 ÷ 2^3 = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
@@ -851,7 +1913,7 @@
       "grid-in",
       "family:ty_ex_value"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0019",
@@ -865,39 +1927,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 800(1.08)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.08 in this model?",
+    "prompt": "The number of bacteria in a culture is 200 and increases by 20% each hour. How many bacteria will there be after 2 hours? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "The quantity was 1.08 fish at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 800, the coefficient."
+        "text": "280",
+        "rationale": "This takes 20% of the first 200 every time. Each hour, the 20% is of the new number."
       },
       {
         "id": "B",
-        "text": "Each year, the quantity increases by 108% of what it was the previous year.",
-        "rationale": "The change is 8%, the difference between 1.08 and 1."
+        "text": "240",
+        "rationale": "That is after only one hour."
       },
       {
         "id": "C",
-        "text": "Each year, the quantity is 1.08 times what it was the previous year.",
-        "rationale": "Correct."
+        "text": "346",
+        "rationale": "That is after 3 hours."
       },
       {
         "id": "D",
-        "text": "After 1.08 years have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base 1.08 is a factor. It is not a number of years."
+        "text": "288",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In f(t) = a·b^t, the base b = 1.08 is the factor applied each year: an 8% increase.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "An increase of 20% multiplies the number by 1.2 each hour: 200 × 1.2^2 = 288.",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "percent",
+      "family:ex_value"
     ],
-    "answer_verification": "base=1.08"
+    "answer_verification": "200*(6/5)^2=288.00"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0020",
@@ -911,39 +1973,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 12 hours: every 12 hours, half of it decays. If the sample starts at 96 grams, how many grams remain after 48 hours?",
+    "prompt": "The function f(t) = 1,200(0.85)^t models the number of fish in a lake t years after it was first measured. By what percent does the quantity decrease each year?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "That is after one half-life only."
-      },
-      {
-        "id": "B",
-        "text": "6",
+        "text": "15%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "85%",
+        "rationale": "85% is the factor as a percent; the change is the part above or below 100%."
+      },
+      {
         "id": "C",
-        "text": "12",
-        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
+        "text": "115%",
+        "rationale": "Compare the factor 0.85 with 1. The difference is 0.15, or 15%."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "150%",
+        "rationale": "0.15 as a percent is 15%."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "48 hours is 4 half-lives; 96 ÷ 2^4 = 6 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The factor 0.85 = 1 − 0.15, so the quantity shrinks by 15% per year.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "96/2^4"
+    "answer_verification": "rate=15%"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0021",
@@ -957,38 +2019,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 128 cells in a sample is cut to one-quarter every hour. How many will there be after 2 hours?",
+    "prompt": "A radioactive sample has a half-life of 100 days: every 100 days, half of it decays. If the sample starts at 40 grams, how many grams remain after 200 days?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
+        "text": "10",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "This stops one period too early."
+        "text": "17/2",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
-        "text": "120",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "20",
+        "rationale": "That is after one half-life only."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "5",
+        "rationale": "That is after 3 half-lives."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Divide by 4 each hour: 128 ÷ 4^2 = 8.",
-    "estimated_time_seconds": 80,
+    "explanation": "200 days is 2 half-lives; 40 ÷ 2^2 = 10 grams.",
+    "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "half-life",
+      "family:ex_periods"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "40/2^2"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0022",
@@ -1002,31 +2065,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 80(0.85)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 0.85 in this model?",
+    "prompt": "The function f(t) = 800(0.8)^t models the mass, in grams, of a yeast culture t hours after it was first measured. Which statement best interprets the number 0.8 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "Each year, the quantity is 0.85 times what it was the previous year.",
+        "text": "Each hour, the quantity is 0.8 times what it was the previous hour.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "When t = 0, the quantity is 0.85.",
-        "rationale": "The initial value is 80, the coefficient."
+        "text": "Each hour, the quantity decreases by 0.8 grams compared with the previous hour.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
       },
       {
         "id": "C",
-        "text": "Each year, the quantity falls by 85%.",
-        "rationale": "The change is 15%, the difference between 0.85 and 1."
+        "text": "The quantity halves every 0.8 hours.",
+        "rationale": "The base 0.8 is a factor. It is not a number of hours."
       },
       {
         "id": "D",
-        "text": "Each year, the quantity decreases by 0.85 dollars compared with the previous year.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
+        "text": "Each hour, the quantity decreases by 80% of what it was the previous hour.",
+        "rationale": "The change is 20%, the difference between 0.8 and 1."
       }
     ],
     "correct_choice": "A",
-    "explanation": "In f(t) = a·b^t, the base b = 0.85 is the factor applied each year: a 15% decrease.",
+    "explanation": "In f(t) = a·b^t, the base b = 0.8 is the factor applied each hour: a 20% decrease.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -1034,7 +2097,7 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "base=0.85"
+    "answer_verification": "base=0.8"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0023",
@@ -1048,34 +2111,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The number of duckweed plants in a pond triples every 7 days. There are 15 at the start. How many are there after 21 days?",
+    "prompt": "The number of subscribers to a newsletter is 1,024 and is cut to one-quarter every month. How many will there be after 4 months?",
     "answer": {
       "type": "numeric",
-      "value": 405,
+      "value": 4,
       "accepted": [
-        "405"
+        "4"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 135,
-          "note": "The number is multiplied by 3 each time, so use 3^3, not 3 · 3."
+          "value": 16,
+          "note": "This is the number after 3 months."
         },
         {
-          "value": 1215,
-          "note": "There are 3 periods, not 4."
+          "value": 1,
+          "note": "This is the number after 5 months."
+        },
+        {
+          "value": 1008,
+          "note": "This subtracts 4 each month instead of dividing by 4."
+        },
+        {
+          "value": 256,
+          "note": "This is the number after 1 month."
         }
       ]
     },
-    "explanation": "In 21 days there are 21/7 = 3 periods of 7 days. The number is 15 · 3^3 = 405.",
-    "estimated_time_seconds": 90,
+    "explanation": "Divide by 4 each month: 1,024 ÷ 4^4 = 4.",
+    "estimated_time_seconds": 80,
     "tags": [
+      "advanced-math",
       "exponential",
-      "model",
       "grid-in",
-      "family:ty_growth_periods"
+      "family:ty_ex_value"
     ],
-    "answer_verification": "answer=405"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0024",
@@ -1089,38 +2160,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 972 users of an app is cut to one-third every month. How many will there be after 4 months?",
+    "prompt": "The function f(t) = 120(0.7)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity decrease each hour?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "This stops one period too early."
+        "text": "300%",
+        "rationale": "0.3 as a percent is 30%."
       },
       {
         "id": "B",
-        "text": "81",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "70%",
+        "rationale": "70% is the factor as a percent; the change is the part above or below 100%."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "130%",
+        "rationale": "Compare the factor 0.7 with 1. The difference is 0.3, or 30%."
       },
       {
         "id": "D",
-        "text": "960",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "30%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Divide by 3 each month: 972 ÷ 3^4 = 12.",
+    "correct_choice": "D",
+    "explanation": "The factor 0.7 = 1 − 0.3, so the quantity shrinks by 30% per hour.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "family:ex_value"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "rate=30%"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0025",
@@ -1134,39 +2206,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of users of an app is 2000 and decreases by 50% each month. How many users will there be after 2 months? (Round to the nearest whole number if necessary.)",
+    "prompt": "The function f(t) = 120(1.25)^t models the number of members of a club t months after it was first measured. Which statement best interprets the number 1.25 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "Each month, the quantity rises by 1.25.",
+        "rationale": "The base is a multiplier, not an amount added or removed."
       },
       {
         "id": "B",
-        "text": "1000",
-        "rationale": "That is after only one month."
+        "text": "When t = 0, the quantity is 1.25.",
+        "rationale": "The initial value is 120, the coefficient."
       },
       {
         "id": "C",
-        "text": "500",
-        "rationale": "Correct."
+        "text": "After 1.25 months have passed, the quantity is twice what it was at the start.",
+        "rationale": "The base 1.25 is a factor. It is not a number of months."
       },
       {
         "id": "D",
-        "text": "250",
-        "rationale": "That is one month too many."
+        "text": "Each month, the quantity is 1.25 times what it was the previous month.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each month multiplies by 1/2: 2000 × (1/2)^2 ≈ 500.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "In f(t) = a·b^t, the base b = 1.25 is the factor applied each month: a 25% increase.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "2000*(1/2)^2=500.00"
+    "answer_verification": "base=1.25"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0026",
@@ -1180,34 +2252,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "A population of 180 fruit flies in a jar is cut to one-third every week. How many will there be after 2 weeks?",
+    "prompt": "The number of bacteria in a treated culture is 128 and halves every hour. How many will there be after 4 hours?",
     "answer": {
       "type": "numeric",
-      "value": 20,
+      "value": 8,
       "accepted": [
-        "20"
+        "8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 30,
-          "note": "This divides once by r×time instead of repeatedly."
+          "value": 4,
+          "note": "This is the number after 5 hours."
         },
         {
-          "value": 10,
-          "note": "This goes one period too far."
+          "value": 64,
+          "note": "This is the number after 1 hour."
         },
         {
-          "value": 174,
-          "note": "This subtracts instead of repeatedly dividing."
+          "value": 16,
+          "note": "This divides by 2 and by 4 once each. The number is divided by 2 in each of the 4 hours."
         },
         {
-          "value": 60,
-          "note": "This stops one period too early."
+          "value": 120,
+          "note": "This subtracts 2 each hour instead of dividing by 2."
         }
       ]
     },
-    "explanation": "Divide by 3 each week: 180 ÷ 3^2 = 20.",
+    "explanation": "Divide by 2 each hour: 128 ÷ 2^4 = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
@@ -1215,7 +2287,7 @@
       "grid-in",
       "family:ty_ex_value"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat89-math-exponential-hard-b0027",
@@ -1229,38 +2301,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 25 days: every 25 days, half of it decays. If the sample starts at 32 grams, how many grams remain after 100 days?",
+    "prompt": "The function f(t) = 600(0.9)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity decrease each year?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "That is after one half-life only."
+        "text": "10%",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Divide by 2 repeatedly (4 times), not by 2·4."
+        "text": "110%",
+        "rationale": "Compare the factor 0.9 with 1. The difference is 0.1, or 10%."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "0.1%",
+        "rationale": "0.1 as a percent is 10%."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "90%",
+        "rationale": "90% is the factor as a percent; the change is the part above or below 100%."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "100 days is 4 half-lives; 32 ÷ 2^4 = 2 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The factor 0.9 = 1 − 0.1, so the quantity shrinks by 10% per year.",
+    "estimated_time_seconds": 80,
     "tags": [
       "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "interpret",
+      "family:ex_interpret"
     ],
-    "answer_verification": "32/2^4"
+    "answer_verification": "rate=10%"
   }
 ]

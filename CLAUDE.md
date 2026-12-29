@@ -11,6 +11,14 @@ question and believable, no patterns that give the answer away, tiers that reall
 few repeats, passages that are original and do not read as machine-written. Add to it
 when a review turns up a new rule.
 
+## Before reviewing or looking anything up
+
+Read `docs/review-guide.md`. Every piece of content has a review in `content/reviews/log/`, tied to its exact text, that says
+whether its answer and facts were checked against a page, a search summary or from memory. `python3 tools/review_log.py todo --exam X`
+lists what has none; what is logged and unchanged need not be checked again. After a content change: build, `review_log.py index`,
+review what lapsed, `review_log.py record`, `review_log.py report`. CI fails otherwise. `content/coverage/` lists the official topics of
+every exam and the pieces that test them. Never log `source` for a page that was not opened.
+
 Other guides: `docs/content-authoring.md` (how the generators work, adding an exam),
 `docs/content.md` (schemas), `docs/roadmap.md` (known limits), `docs/gap-report.md` (each
 exam against its official specification, December 2026: errors to fix, gaps, order of

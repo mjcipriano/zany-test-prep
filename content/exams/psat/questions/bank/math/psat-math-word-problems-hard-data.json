@@ -11,16 +11,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "Lena drives from a warehouse to a dock at 48 kilometers per hour and returns by the same route at 80 kilometers per hour. The two trips take 9 hours in all. How many kilometers is it from the warehouse to the dock?",
+    "prompt": "A truck leaves a town at 45 miles per hour. A car leaves the same town 1 hour later at 60 miles per hour and follows the same route. How many miles from the town does the second one catch up with the first?",
     "answer": {
       "type": "numeric",
-      "value": 270,
+      "value": 180,
       "accepted": [
-        "270"
+        "180"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3,
+          "note": "This is the number of hours that the second one travels."
+        },
+        {
+          "value": 135,
+          "note": "The first one travels 1 more hour than this counts."
+        },
+        {
+          "value": 45,
+          "note": "This is the first one's lead when the second one leaves."
+        },
+        {
+          "value": 240,
+          "note": "The second one travels for less time than the first."
+        }
+      ]
     },
-    "explanation": "If the distance is x, then x/48 + x/80 = 9. Multiplying by 3840 gives 128x = 34560, so x = 270.",
+    "explanation": "When the second one leaves, the first is 45 miles ahead. The gap closes at 60 − 45 = 15 miles per hour, so it takes 45/15 = 3 hours. The distance is 60 × 3 = 180.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -83,16 +101,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "Caleb and Noah have 45 trading cards altogether. If Caleb gives 20 of them to Noah, then Noah will have twice as many as Caleb has left. How many cards does Caleb have now, before giving any away?",
+    "prompt": "Theo, Ravi and Oscar collected 36 seed packets in all. Theo collected 3 fewer than twice as many as Ravi. The number that Oscar collected is the mean of the other two numbers. How many packets did Theo collect?",
     "answer": {
       "type": "numeric",
-      "value": 35,
+      "value": 15,
       "accepted": [
-        "35"
+        "15"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 9,
+          "note": "This is the number for Ravi."
+        },
+        {
+          "value": 12,
+          "note": "This is the number for Oscar."
+        },
+        {
+          "value": 18,
+          "note": "This leaves out the 3 fewer."
+        },
+        {
+          "value": 21,
+          "note": "The 3 is on the wrong side."
+        }
+      ]
     },
-    "explanation": "Afterward the 45 cards split into 3 equal parts, 1 for Caleb and 2 for Noah. Each part is 45/3 = 15. Before giving 20 away, Caleb has 15 + 20 = 35.",
+    "explanation": "The mean of the other two is a third of the total, 12, so Theo and Ravi have 24 together. If Ravi has n, then n + 2n − 3 = 24, so n is 9. Theo has 2 × 9 − 3 = 15.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -118,7 +154,25 @@
       "accepted": [
         "70"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 45,
+          "note": "This is what Yara has left after giving 25 away."
+        },
+        {
+          "value": 20,
+          "note": "Add the 25 back to what Yara has left; do not subtract it again."
+        },
+        {
+          "value": 155,
+          "note": "This is the number that Elena has."
+        },
+        {
+          "value": 180,
+          "note": "This is what Elena would have afterward."
+        }
+      ]
     },
     "explanation": "Afterward the 225 tickets split into 5 equal parts, 1 for Yara and 4 for Elena. Each part is 225/5 = 45. Before giving 25 away, Yara has 45 + 25 = 70.",
     "estimated_time_seconds": 120,
@@ -137,23 +191,39 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A courier charges $45 to deliver a load of up to 10 pounds and $2 for each pound beyond that. The cost of Dmitri's first delivery was $51. The second delivery was twice as many pounds. What was the cost, in dollars, of the second delivery?",
-    "answer": {
-      "type": "numeric",
-      "value": 77,
-      "accepted": [
-        "77"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "The first time, (51 − 45)/2 = 3 pounds were extra, so there were 10 + 3 = 13. The second time there were 2 × 13 = 26, and 26 − 10 = 16 were extra. The cost was 45 + 2 × 16 = 77.",
+    "prompt": "A museum charges $50 for a party of up to 55 guests and $3 for each guest beyond that. The cost of Tariq's first party was $104. The second party had three times as many guests. What was the cost, in dollars, of the second party?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "212",
+        "rationale": "This multiplies only the guests past the first 55."
+      },
+      {
+        "id": "B",
+        "text": "492",
+        "rationale": "This leaves out the $50."
+      },
+      {
+        "id": "C",
+        "text": "542",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "312",
+        "rationale": "The number of guests is multiplied, not the cost."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The first time, (104 − 50)/3 = 18 guests were extra, so there were 55 + 18 = 73. The second time there were 3 × 73 = 219, and 219 − 55 = 164 were extra. The cost was 50 + 3 × 164 = 542.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:wp_tiers"
-    ]
+    ],
+    "answer_verification": "542"
   },
   {
     "question_id": "psat-math-word-problems-hard-d0006",
@@ -165,38 +235,40 @@
     "lesson_id": "psat-math-word-problems-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "A phone plan charges $65 a month for up to 55 gigabytes of data and $6 for each gigabyte beyond that. In March Lucas paid $167. In April Lucas used twice as many gigabytes as in March. What was the cost, in dollars, for April?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "929",
-        "rationale": "The first 55 are covered by the $65."
-      },
-      {
-        "id": "B",
-        "text": "534",
-        "rationale": "This leaves out the $65."
-      },
-      {
-        "id": "C",
-        "text": "664",
-        "rationale": "The $65 is charged only once."
-      },
-      {
-        "id": "D",
-        "text": "599",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The first time, (167 − 65)/6 = 17 gigabytes were extra, so there were 55 + 17 = 72. The second time there were 2 × 72 = 144, and 144 − 55 = 89 were extra. The cost was 65 + 6 × 89 = 599.",
+    "prompt": "A phone plan charges $55 a month for up to 10 gigabytes of data and $2 for each gigabyte beyond that. In March Jonas paid $89. In April Jonas used twice as many gigabytes as in March. What was the cost, in dollars, for April?",
+    "answer": {
+      "type": "numeric",
+      "value": 143,
+      "accepted": [
+        "143"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 178,
+          "note": "The number of gigabytes is multiplied, not the cost."
+        },
+        {
+          "value": 123,
+          "note": "This multiplies only the gigabytes past the first 10."
+        },
+        {
+          "value": 163,
+          "note": "The first 10 are covered by the $55."
+        },
+        {
+          "value": 88,
+          "note": "This leaves out the $55."
+        }
+      ]
+    },
+    "explanation": "The first time, (89 − 55)/2 = 17 gigabytes were extra, so there were 10 + 17 = 27. The second time there were 2 × 27 = 54, and 54 − 10 = 44 were extra. The cost was 55 + 2 × 44 = 143.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:wp_tiers"
-    ],
-    "answer_verification": "599"
+    ]
   }
 ]

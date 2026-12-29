@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 250 responses. How many responses were “Cats” and “Grade 10”?",
+    "prompt": "The table shows relative frequencies for 500 responses. How many responses were “Fiction” and “Students”?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Multiply by the total 250, not 100."
-      },
-      {
-        "id": "B",
-        "text": "30",
+        "text": "150",
         "rationale": "That is the other cell in the row."
       },
       {
-        "id": "C",
-        "text": "50",
+        "id": "B",
+        "text": "125",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "80",
+        "id": "C",
+        "text": "275",
         "rationale": "That is the whole row."
+      },
+      {
+        "id": "D",
+        "text": "25",
+        "rationale": "Multiply by the total 500, not 100."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "0.20 × 250 = 50.",
+    "correct_choice": "B",
+    "explanation": "0.25 × 500 = 125.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -46,36 +46,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Relative frequencies (n = 250)",
+        "caption": "Relative frequencies (n = 500)",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Adults",
+          "Students",
           "Total"
         ],
         "rows": [
           [
-            "Cats",
-            "0.12",
-            "0.20",
-            "0.32"
+            "Fiction",
+            "0.30",
+            "0.25",
+            "0.55"
           ],
           [
-            "Dogs",
-            "0.10",
-            "0.58",
-            "0.68"
+            "Nonfiction",
+            "0.15",
+            "0.30",
+            "0.45"
           ],
           [
             "Total",
-            "0.22",
-            "0.78",
+            "0.45",
+            "0.55",
             "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.12,0.2,0.1,0.58"
+    "answer_verification": "0.3,0.25,0.15,0.3"
   },
   {
     "question_id": "psat89-math-two-way-tables-easy-b0002",
@@ -89,70 +89,70 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "One value in the table is missing. How many visitors in the “Children” column took a book?",
+    "prompt": "According to the table of 102 responses, how many responses in all were “Left-handed”?",
     "answer": {
       "type": "numeric",
-      "value": 11,
+      "value": 67,
       "accepted": [
-        "11"
+        "67"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
+          "value": 102,
+          "note": "That is the grand total."
+        },
+        {
+          "value": 17,
+          "note": "That is one cell, not the whole row."
+        },
+        {
           "value": 35,
-          "note": "This is the other value in the same column."
-        },
-        {
-          "value": 81,
-          "note": "Subtract the known value from the total; do not add it."
-        },
-        {
-          "value": 46,
-          "note": "This is the total for the column."
+          "note": "That is a column total."
         }
       ]
     },
-    "explanation": "The Children column adds up to 46, so the missing value is 46 − 35 = 11.",
-    "estimated_time_seconds": 65,
+    "explanation": "Add across the row: 17 + 50 = 67.",
+    "estimated_time_seconds": 75,
     "tags": [
       "data",
       "table",
       "grid-in",
-      "family:ty_two_way"
+      "family:ty_tw_count"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Library visits",
+        "caption": "Survey responses",
         "headers": [
           "",
-          "Adults",
-          "Children",
+          "Grade 9",
+          "Grade 10",
           "Total"
         ],
         "rows": [
           [
-            "Took a book",
-            "51",
-            "?",
-            "62"
+            "Left-handed",
+            "17",
+            "50",
+            "67"
           ],
           [
-            "Took none",
-            "21",
-            "35",
-            "56"
+            "Right-handed",
+            "18",
+            "17",
+            "35"
           ],
           [
             "Total",
-            "72",
-            "46",
-            "118"
+            "35",
+            "67",
+            "102"
           ]
         ]
       }
     },
-    "answer_verification": "answer=11"
+    "answer_verification": "val=67"
   },
   {
     "question_id": "psat89-math-two-way-tables-easy-b0003",
@@ -164,33 +164,914 @@
     "lesson_id": "psat89-math-two-way-tables-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "multi_step_math",
     "subskill": "conditional_probability",
-    "prompt": "According to the table of 173 responses, how many responses in all were “Soccer”?",
+    "prompt": "There were 104 morning classes and evening classes at a gym, 49 of them morning classes. Of the morning classes, 19 were full, and of the evening classes, 5 were full. How many of the evening classes were not full?",
     "choices": [
       {
         "id": "A",
-        "text": "73",
-        "rationale": "That is the other row."
+        "text": "50",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "100",
+        "text": "5",
+        "rationale": "That is the number of evening classes that were full."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "That is the number of morning classes that were not full."
+      },
+      {
+        "id": "D",
+        "text": "55",
+        "rationale": "That is all the evening classes."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "There were 104 − 49 = 55 evening classes. Of these, 5 were full, so 55 − 5 = 50 were not full.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 19,30,5,50"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0004",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 93 responses, what fraction of the “Soccer” responses were “Urban”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "29/38",
+        "rationale": "That is the fraction that were “Rural”."
+      },
+      {
+        "id": "B",
+        "text": "38/93",
+        "rationale": "That is the row's share of all responses."
+      },
+      {
+        "id": "C",
+        "text": "9/38",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "3/31",
+        "rationale": "Use the row total as the denominator, not the grand total."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "9 of the 38 “Soccer” responses were “Urban”: 9/38.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_fraction_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "9",
+            "29",
+            "38"
+          ],
+          [
+            "Basketball",
+            "39",
+            "16",
+            "55"
+          ],
+          [
+            "Total",
+            "48",
+            "45",
+            "93"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=9/38"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0005",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 147 cats and dogs at a shelter last year, 89 of them cats. Of the cats, 53 were adopted, and of the dogs, 12 were adopted. How many of the dogs were not adopted?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "That is the number of cats that were not adopted."
+      },
+      {
+        "id": "B",
+        "text": "46",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "12",
+        "rationale": "That is the number of dogs that were adopted."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "That is one cell, not the whole row."
+        "text": "58",
+        "rationale": "That is all the dogs."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Add across the row: 52 + 48 = 100.",
+    "explanation": "There were 147 − 89 = 58 dogs. Of these, 12 were adopted, so 58 − 12 = 46 were not adopted.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 53,36,12,46"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0006",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows 87 survey responses. If one response is chosen at random, what is the probability that it is in the “Coffee” row?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22/65",
+        "rationale": "Divide by the grand total, not by the other row."
+      },
+      {
+        "id": "B",
+        "text": "65/87",
+        "rationale": "This is the probability of the other row."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "That is the “Weekday” column, not the “Coffee” row."
+      },
+      {
+        "id": "D",
+        "text": "22/87",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The “Coffee” row totals 9 + 13 = 22 of 87: 22/87.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "probability",
+      "table",
+      "family:tw_probability"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Weekday",
+          "Weekend",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coffee",
+            "9",
+            "13",
+            "22"
+          ],
+          [
+            "Tea",
+            "20",
+            "45",
+            "65"
+          ],
+          [
+            "Total",
+            "29",
+            "58",
+            "87"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=22/87"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0007",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows 137 survey responses. How many responses were “Coffee” and “Students”?",
+    "answer": {
+      "type": "numeric",
+      "value": 11,
+      "accepted": [
+        "11"
+      ],
+      "tolerance": 0.0
+    },
+    "explanation": "Read the “Coffee” row, “Students” column: 11.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "grid-in",
+      "family:tw_gridin"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Adults",
+          "Students",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Coffee",
+            "57",
+            "11",
+            "68"
+          ],
+          [
+            "Tea",
+            "13",
+            "56",
+            "69"
+          ],
+          [
+            "Total",
+            "70",
+            "67",
+            "137"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0008",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Which statement is supported by the table of 93 responses?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Fewer than half of the responses from “Adults” are “Fiction”.",
+        "rationale": "The table shows 36 of the 57 responses from “Adults” as “Fiction”."
+      },
+      {
+        "id": "B",
+        "text": "There are more “Nonfiction” responses than “Fiction” responses in all.",
+        "rationale": "The totals are 67 for “Fiction” and 26 for “Nonfiction”."
+      },
+      {
+        "id": "C",
+        "text": "There are more “Fiction” responses from “Adults” than from “Students”.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "There are more “Fiction” responses from “Students” than from “Adults”.",
+        "rationale": "The table shows 36 for “Adults” and 31 for “Students”."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In the “Fiction” row, the table shows 36 for “Adults” and 31 for “Students”, so there are more from “Adults”.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:tw_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Adults",
+          "Students",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Fiction",
+            "36",
+            "31",
+            "67"
+          ],
+          [
+            "Nonfiction",
+            "21",
+            "5",
+            "26"
+          ],
+          [
+            "Total",
+            "57",
+            "36",
+            "93"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "36 vs 31"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0009",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 168 morning classes and evening classes at a gym, 73 of them morning classes. Of the morning classes, 43 were full, and of the evening classes, 53 were full. How many of the evening classes were not full?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "53",
+        "rationale": "That is the number of evening classes that were full."
+      },
+      {
+        "id": "B",
+        "text": "72",
+        "rationale": "This counts the morning classes that were not full as well."
+      },
+      {
+        "id": "C",
+        "text": "95",
+        "rationale": "That is all the evening classes."
+      },
+      {
+        "id": "D",
+        "text": "42",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "There were 168 − 73 = 95 evening classes. Of these, 53 were full, so 95 − 53 = 42 were not full.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 43,30,53,42"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0010",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "conditional_probability",
+    "prompt": "One value in the table is missing. How many students in the “Grade 10” column walk to school?",
+    "answer": {
+      "type": "numeric",
+      "value": 31,
+      "accepted": [
+        "31"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 40,
+          "note": "This is the other value in the same column."
+        },
+        {
+          "value": 111,
+          "note": "Subtract the known value from the total; do not add it."
+        },
+        {
+          "value": 71,
+          "note": "This is the total for the column."
+        }
+      ]
+    },
+    "explanation": "The Grade 10 column adds up to 71, so the missing value is 71 − 40 = 31.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "data",
+      "table",
+      "grid-in",
+      "family:ty_two_way"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Way to school",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Walks",
+            "56",
+            "?",
+            "87"
+          ],
+          [
+            "Rides",
+            "42",
+            "40",
+            "82"
+          ],
+          [
+            "Total",
+            "98",
+            "71",
+            "169"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=31"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Which statement is supported by the table of 167 responses?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "There are more “Dogs” responses than “Cats” responses in all.",
+        "rationale": "The totals are 111 for “Cats” and 56 for “Dogs”."
+      },
+      {
+        "id": "B",
+        "text": "There are more “Cats” responses from “Urban” than from “Rural”.",
+        "rationale": "The table shows 59 for “Rural” and 52 for “Urban”."
+      },
+      {
+        "id": "C",
+        "text": "Fewer than half of the responses from “Rural” are “Cats”.",
+        "rationale": "The table shows 59 of the 84 responses from “Rural” as “Cats”."
+      },
+      {
+        "id": "D",
+        "text": "There are more “Cats” responses from “Rural” than from “Urban”.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In the “Cats” row, the table shows 52 for “Urban” and 59 for “Rural”, so there are more from “Rural”.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:tw_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Cats",
+            "52",
+            "59",
+            "111"
+          ],
+          [
+            "Dogs",
+            "31",
+            "25",
+            "56"
+          ],
+          [
+            "Total",
+            "83",
+            "84",
+            "167"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "52 vs 59"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0012",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 136 morning classes and evening classes at a gym, 80 of them morning classes. Of the morning classes, 22 were full, and of the evening classes, 31 were full. How many of the evening classes were not full?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "58",
+        "rationale": "That is the number of morning classes that were not full."
+      },
+      {
+        "id": "B",
+        "text": "25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "31",
+        "rationale": "That is the number of evening classes that were full."
+      },
+      {
+        "id": "D",
+        "text": "56",
+        "rationale": "That is all the evening classes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "There were 136 − 80 = 56 evening classes. Of these, 31 were full, so 56 − 31 = 25 were not full.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 22,58,31,25"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0013",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 196 cats and dogs at a shelter last year, 84 of them cats. Of the cats, 44 were adopted, and of the dogs, 53 were adopted. How many of the dogs were not adopted?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40",
+        "rationale": "That is the number of cats that were not adopted."
+      },
+      {
+        "id": "B",
+        "text": "59",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "112",
+        "rationale": "That is all the dogs."
+      },
+      {
+        "id": "D",
+        "text": "53",
+        "rationale": "That is the number of dogs that were adopted."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "There were 196 − 84 = 112 dogs. Of these, 53 were adopted, so 112 − 53 = 59 were not adopted.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 44,40,53,59"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 154 morning classes and evening classes at a gym, 55 of them morning classes. Of the morning classes, 38 were full, and of the evening classes, 51 were full. How many of the evening classes were not full?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "65",
+        "rationale": "This counts the morning classes that were not full as well."
+      },
+      {
+        "id": "B",
+        "text": "51",
+        "rationale": "That is the number of evening classes that were full."
+      },
+      {
+        "id": "C",
+        "text": "48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "99",
+        "rationale": "That is all the evening classes."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "There were 154 − 55 = 99 evening classes. Of these, 51 were full, so 99 − 51 = 48 were not full.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 38,17,51,48"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "conditional_probability",
+    "prompt": "One value in the table is missing. How many students in the “Grade 9” column walk to school?",
+    "answer": {
+      "type": "numeric",
+      "value": 47,
+      "accepted": [
+        "47"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 17,
+          "note": "This is the other value in the same column."
+        },
+        {
+          "value": 81,
+          "note": "Subtract the known value from the total; do not add it."
+        },
+        {
+          "value": 64,
+          "note": "This is the total for the column."
+        }
+      ]
+    },
+    "explanation": "The Grade 9 column adds up to 64, so the missing value is 64 − 17 = 47.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "data",
+      "table",
+      "grid-in",
+      "family:ty_two_way"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Way to school",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Walks",
+            "?",
+            "19",
+            "66"
+          ],
+          [
+            "Rides",
+            "17",
+            "35",
+            "52"
+          ],
+          [
+            "Total",
+            "64",
+            "54",
+            "118"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=47"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0016",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 83 responses, what fraction of the “Soccer” responses were “Urban”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11/83",
+        "rationale": "Use the row total as the denominator, not the grand total."
+      },
+      {
+        "id": "B",
+        "text": "11/59",
+        "rationale": "That is the fraction of the column, not the row."
+      },
+      {
+        "id": "C",
+        "text": "11/18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7/18",
+        "rationale": "That is the fraction that were “Rural”."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "11 of the 18 “Soccer” responses were “Urban”: 11/18.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_fraction_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "11",
+            "7",
+            "18"
+          ],
+          [
+            "Basketball",
+            "48",
+            "17",
+            "65"
+          ],
+          [
+            "Total",
+            "59",
+            "24",
+            "83"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=11/18"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0017",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "According to the table of 111 responses, how many responses in all were “Left-handed”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "70",
+        "rationale": "That is a column total."
+      },
+      {
+        "id": "B",
+        "text": "68",
+        "rationale": "That is the other row."
+      },
+      {
+        "id": "C",
+        "text": "43",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "31",
+        "rationale": "That is one cell, not the whole row."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Add across the row: 31 + 12 = 43.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -209,1058 +1090,27 @@
         ],
         "rows": [
           [
-            "Soccer",
-            "52",
-            "48",
-            "100"
-          ],
-          [
-            "Basketball",
-            "60",
-            "13",
-            "73"
-          ],
-          [
-            "Total",
-            "112",
-            "61",
-            "173"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=100"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0004",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 165 responses, which statement correctly compares the two “Grade 9”/“Grade 10” groups?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "A “Grade 9” response is more likely than a “Grade 10” response to be “Cats”.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A “Grade 9” response is more likely to be “Cats” because the “Grade 9” column has more responses.",
-        "rationale": "Likelihood depends on the proportion within the group, not the group's size."
-      },
-      {
-        "id": "C",
-        "text": "The two groups are equally likely to be “Cats”.",
-        "rationale": "The proportions differ."
-      },
-      {
-        "id": "D",
-        "text": "A “Grade 10” response is more likely than a “Grade 9” response to be “Cats”.",
-        "rationale": "Compare proportions: 51/83 ≈ 0.61 vs 43/82 ≈ 0.52."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(Cats | Grade 9) = 51/83 ≈ 0.61 and P(Cats | Grade 10) = 43/82 ≈ 0.52; the larger is “Grade 9”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "51",
-            "43",
-            "94"
-          ],
-          [
-            "Dogs",
-            "32",
-            "39",
-            "71"
-          ],
-          [
-            "Total",
-            "83",
-            "82",
-            "165"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.614 vs 0.524"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0005",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 400 responses. How many responses were “Coffee” and “Evening”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120",
-        "rationale": "That is the whole row."
-      },
-      {
-        "id": "B",
-        "text": "72",
-        "rationale": "That is the other cell in the row."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Multiply by the total 400, not 100."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "0.12 × 400 = 48.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 400)",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Coffee",
-            "0.18",
-            "0.12",
-            "0.30"
-          ],
-          [
-            "Tea",
-            "0.20",
-            "0.50",
-            "0.70"
-          ],
-          [
-            "Total",
-            "0.38",
-            "0.62",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.18,0.12,0.2,0.5"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0006",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 200 responses. How many responses were “Soccer” and “Grade 10”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Multiply by the total 200, not 100."
-      },
-      {
-        "id": "C",
-        "text": "44",
-        "rationale": "That is the whole row."
-      },
-      {
-        "id": "D",
-        "text": "20",
-        "rationale": "That is the other cell in the row."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0.12 × 200 = 24.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 200)",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "0.10",
-            "0.12",
-            "0.22"
-          ],
-          [
-            "Basketball",
-            "0.14",
-            "0.64",
-            "0.78"
-          ],
-          [
-            "Total",
-            "0.24",
-            "0.76",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.1,0.12,0.14,0.64"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0007",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 198 responses, how many responses came from the “Students” group?",
-    "answer": {
-      "type": "numeric",
-      "value": 80,
-      "accepted": [
-        "80"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 198,
-          "note": "That is the grand total."
-        },
-        {
-          "value": 55,
-          "note": "That is one cell, not the whole column."
-        },
-        {
-          "value": 113,
-          "note": "That is a row total."
-        },
-        {
-          "value": 118,
-          "note": "That is the other column."
-        }
-      ]
-    },
-    "explanation": "Add down the column: 25 + 55 = 80.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:ty_tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Adults",
-          "Students",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "60",
-            "25",
-            "85"
-          ],
-          [
-            "Nonfiction",
-            "58",
-            "55",
-            "113"
-          ],
-          [
-            "Total",
-            "118",
-            "80",
-            "198"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=80"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0008",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 98 survey responses. If one response is chosen at random, what is the probability that it is in the “Bus” row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "32/49",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "17/49",
-        "rationale": "This is the probability of the other row."
-      },
-      {
-        "id": "C",
-        "text": "55/98",
-        "rationale": "This uses only one cell (55), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "32/17",
-        "rationale": "Divide by the grand total, not the other row."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The “Bus” row totals 55 + 9 = 64 of 98: 32/49.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "55",
-            "9",
-            "64"
-          ],
-          [
-            "Bike",
-            "6",
-            "28",
-            "34"
-          ],
-          [
-            "Total",
-            "61",
-            "37",
-            "98"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=32/49"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0009",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 112 cats and dogs surveyed, 85 were cats. 43 of the cats and 11 of the dogs attended the workshop. How many of the dogs did NOT meet the condition (attended the workshop)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42",
-        "rationale": "That is the number of cats who did not."
-      },
-      {
-        "id": "B",
-        "text": "27",
-        "rationale": "That is all the dogs."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "That is the number of dogs who did."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Dogs: 112 − 85 = 27; of those, 11 did, so 27 − 11 = 16 did not.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 43,42,11,16"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0010",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "One value in the table is missing. How many runners in the “Adults” column finished the race?",
-    "answer": {
-      "type": "numeric",
-      "value": 38,
-      "accepted": [
-        "38"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 54,
-          "note": "This is the other value in the same column."
-        },
-        {
-          "value": 146,
-          "note": "Subtract the known value from the total; do not add it."
-        },
-        {
-          "value": 92,
-          "note": "This is the total for the column."
-        }
-      ]
-    },
-    "explanation": "The Adults column adds up to 92, so the missing value is 92 − 54 = 38.",
-    "estimated_time_seconds": 65,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:ty_two_way"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Race results",
-        "headers": [
-          "",
-          "Teens",
-          "Adults",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Finished",
-            "53",
-            "?",
-            "91"
-          ],
-          [
-            "Did not finish",
-            "12",
-            "54",
-            "66"
-          ],
-          [
-            "Total",
-            "65",
-            "92",
-            "157"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=38"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0011",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 137 responses, what fraction of the “Left-handed” responses were “Urban”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "27/31",
-        "rationale": "That is the fraction that were “Rural”."
-      },
-      {
-        "id": "C",
-        "text": "8/49",
-        "rationale": "That is the fraction of the column, not the row."
-      },
-      {
-        "id": "D",
-        "text": "8/137",
-        "rationale": "Use the row total as the denominator, not the grand total."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "8 of the 62 “Left-handed” responses were “Urban”: 4/31.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
             "Left-handed",
-            "8",
-            "54",
-            "62"
+            "31",
+            "12",
+            "43"
           ],
           [
             "Right-handed",
+            "39",
+            "29",
+            "68"
+          ],
+          [
+            "Total",
+            "70",
             "41",
-            "34",
-            "75"
-          ],
-          [
-            "Total",
-            "49",
-            "88",
-            "137"
+            "111"
           ]
         ]
       }
     },
-    "answer_verification": "val=4/31"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 500 responses. How many responses were “Cats” and “Weekend”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "125",
-        "rationale": "That is the other cell in the row."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Multiply by the total 500, not 100."
-      },
-      {
-        "id": "D",
-        "text": "200",
-        "rationale": "That is the whole row."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "0.15 × 500 = 75.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 500)",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "0.25",
-            "0.15",
-            "0.40"
-          ],
-          [
-            "Dogs",
-            "0.14",
-            "0.46",
-            "0.60"
-          ],
-          [
-            "Total",
-            "0.39",
-            "0.61",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.25,0.15,0.14,0.46"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 213 responses, what fraction of the “Bus” responses were “Weekday”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60/109",
-        "rationale": "That is the fraction of the column, not the row."
-      },
-      {
-        "id": "B",
-        "text": "20/71",
-        "rationale": "Use the row total as the denominator, not the grand total."
-      },
-      {
-        "id": "C",
-        "text": "10/19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "9/19",
-        "rationale": "That is the fraction that were “Weekend”."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "60 of the 114 “Bus” responses were “Weekday”: 10/19.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "60",
-            "54",
-            "114"
-          ],
-          [
-            "Bike",
-            "49",
-            "50",
-            "99"
-          ],
-          [
-            "Total",
-            "109",
-            "104",
-            "213"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=10/19"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 147 employees and managers surveyed, 78 were employees. 39 of the employees and 30 of the managers voted yes. How many of the managers did NOT meet the condition (voted yes)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "That is the number of managers who did."
-      },
-      {
-        "id": "C",
-        "text": "39",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "69",
-        "rationale": "That is all the managers."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Managers: 147 − 78 = 69; of those, 30 did, so 69 − 30 = 39 did not.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 39,39,30,39"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "conditional_probability",
-    "prompt": "According to the table of 129 responses, how many responses came from the “Grade 10” group?",
-    "answer": {
-      "type": "numeric",
-      "value": 68,
-      "accepted": [
-        "68"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 38,
-          "note": "That is one cell, not the whole column."
-        },
-        {
-          "value": 61,
-          "note": "That is the other column."
-        },
-        {
-          "value": 65,
-          "note": "That is a row total."
-        },
-        {
-          "value": 129,
-          "note": "That is the grand total."
-        }
-      ]
-    },
-    "explanation": "Add down the column: 30 + 38 = 68.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:ty_tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "34",
-            "30",
-            "64"
-          ],
-          [
-            "Nonfiction",
-            "27",
-            "38",
-            "65"
-          ],
-          [
-            "Total",
-            "61",
-            "68",
-            "129"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=68"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 155 survey responses. If one response is chosen at random, what is the probability that it is in the “Coffee” row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15/16",
-        "rationale": "Divide by the grand total, not the other row."
-      },
-      {
-        "id": "B",
-        "text": "16/31",
-        "rationale": "This is the probability of the other row."
-      },
-      {
-        "id": "C",
-        "text": "22/155",
-        "rationale": "This uses only one cell (22), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "15/31",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The “Coffee” row totals 22 + 53 = 75 of 155: 15/31.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Coffee",
-            "22",
-            "53",
-            "75"
-          ],
-          [
-            "Tea",
-            "26",
-            "54",
-            "80"
-          ],
-          [
-            "Total",
-            "48",
-            "107",
-            "155"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=15/31"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 50 responses. How many responses were “Soccer” and “Evening”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "That is the other cell in the row."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "0.20 × 50 = 10.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 50)",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "0.15",
-            "0.20",
-            "0.35"
-          ],
-          [
-            "Basketball",
-            "0.10",
-            "0.55",
-            "0.65"
-          ],
-          [
-            "Total",
-            "0.25",
-            "0.75",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.15,0.2,0.1,0.55"
+    "answer_verification": "val=43"
   },
   {
     "question_id": "psat89-math-two-way-tables-easy-b0018",
@@ -1274,119 +1124,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 200 responses. How many responses were “Fiction” and “Rural”?",
+    "prompt": "According to the table of 86 responses, how many responses came from the “Grade 10” group?",
     "answer": {
       "type": "numeric",
-      "value": 24,
+      "value": 67,
       "accepted": [
-        "24"
+        "67"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 76,
-          "note": "That is the other cell in the column."
+          "value": 21,
+          "note": "That is a row total."
         },
         {
-          "value": 74,
-          "note": "That is the whole row."
+          "value": 14,
+          "note": "That is one cell, not the whole column."
         },
         {
-          "value": 50,
-          "note": "That is the other cell in the row."
+          "value": 19,
+          "note": "That is the other column."
         },
         {
-          "value": 12,
-          "note": "Multiply by the total 200, not 100."
+          "value": 86,
+          "note": "That is the grand total."
         }
       ]
     },
-    "explanation": "0.12 × 200 = 24.",
-    "estimated_time_seconds": 90,
+    "explanation": "Add down the column: 53 + 14 = 67.",
+    "estimated_time_seconds": 75,
     "tags": [
       "data",
       "table",
-      "relative-frequency",
       "grid-in",
-      "family:ty_tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 200)",
-        "headers": [
-          "",
-          "Urban",
-          "Rural",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "0.25",
-            "0.12",
-            "0.37"
-          ],
-          [
-            "Nonfiction",
-            "0.25",
-            "0.38",
-            "0.63"
-          ],
-          [
-            "Total",
-            "0.50",
-            "0.50",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.25,0.12,0.25,0.38"
-  },
-  {
-    "question_id": "psat89-math-two-way-tables-easy-b0019",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "two_way_tables",
-    "lesson_id": "psat89-math-two-way-tables-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 126 survey responses. If one response is chosen at random, what is the probability that it is in the “Fiction” row?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "73/126",
-        "rationale": "This is the probability of the other row."
-      },
-      {
-        "id": "B",
-        "text": "53/73",
-        "rationale": "Divide by the grand total, not the other row."
-      },
-      {
-        "id": "C",
-        "text": "53/126",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "29/126",
-        "rationale": "This uses only one cell (29), not the whole row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The “Fiction” row totals 29 + 24 = 53 of 126: 53/126.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
+      "family:ty_tw_count"
     ],
     "stimulus": {
       "type": "table",
@@ -1400,26 +1171,72 @@
         ],
         "rows": [
           [
-            "Fiction",
-            "29",
-            "24",
-            "53"
+            "Bus",
+            "12",
+            "53",
+            "65"
           ],
           [
-            "Nonfiction",
-            "21",
-            "52",
-            "73"
+            "Bike",
+            "7",
+            "14",
+            "21"
           ],
           [
             "Total",
-            "50",
-            "76",
-            "126"
+            "19",
+            "67",
+            "86"
           ]
         ]
       }
     },
-    "answer_verification": "P=53/126"
+    "answer_verification": "val=67"
+  },
+  {
+    "question_id": "psat89-math-two-way-tables-easy-b0019",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "two_way_tables",
+    "lesson_id": "psat89-math-two-way-tables-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 142 cats and dogs at a shelter last year, 73 of them cats. Of the cats, 20 were adopted, and of the dogs, 22 were adopted. How many of the dogs were not adopted?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "That is the number of dogs that were adopted."
+      },
+      {
+        "id": "B",
+        "text": "69",
+        "rationale": "That is all the dogs."
+      },
+      {
+        "id": "C",
+        "text": "47",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "53",
+        "rationale": "That is the number of cats that were not adopted."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "There were 142 − 73 = 69 dogs. Of these, 22 were adopted, so 69 − 22 = 47 were not adopted.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 20,53,22,47"
   }
 ]

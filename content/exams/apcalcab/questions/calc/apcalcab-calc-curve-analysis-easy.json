@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "concavity",
-    "prompt": "At what value of x does the graph of f(x) = 2x³ + 15x² + 36x − 5 have a point of inflection?",
+    "prompt": "At what value of x does the graph of f(x) = 2x³ − 21x² + 72x + 3 have a point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "That is a critical point, where f′ = 0."
+        "text": "7/4",
+        "rationale": "Solve f″(x) = 12x − 42 = 0: divide by 12."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "That is a critical point, where f′ = 0."
-      },
-      {
-        "id": "C",
-        "text": "−5/2",
+        "text": "7/2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "3",
+        "rationale": "There f′ is 0, not f″: a critical point."
+      },
+      {
         "id": "D",
-        "text": "−5",
-        "rationale": "Solve f″(x) = 12x − 6(r + s) = 0."
+        "text": "−7/2",
+        "rationale": "Solve f″(x) = 12x − 42 = 0 with the signs as they are."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f″(x) = 12x + 30 = 0 at x = −5/2, where f″ changes sign.",
+    "correct_choice": "B",
+    "explanation": "f″(x) = 12x − 42 is 0 at x = 7/2, and it changes sign there.",
     "estimated_time_seconds": 80,
     "tags": [
       "concavity",
       "family:aa_concavity"
     ],
-    "answer_verification": "val=-5/2"
+    "answer_verification": "7/2"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q02",
@@ -55,31 +55,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "The table shows the sign of f′ for a differentiable function f. At which x-value does f have a relative maximum?",
+    "prompt": "The table shows the sign of f′ for a function f that is differentiable for all real numbers. At which value of x does f have a relative minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "x = −3",
-        "rationale": "Correct."
+        "text": "x = 1",
+        "rationale": "f′ keeps its sign around this value."
       },
       {
         "id": "B",
         "text": "x = 0",
-        "rationale": "That value is not a boundary in the table."
+        "rationale": "There f′ does not change sign, so f has no relative extremum."
       },
       {
         "id": "C",
-        "text": "x = −5",
-        "rationale": "Check the direction of the sign change there."
+        "text": "x = 6",
+        "rationale": "There f′ changes from positive to negative: a relative maximum."
       },
       {
         "id": "D",
-        "text": "No such x-value",
-        "rationale": "There is a sign change of the required kind."
+        "text": "x = 7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A relative maximum occurs where f′ changes from positive to negative.",
+    "correct_choice": "D",
+    "explanation": "A relative minimum is where f′ changes from negative to positive. That happens at x = 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "sign-chart",
@@ -91,25 +91,29 @@
         "caption": "Sign of f′",
         "headers": [
           "Interval",
-          "Sign of f′"
+          "f′"
         ],
         "rows": [
           [
-            "x < −5",
+            "x < 0",
             "+"
           ],
           [
-            "−5 < x < −3",
+            "0 < x < 6",
             "+"
           ],
           [
-            "x > −3",
+            "6 < x < 7",
             "−"
+          ],
+          [
+            "x > 7",
+            "+"
           ]
         ]
       }
     },
-    "answer_verification": "x = −3"
+    "answer_verification": "x = 7"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q03",
@@ -123,38 +127,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "second_derivative_test",
-    "prompt": "A twice-differentiable function f has f′(−6) = 0 and f″(−6) = 9. What does f have at x = −6?",
+    "prompt": "A twice-differentiable function f has f′(4) = 0 and f″(4) = −9. What does f have at x = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "A point of inflection",
-        "rationale": "An inflection point needs f″ to change sign."
-      },
-      {
-        "id": "B",
-        "text": "A local minimum",
+        "text": "A relative maximum",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "A relative minimum",
+        "rationale": "f″ is negative, so the graph is concave down there: a hill."
+      },
+      {
         "id": "C",
-        "text": "Neither a maximum nor a minimum",
-        "rationale": "The second derivative test applies because f″ is not 0."
+        "text": "Neither a relative maximum nor a relative minimum",
+        "rationale": "f′ is 0 and f″ is not, so the second derivative test decides."
       },
       {
         "id": "D",
-        "text": "A local maximum",
-        "rationale": "Concave up at a critical point means a minimum; concave down means a maximum."
+        "text": "A point of inflection",
+        "rationale": "There f″ would be 0 and change sign. Here it is −9."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′ = 0 and f″ > 0 (concave up) there, so the critical point is a local minimum.",
+    "correct_choice": "A",
+    "explanation": "f′ is 0, and f″ is negative, so the graph has a horizontal tangent and is concave down. That is a relative maximum.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "second-derivative-test",
       "family:aa_second_test"
     ],
-    "answer_verification": "A local minimum"
+    "answer_verification": "A relative maximum"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q04",
@@ -168,37 +172,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "optimization",
-    "prompt": "A rectangle has a perimeter of 104 meters. What is the greatest possible area, in square meters?",
+    "prompt": "A rectangle has a perimeter of 176 meters. What is the greatest possible area, in square meters?",
     "choices": [
       {
         "id": "A",
-        "text": "2704",
-        "rationale": "Each side of the best rectangle is a quarter of the perimeter."
-      },
-      {
-        "id": "B",
-        "text": "1352",
-        "rationale": "Maximize x(p/2 − x)."
-      },
-      {
-        "id": "C",
-        "text": "676",
+        "text": "1936",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "3872",
+        "rationale": "That is 88 by 44, a rectangle with a perimeter of 264 meters."
+      },
+      {
+        "id": "C",
+        "text": "1911",
+        "rationale": "A rectangle 49 by 39 has that area. One that is closer to a square has more."
+      },
+      {
         "id": "D",
-        "text": "26",
-        "rationale": "That is the side length, not the area."
+        "text": "44",
+        "rationale": "That is the side of the best rectangle, not its area."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With sides x and 52 − x, the area x(52 − x) peaks at x = 26, a square of area 676.",
+    "correct_choice": "A",
+    "explanation": "With sides x and 88 − x, the area is A = x(88 − x), and A′ = 88 − 2x is 0 at x = 44. The best rectangle is a square of area 44² = 1936.",
     "estimated_time_seconds": 80,
     "tags": [
       "optimization",
       "family:aa_optimization"
     ],
-    "answer_verification": "val=676"
+    "answer_verification": "1936"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q05",
@@ -212,31 +216,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "concavity",
-    "prompt": "The graph of the function f is shown, with labeled points on it. At which of the points is f′(x) positive?",
+    "prompt": "The graph of the function f is shown, with labeled points on it. At which of the points is f′(x) negative?",
     "choices": [
       {
         "id": "A",
-        "text": "Q",
-        "rationale": "Correct."
+        "text": "P",
+        "rationale": "The graph is rising there, so f′ is positive."
       },
       {
         "id": "B",
-        "text": "P",
+        "text": "Q",
         "rationale": "The tangent there is level, so f′ is 0."
       },
       {
         "id": "C",
-        "text": "R",
+        "text": "S",
         "rationale": "The tangent there is level, so f′ is 0."
       },
       {
         "id": "D",
-        "text": "S",
-        "rationale": "The graph is falling there, so f′ is negative."
+        "text": "R",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′ is the slope of the graph. Only at Q is the graph rising; at the turning points the slope is 0.",
+    "correct_choice": "D",
+    "explanation": "f′ is the slope of the graph. Only at R is the graph falling; at the turning points the slope is 0.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -251,12 +255,20 @@
         "caption": "Graph of f",
         "x_label": "x",
         "y_label": "y",
-        "x_min": -6,
-        "x_max": 4,
-        "y_min": -4,
-        "y_max": 4,
+        "x_min": -3,
+        "x_max": 3,
+        "y_min": -5,
+        "y_max": 3,
         "x_ticks": [
-          -6,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "y_ticks": [
           -5,
           -4,
           -3,
@@ -265,163 +277,127 @@
           0,
           1,
           2,
-          3,
-          4
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
+          3
         ],
         "lines": [
           {
             "label": "",
             "points": [
               [
-                -5.14,
-                4
+                -2.071,
+                -5
               ],
               [
-                -5,
-                3
+                -1.95,
+                -3.347
               ],
               [
-                -4.75,
-                1.45
+                -1.8,
+                -1.648
               ],
               [
-                -4.5,
-                0.164
-              ],
-              [
-                -4.25,
-                -0.876
-              ],
-              [
-                -4,
-                -1.688
-              ],
-              [
-                -3.75,
-                -2.288
-              ],
-              [
-                -3.5,
-                -2.695
-              ],
-              [
-                -3.25,
-                -2.927
-              ],
-              [
-                -3,
-                -3
-              ],
-              [
-                -2.75,
-                -2.933
-              ],
-              [
-                -2.5,
-                -2.742
-              ],
-              [
-                -2.25,
-                -2.446
-              ],
-              [
-                -2,
-                -2.062
-              ],
-              [
-                -1.75,
-                -1.608
+                -1.65,
+                -0.313
               ],
               [
                 -1.5,
-                -1.102
+                0.688
               ],
               [
-                -1.25,
-                -0.56
+                -1.35,
+                1.384
+              ],
+              [
+                -1.2,
+                1.808
               ],
               [
                 -1,
-                0
+                2
+              ],
+              [
+                -0.9,
+                1.957
               ],
               [
                 -0.75,
-                0.56
+                1.742
               ],
               [
-                -0.5,
-                1.102
+                -0.6,
+                1.376
               ],
               [
-                -0.25,
-                1.608
+                -0.45,
+                0.888
+              ],
+              [
+                -0.3,
+                0.309
+              ],
+              [
+                -0.15,
+                -0.33
               ],
               [
                 0,
-                2.062
+                -1
               ],
               [
-                0.25,
-                2.446
+                0.15,
+                -1.67
               ],
               [
-                0.5,
-                2.742
+                0.3,
+                -2.309
+              ],
+              [
+                0.45,
+                -2.888
+              ],
+              [
+                0.6,
+                -3.376
               ],
               [
                 0.75,
-                2.933
+                -3.742
+              ],
+              [
+                0.9,
+                -3.957
               ],
               [
                 1,
-                3
+                -4
               ],
               [
-                1.25,
-                2.927
+                1.2,
+                -3.808
+              ],
+              [
+                1.35,
+                -3.384
               ],
               [
                 1.5,
-                2.695
+                -2.688
               ],
               [
-                1.75,
-                2.288
+                1.65,
+                -1.687
               ],
               [
-                2,
-                1.688
+                1.8,
+                -0.352
               ],
               [
-                2.25,
-                0.876
+                1.95,
+                1.347
               ],
               [
-                2.5,
-                -0.164
-              ],
-              [
-                2.75,
-                -1.45
-              ],
-              [
-                3,
-                -3
-              ],
-              [
-                3.14,
-                -4
+                2.071,
+                3
               ]
             ],
             "curve": true,
@@ -431,30 +407,30 @@
         ],
         "points": [
           {
-            "x": -3,
-            "y": -3.0,
+            "x": -1.6,
+            "y": 0.056,
             "label": "P"
           },
           {
             "x": -1,
-            "y": 0.0,
+            "y": 2.0,
             "label": "Q"
           },
           {
-            "x": 1,
-            "y": 3.0,
+            "x": 0,
+            "y": -1.0,
             "label": "R"
           },
           {
-            "x": 2.2,
-            "y": 1.056,
+            "x": 1,
+            "y": -4.0,
             "label": "S"
           }
         ],
-        "alt": "Points marked on the curve: P at (−3, −3), Q at (−1, 0), R at (1, 3), S at (2.2, 1.06). The curve falls from the upper left edge of the grid, has a low point at (−3, −3) and a high point at (1, 3), changing the way it bends at (−1, 0), and leaves through the lower right. Horizontal axis: x, −6 to 4. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Points marked on the curve: P at (−1.6, 0.06), Q at (−1, 2), R at (0, −1), S at (1, −4). The curve rises from the lower left edge of the grid, has a high point at (−1, 2) and a low point at (1, −4), changing the way it bends at (0, −1), and leaves through the upper right. Horizontal axis: x, −3 to 3. Vertical axis: y, −5 to 3. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "Q"
+    "answer_verification": "R"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q06",
@@ -468,31 +444,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "concavity",
-    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is the graph of f concave down?",
+    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is the graph of f concave up?",
     "choices": [
       {
         "id": "A",
-        "text": "−4 < x < −1",
-        "rationale": "There f′ is rising, so the graph of f is concave up."
+        "text": "−5 < x < −1",
+        "rationale": "There f′ is falling, so the graph of f is concave down."
       },
       {
         "id": "B",
-        "text": "−5 < x < −2",
-        "rationale": "That is where f′ is negative. Concavity depends on whether f′ is rising or falling, and it does both in that interval."
+        "text": "3 < x < 5",
+        "rationale": "There f′ is falling, so the graph of f is concave down."
       },
       {
         "id": "C",
-        "text": "1 < x < 5",
-        "rationale": "There f′ is rising, so the graph of f is concave up."
+        "text": "−5 < x < 1",
+        "rationale": "That is where f′ is negative. Concavity depends on whether f′ is rising or falling, and it does both in that interval."
       },
       {
         "id": "D",
-        "text": "−5 < x < −4",
+        "text": "−1 < x < 3",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The graph of f is concave down where f′ is decreasing: −5 < x < −4.",
+    "explanation": "The graph of f is concave up where f′ is increasing: −1 < x < 3.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -543,32 +519,24 @@
                 -1
               ],
               [
-                -4,
+                -1,
                 -2
               ],
               [
-                -2,
-                0
-              ],
-              [
-                -1,
-                1
-              ],
-              [
-                0,
-                0
-              ],
-              [
                 1,
-                -1
+                0
               ],
               [
-                2,
+                3,
+                3
+              ],
+              [
+                4,
                 0
               ],
               [
                 5,
-                3
+                -3
               ]
             ],
             "curve": true,
@@ -576,10 +544,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, −1), (−4, −2), (−2, 0), (−1, 1), (0, 0), (1, −1), (2, 0), (5, 3). It is the graph of f′; from (−5, −1): a low point at (−4, −2), then crossing the x-axis at x = −2 going up, then a high point at (−1, 1), then crossing the x-axis at x = 0 going down, then a low point at (1, −1), then crossing the x-axis at x = 2 going up, ending at (5, 3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, −1), (−1, −2), (1, 0), (3, 3), (4, 0), (5, −3). It is the graph of f′; from (−5, −1): a low point at (−1, −2), then crossing the x-axis at x = 1 going up, then a high point at (3, 3), then crossing the x-axis at x = 4 going down, ending at (5, −3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−5 < x < −4"
+    "answer_verification": "−1 < x < 3"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q07",
@@ -593,37 +561,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "concavity",
-    "prompt": "At what value of x does the graph of f(x) = 2x³ − 6x² − 48x − 4 have a point of inflection?",
+    "prompt": "At what value of x does the graph of f(x) = 2x³ − 21x² + 72x + 4 have a point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Solve f″(x) = 12x − 6(r + s) = 0."
+        "text": "−7/2",
+        "rationale": "Solve f″(x) = 12x − 42 = 0 with the signs as they are."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "7/2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "That is a critical point, where f′ = 0."
+        "text": "3",
+        "rationale": "There f′ is 0, not f″: a critical point."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "That is a critical point, where f′ = 0."
+        "text": "7/4",
+        "rationale": "Solve f″(x) = 12x − 42 = 0: divide by 12."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f″(x) = 12x − 12 = 0 at x = 1, where f″ changes sign.",
+    "explanation": "f″(x) = 12x − 42 is 0 at x = 7/2, and it changes sign there.",
     "estimated_time_seconds": 80,
     "tags": [
       "concavity",
       "family:aa_concavity"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "7/2"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q08",
@@ -637,31 +605,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "The table shows the sign of f′ for a differentiable function f. At which x-value does f have a relative maximum?",
+    "prompt": "The table shows the sign of f′ for a function f that is differentiable for all real numbers. At which value of x does f have a relative minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "x = 5",
-        "rationale": "That value is not a boundary in the table."
+        "text": "x = 4",
+        "rationale": "There f′ changes from positive to negative: a relative maximum."
       },
       {
         "id": "B",
-        "text": "x = 2",
-        "rationale": "Check the direction of the sign change there."
+        "text": "x = −2",
+        "rationale": "f′ keeps its sign around this value."
       },
       {
         "id": "C",
-        "text": "x = 0",
-        "rationale": "Check the direction of the sign change there."
+        "text": "x = −3",
+        "rationale": "There f′ changes from positive to negative: a relative maximum."
       },
       {
         "id": "D",
-        "text": "No such x-value",
+        "text": "x = 3",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "A relative maximum occurs where f′ changes from positive to negative.",
+    "explanation": "A relative minimum is where f′ changes from negative to positive. That happens at x = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "sign-chart",
@@ -673,25 +641,29 @@
         "caption": "Sign of f′",
         "headers": [
           "Interval",
-          "Sign of f′"
+          "f′"
         ],
         "rows": [
           [
-            "x < 0",
-            "−"
-          ],
-          [
-            "0 < x < 2",
-            "−"
-          ],
-          [
-            "x > 2",
+            "x < −3",
             "+"
+          ],
+          [
+            "−3 < x < 3",
+            "−"
+          ],
+          [
+            "3 < x < 4",
+            "+"
+          ],
+          [
+            "x > 4",
+            "−"
           ]
         ]
       }
     },
-    "answer_verification": "No such x-value"
+    "answer_verification": "x = 3"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q09",
@@ -705,38 +677,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "second_derivative_test",
-    "prompt": "A twice-differentiable function f has f′(2) = 0 and f″(2) = −1. What does f have at x = 2?",
+    "prompt": "A twice-differentiable function f has f′(−4) = 0 and f″(−4) = −9. What does f have at x = −4?",
     "choices": [
       {
         "id": "A",
-        "text": "A local minimum",
-        "rationale": "Concave up at a critical point means a minimum; concave down means a maximum."
+        "text": "Neither a relative maximum nor a relative minimum",
+        "rationale": "f′ is 0 and f″ is not, so the second derivative test decides."
       },
       {
         "id": "B",
-        "text": "Neither a maximum nor a minimum",
-        "rationale": "The second derivative test applies because f″ is not 0."
+        "text": "A relative minimum",
+        "rationale": "f″ is negative, so the graph is concave down there: a hill."
       },
       {
         "id": "C",
-        "text": "A local maximum",
+        "text": "A relative maximum",
         "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "A point of inflection",
-        "rationale": "An inflection point needs f″ to change sign."
+        "rationale": "There f″ would be 0 and change sign. Here it is −9."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f′ = 0 and f″ < 0 (concave down) there, so the critical point is a local maximum.",
+    "explanation": "f′ is 0, and f″ is negative, so the graph has a horizontal tangent and is concave down. That is a relative maximum.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "second-derivative-test",
       "family:aa_second_test"
     ],
-    "answer_verification": "A local maximum"
+    "answer_verification": "A relative maximum"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q10",
@@ -750,37 +722,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "optimization",
-    "prompt": "A rectangle has a perimeter of 116 meters. What is the greatest possible area, in square meters?",
+    "prompt": "A rectangle has a perimeter of 100 meters. What is the greatest possible area, in square meters?",
     "choices": [
       {
         "id": "A",
-        "text": "1682",
-        "rationale": "Maximize x(p/2 − x)."
+        "text": "600",
+        "rationale": "A rectangle 30 by 20 has that area. One that is closer to a square has more."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "That is the side length, not the area."
+        "text": "25",
+        "rationale": "That is the side of the best rectangle, not its area."
       },
       {
         "id": "C",
-        "text": "841",
-        "rationale": "Correct."
+        "text": "50",
+        "rationale": "That is the sum of the length and the width."
       },
       {
         "id": "D",
-        "text": "3364",
-        "rationale": "Each side of the best rectangle is a quarter of the perimeter."
+        "text": "625",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With sides x and 58 − x, the area x(58 − x) peaks at x = 29, a square of area 841.",
+    "correct_choice": "D",
+    "explanation": "With sides x and 50 − x, the area is A = x(50 − x), and A′ = 50 − 2x is 0 at x = 25. The best rectangle is a square of area 25² = 625.",
     "estimated_time_seconds": 80,
     "tags": [
       "optimization",
       "family:aa_optimization"
     ],
-    "answer_verification": "val=841"
+    "answer_verification": "625"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q11",
@@ -804,21 +776,21 @@
       {
         "id": "B",
         "text": "Q",
-        "rationale": "The graph is rising there, so f′ is positive."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "P",
-        "rationale": "The tangent there is level, so f′ is 0."
+        "text": "S",
+        "rationale": "The graph is rising there, so f′ is positive."
       },
       {
         "id": "D",
-        "text": "S",
-        "rationale": "Correct."
+        "text": "P",
+        "rationale": "The tangent there is level, so f′ is 0."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′ is the slope of the graph. Only at S is the graph falling; at the turning points the slope is 0.",
+    "correct_choice": "B",
+    "explanation": "f′ is the slope of the graph. Only at Q is the graph falling; at the turning points the slope is 0.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -833,22 +805,18 @@
         "caption": "Graph of f",
         "x_label": "x",
         "y_label": "y",
-        "x_min": -4,
-        "x_max": 6,
+        "x_min": -2,
+        "x_max": 4,
         "y_min": -3,
         "y_max": 5,
         "x_ticks": [
-          -4,
-          -3,
           -2,
           -1,
           0,
           1,
           2,
           3,
-          4,
-          5,
-          6
+          4
         ],
         "y_ticks": [
           -3,
@@ -866,144 +834,120 @@
             "label": "",
             "points": [
               [
-                -3.14,
-                5
+                -1.071,
+                -3
               ],
               [
-                -3,
-                4
+                -0.95,
+                -1.347
               ],
               [
-                -2.75,
-                2.45
+                -0.8,
+                0.352
               ],
               [
-                -2.5,
-                1.164
-              ],
-              [
-                -2.25,
-                0.124
-              ],
-              [
-                -2,
-                -0.688
-              ],
-              [
-                -1.75,
-                -1.288
-              ],
-              [
-                -1.5,
-                -1.695
-              ],
-              [
-                -1.25,
-                -1.927
-              ],
-              [
-                -1,
-                -2
-              ],
-              [
-                -0.75,
-                -1.933
+                -0.65,
+                1.687
               ],
               [
                 -0.5,
-                -1.742
+                2.688
               ],
               [
-                -0.25,
-                -1.446
+                -0.35,
+                3.384
+              ],
+              [
+                -0.2,
+                3.808
               ],
               [
                 0,
-                -1.062
+                4
+              ],
+              [
+                0.1,
+                3.957
               ],
               [
                 0.25,
-                -0.608
+                3.742
               ],
               [
-                0.5,
-                -0.102
+                0.4,
+                3.376
               ],
               [
-                0.75,
-                0.44
+                0.55,
+                2.888
+              ],
+              [
+                0.7,
+                2.309
+              ],
+              [
+                0.85,
+                1.67
               ],
               [
                 1,
                 1
               ],
               [
-                1.25,
-                1.56
+                1.15,
+                0.33
               ],
               [
-                1.5,
-                2.102
+                1.3,
+                -0.309
+              ],
+              [
+                1.45,
+                -0.888
+              ],
+              [
+                1.6,
+                -1.376
               ],
               [
                 1.75,
-                2.608
+                -1.742
+              ],
+              [
+                1.9,
+                -1.957
               ],
               [
                 2,
-                3.062
-              ],
-              [
-                2.25,
-                3.446
-              ],
-              [
-                2.5,
-                3.742
-              ],
-              [
-                2.75,
-                3.933
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                3.25,
-                3.927
-              ],
-              [
-                3.5,
-                3.695
-              ],
-              [
-                3.75,
-                3.288
-              ],
-              [
-                4,
-                2.688
-              ],
-              [
-                4.25,
-                1.876
-              ],
-              [
-                4.5,
-                0.836
-              ],
-              [
-                4.75,
-                -0.45
-              ],
-              [
-                5,
                 -2
               ],
               [
-                5.14,
-                -3
+                2.2,
+                -1.808
+              ],
+              [
+                2.35,
+                -1.384
+              ],
+              [
+                2.5,
+                -0.688
+              ],
+              [
+                2.65,
+                0.313
+              ],
+              [
+                2.8,
+                1.648
+              ],
+              [
+                2.95,
+                3.347
+              ],
+              [
+                3.071,
+                5
               ]
             ],
             "curve": true,
@@ -1013,8 +957,8 @@
         ],
         "points": [
           {
-            "x": -1,
-            "y": -2.0,
+            "x": 0,
+            "y": 4.0,
             "label": "P"
           },
           {
@@ -1023,20 +967,20 @@
             "label": "Q"
           },
           {
-            "x": 3,
-            "y": 4.0,
+            "x": 2,
+            "y": -2.0,
             "label": "R"
           },
           {
-            "x": 4.2,
-            "y": 2.056,
+            "x": 2.6,
+            "y": -0.056,
             "label": "S"
           }
         ],
-        "alt": "Points marked on the curve: P at (−1, −2), Q at (1, 1), R at (3, 4), S at (4.2, 2.06). The curve falls from the upper left edge of the grid, has a low point at (−1, −2) and a high point at (3, 4), changing the way it bends at (1, 1), and leaves through the lower right. Horizontal axis: x, −4 to 6. Vertical axis: y, −3 to 5. Grid lines every 1 and 1."
+        "alt": "Points marked on the curve: P at (0, 4), Q at (1, 1), R at (2, −2), S at (2.6, −0.06). The curve rises from the lower left edge of the grid, has a high point at (0, 4) and a low point at (2, −2), changing the way it bends at (1, 1), and leaves through the upper right. Horizontal axis: x, −2 to 4. Vertical axis: y, −3 to 5. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "S"
+    "answer_verification": "Q"
   },
   {
     "question_id": "apcalcab-calc-curve-analysis-easy-q12",
@@ -1054,27 +998,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "2 < x < 5",
+        "text": "−2 < x < 3",
         "rationale": "There f′ is falling, so the graph of f is concave down."
       },
       {
         "id": "B",
-        "text": "−5 < x < −3",
+        "text": "−5 < x < −2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−3 < x < 0",
-        "rationale": "There f′ is falling, so the graph of f is concave down."
+        "text": "−4 < x < 0",
+        "rationale": "That is where f′ is positive. Concavity depends on whether f′ is rising or falling, and it does both in that interval."
       },
       {
         "id": "D",
-        "text": "−4 < x < −2",
-        "rationale": "That is where f′ is positive. Concavity depends on whether f′ is rising or falling, and it does both in that interval."
+        "text": "0 < x < 5",
+        "rationale": "That is where f′ is negative. Concavity depends on whether f′ is rising or falling, and it does both in that interval."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The graph of f is concave up where f′ is increasing: −5 < x < −3.",
+    "explanation": "The graph of f is concave up where f′ is increasing: −5 < x < −2.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1129,32 +1073,20 @@
                 0
               ],
               [
-                -3,
-                1
-              ],
-              [
                 -2,
-                0
+                1
               ],
               [
                 0,
-                -3
-              ],
-              [
-                1,
                 0
               ],
               [
-                2,
-                1
-              ],
-              [
-                4,
-                0
+                3,
+                -2
               ],
               [
                 5,
-                -3
+                -1
               ]
             ],
             "curve": true,
@@ -1162,9 +1094,9 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, −3), (−4, 0), (−3, 1), (−2, 0), (0, −3), (1, 0), (2, 1), (4, 0), (5, −3). It is the graph of f′; from (−5, −3): crossing the x-axis at x = −4 going up, then a high point at (−3, 1), then crossing the x-axis at x = −2 going down, then a low point at (0, −3), then crossing the x-axis at x = 1 going up, then a high point at (2, 1), then crossing the x-axis at x = 4 going down, ending at (5, −3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, −3), (−4, 0), (−2, 1), (0, 0), (3, −2), (5, −1). It is the graph of f′; from (−5, −3): crossing the x-axis at x = −4 going up, then a high point at (−2, 1), then crossing the x-axis at x = 0 going down, then a low point at (3, −2), ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−5 < x < −3"
+    "answer_verification": "−5 < x < −2"
   }
 ]

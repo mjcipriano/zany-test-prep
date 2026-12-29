@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "percent_change",
-    "prompt": "A jacket priced at $70 is marked down 20%, and a week later the sale price is reduced by an additional 50%. What is the final price, in dollars?",
+    "prompt": "A jacket priced at $180 is marked down 10%, and a week later the sale price is reduced by an additional 10%. What is the final price, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "$35",
-        "rationale": "Apply both discounts, in order."
+        "text": "$36",
+        "rationale": "That is the total of the two percents applied to the original, not a price."
       },
       {
         "id": "B",
-        "text": "$21",
-        "rationale": "Successive discounts don't simply add; apply the second to the reduced price."
+        "text": "$145.80",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "$56",
-        "rationale": "That is the price after only the first markdown."
+        "text": "$144",
+        "rationale": "This takes 20% off the first price. The second discount is taken from the reduced price."
       },
       {
         "id": "D",
-        "text": "$28",
-        "rationale": "Correct."
+        "text": "$162",
+        "rationale": "That is the price after only the first markdown."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "First markdown: 70·(1 − 20/100) = 56. Second: 56·(1 − 50/100) = 28.",
+    "correct_choice": "B",
+    "explanation": "First markdown: $180·(1 − 10/100) = $162. Second: $162·(1 − 10/100) = $145.80.",
     "estimated_time_seconds": 95,
     "tags": [
       "percent",
       "successive",
       "family:rp_percent_of"
     ],
-    "answer_verification": "final=28"
+    "answer_verification": "final=729/5"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0002",
@@ -55,38 +55,42 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "unit_rate",
-    "prompt": "How many minutes are in 5/2 days? (1 day = 24 hours and 1 hour = 60 minutes.)",
+    "subskill": "percent_change",
+    "prompt": "On a quiz, Sofia answered 20 of 80 questions correctly. What percent of the questions were answered correctly?",
     "answer": {
       "type": "numeric",
-      "value": 3600,
+      "value": 25,
       "accepted": [
-        "3600"
+        "25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 1800,
-          "note": "Multiply to convert to a smaller unit."
-        },
-        {
-          "value": 3602.5,
-          "note": "Check the product of the two conversion factors."
-        },
-        {
           "value": 60,
-          "note": "Only one of the two conversion steps was applied."
+          "note": "That is the number left over, not a percent."
+        },
+        {
+          "value": 75,
+          "note": "That is the percent of the remaining part."
+        },
+        {
+          "value": 20,
+          "note": "A percent compares the part to the whole, times 100."
+        },
+        {
+          "value": 400,
+          "note": "Divide the part by the whole, not the whole by the part."
         }
       ]
     },
-    "explanation": "5/2 × 1440 = 3600 minutes.",
-    "estimated_time_seconds": 90,
+    "explanation": "20/80 = 0.25, which is 25%. Type 25.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "units",
+      "percent",
       "grid-in",
-      "family:ty_rp_units"
+      "family:ty_rp_percent_of"
     ],
-    "answer_verification": "val=3600"
+    "answer_verification": "20/80=25%"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0003",
@@ -100,38 +104,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "percent_change",
-    "prompt": "A quantity changes from 100 to 80. What is the percent decrease?",
+    "prompt": "On a quiz, Oscar answered 30 of 200 questions correctly. What percent of the questions were answered correctly?",
     "choices": [
       {
         "id": "A",
-        "text": "17%",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "170%",
+        "rationale": "That is the number left over, not a percent."
       },
       {
         "id": "B",
-        "text": "80%",
-        "rationale": "That is the percent of the original that remains/isn't the change."
+        "text": "85%",
+        "rationale": "That is the percent of the remaining part."
       },
       {
         "id": "C",
-        "text": "25%",
-        "rationale": "Divide by the original value, not the new value."
+        "text": "667%",
+        "rationale": "Divide the part by the whole, not the whole by the part."
       },
       {
         "id": "D",
-        "text": "20%",
+        "text": "15%",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Percent decrease = |new − old|/old × 100 = 20/100 × 100 = 20%.",
-    "estimated_time_seconds": 80,
+    "explanation": "30/200 = 0.15, which is 15%.",
+    "estimated_time_seconds": 75,
     "tags": [
       "percent",
-      "change",
-      "family:rp_percent_change"
+      "family:rp_percent_of"
     ],
-    "answer_verification": "decrease=20%"
+    "answer_verification": "30/200=15%"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0004",
@@ -143,40 +146,40 @@
     "lesson_id": "psat89-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "percent_change",
-    "prompt": "A jacket priced at $260 is marked down 20%, and a week later the sale price is reduced by an additional 50%. What is the final price, in dollars?",
+    "prompt": "A coat is on sale for $180, which is 50% less than its original price. What was the original price, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "$52",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "360",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$26",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "180",
+        "rationale": "This is the value after the change, not the original."
       },
       {
         "id": "C",
-        "text": "$78",
-        "rationale": "Successive discounts don't simply add; apply the second to the reduced price."
+        "text": "270",
+        "rationale": "Divide by the factor; don't apply the opposite percent to the new value."
       },
       {
         "id": "D",
-        "text": "$104",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "This applies the decrease to the new value instead of reversing it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "First markdown: 260·(1 − 20/100) = 208. Second: 208·(1 − 50/100) = 104.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "180 = original × (1 − 50/100), so the original is 180 ÷ 0.5 = 360.",
+    "estimated_time_seconds": 90,
     "tags": [
       "percent",
-      "successive",
-      "family:rp_percent_of"
+      "reverse",
+      "family:rp_percent_change"
     ],
-    "answer_verification": "final=104"
+    "answer_verification": "val=360"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0005",
@@ -190,37 +193,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "How many ounces are in 4 pounds? (1 pound = 16 ounces.)",
+    "prompt": "Among the animals at a shelter, the ratio of cats to dogs is 4:1, and there are 60 in all. How many cats are there?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "Arithmetic slip; recompute."
+        "text": "48",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "Only one of the two conversion steps was applied."
+        "text": "12",
+        "rationale": "That is the number of dogs."
       },
       {
         "id": "C",
-        "text": "1/4",
-        "rationale": "Multiply to convert to a smaller unit."
+        "text": "30",
+        "rationale": "This splits the total into two equal groups."
       },
       {
         "id": "D",
-        "text": "64",
-        "rationale": "Correct."
+        "text": "240",
+        "rationale": "Divide the total by the sum of the ratio parts, not by 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "4 × 16 = 64 ounces.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The ratio has 4 + 1 = 5 parts; each part is 60/5 = 12, so cats = 4·12 = 48.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "units",
-      "family:rp_units"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "val=64"
+    "answer_verification": "48:12"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0006",
@@ -234,38 +237,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "percent_change",
-    "prompt": "A laptop's price dropped from $840 to $210. What was the percent decrease in price?",
+    "prompt": "On a quiz, Diego answered 117 of 180 questions correctly. What percent of the questions were answered correctly?",
     "choices": [
       {
         "id": "A",
-        "text": "80%",
-        "rationale": "Recheck the division."
-      },
-      {
-        "id": "B",
-        "text": "75%",
+        "text": "65%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "63%",
+        "rationale": "That is the number left over, not a percent."
+      },
+      {
         "id": "C",
-        "text": "630%",
-        "rationale": "This is the raw change, not the percent change."
+        "text": "117%",
+        "rationale": "A percent compares the part to the whole, times 100."
       },
       {
         "id": "D",
-        "text": "300%",
-        "rationale": "Divide by the original value, not the new value."
+        "text": "154%",
+        "rationale": "Divide the part by the whole, not the whole by the part."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Percent decrease = |new − old|/old × 100 = 630/840 × 100 = 75%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "117/180 = 0.65, which is 65%.",
+    "estimated_time_seconds": 75,
     "tags": [
       "percent",
-      "change",
-      "family:rp_percent_change"
+      "family:rp_percent_of"
     ],
-    "answer_verification": "decrease=75%"
+    "answer_verification": "117/180=65%"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0007",
@@ -279,23 +281,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "After a 10% discount, an item costs $288. What was the original price, in dollars?",
+    "prompt": "A coat with a list price of $20 is on sale for 30% off, and an 8% sales tax is applied to the sale price. What is the final cost, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 320,
+      "value": 15.12,
       "accepted": [
-        "320"
+        "15.12"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 15.6,
+          "note": "Apply the tax to the sale price; percents don't simply combine."
+        },
+        {
+          "value": 14,
+          "note": "That is the sale price before tax."
+        },
+        {
+          "value": 21.6,
+          "note": "That is the list price with tax; the discount is missing."
+        },
+        {
+          "value": 12.88,
+          "note": "Tax is added, not subtracted."
+        }
+      ]
     },
-    "explanation": "288 = original × (1 − 10/100), so original = 288/0.9 = 320.",
-    "estimated_time_seconds": 75,
+    "explanation": "70% of $20 is left after the discount: $14. The tax makes that 108% as much: $14 × 1.08 = $15.12.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
+      "money",
       "grid-in",
-      "family:rp_gridin"
+      "family:ty_rp_tax_tip"
     ],
-    "answer_verification": "val=320"
+    "answer_verification": "val=378/25"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0008",
@@ -308,38 +329,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "unit_rate",
-    "prompt": "How many minutes are in 3 days? (1 day = 24 hours and 1 hour = 60 minutes.)",
+    "subskill": "percent_change",
+    "prompt": "Last year a shop sold 680 units; this year it sold 408. By what percent did sales decrease?",
     "choices": [
       {
         "id": "A",
-        "text": "1/480",
-        "rationale": "Multiply to convert to a smaller unit."
-      },
-      {
-        "id": "B",
-        "text": "4320",
+        "text": "40%",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "272%",
+        "rationale": "This is the raw change, not the percent change."
+      },
+      {
         "id": "C",
-        "text": "72",
-        "rationale": "Only one of the two conversion steps was applied."
+        "text": "60%",
+        "rationale": "That compares the new value with the old one. The question asks only for the change."
       },
       {
         "id": "D",
-        "text": "5760",
-        "rationale": "Arithmetic slip; recompute."
+        "text": "66.7%",
+        "rationale": "Divide by the original value, not the new value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "3 × 1440 = 4320 minutes.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Percent decrease = |new − old|/old × 100 = 272/680 × 100 = 40%.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "units",
-      "family:rp_units"
+      "percent",
+      "change",
+      "family:rp_percent_change"
     ],
-    "answer_verification": "val=4320"
+    "answer_verification": "decrease=40%"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0009",
@@ -352,39 +374,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "After a 4% sales tax was added, Sofia paid $78 for a jacket. What was the price of the jacket before tax, in dollars?",
+    "subskill": "unit_rate",
+    "prompt": "How many seconds are in 10 hours? (1 hour = 60 minutes and 1 minute = 60 seconds.)",
     "choices": [
       {
         "id": "A",
-        "text": "$74",
-        "rationale": "The tax is a percent, not $4."
+        "text": "600",
+        "rationale": "Only the first of the two conversion steps was applied."
       },
       {
         "id": "B",
-        "text": "$78",
-        "rationale": "That is the total with tax."
+        "text": "36,000",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "$74.88",
-        "rationale": "Divide by 1.04; don't subtract 4%."
+        "text": "39,600",
+        "rationale": "This is the number of seconds in one more hour."
       },
       {
         "id": "D",
-        "text": "$75",
-        "rationale": "Correct."
+        "text": "1,200",
+        "rationale": "Multiply by 60 and then by 60; this multiplies by their sum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "total = price × (1 + 4/100), so price = $78 ÷ 1.04 = $75.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Multiply by both conversion factors: 10 × 60 × 60 = 36,000 seconds.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "percent",
-      "money",
-      "family:rp_tax_tip"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "val=75"
+    "answer_verification": "val=36000"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0010",
@@ -398,38 +419,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "percent_change",
-    "prompt": "A coat is on sale for $255, which is 15% less than its original price. What was the original price, in dollars?",
+    "prompt": "A jacket priced at $360 is marked down 50%, and a week later the sale price is reduced by an additional 20%. What is the final price, in dollars?",
     "answer": {
       "type": "numeric",
-      "value": 300,
+      "value": 144,
       "accepted": [
-        "300"
+        "144"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 255,
-          "note": "This is the value after the change, not the original."
+          "value": 180,
+          "note": "That is the price after only the first markdown."
         },
         {
-          "value": 293,
-          "note": "Divide by the factor; don't apply the opposite percent to the new value."
+          "value": 288,
+          "note": "This leaves out the first markdown."
         },
         {
-          "value": 217,
-          "note": "This applies the decrease to the new value instead of reversing it."
+          "value": 108,
+          "note": "This takes 70% off the first price. The second discount is taken from the reduced price."
+        },
+        {
+          "value": 252,
+          "note": "That is the total of the two percents applied to the original, not a price."
         }
       ]
     },
-    "explanation": "new = original × (1 − 15/100), so original = 255 ÷ (1 − 15/100) = 300.",
-    "estimated_time_seconds": 90,
+    "explanation": "First markdown: $360·(1 − 50/100) = $180. Second: $180·(1 − 20/100) = $144.",
+    "estimated_time_seconds": 95,
     "tags": [
       "percent",
-      "reverse",
+      "successive",
       "grid-in",
-      "family:ty_rp_percent_change"
+      "family:ty_rp_percent_of"
     ],
-    "answer_verification": "val=300"
+    "answer_verification": "final=144"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0011",
@@ -447,27 +472,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "57600",
-        "rationale": "Arithmetic slip; recompute."
+        "text": "900",
+        "rationale": "Only the first of the two conversion steps was applied."
       },
       {
         "id": "B",
-        "text": "1/240",
-        "rationale": "Multiply to convert to a smaller unit."
+        "text": "57,600",
+        "rationale": "This is the number of seconds in one more hour."
       },
       {
         "id": "C",
-        "text": "900",
-        "rationale": "Only one of the two conversion steps was applied."
+        "text": "1,800",
+        "rationale": "Multiply by 60 and then by 60; this multiplies by their sum."
       },
       {
         "id": "D",
-        "text": "54000",
+        "text": "54,000",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "15 × 3600 = 54000 seconds.",
+    "explanation": "Multiply by both conversion factors: 15 × 60 × 60 = 54,000 seconds.",
     "estimated_time_seconds": 90,
     "tags": [
       "units",
@@ -486,39 +511,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "Last year a shop sold 660 units; this year it sold 495. By what percent did sales decrease?",
+    "subskill": "unit_rate",
+    "prompt": "Among the animals at a shelter, the ratio of cats to dogs is 5:8, and there are 338 in all. How many cats are there?",
     "choices": [
       {
         "id": "A",
-        "text": "33.3%",
-        "rationale": "Divide by the original value, not the new value."
+        "text": "208",
+        "rationale": "That is the number of dogs."
       },
       {
         "id": "B",
-        "text": "30%",
-        "rationale": "Recheck the division."
+        "text": "26",
+        "rationale": "That is one part; multiply by 5."
       },
       {
         "id": "C",
-        "text": "165%",
-        "rationale": "This is the raw change, not the percent change."
+        "text": "130",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "25%",
-        "rationale": "Correct."
+        "text": "210",
+        "rationale": "Divide the total by the sum of the ratio parts, not by 8."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Percent decrease = |new − old|/old × 100 = 165/660 × 100 = 25%.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The ratio has 5 + 8 = 13 parts; each part is 338/13 = 26, so cats = 5·26 = 130.",
+    "estimated_time_seconds": 75,
     "tags": [
-      "percent",
-      "change",
-      "family:rp_percent_change"
+      "ratio",
+      "family:rp_ratio"
     ],
-    "answer_verification": "decrease=25%"
+    "answer_verification": "130:208"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0013",
@@ -531,38 +555,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multi_step_math",
-    "subskill": "unit_rate",
-    "prompt": "There are 21 boys and 9 girls among the campers at a summer camp. How many boys must be added so that the ratio of boys to girls becomes 61:9?",
+    "subskill": "percent_change",
+    "prompt": "A jacket priced at $170 is marked down 40%, and a week later the sale price is reduced by an additional 25%. What is the final price, in dollars?",
     "choices": [
       {
         "id": "A",
-        "text": "61",
-        "rationale": "That is the new total of boys, not the number added."
+        "text": "$127.50",
+        "rationale": "This leaves out the first markdown."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "Arithmetic slip; recompute the new count minus the old."
+        "text": "$76.50",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "37",
-        "rationale": "Keep girls fixed and solve for the new boys count."
+        "text": "$102",
+        "rationale": "That is the price after only the first markdown."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "$59.50",
+        "rationale": "This takes 65% off the first price. The second discount is taken from the reduced price."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The girls stay at 9, so boys must become 61·(9/9) = 61; that is 61 − 21 = 40 more.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "First markdown: $170·(1 − 40/100) = $102. Second: $102·(1 − 25/100) = $76.50.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "ratio",
-      "family:rp_ratio"
+      "percent",
+      "successive",
+      "family:rp_percent_of"
     ],
-    "answer_verification": "add=40"
+    "answer_verification": "final=153/2"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0014",
@@ -576,31 +601,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "Four packages of detergent are priced as follows: 2 liters for $6.24; 3 liters for $9.54; 6 liters for $18.36; 8 liters for $25.92. Which package has the lowest price per liter?",
+    "prompt": "Four packages of cereal are priced as follows: 8 ounces for $1.52; 16 ounces for $4.96; 18 ounces for $6.12; 32 ounces for $5.12. Which package has the lowest price per ounce?",
     "choices": [
       {
         "id": "A",
-        "text": "2 liters for $6.24",
-        "rationale": "Its unit price is $3.12 per liter, higher than $3.06."
+        "text": "8 ounces for $1.52",
+        "rationale": "Its unit price is $0.19 per ounce, higher than $0.16."
       },
       {
         "id": "B",
-        "text": "3 liters for $9.54",
-        "rationale": "Its unit price is $3.18 per liter, higher than $3.06."
+        "text": "18 ounces for $6.12",
+        "rationale": "Its unit price is $0.34 per ounce, higher than $0.16."
       },
       {
         "id": "C",
-        "text": "8 liters for $25.92",
-        "rationale": "Its unit price is $3.24 per liter, higher than $3.06."
+        "text": "32 ounces for $5.12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6 liters for $18.36",
-        "rationale": "Correct."
+        "text": "16 ounces for $4.96",
+        "rationale": "Its unit price is $0.31 per ounce, higher than $0.16."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Compute each price per liter: $3.12, $3.18, $3.06, $3.24. The lowest is $3.06.",
+    "correct_choice": "C",
+    "explanation": "Compute each price per ounce: $0.19, $0.31, $0.34, $0.16. The lowest is $0.16.",
     "estimated_time_seconds": 95,
     "tags": [
       "ratio",
@@ -608,7 +633,7 @@
       "compare",
       "family:rp_best_deal"
     ],
-    "answer_verification": "best=6"
+    "answer_verification": "best=32"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0015",
@@ -621,38 +646,43 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "unit_rate",
-    "prompt": "How many ounces are in 9 pounds? (1 pound = 16 ounces.)",
+    "subskill": "percent_change",
+    "prompt": "A laptop's price rose from $1,080 to $1,134. What was the percent increase in price?",
     "answer": {
       "type": "numeric",
-      "value": 144,
+      "value": 5,
       "accepted": [
-        "144"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 36,
-          "note": "Only one of the two conversion steps was applied."
+          "value": 4.8,
+          "note": "Divide by the original value, not the new value."
         },
         {
-          "value": 153,
-          "note": "Check the product of the two conversion factors."
+          "value": 105,
+          "note": "That compares the new value with the old one. The question asks only for the change."
         },
         {
-          "value": 0.5625,
-          "note": "Multiply to convert to a smaller unit."
+          "value": 95,
+          "note": "That is what is left of 100% after the change is taken away."
+        },
+        {
+          "value": 54,
+          "note": "This is the raw change, not the percent change."
         }
       ]
     },
-    "explanation": "9 × 16 = 144 ounces.",
-    "estimated_time_seconds": 90,
+    "explanation": "Percent increase = |new − old|/old × 100 = 54/1,080 × 100 = 5%. Type 5.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "units",
+      "percent",
+      "change",
       "grid-in",
-      "family:ty_rp_units"
+      "family:ty_rp_percent_change"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "increase=5%"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0016",
@@ -664,40 +694,39 @@
     "lesson_id": "psat89-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "unit_rate",
-    "prompt": "A 4-pound package of coffee costs $38.96 and a 3-pound package costs $29.58. Per pound, how many more dollars does the package with the higher unit price cost?",
+    "prompt": "A machine fills 76 bottles per minute. At this rate, how many bottles does it fill in 7 hours and 30 minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "$9.86",
-        "rationale": "That is one unit price, not the difference."
-      },
-      {
-        "id": "B",
-        "text": "$9.38",
-        "rationale": "Compare prices per pound, not package prices."
-      },
-      {
-        "id": "C",
-        "text": "$0.12",
+        "text": "34,200",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "32,300",
+        "rationale": "30 minutes is 0.5 hour, not 5 minutes."
+      },
+      {
+        "id": "C",
+        "text": "31,920",
+        "rationale": "Include the extra 30 minutes."
+      },
+      {
         "id": "D",
-        "text": "$9.74",
-        "rationale": "That is one unit price, not the difference."
+        "text": "2,812",
+        "rationale": "Convert the time entirely to minutes before multiplying."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Unit prices: $9.74 and $9.86; the difference is $0.12.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "7 h 30 min = 450 minutes; 76 × 450 = 34,200 bottles.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "ratio",
-      "unit-price",
-      "family:rp_best_deal"
+      "units",
+      "family:rp_units"
     ],
-    "answer_verification": "diff=3/25"
+    "answer_verification": "val=34200"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0017",
@@ -710,38 +739,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "percent_change",
-    "prompt": "21 is what percent of 140?",
+    "subskill": "unit_rate",
+    "prompt": "Four packages of cereal are priced as follows: 8 ounces for $3.52; 12 ounces for $3.48; 16 ounces for $6.08; 18 ounces for $5.76. Which package has the lowest price per ounce?",
     "choices": [
       {
         "id": "A",
-        "text": "15%",
-        "rationale": "Correct."
+        "text": "16 ounces for $6.08",
+        "rationale": "Its unit price is $0.38 per ounce, higher than $0.29."
       },
       {
         "id": "B",
-        "text": "85%",
-        "rationale": "That is the percent of the remaining part."
+        "text": "18 ounces for $5.76",
+        "rationale": "Its unit price is $0.32 per ounce, higher than $0.29."
       },
       {
         "id": "C",
-        "text": "119%",
-        "rationale": "That is the number of the rest, not a percent."
+        "text": "8 ounces for $3.52",
+        "rationale": "Its unit price is $0.44 per ounce, higher than $0.29."
       },
       {
         "id": "D",
-        "text": "667%",
-        "rationale": "Divide the part by the whole, not the whole by the part."
+        "text": "12 ounces for $3.48",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "21/140 = 0.15, which is 15%.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Compute each price per ounce: $0.44, $0.29, $0.38, $0.32. The lowest is $0.29.",
+    "estimated_time_seconds": 95,
     "tags": [
-      "percent",
-      "family:rp_percent_of"
+      "ratio",
+      "unit-price",
+      "compare",
+      "family:rp_best_deal"
     ],
-    "answer_verification": "21/140=15%"
+    "answer_verification": "best=12"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0018",
@@ -755,33 +786,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "unit_rate",
-    "prompt": "Among the books in a library room, the ratio of fiction books to nonfiction books is 2:7, and there are 27 in all. How many fiction books are there?",
+    "prompt": "Among the animals at a shelter, the ratio of cats to dogs is 3:5, and there are 224 in all. How many cats are there?",
     "answer": {
       "type": "numeric",
-      "value": 6,
+      "value": 84,
       "accepted": [
-        "6"
+        "84"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 3,
-          "note": "That is one part; multiply by 2."
+          "value": 112,
+          "note": "This splits the total into two equal groups."
         },
         {
-          "value": 21,
-          "note": "That is the number of nonfiction books."
+          "value": 140,
+          "note": "That is the number of dogs."
+        },
+        {
+          "value": 132,
+          "note": "Divide the total by the sum of the ratio parts, not by 5."
+        },
+        {
+          "value": 28,
+          "note": "That is one part; multiply by 3."
         }
       ]
     },
-    "explanation": "The ratio has 2 + 7 = 9 parts; each part is 27/9 = 3, so fiction books = 2·3 = 6.",
+    "explanation": "The ratio has 3 + 5 = 8 parts; each part is 224/8 = 28, so cats = 3·28 = 84.",
     "estimated_time_seconds": 75,
     "tags": [
       "ratio",
       "grid-in",
       "family:ty_rp_ratio"
     ],
-    "answer_verification": "6:21"
+    "answer_verification": "84:140"
   },
   {
     "question_id": "psat89-math-ratios-percentages-units-hard-b0019",
@@ -793,38 +832,40 @@
     "lesson_id": "psat89-math-ratios-percentages-units-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "unit_rate",
-    "prompt": "A car travels at 73 miles per hour. How many feet does it travel in one second? (1 mile = 5,280 feet.) Round to the nearest tenth.",
+    "prompt": "A pump with a power of 500 watts runs 2 hours a day for 20 days. Electricity costs $0.10 per kilowatt-hour. What does it cost to run the pump, in dollars? (1 kilowatt = 1,000 watts)",
     "choices": [
       {
         "id": "A",
-        "text": "6424",
-        "rationale": "Divide by 3600 seconds per hour, not 60."
+        "text": "$1",
+        "rationale": "This leaves out that the pump runs 2 hours a day."
       },
       {
         "id": "B",
-        "text": "107.1",
-        "rationale": "Correct."
+        "text": "$0.10",
+        "rationale": "That is the cost of one day."
       },
       {
         "id": "C",
-        "text": "49.8",
-        "rationale": "Multiply by feet per mile and divide by seconds per hour."
+        "text": "$2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.02",
-        "rationale": "Convert miles to feet as well."
+        "text": "$20",
+        "rationale": "That is the number of kilowatt-hours, not the cost."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "73 mi/h × 5280 ft/mi ÷ 3600 s/h = 107.1 ft/s.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "500 watts are 0.5 kilowatts. In 20 days the pump uses 0.5 × 2 × 20 = 20 kilowatt-hours, which cost 20 × 0.10 = 2 dollars.",
+    "estimated_time_seconds": 110,
     "tags": [
       "units",
-      "family:rp_units"
+      "derived",
+      "multi-step",
+      "family:rp_derived"
     ],
-    "answer_verification": "val=107.1"
+    "answer_verification": "cost=2"
   }
 ]

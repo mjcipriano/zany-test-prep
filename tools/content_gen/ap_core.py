@@ -19,6 +19,7 @@ import math
 import re
 from fractions import Fraction
 
+from . import util
 from .math_gen import _numeric_mc, _poly_str, _table
 from .util import num_str
 
@@ -100,21 +101,22 @@ def dec(x, places=2) -> str:
 
 
 def num(rng, prompt, val, wrong, *, sub, why, est=80, tags=(), stim=None, fmt=num_str,
-        qtype="multiple_choice"):
+        qtype="multiple_choice", years=None):
     """Multiple choice with a numeric answer. ``wrong`` is a list of
-    ``(value, rationale)``; near-miss numbers pad the list when it runs short."""
+    ``(value, rationale)``; near-miss numbers pad the list when it runs short. A course without
+    years in its questions passes ``years=()`` to get commas in 1,000 and more (_numeric_mc)."""
     return _numeric_mc(rng, prompt, val, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=fmt, qtype=qtype,
-                       verify=f"val={fmt(val)}")
+                       verify=f"val={fmt(val)}", years=years, spread=False)
 
 
 def text(rng, prompt, right, wrong, *, sub, why, est=80, tags=(), stim=None,
-         qtype="multiple_choice"):
+         qtype="multiple_choice", years=None):
     """Multiple choice over expressions or statements (at least 3 distinct
     wrong options; bring 4 so five-choice exams are covered)."""
     return _numeric_mc(rng, prompt, right, wrong, subskill=sub, explanation=why, est=est,
                        tags=list(tags), stimulus=stim, fmt=str, qtype=qtype, verify=str(right),
-                       pad=_perturb(str(right)))
+                       pad=_perturb(str(right)), years=years, spread=False)
 
 
 def _perturb(right):
@@ -203,7 +205,7 @@ _STEP = ((1, "Follow the program one line at a time: this is off by one."),
          (-2, "Follow the program one line at a time: this is off by two."))
 
 
-def _slips(right, r, taken, slips):
+def _slips(right, r, taken, slips, commas=True):
     """Arithmetic slips of a positive numeric answer, written in the answer's own
     format: (value, text, note). Used only on the side where a family wrote too
     few wrong answers of its own."""
@@ -211,7 +213,6 @@ def _slips(right, r, taken, slips):
     digits = m.group(1)
     places = len(digits.split(".")[1]) if "." in digits else 0
     prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
-    commas = "," in digits or not any(v >= 1000 for v in taken)
     out = []
     for step, note in (_SCALE if slips == "scale" else _STEP):
         v = r * step if slips == "scale" else r + step
@@ -229,7 +230,7 @@ def _slips(right, r, taken, slips):
 _NEAR_NOTE = "Close, but not what the numbers give: work the last step again."
 
 
-def _near(right, r, taken, sign, want):
+def _near(right, r, taken, sign, want, commas=True):
     """Up to ``want`` values one, two or three steps of the answer's leading place
     below (``sign`` -1) or above it, in the answer's own format. They fill a side
     only when doubling, halving and the decimal point could not: an odd whole
@@ -239,13 +240,12 @@ def _near(right, r, taken, sign, want):
     digits = m.group(1)
     places = len(digits.split(".")[1]) if "." in digits else 0
     prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
-    commas = "," in digits or not any(v >= 1000 for v in taken)
     unit = 10.0 ** math.floor(math.log10(r))
     if sign < 0 and r - unit <= 0:
         unit /= 10                                  # 100 has no "one hundred less"
     unit = max(unit, 10.0 ** -places)
     out = []
-    for k in (1, 2, 3):
+    for k in range(1, util.OPTION_COUNT):
         v = round(r + sign * k * unit, places)
         if v <= 0 or (suffix.strip().startswith("%") and r <= 100 < v):
             continue
@@ -261,8 +261,8 @@ def _near(right, r, taken, sign, want):
 
 
 def by_rank(rng, right, wrong, slips="scale"):
-    """Three wrong answers, chosen so that a numeric right answer is as likely
-    to be the smallest option as the largest or one in between.
+    """The wrong answers of a question (three, or four in a course with five choices), chosen so
+    that a numeric right answer is as likely to be the smallest option as the largest or one in between.
 
     Taken in the order written, wrong answers tend to fall on one side of the
     right one, and "never the smallest" becomes a way to guess. A family's own
@@ -271,28 +271,31 @@ def by_rank(rng, right, wrong, slips="scale"):
     (``slips="scale"``), or off by one or two for a program's output
     (``slips="step"``).
     """
+    n = util.OPTION_COUNT - 1
     right = str(right)
     values = numeric_values([right, *(w for w, _ in wrong)])
     if values is None or len(wrong) < 3:
-        return list(wrong[:3])
+        return list(wrong[:n])
     r, values = values[0], values[1:]
     below = [pair for pair, v in zip(wrong, values) if v < r]
     above = [pair for pair, v in zip(wrong, values) if v > r]
     if r > 0:
         taken = [r, *values]
-        for v, option, note in _slips(right, r, taken, slips):
+        # large numbers are written as the family writes them: "2,500" unless it has a bare "2500" itself
+        commas = not any(re.search(r"(?<![\d,.])\d{4,}", o) for o in (right, *(str(w) for w, _ in wrong)))
+        for v, option, note in _slips(right, r, taken, slips, commas):
             (below if v < r else above).append((option, note))
             taken.append(v)
         if slips == "scale":
             for side, sign in ((below, -1), (above, 1)):
-                if len(side) < 3:
-                    side.extend(_near(right, r, taken, sign, 3 - len(side)))
-    target = rng.randrange(4)               # how many wrong answers sit below the right one
-    feasible = [k for k in range(4) if k <= len(below) and 3 - k <= len(above)]
+                if len(side) < n:
+                    side.extend(_near(right, r, taken, sign, n - len(side), commas))
+    target = rng.randrange(n + 1)           # how many wrong answers sit below the right one
+    feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
     if not feasible:
-        return list(wrong[:3])
+        return list(wrong[:n])
     k = min(feasible, key=lambda k: (abs(k - target), k))
-    return below[:k] + above[:3 - k]
+    return below[:k] + above[:n - k]
 
 
 def code(body, title="Program"):

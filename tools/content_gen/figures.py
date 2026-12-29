@@ -263,7 +263,7 @@ def _sample(f, x0, x1, n, y_lo, y_hi, px, py):
         else:
             best = (lo + hi) / 2
             if xs[i - 1] < best < xs[i + 1] and at(best) is not None:
-                xs[i] = best
+                xs[i], ys[i] = best, at(best)         # so that a sample at the same height next to it is no second turn
                 exact[_num(best, px)] = "high" if sign > 0 else "low"
     segments, cur = [], []
     prev_x, prev_in = None, False

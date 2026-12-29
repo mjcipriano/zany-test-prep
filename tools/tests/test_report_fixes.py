@@ -35,9 +35,9 @@ class RadicalEquationTests(unittest.TestCase):
     """E1: √(x + k) = x − c was keyed as having one solution when x = c also worked."""
 
     def solutions(self, prompt):
-        inside, c = re.search(r"√(x|\(x [+−] \d+\)) = x − (\d+)", prompt).groups()
-        k, c = int(inside[2:-1].replace(" ", "").replace("−", "-") or 0) if inside != "x" else 0, int(c)
-        return [x for x in range(-60, 80) if x + k >= 0 and x - c >= 0 and (x - c) ** 2 == x + k]
+        inside, side = re.search(r"√(x|\(x [+−] \d+\)) = (x [+−] \d+)", prompt).groups()
+        k, c = (int(e.strip("()")[2:].replace(" ", "").replace("−", "-") or 0) for e in (inside, side))
+        return [x for x in range(-60, 80) if x + k >= 0 and x + c >= 0 and (x + c) ** 2 == x + k]
 
     def test_the_equation_has_exactly_the_one_keyed_solution(self):
         for options in (4, 5):
@@ -49,10 +49,20 @@ class RadicalEquationTests(unittest.TestCase):
                     if c["id"] != body["correct_choice"]:
                         self.assertNotIn(number(c["text"]), roots, body["prompt"])
 
-    def test_counted_solutions_are_one(self):
-        for body in draws(gaps_gen.ne_radical, "hard", 150, 12):
-            self.assertEqual(len(self.solutions(body["prompt"])), 1, body["prompt"])
-            self.assertEqual(right(body), "Exactly one")
+    def test_solutions_are_counted_right_and_every_count_comes_up(self):
+        seen = collections.Counter()
+        for body in draws(gaps_gen.ne_radical, "hard", 300, 12):
+            inside, side = re.search(r"√\((.+?)\) = (.+?) have\?", body["prompt"]).groups()
+            line = lambda text: eval("lambda x: " + re.sub(r"(\d)x", r"\1*x", text.replace("−", "-")))    # noqa: S307
+            under, right_side = line(inside), line(side)
+            slope, c = under(1) - under(0), right_side(0)
+            # every real solution: (x + c)² = slope·x + under(0), tried in the equation itself
+            half, last = (2 * c - slope) / 2, c * c - under(0)
+            real = [-half + sign * (half * half - last) ** 0.5 for sign in (1, -1)] if half * half > last else []
+            found = [x for x in real if right_side(x) > -1e-9 and abs(max(under(x), 0) ** 0.5 - right_side(x)) < 1e-6]
+            self.assertEqual(right(body), ("Zero", "Exactly one", "Exactly two")[len(found)], body["prompt"])
+            seen[right(body)] += 1
+        self.assertGreater(min(seen[k] for k in ("Zero", "Exactly one", "Exactly two")), 60, seen)
 
 
 class FunctionTypeTests(unittest.TestCase):
@@ -85,7 +95,7 @@ class FunctionTypeTests(unittest.TestCase):
 
 def canon(text):
     """An option with its notation reduced, so that equal values written two ways compare equal."""
-    s = text.replace("e¹", "e").replace("(eˣ)²", "e²ˣ")
+    s = re.sub(r"e¹(?![⁰¹²³⁴-⁹])", "e", text).replace("(eˣ)²", "e²ˣ")            # e¹ is e, but e¹² is not e²
     s = re.sub(r"(?<![\d⁰¹²³⁴-⁹.])1e(?![⁰¹²³⁴-⁹a-zA-Z])", "e", s)
     s = re.sub(r"\((−?\d+)\)·", r"\1·", s)
     return s.replace(" ", "")
@@ -157,13 +167,15 @@ class TwoSituationTests(unittest.TestCase):
         for path in sorted((helpers.ROOT / "content" / "exams").glob("*/questions/**/*.json")):
             for q in json.loads(path.read_text()):
                 choices = q.get("choices") or []
-                if len(choices) != 4 or not all(c["text"].startswith("Situation 1:") for c in choices):
+                if len(choices) not in (4, 5) or not all(c["text"].startswith("Situation 1:") for c in choices):
                     continue
                 parts = [re.fullmatch(r"Situation 1: (.*); Situation 2: (.*)", c["text"]).groups() for c in choices]
                 first, second = collections.Counter(p[0] for p in parts), collections.Counter(p[1] for p in parts)
-                self.assertEqual(sorted(first.values()), [2, 2], q["question_id"])
-                self.assertEqual(sorted(second.values()), [2, 2], q["question_id"])
-                self.assertEqual(len(set(parts)), 4, q["question_id"])
+                # a fifth choice (Human Geography and economics) uses two names that stand nowhere else
+                grid = [1, 2, 2] if len(choices) == 5 else [2, 2]
+                self.assertEqual(sorted(first.values()), grid, q["question_id"])
+                self.assertEqual(sorted(second.values()), grid, q["question_id"])
+                self.assertEqual(len(set(parts)), len(choices), q["question_id"])
                 seen += 1
         self.assertGreater(seen, 600)
 
@@ -373,16 +385,39 @@ class PracticeTestShareTests(unittest.TestCase):
 
 
 class PresentPerfectAgreementTests(unittest.TestCase):
-    """ACT G8: hard agreement items offer the simple past beside the present perfect. With
-    'for several years' the simple past is also correct English, so the time phrase must
-    be one that begins with 'since'."""
+    """ACT G8: hard agreement items once offered the simple past beside the present perfect with
+    'for several years', where both are correct English. Now a sentence whose options differ in
+    tense holds one time phrase that fits the tense of the answer and no other."""
 
-    def test_family_uses_since_whenever_the_simple_past_is_offered(self):
+    # what a time phrase says, and the only tense that a careful writer uses with it
+    CUES = {"perfect": r" since (2019|last spring|the new year)\.$", "past": r"^(In 1995|Last summer|A decade ago), ", "present": r"^(These days|Nowadays), "}
+
+    @staticmethod
+    def tense(option):
+        return "perfect" if re.match(r"(has|have) ", option) else "past" if re.match(r"(was|were) ", option) else \
+            "not finite" if re.match(r"(to|having|that) |\w+ing$", option) else "present"
+
+    def test_a_time_phrase_fixes_the_tense_whenever_two_tenses_are_offered(self):
         from content_gen import rw_gen
+        seen = collections.Counter()
+        verbs = {verb for row in rw_gen._SVA_OF for verb, *_ in row[3]}
+        simple_past = {rw_gen._forms(v)[2] for v in verbs} - verbs
+        self.assertGreater(len(simple_past), 20)
         for body in draws(rw_gen.sva_of_phrase, "hard", 300, seed=11):
-            texts = [c["text"] for c in body["choices"]]
-            self.assertTrue(any(t.startswith(("has ", "have ")) for t in texts))
-            self.assertRegex(body["prompt"].split("\n")[0], r" since (2019|last spring|the renovation)\.$")
+            sentence = body["prompt"].split("\n")[0]
+            key = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+            offered = {self.tense(c["text"]) for c in body["choices"]} - {"not finite"}
+            held = [t for t, cue in self.CUES.items() if re.search(cue, sentence)]
+            self.assertNotRegex(sentence, r" for (several|many|two|three) years", sentence)
+            if len(offered) > 1:
+                self.assertEqual(held, [self.tense(key)], (sentence, key))
+            else:
+                self.assertEqual((offered, held), ({"present"}, []), (sentence, key))      # one tense: no phrase is needed
+            # the simple past, which would often be right as well, is not offered at all
+            self.assertFalse(simple_past & {c["text"] for c in body["choices"]}, body["choices"])
+            self.assertIn(offered, ({"present"}, {"present", "past"}, {"present", "perfect"}), body["choices"])
+            seen[held[0] if held else "none"] += 1
+        self.assertGreater(min(seen[k] for k in ("perfect", "past", "present", "none")), 20, seen)
 
     def test_generated_content(self):
         """No generated question offers a bare simple past against 'for several years'."""

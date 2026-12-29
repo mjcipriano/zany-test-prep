@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import functools
 import math
+import re
 from fractions import Fraction
 
 from . import figures as F
@@ -30,6 +31,8 @@ from .ap_core import Degenerate, numeric_values, retrying
 from .physics_figures import _RESIDUALS, ask, mixed, n_  # noqa: F401  (mixed is used by stats_gen)
 
 FIGURE_FAMILIES = []
+# a number that was only filled in, with no slip that leads to it
+_FILLED_IN = re.compile(r"^Close, but not|check each step of the calculation|check the decimal point")
 
 
 def family(fn):
@@ -40,6 +43,11 @@ def family(fn):
     @functools.wraps(fn)
     def run(rng, d):
         body = drawn(rng, d)
+        if fn.__name__ in ("sf_boxplot", "sf_dotplot", "sf_histogram", "sf_normal", "sf_simulation"):       # the ACT's: every wrong answer has its reason
+            for _ in range(40):
+                if not any(_FILLED_IN.search(c.get("rationale") or "") for c in body["choices"]):
+                    break
+                body = drawn(rng, d)
         fig = body["stimulus"]["figure"]
         fig["alt"] = fig["alt"].replace("−", "-")
         for tag in ("statistics", "figure", "graph", "fig:" + fn.__name__):
@@ -228,9 +236,9 @@ def _hist_share(rng, fig, intro, counts, edges, ctx, i, j, *, percent, sub, tags
         words, others = f"at least {edges[i]} {unit}", f"less than {edges[i]} {unit}"
     else:
         words, others = f"at least {edges[i]} {unit} but less than {edges[j]} {unit}", "outside that range"
-    alts = [(n - k, f"That counts the {things} with {a_value} {others}."),
-            (counts[i], f"That is one bar only. Add every bar for {a_value} {words}."),
-            (counts[j - 1], f"That is one bar only. Add every bar for {a_value} {words}.")]
+    alts = [(n - k, f"That counts the {things} with {a_value} {'of ' if others != 'outside that range' else ''}{others}."),
+            (counts[i], f"That is one bar only. Add every bar for {a_value} of {words}."),
+            (counts[j - 1], f"That is one bar only. Add every bar for {a_value} of {words}.")]
     if i > 0:
         alts.append((k + counts[i - 1], f"The bar that ends at {edges[i]} {unit} holds values less than {edges[i]}, so it is not included."))
         alts.append((sum(counts[i:]), f"That counts everything from {edges[i]} {unit} up, past {edges[j]}.") if j < len(counts) else
@@ -594,7 +602,16 @@ _NORMAL = [
 _BELOW = {None: 0, -2: 2.5, -1: 16, 0: 50, 1: 84, 2: 97.5}           # percent below the mean plus z standard deviations
 _PLAIN = [(-1, 1), (-2, 2), (None, 0), (0, None), (0, 1), (-1, 0), (1, None), (None, -1)]
 _MIXED = [(-2, 1), (-1, 2), (None, 1), (-1, None), (None, 2), (-2, None), (0, 2), (-2, 0), (1, 2), (-2, -1), (2, None), (None, -2)]
-_RULE_PCTS = [2.5, 5, 13.5, 16, 32, 34, 47.5, 50, 68, 81.5, 84, 95, 97.5]
+_RULE_PCTS = [0.15, 2.5, 5, 13.5, 16, 32, 34, 47.5, 50, 68, 81.5, 84, 95, 97.5, 99.7]
+# the part of the curve that holds each of these percents, for the note on a wrong answer
+_RULE_PART = {0.15: "beyond 3 standard deviations on one side of the mean", 2.5: "beyond 2 standard deviations on one side of the mean",
+              5: "beyond 2 standard deviations, on both sides of the mean together", 13.5: "between 1 and 2 standard deviations on one side of the mean",
+              16: "beyond 1 standard deviation on one side of the mean", 32: "beyond 1 standard deviation, on both sides of the mean together",
+              34: "between the mean and 1 standard deviation on one side", 47.5: "between the mean and 2 standard deviations on one side",
+              50: "on one side of the mean", 68: "within 1 standard deviation of the mean, on both sides",
+              81.5: "from 1 standard deviation on one side of the mean to 2 on the other",
+              84: "that is left when one tail beyond 1 standard deviation is taken away", 95: "within 2 standard deviations of the mean, on both sides",
+              97.5: "that is left when one tail beyond 2 standard deviations is taken away", 99.7: "within 3 standard deviations of the mean, on both sides"}
 
 
 def _area(a, b):
@@ -636,7 +653,7 @@ def _rule_wrong(pct):
     for p in first + rest:
         if p in _RULE_PCTS and p != pct and p not in out:
             out.append(p)
-    return out[:7]
+    return out
 
 
 def _rule_why(a, b, mu, sd, unit):
@@ -663,8 +680,10 @@ def sf_normal(rng, d):
         unit = ctx[3]
         z = rng.choice([-2, -1, 1, 2])
         pct = _BELOW[z]
-        wrong = [(mu + k * sd, "Use the 68–95–99.7 rule to find how many standard deviations from the mean this percentile is, "
-                               "then read that tick mark.") for k in range(-3, 4) if k != z]
+        place = {-3: "0.15th", -2: "2.5th", -1: "16th", 0: "50th", 1: "84th", 2: "97.5th", 3: "99.85th"}
+        wrong = [(mu + k * sd, "That is the mean, the 50th percentile." if k == 0 else
+                  f"That is {abs(k)} standard deviation{'s' if abs(k) > 1 else ''} {'above' if k > 0 else 'below'} the mean, about the "
+                  f"{place[k]} percentile.") for k in range(-3, 4) if k != z]
         return ask(rng, fig, f"{ctx[0]} are approximately normally distributed, as the graph shows. The tick marks on the horizontal "
                              f"axis are one standard deviation apart, with the mean at the center. About what {ctx[5]} is at the "
                              f"{_ordinal(int(pct)) if pct == int(pct) else str(pct) + 'th'} percentile?", _u(mu + z * sd, unit),
@@ -677,28 +696,29 @@ def sf_normal(rng, d):
     unit, pct = ctx[3], _area(a, b)
     words = _region_words(a, b, mu, sd, unit)
     why = _rule_why(a, b, mu, sd, unit)
-    note = "Mark each value as a number of standard deviations from the mean, then use 68% within one and 95% within two."
+    part = lambda p: f"That is the part {_RULE_PART[p]}."
     if d == "easy":
         return _apart(ask(rng, fig, f"{ctx[0]} are approximately normally distributed with mean {n_(mu)} {unit} and standard deviation "
                              f"{sd} {unit}. Using the empirical rule (68–95–99.7), about what percent of the {ctx[4]} are {words}, "
                              f"the shaded part of the graph?", _pc(pct),
-                   [(_pc(p), "That is the part that is not shaded." if p == 100 - pct else note) for p in _rule_wrong(pct)],
+                   [(_pc(p), "That is the part that is not shaded." if p == 100 - pct else part(p)) for p in _rule_wrong(pct)],
                    sub="empirical_rule", tags=tags, why=why), 1.5)
     if d == "medium":
         total = rng.choice([200, 400, 800, 1000, 2000])
         k = pct * total / 100
-        wrong = [(p * total / 100, "That is the number in the part that is not shaded." if p == 100 - pct else note)
+        wrong = [(p * total / 100, "That is the number in the part that is not shaded." if p == 100 - pct else
+                  f"That is {_pc(p)} of {n_(total)}, the part {_RULE_PART[p]}.")
                  for p in _rule_wrong(pct)]
         wrong.insert(2, (pct, f"That is the percent. Take that percent of the {n_(total)} {ctx[6]}."))
         return _apart(ask(rng, fig, f"{ctx[0]} are approximately normally distributed with mean {n_(mu)} {unit} and standard deviation "
                              f"{sd} {unit}. Using the empirical rule (68–95–99.7), about how many of {n_(total)} randomly chosen "
                              f"{ctx[6]} would be expected to have a {ctx[5]} {words}, the shaded part of the graph?", n_(k),
-                   [(n_(v), n) for v, n in wrong if _tidy(v, 0)], sub="normal_probability", tags=tags + ["count"],
+                   [(n_(v), n) for v, n in wrong if _tidy(v, 0) and 0 < v < total], sub="normal_probability", tags=tags + ["count"],
                    why=f"{why} {_pc(pct)} of {n_(total)} is {n_(k)}."), 0.015 * total)
     return _apart(ask(rng, fig, f"{ctx[0]} are approximately normally distributed, as the graph shows. The tick marks on the horizontal axis "
                          f"are one standard deviation apart, with the mean at the center. Using the empirical rule (68–95–99.7), "
                          f"about what percent of the {ctx[4]} are {words}?", _pc(pct),
-               [(_pc(p), note) for p in _rule_wrong(pct)], sub="normal_probability", tags=tags + ["reading"],
+               [(_pc(p), part(p)) for p in _rule_wrong(pct)], sub="normal_probability", tags=tags + ["reading"],
                why=f"The mean is {n_(mu)} {unit} and the tick marks are {sd} {unit} apart. {why}"), 1.5)
 
 
@@ -709,7 +729,7 @@ _RV = [
     ("the number of defective bulbs in a randomly chosen pack of four", "Defective bulbs in a pack", "Number of defective bulbs", 0),
     ("the number of cars a dealer sells on a randomly chosen day", "Cars sold in a day", "Number of cars sold", 0),
     ("the number of goals a team scores in a randomly chosen match", "Goals scored in a match", "Number of goals", 0),
-    ("the number of people in a randomly chosen car entering a car park", "People in a car", "Number of people", 1),
+    ("the number of people in a randomly chosen car entering a parking garage", "People in a car", "Number of people", 1),
     ("the number of pets in a randomly chosen household in a town", "Pets in a household", "Number of pets", 0),
     ("the number of items a randomly chosen customer buys at a kiosk", "Items bought by a customer", "Number of items", 1),
     ("the number of calls a help desk receives in a randomly chosen minute", "Calls received in a minute", "Number of calls", 0),
@@ -776,9 +796,9 @@ def sf_probdist(rng, d):
                  (mean - 1, "Multiply each value of X, not its place in the list, by its probability."),
                  (mean / 5, "Do not divide by the number of values: the probabilities already do the averaging."),
                  (max(ps), "That is the largest probability, not a value of X.")]
-        return ask(rng, _rv_fig(ctx, xs, ps), f"{intro} What is the expected value (mean) of X?", _p2(mean),
-                   [(_p2(v), n) for v, n in wrong if v > 0], sub="expected_value", tags=tags + ["expected_value"],
-                   why="E(X) = " + " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}.")
+        return _capped(ask(rng, _rv_fig(ctx, xs, ps), f"{intro} What is the expected value (mean) of X?", _p2(mean),
+                           [(_p2(v), n) for v, n in wrong if 0 < v <= xs[-1]], sub="expected_value", tags=tags + ["expected_value"],
+                           why="E(X) = " + " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}."), xs[-1])
     hide = rng.choice([i for i in range(5) if xs[i] >= 1])
     k, pk = xs[hide], ps[hide]
     shown_sum = sum(x * p for i, (x, p) in enumerate(zip(xs, ps)) if i != hide)
@@ -788,12 +808,12 @@ def sf_probdist(rng, d):
              (shown_sum + k, f"Multiply {k} by its probability, {_p2(pk)}, before adding it."),
              (mean + 1, "Multiply each value of X, not its place in the list, by its probability."),
              (mean / 2, "Add value times probability over all five values.")]
-    return ask(rng, _rv_fig(ctx, xs, ps, hide), f"{intro} The bar for X = {k} has been left off the graph. What is the expected value "
-                                                 f"(mean) of X?", _p2(mean), [(_p2(v), n) for v, n in wrong if v > 0 and _tidy(v, 2)],
+    return _capped(ask(rng, _rv_fig(ctx, xs, ps, hide), f"{intro} The bar for X = {k} has been left off the graph. What is the expected value "
+                                                         f"(mean) of X?", _p2(mean), [(_p2(v), n) for v, n in wrong if 0 < v <= xs[-1] and _tidy(v, 2)],
                sub="expected_value", tags=tags + ["expected_value", "missing"], est=110,
                why=f"The probabilities add to 1, so P(X = {k}) = 1 − " +
                    " − ".join(_p2(p) for i, p in enumerate(ps) if i != hide) + f" = {_p2(pk)}. Then E(X) = " +
-                   " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}.")
+                   " + ".join(f"{x}({_p2(p)})" for x, p in zip(xs, ps)) + f" = {_p2(mean)}."), xs[-1])
 
 
 # --------------------------------------------------------------------------- simulated results
@@ -852,7 +872,7 @@ def sf_simulation(rng, d):
             raise Degenerate("no clear cutoff")
         step = 1 if high else -1
         wrong = [(cut - step, f"{tail(cut - step)} of the {runs} simulated sets had {cut - step} {edge}, which is more than 5% of them."),
-                 (cut + step, f"{cut + step} would be convincing, but {cut} already is: only {tail(cut)} of the {runs} sets had {cut} {edge}."),
+                 (cut + step, f"{cut + step} would be convincing, but {cut} already is: {f'only {tail(cut)}' if tail(cut) else 'none'} of the {runs} sets had {cut} {edge}."),
                  (cut - 2 * step, f"{tail(cut - 2 * step)} of the {runs} simulated sets had {cut - 2 * step} {edge}, which is more than 5% of them."),
                  (cut + 2 * step, f"{cut + 2 * step} would be convincing, but it is not the {'smallest' if high else 'largest'} such number."),
                  (sims[-1] if high else sims[0], f"That is the most extreme simulated result. Count how many sets had each number {edge}."),
@@ -892,7 +912,9 @@ def sf_simulation(rng, d):
                  (Fraction(x, n), f"That is the observed proportion, {x} out of {n}. The question asks how often chance alone gives a result that extreme."),
                  (1 - share, f"That is the share of simulated sets on the other side of {x}."),
                  (Fraction(k, n), f"Divide the {k} sets by the number of simulated sets, {runs}, not by {n}."),
-                 (Fraction(tail(x - 1 if high else x + 1), runs), f"Start counting at {x}.")]
+                 (Fraction(k, 100), f"That writes {k} as hundredths. There are {runs} sets, not 100."),
+                 (Fraction(tail(x + 2 if high else x - 2), runs), f"Start counting at {x}, not at {x + 2 if high else x - 2}."),
+                 (Fraction(tail(x - 1 if high else x + 1), runs), f"Start counting at {x}, not at {x - 1 if high else x + 1}.")]
         return _capped(ask(rng, fig, f"{story} Based on the simulation, what is the estimated probability of getting {x} {edge} {what} "
                                      f"by chance alone?", n_(share), [(n_(v), note) for v, note in wrong if 0 < v < 1],
                            sub="sampling_distributions", tags=tags + ["estimated_probability"],

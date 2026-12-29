@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "t_tests",
-    "prompt": "A two-sided t test has t = 3.1 with 40 degrees of freedom. For this df, values beyond about ±2.1 give P < 0.05. What is the conclusion at α = 0.05?",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 36 batteries of brand B have a mean lifetime of 40 hours (s₁ = 3), and 64 batteries of brand A have a mean of 41.5 hours (s₂ = 4). What is the standard error of the difference in sample means?",
     "choices": [
       {
         "id": "A",
-        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
-        "rationale": "Correct."
+        "text": "0.5",
+        "rationale": "Take the square root."
       },
       {
         "id": "B",
-        "text": "The test is invalid because t is positive",
-        "rationale": "The sign only shows direction."
+        "text": "0.707",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
-        "rationale": "Compare |t| with the critical value."
+        "text": "5",
+        "rationale": "Divide each variance by its sample size."
       },
       {
         "id": "D",
-        "text": "Accept H₀ as proved",
-        "rationale": "A test cannot prove H₀."
+        "text": "1",
+        "rationale": "Add the variances of the two means, then take one square root."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "|t| = 3.1 is beyond ±2.1.",
+    "correct_choice": "B",
+    "explanation": "√(3²/36 + 4²/64) = 0.707.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "conclusion",
-      "family:tt_conclude"
+      "standard_error",
+      "family:tt_two"
     ],
-    "answer_verification": "Reject H₀: the sample mean is significantly different from the hypothesized value"
+    "answer_verification": "0.707"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0002",
@@ -55,39 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 130, SD 5; group 2 has n = 16, mean 124, SD 5. What is the standard error of the difference in sample means?",
+    "subskill": "t_tests",
+    "prompt": "A two-sided test about a mean gives t = 1.2 with 30 degrees of freedom. For 30 degrees of freedom, 5% of the t distribution lies beyond ±2.042. What is the conclusion at α = 0.05?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "Accept H₀: the test shows that the population mean equals the hypothesized value",
+        "rationale": "A test cannot prove H₀."
       },
       {
         "id": "B",
-        "text": "3.125",
-        "rationale": "Take the square root."
+        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
+        "rationale": "Compare |t| with the critical value."
       },
       {
         "id": "C",
-        "text": "1.768",
-        "rationale": "Correct."
+        "text": "Reject H₀: the probability that H₀ is true is less than 0.05",
+        "rationale": "A test does not give the probability that H₀ is true."
       },
       {
         "id": "D",
-        "text": "7.071",
-        "rationale": "Divide each variance by its sample size."
+        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "√(5²/16 + 5²/16) = 1.768.",
+    "correct_choice": "D",
+    "explanation": "1.2 is not beyond the critical value 2.042, so the P-value is greater than 0.05.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "standard_error",
-      "family:tt_two"
+      "conclusion",
+      "family:tt_conclude"
     ],
-    "answer_verification": "1.768"
+    "answer_verification": "Fail to reject H₀: the difference could plausibly be due to chance"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0003",
@@ -101,266 +101,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 50, a random sample of 36 has mean 51 and standard deviation 2.4. What is the t statistic?",
+    "prompt": "To test H₀: μ = 50, a random sample of 16 has mean 46.25 and standard deviation 6. What is the t statistic?",
     "choices": [
       {
         "id": "A",
-        "text": "−2.5",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
+        "text": "−7.5",
+        "rationale": "That is three times the answer: check each step."
       },
       {
         "id": "B",
-        "text": "0.42",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "−5",
+        "rationale": "That is twice the answer: check each step."
       },
       {
         "id": "C",
-        "text": "1",
+        "text": "−3.75",
         "rationale": "Divide by the standard error."
       },
       {
         "id": "D",
-        "text": "2.5",
+        "text": "−2.5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "t = (51 − 50)/(2.4/√36) = 2.5.",
+    "explanation": "t = (46.25 − 50)/(6/√16) = −2.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_stat"
     ],
-    "answer_verification": "2.5"
+    "answer_verification": "−2.5"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 12.5, SD 5; group 2 has n = 16, mean 11, SD 5. What is the standard error of the difference in sample means?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.768",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "7.071",
-        "rationale": "Divide each variance by its sample size."
-      },
-      {
-        "id": "C",
-        "text": "2.5",
-        "rationale": "Add the variances of the two means, then take one square root."
-      },
-      {
-        "id": "D",
-        "text": "3.125",
-        "rationale": "Take the square root."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "√(5²/16 + 5²/16) = 1.768.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "standard_error",
-      "family:tt_two"
-    ],
-    "answer_verification": "1.768"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-medium-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 52, SD 6; group 2 has n = 16, mean 48, SD 8. What is the standard error of the difference in sample means?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Divide each variance by its sample size."
-      },
-      {
-        "id": "B",
-        "text": "3.5",
-        "rationale": "Add the variances of the two means, then take one square root."
-      },
-      {
-        "id": "C",
-        "text": "2.5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "6.25",
-        "rationale": "Take the square root."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "√(6²/16 + 8²/16) = 2.5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "standard_error",
-      "family:tt_two"
-    ],
-    "answer_verification": "2.5"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-medium-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 130, SD 10; group 2 has n = 16, mean 124, SD 12. What is the standard error of the difference in sample means?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.953",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "2.929",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "2.905",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "3.905",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "√(10²/16 + 12²/16) = 3.905.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "standard_error",
-      "family:tt_two"
-    ],
-    "answer_verification": "3.905"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-medium-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 50, a random sample of 9 has mean 46 and standard deviation 6. What is the t statistic?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−0.67",
-        "rationale": "Divide by the standard error, s/√n."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
-      },
-      {
-        "id": "C",
-        "text": "−2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Divide by the standard error."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "t = (46 − 50)/(6/√9) = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:tt_stat"
-    ],
-    "answer_verification": "−2"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-medium-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 100, mean 130, SD 10; group 2 has n = 100, mean 124, SD 12. What is the standard error of the difference in sample means?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.44",
-        "rationale": "Take the square root."
-      },
-      {
-        "id": "B",
-        "text": "15.62",
-        "rationale": "Divide each variance by its sample size."
-      },
-      {
-        "id": "C",
-        "text": "1.562",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "2.2",
-        "rationale": "Add the variances of the two means, then take one square root."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "√(10²/100 + 12²/100) = 1.562.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "standard_error",
-      "family:tt_two"
-    ],
-    "answer_verification": "1.562"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-medium-b0009",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -380,21 +155,21 @@
       },
       {
         "id": "B",
-        "text": "−3",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
-      },
-      {
-        "id": "C",
         "text": "4.5",
         "rationale": "Divide by the standard error."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "3",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "C",
     "explanation": "t = (104.5 − 100)/(6/√16) = 3.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -403,6 +178,231 @@
       "family:tt_stat"
     ],
     "answer_verification": "3"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-medium-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_tests",
+    "prompt": "To test H₀: μ = 12, a random sample of 16 has mean 12.9 and standard deviation 1.2. What is the t statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.9",
+        "rationale": "Divide by the standard error."
+      },
+      {
+        "id": "B",
+        "text": "−3",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
+      },
+      {
+        "id": "C",
+        "text": "0.75",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "t = (12.9 − 12)/(1.2/√16) = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:tt_stat"
+    ],
+    "answer_verification": "3"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-medium-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_tests",
+    "prompt": "A two-sided test about a mean gives t = 0.8 with 15 degrees of freedom. For 15 degrees of freedom, 5% of the t distribution lies beyond ±2.131. What is the conclusion at α = 0.05?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Reject H₀: the probability that H₀ is true is less than 0.05",
+        "rationale": "A test does not give the probability that H₀ is true."
+      },
+      {
+        "id": "B",
+        "text": "Accept H₀: the test shows that the population mean equals the hypothesized value",
+        "rationale": "A test cannot prove H₀."
+      },
+      {
+        "id": "C",
+        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
+        "rationale": "Compare |t| with the critical value."
+      },
+      {
+        "id": "D",
+        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "0.8 is not beyond the critical value 2.131, so the P-value is greater than 0.05.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "conclusion",
+      "family:tt_conclude"
+    ],
+    "answer_verification": "Fail to reject H₀: the difference could plausibly be due to chance"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-medium-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 64 commuters who take the train have a mean commute time of 26 minutes (s₁ = 10), and 36 commuters who drive have a mean of 28.5 minutes (s₂ = 12). What is the standard error of the difference in sample means?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5.563",
+        "rationale": "Take the square root."
+      },
+      {
+        "id": "B",
+        "text": "15.62",
+        "rationale": "Divide each variance by its sample size."
+      },
+      {
+        "id": "C",
+        "text": "3.25",
+        "rationale": "Add the variances of the two means, then take one square root."
+      },
+      {
+        "id": "D",
+        "text": "2.358",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "√(10²/64 + 12²/36) = 2.358.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "standard_error",
+      "family:tt_two"
+    ],
+    "answer_verification": "2.358"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-medium-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 36 commuters who take the train have a mean commute time of 31 minutes (s₁ = 9), and 64 commuters who drive have a mean of 35 minutes (s₂ = 12). What is the standard error of the difference in sample means?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "Divide each variance by its sample size."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Add the variances of the two means, then take one square root."
+      },
+      {
+        "id": "C",
+        "text": "2.121",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4.5",
+        "rationale": "Take the square root."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "√(9²/36 + 12²/64) = 2.121.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "standard_error",
+      "family:tt_two"
+    ],
+    "answer_verification": "2.121"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-medium-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_tests",
+    "prompt": "To test H₀: μ = 50, a random sample of 9 has mean 56 and standard deviation 9. What is the t statistic?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2",
+        "rationale": "Subtract the hypothesized mean from the sample mean."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "Divide by the standard error."
+      },
+      {
+        "id": "C",
+        "text": "0.67",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "t = (56 − 50)/(9/√9) = 2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:tt_stat"
+    ],
+    "answer_verification": "2"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0010",
@@ -415,39 +415,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 25, mean 75, SD 3; group 2 has n = 25, mean 70, SD 4. What is the standard error of the difference in sample means?",
+    "subskill": "t_tests",
+    "prompt": "A two-sided test about a mean gives t = 2.6 with 35 degrees of freedom. For 35 degrees of freedom, 5% of the t distribution lies beyond ±2.03. What is the conclusion at α = 0.05?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "Accept H₀: the test shows that the population mean equals the hypothesized value",
+        "rationale": "A test cannot prove H₀."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Divide each variance by its sample size."
+        "text": "Reject H₀: the probability that H₀ is true is less than 0.05",
+        "rationale": "A test does not give the probability that H₀ is true."
       },
       {
         "id": "C",
-        "text": "1.4",
-        "rationale": "Add the variances of the two means, then take one square root."
+        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
+        "rationale": "Compare |t| with the critical value."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "√(3²/25 + 4²/25) = 1.",
+    "correct_choice": "C",
+    "explanation": "2.6 is beyond the critical value 2.03, so the P-value is less than 0.05.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "standard_error",
-      "family:tt_two"
+      "conclusion",
+      "family:tt_conclude"
     ],
-    "answer_verification": "1"
+    "answer_verification": "Reject H₀: the sample mean is significantly different from the hypothesized value"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0011",
@@ -461,38 +461,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 50, a random sample of 49 has mean 50.514 and standard deviation 2.4. What is the t statistic?",
+    "prompt": "A two-sided test about a mean gives t = 2.4 with 20 degrees of freedom. For 20 degrees of freedom, 5% of the t distribution lies beyond ±2.086. What is the conclusion at α = 0.05?",
     "choices": [
       {
         "id": "A",
-        "text": "1.5",
+        "text": "Reject H₀: the sample mean is significantly different from the hypothesized value",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−1.5",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
+        "text": "Reject H₀: the probability that H₀ is true is less than 0.05",
+        "rationale": "A test does not give the probability that H₀ is true."
       },
       {
         "id": "C",
-        "text": "0.21",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "Fail to reject H₀: the difference could plausibly be due to chance",
+        "rationale": "Compare |t| with the critical value."
       },
       {
         "id": "D",
-        "text": "0.51",
-        "rationale": "Divide by the standard error."
+        "text": "Accept H₀: the test shows that the population mean equals the hypothesized value",
+        "rationale": "A test cannot prove H₀."
       }
     ],
     "correct_choice": "A",
-    "explanation": "t = (50.514 − 50)/(2.4/√49) = 1.5.",
+    "explanation": "2.4 is beyond the critical value 2.086, so the P-value is less than 0.05.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_stat"
+      "conclusion",
+      "family:tt_conclude"
     ],
-    "answer_verification": "1.5"
+    "answer_verification": "Reject H₀: the sample mean is significantly different from the hypothesized value"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-medium-b0012",
@@ -505,38 +505,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "t_tests",
-    "prompt": "To test H₀: μ = 30, a random sample of 9 has mean 37.5 and standard deviation 9. What is the t statistic?",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 36 batteries of brand A have a mean lifetime of 41.5 hours (s₁ = 3), and 64 batteries of brand B have a mean of 40 hours (s₂ = 4). What is the standard error of the difference in sample means?",
     "choices": [
       {
         "id": "A",
-        "text": "2.5",
+        "text": "0.707",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.83",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "0.5",
+        "rationale": "Take the square root."
       },
       {
         "id": "C",
-        "text": "7.5",
-        "rationale": "Divide by the standard error."
+        "text": "1",
+        "rationale": "Add the variances of the two means, then take one square root."
       },
       {
         "id": "D",
-        "text": "−2.5",
-        "rationale": "Subtract the hypothesized mean from the sample mean."
+        "text": "5",
+        "rationale": "Divide each variance by its sample size."
       }
     ],
     "correct_choice": "A",
-    "explanation": "t = (37.5 − 30)/(9/√9) = 2.5.",
+    "explanation": "√(3²/36 + 4²/64) = 0.707.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_stat"
+      "standard_error",
+      "family:tt_two"
     ],
-    "answer_verification": "2.5"
+    "answer_verification": "0.707"
   }
 ]

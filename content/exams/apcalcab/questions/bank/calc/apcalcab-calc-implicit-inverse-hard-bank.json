@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(5x). What is f′(4)?",
+    "subskill": "implicit",
+    "prompt": "If x²y + y³ = 10, what is dy/dx at the point (−3, 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "5/401",
-        "rationale": "Correct."
+        "text": "3/5",
+        "rationale": "The derivative of y³ is 3y²·(dy/dx): the 3 is missing."
       },
       {
         "id": "B",
-        "text": "5/21",
-        "rationale": "The denominator is 1 + u², with u = 20."
+        "text": "2",
+        "rationale": "x²y is a product. Its derivative also has the term x²·(dy/dx)."
       },
       {
         "id": "C",
-        "text": "5/81",
-        "rationale": "Square the whole inside, (5·4)²."
+        "text": "−1/2",
+        "rationale": "Moving 2xy to the other side changes its sign."
       },
       {
         "id": "D",
-        "text": "1/401",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "1/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 5/(1 + 25x²), so f′(4) = 5/(1 + 400) = 5/401.",
+    "correct_choice": "D",
+    "explanation": "2xy + x²·(dy/dx) + 3y²·(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²). At the point this is 1/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "val=5/401"
+    "answer_verification": "1/2"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0002",
@@ -55,39 +55,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = sin(7x), what is d²y/dx²?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = x³ + 3x + 2 and let g be the inverse of f. What is g′(38)?",
     "choices": [
       {
         "id": "A",
-        "text": "49sin(7x)",
-        "rationale": "Two derivatives of sine or cosine introduce a minus sign."
+        "text": "1/4335",
+        "rationale": "g(38) = 3, so take f′ at 3, not at 38."
       },
       {
         "id": "B",
-        "text": "−49cos(7x)",
-        "rationale": "Two derivatives return the original function."
+        "text": "30",
+        "rationale": "That is f′(3). The slope of the inverse is its reciprocal."
       },
       {
         "id": "C",
-        "text": "−49sin(7x)",
-        "rationale": "Correct."
+        "text": "1/27",
+        "rationale": "The derivative of 3x is 3. Add it."
       },
       {
         "id": "D",
-        "text": "−7sin(7x)",
-        "rationale": "Each derivative multiplies by the constant, giving its square."
+        "text": "1/30",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each derivative brings out a factor of 7, and two derivatives of sin give −sin.",
+    "correct_choice": "D",
+    "explanation": "f(3) = 38, so g(38) = 3. f′(x) = 3x² + 3, so f′(3) = 30 and g′(38) = 1/30.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "trig",
-      "family:ch_higher"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "−49sin(7x)"
+    "answer_verification": "1/30"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0003",
@@ -100,38 +99,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = 2x³ + 5x − 1 and let g be the inverse of f. Given that f(2) = 25, what is g′(25)?",
+    "subskill": "higher_order",
+    "prompt": "If y = cos(3x), what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "1/25",
-        "rationale": "Use the derivative, not the function value."
+        "text": "9 cos(3x)",
+        "rationale": "Two derivatives of cos u give −cos u."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "−9 sin(3x)",
+        "rationale": "One derivative changes cos to sin. The second changes it back."
       },
       {
         "id": "C",
-        "text": "1/3755",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "−9 cos(3x)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/29",
-        "rationale": "Correct."
+        "text": "−3 cos(3x)",
+        "rationale": "Each derivative brings out a factor of 3, so 3·3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 6x² + 5, so f′(2) = 29 and g′(25) = 1/29.",
+    "correct_choice": "C",
+    "explanation": "Each derivative brings out a factor of 3, and two derivatives of cos u give −cos u.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "second-derivative",
+      "trig",
+      "family:ch_higher"
     ],
-    "answer_verification": "val=1/29"
+    "answer_verification": "−9 cos(3x)"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0004",
@@ -144,38 +144,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = 3x³ + 4x − 3 and let g be the inverse of f. Given that f(3) = 90, what is g′(90)?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "Let f(x) = arctan(2x). What is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/90",
-        "rationale": "Use the derivative, not the function value."
+        "text": "2/5",
+        "rationale": "The denominator is 1 + u², and u is 4."
       },
       {
         "id": "B",
-        "text": "1/85",
-        "rationale": "Correct."
+        "text": "2/9",
+        "rationale": "Square the whole inside: (2·2)² = 16."
       },
       {
         "id": "C",
-        "text": "85",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "2/17",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/72904",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "1/8",
+        "rationale": "The 1 in the denominator, 1 + u², is missing."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 9x² + 4, so f′(3) = 85 and g′(90) = 1/85.",
+    "correct_choice": "C",
+    "explanation": "f′(x) = 2/(1 + 4x²), so f′(2) = 2/17.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=1/85"
+    "answer_verification": "2/17"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0005",
@@ -188,39 +189,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = cos(2x), what is d²y/dx²?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "Let f(x) = arctan(x/6). What is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "−4cos(2x)",
-        "rationale": "Correct."
+        "text": "36/37",
+        "rationale": "Multiply by the derivative of the inside, 1/6."
       },
       {
         "id": "B",
-        "text": "4cos(2x)",
-        "rationale": "Two derivatives of sine or cosine introduce a minus sign."
+        "text": "6/37",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−2cos(2x)",
-        "rationale": "Each derivative multiplies by the constant, giving its square."
+        "text": "216/37",
+        "rationale": "The derivative of x/6 is 1/6, not 6."
       },
       {
         "id": "D",
-        "text": "−4sin(2x)",
-        "rationale": "Two derivatives return the original function."
+        "text": "1/2",
+        "rationale": "That is the derivative of arctan x."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Each derivative brings out a factor of 2, and two derivatives of cos give −cos.",
+    "correct_choice": "B",
+    "explanation": "f′(x) = (1/6)/(1 + x²/36) = 6/(36 + x²), so f′(1) = 6/37.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "trig",
-      "family:ch_higher"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "−4cos(2x)"
+    "answer_verification": "6/37"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0006",
@@ -234,38 +235,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(3x). What is f′(3)?",
+    "prompt": "Let f(x) = arctan(x²). What is f′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "3/82",
-        "rationale": "Correct."
+        "text": "1/10",
+        "rationale": "That is the derivative of arctan x."
       },
       {
         "id": "B",
-        "text": "1/82",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "3/5",
+        "rationale": "The denominator is 1 + u², and u is x². So it is 1 + 3⁴."
       },
       {
         "id": "C",
-        "text": "3/28",
-        "rationale": "Square the whole inside, (3·3)²."
+        "text": "2/27",
+        "rationale": "The 1 in the denominator, 1 + u², is missing."
       },
       {
         "id": "D",
-        "text": "3/10",
-        "rationale": "The denominator is 1 + u², with u = 9."
+        "text": "3/41",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3/(1 + 9x²), so f′(3) = 3/(1 + 81) = 3/82.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2x/(1 + x⁴), so f′(3) = 6/82 = 3/41.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "inverse-trig",
       "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=3/82"
+    "answer_verification": "3/41"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0007",
@@ -278,39 +279,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(6x). What is f′(2)?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = x³ + x + 2 and let g be the inverse of f. What is g′(12)?",
     "choices": [
       {
         "id": "A",
-        "text": "6/13",
-        "rationale": "The denominator is 1 + u², with u = 12."
+        "text": "1/12",
+        "rationale": "Use f′(2), not f(2)."
       },
       {
         "id": "B",
-        "text": "1/145",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "1/13",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6/25",
-        "rationale": "Square the whole inside, (6·2)²."
+        "text": "13",
+        "rationale": "That is f′(2). The slope of the inverse is its reciprocal."
       },
       {
         "id": "D",
-        "text": "6/145",
-        "rationale": "Correct."
+        "text": "1/433",
+        "rationale": "g(12) = 2, so take f′ at 2, not at 12."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 6/(1 + 36x²), so f′(2) = 6/(1 + 144) = 6/145.",
+    "correct_choice": "B",
+    "explanation": "f(2) = 12, so g(12) = 2. f′(x) = 3x² + 1, so f′(2) = 13 and g′(12) = 1/13.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "val=6/145"
+    "answer_verification": "1/13"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0008",
@@ -323,39 +323,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "implicit",
-    "prompt": "If x²y + y³ = 40, what is dy/dx at the point (4, 2)?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = 3x³ + 2x + 1 and let g be the inverse of f. What is g′(29)?",
     "choices": [
       {
         "id": "A",
-        "text": "−4/3",
-        "rationale": "The product rule on x²y also gives x²(dy/dx)."
+        "text": "1/36",
+        "rationale": "The derivative of 2x is 2. Add it."
       },
       {
         "id": "B",
-        "text": "−4/7",
-        "rationale": "Correct."
+        "text": "1/29",
+        "rationale": "Use f′(2), not f(2)."
       },
       {
         "id": "C",
-        "text": "−2/7",
-        "rationale": "The derivative of x²y with respect to x includes 2xy."
+        "text": "1/38",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4/7",
-        "rationale": "Keep the minus sign when the 2xy term moves across."
+        "text": "38",
+        "rationale": "That is f′(2). The slope of the inverse is its reciprocal."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "2xy + x²(dy/dx) + 3y²(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²) = −4/7.",
+    "correct_choice": "C",
+    "explanation": "f(2) = 29, so g(29) = 2. f′(x) = 9x² + 2, so f′(2) = 38 and g′(29) = 1/38.",
     "estimated_time_seconds": 80,
     "tags": [
-      "implicit",
-      "product-rule",
-      "family:ch_implicit"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "val=-4/7"
+    "answer_verification": "1/38"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0009",
@@ -369,38 +368,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(7x). What is f′(3)?",
+    "prompt": "Let f(x) = arctan(2x). What is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/442",
-        "rationale": "Multiply by the derivative of the inside."
-      },
-      {
-        "id": "B",
-        "text": "7/442",
+        "text": "2/17",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2/5",
+        "rationale": "The denominator is 1 + u², and u is 4."
+      },
+      {
         "id": "C",
-        "text": "7/64",
-        "rationale": "Square the whole inside, (7·3)²."
+        "text": "2/9",
+        "rationale": "Square the whole inside: (2·2)² = 16."
       },
       {
         "id": "D",
-        "text": "7/22",
-        "rationale": "The denominator is 1 + u², with u = 21."
+        "text": "1/17",
+        "rationale": "Multiply by the derivative of the inside, 2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 7/(1 + 49x²), so f′(3) = 7/(1 + 441) = 7/442.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 2/(1 + 4x²), so f′(2) = 2/17.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "inverse-trig",
       "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=7/442"
+    "answer_verification": "2/17"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0010",
@@ -413,38 +412,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = 2x³ + 3x − 1 and let g be the inverse of f. Given that f(2) = 21, what is g′(21)?",
+    "subskill": "higher_order",
+    "prompt": "If y = sin(4x), what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "−sin(4x)",
+        "rationale": "The chain rule brings out a factor of 4 each time."
       },
       {
         "id": "B",
-        "text": "1/27",
+        "text": "−16 sin(4x)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/21",
-        "rationale": "Use the derivative, not the function value."
+        "text": "16 sin(4x)",
+        "rationale": "Two derivatives of sin u give −sin u."
       },
       {
         "id": "D",
-        "text": "1/2649",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
+        "text": "−4 sin(4x)",
+        "rationale": "Each derivative brings out a factor of 4, so 4·4."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f′(x) = 6x² + 3, so f′(2) = 27 and g′(21) = 1/27.",
+    "explanation": "Each derivative brings out a factor of 4, and two derivatives of sin u give −sin u.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "second-derivative",
+      "trig",
+      "family:ch_higher"
     ],
-    "answer_verification": "val=1/27"
+    "answer_verification": "−16 sin(4x)"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0011",
@@ -457,39 +457,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = cos(9x), what is d²y/dx²?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = 3x³ + 4x − 1 and let g be the inverse of f. What is g′(31)?",
     "choices": [
       {
         "id": "A",
-        "text": "81cos(9x)",
-        "rationale": "Two derivatives of sine or cosine introduce a minus sign."
-      },
-      {
-        "id": "B",
-        "text": "−81cos(9x)",
+        "text": "1/40",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1/31",
+        "rationale": "Use f′(2), not f(2)."
+      },
+      {
         "id": "C",
-        "text": "−9cos(9x)",
-        "rationale": "Each derivative multiplies by the constant, giving its square."
+        "text": "1/36",
+        "rationale": "The derivative of 4x is 4. Add it."
       },
       {
         "id": "D",
-        "text": "−81sin(9x)",
-        "rationale": "Two derivatives return the original function."
+        "text": "40",
+        "rationale": "That is f′(2). The slope of the inverse is its reciprocal."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each derivative brings out a factor of 9, and two derivatives of cos give −cos.",
+    "correct_choice": "A",
+    "explanation": "f(2) = 31, so g(31) = 2. f′(x) = 9x² + 4, so f′(2) = 40 and g′(31) = 1/40.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "trig",
-      "family:ch_higher"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "−81cos(9x)"
+    "answer_verification": "1/40"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0012",
@@ -502,39 +501,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = cos(8x), what is d²y/dx²?",
+    "subskill": "implicit",
+    "prompt": "If x²y + y³ = 2, what is dy/dx at the point (1, 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "−8cos(8x)",
-        "rationale": "Each derivative multiplies by the constant, giving its square."
+        "text": "−2",
+        "rationale": "The fraction is upside down."
       },
       {
         "id": "B",
-        "text": "−64cos(8x)",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "Moving 2xy to the other side changes its sign."
       },
       {
         "id": "C",
-        "text": "64cos(8x)",
-        "rationale": "Two derivatives of sine or cosine introduce a minus sign."
+        "text": "−2/3",
+        "rationale": "x²y is a product. Its derivative also has the term x²·(dy/dx)."
       },
       {
         "id": "D",
-        "text": "−64sin(8x)",
-        "rationale": "Two derivatives return the original function."
+        "text": "−1/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each derivative brings out a factor of 8, and two derivatives of cos give −cos.",
+    "correct_choice": "D",
+    "explanation": "2xy + x²·(dy/dx) + 3y²·(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²). At the point this is −1/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "second-derivative",
-      "trig",
-      "family:ch_higher"
+      "implicit",
+      "product-rule",
+      "family:ch_implicit"
     ],
-    "answer_verification": "−64cos(8x)"
+    "answer_verification": "-1/2"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0013",
@@ -547,38 +546,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_functions",
-    "prompt": "Let f(x) = 2x³ + 4x + 3 and let g be the inverse of f. Given that f(3) = 69, what is g′(69)?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "Let f(x) = arctan(x/5). What is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/69",
-        "rationale": "Use the derivative, not the function value."
+        "text": "1/10",
+        "rationale": "Square the whole inside: (1/5)²."
       },
       {
         "id": "B",
-        "text": "1/28570",
-        "rationale": "Evaluate f′ at g(b) = a, not at b."
-      },
-      {
-        "id": "C",
-        "text": "1/58",
+        "text": "5/26",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "25/26",
+        "rationale": "Multiply by the derivative of the inside, 1/5."
+      },
+      {
         "id": "D",
-        "text": "58",
-        "rationale": "The inverse's slope is the reciprocal of f′."
+        "text": "125/26",
+        "rationale": "The derivative of x/5 is 1/5, not 5."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 6x² + 4, so f′(3) = 58 and g′(69) = 1/58.",
+    "correct_choice": "B",
+    "explanation": "f′(x) = (1/5)/(1 + x²/25) = 5/(25 + x²), so f′(1) = 5/26.",
     "estimated_time_seconds": 80,
     "tags": [
-      "inverse",
-      "family:ch_inverse"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=1/58"
+    "answer_verification": "5/26"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0014",
@@ -591,39 +591,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(5x). What is f′(3)?",
+    "subskill": "higher_order",
+    "prompt": "If y = 4x² ln x, what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "5/16",
-        "rationale": "The denominator is 1 + u², with u = 15."
+        "text": "8 ln x + 8",
+        "rationale": "The first derivative is 8x ln x + 4x, and its last term has the derivative 4."
       },
       {
         "id": "B",
-        "text": "5/226",
-        "rationale": "Correct."
+        "text": "8 ln x + 4",
+        "rationale": "8x ln x is a product. Its derivative is 8 ln x + 8."
       },
       {
         "id": "C",
-        "text": "5/46",
-        "rationale": "Square the whole inside, (5·3)²."
+        "text": "8x ln x + 4x",
+        "rationale": "That is the first derivative."
       },
       {
         "id": "D",
-        "text": "1/226",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "8 ln x + 12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 5/(1 + 25x²), so f′(3) = 5/(1 + 225) = 5/226.",
+    "correct_choice": "D",
+    "explanation": "dy/dx = 8x ln x + 4x. Differentiating again gives 8 ln x + 8 + 4 = 8 ln x + 12.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "second-derivative",
+      "product-rule",
+      "family:ch_higher"
     ],
-    "answer_verification": "val=5/226"
+    "answer_verification": "8 ln x + 12"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0015",
@@ -636,87 +636,41 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(5x). What is f′(1)?",
+    "subskill": "inverse_functions",
+    "prompt": "Let f(x) = x³ + 2x + 1 and let g be the inverse of f. What is g′(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "5/26",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "That is f′(1). The slope of the inverse is its reciprocal."
       },
       {
         "id": "B",
-        "text": "1/26",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "1/4",
+        "rationale": "Use f′(1), not f(1)."
       },
       {
         "id": "C",
-        "text": "−125/26",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "1/3",
+        "rationale": "The derivative of 2x is 2. Add it."
       },
       {
         "id": "D",
-        "text": "5/6",
-        "rationale": "Square the whole inside, (5·1)²."
+        "text": "1/5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 5/(1 + 25x²), so f′(1) = 5/(1 + 25) = 5/26.",
+    "correct_choice": "D",
+    "explanation": "f(1) = 4, so g(4) = 1. f′(x) = 3x² + 2, so f′(1) = 5 and g′(4) = 1/5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "inverse-trig",
-      "family:ch_inverse_trig"
+      "inverse",
+      "family:ch_inverse"
     ],
-    "answer_verification": "val=5/26"
+    "answer_verification": "1/5"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "implicit_inverse",
-    "lesson_id": "apcalcab-calc-implicit-inverse-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "higher_order",
-    "prompt": "If y = cos(7x), what is d²y/dx²?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "49cos(7x)",
-        "rationale": "Two derivatives of sine or cosine introduce a minus sign."
-      },
-      {
-        "id": "B",
-        "text": "−49sin(7x)",
-        "rationale": "Two derivatives return the original function."
-      },
-      {
-        "id": "C",
-        "text": "−49cos(7x)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "−7cos(7x)",
-        "rationale": "Each derivative multiplies by the constant, giving its square."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each derivative brings out a factor of 7, and two derivatives of cos give −cos.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "second-derivative",
-      "trig",
-      "family:ch_higher"
-    ],
-    "answer_verification": "−49cos(7x)"
-  },
-  {
-    "question_id": "apcalcab-calc-implicit-inverse-hard-b0017",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -737,28 +691,73 @@
       {
         "id": "B",
         "text": "1/3",
-        "rationale": "The product rule on x²y also gives x²(dy/dx)."
+        "rationale": "x²y is a product. Its derivative also has the term x²·(dy/dx)."
       },
       {
         "id": "C",
-        "text": "−4/13",
-        "rationale": "Keep the minus sign when the 2xy term moves across."
+        "text": "4/5",
+        "rationale": "The derivative of y³ is 3y²·(dy/dx): the 3 is missing."
       },
       {
         "id": "D",
-        "text": "1/13",
-        "rationale": "The derivative of x²y with respect to x includes 2xy."
+        "text": "13/4",
+        "rationale": "The fraction is upside down."
       }
     ],
     "correct_choice": "A",
-    "explanation": "2xy + x²(dy/dx) + 3y²(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²) = 4/13.",
+    "explanation": "2xy + x²·(dy/dx) + 3y²·(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²). At the point this is 4/13.",
     "estimated_time_seconds": 80,
     "tags": [
       "implicit",
       "product-rule",
       "family:ch_implicit"
     ],
-    "answer_verification": "val=4/13"
+    "answer_verification": "4/13"
+  },
+  {
+    "question_id": "apcalcab-calc-implicit-inverse-hard-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "implicit_inverse",
+    "lesson_id": "apcalcab-calc-implicit-inverse-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "Let f(x) = arctan(x²). What is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/257",
+        "rationale": "Multiply by the derivative of the inside, 2x."
+      },
+      {
+        "id": "B",
+        "text": "2/257",
+        "rationale": "The derivative of x² is 2x, not 2."
+      },
+      {
+        "id": "C",
+        "text": "8/257",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4/257",
+        "rationale": "The derivative of x² is 2x."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f′(x) = 2x/(1 + x⁴), so f′(4) = 8/257.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
+    ],
+    "answer_verification": "8/257"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0018",
@@ -771,39 +770,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "implicit",
-    "prompt": "If x²y + y³ = 5, what is dy/dx at the point (2, 1)?",
+    "subskill": "inverse_trig_derivatives",
+    "prompt": "Let f(x) = arctan(x/4). What is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "4/7",
-        "rationale": "Keep the minus sign when the 2xy term moves across."
+        "text": "1/20",
+        "rationale": "Square the whole inside: (2/4)²."
       },
       {
         "id": "B",
-        "text": "−39/7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "4/5",
+        "rationale": "Multiply by the derivative of the inside, 1/4."
       },
       {
         "id": "C",
-        "text": "−4/7",
-        "rationale": "Correct."
+        "text": "16/5",
+        "rationale": "The derivative of x/4 is 1/4, not 4."
       },
       {
         "id": "D",
-        "text": "−4/3",
-        "rationale": "The product rule on x²y also gives x²(dy/dx)."
+        "text": "1/5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "2xy + x²(dy/dx) + 3y²(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²) = −4/7.",
+    "correct_choice": "D",
+    "explanation": "f′(x) = (1/4)/(1 + x²/16) = 4/(16 + x²), so f′(2) = 4/20 = 1/5.",
     "estimated_time_seconds": 80,
     "tags": [
-      "implicit",
-      "product-rule",
-      "family:ch_implicit"
+      "derivative",
+      "inverse-trig",
+      "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=-4/7"
+    "answer_verification": "1/5"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0019",
@@ -817,38 +816,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "inverse_trig_derivatives",
-    "prompt": "Let f(x) = arctan(4x). What is f′(4)?",
+    "prompt": "Let f(x) = arctan(x/5). What is f′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "4/257",
+        "text": "5/34",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4/17",
-        "rationale": "The denominator is 1 + u², with u = 16."
+        "text": "1/50",
+        "rationale": "Square the whole inside: (3/5)²."
       },
       {
         "id": "C",
-        "text": "4/65",
-        "rationale": "Square the whole inside, (4·4)²."
+        "text": "1/10",
+        "rationale": "That is the derivative of arctan x."
       },
       {
         "id": "D",
-        "text": "1/257",
-        "rationale": "Multiply by the derivative of the inside."
+        "text": "25/34",
+        "rationale": "Multiply by the derivative of the inside, 1/5."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f′(x) = 4/(1 + 16x²), so f′(4) = 4/(1 + 256) = 4/257.",
+    "explanation": "f′(x) = (1/5)/(1 + x²/25) = 5/(25 + x²), so f′(3) = 5/34.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "inverse-trig",
       "family:ch_inverse_trig"
     ],
-    "answer_verification": "val=4/257"
+    "answer_verification": "5/34"
   },
   {
     "question_id": "apcalcab-calc-implicit-inverse-hard-b0020",
@@ -861,38 +860,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "implicit",
-    "prompt": "If x²y + y³ = 39, what is dy/dx at the point (−2, 3)?",
+    "subskill": "higher_order",
+    "prompt": "If y = cos(5x), what is d²y/dx²?",
     "choices": [
       {
         "id": "A",
-        "text": "4/9",
-        "rationale": "The product rule on x²y also gives x²(dy/dx)."
+        "text": "−25 cos(5x)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4/31",
-        "rationale": "The derivative of x²y with respect to x includes 2xy."
+        "text": "−cos(5x)",
+        "rationale": "The chain rule brings out a factor of 5 each time."
       },
       {
         "id": "C",
-        "text": "−12/31",
-        "rationale": "Keep the minus sign when the 2xy term moves across."
+        "text": "25 cos(5x)",
+        "rationale": "Two derivatives of cos u give −cos u."
       },
       {
         "id": "D",
-        "text": "12/31",
-        "rationale": "Correct."
+        "text": "−25 sin(5x)",
+        "rationale": "One derivative changes cos to sin. The second changes it back."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "2xy + x²(dy/dx) + 3y²(dy/dx) = 0, so dy/dx = −2xy/(x² + 3y²) = 12/31.",
+    "correct_choice": "A",
+    "explanation": "Each derivative brings out a factor of 5, and two derivatives of cos u give −cos u.",
     "estimated_time_seconds": 80,
     "tags": [
-      "implicit",
-      "product-rule",
-      "family:ch_implicit"
+      "second-derivative",
+      "trig",
+      "family:ch_higher"
     ],
-    "answer_verification": "val=12/31"
+    "answer_verification": "−25 cos(5x)"
   }
 ]

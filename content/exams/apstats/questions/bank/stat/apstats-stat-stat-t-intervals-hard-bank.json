@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A random sample of 100 items has mean 72 and standard deviation 3. Which is the 95% confidence interval for the population mean? (t* = 1.984)",
+    "subskill": "t_procedures",
+    "prompt": "For the same confidence level, how does the critical value t* with 9 degrees of freedom compare with z*?",
     "choices": [
       {
         "id": "A",
-        "text": "71.4 to 72.6",
-        "rationale": "Correct."
+        "text": "t* is smaller than z*, so the interval is narrower",
+        "rationale": "The t distribution has heavier tails, so the middle 95% reaches farther out."
       },
       {
         "id": "B",
-        "text": "70.81 to 73.19",
-        "rationale": "Add and subtract one margin of error."
+        "text": "t* is larger than z*, so the interval is narrower",
+        "rationale": "A larger critical value makes the margin of error larger."
       },
       {
         "id": "C",
-        "text": "66.05 to 77.95",
-        "rationale": "Use the standard error s/√n, not s."
+        "text": "They are equal, because both distributions are centered at 0",
+        "rationale": "The centers agree, but the spreads do not."
       },
       {
         "id": "D",
-        "text": "71.7 to 72.3",
-        "rationale": "Multiply the standard error by t*."
+        "text": "t* is larger than z*, so the interval is wider",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Margin of error: t*·SE = (1.984)(0.3) = 0.595. The interval is 72 ± 0.6.",
+    "correct_choice": "D",
+    "explanation": "Heavier tails push the critical value outward, which widens the interval.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "interval",
-      "family:tm_interval"
+      "t_distribution",
+      "family:tm_conditions"
     ],
-    "answer_verification": "71.4 to 72.6"
+    "answer_verification": "t* is larger than z*, so the interval is wider"
   },
   {
     "question_id": "apstats-stat-stat-t-intervals-hard-b0002",
@@ -56,401 +56,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_intervals",
-    "prompt": "A random sample of 100 items has mean 15.5 and standard deviation 3. Which is the 95% confidence interval for the population mean? (t* = 1.984)",
+    "prompt": "The lengths of 100 songs chosen at random from a large library have a mean of 215 seconds and a standard deviation of 24 seconds. Which is the 95% confidence interval for the population mean? (t* = 1.984)",
     "choices": [
       {
         "id": "A",
-        "text": "9.55 to 21.45",
-        "rationale": "Use the standard error s/√n, not s."
-      },
-      {
-        "id": "B",
-        "text": "14.9 to 16.1",
+        "text": "210.24 to 219.76",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "205.48 to 224.52",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
         "id": "C",
-        "text": "15.2 to 15.8",
-        "rationale": "Multiply the standard error by t*."
+        "text": "167.38 to 262.62",
+        "rationale": "Use the standard error s/√n, not s."
       },
       {
         "id": "D",
-        "text": "14.31 to 16.69",
-        "rationale": "Add and subtract one margin of error."
+        "text": "212.6 to 217.4",
+        "rationale": "Multiply the standard error by t*."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Margin of error: t*·SE = (1.984)(0.3) = 0.595. The interval is 15.5 ± 0.6.",
+    "correct_choice": "A",
+    "explanation": "Margin of error: t*·s/√n = 1.984 × 24/√100 = 4.762. The interval is 215 ± 4.76.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "interval",
       "family:tm_interval"
     ],
-    "answer_verification": "14.9 to 16.1"
+    "answer_verification": "210.24 to 219.76"
   },
   {
     "question_id": "apstats-stat-stat-t-intervals-hard-b0003",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A 95% confidence interval for a mean is 13.9 to 17.1. What does it imply about a two-sided test of H₀: μ = 13.5 at α = 0.05?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "H₀ would be rejected, because the interval does not contain 0",
-        "rationale": "The hypothesized value is not 0."
-      },
-      {
-        "id": "B",
-        "text": "Nothing, because intervals and tests are unrelated",
-        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
-      },
-      {
-        "id": "C",
-        "text": "H₀ would be rejected, because 13.5 is not in the interval",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "H₀ would not be rejected, because 13.5 is in the interval",
-        "rationale": "Check whether the hypothesized value lies between the limits."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval_test_link",
-      "family:tm_width"
-    ],
-    "answer_verification": "H₀ would be rejected, because 13.5 is not in the interval"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A random sample of 9 items has mean 50 and standard deviation 12. Which is the 95% confidence interval for the population mean? (t* = 2.306)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22.33 to 77.67",
-        "rationale": "Use the standard error s/√n, not s."
-      },
-      {
-        "id": "B",
-        "text": "31.55 to 68.45",
-        "rationale": "Add and subtract one margin of error."
-      },
-      {
-        "id": "C",
-        "text": "40.78 to 59.22",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "46 to 54",
-        "rationale": "Multiply the standard error by t*."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Margin of error: t*·SE = (2.306)(4) = 9.224. The interval is 50 ± 9.22.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval",
-      "family:tm_interval"
-    ],
-    "answer_verification": "40.78 to 59.22"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A 95% confidence interval for a mean is 14.75 to 16.25. What does it imply about a two-sided test of H₀: μ = 15 at α = 0.05?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Nothing, because intervals and tests are unrelated",
-        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
-      },
-      {
-        "id": "B",
-        "text": "H₀ would be rejected, because the interval does not contain 0",
-        "rationale": "The hypothesized value is not 0."
-      },
-      {
-        "id": "C",
-        "text": "H₀ would not be rejected, because 15 is in the interval",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "H₀ would be rejected, because 15 is not in the interval",
-        "rationale": "Check whether the hypothesized value lies between the limits."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval_test_link",
-      "family:tm_width"
-    ],
-    "answer_verification": "H₀ would not be rejected, because 15 is in the interval"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A 95% confidence interval for a mean is 65.08 to 78.92. What does it imply about a two-sided test of H₀: μ = 71.5 at α = 0.05?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "H₀ would be rejected, because the interval does not contain 0",
-        "rationale": "The hypothesized value is not 0."
-      },
-      {
-        "id": "B",
-        "text": "H₀ would be rejected, because 71.5 is not in the interval",
-        "rationale": "Check whether the hypothesized value lies between the limits."
-      },
-      {
-        "id": "C",
-        "text": "H₀ would not be rejected, because 71.5 is in the interval",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Nothing, because intervals and tests are unrelated",
-        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval_test_link",
-      "family:tm_width"
-    ],
-    "answer_verification": "H₀ would not be rejected, because 71.5 is in the interval"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A random sample of 16 items has mean 120 and standard deviation 9. Which is the 95% confidence interval for the population mean? (t* = 2.131)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "110.41 to 129.59",
-        "rationale": "Add and subtract one margin of error."
-      },
-      {
-        "id": "B",
-        "text": "100.82 to 139.18",
-        "rationale": "Use the standard error s/√n, not s."
-      },
-      {
-        "id": "C",
-        "text": "115.21 to 124.79",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "117.75 to 122.25",
-        "rationale": "Multiply the standard error by t*."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Margin of error: t*·SE = (2.131)(2.25) = 4.795. The interval is 120 ± 4.79.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval",
-      "family:tm_interval"
-    ],
-    "answer_verification": "115.21 to 124.79"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A 95% confidence interval for a mean is 14.69 to 16.31. What does it imply about a two-sided test of H₀: μ = 16 at α = 0.05?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "H₀ would be rejected, because 16 is not in the interval",
-        "rationale": "Check whether the hypothesized value lies between the limits."
-      },
-      {
-        "id": "B",
-        "text": "Nothing, because intervals and tests are unrelated",
-        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
-      },
-      {
-        "id": "C",
-        "text": "H₀ would be rejected, because the interval does not contain 0",
-        "rationale": "The hypothesized value is not 0."
-      },
-      {
-        "id": "D",
-        "text": "H₀ would not be rejected, because 16 is in the interval",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval_test_link",
-      "family:tm_width"
-    ],
-    "answer_verification": "H₀ would not be rejected, because 16 is in the interval"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A 95% confidence interval for a mean is 48.76 to 51.24. What does it imply about a two-sided test of H₀: μ = 49.5 at α = 0.05?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "H₀ would be rejected, because the interval does not contain 0",
-        "rationale": "The hypothesized value is not 0."
-      },
-      {
-        "id": "B",
-        "text": "H₀ would be rejected, because 49.5 is not in the interval",
-        "rationale": "Check whether the hypothesized value lies between the limits."
-      },
-      {
-        "id": "C",
-        "text": "H₀ would not be rejected, because 49.5 is in the interval",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Nothing, because intervals and tests are unrelated",
-        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval_test_link",
-      "family:tm_width"
-    ],
-    "answer_verification": "H₀ would not be rejected, because 49.5 is in the interval"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_intervals",
-    "lesson_id": "apstats-stat-stat-t-intervals-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_intervals",
-    "prompt": "A random sample of 49 items has mean 8.2 and standard deviation 6. Which is the 95% confidence interval for the population mean? (t* = 2.011)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−3.87 to 20.27",
-        "rationale": "Use the standard error s/√n, not s."
-      },
-      {
-        "id": "B",
-        "text": "6.48 to 9.92",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4.75 to 11.65",
-        "rationale": "Add and subtract one margin of error."
-      },
-      {
-        "id": "D",
-        "text": "7.34 to 9.06",
-        "rationale": "Multiply the standard error by t*."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Margin of error: t*·SE = (2.011)(0.857) = 1.724. The interval is 8.2 ± 1.72.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "interval",
-      "family:tm_interval"
-    ],
-    "answer_verification": "6.48 to 9.92"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-intervals-hard-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -465,27 +105,27 @@
     "choices": [
       {
         "id": "A",
+        "text": "Its center moves to the right, away from 0",
+        "rationale": "Every t distribution is centered at 0."
+      },
+      {
+        "id": "B",
+        "text": "Its tails become heavier than before",
+        "rationale": "The tails become lighter: with more data, s is a better estimate of σ."
+      },
+      {
+        "id": "C",
         "text": "It becomes closer to the standard normal distribution",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "Its tails become heavier",
-        "rationale": "Review how t procedures work."
-      },
-      {
-        "id": "C",
-        "text": "Its center moves to the right",
-        "rationale": "Review how t procedures work."
-      },
-      {
         "id": "D",
-        "text": "It becomes more skewed",
-        "rationale": "Review how t procedures work."
+        "text": "It becomes more strongly skewed to the right",
+        "rationale": "Every t distribution is symmetric. Chi-square distributions are skewed to the right."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With more data, s estimates σ better, so the extra tail area shrinks.",
+    "correct_choice": "C",
+    "explanation": "With more data, s estimates σ better, so the extra area in the tails shrinks.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -493,6 +133,366 @@
       "family:tm_conditions"
     ],
     "answer_verification": "It becomes closer to the standard normal distribution"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_procedures",
+    "prompt": "A random sample of 12 measurements comes from a population known to be normally distributed, with σ unknown. Which statement is correct?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "A t procedure is appropriate even though the sample is small",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "No procedure is valid with fewer than 30 observations",
+        "rationale": "A size of 30 matters only when the shape of the population is not known to be normal."
+      },
+      {
+        "id": "C",
+        "text": "A z procedure must be used because the population is normal",
+        "rationale": "σ is unknown, so s is used, and that calls for t."
+      },
+      {
+        "id": "D",
+        "text": "A t procedure is valid only if the central limit theorem applies",
+        "rationale": "The theorem is needed when the population is not normal."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "When the population is normal, t procedures are valid for any sample size.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "t_distribution",
+      "family:tm_conditions"
+    ],
+    "answer_verification": "A t procedure is appropriate even though the sample is small"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "A 95% confidence interval for a mean is 40.48 to 43.52. What does it imply about a two-sided test of H₀: μ = 44 at α = 0.05?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "H₀ would be rejected, because 44 is not in the interval",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "H₀ would be rejected, because the interval does not contain 0",
+        "rationale": "The hypothesized value is not 0."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because intervals and tests are unrelated",
+        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
+      },
+      {
+        "id": "D",
+        "text": "H₀ would not be rejected, because 44 is in the interval",
+        "rationale": "Check whether the hypothesized value lies between the limits."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval_test_link",
+      "family:tm_width"
+    ],
+    "answer_verification": "H₀ would be rejected, because 44 is not in the interval"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "The commute times of 9 randomly chosen workers have a mean of 22.4 minutes and a standard deviation of 9 minutes. Which is the 95% confidence interval for the population mean? (t* = 2.306)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.65 to 43.15",
+        "rationale": "Use the standard error s/√n, not s."
+      },
+      {
+        "id": "B",
+        "text": "19.4 to 25.4",
+        "rationale": "Multiply the standard error by t*."
+      },
+      {
+        "id": "C",
+        "text": "8.56 to 36.24",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
+        "id": "D",
+        "text": "15.48 to 29.32",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Margin of error: t*·s/√n = 2.306 × 9/√9 = 6.918. The interval is 22.4 ± 6.92.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "family:tm_interval"
+    ],
+    "answer_verification": "15.48 to 29.32"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "The lengths of 100 songs chosen at random from a large library have a mean of 198 seconds and a standard deviation of 36 seconds. Which is the 95% confidence interval for the population mean? (t* = 1.984)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "190.86 to 205.14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "126.58 to 269.42",
+        "rationale": "Use the standard error s/√n, not s."
+      },
+      {
+        "id": "C",
+        "text": "183.72 to 212.28",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
+        "id": "D",
+        "text": "194.4 to 201.6",
+        "rationale": "Multiply the standard error by t*."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Margin of error: t*·s/√n = 1.984 × 36/√100 = 7.142. The interval is 198 ± 7.14.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "family:tm_interval"
+    ],
+    "answer_verification": "190.86 to 205.14"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "The lifetimes of 9 randomly chosen batteries have a mean of 42 hours and a standard deviation of 3 hours. Which is the 95% confidence interval for the population mean? (t* = 2.306)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "37.39 to 46.61",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
+        "id": "B",
+        "text": "35.08 to 48.92",
+        "rationale": "Use the standard error s/√n, not s."
+      },
+      {
+        "id": "C",
+        "text": "39.69 to 44.31",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "41 to 43",
+        "rationale": "Multiply the standard error by t*."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Margin of error: t*·s/√n = 2.306 × 3/√9 = 2.306. The interval is 42 ± 2.31.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "family:tm_interval"
+    ],
+    "answer_verification": "39.69 to 44.31"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "A 95% confidence interval for a mean is 33.28 to 36.72. What does it imply about a two-sided test of H₀: μ = 33 at α = 0.05?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "H₀ would be rejected, because 33 is not in the interval",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "H₀ would be rejected, because the interval does not contain 0",
+        "rationale": "The hypothesized value is not 0."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because intervals and tests are unrelated",
+        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
+      },
+      {
+        "id": "D",
+        "text": "H₀ would not be rejected, because 33 is in the interval",
+        "rationale": "Check whether the hypothesized value lies between the limits."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval_test_link",
+      "family:tm_width"
+    ],
+    "answer_verification": "H₀ would be rejected, because 33 is not in the interval"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "The lengths of 9 songs chosen at random from a large library have a mean of 232 seconds and a standard deviation of 36 seconds. Which is the 95% confidence interval for the population mean? (t* = 2.306)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "176.66 to 287.34",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
+        "id": "B",
+        "text": "204.33 to 259.67",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "220 to 244",
+        "rationale": "Multiply the standard error by t*."
+      },
+      {
+        "id": "D",
+        "text": "148.98 to 315.02",
+        "rationale": "Use the standard error s/√n, not s."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Margin of error: t*·s/√n = 2.306 × 36/√9 = 27.672. The interval is 232 ± 27.67.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "family:tm_interval"
+    ],
+    "answer_verification": "204.33 to 259.67"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-intervals-hard-b0011",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_intervals",
+    "lesson_id": "apstats-stat-stat-t-intervals-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_intervals",
+    "prompt": "The waiting times of 64 randomly chosen patients have a mean of 18 minutes and a standard deviation of 9 minutes. Which is the 95% confidence interval for the population mean? (t* = 1.998)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16.88 to 19.13",
+        "rationale": "Multiply the standard error by t*."
+      },
+      {
+        "id": "B",
+        "text": "13.5 to 22.5",
+        "rationale": "Add and subtract one margin of error."
+      },
+      {
+        "id": "C",
+        "text": "0.02 to 35.98",
+        "rationale": "Use the standard error s/√n, not s."
+      },
+      {
+        "id": "D",
+        "text": "15.75 to 20.25",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Margin of error: t*·s/√n = 1.998 × 9/√64 = 2.248. The interval is 18 ± 2.25.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "interval",
+      "family:tm_interval"
+    ],
+    "answer_verification": "15.75 to 20.25"
   },
   {
     "question_id": "apstats-stat-stat-t-intervals-hard-b0012",
@@ -506,37 +506,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_intervals",
-    "prompt": "A random sample of 9 items has mean 120 and standard deviation 9. Which is the 95% confidence interval for the population mean? (t* = 2.306)",
+    "prompt": "A 95% confidence interval for a mean is 37.31 to 39.69. What does it imply about a two-sided test of H₀: μ = 42.5 at α = 0.05?",
     "choices": [
       {
         "id": "A",
-        "text": "99.25 to 140.75",
-        "rationale": "Use the standard error s/√n, not s."
-      },
-      {
-        "id": "B",
-        "text": "106.16 to 133.84",
-        "rationale": "Add and subtract one margin of error."
-      },
-      {
-        "id": "C",
-        "text": "113.08 to 126.92",
+        "text": "H₀ would be rejected, because 42.5 is not in the interval",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "H₀ would be rejected, because the interval does not contain 0",
+        "rationale": "The hypothesized value is not 0."
+      },
+      {
+        "id": "C",
+        "text": "Nothing, because intervals and tests are unrelated",
+        "rationale": "A 95% interval contains exactly the values a two-sided 5% test would not reject."
+      },
+      {
         "id": "D",
-        "text": "117 to 123",
-        "rationale": "Multiply the standard error by t*."
+        "text": "H₀ would not be rejected, because 42.5 is in the interval",
+        "rationale": "Check whether the hypothesized value lies between the limits."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Margin of error: t*·SE = (2.306)(3) = 6.918. The interval is 120 ± 6.92.",
+    "correct_choice": "A",
+    "explanation": "Values inside a 95% interval are those not rejected by a two-sided test at α = 0.05.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "interval",
-      "family:tm_interval"
+      "interval_test_link",
+      "family:tm_width"
     ],
-    "answer_verification": "113.08 to 126.92"
+    "answer_verification": "H₀ would be rejected, because 42.5 is not in the interval"
   }
 ]

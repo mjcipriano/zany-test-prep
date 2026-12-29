@@ -50,13 +50,22 @@
         "worked_example": "1. Paths from P to T include P–R–T and P–Q–S–T.\n2. These two share no link, so when any 1 link fails, one of them still works.\n3. P has only 2 links, P–Q and P–R. If both fail, P is cut off.\n4. The answer is 2. The second path is redundancy, and it makes the network fault tolerant.\nCheck: T also has only 2 links, R–T and S–T, and losing those two cuts it off as well."
       },
       {
-        "title": "More key ideas",
-        "body": "These are easy to mix up, so learn what sets each one apart.",
+        "title": "Worked example: two processors and a wait",
+        "body": "Step A takes 30 seconds and must finish before anything else can start. Steps B, C, D and E take 50, 40, 30 and 20 seconds and do not depend on one another. There are two identical processors. What is the least time for all five steps, and what is the speedup?",
         "key_points": [
-          "IP address: a unique number assigned to a device on the Internet.",
-          "TCP: a set of rules that makes sure pieces of data arrive complete and in order, resending any that are lost.",
-          "World Wide Web: a system of linked pages and files that is reached over the Internet.",
-          "Bandwidth: the maximum amount of data that can be sent over a connection in a given time."
+          "A cannot be shared, so it goes in front.",
+          "For the rest, look for the most even split into two loads."
+        ],
+        "worked_example": "1. One processor: 30 + 50 + 40 + 30 + 20 = 170 seconds.\n2. After A there are 140 seconds of work. The best split would be 70 and 70.\n3. It can be done: B and E take 50 + 20 = 70, and C and D take 40 + 30 = 70.\n4. Least time: 30 + 70 = 100 seconds. Speedup: 170 ÷ 100 = 1.7.\nCheck: even with four processors after A, B alone takes 50, so the time is at least 30 + 50 = 80."
+      },
+      {
+        "title": "Steps at the same time",
+        "body": "Independent steps can run at the same time on several processors.",
+        "key_points": [
+          "One processor: add up the steps.",
+          "Two processors: the time is the longer of the two loads.",
+          "A step that must come first cannot be shared; it is added to the rest.",
+          "Speedup: the time on one processor ÷ the time when the work is shared."
         ]
       }
     ]

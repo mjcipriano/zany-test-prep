@@ -9,39 +9,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_operations",
-    "prompt": "The entry in row 1, column 1 of A is x, and the entry in row 1, column 1 of B is −5. If the entry in row 1, column 1 of 3A + B is −5, what is x?",
+    "prompt": "If A = [x 9; 1 −1], B = [7 −5; 6 −2], and 5A + B = [47 40; 11 −7], what is the value of x? (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "−5/3",
-        "rationale": "Subtract B's entry before dividing."
+        "text": "40",
+        "rationale": "That is 5x. Divide by 5."
       },
       {
         "id": "B",
-        "text": "−10",
-        "rationale": "Subtract B's entry."
+        "text": "54/5",
+        "rationale": "7 is added to 5x, so subtract it from 47."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Check the signs."
+        "text": "35",
+        "rationale": "5 multiplies x, so divide by it; do not subtract it."
       },
       {
         "id": "D",
-        "text": "0",
+        "text": "8",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "3x + (−5) = −5, so x = 0.",
-    "estimated_time_seconds": 80,
+    "explanation": "Compare the entries in row 1, column 1: 5x + 7 = 47. So 5x = 40 and x = 8.",
+    "estimated_time_seconds": 95,
     "tags": [
       "matrices",
       "family:mv_arithmetic"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "8"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q02",
@@ -53,39 +53,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_products",
-    "prompt": "If A = [6 −1; 1 −3] (rows separated by semicolons) and v is the column vector with entries −1 and 3, what are the entries of Av?",
+    "prompt": "If A = [5 1; −1 1] and v = [1; 2], what is the product Av? The entries of v and of the answers are given from top to bottom. (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "−3 and −8",
-        "rationale": "Use A's rows, not its columns."
-      },
-      {
-        "id": "B",
-        "text": "−10 and −9",
-        "rationale": "Keep the rows in order."
-      },
-      {
-        "id": "C",
-        "text": "−9 and −10",
+        "text": "[7; 1]",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "[3; −3]",
+        "rationale": "The two products in each row are added, not subtracted."
+      },
+      {
+        "id": "C",
+        "text": "[1; 7]",
+        "rationale": "The two entries have changed places. The top entry comes from row 1 of A."
+      },
+      {
         "id": "D",
-        "text": "−6 and −9",
-        "rationale": "Each entry is a full row-times-column sum."
+        "text": "[5; 2]",
+        "rationale": "Each entry is a sum of two products, one for each entry of v."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "First entry: (6)(−1) + (−1)(3) = −9; second: −10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Multiply each row of A by v. Row 1: 5 · 1 + 1 · 2 = 7. Row 2: −1 · 1 + 1 · 2 = 1. So Av = [7; 1].",
+    "estimated_time_seconds": 100,
     "tags": [
       "matrices",
       "family:mv_product"
     ],
-    "answer_verification": "−9 and −10"
+    "answer_verification": "[7; 1]"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q03",
@@ -97,40 +97,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "determinants",
-    "prompt": "For what value of k does the matrix [1 1; 3 k] have a determinant of 0? (Rows are separated by semicolons.)",
+    "prompt": "The determinant of a 2 × 2 matrix A is 10. What is the determinant of 2A, the matrix in which every entry of A is multiplied by 2?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Solve ak = bc for k."
+        "text": "160",
+        "rationale": "Each product contains two entries, not four, so the factor is 2²."
       },
       {
         "id": "B",
-        "text": "−3",
-        "rationale": "Set ak − bc = 0 and solve."
-      },
-      {
-        "id": "C",
-        "text": "3",
+        "text": "40",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "10",
+        "rationale": "Multiplying the entries changes the determinant."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "20",
+        "rationale": "Each of the two products in the determinant contains two entries, so the factor 2 counts twice."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(1)k − (1)(3) = 0 gives k = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The determinant of [a b; c d] is ad − bc. In 2A it is (2a)(2d) − (2b)(2c) = 4(ad − bc). So it is 4 · 10 = 40.",
+    "estimated_time_seconds": 90,
     "tags": [
       "matrices",
       "determinant",
       "family:mv_determinant"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "40"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q04",
@@ -142,40 +142,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "What is the magnitude of the vector ⟨8, −15⟩?",
+    "prompt": "If u = ⟨1, −5⟩ and v = ⟨6, −13⟩, what is the magnitude of the vector 2u − v?",
     "choices": [
       {
         "id": "A",
         "text": "7",
-        "rationale": "Square each component before adding."
+        "rationale": "The components are not added. Square them, add the squares, and take the square root."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "That is only one of the components."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "Magnitude is √(x² + y²), not the sum of the components."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "289",
-        "rationale": "Take the square root."
+        "text": "1",
+        "rationale": "The components are not subtracted. Square them, add the squares, and take the square root."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "√(64 + 225) = √289 = 17.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "2u − v = ⟨−4, 3⟩. Its magnitude is √((−4)² + 3²) = √25 = 5.",
+    "estimated_time_seconds": 100,
     "tags": [
       "vectors",
       "magnitude",
       "family:mv_vectors"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "5"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q05",
@@ -187,40 +187,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "An object starts at the point (−4, 6) and moves with velocity vector ⟨−1, −5⟩ units per second. Where is it after 3 seconds?",
+    "prompt": "A robot moves on a coordinate grid with a constant velocity. It is at the point (−4, −5) after 3 seconds and at the point (−2, −3) after 5 seconds. At what point is it after 6 seconds?",
     "choices": [
       {
         "id": "A",
-        "text": "(−7, −9)",
+        "text": "(−1, −2)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(−3, −15)",
-        "rationale": "Add the displacement to the starting point."
+        "text": "(0, −1)",
+        "rationale": "That is where it is 2 seconds after the second point, at 7 seconds."
       },
       {
         "id": "C",
-        "text": "(−9, −7)",
-        "rationale": "Keep the coordinates in order."
+        "text": "(−2, −1)",
+        "rationale": "The two coordinates have changed places."
       },
       {
         "id": "D",
-        "text": "(−5, 1)",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "(6, 6)",
+        "rationale": "That leaves out the starting point, which is not (0, 0)."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Position = start + t·velocity = (−4 + 3(−1), 6 + 3(−5)).",
-    "estimated_time_seconds": 80,
+    "explanation": "In 2 seconds it moves ⟨2, 2⟩, so the velocity is ⟨1, 1⟩. In the next 1 second it moves ⟨1, 1⟩, from (−2, −3) to (−1, −2).",
+    "estimated_time_seconds": 110,
     "tags": [
       "vectors",
       "context",
       "family:mv_systems"
     ],
-    "answer_verification": "(−7, −9)"
+    "answer_verification": "(−1, −2)"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q06",
@@ -232,39 +232,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_operations",
-    "prompt": "The entry in row 1, column 2 of A is x, and the entry in row 1, column 2 of B is −6. If the entry in row 1, column 2 of 4A + B is −2, what is x?",
+    "prompt": "If A = [1 −3; −5 x], B = [−6 −2; −6 −4], and 4A + B = [−2 −14; −26 12], what is the value of x? (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "4 multiplies x, so divide by it; do not subtract it."
       },
       {
         "id": "B",
-        "text": "−1",
-        "rationale": "Check the signs."
+        "text": "7",
+        "rationale": "Subtract −4 before dividing by 4, not after."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Divide by the scalar after subtracting."
+        "text": "16",
+        "rationale": "That is 4x. Divide by 4."
       },
       {
         "id": "D",
-        "text": "−1/2",
-        "rationale": "Subtract B's entry before dividing."
+        "text": "4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "4x + (−6) = −2, so x = 1.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Compare the entries in row 2, column 2: 4x − 4 = 12. So 4x = 16 and x = 4.",
+    "estimated_time_seconds": 95,
     "tags": [
       "matrices",
       "family:mv_arithmetic"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "4"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q07",
@@ -276,39 +276,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_products",
-    "prompt": "If A = [6 4; 4 −2] (rows separated by semicolons) and v is the column vector with entries 5 and −1, what are the entries of Av?",
+    "prompt": "If A = [−3 3; −1 2] and v = [5; −3], what is the product Av? The entries of v and of the answers are given from top to bottom. (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "27 and 21",
-        "rationale": "Recompute each row-times-column product."
+        "text": "[−11; −24]",
+        "rationale": "The two entries have changed places. The top entry comes from row 1 of A."
       },
       {
         "id": "B",
-        "text": "22 and 26",
-        "rationale": "Keep the rows in order."
+        "text": "[−12; 9]",
+        "rationale": "That uses the columns of A. Use its rows."
       },
       {
         "id": "C",
-        "text": "26 and 22",
-        "rationale": "Correct."
+        "text": "[−15; −6]",
+        "rationale": "Each entry is a sum of two products, one for each entry of v."
       },
       {
         "id": "D",
-        "text": "30 and 2",
-        "rationale": "Each entry is a full row-times-column sum."
+        "text": "[−24; −11]",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "First entry: (6)(5) + (4)(−1) = 26; second: 22.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Multiply each row of A by v. Row 1: −3 · 5 + 3 · (−3) = −24. Row 2: −1 · 5 + 2 · (−3) = −11. So Av = [−24; −11].",
+    "estimated_time_seconds": 100,
     "tags": [
       "matrices",
       "family:mv_product"
     ],
-    "answer_verification": "26 and 22"
+    "answer_verification": "[−24; −11]"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q08",
@@ -320,40 +320,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "determinants",
-    "prompt": "For what value of k does the matrix [1 1; −1 k] have a determinant of 0? (Rows are separated by semicolons.)",
+    "prompt": "The determinant of a 2 × 2 matrix A is 12. What is the determinant of 2A, the matrix in which every entry of A is multiplied by 2?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "14",
+        "rationale": "The entries are multiplied by 2; 2 is not added."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "24",
+        "rationale": "Each of the two products in the determinant contains two entries, so the factor 2 counts twice."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Multiplying the entries changes the determinant."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Set ak − bc = 0 and solve."
+        "text": "48",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(1)k − (1)(−1) = 0 gives k = −1.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The determinant of [a b; c d] is ad − bc. In 2A it is (2a)(2d) − (2b)(2c) = 4(ad − bc). So it is 4 · 12 = 48.",
+    "estimated_time_seconds": 90,
     "tags": [
       "matrices",
       "determinant",
       "family:mv_determinant"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "48"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q09",
@@ -365,40 +365,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "What is the magnitude of the vector ⟨5, −12⟩?",
+    "prompt": "If u = ⟨−5, −6⟩ and v = ⟨6, 6⟩, what is the magnitude of the vector 3u + v?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
+        "text": "15",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Both components contribute."
+        "text": "3",
+        "rationale": "The components are not subtracted. Square them, add the squares, and take the square root."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "21",
+        "rationale": "The components are not added. Square them, add the squares, and take the square root."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Square each component before adding."
+        "text": "225",
+        "rationale": "That is the square of the magnitude. Take its square root."
       }
     ],
     "correct_choice": "A",
-    "explanation": "√(25 + 144) = √169 = 13.",
-    "estimated_time_seconds": 80,
+    "explanation": "3u + v = ⟨−9, −12⟩. Its magnitude is √((−9)² + (−12)²) = √225 = 15.",
+    "estimated_time_seconds": 100,
     "tags": [
       "vectors",
       "magnitude",
       "family:mv_vectors"
     ],
-    "answer_verification": "val=13"
+    "answer_verification": "15"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q10",
@@ -410,40 +410,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "An object starts at the point (0, −2) and moves with velocity vector ⟨−3, −1⟩ units per second. Where is it after 5 seconds?",
+    "prompt": "A robot moves on a coordinate grid with a constant velocity. It is at the point (−10, 11) after 1 second and at the point (−22, 26) after 4 seconds. At what point is it after 6 seconds?",
     "choices": [
       {
         "id": "A",
-        "text": "(−15, −5)",
-        "rationale": "Add the displacement to the starting point."
-      },
-      {
-        "id": "B",
-        "text": "(−15, −7)",
+        "text": "(−30, 36)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−34, 41)",
+        "rationale": "That is where it is 3 seconds after the second point, at 7 seconds."
+      },
+      {
         "id": "C",
-        "text": "(−3, −3)",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "(−24, 30)",
+        "rationale": "That leaves out the starting point, which is not (0, 0)."
       },
       {
         "id": "D",
-        "text": "(−7, −15)",
-        "rationale": "Keep the coordinates in order."
+        "text": "(−46, 56)",
+        "rationale": "⟨−12, 15⟩ is the movement in 3 seconds. Divide it by 3 to find the velocity."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Position = start + t·velocity = (0 + 5(−3), −2 + 5(−1)).",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "In 3 seconds it moves ⟨−12, 15⟩, so the velocity is ⟨−4, 5⟩. In the next 2 seconds it moves ⟨−8, 10⟩, from (−22, 26) to (−30, 36).",
+    "estimated_time_seconds": 110,
     "tags": [
       "vectors",
       "context",
       "family:mv_systems"
     ],
-    "answer_verification": "(−15, −7)"
+    "answer_verification": "(−30, 36)"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q11",
@@ -455,39 +455,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_operations",
-    "prompt": "The entry in row 1, column 1 of A is x, and the entry in row 1, column 1 of B is 3. If the entry in row 1, column 1 of 4A + B is 23, what is x?",
+    "prompt": "The matrices [2x + 3y, 3; −5, x − y] and [7, 3; −5, 6] are equal. What is the value of x? (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "Divide by the scalar after subtracting."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−5",
-        "rationale": "Check the signs."
+        "text": "6",
+        "rationale": "That is the value of x − y."
       },
       {
         "id": "C",
-        "text": "23/4",
-        "rationale": "Subtract B's entry before dividing."
+        "text": "−1",
+        "rationale": "That is the value of y."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the value of 2x + 3y."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "4x + (3) = 23, so x = 5.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Equal matrices have equal entries in every place: 2x + 3y = 7 and x − y = 6. From the second, x = y + 6. Put this into the first: 5y = −5, so y = −1 and x = 5.",
+    "estimated_time_seconds": 110,
     "tags": [
       "matrices",
       "family:mv_arithmetic"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "5"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q12",
@@ -499,39 +499,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_products",
-    "prompt": "If A = [3 −3; 0 5] (rows separated by semicolons) and v is the column vector with entries −5 and −5, what are the entries of Av?",
+    "prompt": "If A = [6 −4; −2 5] and v = [−5; −2], what is the product Av? The entries of v and of the answers are given from top to bottom. (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "0 and −25",
-        "rationale": "Correct."
+        "text": "[−30; −10]",
+        "rationale": "Each entry is a sum of two products, one for each entry of v."
       },
       {
         "id": "B",
-        "text": "−25 and 0",
-        "rationale": "Keep the rows in order."
+        "text": "[0; −22]",
+        "rationale": "The two entries have changed places. The top entry comes from row 1 of A."
       },
       {
         "id": "C",
-        "text": "−15 and −10",
-        "rationale": "Use A's rows, not its columns."
+        "text": "[−26; 10]",
+        "rationale": "That uses the columns of A. Use its rows."
       },
       {
         "id": "D",
-        "text": "−15 and −25",
-        "rationale": "Each entry is a full row-times-column sum."
+        "text": "[−22; 0]",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "First entry: (3)(−5) + (−3)(−5) = 0; second: −25.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Multiply each row of A by v. Row 1: 6 · (−5) + (−4) · (−2) = −22. Row 2: −2 · (−5) + 5 · (−2) = 0. So Av = [−22; 0].",
+    "estimated_time_seconds": 100,
     "tags": [
       "matrices",
       "family:mv_product"
     ],
-    "answer_verification": "0 and −25"
+    "answer_verification": "[−22; 0]"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q13",
@@ -543,40 +543,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "determinants",
-    "prompt": "For what value of k does the matrix [−2 −4; −6 k] have a determinant of 0? (Rows are separated by semicolons.)",
+    "prompt": "The determinant of a 2 × 2 matrix A is −9. What is the determinant of 2A, the matrix in which every entry of A is multiplied by 2?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Divide by a."
+        "text": "−9",
+        "rationale": "Multiplying the entries changes the determinant."
       },
       {
         "id": "B",
-        "text": "−1/12",
-        "rationale": "Solve ak = bc for k."
-      },
-      {
-        "id": "C",
-        "text": "−12",
+        "text": "−36",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−18",
+        "rationale": "Each of the two products in the determinant contains two entries, so the factor 2 counts twice."
+      },
+      {
         "id": "D",
-        "text": "12",
-        "rationale": "Set ak − bc = 0 and solve."
+        "text": "−7",
+        "rationale": "The entries are multiplied by 2; 2 is not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(−2)k − (−4)(−6) = 0 gives k = −12.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The determinant of [a b; c d] is ad − bc. In 2A it is (2a)(2d) − (2b)(2c) = 4(ad − bc). So it is 4 · (−9) = −36.",
+    "estimated_time_seconds": 90,
     "tags": [
       "matrices",
       "determinant",
       "family:mv_determinant"
     ],
-    "answer_verification": "val=-12"
+    "answer_verification": "−36"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q14",
@@ -588,40 +588,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "What is the magnitude of the vector ⟨−8, −15⟩?",
+    "prompt": "If u = ⟨−1, −2⟩ and v = ⟨9, −13⟩, what is the magnitude of the vector u + v?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Both components contribute."
+        "text": "7",
+        "rationale": "The components are not subtracted. Square them, add the squares, and take the square root."
       },
       {
         "id": "B",
-        "text": "289",
-        "rationale": "Take the square root."
+        "text": "17",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "Magnitude is √(x² + y²), not the sum of the components."
+        "text": "289",
+        "rationale": "That is the square of the magnitude. Take its square root."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "Correct."
+        "text": "23",
+        "rationale": "The components are not added. Square them, add the squares, and take the square root."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "√(64 + 225) = √289 = 17.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "u + v = ⟨8, −15⟩. Its magnitude is √(8² + (−15)²) = √289 = 17.",
+    "estimated_time_seconds": 100,
     "tags": [
       "vectors",
       "magnitude",
       "family:mv_vectors"
     ],
-    "answer_verification": "val=17"
+    "answer_verification": "17"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q15",
@@ -633,40 +633,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "An object starts at the point (1, 3) and moves with velocity vector ⟨3, 2⟩ units per second. Where is it after 3 seconds?",
+    "prompt": "A robot moves on a coordinate grid with a constant velocity. It is at the point (2, 2) after 1 second and at the point (−7, −13) after 4 seconds. At what point is it after 5 seconds?",
     "choices": [
       {
         "id": "A",
-        "text": "(9, 6)",
-        "rationale": "Add the displacement to the starting point."
+        "text": "(−15, −25)",
+        "rationale": "That leaves out the starting point, which is not (0, 0)."
       },
       {
         "id": "B",
-        "text": "(4, 5)",
-        "rationale": "Multiply the velocity by the elapsed time."
-      },
-      {
-        "id": "C",
-        "text": "(10, 9)",
+        "text": "(−10, −18)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "(−16, −28)",
+        "rationale": "That is where it is 3 seconds after the second point, at 7 seconds."
+      },
+      {
         "id": "D",
-        "text": "(9, 10)",
-        "rationale": "Keep the coordinates in order."
+        "text": "(−22, −38)",
+        "rationale": "From the second point only 5 − 4 = 1 second go by."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Position = start + t·velocity = (1 + 3(3), 3 + 3(2)).",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "In 3 seconds it moves ⟨−9, −15⟩, so the velocity is ⟨−3, −5⟩. In the next 1 second it moves ⟨−3, −5⟩, from (−7, −13) to (−10, −18).",
+    "estimated_time_seconds": 110,
     "tags": [
       "vectors",
       "context",
       "family:mv_systems"
     ],
-    "answer_verification": "(10, 9)"
+    "answer_verification": "(−10, −18)"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q16",
@@ -678,39 +678,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_operations",
-    "prompt": "The entry in row 1, column 2 of A is x, and the entry in row 1, column 2 of B is 9. If the entry in row 1, column 2 of 3A + B is 21, what is x?",
+    "prompt": "If A = [−4 x; 3 6], B = [−2 5; 1 9], and 5A + B = [−22 10; 16 39], what is the value of x? (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "−17",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "5",
+        "rationale": "That is 5x. Divide by 5."
       },
       {
         "id": "B",
-        "text": "−14",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "0",
+        "rationale": "5 multiplies x, so divide by it; do not subtract it."
       },
       {
         "id": "C",
-        "text": "−4",
-        "rationale": "Check the signs."
+        "text": "−3",
+        "rationale": "Subtract 5 before dividing by 5, not after."
       },
       {
         "id": "D",
-        "text": "4",
+        "text": "1",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "3x + (9) = 21, so x = 4.",
-    "estimated_time_seconds": 80,
+    "explanation": "Compare the entries in row 1, column 2: 5x + 5 = 10. So 5x = 5 and x = 1.",
+    "estimated_time_seconds": 95,
     "tags": [
       "matrices",
       "family:mv_arithmetic"
     ],
-    "answer_verification": "val=4"
+    "answer_verification": "1"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q17",
@@ -722,39 +722,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "matrix_products",
-    "prompt": "If A = [0 −2; −3 0] (rows separated by semicolons) and v is the column vector with entries −5 and 3, what are the entries of Av?",
+    "prompt": "If A = [5 1; −3 −2], what is the entry in row 1, column 1 of A², the product of A with itself? (Rows are separated by semicolons.)",
     "choices": [
       {
         "id": "A",
-        "text": "−6 and 15",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "That is the entry of A + A."
       },
       {
         "id": "B",
-        "text": "15 and −6",
-        "rationale": "Keep the rows in order."
+        "text": "22",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0 and 0",
-        "rationale": "Each entry is a full row-times-column sum."
+        "text": "25",
+        "rationale": "Squaring a matrix does not square its entries one by one."
       },
       {
         "id": "D",
-        "text": "−9 and 10",
-        "rationale": "Use A's rows, not its columns."
+        "text": "−3",
+        "rationale": "A first product has to be added."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "First entry: (0)(−5) + (−2)(3) = −6; second: 15.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Multiply row 1 of A by column 1 of A, and add: 5 · 5 + 1 · (−3) = 22.",
+    "estimated_time_seconds": 95,
     "tags": [
       "matrices",
       "family:mv_product"
     ],
-    "answer_verification": "−6 and 15"
+    "answer_verification": "22"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q18",
@@ -766,40 +766,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "determinants",
-    "prompt": "For what value of k does the matrix [−1 −3; −3 k] have a determinant of 0? (Rows are separated by semicolons.)",
+    "prompt": "For what value of k does the system of equations 4x − 4y = 13 and 2x + ky = 4 have no solution?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Set ak − bc = 0 and solve."
+        "text": "−8",
+        "rationale": "That is 4k. Divide by 4."
       },
       {
         "id": "B",
-        "text": "−5",
-        "rationale": "Use the products of the diagonals."
+        "text": "−6",
+        "rationale": "The determinant uses products of entries, not sums."
       },
       {
         "id": "C",
-        "text": "−1/9",
-        "rationale": "Solve ak = bc for k."
+        "text": "2",
+        "rationale": "4k is equal to (−4) · 2, not to its opposite."
       },
       {
         "id": "D",
-        "text": "−9",
+        "text": "−2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(−1)k − (−3)(−3) = 0 gives k = −9.",
-    "estimated_time_seconds": 80,
+    "explanation": "When the determinant of the coefficients is 0, the two lines have the same slope, and here they are not the same line, so they never meet. So 4k − (−4) · 2 = 0, which gives 4k = −8 and k = −2.",
+    "estimated_time_seconds": 105,
     "tags": [
       "matrices",
       "determinant",
       "family:mv_determinant"
     ],
-    "answer_verification": "val=-9"
+    "answer_verification": "−2"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q19",
@@ -811,40 +811,40 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "What is the magnitude of the vector ⟨−9, −12⟩?",
+    "prompt": "If u = ⟨−5, 1⟩ and v = ⟨2, −5⟩, what is the magnitude of the vector u + v?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Magnitude is √(x² + y²), not the sum of the components."
+        "text": "7",
+        "rationale": "The components are not added. Square them, add the squares, and take the square root."
       },
       {
         "id": "B",
-        "text": "225",
-        "rationale": "Take the square root."
+        "text": "1",
+        "rationale": "The components are not subtracted. Square them, add the squares, and take the square root."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Both components contribute."
+        "text": "4",
+        "rationale": "That is only one of the components."
       },
       {
         "id": "D",
-        "text": "15",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "√(81 + 144) = √225 = 15.",
-    "estimated_time_seconds": 80,
+    "explanation": "u + v = ⟨−3, −4⟩. Its magnitude is √((−3)² + (−4)²) = √25 = 5.",
+    "estimated_time_seconds": 100,
     "tags": [
       "vectors",
       "magnitude",
       "family:mv_vectors"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "5"
   },
   {
     "question_id": "act-math-matrices-vectors-hard-q20",
@@ -856,39 +856,39 @@
     "lesson_id": "act-math-matrices-vectors-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "vectors",
-    "prompt": "An object starts at the point (−3, 4) and moves with velocity vector ⟨−1, 3⟩ units per second. Where is it after 4 seconds?",
+    "prompt": "A robot moves on a coordinate grid with a constant velocity. It is at the point (−13, 6) after 4 seconds and at the point (−22, 9) after 7 seconds. At what point is it after 11 seconds?",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 7)",
-        "rationale": "Multiply the velocity by the elapsed time."
+        "text": "(−31, 12)",
+        "rationale": "That is where it is 3 seconds after the second point, at 10 seconds."
       },
       {
         "id": "B",
-        "text": "(−7, 16)",
+        "text": "(−34, 13)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(16, −7)",
-        "rationale": "Keep the coordinates in order."
+        "text": "(−33, 11)",
+        "rationale": "That leaves out the starting point, which is not (0, 0)."
       },
       {
         "id": "D",
-        "text": "(−4, 12)",
-        "rationale": "Add the displacement to the starting point."
+        "text": "(−58, 21)",
+        "rationale": "⟨−9, 3⟩ is the movement in 3 seconds. Divide it by 3 to find the velocity."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Position = start + t·velocity = (−3 + 4(−1), 4 + 4(3)).",
-    "estimated_time_seconds": 80,
+    "explanation": "In 3 seconds it moves ⟨−9, 3⟩, so the velocity is ⟨−3, 1⟩. In the next 4 seconds it moves ⟨−12, 4⟩, from (−22, 9) to (−34, 13).",
+    "estimated_time_seconds": 110,
     "tags": [
       "vectors",
       "context",
       "family:mv_systems"
     ],
-    "answer_verification": "(−7, 16)"
+    "answer_verification": "(−34, 13)"
   }
 ]

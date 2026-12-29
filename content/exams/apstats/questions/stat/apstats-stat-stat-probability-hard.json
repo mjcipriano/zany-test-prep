@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.5 and P(B) = 0.35. What is P(A or B)?",
+    "prompt": "Two players take one free throw each. The first makes it with probability 0.9 and the second, independently, with probability 0.6. What is the probability that at least one of the two shots goes in?",
     "choices": [
       {
         "id": "A",
-        "text": "0.825",
-        "rationale": "That is the probability that not both occur."
+        "text": "0.46",
+        "rationale": "That is the probability that they do not both happen."
       },
       {
         "id": "B",
-        "text": "0.675",
-        "rationale": "Correct."
+        "text": "0.54",
+        "rationale": "That is the probability of both."
       },
       {
         "id": "C",
-        "text": "0.175",
-        "rationale": "That is P(A and B)."
+        "text": "0.96",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.85",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
+        "text": "0.42",
+        "rationale": "That is the probability of exactly one of the two. Both together count too."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(A and B) = (0.5)(0.35) = 0.175, so P(A or B) = 0.5 + 0.35 − 0.175 = 0.675.",
+    "correct_choice": "C",
+    "explanation": "P(both) = (0.9)(0.6) = 0.54, so P(at least one) = 0.9 + 0.6 − 0.54 = 0.96.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -43,7 +43,7 @@
       "independence",
       "family:pr_rules"
     ],
-    "answer_verification": "0.675"
+    "answer_verification": "0.96"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q02",
@@ -57,241 +57,73 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "Are the events 'Juniors' and 'Bus' independent for these data?",
+    "prompt": "In which row of the table is a student more likely to be in the column “Bus”?",
     "choices": [
       {
         "id": "A",
-        "text": "No, because the two events can occur together",
-        "rationale": "That shows they are not mutually exclusive."
+        "text": "Neither, because each of the two rows has some students in the column “Bus” and some in the column “Car”",
+        "rationale": "The question is whether the proportions differ, and they do."
       },
       {
         "id": "B",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
+        "text": "“Junior”, because its row total, 42, is less than 75, the total for “Senior”",
+        "rationale": "The row is right, but not for this reason: a small row can have a low proportion too."
       },
       {
         "id": "C",
-        "text": "Yes, because P(Bus | Juniors) = 0.227 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
+        "text": "“Senior”, because the counts with “Bus” are 23 for “Junior” and 25 for “Senior”",
+        "rationale": "The two rows have different totals, 42 and 75. Compare proportions, not counts."
       },
       {
         "id": "D",
-        "text": "No, because P(Bus | Juniors) = 0.227 but P(Bus) = 0.396",
+        "text": "“Junior”, because the proportions with “Bus” are 0.55 for “Junior” and 0.33 for “Senior”",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "P(Bus | Juniors) = 10/44 = 0.227; P(Bus) = 59/149 = 0.396. Events are independent only when these are equal.",
+    "explanation": "23/42 = 0.55 for “Junior” and 25/75 = 0.33 for “Senior”. The proportions differ, so the two variables are associated in these data.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "independence",
+      "association",
       "family:pr_conditional"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Counts",
+        "caption": "117 students",
         "headers": [
-          "",
+          "Year",
           "Bus",
           "Car",
           "Total"
         ],
         "rows": [
           [
-            "Juniors",
-            "10",
-            "34",
-            "44"
+            "Junior",
+            "23",
+            "19",
+            "42"
           ],
           [
-            "Seniors",
-            "49",
-            "56",
-            "105"
+            "Senior",
+            "25",
+            "50",
+            "75"
           ],
           [
             "Total",
-            "59",
-            "90",
-            "149"
+            "48",
+            "69",
+            "117"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Bus | Juniors) = 0.227 but P(Bus) = 0.396"
+    "answer_verification": "“Junior”, because the proportions with “Bus” are 0.55 for “Junior” and 0.33 for “Senior”"
   },
   {
     "question_id": "apstats-stat-stat-probability-hard-q03",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "multiplication_rule",
-    "prompt": "Each ticket wins a prize with probability 0.25, independently. If you buy 4 tickets, what is the probability that at least one wins?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.004",
-        "rationale": "That is the probability that all win."
-      },
-      {
-        "id": "B",
-        "text": "0.684",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Adding overcounts the cases with more than one winner."
-      },
-      {
-        "id": "D",
-        "text": "0.316",
-        "rationale": "That is the probability that none wins."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "1 − P(none) = 1 − (0.75)^4 = 0.684.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "at_least_one",
-      "family:pr_multiply"
-    ],
-    "answer_verification": "0.684"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-hard-q04",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.3 and P(B) = 0.6. What is P(A or B)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.18",
-        "rationale": "That is P(A and B)."
-      },
-      {
-        "id": "B",
-        "text": "0.82",
-        "rationale": "That is the probability that not both occur."
-      },
-      {
-        "id": "C",
-        "text": "0.72",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.9",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P(A and B) = (0.3)(0.6) = 0.18, so P(A or B) = 0.3 + 0.6 − 0.18 = 0.72.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "addition_rule",
-      "independence",
-      "family:pr_rules"
-    ],
-    "answer_verification": "0.72"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-hard-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditional_probability",
-    "prompt": "Are the events 'Juniors' and 'Bus' independent for these data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because P(Bus | Juniors) = 0.537 but P(Bus) = 0.602",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because P(Bus | Juniors) = 0.537 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
-      },
-      {
-        "id": "D",
-        "text": "No, because the two events can occur together",
-        "rationale": "That shows they are not mutually exclusive."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(Bus | Juniors) = 43/80 = 0.537; P(Bus) = 103/171 = 0.602. Events are independent only when these are equal.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "independence",
-      "family:pr_conditional"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Counts",
-        "headers": [
-          "",
-          "Bus",
-          "Car",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Juniors",
-            "43",
-            "37",
-            "80"
-          ],
-          [
-            "Seniors",
-            "60",
-            "31",
-            "91"
-          ],
-          [
-            "Total",
-            "103",
-            "68",
-            "171"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because P(Bus | Juniors) = 0.537 but P(Bus) = 0.602"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-hard-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -306,27 +138,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.59",
-        "rationale": "That is the probability that none wins."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "That is the probability that all win."
-      },
-      {
-        "id": "C",
         "text": "0.5",
         "rationale": "Adding overcounts the cases with more than one winner."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "0.59",
+        "rationale": "That is the probability that none wins."
+      },
+      {
+        "id": "C",
         "text": "0.41",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.205",
+        "rationale": "That is half the answer: check each step."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1 − P(none) = 1 − (0.9)^5 = 0.41.",
+    "correct_choice": "C",
+    "explanation": "1 − P(none) = 1 − (0.9)⁵ = 0.41.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -336,7 +168,7 @@
     "answer_verification": "0.41"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q07",
+    "question_id": "apstats-stat-stat-probability-hard-q04",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -347,31 +179,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.3 and P(B) = 0.25. What is P(A or B)?",
+    "prompt": "Two players take one free throw each. The first makes it with probability 0.7 and the second, independently, with probability 0.6. What is the probability that at least one of the two shots goes in?",
     "choices": [
       {
         "id": "A",
-        "text": "0.475",
+        "text": "0.88",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.925",
-        "rationale": "That is the probability that not both occur."
+        "text": "0.42",
+        "rationale": "That is the probability of both."
       },
       {
         "id": "C",
-        "text": "0.075",
-        "rationale": "That is P(A and B)."
+        "text": "0.58",
+        "rationale": "That is the probability that they do not both happen."
       },
       {
         "id": "D",
-        "text": "0.55",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
+        "text": "0.12",
+        "rationale": "That is the probability of neither."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P(A and B) = (0.3)(0.25) = 0.075, so P(A or B) = 0.3 + 0.25 − 0.075 = 0.475.",
+    "explanation": "P(both) = (0.7)(0.6) = 0.42, so P(at least one) = 0.7 + 0.6 − 0.42 = 0.88.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -379,10 +211,10 @@
       "independence",
       "family:pr_rules"
     ],
-    "answer_verification": "0.475"
+    "answer_verification": "0.88"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q08",
+    "question_id": "apstats-stat-stat-probability-hard-q05",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -393,73 +225,73 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "Are the events 'Treatment' and 'Improved' independent for these data?",
+    "prompt": "In which row of the table is a student more likely to be in the column “Bus”?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because P(Improved | Treatment) = 0.789 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
+        "text": "Neither, because each of the two rows has some students in the column “Bus” and some in the column “Car”",
+        "rationale": "The question is whether the proportions differ, and they do."
       },
       {
         "id": "B",
-        "text": "No, because the two events can occur together",
-        "rationale": "That shows they are not mutually exclusive."
+        "text": "“Senior”, because the counts with “Bus” are 41 for “Junior” and 42 for “Senior”",
+        "rationale": "The two rows have different totals, 54 and 67. Compare proportions, not counts."
       },
       {
         "id": "C",
-        "text": "No, because P(Improved | Treatment) = 0.789 but P(Improved) = 0.723",
+        "text": "“Junior”, because the proportions with “Bus” are 0.76 for “Junior” and 0.63 for “Senior”",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
+        "text": "“Junior”, because its row total, 54, is less than 67, the total for “Senior”",
+        "rationale": "The row is right, but not for this reason: a small row can have a low proportion too."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P(Improved | Treatment) = 56/71 = 0.789; P(Improved) = 99/137 = 0.723. Events are independent only when these are equal.",
+    "explanation": "41/54 = 0.76 for “Junior” and 42/67 = 0.63 for “Senior”. The proportions differ, so the two variables are associated in these data.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "independence",
+      "association",
       "family:pr_conditional"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Counts",
+        "caption": "121 students",
         "headers": [
-          "",
-          "Improved",
-          "Did not improve",
+          "Year",
+          "Bus",
+          "Car",
           "Total"
         ],
         "rows": [
           [
-            "Treatment",
-            "56",
-            "15",
-            "71"
+            "Junior",
+            "41",
+            "13",
+            "54"
           ],
           [
-            "Placebo",
-            "43",
-            "23",
-            "66"
+            "Senior",
+            "42",
+            "25",
+            "67"
           ],
           [
             "Total",
-            "99",
+            "83",
             "38",
-            "137"
+            "121"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Improved | Treatment) = 0.789 but P(Improved) = 0.723"
+    "answer_verification": "“Junior”, because the proportions with “Bus” are 0.76 for “Junior” and 0.63 for “Senior”"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q09",
+    "question_id": "apstats-stat-stat-probability-hard-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -474,8 +306,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.657",
-        "rationale": "Correct."
+        "text": "0.027",
+        "rationale": "That is the probability that all win."
       },
       {
         "id": "B",
@@ -484,17 +316,17 @@
       },
       {
         "id": "C",
-        "text": "0.343",
-        "rationale": "That is the probability that none wins."
+        "text": "0.657",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.027",
-        "rationale": "That is the probability that all win."
+        "text": "0.986",
+        "rationale": "That is too large: check each step."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1 − P(none) = 1 − (0.7)^3 = 0.657.",
+    "correct_choice": "C",
+    "explanation": "1 − P(none) = 1 − (0.7)³ = 0.657.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -504,7 +336,7 @@
     "answer_verification": "0.657"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q10",
+    "question_id": "apstats-stat-stat-probability-hard-q07",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -515,31 +347,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "Events A and B are independent, with P(A) = 0.2 and P(B) = 0.45. What is P(A or B)?",
+    "prompt": "On a school day the bus is late with probability 0.15. Independently of that, it rains with probability 0.2. What is the probability that at least one of these happens on a school day?",
     "choices": [
       {
         "id": "A",
-        "text": "0.09",
-        "rationale": "That is P(A and B)."
+        "text": "0.68",
+        "rationale": "That is the probability of neither."
       },
       {
         "id": "B",
-        "text": "0.91",
-        "rationale": "That is the probability that not both occur."
+        "text": "0.97",
+        "rationale": "That is the probability that they do not both happen."
       },
       {
         "id": "C",
-        "text": "0.56",
+        "text": "0.32",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.65",
-        "rationale": "Independent events can both happen; subtract P(A and B)."
+        "text": "0.35",
+        "rationale": "Both can happen together, so subtract the probability of both."
       }
     ],
     "correct_choice": "C",
-    "explanation": "P(A and B) = (0.2)(0.45) = 0.09, so P(A or B) = 0.2 + 0.45 − 0.09 = 0.56.",
+    "explanation": "P(both) = (0.15)(0.2) = 0.03, so P(at least one) = 0.15 + 0.2 − 0.03 = 0.32.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -547,10 +379,10 @@
       "independence",
       "family:pr_rules"
     ],
-    "answer_verification": "0.56"
+    "answer_verification": "0.32"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q11",
+    "question_id": "apstats-stat-stat-probability-hard-q08",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -561,73 +393,73 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "Are the events 'Morning shift' and 'Defective' independent for these data?",
+    "prompt": "In which row of the table is a patient more likely to be in the column “Improved”?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because the row totals are different",
-        "rationale": "Row totals do not decide independence."
-      },
-      {
-        "id": "B",
-        "text": "No, because P(Defective | Morning shift) = 0.176 but P(Defective) = 0.421",
+        "text": "“Drug”, because the proportions with “Improved” are 0.7 for “Drug” and 0.59 for “Placebo”",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "“Placebo”, because the counts with “Improved” are 28 for “Drug” and 48 for “Placebo”",
+        "rationale": "The two rows have different totals, 40 and 82. Compare proportions, not counts."
+      },
+      {
         "id": "C",
-        "text": "Yes, because P(Defective | Morning shift) = 0.176 is less than 1",
-        "rationale": "Independence compares the conditional and unconditional probabilities."
+        "text": "Neither, because each of the two rows has some patients in the column “Improved” and some in the column “Did not”",
+        "rationale": "The question is whether the proportions differ, and they do."
       },
       {
         "id": "D",
-        "text": "No, because the two events can occur together",
-        "rationale": "That shows they are not mutually exclusive."
+        "text": "“Drug”, because its row total, 40, is less than 82, the total for “Placebo”",
+        "rationale": "The row is right, but not for this reason: a small row can have a low proportion too."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(Defective | Morning shift) = 12/68 = 0.176; P(Defective) = 59/140 = 0.421. Events are independent only when these are equal.",
+    "correct_choice": "A",
+    "explanation": "28/40 = 0.7 for “Drug” and 48/82 = 0.59 for “Placebo”. The proportions differ, so the two variables are associated in these data.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "independence",
+      "association",
       "family:pr_conditional"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Counts",
+        "caption": "122 patients",
         "headers": [
-          "",
-          "Defective",
-          "Not defective",
+          "Group",
+          "Improved",
+          "Did not",
           "Total"
         ],
         "rows": [
           [
-            "Morning shift",
+            "Drug",
+            "28",
             "12",
-            "56",
-            "68"
+            "40"
           ],
           [
-            "Night shift",
-            "47",
-            "25",
-            "72"
+            "Placebo",
+            "48",
+            "34",
+            "82"
           ],
           [
             "Total",
-            "59",
-            "81",
-            "140"
+            "76",
+            "46",
+            "122"
           ]
         ]
       }
     },
-    "answer_verification": "No, because P(Defective | Morning shift) = 0.176 but P(Defective) = 0.421"
+    "answer_verification": "“Drug”, because the proportions with “Improved” are 0.7 for “Drug” and 0.59 for “Placebo”"
   },
   {
-    "question_id": "apstats-stat-stat-probability-hard-q12",
+    "question_id": "apstats-stat-stat-probability-hard-q09",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -642,27 +474,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.002",
-        "rationale": "That is the probability that all win."
-      },
-      {
-        "id": "B",
         "text": "0.8",
         "rationale": "Adding overcounts the cases with more than one winner."
       },
       {
+        "id": "B",
+        "text": "0.59",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "0.41",
-        "rationale": "That is the probability that none wins."
+        "text": "0.002",
+        "rationale": "That is the probability that all win."
       },
       {
         "id": "D",
-        "text": "0.59",
-        "rationale": "Correct."
+        "text": "0.41",
+        "rationale": "That is the probability that none wins."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1 − P(none) = 1 − (0.8)^4 = 0.59.",
+    "correct_choice": "B",
+    "explanation": "1 − P(none) = 1 − (0.8)⁴ = 0.59.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -670,5 +502,173 @@
       "family:pr_multiply"
     ],
     "answer_verification": "0.59"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-hard-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_rules",
+    "prompt": "Two players take one free throw each. The first makes it with probability 0.6 and the second, independently, with probability 0.5. What is the probability that at least one of the two shots goes in?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2",
+        "rationale": "That is the probability of neither."
+      },
+      {
+        "id": "B",
+        "text": "0.7",
+        "rationale": "That is the probability that they do not both happen."
+      },
+      {
+        "id": "C",
+        "text": "0.8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.3",
+        "rationale": "That is the probability of both."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "P(both) = (0.6)(0.5) = 0.3, so P(at least one) = 0.6 + 0.5 − 0.3 = 0.8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "addition_rule",
+      "independence",
+      "family:pr_rules"
+    ],
+    "answer_verification": "0.8"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-hard-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditional_probability",
+    "prompt": "In which row of the table is a student more likely to be in the column “Bus”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "“Junior”, because the proportions with “Bus” are 0.77 for “Junior” and 0.67 for “Senior”",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "“Junior”, because its row total, 56, is less than 88, the total for “Senior”",
+        "rationale": "The row is right, but not for this reason: a small row can have a low proportion too."
+      },
+      {
+        "id": "C",
+        "text": "Neither, because each of the two rows has some students in the column “Bus” and some in the column “Car”",
+        "rationale": "The question is whether the proportions differ, and they do."
+      },
+      {
+        "id": "D",
+        "text": "“Senior”, because the counts with “Bus” are 43 for “Junior” and 59 for “Senior”",
+        "rationale": "The two rows have different totals, 56 and 88. Compare proportions, not counts."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "43/56 = 0.77 for “Junior” and 59/88 = 0.67 for “Senior”. The proportions differ, so the two variables are associated in these data.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "association",
+      "family:pr_conditional"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "144 students",
+        "headers": [
+          "Year",
+          "Bus",
+          "Car",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Junior",
+            "43",
+            "13",
+            "56"
+          ],
+          [
+            "Senior",
+            "59",
+            "29",
+            "88"
+          ],
+          [
+            "Total",
+            "102",
+            "42",
+            "144"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "“Junior”, because the proportions with “Bus” are 0.77 for “Junior” and 0.67 for “Senior”"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-hard-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multiplication_rule",
+    "prompt": "Each ticket wins a prize with probability 0.25, independently. If you buy 5 tickets, what is the probability that at least one wins?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.763",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.953",
+        "rationale": "That is a little too large: check the last step."
+      },
+      {
+        "id": "C",
+        "text": "0.237",
+        "rationale": "That is the probability that none wins."
+      },
+      {
+        "id": "D",
+        "text": "0.001",
+        "rationale": "That is the probability that all win."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "1 − P(none) = 1 − (0.75)⁵ = 0.763.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "at_least_one",
+      "family:pr_multiply"
+    ],
+    "answer_verification": "0.763"
   }
 ]

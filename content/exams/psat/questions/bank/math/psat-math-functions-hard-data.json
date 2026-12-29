@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "The function f is defined by f(x) = x² − 2x + 12. In the xy-plane, the graph of y = g(x) is the graph of y = f(x) translated 5 units to the left and 1 unit up. Which equation defines g?",
+    "prompt": "The function f is defined by f(x) = x² + 4x + 5. In the xy-plane, the graph of y = g(x) is the graph of y = f(x) translated 5 units to the right and 2 units down. Which equation defines g?",
     "choices": [
       {
         "id": "A",
-        "text": "g(x) = x² − 12x + 48",
-        "rationale": "This moves the graph 5 units to the right."
+        "text": "g(x) = x² − x − 17",
+        "rationale": "The square of x − 5 is x² − 10x + 25."
       },
       {
         "id": "B",
-        "text": "g(x) = x² + 8x + 26",
-        "rationale": "This moves the graph down."
+        "text": "g(x) = x² + 4x + 8",
+        "rationale": "Squaring x − 5 gives a middle term as well."
       },
       {
         "id": "C",
-        "text": "g(x) = x² + 3x + 3",
-        "rationale": "The square of x + 5 is x² + 10x + 25."
+        "text": "g(x) = x² − 6x + 8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "g(x) = x² + 8x + 28",
-        "rationale": "Correct."
+        "text": "g(x) = x² − 6x + 12",
+        "rationale": "This moves the graph up."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The move 5 units to the left replaces x with x + 5, and the move up adds 1. So g(x) = (x + 5)² − 2(x + 5) + 12 + 1, which expands to x² + 8x + 28.",
+    "correct_choice": "C",
+    "explanation": "The move 5 units to the right replaces x with x − 5, and the move down adds −2. So g(x) = (x − 5)² + 4(x − 5) + 5 − 2, which expands to x² − 6x + 8.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:fn_moved"
     ],
-    "answer_verification": "g(x) = x² + 8x + 28"
+    "answer_verification": "g(x) = x² − 6x + 8"
   },
   {
     "question_id": "psat-math-functions-hard-d0002",
@@ -97,23 +97,39 @@
     "lesson_id": "psat-math-functions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For the function f, f(5x) = −3x + 9 for all values of x. What is the value of f(−25)?",
-    "answer": {
-      "type": "numeric",
-      "value": 24,
-      "accepted": [
-        "24"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "The input is −25 when 5x = −25, so x = −5. Then f(−25) = −3 × (−5) + 9 = 24.",
+    "prompt": "For the function f, f(5x) = −4x + 8 for all values of x. What is the value of f(−10)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−2",
+        "rationale": "This is the value of x to use, not the value of f."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "The 8 has the wrong sign."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "This puts −10 in for x, which gives f(−50)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The input is −10 when 5x = −10, so x = −2. Then f(−10) = −4 × (−2) + 8 = 16.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:fn_rule"
-    ]
+    ],
+    "answer_verification": "16"
   },
   {
     "question_id": "psat-math-functions-hard-d0004",
@@ -134,7 +150,25 @@
       "accepted": [
         "14"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 94,
+          "note": "This puts −20 in for x, which gives f(−100)."
+        },
+        {
+          "value": 70,
+          "note": "The 5 belongs to the input; the output is not multiplied by it."
+        },
+        {
+          "value": 26,
+          "note": "The 6 has the wrong sign."
+        },
+        {
+          "value": 494,
+          "note": "Divide the input by 5; do not multiply by it."
+        }
+      ]
     },
     "explanation": "The input is −20 when 5x = −20, so x = −4. Then f(−20) = −5 × (−4) − 6 = 14.",
     "estimated_time_seconds": 120,
@@ -153,33 +187,36 @@
     "lesson_id": "psat-math-functions-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "The table shows two values of the linear function f, where k is a constant. What is the value of f(k + 11)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−58",
-        "rationale": "The change of −4 is for 2 units of x, not for 1."
-      },
-      {
-        "id": "B",
-        "text": "−32",
-        "rationale": "The table gives f(k) = −14, so there is no need to go back 2 first."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "The function falls as x grows, and this goes the other way."
-      },
-      {
-        "id": "D",
-        "text": "−36",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The function changes by −4 over 2, or −2 for each 1. From k to k + 11 it changes by −2 × 11 = −22, so f(k + 11) = −14 + (−22) = −36.",
+    "prompt": "The table shows two values of the linear function f, where k is a constant. What is the value of f(k + 7)?",
+    "answer": {
+      "type": "numeric",
+      "value": 33,
+      "accepted": [
+        "33"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 30,
+          "note": "This starts from f(k + 3) instead of f(k)."
+        },
+        {
+          "value": 47,
+          "note": "The function falls as x grows, and this goes the other way."
+        },
+        {
+          "value": 19,
+          "note": "The change of −3 is for 3 units of x, not for 1."
+        },
+        {
+          "value": -7,
+          "note": "This is the change from f(k), not the value of f."
+        }
+      ]
+    },
+    "explanation": "The function changes by −3 over 3, or −1 for each 1. From k to k + 7 it changes by −1 × 7 = −7, so f(k + 7) = 40 + (−7) = 33.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -196,16 +233,15 @@
         "rows": [
           [
             "k",
-            "−14"
+            "40"
           ],
           [
-            "k + 2",
-            "−18"
+            "k + 3",
+            "37"
           ]
         ]
       }
-    },
-    "answer_verification": "−36"
+    }
   },
   {
     "question_id": "psat-math-functions-hard-d0006",
@@ -263,36 +299,36 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For the linear function h, h(1) − h(−3) = 24. What is the value of h(−3) − h(−9)?",
+    "prompt": "For the linear function h, h(−4) − h(−8) = −8. What is the value of h(−5) − h(−13)?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "The two pairs of inputs are not the same distance apart."
+        "text": "10",
+        "rationale": "Only the difference of the inputs matters."
       },
       {
         "id": "B",
-        "text": "−36",
-        "rationale": "Check the order of the subtraction."
+        "text": "−18",
+        "rationale": "The inputs are 8 apart, not 9."
       },
       {
         "id": "C",
-        "text": "26",
-        "rationale": "Each 1 in x changes h by 6, not by 1."
+        "text": "−64",
+        "rationale": "The change of −8 is for 4 units of x, not for 1."
       },
       {
         "id": "D",
-        "text": "36",
+        "text": "−16",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The inputs 1 and −3 are 4 apart, so h changes by 24/4 = 6 for each 1. The inputs −3 and −9 are 6 apart, so the difference is 6 × 6 = 36.",
+    "explanation": "The inputs −4 and −8 are 4 apart, so h changes by −8/4 = −2 for each 1. The inputs −5 and −13 are 8 apart, so the difference is −2 × 8 = −16.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:fn_linear"
     ],
-    "answer_verification": "36"
+    "answer_verification": "−16"
   }
 ]

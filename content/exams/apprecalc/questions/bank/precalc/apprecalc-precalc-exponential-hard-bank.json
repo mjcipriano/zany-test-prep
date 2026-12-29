@@ -9,69 +9,40 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 10 and f(3) = 46. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = −4·(3/4)ˣ + 8?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 11/5 times the previous output.",
-        "rationale": "The ratios 11/5 and 17/11 differ, so the ratio isn't constant."
+        "text": "f(x) approaches 8 as x approaches −∞, and increases without bound as x approaches ∞.",
+        "rationale": "Both parts are the wrong way around."
       },
       {
         "id": "B",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      },
-      {
-        "id": "C",
-        "text": "f is linear, because each output is 12 more than the previous output.",
+        "text": "f(x) approaches 8 as x approaches ∞, and decreases without bound as x approaches −∞.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "f(x) approaches 8 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "The base 3/4 is less than 1, so (3/4)ˣ is close to 0 for positive x of large size, not for negative ones."
+      },
+      {
         "id": "D",
-        "text": "f is linear, because each output is 12 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "f(x) approaches 0 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "The first term approaches 0 there, and 8 is still added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differences of consecutive outputs: 12, 12, 12, a constant 12, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "As x approaches ∞, (3/4)ˣ approaches 0, so f(x) approaches 8. At the other end (3/4)ˣ grows without bound, and the factor −4 makes f(x) decrease without bound.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "10"
-          ],
-          [
-            "1",
-            "22"
-          ],
-          [
-            "2",
-            "34"
-          ],
-          [
-            "3",
-            "46"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [10, 22, 34, 46]"
+    "answer_verification": "f(x) approaches 8 as x approaches ∞, and decreases without bound as x approaches −∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0002",
@@ -84,40 +55,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 3000 fruit flies in a jar triples every 5 weeks. Which function gives the population P after t weeks?",
+    "subskill": "equivalent_forms",
+    "prompt": "The function f(x) = 5·2^(3x + 2) can be written in the form g(x) = A·Bˣ. Which is it?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 3000·3^t",
-        "rationale": "That would be triples every week, not every 5 weeks."
+        "text": "g(x) = 5·8ˣ",
+        "rationale": "The + 2 in the exponent gives a factor 2²."
       },
       {
         "id": "B",
-        "text": "P(t) = 3000·3^(t/5)",
+        "text": "g(x) = 20·8ˣ",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "P(t) = 3000·3^(5t)",
-        "rationale": "The population multiplies once every 5 weeks, so the exponent is t/5."
+        "text": "g(x) = 9·8ˣ",
+        "rationale": "A is 5·2² = 20."
       },
       {
         "id": "D",
-        "text": "P(t) = 3000·5^(t/3)",
-        "rationale": "The growth factor is 3; the period is 5."
+        "text": "g(x) = 5·32ˣ",
+        "rationale": "2² does not depend on x, so it goes to the front, not into the base."
       }
     ],
     "correct_choice": "B",
-    "explanation": "In t weeks there are t/5 periods, each multiplying by 3: P(t) = 3000·3^(t/5).",
-    "estimated_time_seconds": 90,
+    "explanation": "2^(3x + 2) = 2^(3x)·2² = 8ˣ·4, and 5·4 = 20.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "model P(t) = 3000·3^(t/5)"
+    "answer_verification": "g(x) = 20·8ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0003",
@@ -130,40 +100,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "$5000 is invested at an annual rate of 8%, compounded monthly. Which expression gives the value, in dollars, after 2 years?",
+    "subskill": "equivalent_forms",
+    "prompt": "The function f(x) = 4·2^(3x + 2) can be written in the form g(x) = A·Bˣ. Which is it?",
     "choices": [
       {
         "id": "A",
-        "text": "5000(1 + 0.08·12)^(12·2)",
-        "rationale": "Divide the annual rate by the number of periods; don't multiply."
+        "text": "g(x) = 4·8ˣ",
+        "rationale": "The + 2 in the exponent gives a factor 2²."
       },
       {
         "id": "B",
-        "text": "5000(1 + 0.08/12)^2",
-        "rationale": "The exponent counts compounding periods: 12·2."
+        "text": "g(x) = 4·32ˣ",
+        "rationale": "2² does not depend on x, so it goes to the front, not into the base."
       },
       {
         "id": "C",
-        "text": "5000(1 + 0.08)^2",
-        "rationale": "That compounds once a year; divide the rate by 12 and multiply the exponent by 12."
+        "text": "g(x) = 16·8ˣ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5000(1 + 0.08/12)^(12·2)",
-        "rationale": "Correct."
+        "text": "g(x) = 16·2ˣ",
+        "rationale": "The 3 in the exponent turns the base 2 into 8."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.08, n = 12, t = 2: 5000(1 + 0.08/12)^(12·2).",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "2^(3x + 2) = 2^(3x)·2² = 8ˣ·4, and 4·4 = 16.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "5000(1 + 0.08/12)^(12·2)"
+    "answer_verification": "g(x) = 16·8ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0004",
@@ -175,69 +144,40 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 12 and f(3) = 21. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = −3·5ˣ − 5?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "f(x) approaches 0 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "The first term approaches 0 there, and −5 is still added."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output is 3 more than the previous output.",
-        "rationale": "Correct."
+        "text": "f(x) approaches −5 as x approaches −∞, and increases without bound as x approaches ∞.",
+        "rationale": "5ˣ grows without bound at that end, and it is multiplied by −3, a negative number."
       },
       {
         "id": "C",
-        "text": "f is linear, because each output is 3 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "f(x) approaches −5 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is exponential, because each output is 5/4 times the previous output.",
-        "rationale": "The ratios 5/4 and 6/5 differ, so the ratio isn't constant."
+        "text": "f(x) approaches −5 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "The base 5 is greater than 1, so 5ˣ is close to 0 for negative x of large size, not for positive ones."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Differences of consecutive outputs: 3, 3, 3, a constant 3, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "As x approaches −∞, 5ˣ approaches 0, so f(x) approaches −5. At the other end 5ˣ grows without bound, and the factor −3 makes f(x) decrease without bound.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "12"
-          ],
-          [
-            "1",
-            "15"
-          ],
-          [
-            "2",
-            "18"
-          ],
-          [
-            "3",
-            "21"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [12, 15, 18, 21]"
+    "answer_verification": "f(x) approaches −5 as x approaches −∞, and decreases without bound as x approaches ∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0005",
@@ -249,69 +189,40 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 1 and f(3) = 125. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "linear_or_exponential",
+    "prompt": "A linear function L and an exponential function E(x) = a·bˣ have the same value 6 at x = 3 and the same value 1536 at x = 7. How much greater is L(5) than E(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "f is linear, because each output increases by 4.",
-        "rationale": "The differences 4, 20, 100 are not constant."
+        "text": "0",
+        "rationale": "They agree at the two given points, not between them."
       },
       {
         "id": "B",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
-      },
-      {
-        "id": "C",
-        "text": "f is exponential, because each output is 5 times the previous output.",
+        "text": "675",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "765",
+        "rationale": "That is how much L grows from x = 3 to x = 5."
+      },
+      {
         "id": "D",
-        "text": "f is exponential, because each output is 4 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "771",
+        "rationale": "That is L(5)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Ratios of consecutive outputs: 5/1 = 25/5 = 125/25 = 5, a constant ratio, so f is exponential.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "x = 5 is halfway. L is there halfway between the values: (6 + 1536)/2 = 771. E is multiplied by the same factor in each half: 1536/6 = 256 = 16², so E(5) = 6·16 = 96. The difference is 675.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "linear",
+      "family:xf_linear_or_exponential"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1"
-          ],
-          [
-            "1",
-            "5"
-          ],
-          [
-            "2",
-            "25"
-          ],
-          [
-            "3",
-            "125"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "exp [1, 5, 25, 125]"
+    "answer_verification": "675"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0006",
@@ -324,40 +235,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "$6000 is invested at an annual rate of 12%, compounded semiannually. Which expression gives the value, in dollars, after 1 year?",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = 4·(1/2)ˣ − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "6000(1 + 0.12)^1",
-        "rationale": "That compounds once a year; divide the rate by 2 and multiply the exponent by 2."
+        "text": "f(x) approaches −6 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "Both parts are the wrong way around."
       },
       {
         "id": "B",
-        "text": "6000(1 + 0.12·2)^2",
-        "rationale": "Divide the annual rate by the number of periods; don't multiply."
+        "text": "f(x) approaches −6 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "(1/2)ˣ grows without bound at that end, and it is multiplied by 4, a positive number."
       },
       {
         "id": "C",
-        "text": "6000(1 + 0.12/2)^2",
-        "rationale": "Correct."
+        "text": "f(x) approaches 0 as x approaches ∞, and increases without bound as x approaches −∞.",
+        "rationale": "The first term approaches 0 there, and −6 is still added."
       },
       {
         "id": "D",
-        "text": "6000(1 + 0.12/2)^1",
-        "rationale": "The exponent counts compounding periods: 2·1."
+        "text": "f(x) approaches −6 as x approaches ∞, and increases without bound as x approaches −∞.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.12, n = 2, t = 1: 6000(1 + 0.12/2)^2.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "As x approaches ∞, (1/2)ˣ approaches 0, so f(x) approaches −6. At the other end (1/2)ˣ grows without bound, and the factor 4 makes f(x) increase without bound.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "answer_verification": "6000(1 + 0.12/2)^2"
+    "answer_verification": "f(x) approaches −6 as x approaches ∞, and increases without bound as x approaches −∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0007",
@@ -370,40 +280,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 5, 10, 20, 40. Which function best models the quantity Q(t)?",
+    "subskill": "units_of_time",
+    "prompt": "The number of bacteria in a sample starts at 120 and is multiplied by 5 every 12 hours. Which function gives it after d days? (A day has 24 hours.)",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 5(2)t",
-        "rationale": "t belongs in the exponent."
+        "text": "f(d) = 120·10ᵈ",
+        "rationale": "In one day the factor 5 is used 2 times. That makes 5²."
       },
       {
         "id": "B",
-        "text": "Q(t) = 5(2)^t",
-        "rationale": "Correct."
+        "text": "f(d) = 120·5^(d/2)",
+        "rationale": "In d days there are 2d periods of 12 hours."
       },
       {
         "id": "C",
-        "text": "Q(t) = 5 + 5t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "f(d) = 120·25ᵈ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Q(t) = 10(2)^t",
-        "rationale": "Q(0) = 5, so the coefficient is 5."
+        "text": "f(d) = 120·5^(d/12)",
+        "rationale": "That is right for d hours, not for d days."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Consecutive values have constant ratio 2, so Q(t) = 5·(2)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "One day holds 24/12 = 2 periods, so the factor for a day is 5² = 25.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "Q(t) = 5(2)^t"
+    "answer_verification": "f(d) = 120·25ᵈ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0008",
@@ -415,85 +325,39 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 20, 41, 62, 83. Which function best models the quantity Q(t)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Q(t) = 21 + 20t",
-        "rationale": "The starting value is 20 and the rate is 21."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 20 − 21t",
-        "rationale": "The values increase."
-      },
-      {
-        "id": "C",
-        "text": "Q(t) = 20 + 21t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Q(t) = 20(41/20)^t",
-        "rationale": "The ratios are not constant, so the model is not exponential."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Consecutive values differ by a constant 21, so Q(t) = 20 + 21t.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "identify",
-      "family:ex_identify_type"
-    ],
-    "answer_verification": "Q(t) = 20 + 21t"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-hard-b0009",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 2 and f(3) = 250. Which statement about f is supported by the table?",
+    "subskill": "shifted_models",
+    "prompt": "The function in the table has the form f(x) = c + a·bˣ. What is f(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 8 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "86",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output increases by 8.",
-        "rationale": "The differences 8, 40, 200 are not constant."
+        "text": "92",
+        "rationale": "The changes are multiplied by 2 in each step. The outputs themselves are not."
       },
       {
         "id": "C",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
+        "text": "66",
+        "rationale": "That repeats the last change, 20. The changes are multiplied by the same factor in each step."
       },
       {
         "id": "D",
-        "text": "f is exponential, because each output is 5 times the previous output.",
-        "rationale": "Correct."
+        "text": "126",
+        "rationale": "That is the change one step later."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Ratios of consecutive outputs: 10/2 = 50/10 = 250/50 = 5, a constant ratio, so f is exponential.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "The changes are 5, 10, 20: each is 2 times the one before, because the constant c drops out. The next change is 40, so f(4) = 46 + 40 = 86.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "advanced-math",
       "exponential",
+      "transformations",
       "table",
-      "family:ex_periods"
+      "family:xf_shifted"
     ],
     "stimulus": {
       "type": "table",
@@ -506,24 +370,70 @@
         "rows": [
           [
             "0",
-            "2"
+            "11"
           ],
           [
             "1",
-            "10"
+            "16"
           ],
           [
             "2",
-            "50"
+            "26"
           ],
           [
             "3",
-            "250"
+            "46"
           ]
         ]
       }
     },
-    "answer_verification": "exp [2, 10, 50, 250]"
+    "answer_verification": "86"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-hard-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "units_of_time",
+    "prompt": "The number of users of an app starts at 150 and triples every 4 months. Which function gives it after y years? (A year has 12 months.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f(y) = 150·3^(y/4)",
+        "rationale": "That is right for y months, not for y years."
+      },
+      {
+        "id": "B",
+        "text": "f(y) = 150·27ʸ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "f(y) = 150·9ʸ",
+        "rationale": "In one year the factor 3 is used 3 times. That makes 3³."
+      },
+      {
+        "id": "D",
+        "text": "f(y) = 150·3^(4y)",
+        "rationale": "In y years there are 3y periods of 4 months, not 4y."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "One year holds 12/4 = 3 periods, so the factor for a year is 3³ = 27.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "exponential",
+      "models",
+      "units",
+      "family:xf_units"
+    ],
+    "answer_verification": "f(y) = 150·27ʸ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0010",
@@ -536,40 +446,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 500 fruit flies in a jar triples every 4 weeks. Which function gives the population P after t weeks?",
+    "subskill": "equivalent_forms",
+    "prompt": "The function f(x) = 2·3^(2x + 1) can be written in the form g(x) = A·Bˣ. Which is it?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 500·3^t",
-        "rationale": "That would be triples every week, not every 4 weeks."
+        "text": "g(x) = 2·9ˣ",
+        "rationale": "The + 1 in the exponent gives a factor 3."
       },
       {
         "id": "B",
-        "text": "P(t) = 500·4^(t/3)",
-        "rationale": "The growth factor is 3; the period is 4."
+        "text": "g(x) = 6·6ˣ",
+        "rationale": "B is 3² = 9."
       },
       {
         "id": "C",
-        "text": "P(t) = 500·3^(4t)",
-        "rationale": "The population multiplies once every 4 weeks, so the exponent is t/4."
+        "text": "g(x) = 2·27ˣ",
+        "rationale": "3 does not depend on x, so it goes to the front, not into the base."
       },
       {
         "id": "D",
-        "text": "P(t) = 500·3^(t/4)",
+        "text": "g(x) = 6·9ˣ",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "In t weeks there are t/4 periods, each multiplying by 3: P(t) = 500·3^(t/4).",
-    "estimated_time_seconds": 90,
+    "explanation": "3^(2x + 1) = 3^(2x)·3 = 9ˣ·3, and 2·3 = 6.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "model P(t) = 500·3^(t/4)"
+    "answer_verification": "g(x) = 6·9ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0011",
@@ -582,40 +491,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 32, 128, 512, 2048. Which function best models the quantity Q(t)?",
+    "subskill": "units_of_time",
+    "prompt": "The number of bacteria in a sample starts at 80 and doubles every 12 hours. Which function gives it after d days? (A day has 24 hours.)",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 32(4)^t",
-        "rationale": "Correct."
+        "text": "f(d) = 80·2^(d/2)",
+        "rationale": "In d days there are 2d periods of 12 hours."
       },
       {
         "id": "B",
-        "text": "Q(t) = 32 + 96t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "f(d) = 80·2ᵈ",
+        "rationale": "That is the factor for 12 hours, not for one day."
       },
       {
         "id": "C",
-        "text": "Q(t) = 128(4)^t",
-        "rationale": "Q(0) = 32, so the coefficient is 32."
+        "text": "f(d) = 80·2^(d/12)",
+        "rationale": "That is right for d hours, not for d days."
       },
       {
         "id": "D",
-        "text": "Q(t) = 32(4)t",
-        "rationale": "t belongs in the exponent."
+        "text": "f(d) = 80·4ᵈ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Consecutive values have constant ratio 4, so Q(t) = 32·(4)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "One day holds 24/12 = 2 periods, so the factor for a day is 2² = 4.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "Q(t) = 32(4)^t"
+    "answer_verification": "f(d) = 80·4ᵈ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0012",
@@ -627,69 +536,40 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 3 and f(3) = 192. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "from_two_points",
+    "prompt": "An exponential function f(x) = a·bˣ has f(3) = 80 and f(5) = 20. What is f(7)?",
     "choices": [
       {
         "id": "A",
-        "text": "f is linear, because each output increases by 9.",
-        "rationale": "The differences 9, 36, 144 are not constant."
-      },
-      {
-        "id": "B",
-        "text": "f is exponential, because each output is 4 times the previous output.",
+        "text": "5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is one step too few."
+      },
+      {
         "id": "C",
-        "text": "f is exponential, because each output is 9 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "−40",
+        "rationale": "That goes on along a line. An exponential function changes by equal factors, not by equal amounts."
       },
       {
         "id": "D",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
+        "text": "80",
+        "rationale": "The factor goes the other way."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Ratios of consecutive outputs: 12/3 = 48/12 = 192/48 = 4, a constant ratio, so f is exponential.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Over 2 steps the output is multiplied by 20/80 = 1/4, so over one step by 1/2. From x = 5 to x = 7: 20·(1/2)² = 5.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "models",
+      "family:xf_points"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "3"
-          ],
-          [
-            "1",
-            "12"
-          ],
-          [
-            "2",
-            "48"
-          ],
-          [
-            "3",
-            "192"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "exp [3, 12, 48, 192]"
+    "answer_verification": "5"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0013",
@@ -702,40 +582,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of subscribers to a newsletter is 5000 and increases by 5% each month. How many subscribers will there be after 3 months? (Round to the nearest whole number if necessary.)",
+    "subskill": "from_two_points",
+    "prompt": "An exponential function f(x) = a·bˣ has f(4) = 3 and f(6) = 48. What is f(7)?",
     "choices": [
       {
         "id": "A",
-        "text": "6078",
-        "rationale": "That is one month too many."
+        "text": "768",
+        "rationale": "16 is the factor for 2 steps. From x = 6 to x = 7 there is 1 step."
       },
       {
         "id": "B",
-        "text": "5250",
-        "rationale": "That is after only one month."
+        "text": "70.5",
+        "rationale": "That goes on along a line. An exponential function changes by equal factors, not by equal amounts."
       },
       {
         "id": "C",
-        "text": "5788",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "That is f(4)."
       },
       {
         "id": "D",
-        "text": "5750",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "192",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each month multiplies by 21/20: 5000 × (21/20)^3 ≈ 5788.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Over 2 steps the output is multiplied by 48/3 = 16, so over one step by 4. From x = 6 to x = 7: 48·4 = 192.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "5000*(21/20)^3=5788.12"
+    "answer_verification": "192"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0014",
@@ -748,40 +627,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of bacteria in a culture is 400 and increases by 5% each hour. How many bacteria will there be after 2 hours? (Round to the nearest whole number if necessary.)",
+    "subskill": "units_of_time",
+    "prompt": "The mass of a mold, in milligrams, starts at 120 and doubles every 6 hours. Which function gives it after d days? (A day has 24 hours.)",
     "choices": [
       {
         "id": "A",
-        "text": "440",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "f(d) = 120·2^(6d)",
+        "rationale": "In d days there are 4d periods of 6 hours, not 6d."
       },
       {
         "id": "B",
-        "text": "441",
+        "text": "f(d) = 120·16ᵈ",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "463",
-        "rationale": "That is one hour too many."
+        "text": "f(d) = 120·8ᵈ",
+        "rationale": "In one day the factor 2 is used 4 times. That makes 2⁴."
       },
       {
         "id": "D",
-        "text": "420",
-        "rationale": "That is after only one hour."
+        "text": "f(d) = 120·2^(d/4)",
+        "rationale": "In d days there are 4d periods of 6 hours."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Each hour multiplies by 21/20: 400 × (21/20)^2 ≈ 441.",
-    "estimated_time_seconds": 95,
+    "explanation": "One day holds 24/6 = 4 periods, so the factor for a day is 2⁴ = 16.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "400*(21/20)^2=441.00"
+    "answer_verification": "f(d) = 120·16ᵈ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0015",
@@ -794,40 +673,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 40, 160, 640, 2560. Which function best models the quantity Q(t)?",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = −8·3ˣ + 3?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 160(4)^t",
-        "rationale": "Q(0) = 40, so the coefficient is 40."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 40(4)t",
-        "rationale": "t belongs in the exponent."
-      },
-      {
-        "id": "C",
-        "text": "Q(t) = 40(4)^t",
+        "text": "f(x) approaches 3 as x approaches −∞, and decreases without bound as x approaches ∞.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f(x) approaches 3 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "The base 3 is greater than 1, so 3ˣ is close to 0 for negative x of large size, not for positive ones."
+      },
+      {
+        "id": "C",
+        "text": "f(x) approaches 3 as x approaches ∞, and increases without bound as x approaches −∞.",
+        "rationale": "Both parts are the wrong way around."
+      },
+      {
         "id": "D",
-        "text": "Q(t) = 40 + 120t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "f(x) approaches 0 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "The first term approaches 0 there, and 3 is still added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Consecutive values have constant ratio 4, so Q(t) = 40·(4)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "As x approaches −∞, 3ˣ approaches 0, so f(x) approaches 3. At the other end 3ˣ grows without bound, and the factor −8 makes f(x) decrease without bound.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "answer_verification": "Q(t) = 40(4)^t"
+    "answer_verification": "f(x) approaches 3 as x approaches −∞, and decreases without bound as x approaches ∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0016",
@@ -840,40 +718,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 400 users of an app doubles every 2 weeks. Which function gives the population P after t weeks?",
+    "subskill": "equivalent_forms",
+    "prompt": "The function f(x) = 2·2^(2x + 2) can be written in the form g(x) = A·Bˣ. Which is it?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 400·2^(2t)",
-        "rationale": "The population multiplies once every 2 weeks, so the exponent is t/2."
+        "text": "g(x) = 6·4ˣ",
+        "rationale": "A is 2·2² = 8."
       },
       {
         "id": "B",
-        "text": "P(t) = 400·2^t",
-        "rationale": "That would be doubles every week, not every 2 weeks."
+        "text": "g(x) = 2·16ˣ",
+        "rationale": "2² does not depend on x, so it goes to the front, not into the base."
       },
       {
         "id": "C",
-        "text": "P(t) = 400·2^(t/2)",
+        "text": "g(x) = 8·4ˣ",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "P(t) = 400·(2/2)^t",
-        "rationale": "The period divides the exponent, not the base."
+        "text": "g(x) = 2·4ˣ",
+        "rationale": "The + 2 in the exponent gives a factor 2²."
       }
     ],
     "correct_choice": "C",
-    "explanation": "In t weeks there are t/2 periods, each multiplying by 2: P(t) = 400·2^(t/2).",
-    "estimated_time_seconds": 90,
+    "explanation": "2^(2x + 2) = 2^(2x)·2² = 4ˣ·4, and 2·4 = 8.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "model P(t) = 400·2^(t/2)"
+    "answer_verification": "g(x) = 8·4ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0017",
@@ -885,69 +762,41 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 4 and f(3) = 13. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "units_of_time",
+    "prompt": "The number of users of an app starts at 150 and triples every 6 months. Which function gives it after y years? (A year has 12 months.)",
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 7/4 times the previous output.",
-        "rationale": "The ratios 7/4 and 10/7 differ, so the ratio isn't constant."
+        "text": "f(y) = 150·3^(y/2)",
+        "rationale": "In y years there are 2y periods of 6 months."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output is 3 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "f(y) = 150·3^(y/6)",
+        "rationale": "That is right for y months, not for y years."
       },
       {
         "id": "C",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "f(y) = 150·9ʸ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f is linear, because each output is 3 more than the previous output.",
-        "rationale": "Correct."
+        "text": "f(y) = 150·6ʸ",
+        "rationale": "In one year the factor 3 is used 2 times. That makes 3²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Differences of consecutive outputs: 3, 3, 3, a constant 3, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "One year holds 12/6 = 2 periods, so the factor for a year is 3² = 9.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "4"
-          ],
-          [
-            "1",
-            "7"
-          ],
-          [
-            "2",
-            "10"
-          ],
-          [
-            "3",
-            "13"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [4, 7, 10, 13]"
+    "answer_verification": "f(y) = 150·9ʸ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0018",
@@ -960,40 +809,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 5, 20, 80, 320. Which function best models the quantity Q(t)?",
+    "subskill": "units_of_time",
+    "prompt": "The mass of a mold, in milligrams, starts at 300 and triples every 12 hours. Which function gives it after d days? (A day has 24 hours.)",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 5(4)t",
-        "rationale": "t belongs in the exponent."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 5 + 15t",
-        "rationale": "The differences are not constant, so the model is not linear."
-      },
-      {
-        "id": "C",
-        "text": "Q(t) = 5(4)^t",
+        "text": "f(d) = 300·9ᵈ",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f(d) = 300·6ᵈ",
+        "rationale": "In one day the factor 3 is used 2 times. That makes 3²."
+      },
+      {
+        "id": "C",
+        "text": "f(d) = 300·3^(12d)",
+        "rationale": "In d days there are 2d periods of 12 hours, not 12d."
+      },
+      {
         "id": "D",
-        "text": "Q(t) = 20(4)^t",
-        "rationale": "Q(0) = 5, so the coefficient is 5."
+        "text": "f(d) = 300·3^(d/12)",
+        "rationale": "That is right for d hours, not for d days."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Consecutive values have constant ratio 4, so Q(t) = 5·(4)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "One day holds 24/12 = 2 periods, so the factor for a day is 3² = 9.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "Q(t) = 5(4)^t"
+    "answer_verification": "f(d) = 300·9ᵈ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0019",
@@ -1006,40 +855,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 10, 20, 40, 80. Which function best models the quantity Q(t)?",
+    "subskill": "from_two_points",
+    "prompt": "An exponential function f(x) = a·bˣ has f(3) = 6 and f(6) = 48. What is f(8)?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 10(2)t",
-        "rationale": "t belongs in the exponent."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 10(2)^t",
+        "text": "192",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "384",
+        "rationale": "8 is the factor for 3 steps. From x = 6 to x = 8 there are 2 steps."
+      },
+      {
         "id": "C",
-        "text": "Q(t) = 10 + 10t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "76",
+        "rationale": "That goes on along a line. An exponential function changes by equal factors, not by equal amounts."
       },
       {
         "id": "D",
-        "text": "Q(t) = 20(2)^t",
-        "rationale": "Q(0) = 10, so the coefficient is 10."
+        "text": "96",
+        "rationale": "That is one step too few."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Consecutive values have constant ratio 2, so Q(t) = 10·(2)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Over 3 steps the output is multiplied by 48/6 = 8, so over one step by 2. From x = 6 to x = 8: 48·2² = 192.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "Q(t) = 10(2)^t"
+    "answer_verification": "192"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0020",
@@ -1052,40 +900,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 200, 100, 50, 25. Which function best models the quantity Q(t)?",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = −2·2ˣ + 5?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 200(1/2)^t",
+        "text": "f(x) approaches 5 as x approaches −∞, and decreases without bound as x approaches ∞.",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Q(t) = 100(1/2)^t",
-        "rationale": "Q(0) = 200, so the coefficient is 200."
+        "text": "f(x) approaches 0 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "The first term approaches 0 there, and 5 is still added."
       },
       {
         "id": "C",
-        "text": "Q(t) = 200 − 100t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "f(x) approaches 5 as x approaches −∞, and increases without bound as x approaches ∞.",
+        "rationale": "2ˣ grows without bound at that end, and it is multiplied by −2, a negative number."
       },
       {
         "id": "D",
-        "text": "Q(t) = 200(1/2)t",
-        "rationale": "t belongs in the exponent."
+        "text": "f(x) approaches 5 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "The base 2 is greater than 1, so 2ˣ is close to 0 for negative x of large size, not for positive ones."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Consecutive values have constant ratio 1/2, so Q(t) = 200·(1/2)^t.",
-    "estimated_time_seconds": 85,
+    "explanation": "As x approaches −∞, 2ˣ approaches 0, so f(x) approaches 5. At the other end 2ˣ grows without bound, and the factor −2 makes f(x) decrease without bound.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "answer_verification": "Q(t) = 200(1/2)^t"
+    "answer_verification": "f(x) approaches 5 as x approaches −∞, and decreases without bound as x approaches ∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0021",
@@ -1097,85 +944,39 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "$2500 is invested at an annual rate of 8%, compounded monthly. Which expression gives the value, in dollars, after 1 year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2500(1 + 0.08)^1",
-        "rationale": "That compounds once a year; divide the rate by 12 and multiply the exponent by 12."
-      },
-      {
-        "id": "B",
-        "text": "2500(1 + 0.08/12)^1",
-        "rationale": "The exponent counts compounding periods: 12·1."
-      },
-      {
-        "id": "C",
-        "text": "2500(1 + 0.08·12)^12",
-        "rationale": "Divide the annual rate by the number of periods; don't multiply."
-      },
-      {
-        "id": "D",
-        "text": "2500(1 + 0.08/12)^12",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.08, n = 12, t = 1: 2500(1 + 0.08/12)^12.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "compound",
-      "family:ex_compound"
-    ],
-    "answer_verification": "2500(1 + 0.08/12)^12"
-  },
-  {
-    "question_id": "apprecalc-precalc-exponential-hard-b0022",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "exponential_logarithmic",
-    "skill": "exponential",
-    "lesson_id": "apprecalc-precalc-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 1 and f(3) = 40. Which statement about f is supported by the table?",
+    "subskill": "shifted_models",
+    "prompt": "The function in the table has the form f(x) = c + a·bˣ. What is f(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "f is linear, because each output is 13 more than the previous output.",
-        "rationale": "Correct."
+        "text": "20.5",
+        "rationale": "That is the change one step later."
       },
       {
         "id": "B",
-        "text": "f is exponential, because each output is 14 times the previous output.",
-        "rationale": "The ratios 14 and 27/14 differ, so the ratio isn't constant."
+        "text": "16",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f is linear, because each output is 13 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "25",
+        "rationale": "The changes do not grow by equal amounts. They are multiplied by the same factor."
       },
       {
         "id": "D",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "7",
+        "rationale": "That repeats the last change, −18. The changes are multiplied by the same factor in each step."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Differences of consecutive outputs: 13, 13, 13, a constant 13, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "The changes are −72, −36, −18: each is 1/2 times the one before, because the constant c drops out. The next change is −9, so f(4) = 25 + (−9) = 16.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "advanced-math",
       "exponential",
+      "transformations",
       "table",
-      "family:ex_periods"
+      "family:xf_shifted"
     ],
     "stimulus": {
       "type": "table",
@@ -1188,24 +989,69 @@
         "rows": [
           [
             "0",
-            "1"
+            "151"
           ],
           [
             "1",
-            "14"
+            "79"
           ],
           [
             "2",
-            "27"
+            "43"
           ],
           [
             "3",
-            "40"
+            "25"
           ]
         ]
       }
     },
-    "answer_verification": "lin [1, 14, 27, 40]"
+    "answer_verification": "16"
+  },
+  {
+    "question_id": "apprecalc-precalc-exponential-hard-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "exponential_logarithmic",
+    "skill": "exponential",
+    "lesson_id": "apprecalc-precalc-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "features",
+    "prompt": "Which statement describes the end behavior of f(x) = −9·(3/4)ˣ − 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f(x) approaches −1 as x approaches ∞, and increases without bound as x approaches −∞.",
+        "rationale": "(3/4)ˣ grows without bound at that end, and it is multiplied by −9, a negative number."
+      },
+      {
+        "id": "B",
+        "text": "f(x) approaches −1 as x approaches −∞, and increases without bound as x approaches ∞.",
+        "rationale": "Both parts are the wrong way around."
+      },
+      {
+        "id": "C",
+        "text": "f(x) approaches −1 as x approaches ∞, and decreases without bound as x approaches −∞.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f(x) approaches −1 as x approaches −∞, and decreases without bound as x approaches ∞.",
+        "rationale": "The base 3/4 is less than 1, so (3/4)ˣ is close to 0 for positive x of large size, not for negative ones."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "As x approaches ∞, (3/4)ˣ approaches 0, so f(x) approaches −1. At the other end (3/4)ˣ grows without bound, and the factor −9 makes f(x) decrease without bound.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "exponential",
+      "end-behavior",
+      "family:xf_features"
+    ],
+    "answer_verification": "f(x) approaches −1 as x approaches ∞, and decreases without bound as x approaches −∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0023",
@@ -1218,40 +1064,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of fruit flies in a jar is 1000 and increases by 25% each week. How many fruit flies will there be after 3 weeks? (Round to the nearest whole number if necessary.)",
+    "subskill": "equivalent_forms",
+    "prompt": "The function f(x) = 5·2^(3x + 1) can be written in the form g(x) = A·Bˣ. Which is it?",
     "choices": [
       {
         "id": "A",
-        "text": "1750",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "g(x) = 5·8ˣ",
+        "rationale": "The + 1 in the exponent gives a factor 2."
       },
       {
         "id": "B",
-        "text": "1953",
-        "rationale": "Correct."
+        "text": "g(x) = 10·6ˣ",
+        "rationale": "B is 2³ = 8."
       },
       {
         "id": "C",
-        "text": "2441",
-        "rationale": "That is one week too many."
+        "text": "g(x) = 7·8ˣ",
+        "rationale": "A is 5·2 = 10."
       },
       {
         "id": "D",
-        "text": "1250",
-        "rationale": "That is after only one week."
+        "text": "g(x) = 10·8ˣ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each week multiplies by 5/4: 1000 × (5/4)^3 ≈ 1953.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "2^(3x + 1) = 2^(3x)·2 = 8ˣ·2, and 5·2 = 10.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "1000*(5/4)^3=1953.12"
+    "answer_verification": "g(x) = 10·8ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-hard-b0024",
@@ -1263,68 +1108,39 @@
     "lesson_id": "apprecalc-precalc-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 1 and f(3) = 73. Which statement about f is supported by the table?",
+    "question_type": "multiple_choice",
+    "subskill": "from_two_points",
+    "prompt": "An exponential function f(x) = a·bˣ has f(2) = 48 and f(4) = 12. What is f(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "f is linear, because each output is 24 more than the previous output.",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "1/4 is the factor for 2 steps. From x = 4 to x = 5 there is 1 step."
       },
       {
         "id": "B",
-        "text": "f is linear, because each output is 24 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f is exponential, because each output is 25 times the previous output.",
-        "rationale": "The ratios 25 and 49/25 differ, so the ratio isn't constant."
+        "text": "−6",
+        "rationale": "That goes on along a line. An exponential function changes by equal factors, not by equal amounts."
       },
       {
         "id": "D",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+        "text": "1.5",
+        "rationale": "The factor for one step is the square root of 1/4, not 1/4 divided by 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Differences of consecutive outputs: 24, 24, 24, a constant 24, so f is linear.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Over 2 steps the output is multiplied by 12/48 = 1/4, so over one step by 1/2. From x = 4 to x = 5: 12·(1/2) = 6.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "table",
-      "family:ex_periods"
+      "models",
+      "family:xf_points"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "1"
-          ],
-          [
-            "1",
-            "25"
-          ],
-          [
-            "2",
-            "49"
-          ],
-          [
-            "3",
-            "73"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [1, 25, 49, 73]"
+    "answer_verification": "6"
   }
 ]

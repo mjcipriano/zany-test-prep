@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = 4x² − 9x − 5, what is f(6)?",
+    "prompt": "If f(x) = 5x² + x − 2, what is f(−7)?",
     "choices": [
       {
         "id": "A",
-        "text": "−203",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "1,216",
+        "rationale": "Only (−7) is squared, not 5·(−7)."
       },
       {
         "id": "B",
-        "text": "85",
-        "rationale": "Correct."
+        "text": "250",
+        "rationale": "The middle term has the wrong sign."
       },
       {
         "id": "C",
-        "text": "193",
-        "rationale": "Watch the sign on the middle term."
+        "text": "236",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−35",
+        "text": "−44",
         "rationale": "This squares only the coefficient, not x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(6) = 4·(6)² − 9·(6) − 5 = 144 − 54 − 5 = 85.",
+    "correct_choice": "C",
+    "explanation": "f(−7) = 5(−7)² + (−7) − 2 = 245 − 7 − 2 = 236.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
       "evaluate",
       "family:fn_evaluate"
     ],
-    "answer_verification": "f(6)=85"
+    "answer_verification": "f(-7)=236"
   },
   {
     "question_id": "sat-math-functions-hard-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 5x − 2. What is the greatest value of x for which f(x) = −8?",
+    "prompt": "The function f is defined by f(x) = x² − 10x + 22. What is the greatest value of x for which f(x) = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Sign slip when reading the roots from the factors."
+        "text": "−8",
+        "rationale": "The sign is wrong: the factor x − 8 is 0 at x = 8."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "That is the lesser solution."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "10",
         "rationale": "That is the sum of the solutions, not one of them."
       },
       {
-        "id": "D",
-        "text": "3",
+        "id": "C",
+        "text": "8",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the lesser solution."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set x² − 5x − 2 = −8: x² − 5x + 6 = 0, which factors as (x − (3))(x − (2)) = 0. The greater solution is 3.",
+    "correct_choice": "C",
+    "explanation": "Set x² − 10x + 22 = 6: x² − 10x + 16 = 0, which factors as (x − 2)(x − 8) = 0. The solutions are 2 and 8, and the greater is 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "functions",
       "solve",
       "family:fn_solve_input"
     ],
-    "answer_verification": "x=3"
+    "answer_verification": "x=8"
   },
   {
     "question_id": "sat-math-functions-hard-q03",
@@ -101,23 +101,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "evaluate",
-    "prompt": "If f(x) = 3x² + 3x + 7, what is the value of f(−1)?",
+    "prompt": "If f(x) = 4x² + 6x − 3, what is the value of f(−4)?",
     "answer": {
       "type": "numeric",
-      "value": 7,
+      "value": 37,
       "accepted": [
-        "7"
+        "37"
       ],
       "tolerance": 0.0
     },
-    "explanation": "f(−1) = 3(−1)² + 3(−1) + 7 = 7.",
+    "explanation": "f(−4) = 4(−4)² + 6(−4) − 3 = 37.",
     "estimated_time_seconds": 75,
     "tags": [
       "functions",
       "grid-in",
       "family:fn_gridin"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=37"
   },
   {
     "question_id": "sat-math-functions-hard-q04",
@@ -135,468 +135,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "f(x) = 2x + 6",
-        "rationale": "The outputs decrease as x increases, so the slope's sign is wrong."
+        "text": "f(x) = −4x − 5",
+        "rationale": "The outputs increase as x increases, so the slope's sign is wrong."
       },
       {
         "id": "B",
-        "text": "f(x) = 6x − 2",
+        "text": "f(x) = 4x − 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "f(x) = 4x + 5",
+        "rationale": "This gives f(−3) = −7, but the table gives −17."
+      },
+      {
+        "id": "D",
+        "text": "f(x) = −5x + 4",
         "rationale": "The slope and intercept are swapped."
-      },
-      {
-        "id": "C",
-        "text": "f(x) = −2x − 6",
-        "rationale": "Sign slip solving for the constant."
-      },
-      {
-        "id": "D",
-        "text": "f(x) = −2x + 6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Between consecutive rows, f changes by −2 per unit of x, so the slope is −2; using one row gives b = 6.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "functions",
-      "table",
-      "family:fn_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "−2",
-            "10"
-          ],
-          [
-            "1",
-            "4"
-          ],
-          [
-            "3",
-            "0"
-          ],
-          [
-            "7",
-            "−8"
-          ],
-          [
-            "8",
-            "−10"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "f(x)=-2x+(6)"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q05",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = 3x² − 8, and the function g is defined by g(x) = f(x + 4) − 4. What is the value of g(5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "63",
-        "rationale": "Apply the horizontal shift before squaring."
-      },
-      {
-        "id": "B",
-        "text": "235",
-        "rationale": "Don't forget to add the vertical shift."
-      },
-      {
-        "id": "C",
-        "text": "−9",
-        "rationale": "Inside the parentheses the shift is x − h; check its sign."
-      },
-      {
-        "id": "D",
-        "text": "231",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "g(5) = f(5 + 4) − 4 = f(9) − 4 = 3·(9)² − 8 − 4 = 231.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "functions",
-      "transformation",
-      "family:fn_compose_transform"
-    ],
-    "answer_verification": "val=231"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function C(n) = 15n + 119 gives the cost, in dollars, of printing n posters. Which statement best describes the meaning of the number 15 in this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "the starting cost",
-        "rationale": "That is the constant term, the value when the input is 0."
-      },
-      {
-        "id": "B",
-        "text": "the total cost",
-        "rationale": "The total cost is C(n), not the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "the number of posters that cost $15",
-        "rationale": "15 multiplies the variable; it is not a value of the function."
-      },
-      {
-        "id": "D",
-        "text": "the cost per poster",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "In a linear model the coefficient of n is the rate of change: the cost per poster.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "interpret",
-      "family:fn_interpret"
-    ],
-    "answer_verification": "interpret C(0)"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "If f(x) = −x² − 3x − 1, what is the average rate of change of f between x = 2 and x = 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−89/8",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Sign slip."
-      },
-      {
-        "id": "D",
-        "text": "−78",
-        "rationale": "Divide by the change in x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f(2) = −11 and f(8) = −89; average rate = (−89 − (−11))/(8 − (2)) = −13.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "functions",
-      "rate-of-change",
-      "family:fn_rate_of_change"
-    ],
-    "answer_verification": "rate=-13"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q08",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 9x + 11. What is the greatest value of x for which f(x) = −3?",
-    "answer": {
-      "type": "numeric",
-      "value": 7,
-      "accepted": [
-        "7"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 9,
-          "note": "That is the sum of the solutions, not one of them."
-        },
-        {
-          "value": -7,
-          "note": "Sign slip when reading the roots from the factors."
-        },
-        {
-          "value": 2,
-          "note": "That is the lesser solution."
-        },
-        {
-          "value": -3,
-          "note": "That is the output value, not the input."
-        }
-      ]
-    },
-    "explanation": "Set x² − 9x + 11 = −3: x² − 9x + 14 = 0, which factors as (x − (7))(x − (2)) = 0. The greater solution is 7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "functions",
-      "solve",
-      "grid-in",
-      "family:ty_fn_solve_input"
-    ],
-    "answer_verification": "x=7"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q09",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = 5, f(1) = 3, and f(2) = 3, what is the value of a?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "That is c = f(0)."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−3",
-        "rationale": "That is b."
-      },
-      {
-        "id": "D",
-        "text": "−2",
-        "rationale": "That is a + b, not a single constant."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f(0) = c = 5. Then a + b = −2 and 4a + 2b = −2; solving gives a = 1, b = −3.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "functions",
-      "graph",
-      "family:fn_graph_point"
-    ],
-    "answer_verification": "val=1"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q10",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "If f(x) = 5x² − 9x − 7, what is f(−4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−51",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "This squares only the coefficient, not x."
-      },
-      {
-        "id": "C",
-        "text": "37",
-        "rationale": "Watch the sign on the middle term."
-      },
-      {
-        "id": "D",
-        "text": "109",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f(−4) = 5·(−4)² − 9·(−4) − 7 = 80 + 36 − 7 = 109.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "functions",
-      "evaluate",
-      "family:fn_evaluate"
-    ],
-    "answer_verification": "f(-4)=109"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q11",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = 3x² + 8, and the function g is defined by g(x) = f(x + 5) + 3. What is the value of g(0)?",
-    "answer": {
-      "type": "numeric",
-      "value": 86,
-      "accepted": [
-        "86"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 80,
-          "note": "The vertical shift is added, not subtracted."
-        },
-        {
-          "value": 83,
-          "note": "Don't forget to add the vertical shift."
-        },
-        {
-          "value": 11,
-          "note": "Apply the horizontal shift before squaring."
-        }
-      ]
-    },
-    "explanation": "g(0) = f(0 + 5) + 3 = f(5) + 3 = 3·(5)² + 8 + 3 = 86.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "functions",
-      "transformation",
-      "grid-in",
-      "family:ty_fn_compose_transform"
-    ],
-    "answer_verification": "val=86"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q12",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 2x + 3. What is the greatest value of x for which f(x) = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is the sum of the solutions, not one of them."
-      },
-      {
-        "id": "D",
-        "text": "−1",
-        "rationale": "Sign slip when reading the roots from the factors."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Set x² − 2x + 3 = 2: x² − 2x + 1 = 0, which factors as (x − (1))(x − (1)) = 0. The greater solution is 1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "functions",
-      "solve",
-      "family:fn_solve_input"
-    ],
-    "answer_verification": "x=1"
-  },
-  {
-    "question_id": "sat-math-functions-hard-q13",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "functions",
-    "lesson_id": "sat-math-functions-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "interpret",
-    "prompt": "The table gives values of the linear function f. Which equation defines f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f(x) = −x + 6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "f(x) = −x − 6",
-        "rationale": "Sign slip solving for the constant."
-      },
-      {
-        "id": "C",
-        "text": "f(x) = x + 6",
-        "rationale": "The outputs decrease as x increases, so the slope's sign is wrong."
-      },
-      {
-        "id": "D",
-        "text": "f(x) = 6x − 1",
-        "rationale": "The slope and intercept are swapped."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Between consecutive rows, f changes by −1 per unit of x, so the slope is −1; using one row gives b = 6.",
+    "explanation": "From x = −3 to x = 1, f changes by 16, so the slope is 16/4 = 4. Then −17 = 4(−3) + b gives b = −5.",
     "estimated_time_seconds": 90,
     "tags": [
       "functions",
@@ -614,28 +173,473 @@
         "rows": [
           [
             "−3",
-            "9"
+            "−17"
           ],
           [
-            "0",
-            "6"
-          ],
-          [
-            "6",
-            "0"
-          ],
-          [
-            "7",
+            "1",
             "−1"
           ],
           [
-            "9",
-            "−3"
+            "3",
+            "7"
+          ],
+          [
+            "4",
+            "11"
+          ],
+          [
+            "5",
+            "15"
           ]
         ]
       }
     },
-    "answer_verification": "f(x)=-1x+(6)"
+    "answer_verification": "f(x)=4x+(-5)"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q05",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "evaluate",
+    "prompt": "The function f is defined by f(x) = 4x², and the function g is defined by g(x) = f(x + 2) + 2. What is the value of g(−4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "146",
+        "rationale": "This squares −6. Inside f stands −4 + 2 = −2."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "That is f(−2); the + 2 is still missing."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "66",
+        "rationale": "This squares −4. Inside f stands −4 + 2 = −2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "g(−4) = f(−4 + 2) + 2 = f(−2) + 2 = 4(−2)² + 2 = 18.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "transformation",
+      "family:fn_compose_transform"
+    ],
+    "answer_verification": "val=18"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q06",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function p(t) = 37 − 10t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which statement best describes the meaning of the number 10 in this model?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "the water left after 10 minutes",
+        "rationale": "10 multiplies the variable; it is not a value of the variable."
+      },
+      {
+        "id": "B",
+        "text": "the total number of gallons drained in the first 10 minutes",
+        "rationale": "The coefficient is the change in one minute."
+      },
+      {
+        "id": "C",
+        "text": "the number of gallons drained each minute",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "the number of minutes until 10 gallons remain in the tank",
+        "rationale": "10 multiplies the variable; it is not a value of the function."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In a linear model the coefficient of t is the rate of change: the number of gallons drained each minute.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "interpret",
+      "family:fn_interpret"
+    ],
+    "answer_verification": "interpret p(0)"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q07",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "If f(x) = x² − x − 1, what is the average rate of change of f between x = 4 and x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−8",
+        "rationale": "The sign is wrong. Subtract the inputs in the same order as the outputs."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "19/5",
+        "rationale": "This divides f(5) by 5 and leaves out f(4)."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "That is the average of the two outputs, not a rate of change."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(4) = 11 and f(5) = 19; so the average rate is (19 − 11)/(5 − 4) = 8.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "rate-of-change",
+      "family:fn_rate_of_change"
+    ],
+    "answer_verification": "rate=8"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q08",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = x² − 14x + 45. What is the greatest value of x for which f(x) = −3?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "That is the lesser solution."
+        },
+        {
+          "value": -8,
+          "note": "The sign is wrong: the factor x − 8 is 0 at x = 8."
+        },
+        {
+          "value": 14,
+          "note": "That is the sum of the solutions, not one of them."
+        },
+        {
+          "value": -3,
+          "note": "That is the output value, not the input."
+        }
+      ]
+    },
+    "explanation": "Set x² − 14x + 45 = −3: x² − 14x + 48 = 0, which factors as (x − 8)(x − 6) = 0. The solutions are 8 and 6, and the greater is 8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "solve",
+      "grid-in",
+      "family:ty_fn_solve_input"
+    ],
+    "answer_verification": "x=8"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q09",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = −5, f(1) = −3, and f(2) = −3, what is the value of b?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1",
+        "rationale": "That is a."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is a + b, not a single constant."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "That is c = f(0)."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f(0) = c = −5. Then f(1) gives a + b = 2, and f(2) gives 4a + 2b = 2. Taking twice the first from the second leaves 2a = −2, so a = −1 and b = 3.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "functions",
+      "graph",
+      "family:fn_graph_point"
+    ],
+    "answer_verification": "val=3"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q10",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "evaluate",
+    "prompt": "For the function f defined by f(x) = 2x² + x − 5, what is f(−7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−26",
+        "rationale": "This squares only the coefficient, not x."
+      },
+      {
+        "id": "B",
+        "text": "−110",
+        "rationale": "(−7)² is positive; don't carry the sign through the square."
+      },
+      {
+        "id": "C",
+        "text": "100",
+        "rationale": "The middle term has the wrong sign."
+      },
+      {
+        "id": "D",
+        "text": "86",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f(−7) = 2(−7)² + (−7) − 5 = 98 − 7 − 5 = 86.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "functions",
+      "evaluate",
+      "family:fn_evaluate"
+    ],
+    "answer_verification": "f(-7)=86"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q11",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "evaluate",
+    "prompt": "The function f is defined by f(x) = 5x² + 2, and the function g is defined by g(x) = f(x + 5) + 6. What is the value of g(3)?",
+    "answer": {
+      "type": "numeric",
+      "value": 328,
+      "accepted": [
+        "328"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 28,
+          "note": "This squares −2. Inside f stands 3 + 5 = 8."
+        },
+        {
+          "value": 53,
+          "note": "This squares 3. Inside f stands 3 + 5 = 8."
+        },
+        {
+          "value": 322,
+          "note": "That is f(8); the + 6 is still missing."
+        },
+        {
+          "value": 316,
+          "note": "The last step is + 6, not − 6."
+        }
+      ]
+    },
+    "explanation": "g(3) = f(3 + 5) + 6 = f(8) + 6 = 5(8)² + 2 + 6 = 328.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "functions",
+      "transformation",
+      "grid-in",
+      "family:ty_fn_compose_transform"
+    ],
+    "answer_verification": "val=328"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q12",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "interpret",
+    "prompt": "The function f is defined by f(x) = x² − 2x − 55. What is the greatest value of x for which f(x) = 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "That is the lesser solution."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the sum of the solutions, not one of them."
+      },
+      {
+        "id": "C",
+        "text": "−9",
+        "rationale": "The sign is wrong: the factor x − 9 is 0 at x = 9."
+      },
+      {
+        "id": "D",
+        "text": "9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Set x² − 2x − 55 = 8: x² − 2x − 63 = 0, which factors as (x − 9)(x + 7) = 0. The solutions are 9 and −7, and the greater is 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "functions",
+      "solve",
+      "family:fn_solve_input"
+    ],
+    "answer_verification": "x=9"
+  },
+  {
+    "question_id": "sat-math-functions-hard-q13",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "functions",
+    "lesson_id": "sat-math-functions-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "interpret",
+    "prompt": "The table gives values of the linear function f. Which equation defines f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f(x) = x − 8",
+        "rationale": "The outputs decrease as x increases, so the slope's sign is wrong."
+      },
+      {
+        "id": "B",
+        "text": "f(x) = −x + 8",
+        "rationale": "This gives f(−4) = 12, but the table gives −4."
+      },
+      {
+        "id": "C",
+        "text": "f(x) = −x − 8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "f(x) = −8x − 1",
+        "rationale": "The slope and intercept are swapped."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The slope is the change in f for each 1 in x, −1. At x = 0 the output is −8, so f(x) = −x − 8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "functions",
+      "table",
+      "family:fn_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "−4",
+            "−4"
+          ],
+          [
+            "−3",
+            "−5"
+          ],
+          [
+            "−2",
+            "−6"
+          ],
+          [
+            "−1",
+            "−7"
+          ],
+          [
+            "5",
+            "−13"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "f(x)=-1x+(-8)"
   },
   {
     "question_id": "sat-math-functions-hard-q14",
@@ -649,38 +653,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "The function f is defined by f(x) = 4x² + 4, and the function g is defined by g(x) = f(x + 3) + 2. What is the value of g(2)?",
+    "prompt": "The function f is defined by f(x) = 5x² − 4, and the function g is defined by g(x) = f(x + 5) + 3. What is the value of g(0)?",
     "choices": [
       {
         "id": "A",
-        "text": "106",
-        "rationale": "Correct."
+        "text": "118",
+        "rationale": "The last step is + 3, not − 3."
       },
       {
         "id": "B",
-        "text": "104",
-        "rationale": "Don't forget to add the vertical shift."
+        "text": "−1",
+        "rationale": "This squares 0. Inside f stands 0 + 5 = 5."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Inside the parentheses the shift is x − h; check its sign."
+        "text": "121",
+        "rationale": "That is f(5); the + 3 is still missing."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "Apply the horizontal shift before squaring."
+        "text": "124",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "g(2) = f(2 + 3) + 2 = f(5) + 2 = 4·(5)² + 4 + 2 = 106.",
+    "correct_choice": "D",
+    "explanation": "g(0) = f(0 + 5) + 3 = f(5) + 3 = 5(5)² − 4 + 3 = 124.",
     "estimated_time_seconds": 95,
     "tags": [
       "functions",
       "transformation",
       "family:fn_compose_transform"
     ],
-    "answer_verification": "val=106"
+    "answer_verification": "val=124"
   },
   {
     "question_id": "sat-math-functions-hard-q15",
@@ -694,38 +698,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function C(n) = 15n + 130 gives the cost, in dollars, of printing n posters. Which statement best describes the meaning of the number 15 in this model?",
+    "prompt": "The function p(t) = 127 − 18t gives the amount of water, in gallons, remaining in a tank t minutes after a valve opens. Which statement best describes the meaning of the number 18 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "the total change in cost over the first 15 posters",
-        "rationale": "The coefficient is the change for one poster."
+        "text": "the amount of water that remains in the tank after 18 minutes",
+        "rationale": "18 multiplies the variable; it is not a value of the variable."
       },
       {
         "id": "B",
-        "text": "the number of posters that cost $15",
-        "rationale": "15 multiplies the variable; it is not a value of the function."
+        "text": "the total number of gallons drained in the first 18 minutes",
+        "rationale": "The coefficient is the change in one minute."
       },
       {
         "id": "C",
-        "text": "the total cost",
-        "rationale": "The total cost is C(n), not the coefficient."
+        "text": "the number of gallons drained each minute",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "the cost per poster",
-        "rationale": "Correct."
+        "text": "the amount of water in the tank when the valve opens",
+        "rationale": "That is the constant term, the value when the input is 0."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "In a linear model the coefficient of n is the rate of change: the cost per poster.",
+    "correct_choice": "C",
+    "explanation": "In a linear model the coefficient of t is the rate of change: the number of gallons drained each minute.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
       "interpret",
       "family:fn_interpret"
     ],
-    "answer_verification": "interpret C(0)"
+    "answer_verification": "interpret p(0)"
   },
   {
     "question_id": "sat-math-functions-hard-q16",
@@ -739,34 +743,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² + x − 4. What is the average rate of change of f over the interval from x = −3 to x = −1?",
+    "prompt": "If f(x) = 3x² − x + 9, what is the average rate of change of f between x = −3 and x = 0?",
     "answer": {
       "type": "numeric",
-      "value": -3,
+      "value": -10,
       "accepted": [
-        "-3"
+        "-10"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -1,
-          "note": "Average rate of change is not the average of the outputs."
+          "value": -30,
+          "note": "That is the change in f. Divide it by the change in x, 3."
         },
         {
-          "value": -6,
-          "note": "Divide by the change in x."
+          "value": 10,
+          "note": "The sign is wrong. Subtract the inputs in the same order as the outputs."
         },
         {
-          "value": 4,
-          "note": "Use the change in f over the change in x, not f(x₂)/x₂."
-        },
-        {
-          "value": 3,
-          "note": "Sign slip."
+          "value": 24,
+          "note": "That is the average of the two outputs, not a rate of change."
         }
       ]
     },
-    "explanation": "f(−3) = 2 and f(−1) = −4; average rate = (−4 − (2))/(−1 − (−3)) = −3.",
+    "explanation": "f(−3) = 39 and f(0) = 9; so the average rate is (9 − 39)/(0 − (−3)) = −10.",
     "estimated_time_seconds": 95,
     "tags": [
       "functions",
@@ -774,7 +774,7 @@
       "grid-in",
       "family:ty_fn_rate_of_change"
     ],
-    "answer_verification": "rate=-3"
+    "answer_verification": "rate=-10"
   },
   {
     "question_id": "sat-math-functions-hard-q17",
@@ -788,38 +788,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = x² − 3x + 5. What is the average rate of change of f over the interval from x = 3 to x = 9?",
+    "prompt": "If f(x) = 3x² + 2x − 9, what is the average rate of change of f between x = 1 and x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "−9",
-        "rationale": "Sign slip."
+        "text": "−20",
+        "rationale": "The sign is wrong. Subtract the inputs in the same order as the outputs."
       },
       {
         "id": "B",
-        "text": "59/9",
-        "rationale": "Use the change in f over the change in x, not f(x₂)/x₂."
-      },
-      {
-        "id": "C",
-        "text": "9",
+        "text": "20",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "76/5",
+        "rationale": "This divides f(5) by 5 and leaves out f(1)."
+      },
+      {
         "id": "D",
-        "text": "54",
-        "rationale": "Divide by the change in x."
+        "text": "80",
+        "rationale": "That is the change in f. Divide it by the change in x, 4."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f(3) = 5 and f(9) = 59; average rate = (59 − (5))/(9 − (3)) = 9.",
+    "correct_choice": "B",
+    "explanation": "f(1) = −4 and f(5) = 76; so the average rate is (76 − (−4))/(5 − 1) = 20.",
     "estimated_time_seconds": 95,
     "tags": [
       "functions",
       "rate-of-change",
       "family:fn_rate_of_change"
     ],
-    "answer_verification": "rate=9"
+    "answer_verification": "rate=20"
   },
   {
     "question_id": "sat-math-functions-hard-q18",
@@ -833,38 +833,38 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = 4, f(1) = 4, and f(2) = 10, what is the value of b?",
+    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = −4, f(1) = 0, and f(2) = 10, what is the value of a?",
     "choices": [
       {
         "id": "A",
         "text": "−3",
-        "rationale": "Correct."
+        "rationale": "The size is right, but the sign is wrong."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is a."
-      },
-      {
-        "id": "C",
-        "text": "4",
+        "text": "−4",
         "rationale": "That is c = f(0)."
       },
       {
+        "id": "C",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0",
-        "rationale": "That is a + b, not a single constant."
+        "text": "1",
+        "rationale": "That is b."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f(0) = c = 4. Then a + b = 0 and 4a + 2b = 6; solving gives a = 3, b = −3.",
+    "correct_choice": "C",
+    "explanation": "f(0) = c = −4. Then f(1) gives a + b = 4, and f(2) gives 4a + 2b = 14. Taking twice the first from the second leaves 2a = 6, so a = 3 and b = 1.",
     "estimated_time_seconds": 100,
     "tags": [
       "functions",
       "graph",
       "family:fn_graph_point"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "sat-math-functions-hard-q19",
@@ -878,34 +878,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "interpret",
-    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = 3, f(1) = 8, and f(2) = 11, what is the value of a?",
+    "prompt": "The function f is defined by f(x) = ax² + bx + c, where a, b, and c are constants. If f(0) = −9, f(1) = −16, and f(2) = −25, what is the value of b?",
     "answer": {
       "type": "numeric",
-      "value": -1,
+      "value": -6,
       "accepted": [
-        "-1"
+        "-6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
+          "value": -1,
+          "note": "That is a."
+        },
+        {
           "value": 6,
-          "note": "That is b."
+          "note": "The size is right, but the sign is wrong."
         },
         {
-          "value": 3,
-          "note": "That is c = f(0)."
-        },
-        {
-          "value": 5,
+          "value": -7,
           "note": "That is a + b, not a single constant."
         },
         {
-          "value": 1,
-          "note": "Sign slip."
+          "value": -9,
+          "note": "That is c = f(0)."
         }
       ]
     },
-    "explanation": "f(0) = c = 3. Then a + b = 5 and 4a + 2b = 8; solving gives a = −1, b = 6.",
+    "explanation": "f(0) = c = −9. Then f(1) gives a + b = −7, and f(2) gives 4a + 2b = −16. Taking twice the first from the second leaves 2a = −2, so a = −1 and b = −6.",
     "estimated_time_seconds": 100,
     "tags": [
       "functions",
@@ -913,7 +913,7 @@
       "grid-in",
       "family:ty_fn_graph_point"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "sat-math-functions-hard-q20",
@@ -927,37 +927,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "For the function f defined by f(x) = −x² − x + 1, what is f(6)?",
+    "prompt": "The function f is defined by f(x) = −2x² + 6x + 6. What is the value of f(−5)?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
-        "rationale": "(−k)² is positive; don't carry the sign through the square."
+        "text": "76",
+        "rationale": "Only (−5) is squared, not (−2)·(−5)."
       },
       {
         "id": "B",
-        "text": "−11",
-        "rationale": "This squares only the coefficient, not x."
+        "text": "26",
+        "rationale": "(−5)² is positive; don't carry the sign through the square."
       },
       {
         "id": "C",
-        "text": "−29",
-        "rationale": "Watch the sign on the middle term."
+        "text": "−74",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−41",
-        "rationale": "Correct."
+        "text": "−14",
+        "rationale": "This squares only the coefficient, not x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(6) = −1·(6)² − 1·(6) + 1 = −36 − 6 + 1 = −41.",
+    "correct_choice": "C",
+    "explanation": "f(−5) = −2(−5)² + 6(−5) + 6 = −50 − 30 + 6 = −74.",
     "estimated_time_seconds": 85,
     "tags": [
       "functions",
       "evaluate",
       "family:fn_evaluate"
     ],
-    "answer_verification": "f(6)=-41"
+    "answer_verification": "f(-5)=-74"
   }
 ]

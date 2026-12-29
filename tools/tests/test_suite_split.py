@@ -19,7 +19,7 @@ import yaml
 
 from tools.tests import helpers
 from tools import generate_content
-from content_gen import hard_sat, passages, psat_math, rw_gen, short_texts, suite_split, teaching_psat, util
+from content_gen import hard_sat, passages, psat_math, rw_gen, short_texts, suite_math, suite_split, teaching_psat, util
 from content_gen.exam_plans import PLANS
 
 SUITE = suite_split.SUITE
@@ -127,14 +127,14 @@ class BuiltTests(unittest.TestCase):
     def test_names_left_out_are_names_of_families(self):
         """A family that is renamed would come back in without a word."""
         built("sat")
-        names = {(fn.__name__, level) for by_level in _TABLES[0].values() for level, fns in by_level.items() for fn in fns}
+        names = {(fn.__name__, level) for table in (_TABLES[0], suite_math.FAMILIES) for by_level in table.values() for level, fns in by_level.items() for fn in fns}
         names = {(n.lstrip("_"), level[0]) for n, level in names}
         for exam in ("psat", "psat89"):
             for name, levels in PLANS[exam].out_of_scope.items():
                 self.assertTrue(any((name, level) in names for level in levels), (exam, name))
 
     def test_no_math_question_goes_outside_its_test(self):
-        young = ("standard deviation", "random sample", "margin of error", "radian", "no solution", "infinitely many", "discriminant",
+        young = ("random sample", "margin of error", "radian", "no solution", "infinitely many", "discriminant",
                  "similar", "parallel lines", "translated", "sin ", "cos ", "tan ", "|x", "f(g(", "undefined", "quartile")
         older = ("randomly assign", "radian", "diagonals does", "quartile", "x⁴", "√(x^", "^(1/", "remainder", "four times as large")
         for exam, words in (("psat89", young), ("psat", older)):
@@ -142,6 +142,9 @@ class BuiltTests(unittest.TestCase):
                 if q["domain"] == "math":
                     for word in words:
                         self.assertNotIn(word, q["prompt"], q["question_id"])
+                    # its list has the standard deviation only to compare data sets by eye (Table A37)
+                    if exam == "psat89" and "standard deviation" in json.dumps(q, ensure_ascii=False):
+                        self.assertIn("family:sg_two_spreads", q["tags"], q["question_id"])
                     if exam == "psat89":            # a root only where a quadratic leaves one: "x = 3 ± √k"
                         self.assertNotRegex(q["prompt"], r"(?<!± )√", q["question_id"])
                     self.assertNotRegex(q["prompt"], r"(sin|cos)\([^)]*\)° = (sin|cos)", q["question_id"])
@@ -269,9 +272,10 @@ class SampleFamilyTests(unittest.TestCase):
                         want = {"easy": lambda: n[2] * n[1] / n[0], "medium": lambda: (n[0] - n[2] - n[3]) * n[1] / n[0],
                                 "hard": lambda: n[1] * n[0] / n[2]}[tier]()
                     else:
-                        want = {"easy": lambda: n[0] * n[1], "medium": lambda: n[1] / n[0] * n[2],
+                        want = {"easy": lambda: n[1] * n[2], "medium": lambda: n[1] / n[0] * n[2],
                                 "hard": lambda: (n[0] * n[1] + n[2] * n[3]) / (n[0] + n[2])}[tier]()
                     self.assertEqual(self.right(body), want, body["prompt"])
+                    self.assertEqual(helpers.body_problems(body), [], body["prompt"])
                     self.assertNotIn("margin", body["prompt"])
                     if body.get("choices"):
                         values = [number(c["text"]) for c in body["choices"]]

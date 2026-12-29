@@ -10,39 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 20 bacteria in a culture triples every hour. How many will there be after 3 hours?",
+    "subskill": "from_two_points",
+    "prompt": "The function f(x) = a·bˣ has f(0) = 8 and f(1) = 32. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "29",
-        "rationale": "This adds instead of repeatedly multiplying."
+        "text": "f(x) = 4·8ˣ",
+        "rationale": "At x = 0 this gives 4."
       },
       {
         "id": "B",
-        "text": "1620",
-        "rationale": "This is one period too late."
+        "text": "f(x) = 8·24ˣ",
+        "rationale": "24 is the difference of the two values. The base is their quotient."
       },
       {
         "id": "C",
-        "text": "540",
+        "text": "f(x) = 8·4ˣ",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "180",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
+        "text": "f(x) = 8 + 24x",
+        "rationale": "That fits both points, but it is a linear function, not one of the form a·bˣ."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Multiply by 3 each hour: 20 × 3^3 = 540.",
-    "estimated_time_seconds": 80,
+    "explanation": "f(0) = a, so a = 8. f(1) = ab, so b = 32/8 = 4.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_value"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "val=540"
+    "answer_verification": "f(x) = 8·4ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q02",
@@ -55,40 +55,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 8 bacteria in a culture doubles every hour. Which expression gives the population after t hours?",
+    "subskill": "features",
+    "prompt": "Which statement about f(x) = 7·(3/2)ˣ is true?",
     "choices": [
       {
         "id": "A",
-        "text": "8·2·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
+        "text": "f is decreasing, and f(x) approaches 0 as x approaches −∞.",
+        "rationale": "The base 3/2 is greater than 1, so the outputs grow as x grows."
       },
       {
         "id": "B",
-        "text": "8^t·2",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
+        "text": "f is increasing, and f(x) approaches 0 as x approaches ∞.",
+        "rationale": "As x approaches ∞ the outputs increase without bound. They come close to 0 at the other end."
       },
       {
         "id": "C",
-        "text": "8·2^t",
+        "text": "f is increasing, and f(x) approaches 0 as x approaches −∞.",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8 + 2·t",
-        "rationale": "This adds a constant each period instead of multiplying."
+        "text": "f is decreasing, and f(x) approaches 0 as x approaches ∞.",
+        "rationale": "The base 3/2 is greater than 1, so the outputs grow as x grows."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Each hour multiplies the amount by 2, so after t hours the population is 8·2^t.",
-    "estimated_time_seconds": 90,
+    "explanation": "The base 3/2 is greater than 1, so each step to the right enlarges the output. Going left, the outputs come as close to 0 as you like.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "answer_verification": "model 8·2^t"
+    "answer_verification": "f is increasing, and f(x) approaches 0 as x approaches −∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q03",
@@ -101,40 +100,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 150(1.12)^t models the number of fish in a lake t years after it was first measured. What was the initial value?",
+    "subskill": "equivalent_forms",
+    "prompt": "Which function is equal to f(x) = 4^(x + 3) for all x?",
     "choices": [
       {
         "id": "A",
-        "text": "150",
-        "rationale": "Correct."
+        "text": "g(x) = 12ˣ",
+        "rationale": "The base stays the same. A number added to x becomes a factor in front."
       },
       {
         "id": "B",
-        "text": "66",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "g(x) = (1/64)·4ˣ",
+        "rationale": "4³ is 64."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "g(x) = 64·4ˣ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "78",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "g(x) = 4ˣ + 64",
+        "rationale": "Adding in the exponent multiplies the powers. It does not add them."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "At t = 0, f(0) = 150·(1.12)⁰ = 150.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "C",
+    "explanation": "4^(x + 3) = 4³·4ˣ, and 4³ = 64. A shift of this graph to the left is the same as a vertical dilation.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "f(0)=150"
+    "answer_verification": "g(x) = 64·4ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q04",
@@ -147,39 +145,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A count of 5 cells is multiplied by 10 every hour. After how many hours will the count first reach 5000?",
+    "subskill": "linear_or_exponential",
+    "prompt": "For a function f, f(0) = 7. Each time x increases by 3, f(x) is multiplied by 27. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "1000",
-        "rationale": "That is the growth multiple, not the number of periods."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "That is one period too few."
-      },
-      {
-        "id": "C",
-        "text": "3",
+        "text": "f(x) = 7·3ˣ",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f(x) = 7·9ˣ",
+        "rationale": "The factor for one step, used 3 times, must give 27. Take a root; do not divide."
+      },
+      {
+        "id": "C",
+        "text": "f(x) = 7·27ˣ",
+        "rationale": "That multiplies by 27 each time x increases by 1."
+      },
+      {
         "id": "D",
-        "text": "4",
-        "rationale": "That is one period too many."
+        "text": "f(x) = 7 + 9x",
+        "rationale": "That adds the same amount in each step. This function is multiplied by the same factor."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "5·10^t = 5000 → 10^t = 1000 = 10^3 → t = 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "For one step the factor b has b³ = 27, so b = 3. The value at x = 0 is 7.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "linear",
+      "family:xf_linear_or_exponential"
     ],
-    "answer_verification": "5*10^3=5000"
+    "answer_verification": "f(x) = 7·3ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q05",
@@ -192,40 +190,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "Amara deposits $1000 in an account that earns 6% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "subskill": "units_of_time",
+    "prompt": "The mass of a crystal, in milligrams, is modeled by M(t) = 60(1.04)ᵗ, where t is measured in days. By what factor is it multiplied over any 3 days?",
     "choices": [
       {
         "id": "A",
-        "text": "$1,120",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "1 + 3(0.04)",
+        "rationale": "That adds 4% of the starting value 3 times. The growth compounds."
       },
       {
         "id": "B",
-        "text": "$1,191.02",
-        "rationale": "That is one year too many."
+        "text": "60(1.04)³",
+        "rationale": "That is the value of M(3). The starting value 60 is not part of the factor."
       },
       {
         "id": "C",
-        "text": "$120",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "(1.04)^(1/3)",
+        "rationale": "That is the factor for one third of a day."
       },
       {
         "id": "D",
-        "text": "$1,123.60",
+        "text": "(1.04)³",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "A = P(1 + r)^t = 1000(1.06)^2 = 1123.60.",
-    "estimated_time_seconds": 85,
+    "explanation": "M(t + 3)/M(t) = (1.04)^(t + 3)/(1.04)ᵗ = (1.04)³, whatever t is.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "models",
+      "family:xf_units"
     ],
-    "answer_verification": "A=1123.60"
+    "answer_verification": "(1.04)³"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q06",
@@ -238,40 +235,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "Which of the following functions models exponential growth?",
+    "subskill": "shifted_models",
+    "prompt": "A loaf of bread at 85°C is left in a room at 20°C. Every minute the difference between its temperature and the temperature of the room is multiplied by 0.96. Which function gives its temperature, in degrees Celsius, after t minutes?",
     "choices": [
       {
         "id": "A",
-        "text": "f(t) = 1500 − 24t",
-        "rationale": "Subtracting a fixed amount each period is linear decay."
-      },
-      {
-        "id": "B",
-        "text": "f(t) = 1500 + 24t",
-        "rationale": "Adding a fixed amount each period is linear growth."
-      },
-      {
-        "id": "C",
-        "text": "f(t) = 1500(3)^t",
+        "text": "T(t) = 20 + 65(0.96)ᵗ",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "T(t) = 85(0.96)ᵗ",
+        "rationale": "That temperature would go down to 0°C. It is the difference from the room that shrinks by equal factors."
+      },
+      {
+        "id": "C",
+        "text": "T(t) = 20 + 85(0.96)ᵗ",
+        "rationale": "This gives T(0) = 105. The difference at the start is 85 − 20 = 65."
+      },
+      {
         "id": "D",
-        "text": "f(t) = 1500(0.8)^t",
-        "rationale": "A base less than 1 gives exponential decay."
+        "text": "T(t) = 65 + 20(0.96)ᵗ",
+        "rationale": "This temperature goes down to 65°C, not to 20°C."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Exponential functions have t in the exponent; the base above 1 gives exponential growth: f(t) = 1500(3)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "The difference starts at 85 − 20 = 65 and is 65(0.96)ᵗ after t minutes. The temperature is the difference plus 20.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "transformations",
+      "family:xf_shifted"
     ],
-    "answer_verification": "f(t) = 1500(3)^t"
+    "answer_verification": "T(t) = 20 + 65(0.96)ᵗ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q07",
@@ -284,39 +281,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "There are 2 subscribers to a newsletter, and the number triples each month. How many subscribers are there after 3 months?",
+    "subskill": "natural_base",
+    "prompt": "A quantity is modeled by Q(t) = 20e^(−0.05t) for t ≥ 0. Which statement is true?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "This adds instead of repeatedly multiplying."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "This grows linearly (×r×time) instead of exponentially."
-      },
-      {
-        "id": "C",
-        "text": "54",
+        "text": "It starts at 20 and decreases as t grows.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "It starts at 0.05 and is multiplied by 20 in each step.",
+        "rationale": "Q(0) = 20, and −0.05 belongs to the exponent."
+      },
+      {
+        "id": "C",
+        "text": "It starts at 20 and changes by −0.05 in each unit of t.",
+        "rationale": "An exponential model changes by equal factors, not by equal amounts."
+      },
+      {
         "id": "D",
-        "text": "162",
-        "rationale": "This is one period too late."
+        "text": "It starts at 20 and increases as t grows.",
+        "rationale": "The base e is greater than 1, and the exponent −0.05t falls as t grows."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Multiply by 3 each month: 2 × 3^3 = 54.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Q(0) = 20e⁰ = 20. Since e is about 2.718, e^(−0.05t) shrinks as t grows.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_value"
+      "natural-base",
+      "family:xf_natural"
     ],
-    "answer_verification": "val=54"
+    "answer_verification": "It starts at 20 and decreases as t grows."
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q08",
@@ -329,40 +326,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 60 users of an app quadruples every month. Which expression gives the population after t months?",
+    "subskill": "from_two_points",
+    "prompt": "The function f(x) = a·bˣ has f(0) = 7 and f(1) = 14. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "60^t·4",
-        "rationale": "The repeating growth factor is the base raised to t, applied to the starting amount."
+        "text": "f(x) = 7 + 7x",
+        "rationale": "That fits both points, but it is a linear function, not one of the form a·bˣ."
       },
       {
         "id": "B",
-        "text": "60 + 4·t",
-        "rationale": "This adds a constant each period instead of multiplying."
+        "text": "f(x) = 7·7ˣ",
+        "rationale": "7 is the difference of the two values. The base is their quotient."
       },
       {
         "id": "C",
-        "text": "60·4·t",
-        "rationale": "This models linear change (a fixed amount each period), not repeated multiplication."
+        "text": "f(x) = 2·7ˣ",
+        "rationale": "At x = 0 this gives 2."
       },
       {
         "id": "D",
-        "text": "60·4^t",
+        "text": "f(x) = 7·2ˣ",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Each month multiplies the amount by 4, so after t months the population is 60·4^t.",
-    "estimated_time_seconds": 90,
+    "explanation": "f(0) = a, so a = 7. f(1) = ab, so b = 14/7 = 2.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "model 60·4^t"
+    "answer_verification": "f(x) = 7·2ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q09",
@@ -375,40 +371,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 80(0.7)^t models the number of fish in a lake t years after it was first measured. What was the initial value?",
+    "subskill": "features",
+    "prompt": "Which statement about f(x) = 7·(1/3)ˣ is true?",
     "choices": [
       {
         "id": "A",
-        "text": "56",
-        "rationale": "That is the value after one year."
-      },
-      {
-        "id": "B",
-        "text": "39",
-        "rationale": "That is the value after two periods."
-      },
-      {
-        "id": "C",
-        "text": "80",
+        "text": "f is decreasing, and f(x) approaches 0 as x approaches ∞.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "f is increasing, and f(x) approaches 0 as x approaches −∞.",
+        "rationale": "The base 1/3 is less than 1, so the outputs shrink as x grows."
+      },
+      {
+        "id": "C",
+        "text": "f is decreasing, and f(x) approaches 0 as x approaches −∞.",
+        "rationale": "As x approaches −∞ the outputs increase without bound. They come close to 0 at the other end."
+      },
+      {
         "id": "D",
-        "text": "30",
-        "rationale": "That is the percent rate, not the starting value."
+        "text": "f is increasing, and f(x) approaches 0 as x approaches ∞.",
+        "rationale": "The base 1/3 is less than 1, so the outputs shrink as x grows."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "At t = 0, f(0) = 80·(0.7)⁰ = 80.",
-    "estimated_time_seconds": 65,
+    "correct_choice": "A",
+    "explanation": "The base 1/3 is less than 1, so each step to the right shrinks the output. Going right, the outputs come as close to 0 as you like.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "end-behavior",
+      "family:xf_features"
     ],
-    "answer_verification": "f(0)=80"
+    "answer_verification": "f is decreasing, and f(x) approaches 0 as x approaches ∞."
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q10",
@@ -421,39 +416,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A count of 100 rabbits is multiplied by 3 every year. After how many years will the count first reach 900?",
+    "subskill": "equivalent_forms",
+    "prompt": "Which function is equal to f(x) = 3^(x + 2) for all x?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That is one period too few."
+        "text": "g(x) = 6ˣ",
+        "rationale": "The base stays the same. A number added to x becomes a factor in front."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is one period too many."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "g(x) = 9·3ˣ",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "g(x) = (1/9)·3ˣ",
+        "rationale": "3² is 9."
+      },
+      {
         "id": "D",
-        "text": "9",
-        "rationale": "That is the growth multiple, not the number of periods."
+        "text": "g(x) = 3ˣ + 9",
+        "rationale": "Adding in the exponent multiplies the powers. It does not add them."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "100·3^t = 900 → 3^t = 9 = 3^2 → t = 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "3^(x + 2) = 3²·3ˣ, and 3² = 9. A shift of this graph to the left is the same as a vertical dilation.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_periods"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "100*3^2=900"
+    "answer_verification": "g(x) = 9·3ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q11",
@@ -466,40 +461,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "Oscar deposits $4000 in an account that earns 2% interest, compounded annually. What is the balance, in dollars, after 2 years?",
+    "subskill": "linear_or_exponential",
+    "prompt": "For a function f, f(0) = 7. Each time x increases by 2, f(x) is multiplied by 4. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "$4,161.60",
-        "rationale": "Correct."
+        "text": "f(x) = 7·4ˣ",
+        "rationale": "That multiplies by 4 each time x increases by 1."
       },
       {
         "id": "B",
-        "text": "$4,160",
-        "rationale": "Compound interest multiplies each year; it doesn't add the same amount."
+        "text": "f(x) = 7 + 2x",
+        "rationale": "That adds the same amount in each step. This function is multiplied by the same factor."
       },
       {
         "id": "C",
-        "text": "$4,244.83",
-        "rationale": "That is one year too many."
+        "text": "f(x) = 7·4^(2x)",
+        "rationale": "In x steps there are x/2 multiplications by 4, not 2x."
       },
       {
         "id": "D",
-        "text": "$160",
-        "rationale": "That is only the interest earned, not the balance."
+        "text": "f(x) = 7·2ˣ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A = P(1 + r)^t = 4000(1.02)^2 = 4161.60.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "For one step the factor b has b² = 4, so b = 2. The value at x = 0 is 7.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "linear",
+      "family:xf_linear_or_exponential"
     ],
-    "answer_verification": "A=4161.60"
+    "answer_verification": "f(x) = 7·2ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-easy-q12",
@@ -512,39 +506,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "Which of the following functions models exponential growth?",
+    "subskill": "units_of_time",
+    "prompt": "The mass of a crystal, in milligrams, is modeled by M(t) = 500(1.02)ᵗ, where t is measured in days. By what factor is it multiplied over any 5 days?",
     "choices": [
       {
         "id": "A",
-        "text": "f(t) = 1500 + 27t",
-        "rationale": "Adding a fixed amount each period is linear growth."
+        "text": "(1.02)⁵",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "f(t) = 1500(0.5)^t",
-        "rationale": "A base less than 1 gives exponential decay."
+        "text": "1 + 5(0.02)",
+        "rationale": "That adds 2% of the starting value 5 times. The growth compounds."
       },
       {
         "id": "C",
-        "text": "f(t) = 1500 − 27t",
-        "rationale": "Subtracting a fixed amount each period is linear decay."
+        "text": "5(1.02)",
+        "rationale": "The factor 1.02 is used 5 times, so it is raised to the power 5."
       },
       {
         "id": "D",
-        "text": "f(t) = 1500(1.05)^t",
-        "rationale": "Correct."
+        "text": "500(1.02)⁵",
+        "rationale": "That is the value of M(5). The starting value 500 is not part of the factor."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Exponential functions have t in the exponent; the base above 1 gives exponential growth: f(t) = 1500(1.05)^t.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "M(t + 5)/M(t) = (1.02)^(t + 5)/(1.02)ᵗ = (1.02)⁵, whatever t is.",
+    "estimated_time_seconds": 60,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "family:xf_units"
     ],
-    "answer_verification": "f(t) = 1500(1.05)^t"
+    "answer_verification": "(1.02)⁵"
   }
 ]

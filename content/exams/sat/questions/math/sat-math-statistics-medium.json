@@ -11,7 +11,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "What is the mean (average) of the data set 6, 10, 20, 28, 37, 19?",
+    "prompt": "A sample of 6 packages had weights, in pounds, of 7, 33, 24, 13, 13, 30. What is the mean weight?",
     "choices": [
       {
         "id": "A",
@@ -20,17 +20,17 @@
       },
       {
         "id": "B",
-        "text": "21",
-        "rationale": "Recheck the sum before dividing."
+        "text": "24",
+        "rationale": "There are 6 values, so divide by 6, not by 5."
       },
       {
         "id": "C",
-        "text": "39/2",
-        "rationale": "This is the median, not the mean."
+        "text": "120",
+        "rationale": "This is the sum; divide by the count."
       },
       {
         "id": "D",
-        "text": "31",
+        "text": "26",
         "rationale": "This is the range, not the mean."
       }
     ],
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "spread",
-    "prompt": "Data set A: 32, 33, 34, 34, 34, 35\nData set B: 19, 19, 24, 28, 40, 49\nWhich statement about the standard deviations of the two data sets is true?",
+    "prompt": "Data set A: 39, 39, 39, 43, 55, 59\nData set B: 47, 48, 48, 50, 50, 51\nWhich statement about the standard deviations of the two data sets is true?",
     "choices": [
       {
         "id": "A",
-        "text": "The standard deviation of data set B is greater than that of data set A.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The standard deviation of data set A is greater because its values are larger.",
-        "rationale": "Standard deviation measures spread, not size."
-      },
-      {
-        "id": "C",
         "text": "The two data sets have the same standard deviation.",
         "rationale": "The spreads clearly differ."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "The standard deviation of data set A is greater than that of data set B.",
-        "rationale": "Set A's values cluster tightly around 34; set B's are spread out."
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The standard deviation of data set B is greater because its values are larger.",
+        "rationale": "Standard deviation measures spread, not size."
+      },
+      {
+        "id": "D",
+        "text": "The standard deviation of data set B is greater than that of data set A.",
+        "rationale": "Set B's values cluster tightly around 49; set A's are spread out."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
+    "correct_choice": "B",
+    "explanation": "Set A's values are far from the center; set B's are within 2 of it. Larger spread means larger standard deviation.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "standard-deviation",
       "family:st_spread"
     ],
-    "answer_verification": "wide=B"
+    "answer_verification": "wide=A"
   },
   {
     "question_id": "sat-math-statistics-medium-q03",
@@ -101,23 +101,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 4, 6, 33, 24, 10, 22?",
+    "prompt": "What is the median of the data set 24, 30, 25, 27, 10, 11?",
     "answer": {
       "type": "numeric",
-      "value": 16,
+      "value": 24.5,
       "accepted": [
-        "16"
+        "49/2",
+        "24.5"
       ],
       "tolerance": 0.0
     },
-    "explanation": "Ordered: 4, 6, 10, 22, 24, 33; the median is the average of 10 and 22: 16.",
+    "explanation": "Ordered: 10, 11, 24, 25, 27, 30; the median is the average of 24 and 25: 49/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "grid-in",
       "family:st_gridin"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "val=49/2"
   },
   {
     "question_id": "sat-math-statistics-medium-q04",
@@ -131,38 +132,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "Yara's scores on the first 5 quizzes were 16, 32, 24, 20, 13. What score does Yara need on the sixth quiz for the mean of all 6 scores to be exactly 23?",
+    "prompt": "Nina's scores on the first 5 quizzes were 19, 21, 11, 14, 31. What score does Nina need on the sixth quiz for the mean of all 6 scores to be exactly 23?",
     "choices": [
       {
         "id": "A",
-        "text": "33",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "The total must cover 6 scores, 23 × 6, not 5."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "Arithmetic slip."
+        "text": "138",
+        "rationale": "That is the required total, not the last score."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+        "text": "42",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "138",
-        "rationale": "That is the required total, not the last score."
+        "text": "23",
+        "rationale": "The missing score must balance the others; it isn't simply the target mean."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Required total = 23 × 6 = 138; 138 − 105 = 33.",
+    "correct_choice": "C",
+    "explanation": "Required total = 23 × 6 = 138; 138 − 96 = 42.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
       "mean",
       "family:st_missing_value"
     ],
-    "answer_verification": "missing=33"
+    "answer_verification": "missing=42"
   },
   {
     "question_id": "sat-math-statistics-medium-q05",
@@ -176,370 +177,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 25 students. What is the median of the data?",
+    "prompt": "The table summarizes data for 33 games. What is the median of the data?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "33/2",
+        "rationale": "That is the position of the middle, not its value."
       },
       {
         "id": "B",
-        "text": "82/25",
-        "rationale": "That is the mean, not the median."
+        "text": "4",
+        "rationale": "That value occurs most often; the median is the middle one."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "That is the mode, not the median."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "The median is the middle of the 25 responses, not the middle listed value."
+        "text": "10/3",
+        "rationale": "That is the mean, not the median."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "List the 25 responses in order using the frequencies; the middle value is 4.",
+    "correct_choice": "C",
+    "explanation": "Of 33 values in order, the median is the 17th. Adding up the frequencies row by row gives 2, 10, 17, 26, 33, so that value is 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "table",
       "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "1",
-            "4"
-          ],
-          [
-            "2",
-            "4"
-          ],
-          [
-            "3",
-            "3"
-          ],
-          [
-            "4",
-            "9"
-          ],
-          [
-            "5",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q06",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 4, 7, 30, 34, 40. If the value 56 is added to the set, what is the mean of the new data set?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "57/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "23",
-        "rationale": "That is the old mean."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "The mean is not the added value."
-      },
-      {
-        "id": "D",
-        "text": "171/5",
-        "rationale": "The count increases to 6 as well."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "New total = 115 + 56 = 171; new count = 6; mean = 57/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "mean",
-      "change",
-      "family:st_change_effect"
-    ],
-    "answer_verification": "val=57/2"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q07",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 13 responses, Group B: 12). Which statement about the means and standard deviations is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group B has the larger standard deviation.",
-        "rationale": "Group B's data clusters near the center, so its standard deviation is smaller."
-      },
-      {
-        "id": "B",
-        "text": "The two groups have the same mean and the same standard deviation.",
-        "rationale": "At least the spreads differ: one group clusters, the other does not."
-      },
-      {
-        "id": "C",
-        "text": "The mean of Group A is less than the mean of Group B, and Group A has the larger standard deviation.",
-        "rationale": "Mean A = 3.00, mean B = 2.75."
-      },
-      {
-        "id": "D",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group A has the larger standard deviation.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Mean A = 3.00, mean B = 2.75; Group A's responses sit far from the center, so its standard deviation is larger.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "table",
-      "standard-deviation",
-      "family:st_compare_tables"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Number of responses by value",
-        "headers": [
-          "Value",
-          "Group A",
-          "Group B"
-        ],
-        "rows": [
-          [
-            "1",
-            "5",
-            "1"
-          ],
-          [
-            "2",
-            "1",
-            "3"
-          ],
-          [
-            "3",
-            "0",
-            "6"
-          ],
-          [
-            "4",
-            "3",
-            "2"
-          ],
-          [
-            "5",
-            "4",
-            "0"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "wide=A"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q08",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "Noah's scores on the first 4 quizzes were 34, 3, 11, 28. What score does Noah need on the fifth quiz for the mean of all 5 scores to be exactly 19?",
-    "answer": {
-      "type": "numeric",
-      "value": 19,
-      "accepted": [
-        "19"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 95,
-          "note": "That is the required total, not the last score."
-        }
-      ]
-    },
-    "explanation": "Required total = 19 × 5 = 95; 95 − 76 = 19.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "grid-in",
-      "family:ty_st_missing_value"
-    ],
-    "answer_verification": "missing=19"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q09",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The data set 13, 23, 29, 31, 44 has mean 28. If the value 109 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13.5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "41.5",
-        "rationale": "That is the new mean, not the increase."
-      },
-      {
-        "id": "C",
-        "text": "18.17",
-        "rationale": "Compute the new mean, then subtract the old mean."
-      },
-      {
-        "id": "D",
-        "text": "81",
-        "rationale": "The outlier's excess is shared among all 6 values."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "New mean = (140 + 109)/6 = 83/2; increase = 83/2 − 28 = 27/2. ≈ 13.5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "outlier",
-      "family:st_outlier_effect"
-    ],
-    "answer_verification": "inc=27/2"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q10",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "What is the interquartile range of the data set 3, 16, 47, 20, 41, 33, 12, 46?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "87/2",
-        "rationale": "Subtract Q1 from Q3."
-      },
-      {
-        "id": "B",
-        "text": "53/2",
-        "rationale": "That is the median."
-      },
-      {
-        "id": "C",
-        "text": "59/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "44",
-        "rationale": "That is the range, not the interquartile range."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Ordered: 3, 12, 16, 20, 33, 41, 46, 47. Q1 = 14, Q3 = 87/2; IQR = 87/2 − 14 = 59/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "statistics",
-      "quartiles",
-      "family:st_quartiles"
-    ],
-    "answer_verification": "q1=14,q3=87/2"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q11",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 28 games. What is the median of the data?",
-    "answer": {
-      "type": "numeric",
-      "value": 3,
-      "accepted": [
-        "3"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 3.2142857142857144,
-          "note": "That is the mean, not the median."
-        },
-        {
-          "value": 14,
-          "note": "That is the position of the middle, not its value."
-        },
-        {
-          "value": 2,
-          "note": "That is the mode, not the median."
-        }
-      ]
-    },
-    "explanation": "List the 28 responses in order using the frequencies; the middle two values average to 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "grid-in",
-      "family:ty_st_frequency_table"
     ],
     "stimulus": {
       "type": "table",
@@ -556,231 +223,19 @@
           ],
           [
             "2",
-            "9"
+            "8"
           ],
           [
             "3",
-            "4"
-          ],
-          [
-            "4",
             "7"
           ],
           [
-            "5",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q12",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "The shoe sizes of 8 players are 29, 5, 16, 4, 16, 28, 16, 26. What is the mode of the sizes?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "35/2",
-        "rationale": "This is the mean, not the mode."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "This is the greatest value, not the most frequent."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "This is the least value, not the most frequent."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The value 16 appears three times, more than any other value, so it is the mode.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "statistics",
-      "mode",
-      "family:st_center_list"
-    ],
-    "answer_verification": "mode=16"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q13",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "spread",
-    "prompt": "Data set A: 39, 39, 40, 42, 42, 43\nData set B: 26, 26, 26, 35, 35, 51\nWhich statement about the standard deviations of the two data sets is true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The standard deviation of data set A is greater than that of data set B.",
-        "rationale": "Set A's values cluster tightly around 41; set B's are spread out."
-      },
-      {
-        "id": "B",
-        "text": "The standard deviation of data set B is greater than that of data set A.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The two data sets have the same standard deviation.",
-        "rationale": "The spreads clearly differ."
-      },
-      {
-        "id": "D",
-        "text": "The standard deviation of data set A is greater because its values are larger.",
-        "rationale": "Standard deviation measures spread, not size."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "standard-deviation",
-      "family:st_spread"
-    ],
-    "answer_verification": "wide=B"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q14",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_median_mode",
-    "prompt": "Omar's scores on the first 4 quizzes were 22, 2, 16, 12. What score does Omar need on the fifth quiz for the mean of all 5 scores to be exactly 14?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "The missing score must balance the others; it isn't simply the target mean."
-      },
-      {
-        "id": "D",
-        "text": "70",
-        "rationale": "That is the required total, not the last score."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Required total = 14 × 5 = 70; 70 − 52 = 18.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "statistics",
-      "mean",
-      "family:st_missing_value"
-    ],
-    "answer_verification": "missing=18"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q15",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "mean_median_mode",
-    "prompt": "The table summarizes data for 26 students. What is the median of the data?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "That is the mode, not the median."
-      },
-      {
-        "id": "B",
-        "text": "35/13",
-        "rationale": "That is the mean, not the median."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "The median is the middle of the 26 responses, not the middle listed value."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "List the 26 responses in order using the frequencies; the middle two values average to 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "table",
-      "family:st_frequency_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Number of pets",
-          "Number of students"
-        ],
-        "rows": [
-          [
-            "0",
-            "2"
-          ],
-          [
-            "1",
-            "4"
-          ],
-          [
-            "2",
-            "3"
-          ],
-          [
-            "3",
-            "8"
-          ],
-          [
             "4",
             "9"
+          ],
+          [
+            "5",
+            "7"
           ]
         ]
       }
@@ -788,86 +243,7 @@
     "answer_verification": "val=3"
   },
   {
-    "question_id": "sat-math-statistics-medium-q16",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "statistics",
-    "lesson_id": "sat-math-statistics-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "mean_median_mode",
-    "prompt": "The table shows the results of a survey of 25 students. What is the mean number of siblings per student?",
-    "answer": {
-      "type": "numeric",
-      "value": 1.96,
-      "accepted": [
-        "1.96",
-        "49/25"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 2,
-          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
-        },
-        {
-          "value": 9.8,
-          "note": "Divide by the 25 students, not by the 5 rows."
-        },
-        {
-          "value": 49,
-          "note": "This is the total number of siblings. Divide by 25."
-        }
-      ]
-    },
-    "explanation": "Multiply each number of siblings by its frequency and add: 0·4 + 1·8 + 2·3 + 3·5 + 4·5 = 49. Divide by 25: 49/25 = 1.96.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "mean",
-      "table",
-      "grid-in",
-      "family:ty_mean_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "Number of siblings",
-          "Frequency"
-        ],
-        "rows": [
-          [
-            "0",
-            "4"
-          ],
-          [
-            "1",
-            "8"
-          ],
-          [
-            "2",
-            "3"
-          ],
-          [
-            "3",
-            "5"
-          ],
-          [
-            "4",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "answer=49/25"
-  },
-  {
-    "question_id": "sat-math-statistics-medium-q17",
+    "question_id": "sat-math-statistics-medium-q06",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -878,31 +254,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "A data set consists of 4, 15, 16, 19, 36. If the value 70 is added to the set, what is the mean of the new data set? (Round to the nearest hundredth.)",
+    "prompt": "A data set consists of 7, 10, 12, 22, 44. If the value 73 is added to the set, what is the mean of the new data set?",
     "choices": [
       {
         "id": "A",
-        "text": "70",
+        "text": "73",
         "rationale": "The mean is not the added value."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "19",
         "rationale": "That is the old mean."
       },
       {
         "id": "C",
-        "text": "26.67",
+        "text": "28",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "32",
+        "text": "168/5",
         "rationale": "The count increases to 6 as well."
       }
     ],
     "correct_choice": "C",
-    "explanation": "New total = 90 + 70 = 160; new count = 6; mean = 80/3. ≈ 26.67.",
+    "explanation": "New total = 95 + 73 = 168; new count = 6; mean = 28.",
     "estimated_time_seconds": 85,
     "tags": [
       "statistics",
@@ -910,10 +286,10 @@
       "change",
       "family:st_change_effect"
     ],
-    "answer_verification": "val=80/3"
+    "answer_verification": "val=28"
   },
   {
-    "question_id": "sat-math-statistics-medium-q18",
+    "question_id": "sat-math-statistics-medium-q07",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -924,31 +300,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "spread",
-    "prompt": "The table shows how many responses in two groups took each value (Group A: 14 responses, Group B: 14). Which statement about the means and standard deviations is true?",
+    "prompt": "The table shows how many responses in two groups took each value (Group A: 15 responses, Group B: 17). Which statement about the means and standard deviations is true?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group B has the larger standard deviation.",
-        "rationale": "Group B's data clusters near the center, so its standard deviation is smaller."
+        "text": "The mean of Group A is less than the mean of Group B, and Group A has the larger standard deviation.",
+        "rationale": "Group A's data clusters near the center, so its standard deviation is smaller."
       },
       {
         "id": "B",
-        "text": "The mean of Group A is greater than the mean of Group B, and Group A has the larger standard deviation.",
+        "text": "The mean of Group A is less than the mean of Group B, and Group B has the larger standard deviation.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The mean of Group A is less than the mean of Group B, and Group A has the larger standard deviation.",
-        "rationale": "Mean A = 3.14, mean B = 3.00."
+        "text": "The two groups have the same mean and the same standard deviation.",
+        "rationale": "At least the spreads differ: one group clusters, the other does not."
       },
       {
         "id": "D",
-        "text": "The two groups have the same mean and the same standard deviation.",
-        "rationale": "At least the spreads differ: one group clusters, the other does not."
+        "text": "The mean of Group A is greater than the mean of Group B, and Group B has the larger standard deviation.",
+        "rationale": "Mean A = 3, and mean B ≈ 3.29."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Mean A = 3.14, mean B = 3.00; Group A's responses sit far from the center, so its standard deviation is larger.",
+    "explanation": "Mean A = 3, and mean B ≈ 3.29. Group B has many responses far from its mean, so its standard deviation is larger.",
     "estimated_time_seconds": 90,
     "tags": [
       "statistics",
@@ -968,33 +344,777 @@
         "rows": [
           [
             "1",
-            "4",
-            "0"
+            "0",
+            "6"
           ],
           [
             "2",
-            "3",
-            "3"
+            "4",
+            "1"
           ],
           [
             "3",
-            "0",
-            "8"
+            "7",
+            "0"
           ],
           [
             "4",
-            "1",
-            "3"
+            "4",
+            "2"
           ],
           [
             "5",
-            "6",
-            "0"
+            "0",
+            "8"
           ]
         ]
       }
     },
-    "answer_verification": "wide=A"
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q08",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "Liam's scores on the first 4 quizzes were 30, 11, 16, 10. What score does Liam need on the fifth quiz for the mean of all 5 scores to be exactly 22?",
+    "answer": {
+      "type": "numeric",
+      "value": 43,
+      "accepted": [
+        "43"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16.75,
+          "note": "That is the mean of the first 4 scores."
+        },
+        {
+          "value": 110,
+          "note": "That is the required total, not the last score."
+        },
+        {
+          "value": 22,
+          "note": "The missing score must balance the others; it isn't simply the target mean."
+        },
+        {
+          "value": 21,
+          "note": "The total must cover 5 scores, 22 × 5, not 4."
+        }
+      ]
+    },
+    "explanation": "Required total = 22 × 5 = 110; 110 − 67 = 43.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "mean",
+      "grid-in",
+      "family:ty_st_missing_value"
+    ],
+    "answer_verification": "missing=43"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q09",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The data set 19, 26, 27, 30, 38 has mean 28. If the value 102 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12.33",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "This divides 102 by 6 but leaves out the change in the count of the other values."
+      },
+      {
+        "id": "C",
+        "text": "40.33",
+        "rationale": "That is the new mean, not the increase."
+      },
+      {
+        "id": "D",
+        "text": "74",
+        "rationale": "That is how far 102 lies above the old mean. The 6 values share it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "New mean = (140 + 102)/6 = 121/3; increase = 121/3 − 28 = 37/3 ≈ 12.33.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "outlier",
+      "family:st_outlier_effect"
+    ],
+    "answer_verification": "inc=37/3"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q10",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The dot plot shows the number of goals in each of 10 games. What is the mean of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4.33",
+        "rationale": "This averages the values on the axis once each. Every dot counts."
+      },
+      {
+        "id": "B",
+        "text": "3.7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6.17",
+        "rationale": "Divide by the number of dots, 10, not by the number of different values."
+      },
+      {
+        "id": "D",
+        "text": "2.5",
+        "rationale": "That is the median."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each dot is one value. They add up to 1·4 + 4·1 + 6·1 + 7·1 + 8·2 = 37, and 37 ÷ 10 = 3.7.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "statistics",
+      "dot-plot",
+      "mean",
+      "family:sg_dot_plot"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Goals",
+        "x_min": 0,
+        "x_max": 9,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dots": {
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              2
+            ]
+          ]
+        },
+        "alt": "1 dot at 0, 4 dots at 1, 1 dot at 4, 1 dot at 6, 1 dot at 7 and 2 dots at 8, stacked above a number line (a dot plot). Horizontal axis: Goals, 0 to 9."
+      }
+    },
+    "answer_verification": "val=37/10"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q11",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 23 students. What is the median of the data?",
+    "answer": {
+      "type": "numeric",
+      "value": 1,
+      "accepted": [
+        "1"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "The median is the middle of the 23 responses, not the middle listed value."
+        },
+        {
+          "value": 0,
+          "note": "That value occurs most often; the median is the middle one."
+        },
+        {
+          "value": 11.5,
+          "note": "That is the position of the middle, not its value."
+        },
+        {
+          "value": 1.2173913043478262,
+          "note": "That is the mean, not the median."
+        }
+      ]
+    },
+    "explanation": "Of 23 values in order, the median is the 12th. Adding up the frequencies row by row gives 8, 14, 20, 22, 23, so that value is 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "grid-in",
+      "family:ty_st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Number of pets",
+          "Number of students"
+        ],
+        "rows": [
+          [
+            "0",
+            "8"
+          ],
+          [
+            "1",
+            "6"
+          ],
+          [
+            "2",
+            "6"
+          ],
+          [
+            "3",
+            "2"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q12",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "The histogram shows the ages, in years, of the members of a chess club. The first bar counts the values from 10 up to but not including 20, and so on. In which interval does the median lie?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10 to 20",
+        "rationale": "Up to 20 there are 4 of the 22 values, less than half."
+      },
+      {
+        "id": "B",
+        "text": "30 to 40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "40 to 50",
+        "rationale": "Up to 50 there are 14 of the 22 values, but the middle is reached earlier."
+      },
+      {
+        "id": "D",
+        "text": "20 to 30",
+        "rationale": "Up to 30 there are 5 of the 22 values, less than half."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "There are 22 values, so the median is halfway between the 11th and the 12th value in order. The bars reach 4, 5, 13, 14, 22 values, so it lies in the interval 30 to 40.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "histogram",
+      "median",
+      "family:sg_histogram"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Age (years)",
+        "y_label": "Members",
+        "x_min": 10,
+        "x_max": 60,
+        "y_min": 0,
+        "y_max": 8,
+        "x_ticks": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "histogram": {
+          "edges": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "counts": [
+            4,
+            1,
+            8,
+            1,
+            8
+          ]
+        },
+        "alt": "Histogram bars, by interval: 10 to 20: 4; 20 to 30: 1; 30 to 40: 8; 40 to 50: 1; 50 to 60: 8. Horizontal axis: Age (years), 10 to 60. Vertical axis: Members, 0 to 8."
+      }
+    },
+    "answer_verification": "30 to 40"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q13",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "The box plots show waiting times (minutes) for two groups, A and B. Which statement is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The median is greater for A, and the range is greater for A.",
+        "rationale": "The medians are 60 and 40. The ranges are 80 − 30 = 50 and 80 − 20 = 60."
+      },
+      {
+        "id": "B",
+        "text": "The median is greater for B, and the range is greater for A.",
+        "rationale": "The medians are 60 and 40. The ranges are 80 − 30 = 50 and 80 − 20 = 60."
+      },
+      {
+        "id": "C",
+        "text": "The median is greater for B, and the range is greater for B.",
+        "rationale": "The medians are 60 and 40. The ranges are 80 − 30 = 50 and 80 − 20 = 60."
+      },
+      {
+        "id": "D",
+        "text": "The median is greater for A, and the range is greater for B.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The medians are 60 and 40. The ranges are 80 − 30 = 50 and 80 − 20 = 60. So the median is greater for A, and the range is greater for B.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "box-plot",
+      "compare",
+      "family:sg_box_plot"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Waiting times (minutes)",
+        "x_min": 0,
+        "x_max": 100,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "boxes": [
+          {
+            "label": "A",
+            "min": 30,
+            "q1": 44,
+            "median": 60,
+            "q3": 66,
+            "max": 80
+          },
+          {
+            "label": "B",
+            "min": 20,
+            "q1": 33,
+            "median": 40,
+            "q3": 66,
+            "max": 80
+          }
+        ],
+        "alt": "A: minimum 30, first quartile 44, median 60, third quartile 66, maximum 80. B: minimum 20, first quartile 33, median 40, third quartile 66, maximum 80. Box plots on one axis. Horizontal axis: Waiting times (minutes), 0 to 100."
+      }
+    },
+    "answer_verification": "The median is greater for A, and the range is greater for B."
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q14",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "What is the mean (average) of the data set 9, 6, 21, 36, 18, 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "96/5",
+        "rationale": "There are 6 values, so divide by 6, not by 5."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "This is the range, not the mean."
+      },
+      {
+        "id": "D",
+        "text": "96",
+        "rationale": "This is the sum; divide by the count."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Mean = sum ÷ count = 96 ÷ 6 = 16.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_center_list"
+    ],
+    "answer_verification": "mean=16"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q15",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spread",
+    "prompt": "Data set A: 40, 40, 42, 43, 43, 44\nData set B: 32, 48, 48, 52, 57, 57\nWhich statement about the standard deviations of the two data sets is true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The standard deviation of data set A is greater than that of data set B.",
+        "rationale": "Set A's values cluster tightly around 42; set B's are spread out."
+      },
+      {
+        "id": "B",
+        "text": "The two data sets have the same standard deviation.",
+        "rationale": "The spreads clearly differ."
+      },
+      {
+        "id": "C",
+        "text": "The standard deviation of data set B is greater than that of data set A.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The standard deviation of data set A is greater because its values are larger.",
+        "rationale": "Standard deviation measures spread, not size."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set B's values are far from the center; set A's are within 2 of it. Larger spread means larger standard deviation.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "standard-deviation",
+      "family:st_spread"
+    ],
+    "answer_verification": "wide=B"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q16",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "mean_median_mode",
+    "prompt": "The table shows how many pets each of 25 households has. What is the mean number of pets per household?",
+    "answer": {
+      "type": "numeric",
+      "value": 2.8,
+      "accepted": [
+        "2.8",
+        "14/5"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3,
+          "note": "This is the mean of the five numbers in the first column. Count each one as often as it occurs."
+        },
+        {
+          "value": 14,
+          "note": "Divide by the 25 households, not by the 5 rows."
+        },
+        {
+          "value": 70,
+          "note": "This is the total number of pets. Divide by 25."
+        }
+      ]
+    },
+    "explanation": "Multiply each number of pets by its frequency and add: 1·3 + 2·8 + 3·8 + 4·3 + 5·3 = 70. Divide by 25: 70/25 = 2.8.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "mean",
+      "table",
+      "grid-in",
+      "family:ty_mean_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Pets per household",
+        "headers": [
+          "Number of pets",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "8"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "4",
+            "3"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=14/5"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q17",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_median_mode",
+    "prompt": "Ravi's scores on the first 4 quizzes were 36, 8, 25, 7. What score does Ravi need on the fifth quiz for the mean of all 5 scores to be exactly 25?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25",
+        "rationale": "The missing score must balance the others; it isn't simply the target mean."
+      },
+      {
+        "id": "B",
+        "text": "49",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "125",
+        "rationale": "That is the required total, not the last score."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "The total must cover 5 scores, 25 × 5, not 4."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Required total = 25 × 5 = 125; 125 − 76 = 49.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "statistics",
+      "mean",
+      "family:st_missing_value"
+    ],
+    "answer_verification": "missing=49"
+  },
+  {
+    "question_id": "sat-math-statistics-medium-q18",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "statistics",
+    "lesson_id": "sat-math-statistics-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "mean_median_mode",
+    "prompt": "The table summarizes data for 14 children. What is the median of the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "29/14",
+        "rationale": "That is the mean, not the median."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "The median is the middle of the 14 responses, not the middle listed value."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "That is the position of the middle, not its value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Of 14 values in order, the median is halfway between the 7th and the 8th. Adding up the frequencies row by row gives 7, 9, 12, 13, 14, so those values are 1 and 2, and the median is 3/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "table",
+      "family:st_frequency_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Frequency table",
+        "headers": [
+          "Siblings",
+          "Number of children"
+        ],
+        "rows": [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=3/2"
   },
   {
     "question_id": "sat-math-statistics-medium-q19",
@@ -1008,24 +1128,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "mean_median_mode",
-    "prompt": "What is the median of the data set 36, 28, 17, 31, 29, 8?",
+    "prompt": "What is the median of the data set 23, 38, 8, 24, 19, 29?",
     "answer": {
       "type": "numeric",
-      "value": 28.5,
+      "value": 23.5,
       "accepted": [
-        "57/2",
-        "28.5"
+        "47/2",
+        "23.5"
       ],
       "tolerance": 0.0
     },
-    "explanation": "Ordered: 8, 17, 28, 29, 31, 36; the median is the average of 28 and 29: 57/2.",
+    "explanation": "Ordered: 8, 19, 23, 24, 29, 38; the median is the average of 23 and 24: 47/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "grid-in",
       "family:st_gridin"
     ],
-    "answer_verification": "val=57/2"
+    "answer_verification": "val=47/2"
   },
   {
     "question_id": "sat-math-statistics-medium-q20",
@@ -1039,37 +1159,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_median_mode",
-    "prompt": "The data set 15, 17, 19, 23, 31 has mean 21. If the value 70 is added, by how much does the mean increase? (Round to the nearest hundredth.)",
+    "prompt": "A data set consists of 4, 14, 17, 26, 34. If the value 61 is added to the set, what is the mean of the new data set?",
     "choices": [
       {
         "id": "A",
-        "text": "8.17",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "That is the old mean."
       },
       {
         "id": "B",
-        "text": "29.17",
-        "rationale": "That is the new mean, not the increase."
+        "text": "61",
+        "rationale": "The mean is not the added value."
       },
       {
         "id": "C",
-        "text": "49",
-        "rationale": "The outlier's excess is shared among all 6 values."
+        "text": "156/5",
+        "rationale": "The count increases to 6 as well."
       },
       {
         "id": "D",
-        "text": "11.67",
-        "rationale": "Compute the new mean, then subtract the old mean."
+        "text": "26",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "New mean = (105 + 70)/6 = 175/6; increase = 175/6 − 21 = 49/6. ≈ 8.17.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "New total = 95 + 61 = 156; new count = 6; mean = 26.",
+    "estimated_time_seconds": 85,
     "tags": [
       "statistics",
-      "outlier",
-      "family:st_outlier_effect"
+      "mean",
+      "change",
+      "family:st_change_effect"
     ],
-    "answer_verification": "inc=49/6"
+    "answer_verification": "val=26"
   }
 ]

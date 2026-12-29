@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "Counting defective items among 8 chosen from a box of 10 without replacement. Is this a binomial setting?",
+    "prompt": "Counting the heads in 20 tosses of a fair coin. Is this a binomial setting?",
     "choices": [
       {
         "id": "A",
-        "text": "No: each trial has more than two outcomes of interest",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "text": "No: the trials are not independent",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
       },
       {
         "id": "B",
         "text": "No: the number of trials is not fixed",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
       },
       {
         "id": "C",
-        "text": "Yes",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "text": "No: each trial has more than two outcomes of interest",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
       },
       {
         "id": "D",
-        "text": "No: the trials are not independent",
+        "text": "Yes: every condition is met",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Sampling a large share of a small population without replacement breaks independence.",
+    "explanation": "Fixed number of independent trials, two outcomes, constant probability.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_setting"
     ],
-    "answer_verification": "No: the trials are not independent"
+    "answer_verification": "Yes: every condition is met"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "A spinner lands on red with probability 0.5. In 5 independent spins, what is the probability that it lands on red every time?",
+    "prompt": "A spinner lands on red with probability 0.25. In 5 independent spins, what is the probability that it lands on red every time?",
     "choices": [
       {
         "id": "A",
-        "text": "0.0312",
-        "rationale": "Correct."
+        "text": "0.0007",
+        "rationale": "That is too small: check each step."
       },
       {
         "id": "B",
-        "text": "0.0625",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.0001",
+        "rationale": "That is ten times too small: check the decimal point."
       },
       {
         "id": "C",
-        "text": "2.5",
-        "rationale": "Multiply the probabilities."
+        "text": "0.001",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.5",
-        "rationale": "Include every spin."
+        "text": "0.0005",
+        "rationale": "That is half the answer: check each step."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(0.5)^5 = 0.0312.",
+    "correct_choice": "C",
+    "explanation": "(0.25)⁵ = 0.001.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_prob"
     ],
-    "answer_verification": "0.0312"
+    "answer_verification": "0.001"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q03",
@@ -101,314 +101,42 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "In a binomial setting with n = 400 and p = 0.02, what is the expected number of failures?",
+    "prompt": "A player makes each free throw with probability 0.8, independently of the others. X is the number of missed free throws in 50 tries. X is a binomial random variable. What are n and p?",
     "choices": [
       {
         "id": "A",
-        "text": "784",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "n = 10 and p = 0.2",
+        "rationale": "10 is the mean, np. The number of trials is 50."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "That is the expected number of successes."
+        "text": "n = 50 and p = 0.8",
+        "rationale": "X counts the other outcome, so the success here has probability 1 − 0.8."
       },
       {
         "id": "C",
-        "text": "392",
+        "text": "n = 50 and p = 0.2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "400",
-        "rationale": "Multiply by 1 − p."
+        "text": "n = 10 and p = 0.8",
+        "rationale": "The number of trials is 50, and X counts the outcome with probability 1 − 0.8."
       }
     ],
     "correct_choice": "C",
-    "explanation": "n(1 − p) = (400)(0.98) = 392.",
+    "explanation": "There are 50 trials, and a success is the outcome that X counts. Its probability is 1 − 0.8 = 0.2.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "large_counts",
-      "family:bi_normal"
+      "parameters",
+      "family:bi_meaning"
     ],
-    "answer_verification": "392"
+    "answer_verification": "n = 50 and p = 0.2"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q04",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "Counting the tosses needed to get the first head. Is this a binomial setting?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Yes",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      },
-      {
-        "id": "B",
-        "text": "No: the trials are not independent",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      },
-      {
-        "id": "C",
-        "text": "No: the number of trials is not fixed",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "No: each trial has more than two outcomes of interest",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A binomial setting has a fixed number of trials.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_setting"
-    ],
-    "answer_verification": "No: the number of trials is not fixed"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "A spinner lands on red with probability 0.5. In 4 independent spins, what is the probability that it lands on red every time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Multiply the probabilities."
-      },
-      {
-        "id": "B",
-        "text": "0.125",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "0.5",
-        "rationale": "Include every spin."
-      },
-      {
-        "id": "D",
-        "text": "0.0625",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "(0.5)^4 = 0.0625.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_prob"
-    ],
-    "answer_verification": "0.0625"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "In a binomial setting with n = 60 and p = 0.5, what is the expected number of failures?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22.5",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "29",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Recheck the set-up and the arithmetic."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "n(1 − p) = (60)(0.5) = 30.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "large_counts",
-      "family:bi_normal"
-    ],
-    "answer_verification": "30"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "Counting the heads in 20 tosses of a fair coin. Is this a binomial setting?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Yes",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "No: the trials are not independent",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      },
-      {
-        "id": "C",
-        "text": "No: the number of trials is not fixed",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      },
-      {
-        "id": "D",
-        "text": "No: each trial has more than two outcomes of interest",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Fixed number of independent trials, two outcomes, constant probability.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_setting"
-    ],
-    "answer_verification": "Yes"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "A spinner lands on red with probability 0.2. In 3 independent spins, what is the probability that it lands on red every time?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.6",
-        "rationale": "Multiply the probabilities."
-      },
-      {
-        "id": "B",
-        "text": "0.2",
-        "rationale": "Include every spin."
-      },
-      {
-        "id": "C",
-        "text": "0.008",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.512",
-        "rationale": "That is the probability of no reds."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(0.2)^3 = 0.008.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "family:bi_prob"
-    ],
-    "answer_verification": "0.008"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q09",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_binomial",
-    "lesson_id": "apstats-stat-stat-binomial-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "binomial",
-    "prompt": "In a binomial setting with n = 100 and p = 0.5, what is the expected number of failures?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "B",
-        "text": "100",
-        "rationale": "Multiply by 1 − p."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "50",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "n(1 − p) = (100)(0.5) = 50.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "binomial",
-      "large_counts",
-      "family:bi_normal"
-    ],
-    "answer_verification": "50"
-  },
-  {
-    "question_id": "apstats-stat-stat-binomial-easy-q10",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -423,26 +151,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "No: the trials are not independent",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
-      },
-      {
-        "id": "B",
-        "text": "Yes",
+        "text": "Yes: every condition is met",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "No: the trials are not independent",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      },
+      {
         "id": "C",
-        "text": "No: each trial has more than two outcomes of interest",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "text": "No: the number of trials is not fixed",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
       },
       {
         "id": "D",
-        "text": "No: the number of trials is not fixed",
-        "rationale": "Check: fixed number of trials, independence, two outcomes, constant probability."
+        "text": "No: each trial has more than two outcomes of interest",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "A",
     "explanation": "25 independent trials, each with probability 0.5.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -450,7 +178,279 @@
       "binomial",
       "family:bi_setting"
     ],
-    "answer_verification": "Yes"
+    "answer_verification": "Yes: every condition is met"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q05",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "A spinner lands on red with probability 0.25. In 4 independent spins, what is the probability that it lands on red every time?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.0039",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.25",
+        "rationale": "That is the probability for one spin."
+      },
+      {
+        "id": "C",
+        "text": "0.3164",
+        "rationale": "That is the probability of no reds."
+      },
+      {
+        "id": "D",
+        "text": "0.6836",
+        "rationale": "That is the probability of at least one red."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(0.25)⁴ = 0.0039.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_prob"
+    ],
+    "answer_verification": "0.0039"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q06",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "A student answers each question correctly with probability 0.7, independently of the others. X is the number of wrong answers on a quiz of 30 questions. X is a binomial random variable. What are n and p?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "n = 30 and p = 0.7",
+        "rationale": "X counts the other outcome, so the success here has probability 1 − 0.7."
+      },
+      {
+        "id": "B",
+        "text": "n = 30 and p = 0.3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "n = 9 and p = 0.3",
+        "rationale": "9 is the mean, np. The number of trials is 30."
+      },
+      {
+        "id": "D",
+        "text": "n = 9 and p = 0.7",
+        "rationale": "The number of trials is 30, and X counts the outcome with probability 1 − 0.7."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "There are 30 trials, and a success is the outcome that X counts. Its probability is 1 − 0.7 = 0.3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "parameters",
+      "family:bi_meaning"
+    ],
+    "answer_verification": "n = 30 and p = 0.3"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q07",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "Counting the tickets bought until the first one that wins, when each wins with probability 0.1, independently. Is this a binomial setting?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No: the trials are not independent",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      },
+      {
+        "id": "B",
+        "text": "Yes: every condition is met",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      },
+      {
+        "id": "C",
+        "text": "No: the number of trials is not fixed",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "No: each trial has more than two outcomes of interest",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The count of trials is itself the random quantity.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_setting"
+    ],
+    "answer_verification": "No: the number of trials is not fixed"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q08",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "A spinner lands on red with probability 0.4. In 5 independent spins, what is the probability that it lands on red every time?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.0778",
+        "rationale": "That is the probability of no reds."
+      },
+      {
+        "id": "B",
+        "text": "0.0102",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.4",
+        "rationale": "That is the probability for one spin."
+      },
+      {
+        "id": "D",
+        "text": "0.9222",
+        "rationale": "That is the probability of at least one red."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(0.4)⁵ = 0.0102.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_prob"
+    ],
+    "answer_verification": "0.0102"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "Each seed of a kind sprouts with probability 0.9, independently of the others. X is the number of seeds that fail to sprout among 60 seeds. X is a binomial random variable. What are n and p?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "n = 60 and p = 0.9",
+        "rationale": "X counts the other outcome, so the success here has probability 1 − 0.9."
+      },
+      {
+        "id": "B",
+        "text": "n = 60 and p = 0.1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "n = 6 and p = 0.9",
+        "rationale": "The number of trials is 60, and X counts the outcome with probability 1 − 0.9."
+      },
+      {
+        "id": "D",
+        "text": "n = 6 and p = 0.1",
+        "rationale": "6 is the mean, np. The number of trials is 60."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "There are 60 trials, and a success is the outcome that X counts. Its probability is 1 − 0.9 = 0.1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "parameters",
+      "family:bi_meaning"
+    ],
+    "answer_verification": "n = 60 and p = 0.1"
+  },
+  {
+    "question_id": "apstats-stat-stat-binomial-easy-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_binomial",
+    "lesson_id": "apstats-stat-stat-binomial-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "binomial",
+    "prompt": "Counting the free throws made in 12 attempts by a player who makes 80%, independently. Is this a binomial setting?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No: each trial has more than two outcomes of interest",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      },
+      {
+        "id": "B",
+        "text": "No: the number of trials is not fixed",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      },
+      {
+        "id": "C",
+        "text": "Yes: every condition is met",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "No: the trials are not independent",
+        "rationale": "Check the four conditions one at a time: a fixed number of trials, two outcomes, independence, the same probability."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Fixed n, independent trials, constant p.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "binomial",
+      "family:bi_setting"
+    ],
+    "answer_verification": "Yes: every condition is met"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q11",
@@ -464,38 +464,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "A spinner lands on red with probability 0.2. In 5 independent spins, what is the probability that it lands on red every time?",
+    "prompt": "A spinner lands on red with probability 0.2. In 4 independent spins, what is the probability that it lands on red every time?",
     "choices": [
       {
         "id": "A",
-        "text": "0.0003",
-        "rationale": "Correct."
+        "text": "0.0008",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "B",
-        "text": "0.3277",
-        "rationale": "That is the probability of no reds."
+        "text": "0.0012",
+        "rationale": "That is too small: check each step."
       },
       {
         "id": "C",
-        "text": "0.2",
-        "rationale": "Include every spin."
+        "text": "0.0016",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Multiply the probabilities."
+        "text": "0.0002",
+        "rationale": "That is ten times too small: check the decimal point."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(0.2)^5 = 0.0003.",
+    "correct_choice": "C",
+    "explanation": "(0.2)⁴ = 0.0016.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
       "family:bi_prob"
     ],
-    "answer_verification": "0.0003"
+    "answer_verification": "0.0016"
   },
   {
     "question_id": "apstats-stat-stat-binomial-easy-q12",
@@ -509,38 +509,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "In a binomial setting with n = 1000 and p = 0.005, what is the expected number of failures?",
+    "prompt": "Each order from a store arrives on time with probability 0.85, independently of the others. X is the number of orders that arrive late among 40 orders. X is a binomial random variable. What are n and p?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "That is the expected number of successes."
+        "text": "n = 6 and p = 0.85",
+        "rationale": "The number of trials is 40, and X counts the outcome with probability 1 − 0.85."
       },
       {
         "id": "B",
-        "text": "746.25",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "n = 40 and p = 0.85",
+        "rationale": "X counts the other outcome, so the success here has probability 1 − 0.85."
       },
       {
         "id": "C",
-        "text": "995",
+        "text": "n = 40 and p = 0.15",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "497.5",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "n = 6 and p = 0.15",
+        "rationale": "6 is the mean, np. The number of trials is 40."
       }
     ],
     "correct_choice": "C",
-    "explanation": "n(1 − p) = (1000)(0.995) = 995.",
+    "explanation": "There are 40 trials, and a success is the outcome that X counts. Its probability is 1 − 0.85 = 0.15.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "large_counts",
-      "family:bi_normal"
+      "parameters",
+      "family:bi_meaning"
     ],
-    "answer_verification": "995"
+    "answer_verification": "n = 40 and p = 0.15"
   }
 ]

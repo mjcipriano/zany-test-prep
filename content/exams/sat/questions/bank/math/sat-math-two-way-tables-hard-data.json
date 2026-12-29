@@ -18,7 +18,21 @@
       "accepted": [
         "18"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 63,
+          "note": "This is n + 45."
+        },
+        {
+          "value": 23,
+          "note": "This cell of the table does not belong to the group being chosen from."
+        },
+        {
+          "value": 27,
+          "note": "This is the difference between n and 45."
+        }
+      ]
     },
     "explanation": "The healthy trees number n + 45, and the 45 are 5/7 of them. So n + 45 is 45 ÷ (5/7) = 63, and n = 18.",
     "estimated_time_seconds": 120,
@@ -279,7 +293,25 @@
       "accepted": [
         "19/48"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.35714285714285715,
+          "note": "This starts from the “Water” column."
+        },
+        {
+          "value": 0.2389937106918239,
+          "note": "The choice is made among 192, not among all 318."
+        },
+        {
+          "value": 0.3805031446540881,
+          "note": "This leaves out the condition."
+        },
+        {
+          "value": 0.628099173553719,
+          "note": "This probability goes the other way: it starts from the row."
+        }
+      ]
     },
     "explanation": "318 − 126 = 192 of the passengers are outside the “Water” column. Of the 121 in the “Economy” row, 121 − 45 = 76 are outside that column. The probability is 76/192 = 19/48.",
     "estimated_time_seconds": 120,
@@ -406,33 +438,36 @@
     "lesson_id": "sat-math-two-way-tables-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "The table shows how many shots two teams made and missed in a game. If team B had made the same share of its shots as team A, how many more shots would team B have made?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "60",
-        "rationale": "This is the difference between the totals."
-      },
-      {
-        "id": "C",
-        "text": "98",
-        "rationale": "This is a number for team A."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "This is the number team B would have in the “Missed” column."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Team A has 140 in all, and its share is 42/140 = 3/10. The same share of the 80 for team B is 24. It has 19, so the difference is 24 − 19 = 5.",
+    "prompt": "The table shows how many orders from two stores arrived on time or late. If the same share of the orders from store B had arrived on time as from store A, how many more orders from store B would have arrived on time?",
+    "answer": {
+      "type": "numeric",
+      "value": 33,
+      "accepted": [
+        "33"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "This compares the counts, but the totals are different."
+        },
+        {
+          "value": 55,
+          "note": "This is the number store B would have in all. Take away the 22 it already has."
+        },
+        {
+          "value": 56,
+          "note": "This is the difference between the totals."
+        },
+        {
+          "value": 54,
+          "note": "This compares the numbers in the “Late” column."
+        }
+      ]
+    },
+    "explanation": "Store A has 32 in all, and its share is 20/32 = 5/8. The same share of the 88 for store B is 55. It has 22, so the difference is 55 − 22 = 33.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -441,27 +476,26 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Shots at two places",
+        "caption": "Orders from two stores",
         "headers": [
-          "Team",
-          "Made",
-          "Missed"
+          "Store",
+          "On time",
+          "Late"
         ],
         "rows": [
           [
             "A",
-            "42",
-            "98"
+            "20",
+            "12"
           ],
           [
             "B",
-            "19",
-            "61"
+            "22",
+            "66"
           ]
         ]
       }
-    },
-    "answer_verification": "5"
+    }
   },
   {
     "question_id": "sat-math-two-way-tables-hard-d0008",
@@ -475,31 +509,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows how many orders from two stores arrived on time or late. If the same share of the orders from store B had arrived on time as from store A, how many more orders from store B would have arrived on time?",
+    "prompt": "The table shows how many shots two teams made and missed in a game. If team B had made the same share of its shots as team A, how many more shots would team B have made?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
-        "rationale": "This compares the counts, but the totals are different."
+        "text": "14",
+        "rationale": "This is a number for team A."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "This is the number store B would have in all. Take away the 28 it already has."
-      },
-      {
-        "id": "C",
-        "text": "12",
+        "text": "31",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "95",
+        "rationale": "This is the number team B would have in all. Take away the 64 it already has."
+      },
+      {
         "id": "D",
-        "text": "18",
-        "rationale": "This is a number for store A."
+        "text": "36",
+        "rationale": "This compares the numbers in the “Missed” column."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Store A has 33 in all, and its share is 15/33 = 5/11. The same share of the 88 for store B is 40. It has 28, so the difference is 40 − 28 = 12.",
+    "correct_choice": "B",
+    "explanation": "Team A has 84 in all, and its share is 70/84 = 5/6. The same share of the 114 for team B is 95. It has 64, so the difference is 95 − 64 = 31.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -508,26 +542,26 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Orders at two places",
+        "caption": "Shots by two teams",
         "headers": [
-          "Store",
-          "On time",
-          "Late"
+          "Team",
+          "Made",
+          "Missed"
         ],
         "rows": [
           [
             "A",
-            "15",
-            "18"
+            "70",
+            "14"
           ],
           [
             "B",
-            "28",
-            "60"
+            "64",
+            "50"
           ]
         ]
       }
     },
-    "answer_verification": "12"
+    "answer_verification": "31"
   }
 ]

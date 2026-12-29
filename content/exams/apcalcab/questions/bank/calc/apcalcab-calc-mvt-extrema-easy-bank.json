@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "critical_points",
-    "prompt": "At what value of x does f(x) = 4x² − 24x + 2 have a critical point?",
+    "prompt": "At what value of x does f(x) = −3x² − 36x − 8 have a critical point?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Solve f′(x) = 0 carefully."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "That is f(0), not a critical point."
-      },
-      {
-        "id": "C",
-        "text": "3",
+        "text": "−6",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "−8",
+        "rationale": "That is f(0). A critical point is where f′ is 0."
+      },
+      {
+        "id": "C",
         "text": "6",
-        "rationale": "f′(x) = 8x − 24; set it equal to 0."
+        "rationale": "Solve −6x − 36 = 0 and check the sign."
+      },
+      {
+        "id": "D",
+        "text": "−3",
+        "rationale": "Solve −6x − 36 = 0: divide 36 by −6."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 8x − 24 = 0 when x = 3.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = −6x − 36 is 0 when x = −6.",
     "estimated_time_seconds": 80,
     "tags": [
       "derivative",
       "critical-points",
       "family:aa_critical"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "-6"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0002",
@@ -55,32 +55,202 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval 0 ≤ x ≤ 4?",
+    "subskill": "increasing_decreasing",
+    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is f increasing?",
     "choices": [
       {
         "id": "A",
-        "text": "−1.25",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "−5 < x < −3",
+        "rationale": "There f′ is negative, so f is decreasing."
       },
       {
         "id": "B",
-        "text": "1.25",
-        "rationale": "Correct."
+        "text": "2 < x < 4",
+        "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "That is the change in f. Divide by the length of the interval."
+        "text": "−5 < x < −1",
+        "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "D",
-        "text": "5/3",
-        "rationale": "Count the units from one end of the interval to the other."
+        "text": "−3 < x < 0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f(0) = −3 and f(4) = 2, so the average rate of change is (2 − (−3))/(4 − 0) = 1.25.",
+    "correct_choice": "D",
+    "explanation": "f is increasing where f′ is positive, that is where the graph of f′ lies above the x-axis: −3 < x < 0.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "derivative",
+      "first-derivative",
+      "family:ga_fprime_extrema"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f′, the derivative of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -1
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                -3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (−5, −1), (−3, 0), (−1, 1), (0, 0), (2, −3), (3, 0), (4, 3), (5, 2). It is the graph of f′; from (−5, −1): crossing the x-axis at x = −3 going up, then a high point at (−1, 1), then crossing the x-axis at x = 0 going down, then a low point at (2, −3), then crossing the x-axis at x = 3 going up, then a high point at (4, 3), ending at (5, 2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−3 < x < 0"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0003",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "critical_points",
+    "prompt": "At what value of x does f(x) = −4x² − 24x − 6 have a critical point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Solve −8x − 24 = 0 and check the sign."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "That is f(0). A critical point is where f′ is 0."
+      },
+      {
+        "id": "D",
+        "text": "−3/2",
+        "rationale": "Solve −8x − 24 = 0: divide 24 by −8."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = −8x − 24 is 0 when x = −3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "critical-points",
+      "family:aa_critical"
+    ],
+    "answer_verification": "-3"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0004",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval −5 ≤ x ≤ 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "That is the change in f. Divide by the length of the interval."
+      },
+      {
+        "id": "B",
+        "text": "1/6",
+        "rationale": "Count the units from one end of the interval to the other."
+      },
+      {
+        "id": "C",
+        "text": "1/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Divide the change in f by the change in x, not the other way round."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f(−5) = −1 and f(2) = 0, so the average rate of change is (0 − (−1))/(2 − (−5)) = 1/7.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -128,11 +298,216 @@
             "points": [
               [
                 -5,
-                -2
+                -1
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                5,
+                -1
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (−5, −1), (−2, 0), (−1, 3), (2, 0), (5, −1). It is the graph of f; from (−5, −1): crossing the x-axis at x = −2 going up, then a high point at (−1, 3), then crossing the x-axis at x = 2 going down, ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "1/7"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0005",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "extrema",
+    "prompt": "At what value of x does f(x) = 2x³ + 3x² − 36x − 4 have a relative minimum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−1/2",
+        "rationale": "There f″ is 0: a point of inflection."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "There f′ changes sign the other way: a relative maximum."
+      },
+      {
+        "id": "D",
+        "text": "3",
+        "rationale": "Set 6(x + 3)(x − 2) equal to 0: the signs of the solutions are the opposite of those in the factors."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = 6(x + 3)(x − 2). It changes from positive to negative at x = −3, a relative maximum, and from negative to positive at x = 2, a relative minimum.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "extrema",
+      "family:aa_extrema"
+    ],
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0006",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_value_theorem",
+    "prompt": "Let f(x) = −2x² − 2x + 1. What value of c in (0, 2) satisfies the conclusion of the Mean Value Theorem on [0, 2]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "c lies strictly between the ends of the interval."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−6",
+        "rationale": "That is the average rate of change. Now find where f′ takes that value."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "c lies strictly between the ends of the interval."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The average rate of change is (−11 − 1)/2 = −6. Setting f′(c) = −4c − 2 equal to it gives c = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "mvt",
+      "family:aa_mvt"
+    ],
+    "answer_verification": "1"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0007",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval −4 ≤ x ≤ 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−0.5",
+        "rationale": "That averages the two heights; a rate of change is a slope."
+      },
+      {
+        "id": "B",
+        "text": "−0.25",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−1",
+        "rationale": "That is the change in f. Divide by the length of the interval."
+      },
+      {
+        "id": "D",
+        "text": "−4",
+        "rationale": "Divide the change in f by the change in x, not the other way round."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(−4) = 0 and f(0) = −1, so the average rate of change is (−1 − 0)/(0 − (−4)) = −0.25.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "rate-of-change",
+      "secant",
+      "family:gt_mvt_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                1
+              ],
+              [
+                -4,
+                0
               ],
               [
                 0,
-                -3
+                -1
               ],
               [
                 1,
@@ -152,233 +527,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, −2), (0, −3), (1, 0), (4, 2), (5, 1). It is the graph of f; from (−5, −2): a low point at (0, −3), then crossing the x-axis at x = 1 going up, then a high point at (4, 2), ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, 1), (−4, 0), (0, −1), (1, 0), (4, 2), (5, 1). It is the graph of f; from (−5, 1): crossing the x-axis at x = −4 going down, then a low point at (0, −1), then crossing the x-axis at x = 1 going up, then a high point at (4, 2), ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "1.25"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0003",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "At what value of x does f(x) = −x² + 6x + 5 have a critical point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "That is f(0), not a critical point."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "f′(x) = −2x + 6; set it equal to 0."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "Solve f′(x) = 0 carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = −2x + 6 = 0 when x = 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "critical-points",
-      "family:aa_critical"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = 3x² − 5x + 1. What value of c in (0, 6) satisfies the conclusion of the Mean Value Theorem on [0, 6]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "c must lie strictly inside the interval."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "c must lie strictly inside the interval."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "That is the average rate of change, not the x-value c."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The average rate of change is 13. Setting f′(c) = 6c − 5 equal to it gives c = 3 (the midpoint, for a quadratic).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "mvt",
-      "family:aa_mvt"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0005",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "At what value of x does f(x) = −2x² − 8x − 6 have a critical point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−4",
-        "rationale": "f′(x) = −4x − 8; set it equal to 0."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "Solve f′(x) = 0 carefully."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "That is f(0), not a critical point."
-      },
-      {
-        "id": "D",
-        "text": "−2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = −4x − 8 = 0 when x = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "critical-points",
-      "family:aa_critical"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ − 21x² + 72x + 2 have a relative minimum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "There f′ changes sign the other way: a relative maximum."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Solve f′(x) = 0 by factoring."
-      },
-      {
-        "id": "D",
-        "text": "7/2",
-        "rationale": "That is the inflection point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 6(x − (3))(x − (4)). f′ changes from positive to negative at x = 3 (maximum) and from negative to positive at x = 4 (minimum).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "extrema",
-      "family:aa_extrema"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0007",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "At what value of x does f(x) = 3x² − 36x + 4 have a critical point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "f′(x) = 6x − 36; set it equal to 0."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That is f(0), not a critical point."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "Solve f′(x) = 0 carefully."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 6x − 36 = 0 when x = 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "derivative",
-      "critical-points",
-      "family:aa_critical"
-    ],
-    "answer_verification": "val=6"
+    "answer_verification": "−0.25"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0008",
@@ -392,106 +544,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_value_theorem",
-    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval −1 ≤ x ≤ 5?",
+    "prompt": "Let f(x) = 3x² − 5x + 2. What value of c in (1, 7) satisfies the conclusion of the Mean Value Theorem on [1, 7]?",
     "choices": [
       {
         "id": "A",
-        "text": "−0.8",
-        "rationale": "Count the units from one end of the interval to the other."
+        "text": "19",
+        "rationale": "That is the average rate of change. Now find where f′ takes that value."
       },
       {
         "id": "B",
-        "text": "−2/3",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−4",
-        "rationale": "That is the change in f. Divide by the length of the interval."
+        "text": "7",
+        "rationale": "c lies strictly between the ends of the interval."
       },
       {
         "id": "D",
-        "text": "−1.5",
-        "rationale": "Divide the change in f by the change in x, not the other way round."
+        "text": "1",
+        "rationale": "c lies strictly between the ends of the interval."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f(−1) = 3 and f(5) = −1, so the average rate of change is (−1 − 3)/(5 − (−1)) = −2/3.",
-    "estimated_time_seconds": 90,
+    "explanation": "The average rate of change is (114 − 0)/6 = 19. Setting f′(c) = 6c − 5 equal to it gives c = 4.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "rate-of-change",
-      "secant",
-      "family:gt_mvt_graph"
+      "mvt",
+      "family:aa_mvt"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                2
-              ],
-              [
-                -1,
-                3
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                2,
-                -2
-              ],
-              [
-                5,
-                -1
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (−5, 2), (−1, 3), (1, 0), (2, −2), (5, −1). It is the graph of f; from (−5, 2): a high point at (−1, 3), then crossing the x-axis at x = 1 going down, then a low point at (2, −2), ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−2/3"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0009",
@@ -504,44 +587,44 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "mean_value_theorem",
-    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval 0 ≤ x ≤ 2?",
+    "subskill": "increasing_decreasing",
+    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is f decreasing?",
     "choices": [
       {
         "id": "A",
-        "text": "−2.5",
+        "text": "0 < x < 2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2.5",
-        "rationale": "Subtract in the same order on top and bottom."
+        "text": "−1 < x < 1",
+        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "C",
-        "text": "−0.4",
-        "rationale": "Divide the change in f by the change in x, not the other way round."
+        "text": "−5 < x < −3",
+        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "D",
-        "text": "0.5",
-        "rationale": "That averages the two heights; a rate of change is a slope."
+        "text": "−5 < x < −4",
+        "rationale": "There f′ is positive, so f is increasing."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f(0) = 3 and f(2) = −2, so the average rate of change is (−2 − 3)/(2 − 0) = −2.5.",
+    "explanation": "f is decreasing where f′ is negative, that is where the graph of f′ lies below the x-axis: 0 < x < 2.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
-      "rate-of-change",
-      "secant",
-      "family:gt_mvt_graph"
+      "derivative",
+      "first-derivative",
+      "family:ga_fprime_extrema"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Graph of f",
+        "caption": "Graph of f′, the derivative of f",
         "x_label": "x",
         "y_label": "y",
         "x_min": -5,
@@ -577,27 +660,39 @@
             "points": [
               [
                 -5,
-                -2
+                1
               ],
               [
                 -4,
                 0
               ],
               [
-                0,
-                3
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                2,
+                -3,
                 -2
               ],
               [
+                -2,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -3
+              ],
+              [
+                2,
+                0
+              ],
+              [
                 5,
-                -1
+                3
               ]
             ],
             "curve": true,
@@ -605,10 +700,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, −2), (−4, 0), (0, 3), (1, 0), (2, −2), (5, −1). It is the graph of f; from (−5, −2): crossing the x-axis at x = −4 going up, then a high point at (0, 3), then crossing the x-axis at x = 1 going down, then a low point at (2, −2), ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, 1), (−4, 0), (−3, −2), (−2, 0), (−1, 1), (0, 0), (1, −3), (2, 0), (5, 3). It is the graph of f′; from (−5, 1): crossing the x-axis at x = −4 going down, then a low point at (−3, −2), then crossing the x-axis at x = −2 going up, then a high point at (−1, 1), then crossing the x-axis at x = 0 going down, then a low point at (1, −3), then crossing the x-axis at x = 2 going up, ending at (5, 3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−2.5"
+    "answer_verification": "0 < x < 2"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0010",
@@ -626,27 +721,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "4 < x < 5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2 < x < 5",
+        "text": "1 < x < 3",
         "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
+        "id": "B",
+        "text": "2 < x < 4",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "−2 < x < 2",
-        "rationale": "f′ changes sign inside that interval, so f is not increasing throughout."
+        "text": "−5 < x < −2",
+        "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "D",
-        "text": "1 < x < 4",
+        "text": "−5 < x < −4",
         "rationale": "There f′ is negative, so f is decreasing."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f is increasing where f′ is positive, that is where the graph of f′ lies above the x-axis: 4 < x < 5.",
+    "correct_choice": "B",
+    "explanation": "f is increasing where f′ is positive, that is where the graph of f′ lies above the x-axis: 2 < x < 4.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -694,19 +789,31 @@
             "points": [
               [
                 -5,
-                2
+                -1
+              ],
+              [
+                -4,
+                0
               ],
               [
                 -2,
                 3
               ],
               [
-                1,
+                -1,
                 0
               ],
               [
+                1,
+                -3
+              ],
+              [
                 2,
-                -1
+                0
+              ],
+              [
+                3,
+                1
               ],
               [
                 4,
@@ -714,7 +821,7 @@
               ],
               [
                 5,
-                2
+                -2
               ]
             ],
             "curve": true,
@@ -722,10 +829,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, 2), (−2, 3), (1, 0), (2, −1), (4, 0), (5, 2). It is the graph of f′; from (−5, 2): a high point at (−2, 3), then crossing the x-axis at x = 1 going down, then a low point at (2, −1), then crossing the x-axis at x = 4 going up, ending at (5, 2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, −1), (−4, 0), (−2, 3), (−1, 0), (1, −3), (2, 0), (3, 1), (4, 0), (5, −2). It is the graph of f′; from (−5, −1): crossing the x-axis at x = −4 going up, then a high point at (−2, 3), then crossing the x-axis at x = −1 going down, then a low point at (1, −3), then crossing the x-axis at x = 2 going up, then a high point at (3, 1), then crossing the x-axis at x = 4 going down, ending at (5, −2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "4 < x < 5"
+    "answer_verification": "2 < x < 4"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0011",
@@ -739,37 +846,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ − 15x² + 36x − 5 have a relative maximum?",
+    "prompt": "At what value of x does f(x) = 2x³ + 9x² + 12x + 1 have a relative minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "There f′ changes sign the other way: a relative minimum."
+        "text": "1",
+        "rationale": "Set 6(x + 2)(x + 1) equal to 0: the signs of the solutions are the opposite of those in the factors."
       },
       {
         "id": "B",
-        "text": "2",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5/2",
-        "rationale": "That is the inflection point."
+        "text": "−2",
+        "rationale": "There f′ changes sign the other way: a relative maximum."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Solve f′(x) = 0 by factoring."
+        "text": "2",
+        "rationale": "Set 6(x + 2)(x + 1) equal to 0: the signs of the solutions are the opposite of those in the factors."
       }
     ],
     "correct_choice": "B",
-    "explanation": "f′(x) = 6(x − (2))(x − (3)). f′ changes from positive to negative at x = 2 (maximum) and from negative to positive at x = 3 (minimum).",
+    "explanation": "f′(x) = 6(x + 2)(x + 1). It changes from positive to negative at x = −2, a relative maximum, and from negative to positive at x = −1, a relative minimum.",
     "estimated_time_seconds": 80,
     "tags": [
       "extrema",
       "family:aa_extrema"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "-1"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0012",
@@ -782,115 +889,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "increasing_decreasing",
-    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is f decreasing?",
+    "subskill": "mean_value_theorem",
+    "prompt": "Let f(x) = 2x² + 4x + 3. What value of c in (2, 4) satisfies the conclusion of the Mean Value Theorem on [2, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "−5 < x < −4",
-        "rationale": "There f′ is positive, so f is increasing."
+        "text": "16",
+        "rationale": "That is the average rate of change. Now find where f′ takes that value."
       },
       {
         "id": "B",
-        "text": "2 < x < 5",
-        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−5 < x < −2",
-        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
+        "text": "2",
+        "rationale": "c lies strictly between the ends of the interval."
       },
       {
         "id": "D",
-        "text": "−4 < x < −1",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "c lies strictly between the ends of the interval."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f is decreasing where f′ is negative, that is where the graph of f′ lies below the x-axis: −4 < x < −1.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "The average rate of change is (51 − 19)/2 = 16. Setting f′(c) = 4c + 4 equal to it gives c = 3.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "derivative",
-      "first-derivative",
-      "family:ga_fprime_extrema"
+      "mvt",
+      "family:aa_mvt"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f′, the derivative of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                3
-              ],
-              [
-                -4,
-                0
-              ],
-              [
-                -2,
-                -1
-              ],
-              [
-                -1,
-                0
-              ],
-              [
-                2,
-                2
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
-                -1
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (−5, 3), (−4, 0), (−2, −1), (−1, 0), (2, 2), (4, 0), (5, −1). It is the graph of f′; from (−5, 3): crossing the x-axis at x = −4 going down, then a low point at (−2, −1), then crossing the x-axis at x = −1 going up, then a high point at (2, 2), then crossing the x-axis at x = 4 going down, ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−4 < x < −1"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0013",
@@ -904,37 +934,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "mean_value_theorem",
-    "prompt": "Let f(x) = x² − 4x − 2. What value of c in (−2, 4) satisfies the conclusion of the Mean Value Theorem on [−2, 4]?",
+    "prompt": "Let f(x) = 2x² + 5x − 1. What value of c in (−2, 0) satisfies the conclusion of the Mean Value Theorem on [−2, 0]?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "c must lie strictly inside the interval."
+        "text": "1",
+        "rationale": "That is the average rate of change. Now find where f′ takes that value."
       },
       {
         "id": "C",
         "text": "−2",
-        "rationale": "That is the average rate of change, not the x-value c."
+        "rationale": "c lies strictly between the ends of the interval."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−5/4",
+        "rationale": "There f′ is 0. It has to equal the average rate of change."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The average rate of change is −2. Setting f′(c) = 2c − 4 equal to it gives c = 1 (the midpoint, for a quadratic).",
+    "explanation": "The average rate of change is (−1 − (−3))/2 = 1. Setting f′(c) = 4c + 5 equal to it gives c = −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "mvt",
       "family:aa_mvt"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "-1"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0014",
@@ -947,39 +977,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "critical_points",
-    "prompt": "At what value of x does f(x) = −3x² + 12x + 3 have a critical point?",
+    "subskill": "extrema",
+    "prompt": "At what value of x does f(x) = 2x³ + 3x² − 12x + 2 have a relative maximum?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "Solve f′(x) = 0 carefully."
+        "text": "1",
+        "rationale": "There f′ changes sign the other way: a relative minimum."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is f(0), not a critical point."
+        "text": "22",
+        "rationale": "That is the value of f there. The question asks for x."
       },
       {
         "id": "C",
-        "text": "2",
+        "text": "−2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "f′(x) = −6x + 12; set it equal to 0."
+        "text": "−1/2",
+        "rationale": "There f″ is 0: a point of inflection."
       }
     ],
     "correct_choice": "C",
-    "explanation": "f′(x) = −6x + 12 = 0 when x = 2.",
+    "explanation": "f′(x) = 6(x + 2)(x − 1). It changes from positive to negative at x = −2, a relative maximum, and from negative to positive at x = 1, a relative minimum.",
     "estimated_time_seconds": 80,
     "tags": [
-      "derivative",
-      "critical-points",
-      "family:aa_critical"
+      "extrema",
+      "family:aa_extrema"
     ],
-    "answer_verification": "val=2"
+    "answer_verification": "-2"
   },
   {
     "question_id": "apcalcab-calc-mvt-extrema-easy-b0015",
@@ -992,208 +1021,32 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ − 12x² + 3 have a relative maximum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "That is the inflection point."
-      },
-      {
-        "id": "B",
-        "text": "−1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "There f′ changes sign the other way: a relative minimum."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 6(x − (0))(x − (4)). f′ changes from positive to negative at x = 0 (maximum) and from negative to positive at x = 4 (minimum).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "extrema",
-      "family:aa_extrema"
-    ],
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ + 12x² + 18x + 4 have a relative minimum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−3",
-        "rationale": "There f′ changes sign the other way: a relative maximum."
-      },
-      {
-        "id": "C",
-        "text": "−2",
-        "rationale": "That is the inflection point."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Solve f′(x) = 0 by factoring."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 6(x − (−3))(x − (−1)). f′ changes from positive to negative at x = −3 (maximum) and from negative to positive at x = −1 (minimum).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "extrema",
-      "family:aa_extrema"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0017",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ − 9x² have a relative minimum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/2",
-        "rationale": "That is the inflection point."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "There f′ changes sign the other way: a relative maximum."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 6(x − (0))(x − (3)). f′ changes from positive to negative at x = 0 (maximum) and from negative to positive at x = 3 (minimum).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "extrema",
-      "family:aa_extrema"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0018",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "extrema",
-    "prompt": "At what value of x does f(x) = 2x³ + 6x² − 2 have a relative minimum?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−2",
-        "rationale": "There f′ changes sign the other way: a relative maximum."
-      },
-      {
-        "id": "C",
-        "text": "−5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "−1",
-        "rationale": "That is the inflection point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 6(x − (−2))(x − (0)). f′ changes from positive to negative at x = −2 (maximum) and from negative to positive at x = 0 (minimum).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "extrema",
-      "family:aa_extrema"
-    ],
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0019",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "differentiation_analysis",
-    "skill": "mvt_extrema",
-    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "mean_value_theorem",
-    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval −5 ≤ x ≤ −1?",
+    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval −5 ≤ x ≤ −2?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Use the slope between the two points, not f(x)/x."
+        "text": "2/3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "That is the change in f. Divide by the length of the interval."
-      },
-      {
-        "id": "C",
-        "text": "−0.25",
+        "text": "−2/3",
         "rationale": "Subtract in the same order on top and bottom."
       },
       {
+        "id": "C",
+        "text": "0",
+        "rationale": "Use the slope between the two points, not f(x)/x."
+      },
+      {
         "id": "D",
-        "text": "0.25",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "That averages the two heights; a rate of change is a slope."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f(−5) = 2 and f(−1) = 3, so the average rate of change is (3 − 2)/(−1 − (−5)) = 0.25.",
+    "correct_choice": "A",
+    "explanation": "f(−5) = −2 and f(−2) = 0, so the average rate of change is (0 − (−2))/(−2 − (−5)) = 2/3.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1241,15 +1094,19 @@
             "points": [
               [
                 -5,
-                2
+                -2
               ],
               [
-                -1,
+                -2,
+                0
+              ],
+              [
+                1,
                 3
               ],
               [
                 5,
-                2
+                1
               ]
             ],
             "curve": true,
@@ -1257,13 +1114,167 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, 2), (−1, 3), (5, 2). It is the graph of f; from (−5, 2): a high point at (−1, 3), ending at (5, 2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, −2), (−2, 0), (1, 3), (5, 1). It is the graph of f; from (−5, −2): crossing the x-axis at x = −2 going up, then a high point at (1, 3), ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "0.25"
+    "answer_verification": "2/3"
   },
   {
-    "question_id": "apcalcab-calc-mvt-extrema-easy-b0020",
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0016",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "critical_points",
+    "prompt": "At what value of x does f(x) = −3x² − 24x + 9 have a critical point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Solve −6x − 24 = 0 and check the sign."
+      },
+      {
+        "id": "C",
+        "text": "−24",
+        "rationale": "That is f′(0). Find where f′ is 0."
+      },
+      {
+        "id": "D",
+        "text": "−8",
+        "rationale": "The derivative of −3x² is −6x, not −3x."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = −6x − 24 is 0 when x = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "derivative",
+      "critical-points",
+      "family:aa_critical"
+    ],
+    "answer_verification": "-4"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_value_theorem",
+    "prompt": "The graph of the function f is shown. What is the average rate of change of f over the interval 0 ≤ x ≤ 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "That is the change in f. Divide by the length of the interval."
+      },
+      {
+        "id": "B",
+        "text": "1.5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−1.5",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "D",
+        "text": "2/3",
+        "rationale": "Divide the change in f by the change in x, not the other way round."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "f(0) = −3 and f(2) = 0, so the average rate of change is (0 − (−3))/(2 − 0) = 1.5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "rate-of-change",
+      "secant",
+      "family:gt_mvt_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -2
+              ],
+              [
+                0,
+                -3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (−5, −2), (0, −3), (2, 0), (5, 1). It is the graph of f; from (−5, −2): a low point at (0, −3), then crossing the x-axis at x = 2 going up, ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "1.5"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0018",
     "exam_id": "apcalcab",
     "exam_name": "AP Calc AB",
     "domain": "calculus",
@@ -1274,31 +1285,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "increasing_decreasing",
-    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is f increasing?",
+    "prompt": "The graph of f′, the derivative of the function f, is shown for −5 ≤ x ≤ 5. On which interval is f decreasing?",
     "choices": [
       {
         "id": "A",
-        "text": "−2 < x < −1",
-        "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
+        "text": "−5 < x < −1",
+        "rationale": "There f′ is positive, so f is increasing."
       },
       {
         "id": "B",
-        "text": "−4 < x < 4",
-        "rationale": "There f′ is negative, so f is decreasing."
+        "text": "−5 < x < 0",
+        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
       },
       {
         "id": "C",
-        "text": "1 < x < 5",
-        "rationale": "There f′ is increasing, but f′ is not positive throughout: the sign of f′, not its direction, decides whether f rises."
+        "text": "−1 < x < 1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 < x < 5",
-        "rationale": "Correct."
+        "text": "3 < x < 5",
+        "rationale": "There f′ is decreasing, but f′ is not negative throughout: the sign of f′, not its direction, decides whether f rises."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f is increasing where f′ is positive, that is where the graph of f′ lies above the x-axis: 4 < x < 5.",
+    "correct_choice": "C",
+    "explanation": "f is decreasing where f′ is negative, that is where the graph of f′ lies below the x-axis: −1 < x < 1.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1349,28 +1360,24 @@
                 2
               ],
               [
-                -4,
+                -1,
                 0
               ],
               [
-                -2,
+                0,
                 -2
               ],
               [
-                -1,
-                -1
-              ],
-              [
                 1,
-                -3
-              ],
-              [
-                4,
                 0
               ],
               [
-                5,
+                3,
                 3
+              ],
+              [
+                5,
+                2
               ]
             ],
             "curve": true,
@@ -1378,9 +1385,97 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (−5, 2), (−4, 0), (−2, −2), (−1, −1), (1, −3), (4, 0), (5, 3). It is the graph of f′; from (−5, 2): crossing the x-axis at x = −4 going down, then a low point at (−2, −2), then a high point at (−1, −1), then a low point at (1, −3), then crossing the x-axis at x = 4 going up, ending at (5, 3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Curve through (−5, 2), (−1, 0), (0, −2), (1, 0), (3, 3), (5, 2). It is the graph of f′; from (−5, 2): crossing the x-axis at x = −1 going down, then a low point at (0, −2), then crossing the x-axis at x = 1 going up, then a high point at (3, 3), ending at (5, 2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "4 < x < 5"
+    "answer_verification": "−1 < x < 1"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0019",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "extrema",
+    "prompt": "At what value of x does f(x) = 2x³ − 12x² − 5 have a relative minimum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "There f′ changes sign the other way: a relative maximum."
+      },
+      {
+        "id": "B",
+        "text": "−69",
+        "rationale": "That is the value of f there. The question asks for x."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "There f″ is 0: a point of inflection."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 6x(x − 4). It changes from positive to negative at x = 0, a relative maximum, and from negative to positive at x = 4, a relative minimum.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "extrema",
+      "family:aa_extrema"
+    ],
+    "answer_verification": "4"
+  },
+  {
+    "question_id": "apcalcab-calc-mvt-extrema-easy-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "differentiation_analysis",
+    "skill": "mvt_extrema",
+    "lesson_id": "apcalcab-calc-mvt-extrema-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "mean_value_theorem",
+    "prompt": "Let f(x) = −x² − 2x + 5. What value of c in (0, 6) satisfies the conclusion of the Mean Value Theorem on [0, 6]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "c lies strictly between the ends of the interval."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "c lies strictly between the ends of the interval."
+      },
+      {
+        "id": "D",
+        "text": "−8",
+        "rationale": "That is the average rate of change. Now find where f′ takes that value."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The average rate of change is (−43 − 5)/6 = −8. Setting f′(c) = −2c − 2 equal to it gives c = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "mvt",
+      "family:aa_mvt"
+    ],
+    "answer_verification": "3"
   }
 ]

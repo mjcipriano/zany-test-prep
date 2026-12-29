@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A rectangular field is 32 meters by 24 meters. What is the length, in meters, of a diagonal path across the field?",
+    "prompt": "A rectangle has a diagonal of length 25 and one side of length 24. What is the area of the rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "768",
-        "rationale": "Don't multiply the sides."
+        "text": "84",
+        "rationale": "That is the area of one of the two triangles."
       },
       {
         "id": "B",
-        "text": "56",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+        "text": "168",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "41",
-        "rationale": "Off by one; recheck the squares."
+        "text": "62",
+        "rationale": "That is the perimeter."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the length of the other side."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 32 and 24 and hypotenuse 40: 32² + 24² = 40². The answer is 40.",
+    "correct_choice": "B",
+    "explanation": "The diagonal and two sides form a right triangle, so the other side is √(625 − 576) = √49 = 7. The area is 24 × 7 = 168.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 32,24,40"
+    "answer_verification": "sides 24,7,25"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q02",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "special_triangles",
-    "prompt": "A 45°−45°−90° triangle has a hypotenuse of length 2√2. What is the length of each leg?",
+    "prompt": "The right triangle shown is a 30°−60°−90° triangle. The shorter leg has length 7. What is the length of the longer leg?",
     "choices": [
       {
         "id": "A",
-        "text": "2√2",
-        "rationale": "That is the hypotenuse; divide by √2."
+        "text": "7√3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Divide by √2, not multiply."
+        "text": "7√2",
+        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
       },
       {
         "id": "C",
-        "text": "2/2",
-        "rationale": "Divide by √2, not by 2."
+        "text": "21",
+        "rationale": "The factor is √3, not 3."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "That is the hypotenuse (2·short leg), not the longer leg."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Hypotenuse = leg·√2, so leg = 2√2/√2 = 2.",
+    "correct_choice": "A",
+    "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 7√3.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -92,16 +92,16 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "45°−45°−90° triangle",
+        "caption": "30°−60°−90° triangle",
         "labels": {
           "a": "?",
-          "b": "?",
-          "c": "2√2"
+          "b": "7",
+          "c": "14"
         },
-        "angle": "45°"
+        "angle": "30°"
       }
     },
-    "answer_verification": "2"
+    "answer_verification": "7√3"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q03",
@@ -115,30 +115,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A wire runs from the top of a 21-meter pole to a point on the ground 20 meters from the base. How long, in meters, is the wire?",
+    "prompt": "A straight 65-foot pole leans against a wall with its foot 25 feet from the wall. The foot is then pulled out until it is 52 feet from the wall. By how many feet does the top of the pole slide down the wall?",
     "answer": {
       "type": "numeric",
-      "value": 29,
+      "value": 21,
       "accepted": [
-        "29"
+        "21"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 41,
-          "note": "Use a² + b² = c², not addition/subtraction of lengths."
+          "value": 27,
+          "note": "That is how far the foot moves. The top does not move the same distance."
         },
         {
-          "value": 21,
-          "note": "That is a different side of the triangle."
+          "value": 39,
+          "note": "That is the height of the top afterward."
         },
         {
-          "value": 420,
-          "note": "Don't multiply the sides."
+          "value": 26,
+          "note": "This compares the new height with the length of the pole, not with the old height."
+        },
+        {
+          "value": 60,
+          "note": "That is the height of the top at first."
         }
       ]
     },
-    "explanation": "The situation forms a right triangle with legs 20 and 21 and hypotenuse 29: 20² + 21² = 29². The answer is 29.",
+    "explanation": "At first the top is √(65² − 25²) = 60 feet up. Afterward it is √(65² − 52²) = 39 feet up. It slides down 60 − 39 = 21 feet.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -146,7 +150,7 @@
       "grid-in",
       "family:ty_rt_pythagorean"
     ],
-    "answer_verification": "sides 20,21,29"
+    "answer_verification": "sides 25,60,65"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q04",
@@ -164,27 +168,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "40, 42, 59",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "14, 47, 50",
+        "rationale": "14² + 47² = 2,405, but 50² = 2,500."
       },
       {
         "id": "B",
-        "text": "40, 42, 58",
-        "rationale": "Correct."
+        "text": "25, 45, 51",
+        "rationale": "25² + 45² = 2,650, but 51² = 2,601."
       },
       {
         "id": "C",
-        "text": "41, 42, 58",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "48, 55, 73",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40, 43, 58",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "60, 62, 87",
+        "rationale": "60² + 62² = 7,444, but 87² = 7,569."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "40² + 42² = 1600 + 1764 = 3364 = 58², so 40, 42, 58 satisfies the Pythagorean theorem.",
+    "correct_choice": "C",
+    "explanation": "48² + 55² = 2,304 + 3,025 = 5,329 = 73², so 48, 55, 73 satisfies the Pythagorean theorem.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -192,7 +196,7 @@
       "converse",
       "family:rt_is_right"
     ],
-    "answer_verification": "40,42,58"
+    "answer_verification": "48,55,73"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q05",
@@ -206,31 +210,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "The right triangle shown has legs of length 12 and 35. What is its perimeter?",
+    "prompt": "The right triangle shown has a hypotenuse of length 29 and one leg of length 20. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "94",
-        "rationale": "The hypotenuse is √(a² + b²), not a + b."
-      },
-      {
-        "id": "B",
-        "text": "84",
+        "text": "210",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "420",
+        "rationale": "You forgot the ½."
+      },
+      {
         "id": "C",
-        "text": "210",
-        "rationale": "That is the area."
+        "text": "70",
+        "rationale": "That is the perimeter."
       },
       {
         "id": "D",
-        "text": "47",
-        "rationale": "Find and include the hypotenuse."
+        "text": "290",
+        "rationale": "Use the two legs, not the hypotenuse, for base and height."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Hypotenuse = √(12² + 35²) = 37; perimeter = 12 + 35 + 37 = 84.",
+    "correct_choice": "A",
+    "explanation": "Other leg = √(29² − 20²) = 21; area = ½ × 20 × 21 = 210.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -243,13 +247,13 @@
         "kind": "right_triangle",
         "caption": "Right triangle",
         "labels": {
-          "a": "12",
-          "b": "35",
-          "c": "?"
+          "a": "20",
+          "b": "?",
+          "c": "29"
         }
       }
     },
-    "answer_verification": "sides 12,35,37"
+    "answer_verification": "sides 20,21,29"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q06",
@@ -263,31 +267,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "The legs of a right triangle are 135 and 180, and its hypotenuse is 225. What is the height of the triangle when the hypotenuse is taken as the base?",
+    "prompt": "The legs of a right triangle are 4 and 3, and its hypotenuse is 5. What is the height of the triangle when the hypotenuse is taken as the base?",
     "choices": [
       {
         "id": "A",
-        "text": "108",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "That is the area of the triangle."
       },
       {
         "id": "B",
-        "text": "225/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
+        "text": "12/5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "81",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 135, not the altitude."
+        "text": "5/2",
+        "rationale": "The altitude is half the hypotenuse only when the two legs are equal."
       },
       {
         "id": "D",
-        "text": "135",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+        "text": "3",
+        "rationale": "That is the shorter leg. The altitude is shorter still."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Area two ways: ½·135·180 = ½·225·h, so h = 135·180/225 = 108.",
+    "correct_choice": "B",
+    "explanation": "The hypotenuse is 5. Write the area in two ways: ½·4·3 = ½·5·h. So h = 12/5.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -295,7 +299,7 @@
       "altitude",
       "family:rt_similar"
     ],
-    "answer_verification": "h=108"
+    "answer_verification": "h=12/5"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q07",
@@ -309,31 +313,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 3 by 4 by 12 rectangular box?",
+    "prompt": "What is the length of the diagonal connecting opposite corners of a 15 by 20 by 60 rectangular box?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "25",
         "rationale": "That is only the diagonal of the base; include the height."
       },
       {
-        "id": "D",
-        "text": "13",
+        "id": "B",
+        "text": "65",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4,225",
+        "rationale": "That is the square of the diagonal; take the square root."
+      },
+      {
+        "id": "D",
+        "text": "95",
+        "rationale": "This adds the three lengths. The diagonal is shorter than the way along three edges."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Space diagonal = √(3² + 4² + 12²) = √(9 + 16 + 144) = 13.",
+    "correct_choice": "B",
+    "explanation": "Space diagonal = √(15² + 20² + 60²) = √(225 + 400 + 3,600) = 65.",
     "estimated_time_seconds": 100,
     "tags": [
       "geometry",
@@ -342,7 +346,7 @@
       "3d",
       "family:rt_diagonal"
     ],
-    "answer_verification": "3,4,12->13"
+    "answer_verification": "15,20,60->65"
   },
   {
     "question_id": "sat-math-right-triangles-hard-q08",
@@ -356,30 +360,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "In a right triangle with legs 180 and 135 and hypotenuse 225, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
+    "prompt": "In a right triangle with legs 12 and 16 and hypotenuse 20, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
     "answer": {
       "type": "numeric",
-      "value": 108,
+      "value": 9.6,
       "accepted": [
-        "108"
+        "48/5",
+        "9.6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 144,
-          "note": "That is the segment of the hypotenuse adjacent to leg 180, not the altitude."
+          "value": 12,
+          "note": "That is the shorter leg. The altitude is shorter still."
         },
         {
-          "value": 112.5,
-          "note": "The altitude is not half the hypotenuse in general."
+          "value": 10,
+          "note": "The altitude is half the hypotenuse only when the two legs are equal."
         },
         {
-          "value": 135,
-          "note": "The altitude to the hypotenuse is shorter than either leg."
+          "value": 7.2,
+          "note": "That is the part of the hypotenuse next to the leg of length 12, not the altitude."
+        },
+        {
+          "value": 96,
+          "note": "That is the area of the triangle."
         }
       ]
     },
-    "explanation": "Area two ways: ½·180·135 = ½·225·h, so h = 180·135/225 = 108.",
+    "explanation": "The hypotenuse is 20. Write the area in two ways: ½·12·16 = ½·20·h. So h = 192/20 = 48/5.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -388,6 +397,6 @@
       "grid-in",
       "family:ty_rt_similar"
     ],
-    "answer_verification": "h=108"
+    "answer_verification": "h=48/5"
   }
 ]

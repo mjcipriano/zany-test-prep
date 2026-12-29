@@ -138,7 +138,7 @@ HARD = {
             "Some boundary words describe when and by whom a line was drawn. Others describe what it looks like. A "
             "straight line is geometric in shape, and it may also be antecedent or superimposed by history. For "
             "peoples, remember that a nation is a group and a state is a government with territory.",
-            ["Drawn before many people settled: antecedent. After, to fit a cultural divide: subsequent.",
+            ["Drawn before many people settled: antecedent. After: subsequent, or consequent if it follows a cultural divide.",
              "Drawn by outsiders who ignored the people there: superimposed. No longer in force: relic.",
              "Nation without its own state: stateless nation. State with several nations: multinational.",
              "Packed: crowded into a few districts. Cracked: spread too thin to win any."]),
@@ -152,7 +152,7 @@ HARD = {
             "1. Shape: a straight line, so geometric.\n"
             "2. History: outsiders drew it without regard to the herders. That is superimposed.\n"
             "3. Reject “antecedent.” That needs land with few people. The herders were already there.\n"
-            "4. Reject “subsequent.” That kind of line follows a cultural divide. This one cuts a people in two.\n"
+            "4. Reject “consequent.” That kind of line follows a cultural divide. This one cuts a people in two.\n"
             "5. The herders share a culture and identity, so they are a nation. They have no state.\n"
             "6. Answer: a superimposed boundary, geometric in shape, and a stateless nation."),
     ],
@@ -241,18 +241,18 @@ HARD = {
              "HDI adds health and schooling to income, so it can rank a country far from its income."]),
         screen(
             "Worked example: sixty years of copper",
-            "Invented case: For sixty years Zanu has sold raw copper to rich countries and bought machines from them. "
+            "Invented case: For sixty years Belmora has sold raw copper to rich countries and bought machines from them. "
             "When the price of copper falls, its government cuts schools and clinics. It has roads, mines, banks and a "
             "port, but income per person has hardly risen. Which theory explains this best?",
             ["Sixty years is long enough to test a prediction.",
-             "Ask what is setting Zanu's income: its own choices, or prices abroad?"],
+             "Ask what is setting Belmora's income: its own choices, or prices abroad?"],
             "1. The evidence: raw goods out, machines in, and income tied to a price set abroad.\n"
             "2. Test Rostow. He expects a country with banks, mines and transport to take off into steady growth. "
             "Sixty years on, it has not.\n"
-            "3. Reject “Zanu is in Rostow's first stage.” That is a traditional society of mostly subsistence "
+            "3. Reject “Belmora is in Rostow's first stage.” That is a traditional society of mostly subsistence "
             "farming.\n"
             "4. Test dependency theory. It says that unequal trade itself keeps such a country poor. That fits.\n"
-            "5. Answer: dependency theory. In world-systems terms, Zanu is in the periphery."),
+            "5. Answer: dependency theory. In world-systems terms, Belmora is in the periphery."),
     ],
     "hug_industry": [
         screen(

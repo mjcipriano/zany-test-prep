@@ -10,61 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "A new value of 71 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "subskill": "center",
+    "prompt": "A data set is 10, 11, 12, 15, 15, 21. The largest value is replaced by 51. By how much does the mean increase?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because it is outside the interval from 6 to 86",
-        "rationale": "Compare the value with the two fences."
+        "text": "19",
+        "rationale": "That is the new mean, not the increase."
       },
       {
         "id": "B",
-        "text": "Yes, because it is outside the interval from 36 to 56",
-        "rationale": "Values outside the quartiles are common."
-      },
-      {
-        "id": "C",
-        "text": "No, because it is inside the interval from 6 to 86",
+        "text": "5",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "0",
+        "rationale": "The median is unchanged, but the mean is not."
+      },
+      {
         "id": "D",
-        "text": "No, because it is within 60 of the median",
-        "rationale": "The rule measures from the quartiles."
+        "text": "4",
+        "rationale": "That is close, but not what the numbers give: check the last step."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The fences are 36 − 1.5(20) = 6 and 56 + 1.5(20) = 86; 71 is inside them.",
+    "correct_choice": "B",
+    "explanation": "The total rises by 30, so the mean rises by 30/6 = 5. The median does not change.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "outliers",
-      "family:sd_spread"
+      "mean",
+      "outlier",
+      "family:sd_center"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Five-number summary",
-        "headers": [
-          "Minimum",
-          "Q1",
-          "Median",
-          "Q3",
-          "Maximum"
-        ],
-        "rows": [
-          [
-            "31",
-            "36",
-            "49",
-            "56",
-            "65"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because it is inside the interval from 6 to 86"
+    "answer_verification": "5"
   },
   {
     "question_id": "apstats-stat-stat-describing-hard-b0002",
@@ -77,531 +56,32 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "A new value of 13 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "subskill": "center",
+    "prompt": "The histogram shows the battery lives of 25 phones in a test. Each bar includes its left endpoint but not its right endpoint. What percent of the phones had a battery life of at least 14 hours but less than 18 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "Yes, because it is outside the interval from 10 to 50",
-        "rationale": "Compare the value with the two fences."
+        "text": "64%",
+        "rationale": "That counts the phones with a battery life outside that range. Then divide by the total."
       },
       {
         "id": "B",
-        "text": "No, because it is within 30 of the median",
-        "rationale": "The rule measures from the quartiles."
+        "text": "52%",
+        "rationale": "The bar that ends at 14 hours holds values less than 14, so it is not included. Then divide by the total."
       },
       {
         "id": "C",
-        "text": "Yes, because it is outside the interval from 25 to 35",
-        "rationale": "Values outside the quartiles are common."
-      },
-      {
-        "id": "D",
-        "text": "No, because it is inside the interval from 10 to 50",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The fences are 25 − 1.5(10) = 10 and 35 + 1.5(10) = 50; 13 is inside them.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "outliers",
-      "family:sd_spread"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Five-number summary",
-        "headers": [
-          "Minimum",
-          "Q1",
-          "Median",
-          "Q3",
-          "Maximum"
-        ],
-        "rows": [
-          [
-            "15",
-            "25",
-            "29",
-            "35",
-            "46"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because it is inside the interval from 10 to 50"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0003",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "A new value of 70 is recorded. By the 1.5 × IQR rule, is it an outlier?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because it is within 36 of the median",
-        "rationale": "The rule measures from the quartiles."
-      },
-      {
-        "id": "B",
-        "text": "Yes, because it is outside the interval from 34 to 46",
-        "rationale": "Values outside the quartiles are common."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because it is outside the interval from 16 to 64",
+        "text": "36%",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "No, because it is inside the interval from 16 to 64",
-        "rationale": "Compare the value with the two fences."
+        "text": "9%",
+        "rationale": "That is the number of phones. Divide it by the total, 25, for the percent."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The fences are 34 − 1.5(12) = 16 and 46 + 1.5(12) = 64; 70 is outside them.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "outliers",
-      "family:sd_spread"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Five-number summary",
-        "headers": [
-          "Minimum",
-          "Q1",
-          "Median",
-          "Q3",
-          "Maximum"
-        ],
-        "rows": [
-          [
-            "23",
-            "34",
-            "42",
-            "46",
-            "59"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Yes, because it is outside the interval from 16 to 64"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0004",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "center",
-    "prompt": "A data set is 3, 3, 14, 15, 15, 16. The largest value is replaced by 46. By how much does the mean increase?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "That is the new mean, not the increase."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "That is the change in one value; the mean spreads it over all the values."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The median is unchanged, but the mean is not."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The total rises by 30, so the mean rises by 30/6 = 5. The median does not change.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "mean",
-      "outlier",
-      "family:sd_center"
-    ],
-    "answer_verification": "5"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0005",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "The box plots summarize the scores of two classes on the same test. Which statement must be true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "At least 25% of the scores for Class 2 are less than the smallest score for Class 1",
-        "rationale": "The first quartile for Class 2 is 75 and the smallest score for Class 1 is 50. At least 25% of the scores for Class 2 are at most 75, but that is not below 50."
-      },
-      {
-        "id": "B",
-        "text": "At least half of the scores for Class 2 are greater than the third quartile for Class 1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "At least 75% of the scores for Class 1 are greater than the median score for Class 2",
-        "rationale": "The first quartile for Class 1 is 55 and the median for Class 2 is 90. At least 75% of the scores for Class 1 are at least 55, but that is not above 90."
-      },
-      {
-        "id": "D",
-        "text": "The interquartile range of the scores is greater for Class 1 than for Class 2",
-        "rationale": "The interquartile ranges are 70 − 55 = 15 for Class 1 and 95 − 75 = 20 for Class 2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The median for Class 2 is 90 and the third quartile for Class 1 is 70. At least half of the scores for Class 2 are at least 90, which is above 70.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "box_plot",
-      "comparing",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_boxplot",
-      "family:sf_data_displays"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Test scores",
-        "x_label": "Score (points)",
-        "x_min": 40,
-        "x_max": 100,
-        "x_ticks": [
-          40,
-          45,
-          50,
-          55,
-          60,
-          65,
-          70,
-          75,
-          80,
-          85,
-          90,
-          95,
-          100
-        ],
-        "boxes": [
-          {
-            "label": "Class 1",
-            "min": 50,
-            "q1": 55,
-            "median": 65,
-            "q3": 70,
-            "max": 100
-          },
-          {
-            "label": "Class 2",
-            "min": 60,
-            "q1": 75,
-            "median": 90,
-            "q3": 95,
-            "max": 100
-          }
-        ],
-        "alt": "Class 1: minimum 50, first quartile 55, median 65, third quartile 70, maximum 100. Class 2: minimum 60, first quartile 75, median 90, third quartile 95, maximum 100. Box plots on one axis. Horizontal axis: Score (points), 40 to 100."
-      }
-    },
-    "answer_verification": "At least half of the scores for Class 2 are greater than the third quartile for Class 1"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0006",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "A new value of 11 is recorded. By the 1.5 × IQR rule, is it an outlier?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because it is inside the interval from 9 to 49",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "No, because it is within 30 of the median",
-        "rationale": "The rule measures from the quartiles."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because it is outside the interval from 24 to 34",
-        "rationale": "Values outside the quartiles are common."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because it is outside the interval from 9 to 49",
-        "rationale": "Compare the value with the two fences."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The fences are 24 − 1.5(10) = 9 and 34 + 1.5(10) = 49; 11 is inside them.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "outliers",
-      "family:sd_spread"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Five-number summary",
-        "headers": [
-          "Minimum",
-          "Q1",
-          "Median",
-          "Q3",
-          "Maximum"
-        ],
-        "rows": [
-          [
-            "14",
-            "24",
-            "31",
-            "34",
-            "42"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "No, because it is inside the interval from 9 to 49"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0007",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "variability",
-    "prompt": "A new value of 54 is recorded. By the 1.5 × IQR rule, is it an outlier?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "No, because it is within 30 of the median",
-        "rationale": "The rule measures from the quartiles."
-      },
-      {
-        "id": "B",
-        "text": "No, because it is inside the interval from 9 to 49",
-        "rationale": "Compare the value with the two fences."
-      },
-      {
-        "id": "C",
-        "text": "Yes, because it is outside the interval from 24 to 34",
-        "rationale": "Values outside the quartiles are common."
-      },
-      {
-        "id": "D",
-        "text": "Yes, because it is outside the interval from 9 to 49",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The fences are 24 − 1.5(10) = 9 and 34 + 1.5(10) = 49; 54 is outside them.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "outliers",
-      "family:sd_spread"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Five-number summary",
-        "headers": [
-          "Minimum",
-          "Q1",
-          "Median",
-          "Q3",
-          "Maximum"
-        ],
-        "rows": [
-          [
-            "17",
-            "24",
-            "28",
-            "34",
-            "48"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Yes, because it is outside the interval from 9 to 49"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "center",
-    "prompt": "A data set is 2, 2, 7, 16, 16, 17, 17, 19. The largest value is replaced by 83. By how much does the mean increase?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20",
-        "rationale": "That is the new mean, not the increase."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "64",
-        "rationale": "That is the change in one value; the mean spreads it over all the values."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The median is unchanged, but the mean is not."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The total rises by 64, so the mean rises by 64/8 = 8. The median does not change.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "mean",
-      "outlier",
-      "family:sd_center"
-    ],
-    "answer_verification": "8"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "shape",
-    "prompt": "Most students score high on an easy quiz, but a few score very low. Which pair of statistics is the most appropriate summary of center and variability?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The median and the interquartile range",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "The mean and the range",
-        "rationale": "Both are sensitive to extreme values."
-      },
-      {
-        "id": "C",
-        "text": "The mode and the standard deviation",
-        "rationale": "The standard deviation is sensitive to extreme values."
-      },
-      {
-        "id": "D",
-        "text": "The mean and the standard deviation",
-        "rationale": "Both are pulled by the extreme values in the tail."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "For a skewed distribution, use resistant measures: the median and the IQR.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "shape",
-      "resistant",
-      "family:sd_shape"
-    ],
-    "answer_verification": "The median and the interquartile range"
-  },
-  {
-    "question_id": "apstats-stat-stat-describing-hard-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u1",
-    "skill": "stat_describing",
-    "lesson_id": "apstats-stat-stat-describing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "center",
-    "prompt": "The histogram shows the heights of 25 sunflowers in a garden. Each bar includes its left endpoint but not its right endpoint. What percent of the sunflowers had a height of at least 120 cm but less than 200 cm?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8%",
-        "rationale": "That counts the sunflowers with a height outside that range. Then divide by the total."
-      },
-      {
-        "id": "B",
-        "text": "23%",
-        "rationale": "That is the number of sunflowers. Divide it by the total, 25, for the percent."
-      },
-      {
-        "id": "C",
-        "text": "92%",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "96%",
-        "rationale": "The bar that ends at 120 cm holds values less than 120, so it is not included. Then divide by the total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The bars for at least 120 cm but less than 200 cm hold 4 + 7 + 8 + 4 = 23 of the 25 sunflowers, and 23/25 = 92%.",
+    "explanation": "The bars for at least 14 hours but less than 18 hours hold 5 + 4 = 9 of the 25 phones, and 9/25 = 36%.",
     "estimated_time_seconds": 90,
     "tags": [
       "histogram",
@@ -616,21 +96,21 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Heights of sunflowers",
-        "x_label": "Height (cm)",
-        "y_label": "Number of sunflowers",
-        "x_min": 100,
-        "x_max": 220,
+        "caption": "Battery lives of phones",
+        "x_label": "Battery life (hours)",
+        "y_label": "Number of phones",
+        "x_min": 8,
+        "x_max": 20,
         "y_min": 0,
-        "y_max": 8,
+        "y_max": 5,
         "x_ticks": [
-          100,
-          120,
-          140,
-          160,
-          180,
-          200,
-          220
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20
         ],
         "y_ticks": [
           0,
@@ -638,37 +118,34 @@
           2,
           3,
           4,
-          5,
-          6,
-          7,
-          8
+          5
         ],
         "histogram": {
           "edges": [
-            100,
-            120,
-            140,
-            160,
-            180,
-            200,
-            220
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
           ],
           "counts": [
-            1,
             4,
-            7,
-            8,
             4,
-            1
+            4,
+            5,
+            4,
+            4
           ]
         },
-        "alt": "Histogram bars, by interval: 100 to 120: 1; 120 to 140: 4; 140 to 160: 7; 160 to 180: 8; 180 to 200: 4; 200 to 220: 1. Horizontal axis: Height (cm), 100 to 220. Vertical axis: Number of sunflowers, 0 to 8."
+        "alt": "Histogram bars, by interval: 8 to 10: 4; 10 to 12: 4; 12 to 14: 4; 14 to 16: 5; 16 to 18: 4; 18 to 20: 4. Horizontal axis: Battery life (hours), 8 to 20. Vertical axis: Number of phones, 0 to 5."
       }
     },
-    "answer_verification": "92%"
+    "answer_verification": "36%"
   },
   {
-    "question_id": "apstats-stat-stat-describing-hard-b0011",
+    "question_id": "apstats-stat-stat-describing-hard-b0003",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -679,31 +156,173 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "variability",
-    "prompt": "A new value of 60 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "prompt": "The dot plot shows the number of books that each of 11 students read last month. By the 1.5 × IQR rule, a value in this data set is an outlier on the low side if it is less than what number?",
     "choices": [
       {
         "id": "A",
-        "text": "No, because it is within 30 of the median",
-        "rationale": "The rule measures from the quartiles."
+        "text": "−1",
+        "rationale": "Multiply the interquartile range by 1.5 before subtracting it from Q1."
       },
       {
         "id": "B",
-        "text": "No, because it is inside the interval from 15 to 55",
-        "rationale": "Compare the value with the two fences."
+        "text": "−2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Yes, because it is outside the interval from 30 to 40",
-        "rationale": "Values outside the quartiles are common."
+        "text": "−3",
+        "rationale": "Measure from Q1, not from the smallest value."
       },
       {
         "id": "D",
-        "text": "Yes, because it is outside the interval from 15 to 55",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "The rule uses 1.5 × IQR, not 3 × IQR."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The fences are 30 − 1.5(10) = 15 and 40 + 1.5(10) = 55; 60 is outside them.",
+    "correct_choice": "B",
+    "explanation": "Q1 is the median of the smallest 5 values, 1, and Q3 is the median of the largest 5, 3, so IQR = 2. The lower fence is Q1 − 1.5(IQR) = 1 − 1.5(2) = −2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "dot_plot",
+      "outliers",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_dotplot",
+      "family:sf_data_displays"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Books read last month",
+        "x_label": "Number of books",
+        "x_min": 0,
+        "x_max": 9,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dots": {
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              9,
+              1
+            ]
+          ]
+        },
+        "alt": "1 dot at 0, 4 dots at 1, 2 dots at 2, 3 dots at 3 and 1 dot at 9, stacked above a number line (a dot plot). Horizontal axis: Number of books, 0 to 9."
+      }
+    },
+    "answer_verification": "−2"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0004",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "center",
+    "prompt": "A data set is 7, 7, 8, 9, 11, 12. The largest value is replaced by 72. By how much does the mean increase?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The median is unchanged, but the mean is not."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "60",
+        "rationale": "That is the change in one value; the mean spreads it over all the values."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "That is the new mean, not the increase."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The total rises by 60, so the mean rises by 60/6 = 10. The median does not change.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "mean",
+      "outlier",
+      "family:sd_center"
+    ],
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0005",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "variability",
+    "prompt": "A new value of 13 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Yes, because it is outside the interval from 25 to 37",
+        "rationale": "Values outside the quartiles are common."
+      },
+      {
+        "id": "B",
+        "text": "No, because it is within 36 of the median",
+        "rationale": "The rule measures from the quartiles."
+      },
+      {
+        "id": "C",
+        "text": "No, because it is inside the interval from 7 to 55",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because it is outside the interval from 7 to 55",
+        "rationale": "Compare the value with the two fences."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The fences are 25 − 1.5(12) = 7 and 37 + 1.5(12) = 55; 13 is inside them.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -723,16 +342,379 @@
         ],
         "rows": [
           [
-            "19",
-            "30",
-            "36",
-            "40",
-            "45"
+            "13",
+            "25",
+            "28",
+            "37",
+            "46"
           ]
         ]
       }
     },
-    "answer_verification": "Yes, because it is outside the interval from 15 to 55"
+    "answer_verification": "No, because it is inside the interval from 7 to 55"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0006",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "variability",
+    "prompt": "A new value of 20 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No, because it is inside the interval from 10 to 90",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because it is outside the interval from 40 to 60",
+        "rationale": "Values outside the quartiles are common."
+      },
+      {
+        "id": "C",
+        "text": "No, because it is within 60 of the median",
+        "rationale": "The rule measures from the quartiles."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because it is outside the interval from 10 to 90",
+        "rationale": "Compare the value with the two fences."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The fences are 40 − 1.5(20) = 10 and 60 + 1.5(20) = 90; 20 is inside them.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "outliers",
+      "family:sd_spread"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Five-number summary",
+        "headers": [
+          "Minimum",
+          "Q1",
+          "Median",
+          "Q3",
+          "Maximum"
+        ],
+        "rows": [
+          [
+            "25",
+            "40",
+            "53",
+            "60",
+            "67"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because it is inside the interval from 10 to 90"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "variability",
+    "prompt": "The box plots summarize the battery lives of two brands of flashlight. Which statement must be true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "At least 25% of the battery lives for Brand Y are less than the smallest battery life for Brand X",
+        "rationale": "The first quartile for Brand Y is 16 and the smallest battery life for Brand X is 0. At least 25% of the battery lives for Brand Y are at most 16, but that is not below 0."
+      },
+      {
+        "id": "B",
+        "text": "At least half of the battery lives for Brand Y are greater than the third quartile for Brand X",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "At least 75% of the battery lives for Brand X are greater than the median battery life for Brand Y",
+        "rationale": "The first quartile for Brand X is 12 and the median for Brand Y is 24. At least 75% of the battery lives for Brand X are at least 12, but that is not above 24."
+      },
+      {
+        "id": "D",
+        "text": "At least 75% of the battery lives for Brand Y are greater than the median battery life for Brand X",
+        "rationale": "The first quartile for Brand Y is 16 and the median for Brand X is 16. At least 75% of the battery lives for Brand Y are at least 16, but that is not above 16."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The median for Brand Y is 24 and the third quartile for Brand X is 20. At least half of the battery lives for Brand Y are at least 24, which is above 20.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "box_plot",
+      "comparing",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_boxplot",
+      "family:sf_data_displays"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Battery lives",
+        "x_label": "Battery life (hours)",
+        "x_min": 0,
+        "x_max": 40,
+        "x_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          36,
+          40
+        ],
+        "boxes": [
+          {
+            "label": "Brand X",
+            "min": 0,
+            "q1": 12,
+            "median": 16,
+            "q3": 20,
+            "max": 40
+          },
+          {
+            "label": "Brand Y",
+            "min": 4,
+            "q1": 16,
+            "median": 24,
+            "q3": 28,
+            "max": 32
+          }
+        ],
+        "alt": "Brand X: minimum 0, first quartile 12, median 16, third quartile 20, maximum 40. Brand Y: minimum 4, first quartile 16, median 24, third quartile 28, maximum 32. Box plots on one axis. Horizontal axis: Battery life (hours), 0 to 40."
+      }
+    },
+    "answer_verification": "At least half of the battery lives for Brand Y are greater than the third quartile for Brand X"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "shape",
+    "prompt": "Most houses in a town sell for moderate prices, but a few mansions sell for many times more. Which pair of statistics is the most appropriate summary of center and variability?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The mean and the standard deviation",
+        "rationale": "Both are pulled by the extreme values in the tail."
+      },
+      {
+        "id": "B",
+        "text": "The mean and the range",
+        "rationale": "Both are sensitive to extreme values."
+      },
+      {
+        "id": "C",
+        "text": "The median and the interquartile range",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The mode and the standard deviation",
+        "rationale": "The standard deviation is sensitive to extreme values."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "For a skewed distribution, use resistant measures: the median and the IQR.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "shape",
+      "resistant",
+      "family:sd_shape"
+    ],
+    "answer_verification": "The median and the interquartile range"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "variability",
+    "prompt": "A new value of 8 is recorded. By the 1.5 × IQR rule, is it an outlier?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "No, because it is within 48 of the median",
+        "rationale": "The rule measures from the quartiles."
+      },
+      {
+        "id": "B",
+        "text": "Yes, because it is outside the interval from 27 to 43",
+        "rationale": "Values outside the quartiles are common."
+      },
+      {
+        "id": "C",
+        "text": "No, because it is inside the interval from 3 to 67",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Yes, because it is outside the interval from 3 to 67",
+        "rationale": "Compare the value with the two fences."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The fences are 27 − 1.5(16) = 3 and 43 + 1.5(16) = 67; 8 is inside them.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "outliers",
+      "family:sd_spread"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Five-number summary",
+        "headers": [
+          "Minimum",
+          "Q1",
+          "Median",
+          "Q3",
+          "Maximum"
+        ],
+        "rows": [
+          [
+            "13",
+            "27",
+            "34",
+            "43",
+            "56"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "No, because it is inside the interval from 3 to 67"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "center",
+    "prompt": "A data set is 3, 6, 6, 9, 11, 12, 20, 21. The largest value is replaced by 101. By how much does the mean increase?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80",
+        "rationale": "That is the change in one value; the mean spreads it over all the values."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "The median is unchanged, but the mean is not."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "That is the new mean, not the increase."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The total rises by 80, so the mean rises by 80/8 = 10. The median does not change.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "mean",
+      "outlier",
+      "family:sd_center"
+    ],
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apstats-stat-stat-describing-hard-b0011",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u1",
+    "skill": "stat_describing",
+    "lesson_id": "apstats-stat-stat-describing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "center",
+    "prompt": "A data set is 5, 7, 8, 12, 13, 15, 19, 25. The largest value is replaced by 65. By how much does the mean increase?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That is close, but not what the numbers give: check the last step."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "The median is unchanged, but the mean is not."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "That is the new mean, not the increase."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The total rises by 40, so the mean rises by 40/8 = 5. The median does not change.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "mean",
+      "outlier",
+      "family:sd_center"
+    ],
+    "answer_verification": "5"
   },
   {
     "question_id": "apstats-stat-stat-describing-hard-b0012",
@@ -746,31 +728,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "center",
-    "prompt": "A data set is 2, 6, 6, 8, 9, 11, 19, 19. The largest value is replaced by 83. By how much does the mean increase?",
+    "prompt": "A data set is 4, 4, 7, 10, 13, 22. The largest value is replaced by 70. By how much does the mean increase?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
         "text": "0",
         "rationale": "The median is unchanged, but the mean is not."
       },
       {
-        "id": "C",
-        "text": "64",
+        "id": "B",
+        "text": "48",
         "rationale": "That is the change in one value; the mean spreads it over all the values."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "18",
         "rationale": "That is the new mean, not the increase."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The total rises by 64, so the mean rises by 64/8 = 8. The median does not change.",
+    "correct_choice": "D",
+    "explanation": "The total rises by 48, so the mean rises by 48/6 = 8. The median does not change.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",

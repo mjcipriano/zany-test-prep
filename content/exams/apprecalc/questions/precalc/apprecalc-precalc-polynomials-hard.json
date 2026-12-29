@@ -10,39 +10,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (2x² − 7x + 5) − (4x² + 8x − 36)?",
+    "subskill": "extrema_inflection",
+    "prompt": "How many local extrema does the polynomial function p(x) = (x − 6)(x + 3)³(x + 5)² have?",
     "choices": [
       {
         "id": "A",
-        "text": "−2x² + x − 31",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "5",
+        "rationale": "A polynomial of degree 6 has at most 5 local extrema. This one has fewer."
       },
       {
         "id": "B",
-        "text": "6x² + x − 31",
-        "rationale": "This adds instead of subtracting."
+        "text": "1",
+        "rationale": "The graph also turns between each two neighboring zeros."
       },
       {
         "id": "C",
-        "text": "−2x² − 15x + 41",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "There is one between each two neighboring zeros. The graph also turns at x = −5, where it touches the axis."
       },
       {
         "id": "D",
-        "text": "2x² + 15x − 41",
-        "rationale": "This subtracts in the wrong order."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −2x² − 15x + 41.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Between two neighboring zeros the graph leaves the axis and comes back, so it turns once in each of the 2 gaps. It also turns at x = −5, where the zero has multiplicity 2 and the graph only touches the axis. At a zero of multiplicity 3 it crosses the axis and does not turn. That makes 3.",
+    "estimated_time_seconds": 110,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "extrema",
+      "multiplicity",
+      "family:pl_extrema"
     ],
-    "answer_verification": "result [-2, -15, 41]"
+    "answer_verification": "3"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q02",
@@ -55,39 +56,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 2x − 120?",
+    "subskill": "even_odd",
+    "prompt": "The polynomial function p is odd. For −9 < x < −4, p is decreasing and its graph is concave down. What is true of p for 4 < x < 9?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 10)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is increasing, and its graph is concave down.",
+        "rationale": "That would hold for an even function."
       },
       {
         "id": "B",
-        "text": "(x − 12)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is decreasing, and its graph is concave down.",
+        "rationale": "The half turn about the origin reverses the way the graph bends."
       },
       {
         "id": "C",
-        "text": "(x + 11)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is decreasing, and its graph is concave up.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x + 12)",
-        "rationale": "Correct."
+        "text": "p is increasing, and its graph is concave up.",
+        "rationale": "The half turn about the origin leaves a rising graph rising."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² + 2x − 120 factors as (x − (−12))(x − (10)); the roots are −12 and 10, so (x + 12) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The graph of an odd function is its own image under a half turn about the origin. After the half turn a rising graph still rises, and one that bends upward bends downward.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "symmetry",
+      "concavity",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "factor (x + 12)"
+    "answer_verification": "p is decreasing, and its graph is concave up."
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q03",
@@ -100,39 +102,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "The polynomial p(x) = 3x³ + 6x² − x + k, where k is a constant, has (x − 4) as a factor. What is the value of k?",
+    "subskill": "long_division",
+    "prompt": "What is the slant asymptote of the graph of f(x) = (2x³ − x² + 5x + 5)/(x² + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "92",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is 4."
+        "text": "y = 2x",
+        "rationale": "The quotient has a constant term too: after 2x the division goes on with −x²."
       },
       {
         "id": "B",
-        "text": "292",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "y = 2x + 5",
+        "rationale": "The constant term of the quotient comes from the division, not from the numerator."
       },
       {
         "id": "C",
-        "text": "−284",
+        "text": "y = 2x − 1",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "284",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "y = 2x + 1",
+        "rationale": "Check the sign of the constant term of the quotient."
       }
     ],
     "correct_choice": "C",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = 4: 192 + 96 − 4 + k = 0, so k = −284.",
-    "estimated_time_seconds": 100,
+    "explanation": "Dividing gives 2x − 1 with the remainder x + 7. For x of large size the remainder over x² + 2 is close to 0, so the graph comes close to y = 2x − 1.",
+    "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "division",
+      "asymptotes",
+      "family:pl_division"
     ],
-    "answer_verification": "val=-284"
+    "answer_verification": "y = 2x − 1"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q04",
@@ -144,40 +147,77 @@
     "lesson_id": "apprecalc-precalc-polynomials-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "When (x² − 4x − 7)(x − 5) is expanded and written in standard form, what is the constant term?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table gives values of a polynomial function p of degree 3. In which of these intervals does the graph of p have its point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "−8",
-        "rationale": "Two products contribute to this term; add both."
+        "text": "Between x = −3 and x = −2",
+        "rationale": "The graph crosses the x-axis there. The changes in p are still increasing."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "That is a different coefficient of the product."
+        "text": "Between x = −2 and x = −1",
+        "rationale": "The changes in p there are part of the list that is increasing on that side: −21, then −3."
       },
       {
         "id": "C",
-        "text": "−9",
-        "rationale": "That is a different coefficient of the product."
+        "text": "Between x = −1 and x = 0",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "Correct."
+        "text": "Between x = 0 and x = 1",
+        "rationale": "The changes in p there are part of the list that is decreasing on that side: 3, then −3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply each term: x³ + (−4 − 5)x² + (−7 + (−4)(−5))x + (−7)(−5) = x³ − 9x² + 13x + 35; the requested value is 35.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "The changes from one value to the next are −51, −21, −3, 3, −3. They rise up to 3 and then fall. The rate of change switches between increasing and decreasing in the interval with the greatest change, from x = −1 to x = 0.",
+    "estimated_time_seconds": 130,
     "tags": [
       "polynomials",
-      "expand",
-      "family:poly_product_coeff"
+      "inflection",
+      "table",
+      "family:pl_inflection"
     ],
-    "answer_verification": "[1, -9, 13, 35]"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of p",
+        "headers": [
+          "x",
+          "p(x)"
+        ],
+        "rows": [
+          [
+            "−4",
+            "64"
+          ],
+          [
+            "−3",
+            "13"
+          ],
+          [
+            "−2",
+            "−8"
+          ],
+          [
+            "−1",
+            "−11"
+          ],
+          [
+            "0",
+            "−8"
+          ],
+          [
+            "1",
+            "−11"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Between x = −1 and x = 0"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q05",
@@ -190,39 +230,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (6x − 9)(6x + 3), what is the constant term?",
+    "subskill": "zeros_and_factors",
+    "prompt": "A polynomial function p of degree 3 has real coefficients and the leading coefficient −2. Two of its zeros are −5 and 4 + 2i. What is p(0)?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Multiply the constants; don't add them."
+        "text": "−200",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "This is the coefficient of x², not the constant."
+        "text": "−120",
+        "rationale": "The product of 4 + 2i and its conjugate is 4² + 2², because i² = −1."
       },
       {
         "id": "C",
-        "text": "−36",
-        "rationale": "This is the coefficient of x, not the constant."
+        "text": "200",
+        "rationale": "At x = 0 the factor (x + 5) is 5, not −5."
       },
       {
         "id": "D",
-        "text": "−27",
-        "rationale": "Correct."
+        "text": "100",
+        "rationale": "The leading coefficient −2 multiplies the whole product."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The constant term is (−9)·(3) = −27.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The third zero is the conjugate 4 − 2i. So p(x) = −2(x + 5)(x² − 8x + 20), and p(0) = −2·5·20 = −200.",
+    "estimated_time_seconds": 130,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "zeros",
+      "complex",
+      "family:pl_zeros"
     ],
-    "answer_verification": "x2=36,x=-36,c=-27"
+    "answer_verification": "−200"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q06",
@@ -235,39 +276,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the remainder when 2x² − 5x + 5 is divided by (x − 5)?",
+    "subskill": "binomial_theorem",
+    "prompt": "What is the coefficient of x³ in the expansion of (3x − 3)⁴?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
+        "text": "−324",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−30",
-        "rationale": "Sign slip."
+        "text": "−36",
+        "rationale": "The 3 is raised to the power 3, like x."
       },
       {
         "id": "C",
-        "text": "80",
-        "rationale": "Evaluate at x = 5, not −5."
+        "text": "324",
+        "rationale": "(−3) is negative."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "The remainder is p(r), not the constant term."
+        "text": "−12",
+        "rationale": "The 3 is raised to the power 3 together with x."
       }
     ],
     "correct_choice": "A",
-    "explanation": "By the remainder theorem the remainder is p(5) = 2(5)² − 5(5) + 5 = 30.",
-    "estimated_time_seconds": 95,
+    "explanation": "The row for the power 4 is 1, 4, 6, 4, 1. The term is 4·(3x)³·(−3), and 4·27·(−3) = −324.",
+    "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
-      "remainder",
-      "family:poly_divide"
+      "binomial",
+      "family:pl_binomial"
     ],
-    "answer_verification": "p(5)=30"
+    "answer_verification": "−324"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q07",
@@ -279,40 +320,65 @@
     "lesson_id": "apprecalc-precalc-polynomials-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "The function f is defined by f(x) = (2x − 3)(x − 4)(x² + 5). How many real zeros does f have, and what is their sum?",
+    "question_type": "data_interpretation",
+    "subskill": "constant_differences",
+    "prompt": "The function p is a polynomial of degree 2. The table gives three of its values. What is p(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "4 real zeros with sum 11/2",
-        "rationale": "The quadratic factor contributes no real zeros."
-      },
-      {
-        "id": "B",
-        "text": "2 real zeros with sum 11/2",
+        "text": "−17",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−15",
+        "rationale": "That repeats the last change, −5. The changes of a polynomial of degree 2 are not constant."
+      },
+      {
         "id": "C",
-        "text": "3 real zeros with sum 11/2",
-        "rationale": "x² + c = 0 has no real solutions for c > 0."
+        "text": "−12",
+        "rationale": "−2 is the second difference. Add it to the last change first."
       },
       {
         "id": "D",
-        "text": "2 real zeros with sum 14/3",
-        "rationale": "The zero of 2x − 3 is 3/2, not 2/3."
+        "text": "−19",
+        "rationale": "The second difference is added once for this step."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Real zeros: x = 3/2 and x = 4 (the factor x² + c has none); their sum is 11/2.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "The changes are −3, −5. For degree 2 the second differences are constant: −2. So the next change is −7, and p(4) = −10 + (−7) = −17.",
+    "estimated_time_seconds": 130,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "differences",
+      "table",
+      "family:pl_differences"
     ],
-    "answer_verification": "2 real zeros with sum 11/2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of p",
+        "headers": [
+          "x",
+          "p(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−2"
+          ],
+          [
+            "2",
+            "−5"
+          ],
+          [
+            "3",
+            "−10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "−17"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q08",
@@ -325,39 +391,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (2x² − 6x − 9) − (16x² + 18x + 6)?",
+    "subskill": "extrema_inflection",
+    "prompt": "How many local extrema does the polynomial function p(x) = (x − 1)(x − 4)²(x + 4)(x + 1)³ have?",
     "choices": [
       {
         "id": "A",
-        "text": "18x² + 12x − 3",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "B",
-        "text": "14x² + 24x + 15",
-        "rationale": "This subtracts in the wrong order."
-      },
-      {
-        "id": "C",
-        "text": "−14x² − 24x − 15",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5",
+        "rationale": "At a zero of multiplicity 3 the graph flattens, but it goes on in the same direction."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "A polynomial of degree 7 has at most 6 local extrema. This one has fewer."
+      },
+      {
         "id": "D",
-        "text": "−14x² + 12x − 3",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "7",
+        "rationale": "That is the degree."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −14x² − 24x − 15.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Between two neighboring zeros the graph leaves the axis and comes back, so it turns once in each of the 3 gaps. It also turns at x = 4, where the zero has multiplicity 2 and the graph only touches the axis. At a zero of multiplicity 3 it crosses the axis and does not turn. That makes 4.",
+    "estimated_time_seconds": 110,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "extrema",
+      "multiplicity",
+      "family:pl_extrema"
     ],
-    "answer_verification": "result [-14, -24, -15]"
+    "answer_verification": "4"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q09",
@@ -370,39 +437,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² + 5x − 14?",
+    "subskill": "even_odd",
+    "prompt": "The polynomial function p is even. For 4 < x < 5, p is decreasing and its graph is concave up. What is true of p for −5 < x < −4?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 2)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is decreasing, and its graph is concave up.",
+        "rationale": "The reflection over the y-axis turns a rising graph into a falling one, and the reverse."
       },
       {
         "id": "B",
-        "text": "(x + 7)",
+        "text": "p is increasing, and its graph is concave up.",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(x + 6)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is increasing, and its graph is concave down.",
+        "rationale": "The reflection over the y-axis keeps the way the graph bends."
       },
       {
         "id": "D",
-        "text": "(x − 7)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "p is decreasing, and its graph is concave down.",
+        "rationale": "That would hold for an odd function."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x² + 5x − 14 factors as (x − (−7))(x − (2)); the roots are −7 and 2, so (x + 7) is a factor.",
-    "estimated_time_seconds": 85,
+    "explanation": "The graph of an even function is its own mirror image in the y-axis. Reflected, a rising graph falls and a falling one rises, and it bends the same way.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "symmetry",
+      "concavity",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "factor (x + 7)"
+    "answer_verification": "p is increasing, and its graph is concave up."
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q10",
@@ -415,39 +483,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "The polynomial p(x) = 2x³ + 7x² − 2x + k, where k is a constant, has (x + 1) as a factor. What is the value of k?",
+    "subskill": "long_division",
+    "prompt": "What is the slant asymptote of the graph of f(x) = (2x³ + 6x² + x + 3)/(x² + 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "y = −3x − 9",
+        "rationale": "That is the remainder. Divided by x² + 2 it goes to 0, so it does not change the asymptote."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "y = 2x − 6",
+        "rationale": "Check the sign of the constant term of the quotient."
       },
       {
         "id": "C",
-        "text": "−7",
-        "rationale": "Correct."
+        "text": "y = 2x",
+        "rationale": "The quotient has a constant term too: after 2x the division goes on with 6x²."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "y = 2x + 6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −1: −2 + 7 + 2 + k = 0, so k = −7.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Dividing gives 2x + 6 with the remainder −3x − 9. For x of large size the remainder over x² + 2 is close to 0, so the graph comes close to y = 2x + 6.",
+    "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "division",
+      "asymptotes",
+      "family:pl_division"
     ],
-    "answer_verification": "val=-7"
+    "answer_verification": "y = 2x + 6"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q11",
@@ -459,40 +528,77 @@
     "lesson_id": "apprecalc-precalc-polynomials-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "When (x² + 5x + 1)(x + 6) is expanded and written in standard form, what is the coefficient of x?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table gives values of a polynomial function p of degree 3. In which of these intervals does the graph of p have its point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is a different coefficient of the product."
+        "text": "Between x = −2 and x = −1",
+        "rationale": "The changes in p there are part of the list that is increasing on that side: −10, then 8."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "Two products contribute to this term; add both."
+        "text": "Between x = 0 and x = 1",
+        "rationale": "The graph crosses the x-axis there. The changes in p are still decreasing."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "That is a different coefficient of the product."
+        "text": "Between x = −1 and x = 0",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "Between x = −4 and x = −3",
+        "rationale": "The graph crosses the x-axis there. The changes in p are still increasing."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply each term: x³ + (5 + 6)x² + (1 + (5)(6))x + (1)(6) = x³ + 11x² + 31x + 6; the requested value is 31.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "The changes from one value to the next are −40, −10, 8, 14, 8. They rise up to 14 and then fall. The rate of change switches between increasing and decreasing in the interval with the greatest change, from x = −1 to x = 0.",
+    "estimated_time_seconds": 130,
     "tags": [
       "polynomials",
-      "expand",
-      "family:poly_product_coeff"
+      "inflection",
+      "table",
+      "family:pl_inflection"
     ],
-    "answer_verification": "[1, 11, 31, 6]"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of p",
+        "headers": [
+          "x",
+          "p(x)"
+        ],
+        "rows": [
+          [
+            "−4",
+            "22"
+          ],
+          [
+            "−3",
+            "−18"
+          ],
+          [
+            "−2",
+            "−28"
+          ],
+          [
+            "−1",
+            "−20"
+          ],
+          [
+            "0",
+            "−6"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Between x = −1 and x = 0"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-hard-q12",
@@ -505,38 +611,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If (7x − 9)(5x − 8) is written in the form px² + qx + r, what is the value of q?",
+    "subskill": "zeros_and_factors",
+    "prompt": "A polynomial function p of degree 3 has real coefficients and the leading coefficient 1. Two of its zeros are −5 and 4 + i. What is p(0)?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "−85",
+        "rationale": "At x = 0 the factor (x + 5) is 5, not −5."
       },
       {
         "id": "B",
-        "text": "−101",
+        "text": "85",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "72",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "75",
+        "rationale": "The product of 4 + i and its conjugate is 4² + 1², because i² = −1."
       },
       {
         "id": "D",
-        "text": "−56",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "125",
+        "rationale": "(b + ci)(b − ci) is b² + c², not (b + c)²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 7x·(−8) and (−9)·5x, giving (−56) + (−45) = −101.",
-    "estimated_time_seconds": 80,
+    "explanation": "The third zero is the conjugate 4 − i. So p(x) = (x + 5)(x² − 8x + 17), and p(0) = 1·5·17 = 85.",
+    "estimated_time_seconds": 130,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "zeros",
+      "complex",
+      "family:pl_zeros"
     ],
-    "answer_verification": "x2=35,x=-101,c=72"
+    "answer_verification": "85"
   }
 ]

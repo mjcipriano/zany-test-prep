@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − 2t and y(t) = t³ + 5t. What is dy/dx at t = 3?",
+    "prompt": "A curve is defined by x(t) = t² − 3t and y(t) = t³ + 5t. What is dy/dx at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "1/8",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
+        "text": "3/32",
+        "rationale": "dy/dt goes on top and dx/dt below."
       },
       {
         "id": "B",
-        "text": "128",
-        "rationale": "Divide the two rates; do not multiply."
+        "text": "96",
+        "rationale": "The two rates are divided, not multiplied."
       },
       {
         "id": "C",
-        "text": "8",
+        "text": "32/3",
         "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "32",
-        "rationale": "Divide by dx/dt."
+        "rationale": "That is dy/dt. Divide it by dx/dt = 3."
       }
     ],
     "correct_choice": "C",
-    "explanation": "dy/dt = 32 and dx/dt = 4 at t = 3, so dy/dx = 8.",
+    "explanation": "dy/dt = 3t² + 5 = 32 and dx/dt = 2t − 3 = 3 at t = 3, so dy/dx = 32/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "family:pp_slope"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "32/3"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (4t², 15/2t²) at time t. What is its speed at t = 4?",
+    "prompt": "A particle has position ((15/2)t² − 4, 18t² − 3) at time t. What is its speed at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Include both components."
+        "text": "39",
+        "rationale": "That is the size of the acceleration."
       },
       {
         "id": "B",
-        "text": "92",
-        "rationale": "Speed is the magnitude: √(x′² + y′²)."
+        "text": "153",
+        "rationale": "Speed is the length of the velocity vector, √(45² + 108²), not the sum of its components."
       },
       {
         "id": "C",
-        "text": "68",
-        "rationale": "Correct."
+        "text": "45",
+        "rationale": "That is only the x-component of the velocity."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "Evaluate the velocity at the given time."
+        "text": "117",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "v = ⟨32, 60⟩, so the speed is √(1024 + 3600) = 68.",
+    "correct_choice": "D",
+    "explanation": "The velocity is ⟨45, 108⟩, so the speed is √(45² + 108²) = √13689 = 117.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "speed",
       "family:pp_speed"
     ],
-    "answer_verification": "val=68"
+    "answer_verification": "117"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-medium-q03",
@@ -100,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with velocity ⟨3, −2t + 3⟩ and is at (6, −1) when t = 0. What is the y-coordinate of its position at t = 1?",
+    "prompt": "A particle moves in the plane with velocity ⟨−4, 8t + 4⟩ and is at (5, 1) when t = 0. What is the y-coordinate of its position at t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "That is the x-coordinate."
-      },
-      {
-        "id": "B",
-        "text": "1",
+        "text": "81",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−11",
+        "rationale": "That is the x-coordinate."
+      },
+      {
         "id": "C",
-        "text": "0",
-        "rationale": "Integrate the velocity; do not just evaluate it."
+        "text": "80",
+        "rationale": "That is the change in y. Add the starting value, 1."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Add the starting y-coordinate."
+        "text": "37",
+        "rationale": "That adds the velocity at the end. Integrate the velocity instead."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "y(1) = −1 + ∫(−2t + 3) dt from 0 to 1 = 1.",
+    "correct_choice": "A",
+    "explanation": "The change in y is the integral of 8t + 4 from 0 to 4, which is 80. So y(4) = 1 + 80 = 81.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "position",
       "family:pp_position"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "81"
   },
   {
     "question_id": "apcalcbc-calc-parametric-vector-medium-q04",
@@ -150,7 +150,7 @@
       {
         "id": "A",
         "text": "Q",
-        "rationale": "There x and y are both changing, so the tangent is slanted."
+        "rationale": "There the particle is moving straight up or down: the tangent is vertical."
       },
       {
         "id": "B",
@@ -160,944 +160,16 @@
       {
         "id": "C",
         "text": "P",
-        "rationale": "There the particle is moving straight up or down: the tangent is vertical."
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "R",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The tangent is horizontal where dy/dt = 0 and dx/dt ≠ 0: at the highest or lowest point of the curve, which is R.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "parametric",
-      "tangent",
-      "family:gp_parametric"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "diagram",
-        "caption": "A curve traced by a moving particle",
-        "width": 300,
-        "height": 300,
-        "elements": [
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              276.0
-            ],
-            "to": [
-              24.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              276.0
-            ],
-            "to": [
-              276.0,
-              276.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              45.0,
-              276.0
-            ],
-            "to": [
-              45.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              255.0
-            ],
-            "to": [
-              276.0,
-              255.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              66.0,
-              276.0
-            ],
-            "to": [
-              66.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              234.0
-            ],
-            "to": [
-              276.0,
-              234.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              87.0,
-              276.0
-            ],
-            "to": [
-              87.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              213.0
-            ],
-            "to": [
-              276.0,
-              213.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              108.0,
-              276.0
-            ],
-            "to": [
-              108.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              192.0
-            ],
-            "to": [
-              276.0,
-              192.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              129.0,
-              276.0
-            ],
-            "to": [
-              129.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              171.0
-            ],
-            "to": [
-              276.0,
-              171.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              171.0,
-              276.0
-            ],
-            "to": [
-              171.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              129.0
-            ],
-            "to": [
-              276.0,
-              129.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              192.0,
-              276.0
-            ],
-            "to": [
-              192.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              108.0
-            ],
-            "to": [
-              276.0,
-              108.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              213.0,
-              276.0
-            ],
-            "to": [
-              213.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              87.0
-            ],
-            "to": [
-              276.0,
-              87.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              234.0,
-              276.0
-            ],
-            "to": [
-              234.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              66.0
-            ],
-            "to": [
-              276.0,
-              66.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              255.0,
-              276.0
-            ],
-            "to": [
-              255.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              45.0
-            ],
-            "to": [
-              276.0,
-              45.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              276.0,
-              276.0
-            ],
-            "to": [
-              276.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              24.0
-            ],
-            "to": [
-              276.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "arrow",
-            "from": [
-              15.6,
-              150.0
-            ],
-            "to": [
-              286.5,
-              150.0
-            ],
-            "stroke": "ink",
-            "line_width": 1.2
-          },
-          {
-            "type": "arrow",
-            "from": [
-              150.0,
-              284.4
-            ],
-            "to": [
-              150.0,
-              13.5
-            ],
-            "stroke": "ink",
-            "line_width": 1.2
-          },
-          {
-            "type": "text",
-            "x": 282.5,
-            "y": 161.0,
-            "text": "x",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 160.0,
-            "y": 18.5,
-            "text": "y",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 24.0,
-            "y": 160.0,
-            "text": "−6",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 276.0,
-            "text": "−6",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 66.0,
-            "y": 160.0,
-            "text": "−4",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 234.0,
-            "text": "−4",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 108.0,
-            "y": 160.0,
-            "text": "−2",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 192.0,
-            "text": "−2",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 192.0,
-            "y": 160.0,
-            "text": "2",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 108.0,
-            "text": "2",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 234.0,
-            "y": 160.0,
-            "text": "4",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 66.0,
-            "text": "4",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 276.0,
-            "y": 160.0,
-            "text": "6",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 140.0,
-            "y": 24.0,
-            "text": "6",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "polyline",
-            "points": [
-              [
-                255.0,
-                150.0
-              ],
-              [
-                253.4,
-                139.1
-              ],
-              [
-                248.7,
-                128.5
-              ],
-              [
-                240.9,
-                118.5
-              ],
-              [
-                230.4,
-                109.5
-              ],
-              [
-                217.5,
-                101.7
-              ],
-              [
-                202.5,
-                95.4
-              ],
-              [
-                185.9,
-                90.8
-              ],
-              [
-                168.2,
-                88.0
-              ],
-              [
-                150.0,
-                87.0
-              ],
-              [
-                131.8,
-                88.0
-              ],
-              [
-                114.1,
-                90.8
-              ],
-              [
-                97.5,
-                95.4
-              ],
-              [
-                82.5,
-                101.7
-              ],
-              [
-                69.6,
-                109.5
-              ],
-              [
-                59.1,
-                118.5
-              ],
-              [
-                51.3,
-                128.5
-              ],
-              [
-                46.6,
-                139.1
-              ],
-              [
-                45.0,
-                150.0
-              ],
-              [
-                46.6,
-                160.9
-              ],
-              [
-                51.3,
-                171.5
-              ],
-              [
-                59.1,
-                181.5
-              ],
-              [
-                69.6,
-                190.5
-              ],
-              [
-                82.5,
-                198.3
-              ],
-              [
-                97.5,
-                204.6
-              ],
-              [
-                114.1,
-                209.2
-              ],
-              [
-                131.8,
-                212.0
-              ],
-              [
-                150.0,
-                213.0
-              ],
-              [
-                168.2,
-                212.0
-              ],
-              [
-                185.9,
-                209.2
-              ],
-              [
-                202.5,
-                204.6
-              ],
-              [
-                217.5,
-                198.3
-              ],
-              [
-                230.4,
-                190.5
-              ],
-              [
-                240.9,
-                181.5
-              ],
-              [
-                248.7,
-                171.5
-              ],
-              [
-                253.4,
-                160.9
-              ],
-              [
-                255.0,
-                150.0
-              ]
-            ],
-            "smooth": true,
-            "stroke": "accent",
-            "line_width": 2
-          },
-          {
-            "type": "arrow",
-            "from": [
-              248.7,
-              128.5
-            ],
-            "to": [
-              241.8,
-              119.5
-            ],
-            "stroke": "accent",
-            "line_width": 2
-          },
-          {
-            "type": "arrow",
-            "from": [
-              114.1,
-              90.8
-            ],
-            "to": [
-              99.1,
-              94.9
-            ],
-            "stroke": "accent",
-            "line_width": 2
-          },
-          {
-            "type": "arrow",
-            "from": [
-              51.3,
-              171.5
-            ],
-            "to": [
-              58.2,
-              180.5
-            ],
-            "stroke": "accent",
-            "line_width": 2
-          },
-          {
-            "type": "arrow",
-            "from": [
-              185.9,
-              209.2
-            ],
-            "to": [
-              200.9,
-              205.1
-            ],
-            "stroke": "accent",
-            "line_width": 2
-          },
-          {
-            "type": "circle",
-            "cx": 255.0,
-            "cy": 150.0,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 269.0,
-            "y": 150.0,
-            "text": "P",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 75.8,
-            "cy": 194.5,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 63.8,
-            "y": 201.7,
-            "text": "Q",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 150.0,
-            "cy": 213.0,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 150.0,
-            "y": 227.0,
-            "text": "R",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 224.2,
-            "cy": 194.5,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 236.2,
-            "y": 201.7,
-            "text": "S",
-            "halo": true,
-            "size": "m"
-          }
-        ],
-        "alt": "Oval through (5, 0) and (0, 3), arrowheads counter-clockwise, P at (5, 0), Q at (−3.54, −2.12), R at (−0, −3), S at (3.54, −2.12). Oval curve centered at the origin through (5, 0), (0, 3), (−5, 0) and (0, −3), with arrowheads pointing counter-clockwise around it. Marked points: P at (5, 0), Q at (−3.54, −2.12), R at (−0, −3), S at (3.54, −2.12). Grid lines every 1 unit, from −6 to 6 on both axes."
-      }
-    },
-    "answer_verification": "R"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² − t and y(t) = t³ − 5t. What is dy/dx at t = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/22",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
-      },
-      {
-        "id": "B",
-        "text": "22",
-        "rationale": "Divide by dx/dt."
-      },
-      {
-        "id": "C",
-        "text": "110",
-        "rationale": "Divide the two rates; do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "22/5",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "dy/dt = 22 and dx/dt = 5 at t = 3, so dy/dx = 22/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "parametric",
-      "family:pp_slope"
-    ],
-    "answer_verification": "val=22/5"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle has position (3t², 4t²) at time t. What is its speed at t = 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Include both components."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "10",
-        "rationale": "Evaluate the velocity at the given time."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "v = ⟨24, 32⟩, so the speed is √(576 + 1024) = 40.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "speed",
-      "family:pp_speed"
-    ],
-    "answer_verification": "val=40"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with velocity ⟨4, 4t + 4⟩ and is at (5, 5) when t = 0. What is the y-coordinate of its position at t = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Add the starting y-coordinate."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Integrate the velocity; do not just evaluate it."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "That is the x-coordinate."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "y(1) = 5 + ∫(4t + 4) dt from 0 to 1 = 11.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "vectors",
-      "position",
-      "family:pp_position"
-    ],
-    "answer_verification": "val=11"
-  },
-  {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "parametric_polar",
-    "skill": "parametric_vector",
-    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "parametric_derivatives",
-    "prompt": "A particle moves around the curve shown, in the direction of the arrowheads, with position (x(t), y(t)) at time t. At which of the labeled points is the line tangent to the curve horizontal?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "P",
-        "rationale": "There the particle is moving straight up or down: the tangent is vertical."
-      },
-      {
-        "id": "B",
-        "text": "Q",
-        "rationale": "There x and y are both changing, so the tangent is slanted."
-      },
-      {
-        "id": "C",
-        "text": "R",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "S",
         "rationale": "There x and y are both changing, so the tangent is slanted."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The tangent is horizontal where dy/dt = 0 and dx/dt ≠ 0: at the highest or lowest point of the curve, which is R.",
+    "explanation": "The tangent is horizontal where dy/dt = 0 and dx/dt ≠ 0: at the highest or lowest point of the curve, which is P.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1783,40 +855,6 @@
           },
           {
             "type": "circle",
-            "cx": 255.0,
-            "cy": 150.0,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 269.0,
-            "y": 150.0,
-            "text": "P",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 224.2,
-            "cy": 90.6,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 235.1,
-            "y": 81.89999999999999,
-            "text": "Q",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
             "cx": 150.0,
             "cy": 66.0,
             "r": 3.2,
@@ -1828,6 +866,40 @@
             "type": "text",
             "x": 150.0,
             "y": 52.0,
+            "text": "P",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 45.0,
+            "cy": 150.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 31.0,
+            "y": 150.0,
+            "text": "Q",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 75.8,
+            "cy": 209.4,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 64.89999999999999,
+            "y": 218.1,
             "text": "R",
             "halo": true,
             "size": "m"
@@ -1850,13 +922,13 @@
             "size": "m"
           }
         ],
-        "alt": "Oval through (5, 0) and (0, 4), arrowheads counter-clockwise, P at (5, 0), Q at (3.54, 2.83), R at (0, 4), S at (3.54, −2.83). Oval curve centered at the origin through (5, 0), (0, 4), (−5, 0) and (0, −4), with arrowheads pointing counter-clockwise around it. Marked points: P at (5, 0), Q at (3.54, 2.83), R at (0, 4), S at (3.54, −2.83). Grid lines every 1 unit, from −6 to 6 on both axes."
+        "alt": "Oval through (5, 0) and (0, 4), arrowheads counterclockwise, P at (0, 4), Q at (−5, 0), R at (−3.54, −2.83), S at (3.54, −2.83). Oval curve centered at the origin through (5, 0), (0, 4), (−5, 0) and (0, −4), with arrowheads pointing counterclockwise around it. Marked points: P at (0, 4), Q at (−5, 0), R at (−3.54, −2.83), S at (3.54, −2.83). Grid lines every 1 unit, from −6 to 6 on both axes."
       }
     },
-    "answer_verification": "R"
+    "answer_verification": "P"
   },
   {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q09",
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q05",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1867,40 +939,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A curve is defined by x(t) = t² + 5t and y(t) = t³ + 4t. What is dy/dx at t = 2?",
+    "prompt": "A curve is defined by x(t) = t² + 5t and y(t) = t³ − 5t. What is dy/dx at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Divide by dx/dt."
+        "text": "7/9",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "9/16",
-        "rationale": "dy/dx = (dy/dt)/(dx/dt), in that order."
+        "text": "−7/9",
+        "rationale": "Check the signs of the two rates."
       },
       {
         "id": "C",
-        "text": "144",
-        "rationale": "Divide the two rates; do not multiply."
+        "text": "9/7",
+        "rationale": "dy/dt goes on top and dx/dt below."
       },
       {
         "id": "D",
-        "text": "16/9",
-        "rationale": "Correct."
+        "text": "−1/7",
+        "rationale": "That is y divided by x. Divide the derivatives."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "dy/dt = 16 and dx/dt = 9 at t = 2, so dy/dx = 16/9.",
+    "correct_choice": "A",
+    "explanation": "dy/dt = 3t² − 5 = 7 and dx/dt = 2t + 5 = 9 at t = 2, so dy/dx = 7/9.",
     "estimated_time_seconds": 80,
     "tags": [
       "parametric",
       "family:pp_slope"
     ],
-    "answer_verification": "val=16/9"
+    "answer_verification": "7/9"
   },
   {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q10",
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q06",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1911,41 +983,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle has position (6t², 8t²) at time t. What is its speed at t = 2?",
+    "prompt": "A particle has position ((9/2)t² + 6, 6t² + 4) at time t. What is its speed at t = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Include both components."
+        "text": "15",
+        "rationale": "That is the size of the acceleration."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "63",
+        "rationale": "Speed is the length of the velocity vector, √(27² + 36²), not the sum of its components."
       },
       {
         "id": "C",
-        "text": "40",
+        "text": "45",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Evaluate the velocity at the given time."
+        "text": "27",
+        "rationale": "That is only the x-component of the velocity."
       }
     ],
     "correct_choice": "C",
-    "explanation": "v = ⟨24, 32⟩, so the speed is √(576 + 1024) = 40.",
+    "explanation": "The velocity is ⟨27, 36⟩, so the speed is √(27² + 36²) = √2025 = 45.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "speed",
       "family:pp_speed"
     ],
-    "answer_verification": "val=40"
+    "answer_verification": "45"
   },
   {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q11",
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q07",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -1956,41 +1028,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vector_motion",
-    "prompt": "A particle moves in the plane with velocity ⟨4, −4t + 4⟩ and is at (5, 3) when t = 0. What is the y-coordinate of its position at t = 1?",
+    "prompt": "A particle moves in the plane with velocity ⟨3, 8t − 5⟩ and is at (−3, 6) when t = 0. What is the y-coordinate of its position at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "That is the x-coordinate."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Add the starting y-coordinate."
+        "text": "17",
+        "rationale": "That adds the velocity at the end. Integrate the velocity instead."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "That is the change in y. Add the starting value, 6."
       },
       {
         "id": "D",
         "text": "3",
-        "rationale": "Integrate the velocity; do not just evaluate it."
+        "rationale": "That is the x-coordinate."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y(1) = 3 + ∫(−4t + 4) dt from 0 to 1 = 5.",
+    "correct_choice": "A",
+    "explanation": "The change in y is the integral of 8t − 5 from 0 to 2, which is 6. So y(2) = 6 + 6 = 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "vectors",
       "position",
       "family:pp_position"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "12"
   },
   {
-    "question_id": "apcalcbc-calc-parametric-vector-medium-q12",
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q08",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -2001,31 +1073,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "parametric_derivatives",
-    "prompt": "A particle moves around the curve shown, in the direction of the arrowheads, with position (x(t), y(t)) at time t. At which of the labeled points is the line tangent to the curve horizontal?",
+    "prompt": "A particle moves around the curve shown, in the direction of the arrowheads, with position (x(t), y(t)) at time t. At which of the labeled points is the line tangent to the curve vertical?",
     "choices": [
       {
         "id": "A",
-        "text": "Q",
-        "rationale": "There the particle is moving straight up or down: the tangent is vertical."
+        "text": "P",
+        "rationale": "There the particle is moving straight left or right: the tangent is horizontal."
       },
       {
         "id": "B",
-        "text": "P",
+        "text": "S",
         "rationale": "There x and y are both changing, so the tangent is slanted."
       },
       {
         "id": "C",
-        "text": "R",
+        "text": "Q",
         "rationale": "There x and y are both changing, so the tangent is slanted."
       },
       {
         "id": "D",
-        "text": "S",
+        "text": "R",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The tangent is horizontal where dy/dt = 0 and dx/dt ≠ 0: at the highest or lowest point of the curve, which is S.",
+    "explanation": "The tangent is vertical where dx/dt = 0 and dy/dt ≠ 0: at the leftmost or rightmost point of the curve, which is R.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -2070,11 +1142,11 @@
           {
             "type": "line",
             "from": [
-              45.0,
+              55.5,
               276.0
             ],
             "to": [
-              45.0,
+              55.5,
               24.0
             ],
             "stroke": "muted",
@@ -2084,37 +1156,11 @@
             "type": "line",
             "from": [
               24.0,
-              255.0
+              244.5
             ],
             "to": [
               276.0,
-              255.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              66.0,
-              276.0
-            ],
-            "to": [
-              66.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              234.0
-            ],
-            "to": [
-              276.0,
-              234.0
+              244.5
             ],
             "stroke": "muted",
             "line_width": 0.5
@@ -2148,11 +1194,11 @@
           {
             "type": "line",
             "from": [
-              108.0,
+              118.5,
               276.0
             ],
             "to": [
-              108.0,
+              118.5,
               24.0
             ],
             "stroke": "muted",
@@ -2162,11 +1208,11 @@
             "type": "line",
             "from": [
               24.0,
-              192.0
+              181.5
             ],
             "to": [
               276.0,
-              192.0
+              181.5
             ],
             "stroke": "muted",
             "line_width": 0.5
@@ -2174,11 +1220,11 @@
           {
             "type": "line",
             "from": [
-              129.0,
+              181.5,
               276.0
             ],
             "to": [
-              129.0,
+              181.5,
               24.0
             ],
             "stroke": "muted",
@@ -2188,63 +1234,11 @@
             "type": "line",
             "from": [
               24.0,
-              171.0
+              118.5
             ],
             "to": [
               276.0,
-              171.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              171.0,
-              276.0
-            ],
-            "to": [
-              171.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              129.0
-            ],
-            "to": [
-              276.0,
-              129.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              192.0,
-              276.0
-            ],
-            "to": [
-              192.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              108.0
-            ],
-            "to": [
-              276.0,
-              108.0
+              118.5
             ],
             "stroke": "muted",
             "line_width": 0.5
@@ -2278,11 +1272,11 @@
           {
             "type": "line",
             "from": [
-              234.0,
+              244.5,
               276.0
             ],
             "to": [
-              234.0,
+              244.5,
               24.0
             ],
             "stroke": "muted",
@@ -2292,37 +1286,11 @@
             "type": "line",
             "from": [
               24.0,
-              66.0
+              55.5
             ],
             "to": [
               276.0,
-              66.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              255.0,
-              276.0
-            ],
-            "to": [
-              255.0,
-              24.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.5
-          },
-          {
-            "type": "line",
-            "from": [
-              24.0,
-              45.0
-            ],
-            "to": [
-              276.0,
-              45.0
+              55.5
             ],
             "stroke": "muted",
             "line_width": 0.5
@@ -2356,11 +1324,11 @@
           {
             "type": "arrow",
             "from": [
-              15.6,
+              11.4,
               150.0
             ],
             "to": [
-              286.5,
+              291.8,
               150.0
             ],
             "stroke": "ink",
@@ -2370,18 +1338,18 @@
             "type": "arrow",
             "from": [
               150.0,
-              284.4
+              288.6
             ],
             "to": [
               150.0,
-              13.5
+              8.2
             ],
             "stroke": "ink",
             "line_width": 1.2
           },
           {
             "type": "text",
-            "x": 282.5,
+            "x": 287.8,
             "y": 161.0,
             "text": "x",
             "size": "s"
@@ -2389,7 +1357,7 @@
           {
             "type": "text",
             "x": 160.0,
-            "y": 18.5,
+            "y": 13.2,
             "text": "y",
             "size": "s"
           },
@@ -2397,7 +1365,7 @@
             "type": "text",
             "x": 24.0,
             "y": 160.0,
-            "text": "−6",
+            "text": "−4",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2406,16 +1374,16 @@
             "type": "text",
             "x": 140.0,
             "y": 276.0,
-            "text": "−6",
+            "text": "−4",
             "halo": true,
             "size": "xs",
             "color": "muted"
           },
           {
             "type": "text",
-            "x": 66.0,
+            "x": 55.5,
             "y": 160.0,
-            "text": "−4",
+            "text": "−3",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2423,15 +1391,15 @@
           {
             "type": "text",
             "x": 140.0,
-            "y": 234.0,
-            "text": "−4",
+            "y": 244.5,
+            "text": "−3",
             "halo": true,
             "size": "xs",
             "color": "muted"
           },
           {
             "type": "text",
-            "x": 108.0,
+            "x": 87.0,
             "y": 160.0,
             "text": "−2",
             "halo": true,
@@ -2441,7 +1409,7 @@
           {
             "type": "text",
             "x": 140.0,
-            "y": 192.0,
+            "y": 213.0,
             "text": "−2",
             "halo": true,
             "size": "xs",
@@ -2449,7 +1417,43 @@
           },
           {
             "type": "text",
-            "x": 192.0,
+            "x": 118.5,
+            "y": 160.0,
+            "text": "−1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 181.5,
+            "text": "−1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 181.5,
+            "y": 160.0,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 118.5,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 213.0,
             "y": 160.0,
             "text": "2",
             "halo": true,
@@ -2459,7 +1463,7 @@
           {
             "type": "text",
             "x": 140.0,
-            "y": 108.0,
+            "y": 87.0,
             "text": "2",
             "halo": true,
             "size": "xs",
@@ -2467,9 +1471,9 @@
           },
           {
             "type": "text",
-            "x": 234.0,
+            "x": 244.5,
             "y": 160.0,
-            "text": "4",
+            "text": "3",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2477,8 +1481,8 @@
           {
             "type": "text",
             "x": 140.0,
-            "y": 66.0,
-            "text": "4",
+            "y": 55.5,
+            "text": "3",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2487,7 +1491,7 @@
             "type": "text",
             "x": 276.0,
             "y": 160.0,
-            "text": "6",
+            "text": "4",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2496,7 +1500,7 @@
             "type": "text",
             "x": 140.0,
             "y": 24.0,
-            "text": "6",
+            "text": "4",
             "halo": true,
             "size": "xs",
             "color": "muted"
@@ -2505,151 +1509,151 @@
             "type": "polyline",
             "points": [
               [
-                234.0,
+                244.5,
                 150.0
               ],
               [
-                232.7,
-                131.8
+                243.1,
+                139.1
               ],
               [
-                228.9,
-                114.1
+                238.8,
+                128.5
               ],
               [
-                222.7,
-                97.5
+                231.8,
+                118.5
               ],
               [
-                214.3,
-                82.5
+                222.4,
+                109.5
               ],
               [
-                204.0,
-                69.6
+                210.7,
+                101.7
               ],
               [
-                192.0,
-                59.1
+                197.2,
+                95.4
               ],
               [
-                178.7,
-                51.3
+                182.3,
+                90.8
               ],
               [
-                164.6,
-                46.6
+                166.4,
+                88.0
               ],
               [
                 150.0,
-                45.0
+                87.0
               ],
               [
-                135.4,
-                46.6
+                133.6,
+                88.0
               ],
               [
-                121.3,
-                51.3
+                117.7,
+                90.8
               ],
               [
-                108.0,
-                59.1
+                102.8,
+                95.4
               ],
               [
-                96.0,
-                69.6
+                89.3,
+                101.7
               ],
               [
-                85.7,
-                82.5
+                77.6,
+                109.5
               ],
               [
-                77.3,
-                97.5
+                68.2,
+                118.5
               ],
               [
-                71.1,
-                114.1
+                61.2,
+                128.5
               ],
               [
-                67.3,
-                131.8
+                56.9,
+                139.1
               ],
               [
-                66.0,
+                55.5,
                 150.0
               ],
               [
-                67.3,
-                168.2
+                56.9,
+                160.9
               ],
               [
-                71.1,
-                185.9
+                61.2,
+                171.5
               ],
               [
-                77.3,
-                202.5
+                68.2,
+                181.5
               ],
               [
-                85.7,
-                217.5
+                77.6,
+                190.5
               ],
               [
-                96.0,
-                230.4
+                89.3,
+                198.3
               ],
               [
-                108.0,
-                240.9
+                102.7,
+                204.6
               ],
               [
-                121.3,
-                248.7
+                117.7,
+                209.2
               ],
               [
-                135.4,
-                253.4
+                133.6,
+                212.0
               ],
               [
                 150.0,
-                255.0
+                213.0
               ],
               [
-                164.6,
-                253.4
+                166.4,
+                212.0
               ],
               [
-                178.7,
-                248.7
+                182.3,
+                209.2
               ],
               [
-                192.0,
-                240.9
+                197.2,
+                204.6
               ],
               [
-                204.0,
-                230.4
+                210.7,
+                198.3
               ],
               [
-                214.3,
-                217.5
+                222.4,
+                190.5
               ],
               [
-                222.7,
-                202.5
+                231.8,
+                181.5
               ],
               [
-                228.9,
-                185.9
+                238.8,
+                171.5
               ],
               [
-                232.7,
-                168.2
+                243.1,
+                160.9
               ],
               [
-                234.0,
+                244.5,
                 150.0
               ]
             ],
@@ -2660,12 +1664,12 @@
           {
             "type": "arrow",
             "from": [
-              228.9,
-              114.1
+              238.8,
+              128.5
             ],
             "to": [
-              223.5,
-              99.1
+              232.7,
+              119.5
             ],
             "stroke": "accent",
             "line_width": 2
@@ -2673,12 +1677,12 @@
           {
             "type": "arrow",
             "from": [
-              121.3,
-              51.3
+              117.7,
+              90.8
             ],
             "to": [
-              109.3,
-              58.2
+              104.2,
+              94.9
             ],
             "stroke": "accent",
             "line_width": 2
@@ -2686,12 +1690,12 @@
           {
             "type": "arrow",
             "from": [
-              71.1,
-              185.9
+              61.2,
+              171.5
             ],
             "to": [
-              76.5,
-              200.9
+              67.3,
+              180.5
             ],
             "stroke": "accent",
             "line_width": 2
@@ -2699,71 +1703,20 @@
           {
             "type": "arrow",
             "from": [
-              178.7,
-              248.7
+              182.3,
+              209.2
             ],
             "to": [
-              190.7,
-              241.8
+              195.8,
+              205.1
             ],
             "stroke": "accent",
             "line_width": 2
-          },
-          {
-            "type": "circle",
-            "cx": 209.4,
-            "cy": 75.8,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 218.1,
-            "y": 64.89999999999999,
-            "text": "P",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 66.0,
-            "cy": 150.0,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 52.0,
-            "y": 150.0,
-            "text": "Q",
-            "halo": true,
-            "size": "m"
-          },
-          {
-            "type": "circle",
-            "cx": 90.6,
-            "cy": 224.2,
-            "r": 3.2,
-            "fill": "ink",
-            "stroke": "ink",
-            "solid": true
-          },
-          {
-            "type": "text",
-            "x": 81.89999999999999,
-            "y": 235.1,
-            "text": "R",
-            "halo": true,
-            "size": "m"
           },
           {
             "type": "circle",
             "cx": 150.0,
-            "cy": 255.0,
+            "cy": 87.0,
             "r": 3.2,
             "fill": "ink",
             "stroke": "ink",
@@ -2772,15 +1725,926 @@
           {
             "type": "text",
             "x": 150.0,
-            "y": 269.0,
+            "y": 73.0,
+            "text": "P",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 83.2,
+            "cy": 105.5,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 71.60000000000001,
+            "y": 97.7,
+            "text": "Q",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 55.5,
+            "cy": 150.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 41.5,
+            "y": 150.0,
+            "text": "R",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 216.8,
+            "cy": 194.5,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 228.4,
+            "y": 202.3,
             "text": "S",
             "halo": true,
             "size": "m"
           }
         ],
-        "alt": "Oval through (4, 0) and (0, 5), arrowheads counter-clockwise, P at (2.83, 3.54), Q at (−4, 0), R at (−2.83, −3.54), S at (−0, −5). Oval curve centered at the origin through (4, 0), (0, 5), (−4, 0) and (0, −5), with arrowheads pointing counter-clockwise around it. Marked points: P at (2.83, 3.54), Q at (−4, 0), R at (−2.83, −3.54), S at (−0, −5). Grid lines every 1 unit, from −6 to 6 on both axes."
+        "alt": "Oval through (3, 0) and (0, 2), arrowheads counterclockwise, P at (0, 2), Q at (−2.12, 1.41), R at (−3, 0), S at (2.12, −1.41). Oval curve centered at the origin through (3, 0), (0, 2), (−3, 0) and (0, −2), with arrowheads pointing counterclockwise around it. Marked points: P at (0, 2), Q at (−2.12, 1.41), R at (−3, 0), S at (2.12, −1.41). Grid lines every 1 unit, from −4 to 4 on both axes."
       }
     },
-    "answer_verification": "S"
+    "answer_verification": "R"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A curve is defined by x(t) = t² + 2t and y(t) = t³ − 4t. What is dy/dx at t = 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "dy/dt goes on top and dx/dt below."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "That is dx/dt."
+      },
+      {
+        "id": "D",
+        "text": "1/4",
+        "rationale": "Check the signs of the two rates."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "dy/dt = 3t² − 4 = −1 and dx/dt = 2t + 2 = 4 at t = 1, so dy/dx = −1/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "parametric",
+      "family:pp_slope"
+    ],
+    "answer_verification": "-1/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q10",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle has position (3t² − 1, 4t² + 5) at time t. What is its speed at t = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "56",
+        "rationale": "Speed is the length of the velocity vector, √(24² + 32²), not the sum of its components."
+      },
+      {
+        "id": "B",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "That is the size of the acceleration."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "That is only the x-component of the velocity."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The velocity is ⟨24, 32⟩, so the speed is √(24² + 32²) = √1600 = 40.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "speed",
+      "family:pp_speed"
+    ],
+    "answer_verification": "40"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q11",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vector_motion",
+    "prompt": "A particle moves in the plane with velocity ⟨−4, −6t − 2⟩ and is at (1, −4) when t = 0. What is the y-coordinate of its position at t = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−7",
+        "rationale": "That is the x-coordinate."
+      },
+      {
+        "id": "B",
+        "text": "−16",
+        "rationale": "That is the change in y. Add the starting value, −4."
+      },
+      {
+        "id": "C",
+        "text": "−20",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−18",
+        "rationale": "That adds the velocity at the end. Integrate the velocity instead."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The change in y is the integral of −6t − 2 from 0 to 2, which is −16. So y(2) = −4 + (−16) = −20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "vectors",
+      "position",
+      "family:pp_position"
+    ],
+    "answer_verification": "-20"
+  },
+  {
+    "question_id": "apcalcbc-calc-parametric-vector-medium-q12",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "parametric_polar",
+    "skill": "parametric_vector",
+    "lesson_id": "apcalcbc-calc-parametric-vector-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "parametric_derivatives",
+    "prompt": "A particle moves around the curve shown, in the direction of the arrowheads, with position (x(t), y(t)) at time t. At which of the labeled points is the line tangent to the curve vertical?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "R",
+        "rationale": "There x and y are both changing, so the tangent is slanted."
+      },
+      {
+        "id": "B",
+        "text": "P",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "S",
+        "rationale": "There the particle is moving straight left or right: the tangent is horizontal."
+      },
+      {
+        "id": "D",
+        "text": "Q",
+        "rationale": "There x and y are both changing, so the tangent is slanted."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The tangent is vertical where dx/dt = 0 and dy/dt ≠ 0: at the leftmost or rightmost point of the curve, which is P.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "parametric",
+      "tangent",
+      "family:gp_parametric"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "A curve traced by a moving particle",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              24.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              276.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              55.5,
+              276.0
+            ],
+            "to": [
+              55.5,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              244.5
+            ],
+            "to": [
+              276.0,
+              244.5
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              87.0,
+              276.0
+            ],
+            "to": [
+              87.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              213.0
+            ],
+            "to": [
+              276.0,
+              213.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              118.5,
+              276.0
+            ],
+            "to": [
+              118.5,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              181.5
+            ],
+            "to": [
+              276.0,
+              181.5
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              181.5,
+              276.0
+            ],
+            "to": [
+              181.5,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              118.5
+            ],
+            "to": [
+              276.0,
+              118.5
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              213.0,
+              276.0
+            ],
+            "to": [
+              213.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              87.0
+            ],
+            "to": [
+              276.0,
+              87.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              244.5,
+              276.0
+            ],
+            "to": [
+              244.5,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              55.5
+            ],
+            "to": [
+              276.0,
+              55.5
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              276.0,
+              276.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "line",
+            "from": [
+              24.0,
+              24.0
+            ],
+            "to": [
+              276.0,
+              24.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.5
+          },
+          {
+            "type": "arrow",
+            "from": [
+              11.4,
+              150.0
+            ],
+            "to": [
+              291.8,
+              150.0
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              150.0,
+              288.6
+            ],
+            "to": [
+              150.0,
+              8.2
+            ],
+            "stroke": "ink",
+            "line_width": 1.2
+          },
+          {
+            "type": "text",
+            "x": 287.8,
+            "y": 161.0,
+            "text": "x",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 160.0,
+            "y": 13.2,
+            "text": "y",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 24.0,
+            "y": 160.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 276.0,
+            "text": "−4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 55.5,
+            "y": 160.0,
+            "text": "−3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 244.5,
+            "text": "−3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 87.0,
+            "y": 160.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 213.0,
+            "text": "−2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 118.5,
+            "y": 160.0,
+            "text": "−1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 181.5,
+            "text": "−1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 181.5,
+            "y": 160.0,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 118.5,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 213.0,
+            "y": 160.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 87.0,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 244.5,
+            "y": 160.0,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 55.5,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 160.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 140.0,
+            "y": 24.0,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                213.0,
+                150.0
+              ],
+              [
+                212.0,
+                133.6
+              ],
+              [
+                209.2,
+                117.7
+              ],
+              [
+                204.6,
+                102.8
+              ],
+              [
+                198.3,
+                89.3
+              ],
+              [
+                190.5,
+                77.6
+              ],
+              [
+                181.5,
+                68.2
+              ],
+              [
+                171.5,
+                61.2
+              ],
+              [
+                160.9,
+                56.9
+              ],
+              [
+                150.0,
+                55.5
+              ],
+              [
+                139.1,
+                56.9
+              ],
+              [
+                128.5,
+                61.2
+              ],
+              [
+                118.5,
+                68.2
+              ],
+              [
+                109.5,
+                77.6
+              ],
+              [
+                101.7,
+                89.3
+              ],
+              [
+                95.4,
+                102.8
+              ],
+              [
+                90.8,
+                117.7
+              ],
+              [
+                88.0,
+                133.6
+              ],
+              [
+                87.0,
+                150.0
+              ],
+              [
+                88.0,
+                166.4
+              ],
+              [
+                90.8,
+                182.3
+              ],
+              [
+                95.4,
+                197.2
+              ],
+              [
+                101.7,
+                210.7
+              ],
+              [
+                109.5,
+                222.4
+              ],
+              [
+                118.5,
+                231.8
+              ],
+              [
+                128.5,
+                238.8
+              ],
+              [
+                139.1,
+                243.1
+              ],
+              [
+                150.0,
+                244.5
+              ],
+              [
+                160.9,
+                243.1
+              ],
+              [
+                171.5,
+                238.8
+              ],
+              [
+                181.5,
+                231.8
+              ],
+              [
+                190.5,
+                222.4
+              ],
+              [
+                198.3,
+                210.7
+              ],
+              [
+                204.6,
+                197.3
+              ],
+              [
+                209.2,
+                182.3
+              ],
+              [
+                212.0,
+                166.4
+              ],
+              [
+                213.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              209.2,
+              117.7
+            ],
+            "to": [
+              205.1,
+              104.2
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              128.5,
+              61.2
+            ],
+            "to": [
+              119.5,
+              67.3
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              90.8,
+              182.3
+            ],
+            "to": [
+              94.9,
+              195.8
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "arrow",
+            "from": [
+              171.5,
+              238.8
+            ],
+            "to": [
+              180.5,
+              232.7
+            ],
+            "stroke": "accent",
+            "line_width": 2
+          },
+          {
+            "type": "circle",
+            "cx": 213.0,
+            "cy": 150.0,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 227.0,
+            "y": 150.0,
+            "text": "P",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 105.5,
+            "cy": 83.2,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 97.7,
+            "y": 71.60000000000001,
+            "text": "Q",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 105.5,
+            "cy": 216.8,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 97.7,
+            "y": 228.4,
+            "text": "R",
+            "halo": true,
+            "size": "m"
+          },
+          {
+            "type": "circle",
+            "cx": 150.0,
+            "cy": 244.5,
+            "r": 3.2,
+            "fill": "ink",
+            "stroke": "ink",
+            "solid": true
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 258.5,
+            "text": "S",
+            "halo": true,
+            "size": "m"
+          }
+        ],
+        "alt": "Oval through (2, 0) and (0, 3), arrowheads counterclockwise, P at (2, 0), Q at (−1.41, 2.12), R at (−1.41, −2.12), S at (−0, −3). Oval curve centered at the origin through (2, 0), (0, 3), (−2, 0) and (0, −3), with arrowheads pointing counterclockwise around it. Marked points: P at (2, 0), Q at (−1.41, 2.12), R at (−1.41, −2.12), S at (−0, −3). Grid lines every 1 unit, from −4 to 4 on both axes."
+      }
+    },
+    "answer_verification": "P"
   }
 ]

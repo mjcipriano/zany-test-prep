@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "transformations",
-    "prompt": "The point (−6, 3) is on the graph of f. Which point must be on the graph of g(x) = f(2x) − 1?",
+    "prompt": "The point (−12, −1) is on the graph of f. Which point must be on the graph of g(x) = f(3x) + 3?",
     "choices": [
       {
         "id": "A",
-        "text": "(−12, 2)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "(−4, −4)",
+        "rationale": "+ 3 outside f shifts the graph 3 up."
       },
       {
         "id": "B",
-        "text": "(−3, 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(−6, 5)",
+        "text": "(−12, 0)",
         "rationale": "The factor is inside the function, so it affects x."
       },
       {
+        "id": "C",
+        "text": "(−36, 2)",
+        "rationale": "3x must equal −12, so divide −12 by 3. The graph gets narrower, not wider."
+      },
+      {
         "id": "D",
-        "text": "(−3, 4)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "(−4, 2)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "g(−3) = f(2(−3)) − 1 = f(−6) − 1 = 2.",
+    "correct_choice": "D",
+    "explanation": "g(−4) = f(3(−4)) + 3 = f(−12) + 3 = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "transformations",
       "dilation",
       "family:fc_transform"
     ],
-    "answer_verification": "(−3, 2)"
+    "answer_verification": "(−4, 2)"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q02",
@@ -60,27 +60,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "972",
+        "text": "97",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "327",
-        "rationale": "Multiply by the common ratio."
+        "text": "109",
+        "rationale": "Extend the pattern in the differences."
       },
       {
         "id": "C",
-        "text": "540",
-        "rationale": "The outputs grow by a constant ratio, not a constant difference."
+        "text": "73",
+        "rationale": "Add the next first difference, not the second difference."
       },
       {
         "id": "D",
-        "text": "2916",
-        "rationale": "Multiply by the ratio once."
+        "text": "91",
+        "rationale": "The differences are not constant; the second differences are."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Each output is 3 times the one before: a constant ratio marks an exponential function. Continuing the pattern gives f(5) = 972.",
+    "explanation": "The first differences change, but the second differences are constant (6), which marks a quadratic function. Continuing the pattern gives f(5) = 97.",
     "estimated_time_seconds": 80,
     "tags": [
       "functions",
@@ -98,28 +98,28 @@
         "rows": [
           [
             "0",
-            "4"
+            "7"
           ],
           [
             "1",
-            "12"
+            "13"
           ],
           [
             "2",
-            "36"
+            "25"
           ],
           [
             "3",
-            "108"
+            "43"
           ],
           [
             "4",
-            "324"
+            "67"
           ]
         ]
       }
     },
-    "answer_verification": "val=972"
+    "answer_verification": "97"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q03",
@@ -132,39 +132,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "multiplicity",
-    "prompt": "How does the graph of f(x) = (x + 5)²x behave at x = −5?",
+    "subskill": "complex_zeros",
+    "prompt": "A polynomial with real coefficients has the zeros 2 + i, −1 and 1. What is the least possible degree of the polynomial?",
     "choices": [
       {
         "id": "A",
-        "text": "It crosses the x-axis at x = −5, flattening as it does",
-        "rationale": "Even multiplicity: touches and turns. Odd multiplicity: crosses."
+        "text": "3",
+        "rationale": "Non-real zeros of a real polynomial come in conjugate pairs."
       },
       {
         "id": "B",
-        "text": "It has a vertical asymptote at x = −5",
-        "rationale": "Polynomials have no asymptotes."
+        "text": "5",
+        "rationale": "Only the non-real zero brings a partner."
       },
       {
         "id": "C",
-        "text": "It touches the x-axis at x = −5 without crossing",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "It has a hole at x = −5",
-        "rationale": "Polynomials are defined everywhere."
+        "text": "2",
+        "rationale": "That counts only the real zeros."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The zero at x = −5 has multiplicity 2, which is even: f does not change sign there.",
+    "explanation": "The conjugate 2 − i must also be a zero. With 2 real zeros, the degree is at least 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "zeros",
+      "complex",
       "family:pm_end_behavior"
     ],
-    "answer_verification": "It touches the x-axis at x = −5 without crossing"
+    "answer_verification": "4"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q04",
@@ -177,108 +178,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The graph of the function f is shown. Let g(x) = −2f(x − 1) − 2. What is g(2)?",
+    "subskill": "inverse_proportion",
+    "prompt": "A club prints T-shirts. There is a fixed charge of $450 for the order, and each shirt costs $15 more. The average cost per shirt for an order of n is A(n) = (450 + 15n)/n dollars. By how many dollars does the average cost fall when the order grows from 10 to 50?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "g(2) uses f at x = 2 − 1."
+        "text": "9",
+        "rationale": "That is the fixed charge shared by 50. Compare it with the share for 10."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Multiply first, then add."
+        "text": "60",
+        "rationale": "That is A(10), the average cost for the smaller order."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "g(2) uses f at x = 2 − 1, not at x = 2."
+        "text": "24",
+        "rationale": "That is A(50), the average cost for the larger order."
       },
       {
         "id": "D",
-        "text": "2",
+        "text": "36",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "g(2) = −2f(2 − 1) − 2 = −2f(1) − 2. The graph gives f(1) = −2, so g(2) = −2(−2) − 2 = 2.",
-    "estimated_time_seconds": 110,
+    "explanation": "A(n) = 15 + 450/n. The 15 does not change, and 450/10 − 450/50 = 45 − 9 = 36.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "graph",
-      "transformations",
-      "evaluate",
-      "family:pg_transform"
+      "models",
+      "rational",
+      "family:mo_inverse"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -6,
-        "x_max": 6,
-        "y_min": -6,
-        "y_max": 6,
-        "x_ticks": [
-          -6,
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "y_ticks": [
-          -6,
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lines": [
-          {
-            "label": "f",
-            "points": [
-              [
-                -2,
-                -2
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                1,
-                -2
-              ],
-              [
-                3,
-                0
-              ]
-            ],
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph f joins (−2, −2), (0, 2), (1, −2), (3, 0) with straight segments. Horizontal axis: x, −6 to 6. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "2"
+    "answer_verification": "36"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q05",
@@ -291,342 +223,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "multiplicity",
-    "prompt": "The graph of f(x) = a(x + 3)(x − 4)² is shown, where a is a constant. What is the value of a?",
+    "subskill": "piecewise_models",
+    "prompt": "A function f is defined by f(x) = 2x² − 3 for x ≤ 3 and f(x) = 2x + b for x > 3, where b is a constant. The two rules give the same value at x = 3, so the graph has no break. What is f(6)?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "That is the y-intercept. Divide it by the product of the factors at x = 0."
+        "text": "21",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−12",
-        "rationale": "Solve a·(product of the factors at 0) = y-intercept for a."
+        "text": "15",
+        "rationale": "That is f(3)."
       },
       {
         "id": "C",
-        "text": "1/12",
-        "rationale": "Check the sign: substitute x = 0 and compare with the y-intercept."
+        "text": "9",
+        "rationale": "That is b."
       },
       {
         "id": "D",
-        "text": "−1/12",
-        "rationale": "Correct."
+        "text": "69",
+        "rationale": "6 is greater than 3, so the second rule applies."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The graph passes through (0, −4). Substituting x = 0: a·(48) = −4, so a = −1/12.",
+    "correct_choice": "A",
+    "explanation": "At x = 3 the first rule gives 15, so 6 + b = 15 and b = 9. Then f(6) = 12 + 9 = 21.",
     "estimated_time_seconds": 120,
     "tags": [
-      "graph",
-      "polynomials",
-      "zeros",
-      "leading-coefficient",
-      "family:pg_poly_zeros"
+      "piecewise",
+      "models",
+      "family:mo_piecewise"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 6,
-        "y_min": -6,
-        "y_max": 6,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "y_ticks": [
-          -6,
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                -4.1,
-                6
-              ],
-              [
-                -3.97,
-                5.13
-              ],
-              [
-                -3.8,
-                4.04
-              ],
-              [
-                -3.62,
-                3.03
-              ],
-              [
-                -3.45,
-                2.1
-              ],
-              [
-                -3.28,
-                1.24
-              ],
-              [
-                -3.11,
-                0.46
-              ],
-              [
-                -2.94,
-                -0.25
-              ],
-              [
-                -2.77,
-                -0.89
-              ],
-              [
-                -2.59,
-                -1.47
-              ],
-              [
-                -2.42,
-                -1.99
-              ],
-              [
-                -2.25,
-                -2.44
-              ],
-              [
-                -2.08,
-                -2.84
-              ],
-              [
-                -1.91,
-                -3.18
-              ],
-              [
-                -1.73,
-                -3.47
-              ],
-              [
-                -1.56,
-                -3.71
-              ],
-              [
-                -1.39,
-                -3.9
-              ],
-              [
-                -1.22,
-                -4.04
-              ],
-              [
-                -1.05,
-                -4.15
-              ],
-              [
-                -0.88,
-                -4.21
-              ],
-              [
-                -0.67,
-                -4.23
-              ],
-              [
-                -0.53,
-                -4.22
-              ],
-              [
-                -0.36,
-                -4.18
-              ],
-              [
-                -0.19,
-                -4.11
-              ],
-              [
-                -0.02,
-                -4.01
-              ],
-              [
-                0.16,
-                -3.89
-              ],
-              [
-                0.33,
-                -3.74
-              ],
-              [
-                0.5,
-                -3.57
-              ],
-              [
-                0.67,
-                -3.39
-              ],
-              [
-                0.84,
-                -3.19
-              ],
-              [
-                1.02,
-                -2.98
-              ],
-              [
-                1.19,
-                -2.76
-              ],
-              [
-                1.36,
-                -2.53
-              ],
-              [
-                1.53,
-                -2.3
-              ],
-              [
-                1.7,
-                -2.07
-              ],
-              [
-                1.88,
-                -1.83
-              ],
-              [
-                2.05,
-                -1.6
-              ],
-              [
-                2.22,
-                -1.38
-              ],
-              [
-                2.39,
-                -1.16
-              ],
-              [
-                2.56,
-                -0.96
-              ],
-              [
-                2.73,
-                -0.77
-              ],
-              [
-                2.91,
-                -0.59
-              ],
-              [
-                3.08,
-                -0.43
-              ],
-              [
-                3.25,
-                -0.29
-              ],
-              [
-                3.42,
-                -0.18
-              ],
-              [
-                3.59,
-                -0.09
-              ],
-              [
-                3.77,
-                -0.03
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                4.11,
-                -0.01
-              ],
-              [
-                4.28,
-                -0.05
-              ],
-              [
-                4.45,
-                -0.13
-              ],
-              [
-                4.62,
-                -0.25
-              ],
-              [
-                4.8,
-                -0.41
-              ],
-              [
-                4.97,
-                -0.62
-              ],
-              [
-                5.14,
-                -0.88
-              ],
-              [
-                5.31,
-                -1.19
-              ],
-              [
-                5.48,
-                -1.56
-              ],
-              [
-                5.66,
-                -1.98
-              ],
-              [
-                5.83,
-                -2.46
-              ],
-              [
-                6,
-                -3
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "arrows": "both",
-            "label_at": "none"
-          }
-        ],
-        "points": [
-          {
-            "x": 0,
-            "y": -4,
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (0, −4) meeting the x-axis at x = −3 (crosses), x = 4 (touches the axis and turns back); it enters from the upper left and leaves through the lower right, with arrowheads on both ends; it crosses the y-axis at the marked point (0, −4). Horizontal axis: x, −5 to 6. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−1/12"
+    "answer_verification": "21"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q06",
@@ -639,39 +268,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The point (2, 1) is on the graph of f. Which point must be on the graph of g(x) = f(2x) + 5?",
+    "subskill": "domain_of_a_model",
+    "prompt": "A rectangular garden lies against a long wall. Its other three sides use 48 feet of fence. If the two sides that touch the wall are x feet long, the area is A(x) = x(48 − 2x) square feet. What are all the values that A can take?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, −4)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "0 < A < 24",
+        "rationale": "Those are the values of x, not of the area."
       },
       {
         "id": "B",
-        "text": "(4, 6)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
+        "text": "All real numbers",
+        "rationale": "The area of a garden is positive, and it has a greatest value."
       },
       {
         "id": "C",
-        "text": "(2, 7)",
-        "rationale": "The factor is inside the function, so it affects x."
+        "text": "0 < A ≤ 12",
+        "rationale": "The greatest area comes at x = 12. Put that into A(x)."
       },
       {
         "id": "D",
-        "text": "(1, 6)",
+        "text": "0 < A ≤ 288",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "g(1) = f(2(1)) + 5 = f(2) + 5 = 6.",
-    "estimated_time_seconds": 80,
+    "explanation": "The sides are positive for 0 < x < 24. The graph of A is a parabola with zeros 0 and 24, so the greatest value is at x = 12: 12·24 = 288.",
+    "estimated_time_seconds": 130,
     "tags": [
-      "transformations",
-      "dilation",
-      "family:fc_transform"
+      "models",
+      "range",
+      "quadratic",
+      "family:mo_domain"
     ],
-    "answer_verification": "(1, 6)"
+    "answer_verification": "0 < A ≤ 288"
   },
   {
     "question_id": "apprecalc-precalc-function-models-hard-q07",
@@ -683,156 +313,33 @@
     "lesson_id": "apprecalc-precalc-function-models-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "model_selection",
-    "prompt": "Assuming the pattern in the table continues, what is f(5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "192",
-        "rationale": "Multiply by the ratio once."
-      },
-      {
-        "id": "B",
-        "text": "50",
-        "rationale": "Multiply by the common ratio."
-      },
-      {
-        "id": "C",
-        "text": "72",
-        "rationale": "The outputs grow by a constant ratio, not a constant difference."
-      },
-      {
-        "id": "D",
-        "text": "96",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Each output is 2 times the one before: a constant ratio marks an exponential function. Continuing the pattern gives f(5) = 96.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "functions",
-      "models",
-      "family:pm_model_select"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of a function f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "3"
-          ],
-          [
-            "1",
-            "6"
-          ],
-          [
-            "2",
-            "12"
-          ],
-          [
-            "3",
-            "24"
-          ],
-          [
-            "4",
-            "48"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=96"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-hard-q08",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "complex_zeros",
-    "prompt": "A polynomial with real coefficients has zeros 3 + 6i and −3. What is the least possible degree of the polynomial?",
+    "subskill": "transformations",
+    "prompt": "The graph of the function f is shown. Let g(x) = 2f(x + 2) + 2. What is g(−2)?",
     "choices": [
       {
         "id": "A",
         "text": "4",
-        "rationale": "Only the non-real zero brings a partner."
+        "rationale": "g(−2) uses f at x = −2 + 2, not at x = −2."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
         "text": "2",
-        "rationale": "Non-real zeros of a real polynomial come in conjugate pairs."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The conjugate 3 − 6i must also be a zero. With 1 real zero, the degree is at least 3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "complex",
-      "family:pm_end_behavior"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "apprecalc-precalc-function-models-hard-q09",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "function_models",
-    "lesson_id": "apprecalc-precalc-function-models-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "transformations",
-    "prompt": "The graph of the function f is shown. Let g(x) = −2f(x + 1) + 1. What is g(0)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−4",
-        "rationale": "Multiply first, then add."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "g(0) uses f at x = 0 + 1, not at x = 0."
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "−2",
-        "rationale": "Then add the constant, 1."
+        "rationale": "Check the sign of the constant."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "Then add the constant, 2."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "g(0) = −2f(0 + 1) + 1 = −2f(1) + 1. The graph gives f(1) = 1, so g(0) = −2(1) + 1 = −1.",
+    "correct_choice": "B",
+    "explanation": "g(−2) = 2f(−2 + 2) + 2 = 2f(0) + 2. The graph gives f(0) = 0, so g(−2) = 2(0) + 2 = 2.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -899,19 +406,19 @@
               ],
               [
                 3,
-                -2
+                2
               ]
             ],
             "color": "accent"
           }
         ],
-        "alt": "Graph f joins (−2, 1), (0, 0), (1, 1), (3, −2) with straight segments. Horizontal axis: x, −6 to 6. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
+        "alt": "Graph f joins (−2, 1), (0, 0), (1, 1), (3, 2) with straight segments. Horizontal axis: x, −6 to 6. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−1"
+    "answer_verification": "2"
   },
   {
-    "question_id": "apprecalc-precalc-function-models-hard-q10",
+    "question_id": "apprecalc-precalc-function-models-hard-q08",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -926,27 +433,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "−0.5",
-        "rationale": "Raise each factor to its power when you substitute x = 0."
+        "text": "−1.5",
+        "rationale": "Substitute x = 0 into every factor."
       },
       {
         "id": "B",
-        "text": "−4",
-        "rationale": "Solve a·(product of the factors at 0) = y-intercept for a."
+        "text": "−1",
+        "rationale": "Raise each factor to its power when you substitute x = 0."
       },
       {
         "id": "C",
-        "text": "−0.25",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "Solve a·(product of the factors at 0) = y-intercept for a."
       },
       {
         "id": "D",
-        "text": "−0.75",
-        "rationale": "Substitute x = 0 into every factor."
+        "text": "−0.5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The graph passes through (0, 2). Substituting x = 0: a·(−8) = 2, so a = −0.25.",
+    "correct_choice": "D",
+    "explanation": "The graph passes through (0, 4). Substituting x = 0: a·(−8) = 4, so a = −0.5.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -997,68 +504,52 @@
             "label": "",
             "points": [
               [
-                -4,
+                -3.48,
                 6
               ],
               [
-                -3.875,
-                5.16
-              ],
-              [
-                -3.75,
-                4.4
-              ],
-              [
-                -3.625,
-                3.71
-              ],
-              [
-                -3.5,
-                3.09
-              ],
-              [
                 -3.375,
-                2.54
+                5.08
               ],
               [
                 -3.25,
-                2.05
+                4.1
               ],
               [
                 -3.125,
-                1.62
+                3.24
               ],
               [
                 -3,
-                1.25
+                2.5
               ],
               [
                 -2.875,
-                0.93
+                1.87
               ],
               [
                 -2.75,
-                0.67
+                1.34
               ],
               [
                 -2.625,
-                0.45
+                0.9
               ],
               [
                 -2.5,
-                0.28
+                0.56
               ],
               [
                 -2.375,
-                0.15
+                0.31
               ],
               [
                 -2.25,
-                0.07
+                0.13
               ],
               [
                 -2.125,
-                0.02
+                0.03
               ],
               [
                 -2,
@@ -1066,127 +557,127 @@
               ],
               [
                 -1.875,
-                0.02
+                0.03
               ],
               [
                 -1.75,
-                0.06
+                0.12
               ],
               [
                 -1.625,
-                0.13
+                0.25
               ],
               [
                 -1.5,
-                0.22
+                0.44
               ],
               [
                 -1.375,
-                0.33
+                0.66
               ],
               [
                 -1.25,
-                0.46
-              ],
-              [
-                -1.125,
-                0.6
-              ],
-              [
-                -1,
-                0.75
-              ],
-              [
-                -0.875,
                 0.91
               ],
               [
+                -1.125,
+                1.2
+              ],
+              [
+                -1,
+                1.5
+              ],
+              [
+                -0.875,
+                1.82
+              ],
+              [
                 -0.75,
-                1.07
+                2.15
               ],
               [
                 -0.625,
-                1.24
+                2.48
               ],
               [
                 -0.5,
-                1.41
+                2.81
               ],
               [
                 -0.375,
-                1.57
+                3.14
               ],
               [
                 -0.25,
-                1.72
+                3.45
               ],
               [
                 -0.125,
-                1.87
+                3.74
               ],
               [
                 0,
-                2
+                4
               ],
               [
                 0.125,
-                2.12
+                4.23
               ],
               [
                 0.25,
-                2.21
+                4.43
               ],
               [
                 0.375,
-                2.29
+                4.58
               ],
               [
                 0.5,
-                2.34
+                4.69
               ],
               [
                 0.667,
-                2.37
+                4.74
               ],
               [
                 0.75,
-                2.36
+                4.73
               ],
               [
                 0.875,
-                2.32
+                4.65
               ],
               [
                 1,
-                2.25
+                4.5
               ],
               [
                 1.125,
-                2.14
+                4.27
               ],
               [
                 1.25,
-                1.98
+                3.96
               ],
               [
                 1.375,
-                1.78
+                3.56
               ],
               [
                 1.5,
-                1.53
+                3.06
               ],
               [
                 1.625,
-                1.23
+                2.46
               ],
               [
                 1.75,
-                0.88
+                1.76
               ],
               [
                 1.875,
-                0.47
+                0.94
               ],
               [
                 2,
@@ -1194,34 +685,22 @@
               ],
               [
                 2.125,
-                -0.53
+                -1.06
               ],
               [
                 2.25,
-                -1.13
+                -2.26
               ],
               [
                 2.375,
-                -1.79
+                -3.59
               ],
               [
                 2.5,
-                -2.53
+                -5.06
               ],
               [
-                2.625,
-                -3.34
-              ],
-              [
-                2.75,
-                -4.23
-              ],
-              [
-                2.875,
-                -5.2
-              ],
-              [
-                2.971,
+                2.574,
                 -6
               ]
             ],
@@ -1234,17 +713,17 @@
         "points": [
           {
             "x": 0,
-            "y": 2,
+            "y": 4,
             "color": "accent"
           }
         ],
-        "alt": "Curve through (0, 2) meeting the x-axis at x = −2 (touches the axis and turns back), x = 2 (crosses); it enters from the upper left and leaves through the lower right, with arrowheads on both ends; it crosses the y-axis at the marked point (0, 2). Horizontal axis: x, −4 to 4. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
+        "alt": "Curve through (0, 4) meeting the x-axis at x = −2 (touches the axis and turns back), x = 2 (crosses); it enters from the upper left and leaves through the lower right, with arrowheads on both ends; it crosses the y-axis at the marked point (0, 4). Horizontal axis: x, −4 to 4. Vertical axis: y, −6 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−0.25"
+    "answer_verification": "−0.5"
   },
   {
-    "question_id": "apprecalc-precalc-function-models-hard-q11",
+    "question_id": "apprecalc-precalc-function-models-hard-q09",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1255,41 +734,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "transformations",
-    "prompt": "The point (−3, 4) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 5?",
+    "prompt": "The point (−9, 6) is on the graph of f. Which point must be on the graph of g(x) = f(3x) − 3?",
     "choices": [
       {
         "id": "A",
-        "text": "(−9, −1)",
-        "rationale": "Multiplying the input by b compresses the graph horizontally by a factor of b."
-      },
-      {
-        "id": "B",
-        "text": "(−1, −1)",
+        "text": "(−3, 3)",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "(−3, 7)",
+        "id": "B",
+        "text": "(−9, 15)",
         "rationale": "The factor is inside the function, so it affects x."
       },
       {
+        "id": "C",
+        "text": "(−27, 3)",
+        "rationale": "3x must equal −9, so divide −9 by 3. The graph gets narrower, not wider."
+      },
+      {
         "id": "D",
-        "text": "(−1, 9)",
-        "rationale": "Adding k outside shifts the graph up by k."
+        "text": "(−3, 9)",
+        "rationale": "− 3 outside f shifts the graph 3 down."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "g(−1) = f(3(−1)) − 5 = f(−3) − 5 = −1.",
+    "correct_choice": "A",
+    "explanation": "g(−3) = f(3(−3)) − 3 = f(−9) − 3 = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "transformations",
       "dilation",
       "family:fc_transform"
     ],
-    "answer_verification": "(−1, −1)"
+    "answer_verification": "(−3, 3)"
   },
   {
-    "question_id": "apprecalc-precalc-function-models-hard-q12",
+    "question_id": "apprecalc-precalc-function-models-hard-q10",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1304,27 +783,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "1458",
-        "rationale": "Multiply by the ratio once."
+        "text": "15",
+        "rationale": "Add the next first difference, not the second difference."
       },
       {
         "id": "B",
-        "text": "486",
-        "rationale": "Correct."
+        "text": "19",
+        "rationale": "The differences are not constant; the second differences are."
       },
       {
         "id": "C",
-        "text": "165",
-        "rationale": "Multiply by the common ratio."
+        "text": "23",
+        "rationale": "Extend the pattern in the differences."
       },
       {
         "id": "D",
-        "text": "270",
-        "rationale": "The outputs grow by a constant ratio, not a constant difference."
+        "text": "21",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Each output is 3 times the one before: a constant ratio marks an exponential function. Continuing the pattern gives f(5) = 486.",
+    "correct_choice": "D",
+    "explanation": "The first differences change, but the second differences are constant (2), which marks a quadratic function. Continuing the pattern gives f(5) = 21.",
     "estimated_time_seconds": 80,
     "tags": [
       "functions",
@@ -1342,27 +821,117 @@
         "rows": [
           [
             "0",
-            "2"
+            "1"
           ],
           [
             "1",
-            "6"
+            "1"
           ],
           [
             "2",
-            "18"
+            "3"
           ],
           [
             "3",
-            "54"
+            "7"
           ],
           [
             "4",
-            "162"
+            "13"
           ]
         ]
       }
     },
-    "answer_verification": "val=486"
+    "answer_verification": "21"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-hard-q11",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multiplicity",
+    "prompt": "How does the graph of f(x) = (x − 3)³(x + 5) behave at x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It does not meet the x-axis at x = 3",
+        "rationale": "f(3) = 0, so the graph has the point (3, 0)."
+      },
+      {
+        "id": "B",
+        "text": "It touches the x-axis at x = 3 without crossing",
+        "rationale": "Even multiplicity: touches and turns. Odd multiplicity: crosses."
+      },
+      {
+        "id": "C",
+        "text": "It crosses the x-axis at x = 3 without flattening, as a line does",
+        "rationale": "That is what a factor to the first power does. Here the power is 3."
+      },
+      {
+        "id": "D",
+        "text": "It crosses the x-axis at x = 3, flattening as it does",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The zero at x = 3 has multiplicity 3, which is odd: f changes sign there.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "family:pm_end_behavior"
+    ],
+    "answer_verification": "It crosses the x-axis at x = 3, flattening as it does"
+  },
+  {
+    "question_id": "apprecalc-precalc-function-models-hard-q12",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "function_models",
+    "lesson_id": "apprecalc-precalc-function-models-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "inverse_proportion",
+    "prompt": "A club prints T-shirts. There is a fixed charge of $300 for the order, and each shirt costs $12 more. The average cost per shirt for an order of n is A(n) = (300 + 12n)/n dollars. By how many dollars does the average cost fall when the order grows from 50 to 60?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "That is A(60), the average cost for the larger order."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "That is A(50), the average cost for the smaller order."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "That is the fixed charge shared by 60. Compare it with the share for 50."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A(n) = 12 + 300/n. The 12 does not change, and 300/50 − 300/60 = 6 − 5 = 1.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "models",
+      "rational",
+      "family:mo_inverse"
+    ],
+    "answer_verification": "1"
   }
 ]

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 54% of respondents own a bicycle, 38% own a scooter, and 12% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 30% of respondents own a bicycle, 30% own a scooter, and 4% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "3/25",
-        "rationale": "That is P(both), not P(either)."
+        "text": "13/50",
+        "rationale": "That is the probability of owning a bicycle and no scooter."
       },
       {
         "id": "B",
-        "text": "26/25",
-        "rationale": "The overlap is subtracted, not added."
-      },
-      {
-        "id": "C",
-        "text": "4/5",
+        "text": "14/25",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1/25",
+        "rationale": "That is the probability of owning both."
+      },
+      {
         "id": "D",
-        "text": "23/25",
-        "rationale": "Subtract the overlap; it was counted twice."
+        "text": "9/100",
+        "rationale": "Multiplying is for two independent events that both happen, not for 'or'."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (54 + 38 − 12)/100 = 4/5.",
+    "correct_choice": "B",
+    "explanation": "Add the two groups and subtract the 4% who were counted in both: 30 + 30 − 4 = 56. The probability is 56/100 = 14/25.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=4/5"
+    "answer_verification": "P=14/25"
   },
   {
     "question_id": "act-math-probability-hard-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 9 yellow, 10 white, and 2 black balls. Two balls are drawn at random without replacement. What is the probability that the first is white and the second is black?",
+    "prompt": "A bag contains 2 red, 12 yellow, and 4 orange beads. Two beads are drawn at random without replacement. What is the probability that the first is red and the second is orange?",
     "choices": [
       {
         "id": "A",
-        "text": "1/21",
-        "rationale": "Correct."
+        "text": "2/81",
+        "rationale": "The second draw is from 17 beads, not 18."
       },
       {
         "id": "B",
-        "text": "20/441",
-        "rationale": "The second draw is from 20 balls, not 21."
+        "text": "1/9",
+        "rationale": "That is only the first draw."
       },
       {
         "id": "C",
-        "text": "1/42",
-        "rationale": "The black count doesn't drop after drawing a white."
+        "text": "4/153",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4/7",
+        "text": "1/3",
         "rationale": "'And' for two draws multiplies; it doesn't add."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P = 10/21 × 2/20 = 1/21.",
+    "correct_choice": "C",
+    "explanation": "P = 2/18 × 4/17 = 4/153.",
     "estimated_time_seconds": 100,
     "tags": [
       "probability",
       "without-replacement",
       "family:pb_compound"
     ],
-    "answer_verification": "P=1/21"
+    "answer_verification": "P=4/153"
   },
   {
     "question_id": "act-math-probability-hard-q03",
@@ -100,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a random sample of 400 light bulbs from a factory, 36 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 5000 bulbs?",
+    "prompt": "In a random sample of 600 light bulbs from a factory, 66 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 5,000 bulbs?",
     "choices": [
       {
         "id": "A",
-        "text": "450",
+        "text": "550",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1800",
-        "rationale": "Divide by the sample size 400, not by 100."
+        "text": "4,450",
+        "rationale": "That is the number of bulbs expected to be good."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "That is the number defective in the sample, not the shipment."
+        "text": "3,300",
+        "rationale": "Divide by the sample size 600, not by 100."
       },
       {
         "id": "D",
-        "text": "900",
-        "rationale": "Use the fraction defective (k/n), not n/k."
+        "text": "4,466",
+        "rationale": "This adds 4,400 to the 66. The rate 11/100 stays the same, so multiply it by 5,000."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Sample rate = 36/400 = 9/100; × 5000 = 450.",
+    "explanation": "Sample rate = 66/600 = 11/100; × 5,000 = 550.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=450"
+    "answer_verification": "val=550"
   },
   {
     "question_id": "act-math-probability-hard-q04",
@@ -145,31 +145,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 82 responses. If a response in the Passed category is selected at random, what is the probability that it is from the Morning group?",
+    "prompt": "The table summarizes 126 responses. If a response in the Passed category is selected at random, what is the probability that it is from the Freshmen group?",
     "choices": [
       {
         "id": "A",
-        "text": "16/39",
-        "rationale": "Condition on the column, not the row."
-      },
-      {
-        "id": "B",
-        "text": "16/49",
+        "text": "5/43",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5/126",
+        "rationale": "Condition on the column total, not the grand total."
+      },
+      {
         "id": "C",
-        "text": "33/49",
-        "rationale": "That is the probability of the Afternoon group within the column."
+        "text": "38/43",
+        "rationale": "That is the probability of the Sophomores group within the column."
       },
       {
         "id": "D",
-        "text": "8/41",
-        "rationale": "Condition on the column total, not the grand total."
+        "text": "43/126",
+        "rationale": "That is the probability of the column itself."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the Passed column (49 responses); 16 are Morning: 16/49.",
+    "correct_choice": "A",
+    "explanation": "Restrict to the Passed column (43 responses); 5 are Freshmen: 5/43.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -188,27 +188,27 @@
         ],
         "rows": [
           [
-            "Morning",
-            "16",
-            "23",
-            "39"
+            "Freshmen",
+            "5",
+            "41",
+            "46"
           ],
           [
-            "Afternoon",
-            "33",
-            "10",
-            "43"
+            "Sophomores",
+            "38",
+            "42",
+            "80"
           ],
           [
             "Total",
-            "49",
-            "33",
-            "82"
+            "43",
+            "83",
+            "126"
           ]
         ]
       }
     },
-    "answer_verification": "P=16/49"
+    "answer_verification": "P=5/43"
   },
   {
     "question_id": "act-math-probability-hard-q05",
@@ -222,31 +222,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 60 students, 28 play a sport, 20 play an instrument, and 9 do both. If one of the students who do NOT play a sport is chosen at random, what is the probability that this person plays an instrument?",
+    "prompt": "In a group of 40 employees, 29 work from home, 11 work part-time, and 2 do both. If one of the employees who do not work from home is chosen at random, what is the probability that this person works part-time?",
     "choices": [
       {
         "id": "A",
-        "text": "5/8",
-        "rationale": "Those who do both are in the other group; subtract them."
+        "text": "11/40",
+        "rationale": "That is the probability for all 40 employees."
       },
       {
         "id": "B",
-        "text": "9/32",
-        "rationale": "Those who do both DO play a sport."
+        "text": "9/40",
+        "rationale": "The person is chosen from the 11 who do not work from home, not from all 40."
       },
       {
         "id": "C",
-        "text": "11/60",
-        "rationale": "Condition on the 32 who do not play a sport."
+        "text": "2/11",
+        "rationale": "The 2 who are in both groups work from home, so none of them can be chosen."
       },
       {
         "id": "D",
-        "text": "11/32",
+        "text": "9/11",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Those who do not play a sport: 60 − 28 = 32; of them, 20 − 9 = 11 play an instrument: 11/32.",
+    "explanation": "40 − 29 = 11 employees do not work from home. Of them, 11 − 2 = 9 work part-time, so the probability is 9/11.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -254,7 +254,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=60,a=28,b=20,both=9"
+    "answer_verification": "total=40,a=29,b=11,both=2"
   },
   {
     "question_id": "act-math-probability-hard-q06",
@@ -268,38 +268,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A square is inscribed in a circle of radius 13. If a point is chosen at random inside the circle, what is the probability that it lies inside the square, in terms of π?",
+    "prompt": "A circle of radius 2 is inscribed in a square. If a point is chosen at random inside the square, what is the probability that it lies inside the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "4/π",
-        "rationale": "The probability must be less than 1."
+        "text": "π/4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "π/4",
-        "rationale": "That is the probability for a circle inscribed in a square."
+        "text": "π/2",
+        "rationale": "The square has an area of 4·4 = 16, not 8."
       },
       {
         "id": "C",
-        "text": "1/2",
-        "rationale": "The circle's area involves π."
+        "text": "π/16",
+        "rationale": "The side of the square is 4, so its area is 16, not 64."
       },
       {
         "id": "D",
-        "text": "2/π",
-        "rationale": "Correct."
+        "text": "1/4",
+        "rationale": "The area of the circle has π in it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The square's diagonal is 2·13 = 26, so its area is 338; circle area 169π; ratio = 2/π.",
+    "correct_choice": "A",
+    "explanation": "Circle area π·2² = 4π; square side 4, area 16; ratio 4π/16 = π/4.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "square_in_circle 2/π"
+    "answer_verification": "circle_in_square π/4"
   },
   {
     "question_id": "act-math-probability-hard-q07",
@@ -313,38 +313,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A fair coin is flipped 6 times. What is the probability that it lands heads up exactly 2 times?",
+    "prompt": "What is the probability that the two numbers showing on a pair of fair dice add to 9?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Count sequences out of 2^6."
-      },
-      {
-        "id": "B",
-        "text": "5/4",
-        "rationale": "The denominator is 2^6 = 64."
-      },
-      {
-        "id": "C",
-        "text": "15/64",
+        "text": "1/9",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1/11",
+        "rationale": "The 11 possible sums are not equally likely."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "There are 36 outcomes, not 12."
+      },
+      {
         "id": "D",
-        "text": "1/64",
-        "rationale": "Count the arrangements of the heads: C(6, 2) = 15."
+        "text": "1/36",
+        "rationale": "More than one pair of numbers adds to 9."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "There are 2^6 = 64 equally likely sequences; exactly 2 heads can occur in C(6, 2) = 15 ways: 15/64 = 15/64.",
+    "correct_choice": "A",
+    "explanation": "There are 36 equally likely outcomes; 4 of them have sum 9: 4/36 = 1/9.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
       "counting",
       "family:pb_counting"
     ],
-    "answer_verification": "val=15/64"
+    "answer_verification": "val=1/9"
   },
   {
     "question_id": "act-math-probability-hard-q08",
@@ -358,37 +358,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 52% of respondents own a bicycle, 20% own a scooter, and 15% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 34% of respondents own a bicycle, 32% own a scooter, and 6% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "18/25",
-        "rationale": "Subtract the overlap; it was counted twice."
+        "text": "3/50",
+        "rationale": "That is the probability of owning both."
       },
       {
         "id": "B",
-        "text": "3/20",
-        "rationale": "That is P(both), not P(either)."
+        "text": "3/5",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "87/100",
-        "rationale": "The overlap is subtracted, not added."
+        "text": "7/25",
+        "rationale": "That is the probability of owning a bicycle and no scooter."
       },
       {
         "id": "D",
-        "text": "57/100",
-        "rationale": "Correct."
+        "text": "33/50",
+        "rationale": "Subtract the overlap; it was counted twice."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (52 + 20 − 15)/100 = 57/100.",
+    "correct_choice": "B",
+    "explanation": "Add the two groups and subtract the 6% who were counted in both: 34 + 32 − 6 = 60. The probability is 60/100 = 3/5.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=57/100"
+    "answer_verification": "P=3/5"
   },
   {
     "question_id": "act-math-probability-hard-q09",
@@ -402,38 +402,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 6 red, 4 blue, and 10 yellow marbles. Two marbles are drawn at random without replacement. What is the probability that the first is red and the second is yellow?",
+    "prompt": "A bag contains 13 yellow, 5 purple, and 7 red chips. Two chips are drawn at random without replacement. What is the probability that the first is yellow and the second is purple?",
     "choices": [
       {
         "id": "A",
-        "text": "4/5",
+        "text": "18/25",
         "rationale": "'And' for two draws multiplies; it doesn't add."
       },
       {
         "id": "B",
-        "text": "27/190",
-        "rationale": "The yellow count doesn't drop after drawing a red."
+        "text": "13/25",
+        "rationale": "That is only the first draw."
       },
       {
         "id": "C",
-        "text": "3/19",
-        "rationale": "Correct."
+        "text": "13/125",
+        "rationale": "The second draw is from 24 chips, not 25."
       },
       {
         "id": "D",
-        "text": "3/20",
-        "rationale": "The second draw is from 19 marbles, not 20."
+        "text": "13/120",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P = 6/20 × 10/19 = 3/19.",
+    "correct_choice": "D",
+    "explanation": "P = 13/25 × 5/24 = 13/120.",
     "estimated_time_seconds": 100,
     "tags": [
       "probability",
       "without-replacement",
       "family:pb_compound"
     ],
-    "answer_verification": "P=3/19"
+    "answer_verification": "P=13/120"
   },
   {
     "question_id": "act-math-probability-hard-q10",
@@ -447,38 +447,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a random sample of 200 light bulbs from a factory, 10 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 1500 bulbs?",
+    "prompt": "In a random sample of 500 light bulbs from a factory, 45 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 1,000 bulbs?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "That is the number defective in the sample, not the shipment."
+        "text": "910",
+        "rationale": "That is the number of bulbs expected to be good."
       },
       {
         "id": "B",
-        "text": "2000",
-        "rationale": "Use the fraction defective (k/n), not n/k."
+        "text": "45",
+        "rationale": "That is the number defective in the sample, not the shipment."
       },
       {
         "id": "C",
-        "text": "150",
-        "rationale": "Divide by the sample size 200, not by 100."
+        "text": "90",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "75",
-        "rationale": "Correct."
+        "text": "450",
+        "rationale": "Divide by the sample size 500, not by 100."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Sample rate = 10/200 = 1/20; × 1500 = 75.",
+    "correct_choice": "C",
+    "explanation": "Sample rate = 45/500 = 9/100; × 1,000 = 90.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=75"
+    "answer_verification": "val=90"
   },
   {
     "question_id": "act-math-probability-hard-q11",
@@ -492,31 +492,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 82 responses. If a response in the Member category is selected at random, what is the probability that it is from the Freshmen group?",
+    "prompt": "The table summarizes 76 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Freshmen group?",
     "choices": [
       {
         "id": "A",
-        "text": "26/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "13/41",
+        "text": "27/76",
         "rationale": "Condition on the column total, not the grand total."
       },
       {
+        "id": "B",
+        "text": "3/5",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "5/31",
+        "text": "2/5",
         "rationale": "That is the probability of the Sophomores group within the column."
       },
       {
         "id": "D",
-        "text": "2/5",
-        "rationale": "Condition on the column, not the row."
+        "text": "45/76",
+        "rationale": "That is the probability of the column itself."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Restrict to the Member column (31 responses); 26 are Freshmen: 26/31.",
+    "correct_choice": "B",
+    "explanation": "Restrict to the Yes column (45 responses); 27 are Freshmen: 3/5.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -529,33 +529,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Member",
-          "Non-member",
+          "Yes",
+          "No",
           "Total"
         ],
         "rows": [
           [
             "Freshmen",
-            "26",
-            "39",
-            "65"
+            "27",
+            "11",
+            "38"
           ],
           [
             "Sophomores",
-            "5",
-            "12",
-            "17"
+            "18",
+            "20",
+            "38"
           ],
           [
             "Total",
+            "45",
             "31",
-            "51",
-            "82"
+            "76"
           ]
         ]
       }
     },
-    "answer_verification": "P=26/31"
+    "answer_verification": "P=3/5"
   },
   {
     "question_id": "act-math-probability-hard-q12",
@@ -569,31 +569,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 120 visitors, 55 saw the exhibit, 53 bought a ticket online, and 13 do both. If one of the visitors who do NOT saw the exhibit is chosen at random, what is the probability that this person bought a ticket online?",
+    "prompt": "In a group of 120 students, 46 play a sport, 38 play an instrument, and 19 do both. If one of the students who do not play a sport is chosen at random, what is the probability that this person plays an instrument?",
     "choices": [
       {
         "id": "A",
-        "text": "1/3",
-        "rationale": "Condition on the 65 who do not saw the exhibit."
+        "text": "19/74",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/5",
-        "rationale": "Those who do both DO saw the exhibit."
+        "text": "1/2",
+        "rationale": "This chooses from those who play an instrument. The question chooses from those who do not play a sport."
       },
       {
         "id": "C",
-        "text": "53/65",
-        "rationale": "Those who do both are in the other group; subtract them."
+        "text": "19/120",
+        "rationale": "The person is chosen from the 74 who do not play a sport, not from all 120."
       },
       {
         "id": "D",
-        "text": "8/13",
-        "rationale": "Correct."
+        "text": "19/37",
+        "rationale": "This counts the 19 who are in both groups, but those play a sport."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Those who do not saw the exhibit: 120 − 55 = 65; of them, 53 − 13 = 40 bought a ticket online: 8/13.",
+    "correct_choice": "A",
+    "explanation": "120 − 46 = 74 students do not play a sport. Of them, 38 − 19 = 19 play an instrument, so the probability is 19/74.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -601,7 +601,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=120,a=55,b=53,both=13"
+    "answer_verification": "total=120,a=46,b=38,both=19"
   },
   {
     "question_id": "act-math-probability-hard-q13",
@@ -615,31 +615,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A circle of radius 29 is inscribed in a square. If a point is chosen at random inside the square, what is the probability that it lies inside the circle, in terms of π?",
+    "prompt": "A circle of radius 9 is inscribed in a square. If a point is chosen at random inside the square, what is the probability that it lies inside the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
         "text": "π/16",
-        "rationale": "The square has side 2r, so its area is 4r², not 16r²."
+        "rationale": "The side of the square is 18, so its area is 324, not 1,296."
       },
       {
         "id": "B",
-        "text": "π/4",
-        "rationale": "Correct."
+        "text": "1/4",
+        "rationale": "The area of the circle has π in it."
       },
       {
         "id": "C",
         "text": "π/2",
-        "rationale": "Area of circle/area of square = πr²/(2r)² = π/4."
+        "rationale": "The square has an area of 18·18 = 324, not 162."
       },
       {
         "id": "D",
-        "text": "1/4",
-        "rationale": "The circle's area involves π."
+        "text": "π/4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Circle area π·29² = 841π; square side 58, area 3364; ratio 841π/3364 = π/4.",
+    "correct_choice": "D",
+    "explanation": "Circle area π·9² = 81π; square side 18, area 324; ratio 81π/324 = π/4.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -660,38 +660,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "If a fair coin is tossed 7 times, what is the probability of getting exactly 2 heads?",
+    "prompt": "If a fair coin is tossed 7 times, what is the probability of getting exactly 3 heads?",
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "The denominator is 2^7 = 128."
+        "text": "3/7",
+        "rationale": "Count sequences out of 2^7."
       },
       {
         "id": "B",
-        "text": "21/128",
-        "rationale": "Correct."
+        "text": "99/128",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
-        "text": "2/7",
-        "rationale": "Count sequences out of 2^7."
+        "text": "35/128",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "1/128",
-        "rationale": "Count the arrangements of the heads: C(7, 2) = 21."
+        "rationale": "This counts one order of heads and tails only. There are 35 of them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "There are 2^7 = 128 equally likely sequences; exactly 2 heads can occur in C(7, 2) = 21 ways: 21/128 = 21/128.",
+    "correct_choice": "C",
+    "explanation": "There are 2^7 = 128 equally likely sequences; exactly 3 heads can occur in C(7, 3) = 35 ways: 35/128 = 35/128.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
       "counting",
       "family:pb_counting"
     ],
-    "answer_verification": "val=21/128"
+    "answer_verification": "val=35/128"
   },
   {
     "question_id": "act-math-probability-hard-q15",
@@ -705,37 +705,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a survey, 26% of respondents own a bicycle, 24% own a scooter, and 2% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
+    "prompt": "In a survey, 12% of respondents own a bicycle, 14% own a scooter, and 10% own both. If a respondent is selected at random, what is the probability that the respondent owns a bicycle or a scooter (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "Subtract the overlap; it was counted twice."
+        "text": "21/1,250",
+        "rationale": "Multiplying is for two independent events that both happen, not for 'or'."
       },
       {
         "id": "B",
-        "text": "12/25",
-        "rationale": "Correct."
+        "text": "1/10",
+        "rationale": "That is the probability of owning both."
       },
       {
         "id": "C",
-        "text": "13/25",
-        "rationale": "The overlap is subtracted, not added."
+        "text": "4/25",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "1/50",
-        "rationale": "That is P(both), not P(either)."
+        "rationale": "That is the probability of owning a bicycle and no scooter."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = (26 + 24 − 2)/100 = 12/25.",
+    "correct_choice": "C",
+    "explanation": "Add the two groups and subtract the 10% who were counted in both: 12 + 14 − 10 = 16. The probability is 16/100 = 4/25.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=12/25"
+    "answer_verification": "P=4/25"
   },
   {
     "question_id": "act-math-probability-hard-q16",
@@ -749,38 +749,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 13 green, 6 black, and 7 purple beads. Two beads are drawn at random without replacement. What is the probability that the first is black and the second is purple?",
+    "prompt": "A bag contains 10 orange, 10 black, and 2 yellow chips. Two chips are drawn at random without replacement. What is the probability that both are orange?",
     "choices": [
       {
         "id": "A",
-        "text": "21/325",
-        "rationale": "Correct."
+        "text": "5/11",
+        "rationale": "This is the probability for a single draw."
       },
       {
         "id": "B",
-        "text": "21/338",
-        "rationale": "The second draw is from 25 beads, not 26."
+        "text": "15/77",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/2",
-        "rationale": "'And' for two draws multiplies; it doesn't add."
+        "text": "25/121",
+        "rationale": "Without replacement, the second draw has one fewer orange and one fewer total."
       },
       {
         "id": "D",
-        "text": "18/325",
-        "rationale": "The purple count doesn't drop after drawing a black."
+        "text": "45/242",
+        "rationale": "Reduce the total by one on the second draw as well."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P = 6/26 × 7/25 = 21/325.",
+    "correct_choice": "B",
+    "explanation": "P(both orange) = 10/22 × 9/21 = 15/77.",
     "estimated_time_seconds": 100,
     "tags": [
       "probability",
       "without-replacement",
       "family:pb_compound"
     ],
-    "answer_verification": "P=21/325"
+    "answer_verification": "P=15/77"
   },
   {
     "question_id": "act-math-probability-hard-q17",
@@ -794,38 +794,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "In a random sample of 200 light bulbs from a factory, 22 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 2000 bulbs?",
+    "prompt": "In a random sample of 500 light bulbs from a factory, 45 were defective. Based on the sample, approximately how many defective bulbs would be expected in a shipment of 1,500 bulbs?",
     "choices": [
       {
         "id": "A",
-        "text": "22",
+        "text": "45",
         "rationale": "That is the number defective in the sample, not the shipment."
       },
       {
         "id": "B",
-        "text": "440",
-        "rationale": "Use the fraction defective (k/n), not n/k."
+        "text": "135",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "240",
-        "rationale": "Arithmetic slip; recompute k/n × 2000."
+        "text": "1,365",
+        "rationale": "That is the number of bulbs expected to be good."
       },
       {
         "id": "D",
-        "text": "220",
-        "rationale": "Correct."
+        "text": "675",
+        "rationale": "Divide by the sample size 500, not by 100."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Sample rate = 22/200 = 11/100; × 2000 = 220.",
+    "correct_choice": "B",
+    "explanation": "Sample rate = 45/500 = 9/100; × 1,500 = 135.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=220"
+    "answer_verification": "val=135"
   },
   {
     "question_id": "act-math-probability-hard-q18",
@@ -839,31 +839,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 108 responses. If a response in the Member category is selected at random, what is the probability that it is from the Adults group?",
+    "prompt": "The table summarizes 124 responses. If a response in the Yes category is selected at random, what is the probability that it is from the Online group?",
     "choices": [
       {
         "id": "A",
-        "text": "21/58",
-        "rationale": "That is the probability of the Children group within the column."
+        "text": "1/7",
+        "rationale": "That is the probability of the In store group within the column."
       },
       {
         "id": "B",
-        "text": "37/58",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "37/108",
+        "text": "15/62",
         "rationale": "Condition on the column total, not the grand total."
       },
       {
+        "id": "C",
+        "text": "6/7",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "37/82",
+        "text": "15/37",
         "rationale": "Condition on the column, not the row."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Restrict to the Member column (58 responses); 37 are Adults: 37/58.",
+    "correct_choice": "C",
+    "explanation": "Restrict to the Yes column (35 responses); 30 are Online: 6/7.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -876,33 +876,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Member",
-          "Non-member",
+          "Yes",
+          "No",
           "Total"
         ],
         "rows": [
           [
-            "Adults",
-            "37",
-            "45",
-            "82"
+            "Online",
+            "30",
+            "44",
+            "74"
           ],
           [
-            "Children",
-            "21",
+            "In store",
             "5",
-            "26"
+            "45",
+            "50"
           ],
           [
             "Total",
-            "58",
-            "50",
-            "108"
+            "35",
+            "89",
+            "124"
           ]
         ]
       }
     },
-    "answer_verification": "P=37/58"
+    "answer_verification": "P=6/7"
   },
   {
     "question_id": "act-math-probability-hard-q19",
@@ -916,31 +916,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 100 visitors, 69 saw the exhibit, 64 bought a ticket online, and 53 do both. If one of the visitors who do NOT saw the exhibit is chosen at random, what is the probability that this person bought a ticket online?",
+    "prompt": "In a group of 100 customers, 69 bought coffee, 25 bought a pastry, and 2 bought both. If one of the customers who did not buy coffee is chosen at random, what is the probability that this person bought a pastry?",
     "choices": [
       {
         "id": "A",
-        "text": "64/31",
-        "rationale": "Those who do both are in the other group; subtract them."
+        "text": "23/100",
+        "rationale": "The person is chosen from the 31 who did not buy coffee, not from all 100."
       },
       {
         "id": "B",
-        "text": "11/100",
-        "rationale": "Condition on the 31 who do not saw the exhibit."
-      },
-      {
-        "id": "C",
-        "text": "11/31",
+        "text": "23/31",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "25/31",
+        "rationale": "This counts the 2 who are in both groups, but those bought coffee."
+      },
+      {
         "id": "D",
-        "text": "53/31",
-        "rationale": "Those who do both DO saw the exhibit."
+        "text": "23/25",
+        "rationale": "This chooses from those who bought a pastry. The question chooses from those who did not buy coffee."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Those who do not saw the exhibit: 100 − 69 = 31; of them, 64 − 53 = 11 bought a ticket online: 11/31.",
+    "correct_choice": "B",
+    "explanation": "100 − 69 = 31 customers did not buy coffee. Of them, 25 − 2 = 23 bought a pastry, so the probability is 23/31.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -948,7 +948,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=100,a=69,b=64,both=53"
+    "answer_verification": "total=100,a=69,b=25,both=2"
   },
   {
     "question_id": "act-math-probability-hard-q20",
@@ -962,37 +962,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A semicircle of radius 18 is drawn inside a rectangle that is 36 by 18, with its diameter along the longer side. If a point is chosen at random in the rectangle, what is the probability that it lies inside the semicircle, in terms of π?",
+    "prompt": "A circle of radius 4 lies inside a rectangle that is 16 by 15. If a point is chosen at random inside the rectangle, what is the probability that it lies inside the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "The semicircle's area involves π."
+        "text": "1/15",
+        "rationale": "The area of the circle is πr², so the answer has π in it."
       },
       {
         "id": "B",
-        "text": "π/4",
+        "text": "π/15",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "π/2",
-        "rationale": "The semicircle's area is ½πr² and the rectangle's is 2r², giving π/4."
+        "text": "1 − π/15",
+        "rationale": "That is the probability of a point outside the circle."
       },
       {
         "id": "D",
-        "text": "π/8",
-        "rationale": "The rectangle's area is 2r², not 4r²."
+        "text": "π/30",
+        "rationale": "This uses the circumference of the circle, not its area."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Semicircle area ½π·18² = 162π; rectangle area 36·18 = 648; ratio = π/4.",
+    "explanation": "The circle has an area of π·4² = 16π, and the rectangle has an area of 16·15 = 240. The probability is 16π/240 = π/15.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "semicircle π/4"
+    "answer_verification": "circle_in_rectangle π/15"
   }
 ]

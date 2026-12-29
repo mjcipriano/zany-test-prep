@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 80 and p = 0.75. What is the standard deviation of X?",
+    "prompt": "X is binomial with n = 36 and p = 0.5. What is the standard deviation of X?",
     "choices": [
       {
         "id": "A",
-        "text": "7.75",
-        "rationale": "Include the factor (1 − p)."
-      },
-      {
-        "id": "B",
-        "text": "15",
+        "text": "9",
         "rationale": "Take the square root."
       },
       {
-        "id": "C",
-        "text": "60",
+        "id": "B",
+        "text": "18",
         "rationale": "That is the mean."
       },
       {
-        "id": "D",
-        "text": "3.87",
+        "id": "C",
+        "text": "3",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4.24",
+        "rationale": "Include the factor (1 − p)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "SD = √(np(1 − p)) = √(15) = 3.87.",
+    "correct_choice": "C",
+    "explanation": "SD = √(np(1 − p)) = √(9) = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -43,7 +43,7 @@
       "sd",
       "family:bi_setting"
     ],
-    "answer_verification": "3.87"
+    "answer_verification": "3"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q02",
@@ -57,39 +57,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 4 and p = 0.25. What is P(X ≥ 1)?",
+    "prompt": "A player makes each free throw with probability 0.7, independently of the others. In 5 free throws, what is the probability that at least 4 are made?",
     "choices": [
       {
         "id": "A",
-        "text": "0.25",
-        "rationale": "Use the complement of no successes."
-      },
-      {
-        "id": "B",
-        "text": "0.6836",
+        "text": "0.528",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.24",
+        "rationale": "That leaves out where the one failure falls and how likely it is."
+      },
+      {
         "id": "C",
-        "text": "0.4219",
-        "rationale": "That is P(X = 1) only."
+        "text": "0.36",
+        "rationale": "That is the probability of exactly 4. Add P(X = 5)."
       },
       {
         "id": "D",
-        "text": "0.3164",
-        "rationale": "That is P(X = 0)."
+        "text": "0.168",
+        "rationale": "That is the probability that all 5 do. Add P(X = 4)."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "1 − P(X = 0) = 1 − (0.75)^4 = 0.6836.",
+    "correct_choice": "A",
+    "explanation": "P(X ≥ 4) = P(X = 4) + P(X = 5) = 5(0.7)⁴(0.3) + (0.7)⁵ ≈ 0.36015 + 0.16807 ≈ 0.528.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "at_least_one",
+      "complement",
       "family:bi_prob"
     ],
-    "answer_verification": "0.6836"
+    "answer_verification": "0.528"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q03",
@@ -103,39 +103,71 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 30 and p = 0.1. Which best describes the shape of its distribution?",
+    "prompt": "Each seed of a kind sprouts with probability 0.9, independently of the others. X is the number of seeds that fail to sprout among 12 seeds. A student simulates 200 sets of 12 seeds. The table shows how often each value of X came up. Based on the simulation, what is the estimated probability that X is at least 1?",
     "choices": [
       {
         "id": "A",
-        "text": "Approximately symmetric",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.368",
+        "rationale": "Divide 147 by the 200 sets."
       },
       {
         "id": "B",
-        "text": "Skewed right",
-        "rationale": "Correct."
+        "text": "0.395",
+        "rationale": "That uses only the sets in one row. Add every row from 1 up."
       },
       {
         "id": "C",
-        "text": "Uniform",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.265",
+        "rationale": "That is the share of the sets with fewer than 1."
       },
       {
         "id": "D",
-        "text": "Skewed left",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.735",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "np = 3, n(1 − p) = 27. With p below 0.5 the distribution is skewed right.",
+    "correct_choice": "D",
+    "explanation": "X was 1 or more in 79 + 41 + 22 + 5 = 147 of the 200 sets: 147/200 = 0.735.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "shape",
-      "family:bi_normal"
+      "simulation",
+      "family:bi_meaning"
     ],
-    "answer_verification": "Skewed right"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "X in 200 simulated sets of 12 seeds",
+        "headers": [
+          "X",
+          "Sets"
+        ],
+        "rows": [
+          [
+            "0",
+            "53"
+          ],
+          [
+            "1",
+            "79"
+          ],
+          [
+            "2",
+            "41"
+          ],
+          [
+            "3",
+            "22"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.735"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q04",
@@ -149,31 +181,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 25 and p = 0.4. What is the standard deviation of X?",
+    "prompt": "X is binomial with n = 50 and p = 0.2. What is the standard deviation of X?",
     "choices": [
       {
         "id": "A",
+        "text": "2.83",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
         "text": "3.16",
         "rationale": "Include the factor (1 − p)."
       },
       {
-        "id": "B",
-        "text": "10",
-        "rationale": "That is the mean."
-      },
-      {
         "id": "C",
-        "text": "6",
+        "text": "8",
         "rationale": "Take the square root."
       },
       {
         "id": "D",
-        "text": "2.45",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "That is the mean."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "SD = √(np(1 − p)) = √(6) = 2.45.",
+    "correct_choice": "A",
+    "explanation": "SD = √(np(1 − p)) = √(8) = 2.83.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -181,7 +213,7 @@
       "sd",
       "family:bi_setting"
     ],
-    "answer_verification": "2.45"
+    "answer_verification": "2.83"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q05",
@@ -195,39 +227,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 5 and p = 0.2. What is P(X ≥ 1)?",
+    "prompt": "Each battery from a factory is faulty with probability 0.1, independently of the others. In a pack of 5, what is the probability that at least 2 batteries are faulty?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4096",
-        "rationale": "That is P(X = 1) only."
+        "text": "0.009",
+        "rationale": "That leaves out exactly 2, and “at least 2” includes it."
       },
       {
         "id": "B",
-        "text": "0.2",
-        "rationale": "Use the complement of no successes."
+        "text": "0.41",
+        "rationale": "That is the probability of at least 1. Take away P(X = 1) as well."
       },
       {
         "id": "C",
-        "text": "0.3277",
-        "rationale": "That is P(X = 0)."
+        "text": "0.919",
+        "rationale": "That is the probability of at most 1."
       },
       {
         "id": "D",
-        "text": "0.6723",
+        "text": "0.081",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "1 − P(X = 0) = 1 − (0.8)^5 = 0.6723.",
+    "explanation": "P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − (0.9)⁵ − 5(0.1)(0.9)⁴ ≈ 1 − 0.59049 − 0.32805 ≈ 0.081.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "at_least_one",
+      "complement",
       "family:bi_prob"
     ],
-    "answer_verification": "0.6723"
+    "answer_verification": "0.081"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q06",
@@ -241,39 +273,71 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 100 and p = 0.5. Which best describes the shape of its distribution?",
+    "prompt": "Each guest who is invited comes with probability 0.75, independently of the others. X is the number of guests who do not come among 12 guests invited. A student simulates 200 sets of 12 guests. The table shows how often each value of X came up. Based on the simulation, what is the estimated probability that X is at least 4?",
     "choices": [
       {
         "id": "A",
-        "text": "Approximately symmetric",
-        "rationale": "Correct."
+        "text": "0.67",
+        "rationale": "That is the share of the sets with fewer than 4."
       },
       {
         "id": "B",
-        "text": "Skewed right",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.165",
+        "rationale": "Divide 66 by the 200 sets."
       },
       {
         "id": "C",
-        "text": "Uniform",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.333",
+        "rationale": "That is 4 out of 12, one possible result. The question asks how often such results came up."
       },
       {
         "id": "D",
-        "text": "Skewed left",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.33",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "np = 50, n(1 − p) = 50. With p equal to 0.5 the distribution is approximately symmetric.",
+    "correct_choice": "D",
+    "explanation": "X was 4 or more in 66 of the 200 sets: 66/200 = 0.33.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "shape",
-      "family:bi_normal"
+      "simulation",
+      "family:bi_meaning"
     ],
-    "answer_verification": "Approximately symmetric"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "X in 200 simulated sets of 12 guests",
+        "headers": [
+          "X",
+          "Sets"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "1",
+            "21"
+          ],
+          [
+            "2",
+            "51"
+          ],
+          [
+            "3",
+            "55"
+          ],
+          [
+            "4 or more",
+            "66"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.33"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q07",
@@ -291,26 +355,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "3.16",
-        "rationale": "Include the factor (1 − p)."
+        "text": "1.12",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "B",
-        "text": "2.24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "5",
         "rationale": "Take the square root."
       },
       {
+        "id": "C",
+        "text": "0.22",
+        "rationale": "That is ten times too small: check the decimal point."
+      },
+      {
         "id": "D",
-        "text": "10",
-        "rationale": "That is the mean."
+        "text": "2.24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "SD = √(np(1 − p)) = √(5) = 2.24.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -333,39 +397,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 3 and p = 0.25. What is P(X ≥ 1)?",
+    "prompt": "Each seed of a kind sprouts with probability 0.9, independently of the others. Of 5 seeds, what is the probability that at least 4 sprout?",
     "choices": [
       {
         "id": "A",
-        "text": "0.5781",
-        "rationale": "Correct."
+        "text": "0.328",
+        "rationale": "That is the probability of exactly 4. Add P(X = 5)."
       },
       {
         "id": "B",
-        "text": "1.1562",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.656",
+        "rationale": "That leaves out where the one failure falls and how likely it is."
       },
       {
         "id": "C",
-        "text": "0.4219",
-        "rationale": "That is P(X = 1) only."
+        "text": "0.919",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.75",
-        "rationale": "Use the complement of no successes."
+        "text": "0.59",
+        "rationale": "That is the probability that all 5 do. Add P(X = 4)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1 − P(X = 0) = 1 − (0.75)^3 = 0.5781.",
+    "correct_choice": "C",
+    "explanation": "P(X ≥ 4) = P(X = 4) + P(X = 5) = 5(0.9)⁴(0.1) + (0.9)⁵ ≈ 0.32805 + 0.59049 ≈ 0.919.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "at_least_one",
+      "complement",
       "family:bi_prob"
     ],
-    "answer_verification": "0.5781"
+    "answer_verification": "0.919"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q09",
@@ -379,39 +443,71 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 50 and p = 0.04. Which best describes the shape of its distribution?",
+    "prompt": "Each guest who is invited comes with probability 0.75, independently of the others. X is the number of guests who do not come among 12 guests invited. A student simulates 200 sets of 12 guests. The table shows how often each value of X came up. Based on the simulation, what is the estimated probability that X is at least 3?",
     "choices": [
       {
         "id": "A",
-        "text": "Uniform",
-        "rationale": "Compare p with 0.5 and check the expected counts."
-      },
-      {
-        "id": "B",
-        "text": "Skewed left",
-        "rationale": "Compare p with 0.5 and check the expected counts."
-      },
-      {
-        "id": "C",
-        "text": "Skewed right",
+        "text": "0.615",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.385",
+        "rationale": "That is the share of the sets with fewer than 3."
+      },
+      {
+        "id": "C",
+        "text": "0.265",
+        "rationale": "That uses only the sets in one row. Add every row from 3 up."
+      },
+      {
         "id": "D",
-        "text": "Approximately symmetric",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.308",
+        "rationale": "Divide 123 by the 200 sets."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "np = 2, n(1 − p) = 48. With p below 0.5 the distribution is skewed right.",
+    "correct_choice": "A",
+    "explanation": "X was 3 or more in 53 + 70 = 123 of the 200 sets: 123/200 = 0.615.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "shape",
-      "family:bi_normal"
+      "simulation",
+      "family:bi_meaning"
     ],
-    "answer_verification": "Skewed right"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "X in 200 simulated sets of 12 guests",
+        "headers": [
+          "X",
+          "Sets"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "1",
+            "27"
+          ],
+          [
+            "2",
+            "43"
+          ],
+          [
+            "3",
+            "53"
+          ],
+          [
+            "4 or more",
+            "70"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.615"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q10",
@@ -425,22 +521,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 36 and p = 0.5. What is the standard deviation of X?",
+    "prompt": "X is binomial with n = 100 and p = 0.1. What is the standard deviation of X?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "9",
+        "rationale": "Take the square root."
       },
       {
         "id": "B",
-        "text": "2.25",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "10",
+        "rationale": "That is the mean."
       },
       {
         "id": "C",
-        "text": "1.5",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "3.16",
+        "rationale": "Include the factor (1 − p)."
       },
       {
         "id": "D",
@@ -471,39 +567,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 4 and p = 0.6. What is P(X ≥ 1)?",
+    "prompt": "Each seed of a kind sprouts with probability 0.8, independently of the others. Of 6 seeds, what is the probability that at least 5 sprout?",
     "choices": [
       {
         "id": "A",
-        "text": "0.6",
-        "rationale": "Use the complement of no successes."
+        "text": "0.983",
+        "rationale": "That is too large: check each step."
       },
       {
         "id": "B",
-        "text": "0.9744",
+        "text": "0.655",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.1536",
-        "rationale": "That is P(X = 1) only."
+        "text": "0.819",
+        "rationale": "That is a little too large: check the last step."
       },
       {
         "id": "D",
-        "text": "0.0256",
-        "rationale": "That is P(X = 0)."
+        "text": "0.262",
+        "rationale": "That is the probability that all 6 do. Add P(X = 5)."
       }
     ],
     "correct_choice": "B",
-    "explanation": "1 − P(X = 0) = 1 − (0.4)^4 = 0.9744.",
+    "explanation": "P(X ≥ 5) = P(X = 5) + P(X = 6) = 6(0.8)⁵(0.2) + (0.8)⁶ ≈ 0.39322 + 0.26214 ≈ 0.655.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "at_least_one",
+      "complement",
       "family:bi_prob"
     ],
-    "answer_verification": "0.9744"
+    "answer_verification": "0.655"
   },
   {
     "question_id": "apstats-stat-stat-binomial-hard-q12",
@@ -517,38 +613,70 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "binomial",
-    "prompt": "X is binomial with n = 60 and p = 0.5. Which best describes the shape of its distribution?",
+    "prompt": "Each seed of a kind sprouts with probability 0.9, independently of the others. X is the number of seeds that fail to sprout among 12 seeds. A student simulates 200 sets of 12 seeds. The table shows how often each value of X came up. Based on the simulation, what is the estimated probability that X is at least 1?",
     "choices": [
       {
         "id": "A",
-        "text": "Skewed left",
-        "rationale": "Compare p with 0.5 and check the expected counts."
-      },
-      {
-        "id": "B",
-        "text": "Skewed right",
-        "rationale": "Compare p with 0.5 and check the expected counts."
-      },
-      {
-        "id": "C",
-        "text": "Approximately symmetric",
+        "text": "0.705",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.083",
+        "rationale": "That is 1 out of 12, one possible result. The question asks how often such results came up."
+      },
+      {
+        "id": "C",
+        "text": "0.353",
+        "rationale": "Divide 141 by the 200 sets."
+      },
+      {
         "id": "D",
-        "text": "Uniform",
-        "rationale": "Compare p with 0.5 and check the expected counts."
+        "text": "0.325",
+        "rationale": "“At least 1” includes 1 itself."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "np = 30, n(1 − p) = 30. With p equal to 0.5 the distribution is approximately symmetric.",
+    "correct_choice": "A",
+    "explanation": "X was 1 or more in 76 + 49 + 12 + 4 = 141 of the 200 sets: 141/200 = 0.705.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "binomial",
-      "shape",
-      "family:bi_normal"
+      "simulation",
+      "family:bi_meaning"
     ],
-    "answer_verification": "Approximately symmetric"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "X in 200 simulated sets of 12 seeds",
+        "headers": [
+          "X",
+          "Sets"
+        ],
+        "rows": [
+          [
+            "0",
+            "59"
+          ],
+          [
+            "1",
+            "76"
+          ],
+          [
+            "2",
+            "49"
+          ],
+          [
+            "3",
+            "12"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.705"
   }
 ]

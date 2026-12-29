@@ -187,37 +187,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "For n ≥ 200, the equation C = 70 + 0.07(n − 200) gives the cost C, in dollars, of an electric bill for n kilowatt-hours. What is the best interpretation of the number 0.07 in this equation?",
+    "prompt": "For n ≥ 250, the equation C = 82 + 0.09(n − 250) gives the cost C, in dollars, of an electric bill for n kilowatt-hours. What is the best interpretation of the number 0.09 in this equation?",
     "choices": [
       {
         "id": "A",
-        "text": "The cost, in dollars, of each of the first 200 kilowatt-hours",
-        "rationale": "The rate multiplies n − 200, the number past the first 200."
+        "text": "The cost, in dollars, of each of the first 250 kilowatt-hours",
+        "rationale": "The rate multiplies n − 250, the number past the first 250."
       },
       {
         "id": "B",
         "text": "The cost, in dollars, of each kilowatt-hour, whatever the value of n",
-        "rationale": "The first 200 are covered by the $70. The rate starts after them."
+        "rationale": "The first 250 are covered by the $82. The rate starts after them."
       },
       {
         "id": "C",
-        "text": "The cost, in dollars, of a month in which 200 kilowatt-hours are used",
-        "rationale": "That is the number 70."
+        "text": "The cost, in dollars, of a month in which 250 kilowatt-hours are used",
+        "rationale": "That is the number 82."
       },
       {
         "id": "D",
-        "text": "The cost, in dollars, of each kilowatt-hour after the first 200",
+        "text": "The cost, in dollars, of each kilowatt-hour after the first 250",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The rate multiplies n − 200, which counts only the kilowatt-hours after the first 200.",
+    "explanation": "The rate multiplies n − 250, which counts only the kilowatt-hours after the first 250.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:le_context"
     ],
-    "answer_verification": "The cost, in dollars, of each kilowatt-hour after the first 200"
+    "answer_verification": "The cost, in dollars, of each kilowatt-hour after the first 250"
   },
   {
     "question_id": "psat-math-linear-equations-hard-d0006",
@@ -229,38 +229,40 @@
     "lesson_id": "psat-math-linear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "A hopper empties at a constant rate. It holds 270 pounds of grain after 2 hours and 150 pounds of grain after 6 hours. How many pounds of grain did it hold at the start?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "210",
-        "rationale": "The amount was larger at the start, not smaller."
-      },
-      {
-        "id": "B",
-        "text": "420",
-        "rationale": "This adds the two readings."
-      },
-      {
-        "id": "C",
-        "text": "450",
-        "rationale": "Go back 2 hours from the first reading or 6 from the second."
-      },
-      {
-        "id": "D",
-        "text": "330",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The rate is (270 − 150)/4 = 30 per hour. Going back 2 hours from the first reading adds 30 × 2 = 60, which gives 270 + 60 = 330.",
+    "prompt": "A pond is emptied at a constant rate. It holds 400 cubic meters of water after 5 hours and 200 cubic meters of water after 10 hours. How many cubic meters of water did it hold at the start?",
+    "answer": {
+      "type": "numeric",
+      "value": 600,
+      "accepted": [
+        "600"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 440,
+          "note": "This goes back only one hour."
+        },
+        {
+          "value": 800,
+          "note": "Go back 5 hours from the first reading or 10 from the second."
+        },
+        {
+          "value": 200,
+          "note": "The amount was larger at the start, not smaller."
+        },
+        {
+          "value": 400,
+          "note": "Going back 5 hours starts from the first reading, not the second."
+        }
+      ]
+    },
+    "explanation": "The rate is (400 − 200)/5 = 40 per hour. Going back 5 hours from the first reading adds 40 × 5 = 200, which gives 400 + 200 = 600.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:le_context"
-    ],
-    "answer_verification": "330"
+    ]
   }
 ]

@@ -62,10 +62,14 @@ def load_json(path):
         return json.load(f)
 
 
+_RAISED = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "01234567890123456789+-")
+
+
 def normalize_prompt(text):
     # keep letters, digits, and signs (+ - /) so equations differing only by a
     # sign are not treated as duplicates; normalise the unicode minus first.
-    s = text.lower().replace("−", "-").replace("–", "-")
+    # Exponents and the bases of logarithms are numbers too: i⁸⁶ and i⁸⁷ are two questions.
+    s = text.translate(_RAISED).lower().replace("−", "-").replace("–", "-")
     s = re.sub(r"[^a-z0-9+\-/]+", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -276,6 +280,8 @@ def validate_exam(exam_id, rep: Report):
             if len(cids) != len(set(cids)):
                 rep.err(f"{where}: duplicate choice ids")
             ctexts = [c["text"].strip() for c in choices]
+            if len(choices) != (want := (exam.get("validation") or {}).get("choices", 4)):
+                rep.err(f"{where}: {len(choices)} answer choices; this exam has {want}")
             if len(ctexts) != len(set(ctexts)):
                 rep.err(f"{where}: duplicate choice texts")
             if q.get("correct_choice") not in cids:

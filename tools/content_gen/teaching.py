@@ -228,16 +228,16 @@ TEACHING = {
                 "title": "What is an inference?",
                 "body": ("An inference is a conclusion the passage points to but never "
                          "says outright. It is not a wild guess and not your own outside "
-                         "knowledge — it's what the evidence in the text makes almost "
-                         "certain. If the passage doesn't support it, it's wrong, even if "
-                         "it's true in real life."),
+                         "knowledge — it's the conclusion that the evidence in the text "
+                         "supports best. If the passage doesn't support it, it's wrong, "
+                         "even if it's true in real life."),
                 "key_points": ["Supported by the text, but not stated word for word.",
                                "Use only what the passage gives you — not outside facts."],
             },
             {
                 "title": "How to do it",
                 "body": ("Find the sentence(s) that bear on the question and ask, 'Given "
-                         "this, what must be true?' Predict an answer in your own words "
+                         "this, what follows?' Predict an answer in your own words "
                          "before reading the choices, then pick the choice closest to your "
                          "prediction. The right answer is usually a small, safe step from "
                          "the text."),
@@ -250,7 +250,7 @@ TEACHING = {
                 "body": ("Wrong inferences usually go too far (a leap the text doesn't "
                          "license), use extreme words like always, never, or proves, bring "
                          "in outside knowledge, or quietly contradict the passage. 'Could "
-                         "be true' is not enough — it must be forced by the evidence."),
+                         "be true' is not enough — something in the text must point to it."),
                 "key_points": ["Too far: a bigger claim than the evidence supports.",
                                "Too extreme: always/never/proves rarely fit.",
                                "Contradiction: reverses or ignores what the text says."],
@@ -258,12 +258,12 @@ TEACHING = {
             {
                 "title": "Try the moves",
                 "body": ("A passage says an octopus is colorblind yet changes color when "
-                         "muscles widen tiny sacs of pigment under its skin. Ask what must "
-                         "be true: the color change is produced by those muscles widening "
-                         "the sacs (forced by the text). 'The octopus picks colors to match "
+                         "muscles widen tiny sacs of pigment under its skin. Ask what "
+                         "follows: it can change color without seeing its own colors (both "
+                         "facts point to this). 'The octopus picks colors to match "
                          "what it sees' contradicts the passage — it's colorblind."),
                 "worked_example": ("Find the evidence ('colorblind' + 'muscles widen sacs') "
-                                   "-> infer only what it forces, not a tempting leap."),
+                                   "-> infer only what it supports, not a tempting leap."),
             },
         ],
     },
@@ -280,11 +280,11 @@ TEACHING = {
                 "title": "What it asks",
                 "body": ("Command-of-evidence questions hand you a claim and ask which "
                          "detail best backs it up. Your job isn't to pick the most "
-                         "interesting fact — it's to pick the one that actually proves "
-                         "that specific claim. (The SAT also has a data version that asks "
-                         "you to read a graph or table; the skill is the same.)"),
+                         "interesting fact — it's to pick the one that gives real support "
+                         "to that specific claim. (Some questions give the "
+                         "evidence in a graph or table; the skill is the same.)"),
                 "key_points": ["You're matching evidence to one exact claim.",
-                               "'Best supports' means most directly proves it."],
+                               "'Best supports' means backs it most directly. It need not prove it."],
             },
             {
                 "title": "How to do it",
@@ -293,13 +293,13 @@ TEACHING = {
                          "that claim more true? The winner connects straight to the claim, "
                          "not just to the general topic."),
                 "key_points": ["Restate the claim before reading the choices.",
-                               "Ask of each choice: does this prove *that* claim?",
+                               "Ask of each choice: does this support *that* claim?",
                                "Specific and on-point beats broad and related."],
             },
             {
                 "title": "Dodge the traps",
                 "body": ("Wrong choices are usually on-topic but off-claim (true, related, "
-                         "but proves something else), too general to pin anything down, or "
+                         "but supports something else), too general to pin anything down, or "
                          "actually point the other way and weaken the claim. Relevance to "
                          "the topic is not the same as support for the claim."),
                 "key_points": ["Off-claim: about the topic, but not the claim.",
@@ -310,11 +310,11 @@ TEACHING = {
                 "title": "Try the moves",
                 "body": ("Claim: the octopus cannot perceive its own display. The detail "
                          "'the octopus is colorblind, so it cannot see the very hues it "
-                         "produces' proves it directly. 'Muscles widen sacs of pigment' is "
+                         "produces' supports it directly. 'Muscles widen sacs of pigment' is "
                          "true and on-topic, but it supports *how* the color appears, not "
                          "that the animal can't perceive it — an off-claim trap."),
                 "worked_example": ("Restate the claim ('can't see its own colors'), then "
-                                   "pick the detail that proves exactly that."),
+                                   "pick the detail that supports exactly that."),
             },
         ],
     },
@@ -492,33 +492,51 @@ TEACHING = {
             },
             {
                 "title": "Joining two independent clauses",
-                "body": ("Two independent clauses need a real boundary between them: a "
-                         "period (two sentences), a semicolon, or a comma PLUS a FANBOYS "
-                         "word (and, but, or, so…). A comma by itself is a comma splice; "
-                         "nothing at all is a run-on."),
-                "key_points": ["Period, semicolon, or comma + FANBOYS — pick one.",
-                               "Comma alone = splice; no punctuation = run-on.",
-                               "Don't use a semicolon AND 'and' together."],
+                "body": ("Two independent clauses need a real boundary between them: a period (two "
+                         "sentences), a semicolon, or a comma plus a word such as 'and,' 'but,' "
+                         "'or,' or 'so.' A colon works too, when the second clause explains the "
+                         "first. A comma by itself is a comma splice; nothing at all is a run-on."),
+                "key_points": ["Period, semicolon, or comma + and/but/or/so.",
+                               "Comma alone = splice; no mark = run-on.",
+                               "Colon: the second clause explains the first."],
             },
             {
                 "title": "When one clause is dependent",
-                "body": ("If the sentence opens with a dependent clause, attach it to the "
-                         "main clause with a comma: 'Although attendance doubled, the venue "
-                         "stayed calm.' A period there leaves a fragment, and a semicolon "
-                         "wrongly treats the dependent clause as independent."),
+                "body": ("If the sentence opens with a dependent clause, attach it to the main "
+                         "clause with a comma: 'Although attendance doubled, the venue stayed "
+                         "calm.' A period there leaves a fragment, and a semicolon wrongly treats "
+                         "the dependent clause as independent."),
                 "key_points": ["Dependent + main clause = join with a comma.",
                                "A period after a dependent clause = fragment.",
                                "Don't semicolon a dependent clause."],
+                "worked_example": ("'The bakery sells out by noon' + 'regular customers arrive "
+                                   "early': period or semicolon. Put 'Because' in front of the "
+                                   "first clause, and a comma joins them."),
             },
             {
-                "title": "Try the moves",
-                "body": ("Two independent clauses: 'The bakery sells out by noon' + "
-                         "'regular customers arrive early.' A semicolon joins them; a comma "
-                         "alone would splice. But 'Because the bakery sells out by noon, "
-                         "regular customers arrive early' needs a comma — the 'because' "
-                         "part can't stand alone."),
-                "worked_example": ("Two independent -> period/semicolon. Starts with "
-                                   "'Because…' -> comma (not a period or semicolon)."),
+                "title": "Where 'however' belongs",
+                "body": ("'However' and 'therefore' are adverbs, so they cannot join two clauses "
+                         "the way 'but' and 'so' do. When one opens a clause, a period or "
+                         "semicolon goes before it and a comma after it: 'Rain fell; however, the "
+                         "game went on.' When it interrupts a single clause, commas go on both "
+                         "sides: 'The game, however, went on.' Look for a complete sentence on "
+                         "each side of the word before you choose."),
+                "key_points": ["Between two clauses: semicolon before, comma after.",
+                               "Inside one clause: a comma on each side.",
+                               "Test: is there a full sentence before it and after it?"],
+            },
+            {
+                "title": "The mark at the end",
+                "body": ("A direct question ends in a question mark: 'Where did the bees go?' A "
+                         "sentence that reports a question is a statement and ends in a period: "
+                         "'Researchers asked where the bees had gone.' The order of the words "
+                         "tells you which one you have. In a direct question the helping verb "
+                         "comes before the subject ('did the bees'); in a reported one the subject "
+                         "comes first ('the bees had')."),
+                "key_points": ["Helping verb before the subject = question mark.",
+                               "'She asked where …' = a statement, so a period."],
+                "worked_example": ("'Nina asked whether the bus had left' reports a question, so "
+                                   "it ends in a period."),
             },
         ],
     },
@@ -589,24 +607,31 @@ TEACHING = {
             },
             {
                 "title": "Dodge the traps",
-                "body": ("The wrong choices are usually transitions from a *different* "
-                         "family that sound smooth but signal the wrong link — the SAT "
-                         "leans on the near-misses (addition vs. emphasis, cause vs. "
-                         "sequence). 'However' and 'therefore' are opposites; don't let a "
-                         "sentence's flow fool you into the wrong relationship."),
+                "body": ("The wrong choices are usually transitions from a different family. They "
+                         "sound smooth but signal the wrong link, and the hardest ones are "
+                         "near-misses: addition and emphasis, or result and sequence. 'However' "
+                         "and 'therefore' point in opposite directions; don't let the flow of a "
+                         "sentence talk you into the wrong one."),
                 "key_points": ["A smooth-sounding word can still be the wrong relationship.",
                                "Watch close pairs: addition vs. emphasis, cause vs. sequence.",
                                "Plug your choice back in and check the logic."],
+                "worked_example": ("'The new policy promised faster service. ____, wait times grew "
+                                   "longer.' The second idea goes against the first: 'However,' "
+                                   "not 'Therefore' or 'For example.'"),
             },
             {
-                "title": "Try the moves",
-                "body": ("'The new policy promised faster service. ____, wait times "
-                         "actually grew longer.' Idea 2 contradicts idea 1, so the link is "
-                         "contrast: 'However.' 'Therefore' (result) and 'For example' "
-                         "(illustration) signal the wrong relationship even though the "
-                         "sentence still reads smoothly."),
-                "worked_example": ("Promise vs. opposite outcome = contrast -> 'However', "
-                                   "not 'Therefore' (result) or 'For example'."),
+                "title": "Although, despite, however",
+                "body": ("Three words, one meaning, three kinds of grammar. 'Although' takes a "
+                         "full clause: 'Although the road was icy, the bus came.' 'Despite' takes "
+                         "only a noun phrase: 'Despite the ice, the bus came.' 'However' joins "
+                         "nothing by itself, so it follows a period or semicolon: 'The road was "
+                         "icy; however, the bus came.' Check what comes after the blank as well as "
+                         "the logic."),
+                "key_points": ["although + subject and verb",
+                               "despite + noun phrase",
+                               "; however, + full clause"],
+                "worked_example": ("'____ the heavy rain, the match went on.' Only a noun phrase "
+                                   "follows, and the match is a surprise: 'Despite.'"),
             },
         ],
     },
@@ -621,12 +646,11 @@ TEACHING = {
         "screens": [
             {
                 "title": "Say it once",
-                "body": ("Concision questions ask for the clearest version with no "
-                         "repeated ideas and no filler. The goal is to keep the full "
-                         "meaning while cutting words that don't add anything. Shorter "
-                         "usually wins — as long as nothing important is lost."),
+                "body": ("Concision questions ask for the clearest version with no repeated ideas "
+                         "and no filler. The goal is to keep the full meaning while cutting words "
+                         "that don't add anything. Shorter wins only as long as nothing is lost."),
                 "key_points": ["Keep all the meaning; cut only the dead weight.",
-                               "Among correct options, the shortest is usually best."],
+                               "Of the choices that keep all of it, take the shortest."],
             },
             {
                 "title": "Spot the padding",
@@ -649,12 +673,13 @@ TEACHING = {
             },
             {
                 "title": "Try the moves",
-                "body": ("'Due to the fact that of scheduling, the meeting was postponed "
-                         "until a later time' is padded twice over. 'The meeting was "
-                         "postponed' keeps the whole meaning with none of the filler — "
-                         "'postponed' already means 'put off until later.'"),
-                "worked_example": ("Cut 'due to the fact that' and 'until a later time' "
-                                   "(redundant with 'postponed') -> 'The meeting was "
+                "body": ("'Due to the fact that there was a conflict in the schedule, the meeting "
+                         "was postponed until a later time' is padded twice over. 'Because of a "
+                         "schedule conflict, the meeting was postponed' keeps the whole meaning, "
+                         "since 'postponed' already means 'put off until later.' 'The meeting was "
+                         "postponed' is shorter still, but it loses the reason."),
+                "worked_example": ("Cut 'due to the fact that' and 'until a later time,' but keep "
+                                   "the reason: 'Because of a schedule conflict, the meeting was "
                                    "postponed.'"),
             },
         ],
@@ -718,23 +743,23 @@ TEACHING = {
             },
             {
                 "title": "Dodge the traps",
-                "body": ("Common wrong answers: says it 'held steady' or moved both ways "
-                         "when it didn't; claims it changed by the *same amount* each year "
-                         "when the steps actually vary; pins the change to one span when "
-                         "every year moved; or exaggerates a one-year jump. Check the "
-                         "arithmetic — don't trust the vibe."),
-                "key_points": ["'Same amount each year' is false when the steps differ.",
-                               "'Held steady' / 'both directions' must match the column.",
-                               "Verify any specific number it names."],
+                "body": ("Wrong choices come in two kinds. Some say the right sort of thing with a "
+                         "figure that is not in the table: the wrong row, the wrong year, or a "
+                         "difference worked out wrongly. Others quote the table correctly but do "
+                         "not bear on the claim. So ask two questions of every choice: Is it true "
+                         "of this table? And does it make this claim more believable?"),
+                "key_points": ["Check every number against its row and column.",
+                               "A true figure can still be beside the point.",
+                               "Percent change = change ÷ starting value."],
             },
             {
                 "title": "Try the moves",
-                "body": ("Claim: the value rose steadily 2018–2021. Table: 40, 46, 54, "
-                         "60. It rises every year, so 'the value increased each year, from "
-                         "40 to 60' is supported. 'Rose by the same amount each year' is a "
-                         "trap — the steps are 6, 8, 6, not constant."),
-                "worked_example": ("Trend = up every year (40→60). Reject 'constant "
-                                   "increase': the yearly steps (6, 8, 6) aren't equal."),
+                "body": ("Claim: the value rose steadily from 2018 to 2021. Table: 40, 46, 54, 60. "
+                         "'The value rose each year, from 40 to 60' is true and covers every year. "
+                         "'The value rose each year, from 40 to 54' misreads the last row. 'In "
+                         "2021 the value was 60' is true, but one year cannot show a steady rise."),
+                "worked_example": ("Trend = up every year (40 to 60). Reject the misread figure, "
+                                   "then the true one that shows only a single year."),
             },
         ],
     },
@@ -746,7 +771,7 @@ TEACHING = {
         "key_points": ["Identify the fixed amount and the per-unit rate.",
                        "total = fixed + rate × quantity.",
                        "Undo the fixed part first, then divide."],
-        "worked_example": "$20 + $15·h = $80 -> 15h = 60 -> h = 4.",
+        "worked_example": "$20 + $15·h = $80 → 15h = 60 → h = 4.",
     },
     "absolute_value": {
         "title": "Absolute-Value Equations",
@@ -754,9 +779,9 @@ TEACHING = {
                  "solutions. Solve both linear cases. The two solutions are symmetric "
                  "around the value that makes the inside zero."),
         "key_points": ["Split into two cases: = c and = −c.",
-                       "|x − a| = c -> x = a + c or x = a − c.",
+                       "|x − a| = c → x = a + c or x = a − c.",
                        "The two solutions sum to 2a."],
-        "worked_example": "|x − 5| = 3 -> x = 8 or x = 2.",
+        "worked_example": "|x − 5| = 3 → x = 8 or x = 2.",
     },
     "exponential": {
         "title": "Exponential Growth",
@@ -850,13 +875,28 @@ TEACHING_SCREENS = {
                   "real subject — it's often not the noun closest to the verb."),
          "key_points": ["Singular subject -> singular verb; plural -> plural.",
                         "Find the true subject before choosing the verb."]},
-        {"title": "Ignore what's in between",
-         "body": ("Phrases between the subject and verb — especially 'of …' phrases — are "
-                  "there to bait you. Mentally cross them out: 'The box of old tools (is/"
-                  "are)' -> 'The box … is.' Also know that 'each,' 'every,' and 'neither' "
-                  "are singular even though they feel plural."),
-         "key_points": ["Cross out 'of the …' phrases, then check.",
-                        "each / every / neither / one = singular."]},
+        {
+            "title": "Ignore what's in between",
+            "body": ("Phrases between the subject and verb — especially 'of …' phrases — are there "
+                     "to bait you. Mentally cross them out: 'The box of old tools (is/are)' -> "
+                     "'The box … is.' Also know that 'each,' 'every,' and 'neither' are singular "
+                     "even though they feel plural."),
+            "key_points": ["Cross out 'of the …' phrases, then check.",
+                           "each / every / neither / one = singular.",
+                           "A pair of commas can hide the subject, too."],
+        },
+        {
+            "title": "Subjects that fool the ear",
+            "body": ("'The number of visitors has grown' is singular, but 'A number of visitors "
+                     "have left' is plural. With 'or' and 'nor,' the nearer subject decides: "
+                     "'Neither the coach nor the players were ready.' In 'On the shelf stand three "
+                     "clocks,' the subject comes after the verb. Once the number is right, check "
+                     "the time: 'since 2010' asks for 'has' or 'have,' and 'in 1995' asks for a "
+                     "past form."),
+            "key_points": ["The number: singular. A number: plural.",
+                           "or / nor: match the nearer subject.",
+                           "Number first, then time."],
+        },
         {"title": "Try the moves",
          "body": ("'The collection of rare coins (was/were) donated.' The subject is "
                   "'collection' (singular), not 'coins,' so the verb is 'was.' The plural "
@@ -877,6 +917,18 @@ TEACHING_SCREENS = {
                   "pair of commas around nonessential information you could lift out."),
          "key_points": ["it's = it is; its = belonging to it.",
                         "Nonessential info gets a comma on both sides."]},
+        {
+            "title": "Pairs, names, and lists",
+            "body": ("An interruption takes the same mark on both sides: two commas, two dashes, "
+                     "or two parentheses. A title right before a name is part of the name and "
+                     "takes no commas ('marine biologist Lena Marsh'); a full phrase with its own "
+                     "'a' or 'the' does ('A marine biologist from Maine, Lena Marsh, spoke'). "
+                     "Commas separate the items of a list. If the items have commas inside them, "
+                     "semicolons do."),
+            "key_points": ["Find the first mark, then match it.",
+                           "Title + name: no commas. Phrase + name: a pair.",
+                           "Items with commas inside: semicolons between them."],
+        },
         {"title": "Try the moves",
          "body": ("'The teams' uniforms' = uniforms of several teams. 'The team's "
                   "uniform' = one team. And 'The dog wagged its tail' takes no apostrophe — "
@@ -896,6 +948,16 @@ TEACHING_SCREENS = {
                   "if 'he' fits, use 'who'; if 'him' fits, use 'whom' (both end in m)."),
          "key_points": ["Compound: remove the other name and check.",
                         "he = who; him = whom."]},
+        {
+            "title": "-self words, and one person throughout",
+            "body": ("'Myself' and 'themselves' point back to someone already named as the "
+                     "subject: 'I taught myself,' but 'She taught Leo and me.' Also keep the same "
+                     "person from start to finish. A sentence that begins with 'you' goes on with "
+                     "'you,' and one that begins with 'one' goes on with 'one,' unless it really "
+                     "turns to someone else."),
+            "key_points": ["myself needs 'I' earlier in the same clause.",
+                           "Don't drift from 'you' to 'one' or 'they.'"],
+        },
         {"title": "Try the moves",
          "body": ("'The coach emailed Noah and (I/me).' Drop 'Noah and': 'emailed me.' "
                   "'The athlete (who/whom) the judges praised' — the judges praised HIM, "
@@ -909,12 +971,26 @@ TEACHING_SCREENS = {
                   "modifier 'dangles' and the sentence says something absurd."),
          "key_points": ["The noun after the comma must fit the opening phrase.",
                         "Wrong noun = a dangling/misplaced modifier."]},
-        {"title": "Spot the absurdity",
-         "body": ("Read the opening phrase, then ask 'who or what is doing this?' The "
-                  "answer must be the first word after the comma. 'Walking to school, the "
-                  "rain soaked us' wrongly says the rain was walking."),
-         "key_points": ["Name the doer, then check it's right after the comma.",
-                        "Fix by putting the right noun first (or rewriting)."]},
+        {
+            "title": "Spot the absurdity",
+            "body": ("Read the opening phrase, then ask 'who or what is doing this?' The answer "
+                     "must come right after the comma. 'Walking to school, the rain soaked us' "
+                     "wrongly says the rain was walking. Watch for an owner standing in for the "
+                     "person: in 'Walking home, Maya's shoes got wet,' the noun after the comma is "
+                     "'shoes,' not 'Maya.'"),
+            "key_points": ["Name the doer, then check it's right after the comma.",
+                           "Fix by putting the right noun first (or rewriting)."],
+        },
+        {
+            "title": "Keep describing words close",
+            "body": ("A phrase in the middle or at the end describes what stands next to it. 'She "
+                     "served soup to the guests in paper cups' puts the guests in cups; 'She "
+                     "served the guests soup in paper cups' does not. 'Only' works the same way: "
+                     "'Only Ana read the poem' (nobody else did) is not the same as 'Ana read only "
+                     "the poem' (she read nothing else)."),
+            "key_points": ["Put a phrase next to the word it describes.",
+                           "'Only' limits the words that come right after it."],
+        },
         {"title": "Try the moves",
          "body": ("'Having studied all night, the exam felt easy' — the exam didn't study. "
                   "The right subject is the student: 'Having studied all night, she found "
@@ -934,11 +1010,27 @@ TEACHING_SCREENS = {
                   "'had finished' (before a past point), 'has finished' (up to now)."),
          "key_points": ["-ing alone isn't a complete verb.",
                         "had + verb = earlier past; has/have + verb = up to now."]},
-        {"title": "Try the moves",
-         "body": ("'Last spring the crew (plants/planted) trees.' 'Last spring' is past, "
-                  "so 'planted.' 'By the time we arrived, the show (started/had started)' "
-                  "needs 'had started' — it happened first."),
-         "worked_example": "Last year -> 'traveled' (past), not 'travels.'"},
+        {
+            "title": "Conditions, demands, and the future",
+            "body": ("For something unreal now, use 'were' in the 'if' part and 'would' in the "
+                     "other: 'If the bridge were wider, trucks would use it.' For an unreal past, "
+                     "use 'had' and 'would have': 'If they had left earlier, they would have "
+                     "caught the bus.' After a demand, the plain form stands: 'The rules require "
+                     "that each entry be original.' For something complete by a future time, use "
+                     "'will have': 'By June she will have finished.'"),
+            "key_points": ["Unreal now: if … were, … would.",
+                           "Demand or requirement + that: be.",
+                           "By a future time: will have + participle."],
+        },
+        {
+            "title": "Try the moves",
+            "body": ("'Last spring the crew (plants/planted) trees.' 'Last spring' is past, so "
+                     "'planted.' 'When we got there, the first act (has/had) already ended.' The "
+                     "act ended before a moment in the past, so 'had.' 'Since 2010 the town "
+                     "(planted/has planted) a tree every year.' The period reaches the present, so "
+                     "'has planted.'"),
+            "worked_example": "Last year -> 'traveled' (past), not 'travels.'",
+        },
     ],
     "parallel_structure": [
         {"title": "Same form in a series",
@@ -960,12 +1052,15 @@ TEACHING_SCREENS = {
          "worked_example": "to read, to write, and to edit (all to-verbs), not '…editing.'"},
     ],
     "pronoun_antecedent": [
-        {"title": "Agree in number",
-         "body": ("A pronoun must match the noun it stands for (its antecedent) in number. "
-                  "A singular antecedent takes a singular pronoun (its, his, her); a plural "
-                  "antecedent takes a plural one (their)."),
-         "key_points": ["Singular antecedent -> its/his/her.",
-                        "Plural antecedent -> their."]},
+        {
+            "title": "Agree in number",
+            "body": ("A pronoun must match the noun it stands for (its antecedent) in number. A "
+                     "thing or a group acting as one takes 'its'; more than one takes 'their.' "
+                     "('They' for one person whose gender is not given is widely accepted, and the "
+                     "questions here never call it an error.)"),
+            "key_points": ["One thing or one group -> it/its.",
+                           "More than one -> they/their."],
+        },
         {"title": "Find the real antecedent",
          "body": ("Look past phrases that come between the noun and the pronoun. 'The "
                   "company, along with its partners,' is still singular — 'company,' not "
@@ -1003,7 +1098,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("Solve 3(x + 2) = 18. Distribute: 3x + 6 = 18. Subtract 6: 3x = 12. "
                   "Divide by 3: x = 4. Check: 3(4 + 2) = 18. ✓"),
-         "worked_example": "3x + 5 = 20 -> 3x = 15 -> x = 5."},
+         "worked_example": "3x + 5 = 20 → 3x = 15 → x = 5."},
     ],
     "linear_inequalities": [
         {"title": "Solve like an equation…",
@@ -1016,12 +1111,12 @@ TEACHING_SCREENS = {
          "body": ("The one special rule: if you multiply or divide both sides by a "
                   "negative number, reverse the inequality sign. ≤ and ≥ include the "
                   "endpoint; < and > do not."),
-         "key_points": ["Multiply/divide by a negative -> flip the sign.",
+         "key_points": ["Multiply/divide by a negative → flip the sign.",
                         "≤ / ≥ include the endpoint; < / > exclude it."]},
         {"title": "Try the moves",
-         "body": ("Solve -2x + 1 < 9. Subtract 1: -2x < 8. Divide by -2 AND flip: x > -4. "
-                  "On a number line that's an open circle at -4 shading to the right."),
-         "worked_example": "2x + 3 ≤ 11 -> 2x ≤ 8 -> x ≤ 4 (no flip; positive divide)."},
+         "body": ("Solve −2x + 1 < 9. Subtract 1: −2x < 8. Divide by −2 AND flip: x > −4. "
+                  "On a number line that's an open circle at −4 shading to the right."),
+         "worked_example": "2x + 3 ≤ 11 → 2x ≤ 8 → x ≤ 4 (no flip; positive divide)."},
     ],
     "systems_of_equations": [
         {"title": "Two equations, two unknowns",
@@ -1045,7 +1140,7 @@ TEACHING_SCREENS = {
         {"title": "Try the moves",
          "body": ("x + y = 7 and x − y = 1. Add them: 2x = 8, so x = 4. Back-substitute: "
                   "4 + y = 7, so y = 3. Solution: (4, 3)."),
-         "worked_example": "Add the equations to cancel y -> 2x = 8 -> x = 4, y = 3."},
+         "worked_example": "Add the equations to cancel y → 2x = 8 → x = 4, y = 3."},
     ],
     "functions": [
         {"title": "f(x) is a rule",
@@ -1058,7 +1153,7 @@ TEACHING_SCREENS = {
          "body": ("Sometimes you're given the output and asked for the input: 'if "
                   "f(x) = N, find x.' Set the rule equal to N and solve the equation — "
                   "undo the constant, then the coefficient."),
-         "key_points": ["f(x) = N -> set the rule equal to N and solve.",
+         "key_points": ["f(x) = N → set the rule equal to N and solve.",
                         "Solving for x is one step beyond plugging in."]},
         {"title": "Quadratic care",
          "body": ("With f(x) = ax² + bx + c, square the input first (a negative input "
@@ -1068,8 +1163,8 @@ TEACHING_SCREENS = {
                         "(−k)² is positive."]},
         {"title": "Try the moves",
          "body": ("If f(x) = 2x + 1, then f(3) = 2·3 + 1 = 7. Backward: if f(x) = 7, then "
-                  "2x + 1 = 7 -> x = 3. If f(x) = x² − 4 and x = −3, f(−3) = 9 − 4 = 5."),
-         "worked_example": "f(3) for 2x+1 = 7; solve 2x+1=7 -> x=3; (−3)² − 4 = 5."},
+                  "2x + 1 = 7 → x = 3. If f(x) = x² − 4 and x = −3, f(−3) = 9 − 4 = 5."),
+         "worked_example": "f(3) for 2x+1 = 7; solve 2x+1=7 → x=3; (−3)² − 4 = 5."},
     ],
     "quadratics": [
         {"title": "Roots from factors",
@@ -1086,23 +1181,23 @@ TEACHING_SCREENS = {
                         "Product of roots = c/a."]},
         {"title": "How many real roots?",
          "body": ("The discriminant b² − 4ac tells you the number of real solutions "
-                  "without solving: positive -> two, zero -> one (a repeated root), "
-                  "negative -> none. Compute it carefully, signs included."),
+                  "without solving: positive → two, zero → one (a repeated root), "
+                  "negative → none. Compute it carefully, signs included."),
          "key_points": ["b²−4ac > 0: two real roots.",
                         "= 0: one; < 0: none."]},
         {"title": "Try the moves",
          "body": ("x² − 5x + 6 = 0 factors as (x − 2)(x − 3) = 0, so x = 2 or 3 (sum 5, "
                   "product 6). For x² + x + 4 = 0, the discriminant 1 − 16 = −15 < 0, so "
                   "there are no real solutions."),
-         "worked_example": "(x−2)(x−3)=0 -> x=2,3.\nD = 1−16 = −15 < 0 -> no real roots."},
+         "worked_example": "(x−2)(x−3)=0 → x=2,3.\nD = 1−16 = −15 < 0 → no real roots."},
     ],
     "exponents_radicals": [
         {"title": "The three core rules",
          "body": ("Same base: multiplying ADDS exponents (xᵃ·xᵇ = xᵃ⁺ᵇ), dividing "
                   "SUBTRACTS them (xᵃ ÷ xᵇ = xᵃ⁻ᵇ), and a power of a power MULTIPLIES "
                   "them ((xᵃ)ᵇ = xᵃᵇ). The base never changes."),
-         "key_points": ["Multiply -> add exponents; divide -> subtract.",
-                        "Power of a power -> multiply exponents."]},
+         "key_points": ["Multiply → add exponents; divide → subtract.",
+                        "Power of a power → multiply exponents."]},
         {"title": "Negative and zero",
          "body": ("A zero exponent is 1 (x⁰ = 1). A negative exponent means a reciprocal: "
                   "x⁻ⁿ = 1/xⁿ. So when subtracting exponents gives a negative, the answer "
@@ -1139,7 +1234,7 @@ TEACHING_SCREENS = {
                   "b; those give the factors (x + p)(x + q). A factor (x − r) means r is a "
                   "root that makes the trinomial zero."),
          "key_points": ["Find two numbers: product c, sum b.",
-                        "Factor (x − r) <-> root r."]},
+                        "Factor (x − r) ↔ root r."]},
         {"title": "Try the moves",
          "body": ("(x − 4)(x + 3) = x² − x − 12 (x² term 1, middle −x, constant −12). "
                   "Reverse: x² − x − 12 factors back to (x − 4)(x + 3), so (x − 4) is a "
@@ -1166,17 +1261,17 @@ TEACHING_SCREENS = {
          "key_points": ["Express both quantities with one variable.",
                         "Then substitute into the sum/total."]},
         {"title": "Try the moves",
-         "body": ("A fee of $20 plus $15/hour totals $95: 20 + 15h = 95 -> 15h = 75 -> "
+         "body": ("A fee of $20 plus $15/hour totals $95: 20 + 15h = 95 → 15h = 75 → "
                   "h = 5. Sum of two numbers is 40 and one is 6 more: larger = "
                   "(40 + 6)/2 = 23."),
-         "worked_example": "20 + 15h = 95 -> h = 5.\nlarger = (sum+diff)/2 = (40+6)/2 = 23."},
+         "worked_example": "20 + 15h = 95 → h = 5.\nlarger = (sum+diff)/2 = (40+6)/2 = 23."},
     ],
     "absolute_value": [
         {"title": "Two cases",
          "body": ("|expression| = c means the inside equals c OR equals −c, because both "
                   "are distance c from zero. So an absolute-value equation usually has two "
                   "solutions — solve both linear cases."),
-         "key_points": ["|A| = c -> A = c or A = −c.",
+         "key_points": ["|A| = c → A = c or A = −c.",
                         "Expect two solutions, one on each side."]},
         {"title": "With a coefficient",
          "body": ("If there's a coefficient, like |kx − b| = c, still split into the two "
@@ -1188,12 +1283,12 @@ TEACHING_SCREENS = {
          "body": ("|x − a| ≤ c means x is within c of a, i.e., a − c ≤ x ≤ a + c — a whole "
                   "range. To count integers in an inclusive range, do high − low + 1 "
                   "(here, 2c + 1)."),
-         "key_points": ["|x − a| ≤ c -> a − c ≤ x ≤ a + c.",
+         "key_points": ["|x − a| ≤ c → a − c ≤ x ≤ a + c.",
                         "Integer count of an inclusive range = high − low + 1."]},
         {"title": "Try the moves",
-         "body": ("|x − 3| = 5 -> x − 3 = 5 or −5 -> x = 8 or −2. And |x − 3| ≤ 5 means "
+         "body": ("|x − 3| = 5 → x − 3 = 5 or −5 → x = 8 or −2. And |x − 3| ≤ 5 means "
                   "−2 ≤ x ≤ 8, which contains 8 − (−2) + 1 = 11 integers."),
-         "worked_example": "|x−3|=5 -> x=8 or −2.\n|x−3|≤5 -> 11 integers (−2…8)."},
+         "worked_example": "|x−3|=5 → x=8 or −2.\n|x−3|≤5 → 11 integers (−2…8)."},
     ],
     "exponential": [
         {"title": "Multiply, don't add",
@@ -1218,7 +1313,7 @@ TEACHING_SCREENS = {
          "body": ("5 bacteria triple every hour: after 3 hours, 5 × 3³ = 5 × 27 = 135. A "
                   "model for 'n₀ doubles every hour' after t hours is n₀·2^t — not n₀·2·t "
                   "(that's linear)."),
-         "worked_example": "5 × 3³ = 135.\nModel: n₀ doubling -> n₀·2^t."},
+         "worked_example": "5 × 3³ = 135.\nModel: n₀ doubling → n₀·2^t."},
     ],
     "ratios_percentages_units": [
         {"title": "Percent means 'per 100'",
@@ -1253,21 +1348,21 @@ TEACHING_SCREENS = {
                         "Cross-multiply: a·c = b·x."]},
         {"title": "Unit rate first",
          "body": ("Often it's quickest to find the unit rate (the amount for ONE) by "
-                  "dividing, then multiply by however many you need. '5 cost $15' -> $3 "
-                  "each -> 8 cost $24."),
+                  "dividing, then multiply by however many you need. '5 cost $15' → $3 "
+                  "each → 8 cost $24."),
          "key_points": ["Unit rate = total ÷ quantity.",
                         "Then multiply the unit rate by the new quantity."]},
         {"title": "Direct vs. inverse",
          "body": ("Direct: more of one means more of the other (more hours, more miles). "
                   "Inverse: more of one means LESS of the other (more workers, less time). "
                   "For inverse, the product stays constant: w₁·h₁ = w₂·h₂."),
-         "key_points": ["Direct -> same direction; ratio is constant.",
-                        "Inverse -> opposite direction; the product is constant."]},
+         "key_points": ["Direct → same direction; ratio is constant.",
+                        "Inverse → opposite direction; the product is constant."]},
         {"title": "Try the moves",
-         "body": ("3 machines in 2 hours -> 12 in x hours? Direct: 3/2 = 12/x -> x = 8. "
+         "body": ("3 machines in 2 hours → 12 in x hours? Direct: 3/2 = 12/x → x = 8. "
                   "But 4 workers take 6 hours, so 3 workers (inverse) take 4·6 ÷ 3 = 8 "
                   "hours — fewer workers, more time."),
-         "worked_example": "Direct: 3/2 = 12/x -> x=8.\nInverse: 4·6 ÷ 3 = 8 hours."},
+         "worked_example": "Direct: 3/2 = 12/x → x=8.\nInverse: 4·6 ÷ 3 = 8 hours."},
     ],
     "data_analysis": [
         {"title": "Read the table first",
@@ -1358,8 +1453,8 @@ TEACHING_SCREENS = {
          "body": ("The word 'given' (or 'of the …') means you only look within that group, "
                   "so divide by that group's total, not the grand total. This is the most "
                   "common place to slip."),
-         "key_points": ["'Given X' -> denominator is X's total.",
-                        "No 'given' -> denominator is the grand total."]},
+         "key_points": ["'Given X' → denominator is X's total.",
+                        "No 'given' → denominator is the grand total."]},
         {"title": "Try the moves",
          "body": ("Suppose 20 of 50 responses are in the Cats row, and within the Weekday "
                   "column (total 30) 12 are Cats. P(Cats) = 20/50 = 2/5. P(Cats given "
@@ -1437,7 +1532,7 @@ TEACHING_SCREENS = {
          "body": ("Legs 3 and 4: hypotenuse √(9+16) = √25 = 5. A 45-45-90 triangle with "
                   "legs 5 has hypotenuse 5√2. A 30-60-90 with short leg 6 has longer leg "
                   "6√3 and hypotenuse 12."),
-         "worked_example": "√(3²+4²)=5\n45-45-90 leg 5 -> 5√2\n30-60-90 short 6 -> 6√3."},
+         "worked_example": "√(3²+4²)=5\n45-45-90 leg 5 → 5√2\n30-60-90 short 6 → 6√3."},
     ],
     "trigonometry": [
         {"title": "SOH-CAH-TOA",

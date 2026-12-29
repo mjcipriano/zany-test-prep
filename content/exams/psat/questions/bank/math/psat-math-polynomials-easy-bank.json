@@ -10,39 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 18x² − 12x?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (8x² + 3x + 5) + (x² + 6x + 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "6x(3x + 2)",
-        "rationale": "Check the sign of the second term."
+        "text": "8x² + 9x + 9",
+        "rationale": "Like terms add; coefficients aren't multiplied."
       },
       {
         "id": "B",
-        "text": "x(18x − 12)",
-        "rationale": "Factor out the common numerical factor 6 as well."
+        "text": "9x² + 9x + 9",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "6(3x − 2)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "7x² − 3x + 1",
+        "rationale": "This subtracts instead of adding."
       },
       {
         "id": "D",
-        "text": "6x(3x − 2)",
-        "rationale": "Correct."
+        "text": "9x² + 9x + 20",
+        "rationale": "Constants add; they aren't multiplied."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Both terms share the factor 6x: 18x² − 12x = 6x(3x − 2).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Add like terms: (8 + 1)x² + (3 + 6)x + (5 + 4) = 9x² + 9x + 9.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor 6x(3x − 2)"
+    "answer_verification": "result [9, 9, 9]"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0002",
@@ -56,37 +56,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "The expression (4x² + 8x + 2) + (8x² + 7x − 3) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b?",
+    "prompt": "In the expansion of (3x + 7)(3x + 2), what is the constant term?",
     "answer": {
       "type": "numeric",
-      "value": 15,
+      "value": 14,
       "accepted": [
-        "15"
+        "14"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 1,
-          "note": "Add the terms, keeping the sign of each."
+          "value": -14,
+          "note": "The product of 7 and 2 is positive."
         },
         {
-          "value": -1,
-          "note": "This is the value of c."
+          "value": 9,
+          "note": "This is the coefficient of x², not the constant."
         },
         {
-          "value": 12,
-          "note": "This is the value of a."
+          "value": 27,
+          "note": "This is the coefficient of x, not the constant."
         }
       ]
     },
-    "explanation": "Add like terms: the x-terms give 8 + 7 = 15.",
-    "estimated_time_seconds": 70,
+    "explanation": "The constant term is 7·2 = 14.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
+      "foil",
       "grid-in",
-      "family:ty_poly_combine"
+      "family:ty_poly_expand"
     ],
-    "answer_verification": "answer=15"
+    "answer_verification": "x2=9,x=27,c=14"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0003",
@@ -100,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "What is the value of 4x² + 9x + 1 when x = 3?",
+    "prompt": "If (2x + 4)(3x + 3) is written in the form px² + qx + r, what is the value of q?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
+        "text": "18",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "x² means square x before multiplying by 4."
+        "text": "12",
+        "rationale": "This is the constant term, not the x coefficient."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "A squared negative is positive."
+        "text": "−6",
+        "rationale": "Add the Outer and Inner products; don't subtract."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Check the sign of the x-term."
+        "text": "6",
+        "rationale": "This is the coefficient of x², not x."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Substitute: 4(3)² + 9(3) + 1 = 36 + 27 + 1 = 64.",
-    "estimated_time_seconds": 75,
+    "explanation": "Two products contain x: 2x·3 = 6x and 4·3x = 12x. The coefficient of x is 6 + 12 = 18.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "val=64"
+    "answer_verification": "x2=6,x=18,c=12"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0004",
@@ -145,38 +146,380 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 12x² + 14x?",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "x(12x + 14)",
-        "rationale": "Factor out the common numerical factor 2 as well."
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3. It does at 3."
       },
       {
         "id": "B",
-        "text": "2x(6x − 7)",
-        "rationale": "Check the sign of the second term."
+        "text": "x − 1",
+        "rationale": "This would make f(1) = 0, but the graph does not meet the x-axis at 1. It does at −1."
       },
       {
         "id": "C",
-        "text": "2x(6x + 7)",
+        "text": "x + 2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2(6x + 7)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "x − 2",
+        "rationale": "This would make f(2) = 0, but the graph does not meet the x-axis at 2. It does at −2."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Both terms share the factor 2x: 12x² + 14x = 2x(6x + 7).",
-    "estimated_time_seconds": 85,
+    "explanation": "The graph meets the x-axis at x = −2, −1, and 3. A zero at −2 belongs to the factor x + 2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "graph",
+      "zeros",
+      "family:sg_curve"
     ],
-    "answer_verification": "factor 2x(6x + 7)"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -20,
+        "y_max": 20,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -20,
+          -16,
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -3.34,
+                20
+              ],
+              [
+                -3.3,
+                18.84
+              ],
+              [
+                -3.2,
+                16.37
+              ],
+              [
+                -3.1,
+                14.09
+              ],
+              [
+                -3,
+                12
+              ],
+              [
+                -2.9,
+                10.09
+              ],
+              [
+                -2.8,
+                8.35
+              ],
+              [
+                -2.7,
+                6.78
+              ],
+              [
+                -2.6,
+                5.38
+              ],
+              [
+                -2.5,
+                4.12
+              ],
+              [
+                -2.4,
+                3.02
+              ],
+              [
+                -2.3,
+                2.07
+              ],
+              [
+                -2.2,
+                1.25
+              ],
+              [
+                -2.1,
+                0.56
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.9,
+                -0.44
+              ],
+              [
+                -1.8,
+                -0.77
+              ],
+              [
+                -1.7,
+                -0.99
+              ],
+              [
+                -1.6,
+                -1.1
+              ],
+              [
+                -1.53,
+                -1.13
+              ],
+              [
+                -1.4,
+                -1.06
+              ],
+              [
+                -1.3,
+                -0.9
+              ],
+              [
+                -1.2,
+                -0.67
+              ],
+              [
+                -1.1,
+                -0.37
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                0.43
+              ],
+              [
+                -0.8,
+                0.91
+              ],
+              [
+                -0.7,
+                1.44
+              ],
+              [
+                -0.6,
+                2.02
+              ],
+              [
+                -0.5,
+                2.62
+              ],
+              [
+                -0.4,
+                3.26
+              ],
+              [
+                -0.3,
+                3.93
+              ],
+              [
+                -0.2,
+                4.61
+              ],
+              [
+                -0.1,
+                5.3
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                0.1,
+                6.7
+              ],
+              [
+                0.2,
+                7.39
+              ],
+              [
+                0.3,
+                8.07
+              ],
+              [
+                0.4,
+                8.74
+              ],
+              [
+                0.5,
+                9.38
+              ],
+              [
+                0.6,
+                9.98
+              ],
+              [
+                0.7,
+                10.56
+              ],
+              [
+                0.8,
+                11.09
+              ],
+              [
+                0.9,
+                11.57
+              ],
+              [
+                1,
+                12
+              ],
+              [
+                1.1,
+                12.37
+              ],
+              [
+                1.2,
+                12.67
+              ],
+              [
+                1.3,
+                12.9
+              ],
+              [
+                1.4,
+                13.06
+              ],
+              [
+                1.53,
+                13.13
+              ],
+              [
+                1.6,
+                13.1
+              ],
+              [
+                1.7,
+                12.99
+              ],
+              [
+                1.8,
+                12.77
+              ],
+              [
+                1.9,
+                12.44
+              ],
+              [
+                2,
+                12
+              ],
+              [
+                2.1,
+                11.44
+              ],
+              [
+                2.2,
+                10.75
+              ],
+              [
+                2.3,
+                9.93
+              ],
+              [
+                2.4,
+                8.98
+              ],
+              [
+                2.5,
+                7.88
+              ],
+              [
+                2.6,
+                6.62
+              ],
+              [
+                2.7,
+                5.22
+              ],
+              [
+                2.8,
+                3.65
+              ],
+              [
+                2.9,
+                1.91
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3.1,
+                -2.09
+              ],
+              [
+                3.2,
+                -4.37
+              ],
+              [
+                3.3,
+                -6.84
+              ],
+              [
+                3.4,
+                -9.5
+              ],
+              [
+                3.5,
+                -12.38
+              ],
+              [
+                3.6,
+                -15.46
+              ],
+              [
+                3.7,
+                -18.75
+              ],
+              [
+                3.74,
+                -20
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−3.34, 20), down to a low point at (−1.53, −1.13), up to a high point at (1.53, 13.13), then down to (3.74, −20). Horizontal axis: x, −6 to 6. Vertical axis: y, −20 to 20."
+      }
+    },
+    "answer_verification": "x + 2"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0005",
@@ -189,39 +532,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If (3x + 5)(2x + 7) is written in the form px² + qx + r, what is the value of q?",
+    "subskill": "factoring",
+    "prompt": "What are the zeros of the function f(x) = (x + 9)(x − 8)?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "x = −9 only",
+        "rationale": "Both factors give a zero."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "x = −1",
+        "rationale": "That is the sum of the zeros, not a zero."
       },
       {
         "id": "C",
-        "text": "21",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "x = −9 and x = 8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "x = −8 and x = 9",
+        "rationale": "x + 9 is 0 at x = −9, not at x = 9."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Using FOIL, the x-terms are 3x·(7) and (5)·2x, giving (21) + (10) = 31.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Set each factor to 0: x = −9 or x = 8.",
+    "estimated_time_seconds": 70,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "x2=6,x=31,c=35"
+    "answer_verification": "x = −9 and x = 8"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0006",
@@ -235,38 +578,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (x + 2)(2x + 2), what is the coefficient of x?",
+    "prompt": "If (5x + 8)(5x + 7) is written in the form px² + qx + r, what is the value of q?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
+        "text": "56",
         "rationale": "This is the constant term, not the x coefficient."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "Add the Outer and Inner products; don't subtract."
+        "text": "75",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
+        "text": "25",
         "rationale": "This is the coefficient of x², not x."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "35",
+        "rationale": "This includes only one of the two x-terms."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Using FOIL, the x-terms are x·(2) and (2)·2x, giving (2) + (4) = 6.",
+    "correct_choice": "B",
+    "explanation": "Two products contain x: 5x·7 = 35x and 8·5x = 40x. The coefficient of x is 35 + 40 = 75.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "foil",
       "family:poly_expand"
     ],
-    "answer_verification": "x2=2,x=6,c=4"
+    "answer_verification": "x2=25,x=75,c=56"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0007",
@@ -280,24 +623,38 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "What is the value of 2x² + 6x − 1 when x = 0?",
+    "prompt": "If (2x + 7)(x + 1) is written in the form px² + qx + r, what is the value of q?",
     "answer": {
       "type": "numeric",
-      "value": -1,
+      "value": 9,
       "accepted": [
-        "-1"
+        "9"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "This is the coefficient of x², not x."
+        },
+        {
+          "value": 7,
+          "note": "This is the constant term, not the x coefficient."
+        },
+        {
+          "value": -5,
+          "note": "Add the Outer and Inner products; don't subtract."
+        }
+      ]
     },
-    "explanation": "Substitute: 2(0)² + 6(0) − 1 = 0 + 0 − 1 = −1.",
-    "estimated_time_seconds": 75,
+    "explanation": "Two products contain x: 2x·1 = 2x and 7·x = 7x. The coefficient of x is 2 + 7 = 9.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "evaluate",
+      "foil",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_expand"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "x2=2,x=9,c=7"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0008",
@@ -310,39 +667,401 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + 6x + 3) + (6x² + 9x + 5)?",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "7x² + 15x + 8",
-        "rationale": "Correct."
+        "text": "x − 5",
+        "rationale": "This would make f(5) = 0, but the graph does not meet the x-axis at 5."
       },
       {
         "id": "B",
-        "text": "7x² + 15x + 15",
-        "rationale": "Constants add; they aren't multiplied."
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3."
       },
       {
         "id": "C",
-        "text": "6x² + 15x + 8",
-        "rationale": "Like terms add; coefficients aren't multiplied."
+        "text": "x + 2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−5x² − 3x − 2",
-        "rationale": "This subtracts instead of adding."
+        "text": "x + 4",
+        "rationale": "This would make f(−4) = 0, but the graph does not meet the x-axis at −4. It does at 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Add like terms: (1 + 6)x² + (6 + 9)x + (3 + 5) = 7x² + 15x + 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The graph meets the x-axis at x = −2, 2, and 4. A zero at −2 belongs to the factor x + 2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "graph",
+      "zeros",
+      "family:sg_curve"
     ],
-    "answer_verification": "result [7, 15, 8]"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -20,
+        "y_max": 20,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -20,
+          -16,
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -2.65,
+                20
+              ],
+              [
+                -2.6,
+                18.22
+              ],
+              [
+                -2.5,
+                14.62
+              ],
+              [
+                -2.4,
+                11.26
+              ],
+              [
+                -2.3,
+                8.13
+              ],
+              [
+                -2.2,
+                5.21
+              ],
+              [
+                -2.1,
+                2.5
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.9,
+                -2.3
+              ],
+              [
+                -1.8,
+                -4.41
+              ],
+              [
+                -1.7,
+                -6.33
+              ],
+              [
+                -1.6,
+                -8.06
+              ],
+              [
+                -1.5,
+                -9.62
+              ],
+              [
+                -1.4,
+                -11.02
+              ],
+              [
+                -1.3,
+                -12.24
+              ],
+              [
+                -1.2,
+                -13.31
+              ],
+              [
+                -1.1,
+                -14.23
+              ],
+              [
+                -1,
+                -15
+              ],
+              [
+                -0.9,
+                -15.63
+              ],
+              [
+                -0.8,
+                -16.13
+              ],
+              [
+                -0.7,
+                -16.5
+              ],
+              [
+                -0.6,
+                -16.74
+              ],
+              [
+                -0.5,
+                -16.88
+              ],
+              [
+                -0.43,
+                -16.9
+              ],
+              [
+                -0.3,
+                -16.81
+              ],
+              [
+                -0.2,
+                -16.63
+              ],
+              [
+                -0.1,
+                -16.36
+              ],
+              [
+                0,
+                -16
+              ],
+              [
+                0.1,
+                -15.56
+              ],
+              [
+                0.2,
+                -15.05
+              ],
+              [
+                0.3,
+                -14.47
+              ],
+              [
+                0.4,
+                -13.82
+              ],
+              [
+                0.5,
+                -13.12
+              ],
+              [
+                0.6,
+                -12.38
+              ],
+              [
+                0.7,
+                -11.58
+              ],
+              [
+                0.8,
+                -10.75
+              ],
+              [
+                0.9,
+                -9.89
+              ],
+              [
+                1,
+                -9
+              ],
+              [
+                1.1,
+                -8.09
+              ],
+              [
+                1.2,
+                -7.17
+              ],
+              [
+                1.3,
+                -6.24
+              ],
+              [
+                1.4,
+                -5.3
+              ],
+              [
+                1.5,
+                -4.38
+              ],
+              [
+                1.6,
+                -3.46
+              ],
+              [
+                1.7,
+                -2.55
+              ],
+              [
+                1.8,
+                -1.67
+              ],
+              [
+                1.9,
+                -0.82
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.1,
+                0.78
+              ],
+              [
+                2.2,
+                1.51
+              ],
+              [
+                2.3,
+                2.19
+              ],
+              [
+                2.4,
+                2.82
+              ],
+              [
+                2.5,
+                3.38
+              ],
+              [
+                2.6,
+                3.86
+              ],
+              [
+                2.7,
+                4.28
+              ],
+              [
+                2.8,
+                4.61
+              ],
+              [
+                2.9,
+                4.85
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3.1,
+                5.05
+              ],
+              [
+                3.2,
+                4.99
+              ],
+              [
+                3.3,
+                4.82
+              ],
+              [
+                3.4,
+                4.54
+              ],
+              [
+                3.5,
+                4.12
+              ],
+              [
+                3.6,
+                3.58
+              ],
+              [
+                3.7,
+                2.91
+              ],
+              [
+                3.8,
+                2.09
+              ],
+              [
+                3.9,
+                1.12
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.1,
+                -1.28
+              ],
+              [
+                4.2,
+                -2.73
+              ],
+              [
+                4.3,
+                -4.35
+              ],
+              [
+                4.4,
+                -6.14
+              ],
+              [
+                4.5,
+                -8.12
+              ],
+              [
+                4.6,
+                -10.3
+              ],
+              [
+                4.7,
+                -12.66
+              ],
+              [
+                4.8,
+                -15.23
+              ],
+              [
+                4.9,
+                -18.01
+              ],
+              [
+                4.97,
+                -20
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−2.65, 20), down to a low point at (−0.43, −16.9), up to a high point at (3.1, 5.05), then down to (4.97, −20). Horizontal axis: x, −6 to 6. Vertical axis: y, −20 to 20."
+      }
+    },
+    "answer_verification": "x + 2"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0009",
@@ -356,38 +1075,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "What is the value of 2x² + 3x + 6 when x = −1?",
+    "prompt": "What is the value of x² + 8x + 5 when x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Arithmetic slip; recompute carefully."
+        "text": "70",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "x² means square x before multiplying by 2."
+        "text": "65",
+        "rationale": "This leaves out the constant, 5."
       },
       {
         "id": "C",
-        "text": "11",
-        "rationale": "Check the sign of the x-term."
+        "text": "50",
+        "rationale": "This uses 5 where the first term needs 5² = 25."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "−10",
+        "rationale": "The x-term is 8(5) = 40, not −40."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute: 2(−1)² + 3(−1) + 6 = 2 − 3 + 6 = 5.",
+    "correct_choice": "A",
+    "explanation": "Substitute: (5)² + 8(5) + 5 = 25 + 40 + 5 = 70.",
     "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
       "evaluate",
       "family:poly_evaluate"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "val=70"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0010",
@@ -401,38 +1120,37 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "What is the value of 5x² − 8x + 3 when x = 4?",
+    "prompt": "The expression (2x² + 4x + 3) − (8x² + 8x + 1) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of c?",
     "answer": {
       "type": "numeric",
-      "value": 51,
+      "value": 2,
       "accepted": [
-        "51"
+        "2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 115,
-          "note": "Check the sign of the x-term."
+          "value": 4,
+          "note": "The minus sign applies to every term in the second parentheses."
         },
         {
-          "value": -109,
-          "note": "A squared negative is positive."
+          "value": -4,
+          "note": "This is the value of b."
         },
         {
-          "value": -9,
-          "note": "x² means square x before multiplying by 5."
+          "value": -6,
+          "note": "This is the value of a."
         }
       ]
     },
-    "explanation": "Substitute: 5(4)² − 8(4) + 3 = 80 − 32 + 3 = 51.",
-    "estimated_time_seconds": 75,
+    "explanation": "Subtract like terms: the constants give 3 − 1 = 2.",
+    "estimated_time_seconds": 70,
     "tags": [
       "polynomials",
-      "evaluate",
       "grid-in",
-      "family:ty_poly_evaluate"
+      "family:ty_poly_combine"
     ],
-    "answer_verification": "val=51"
+    "answer_verification": "answer=2"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0011",
@@ -446,38 +1164,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (5x² + 6x + 2) + (4x² + 7x + 5)?",
+    "prompt": "If (4x + 5)(x + 7) is written in the form px² + qx + r, what is the value of q?",
     "choices": [
       {
         "id": "A",
-        "text": "x² − x − 3",
-        "rationale": "This subtracts instead of adding."
+        "text": "23",
+        "rationale": "Add the Outer and Inner products; don't subtract."
       },
       {
         "id": "B",
-        "text": "20x² + 13x + 7",
-        "rationale": "Like terms add; coefficients aren't multiplied."
+        "text": "28",
+        "rationale": "This includes only one of the two x-terms."
       },
       {
         "id": "C",
-        "text": "9x² + 13x + 10",
-        "rationale": "Constants add; they aren't multiplied."
+        "text": "4",
+        "rationale": "This is the coefficient of x², not x."
       },
       {
         "id": "D",
-        "text": "9x² + 13x + 7",
+        "text": "33",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Add like terms: (5 + 4)x² + (6 + 7)x + (2 + 5) = 9x² + 13x + 7.",
+    "explanation": "Two products contain x: 4x·7 = 28x and 5·x = 5x. The coefficient of x is 28 + 5 = 33.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "result [9, 13, 7]"
+    "answer_verification": "x2=4,x=33,c=35"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0012",
@@ -491,217 +1209,383 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 10x² − 35x?",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "x(10x − 35)",
-        "rationale": "Factor out the common numerical factor 5 as well."
+        "text": "x − 1",
+        "rationale": "This would make f(1) = 0, but the graph does not meet the x-axis at 1. It does at −1."
       },
       {
         "id": "B",
-        "text": "5x(2x − 7)",
-        "rationale": "Correct."
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3. It does at 3."
       },
       {
         "id": "C",
-        "text": "5(2x − 7)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "D",
-        "text": "5x(2x + 7)",
-        "rationale": "Check the sign of the second term."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Both terms share the factor 5x: 10x² − 35x = 5x(2x − 7).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor 5x(2x − 7)"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 25x² − 30x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5(5x − 6)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "B",
-        "text": "x(25x − 30)",
-        "rationale": "Factor out the common numerical factor 5 as well."
-      },
-      {
-        "id": "C",
-        "text": "5x(5x − 6)",
+        "text": "x − 3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5x(5x + 6)",
-        "rationale": "Check the sign of the second term."
+        "text": "x + 4",
+        "rationale": "This would make f(−4) = 0, but the graph does not meet the x-axis at −4. It does at 4."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Both terms share the factor 5x: 25x² − 30x = 5x(5x − 6).",
-    "estimated_time_seconds": 85,
+    "explanation": "The graph meets the x-axis at x = −1, 3, and 4. A zero at 3 belongs to the factor x − 3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor 5x(5x − 6)"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 1)(x − 6)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = 1 and x = 6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "x = −1 and x = −6",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
-      },
-      {
-        "id": "C",
-        "text": "x = 7",
-        "rationale": "That is the sum of the zeros, not a zero."
-      },
-      {
-        "id": "D",
-        "text": "x = 1 only",
-        "rationale": "Both factors give a zero."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Set each factor to 0: x = 1 or x = 6.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
+      "graph",
       "zeros",
-      "family:poly_zeros"
+      "family:sg_curve"
     ],
-    "answer_verification": "x = 1 and x = 6"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of 5x² + 9x − 9 when x = −1?",
-    "answer": {
-      "type": "numeric",
-      "value": -13,
-      "accepted": [
-        "-13"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 5,
-          "note": "Check the sign of the x-term."
-        },
-        {
-          "value": -23,
-          "note": "x² means square x before multiplying by 5."
-        }
-      ]
-    },
-    "explanation": "Substitute: 5(−1)² + 9(−1) − 9 = 5 − 9 − 9 = −13.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=-13"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0016",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 3x² + 9x + 6 when x = −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "90",
-        "rationale": "Check the sign of the x-term."
-      },
-      {
-        "id": "B",
-        "text": "18",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−42",
-        "rationale": "x² means square x before multiplying by 3."
-      },
-      {
-        "id": "D",
-        "text": "−78",
-        "rationale": "A squared negative is positive."
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -20,
+        "y_max": 20,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -20,
+          -16,
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1.74,
+                20
+              ],
+              [
+                -1.7,
+                18.75
+              ],
+              [
+                -1.6,
+                15.46
+              ],
+              [
+                -1.5,
+                12.38
+              ],
+              [
+                -1.4,
+                9.5
+              ],
+              [
+                -1.3,
+                6.84
+              ],
+              [
+                -1.2,
+                4.37
+              ],
+              [
+                -1.1,
+                2.09
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                -1.91
+              ],
+              [
+                -0.8,
+                -3.65
+              ],
+              [
+                -0.7,
+                -5.22
+              ],
+              [
+                -0.6,
+                -6.62
+              ],
+              [
+                -0.5,
+                -7.88
+              ],
+              [
+                -0.4,
+                -8.98
+              ],
+              [
+                -0.3,
+                -9.93
+              ],
+              [
+                -0.2,
+                -10.75
+              ],
+              [
+                -0.1,
+                -11.44
+              ],
+              [
+                0,
+                -12
+              ],
+              [
+                0.1,
+                -12.44
+              ],
+              [
+                0.2,
+                -12.77
+              ],
+              [
+                0.3,
+                -12.99
+              ],
+              [
+                0.4,
+                -13.1
+              ],
+              [
+                0.47,
+                -13.13
+              ],
+              [
+                0.6,
+                -13.06
+              ],
+              [
+                0.7,
+                -12.9
+              ],
+              [
+                0.8,
+                -12.67
+              ],
+              [
+                0.9,
+                -12.37
+              ],
+              [
+                1,
+                -12
+              ],
+              [
+                1.1,
+                -11.57
+              ],
+              [
+                1.2,
+                -11.09
+              ],
+              [
+                1.3,
+                -10.56
+              ],
+              [
+                1.4,
+                -9.98
+              ],
+              [
+                1.5,
+                -9.38
+              ],
+              [
+                1.6,
+                -8.74
+              ],
+              [
+                1.7,
+                -8.07
+              ],
+              [
+                1.8,
+                -7.39
+              ],
+              [
+                1.9,
+                -6.7
+              ],
+              [
+                2,
+                -6
+              ],
+              [
+                2.1,
+                -5.3
+              ],
+              [
+                2.2,
+                -4.61
+              ],
+              [
+                2.3,
+                -3.93
+              ],
+              [
+                2.4,
+                -3.26
+              ],
+              [
+                2.5,
+                -2.62
+              ],
+              [
+                2.6,
+                -2.02
+              ],
+              [
+                2.7,
+                -1.44
+              ],
+              [
+                2.8,
+                -0.91
+              ],
+              [
+                2.9,
+                -0.43
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3.1,
+                0.37
+              ],
+              [
+                3.2,
+                0.67
+              ],
+              [
+                3.3,
+                0.9
+              ],
+              [
+                3.4,
+                1.06
+              ],
+              [
+                3.53,
+                1.13
+              ],
+              [
+                3.6,
+                1.1
+              ],
+              [
+                3.7,
+                0.99
+              ],
+              [
+                3.8,
+                0.77
+              ],
+              [
+                3.9,
+                0.44
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.1,
+                -0.56
+              ],
+              [
+                4.2,
+                -1.25
+              ],
+              [
+                4.3,
+                -2.07
+              ],
+              [
+                4.4,
+                -3.02
+              ],
+              [
+                4.5,
+                -4.12
+              ],
+              [
+                4.6,
+                -5.38
+              ],
+              [
+                4.7,
+                -6.78
+              ],
+              [
+                4.8,
+                -8.35
+              ],
+              [
+                4.9,
+                -10.09
+              ],
+              [
+                5,
+                -12
+              ],
+              [
+                5.1,
+                -14.09
+              ],
+              [
+                5.2,
+                -16.37
+              ],
+              [
+                5.3,
+                -18.84
+              ],
+              [
+                5.34,
+                -20
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1.74, 20), down to a low point at (0.47, −13.13), up to a high point at (3.53, 1.13), then down to (5.34, −20). Horizontal axis: x, −6 to 6. Vertical axis: y, −20 to 20."
       }
-    ],
-    "correct_choice": "B",
-    "explanation": "Substitute: 3(−4)² + 9(−4) + 6 = 48 − 36 + 6 = 18.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=18"
+    },
+    "answer_verification": "x − 3"
   },
   {
-    "question_id": "psat-math-polynomials-easy-b0017",
+    "question_id": "psat-math-polynomials-easy-b0013",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -716,18 +1600,18 @@
     "choices": [
       {
         "id": "A",
-        "text": "x = 2 only",
-        "rationale": "Both factors give a zero."
-      },
-      {
-        "id": "B",
         "text": "x = 7",
         "rationale": "That is the sum of the zeros, not a zero."
       },
       {
+        "id": "B",
+        "text": "x = −5 and x = −2",
+        "rationale": "x − 2 is 0 at x = 2, not at x = −2."
+      },
+      {
         "id": "C",
-        "text": "x = −2 and x = −5",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "x = 2 only",
+        "rationale": "Both factors give a zero."
       },
       {
         "id": "D",
@@ -746,1494 +1630,7 @@
     "answer_verification": "x = 2 and x = 5"
   },
   {
-    "question_id": "psat-math-polynomials-easy-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of x² + x − 4 when x = −2?",
-    "answer": {
-      "type": "numeric",
-      "value": -2,
-      "accepted": [
-        "-2"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -10,
-          "note": "A squared negative is positive."
-        },
-        {
-          "value": 2,
-          "note": "Check the sign of the x-term."
-        },
-        {
-          "value": -8,
-          "note": "x² means square x before multiplying by 1."
-        }
-      ]
-    },
-    "explanation": "Substitute: (−2)² + (−2) − 4 = 4 − 2 − 4 = −2.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 4x² + 2x + 8 when x = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "Check the sign of the x-term."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "A squared negative is positive."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute: 4(1)² + 2(1) + 8 = 4 + 2 + 8 = 14.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=14"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (9x² + 2x + 7) + (2x² + x + 8)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7x² + x − 1",
-        "rationale": "This subtracts instead of adding."
-      },
-      {
-        "id": "B",
-        "text": "11x² + 3x + 15",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "18x² + 3x + 15",
-        "rationale": "Like terms add; coefficients aren't multiplied."
-      },
-      {
-        "id": "D",
-        "text": "11x² + 3x + 56",
-        "rationale": "Constants add; they aren't multiplied."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Add like terms: (9 + 2)x² + (2 + 1)x + (7 + 8) = 11x² + 3x + 15.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [11, 3, 15]"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 7)(x − 3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = 7 only",
-        "rationale": "Both factors give a zero."
-      },
-      {
-        "id": "B",
-        "text": "x = −3 and x = −7",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
-      },
-      {
-        "id": "C",
-        "text": "x = 3 and x = 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "x = 10",
-        "rationale": "That is the sum of the zeros, not a zero."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Set each factor to 0: x = 7 or x = 3.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "x = 3 and x = 7"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 10x² + 8x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2x(5x + 4)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2(5x + 4)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "C",
-        "text": "x(10x + 8)",
-        "rationale": "Factor out the common numerical factor 2 as well."
-      },
-      {
-        "id": "D",
-        "text": "2x(5x − 4)",
-        "rationale": "Check the sign of the second term."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Both terms share the factor 2x: 10x² + 8x = 2x(5x + 4).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor 2x(5x + 4)"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0023",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "The expression (7x² − 3x + 3) − (2x² + 5x + 10) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of c?",
-    "answer": {
-      "type": "numeric",
-      "value": -7,
-      "accepted": [
-        "-7"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 13,
-          "note": "The minus sign applies to every term in the second parentheses."
-        },
-        {
-          "value": -8,
-          "note": "This is the value of b."
-        },
-        {
-          "value": 5,
-          "note": "This is the value of a."
-        }
-      ]
-    },
-    "explanation": "Subtract like terms: the constants give 3 − 10 = −7.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "grid-in",
-      "family:ty_poly_combine"
-    ],
-    "answer_verification": "answer=-7"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 3x² − x − 6 when x = −1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−8",
-        "rationale": "x² means square x before multiplying by 3."
-      },
-      {
-        "id": "B",
-        "text": "−2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Check the sign of the x-term."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Substitute: 3(−1)² − (−1) − 6 = 3 + 1 − 6 = −2.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 7)(x + 9)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = 7 only",
-        "rationale": "Both factors give a zero."
-      },
-      {
-        "id": "B",
-        "text": "x = −9 and x = 7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x = −2",
-        "rationale": "That is the sum of the zeros, not a zero."
-      },
-      {
-        "id": "D",
-        "text": "x = 9 and x = −7",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set each factor to 0: x = 7 or x = −9.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "x = −9 and x = 7"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "In the expansion of (5x + 1)(x + 9), what is the constant term?",
-    "answer": {
-      "type": "numeric",
-      "value": 9,
-      "accepted": [
-        "9"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 10,
-          "note": "Multiply the constants; don't add them."
-        },
-        {
-          "value": -9,
-          "note": "Check the signs of the two constants."
-        },
-        {
-          "value": 5,
-          "note": "This is the coefficient of x², not the constant."
-        },
-        {
-          "value": 46,
-          "note": "This is the coefficient of x, not the constant."
-        }
-      ]
-    },
-    "explanation": "The constant term is (1)·(9) = 9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "grid-in",
-      "family:ty_poly_expand"
-    ],
-    "answer_verification": "x2=5,x=46,c=9"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0027",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If (6x + 2)(3x + 2) is written in the form px² + qx + r, what is the value of q?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "This is the constant term, not the x coefficient."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "This includes only one of the two x-terms."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Add the Outer and Inner products; don't subtract."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Using FOIL, the x-terms are 6x·(2) and (2)·3x, giving (12) + (6) = 18.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=18,x=18,c=4"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0028",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 5x² + 2x + 3 when x = −4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "73",
-        "rationale": "Arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "−25",
-        "rationale": "x² means square x before multiplying by 5."
-      },
-      {
-        "id": "D",
-        "text": "−85",
-        "rationale": "A squared negative is positive."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute: 5(−4)² + 2(−4) + 3 = 80 − 8 + 3 = 75.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=75"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0029",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 8)(x − 9)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = −8 and x = −9",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
-      },
-      {
-        "id": "B",
-        "text": "x = 8 and x = 9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x = 17",
-        "rationale": "That is the sum of the zeros, not a zero."
-      },
-      {
-        "id": "D",
-        "text": "x = 8 only",
-        "rationale": "Both factors give a zero."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set each factor to 0: x = 8 or x = 9.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "x = 8 and x = 9"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0030",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x + 8)(x − 8)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x = −8 only",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
-      },
-      {
-        "id": "B",
-        "text": "x = −8 and x = 8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "x = −64",
-        "rationale": "That is the product of the zeros."
-      },
-      {
-        "id": "D",
-        "text": "x = 0",
-        "rationale": "That is the sum of the zeros, not a zero."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Set each factor to 0: x = −8 or x = 8.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "zeros",
-      "family:poly_zeros"
-    ],
-    "answer_verification": "x = −8 and x = 8"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0031",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of 4x² − 7x when x = 4?",
-    "answer": {
-      "type": "numeric",
-      "value": 36,
-      "accepted": [
-        "36"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -12,
-          "note": "x² means square x before multiplying by 4."
-        },
-        {
-          "value": 92,
-          "note": "Check the sign of the x-term."
-        },
-        {
-          "value": -92,
-          "note": "A squared negative is positive."
-        }
-      ]
-    },
-    "explanation": "Substitute: 4(4)² − 7(4) = 64 − 28 + 0 = 36.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=36"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0032",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x + 8)(2x + 8), what is the constant term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "This is the coefficient of x², not the constant."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The constant term is (8)·(8) = 64.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=8,x=48,c=64"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0033",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (6x + 4)(6x + 4), what is the constant term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "This is the coefficient of x², not the constant."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The constant term is (4)·(4) = 16.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=36,x=48,c=16"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0034",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "The expression (7x² + 3x − 1) + (x² + x + 12) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 2,
-          "note": "Add the terms, keeping the sign of each."
-        },
-        {
-          "value": 11,
-          "note": "This is the value of c."
-        },
-        {
-          "value": 8,
-          "note": "This is the value of a."
-        }
-      ]
-    },
-    "explanation": "Add like terms: the x-terms give 3 + 1 = 4.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "polynomials",
-      "grid-in",
-      "family:ty_poly_combine"
-    ],
-    "answer_verification": "answer=4"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0035",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (5x² + 9x + 8) + (3x² + 6x + 2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8x² + 15x + 10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "15x² + 15x + 10",
-        "rationale": "Like terms add; coefficients aren't multiplied."
-      },
-      {
-        "id": "C",
-        "text": "8x² + 15x + 16",
-        "rationale": "Constants add; they aren't multiplied."
-      },
-      {
-        "id": "D",
-        "text": "2x² + 3x + 6",
-        "rationale": "This subtracts instead of adding."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Add like terms: (5 + 3)x² + (9 + 6)x + (8 + 2) = 8x² + 15x + 10.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [8, 15, 10]"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0036",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + 6x + 9) + (x² + 3x + 8)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8x² + 9x + 17",
-        "rationale": "Like terms add; coefficients aren't multiplied."
-      },
-      {
-        "id": "B",
-        "text": "7x² + 3x + 1",
-        "rationale": "This subtracts instead of adding."
-      },
-      {
-        "id": "C",
-        "text": "9x² + 9x + 72",
-        "rationale": "Constants add; they aren't multiplied."
-      },
-      {
-        "id": "D",
-        "text": "9x² + 9x + 17",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Add like terms: (8 + 1)x² + (6 + 3)x + (9 + 8) = 9x² + 9x + 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [9, 9, 17]"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0037",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (7x² + x + 8) + (x² + 3x + 9)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7x² + 4x + 17",
-        "rationale": "Like terms add; coefficients aren't multiplied."
-      },
-      {
-        "id": "B",
-        "text": "6x² − 2x − 1",
-        "rationale": "This subtracts instead of adding."
-      },
-      {
-        "id": "C",
-        "text": "8x² + 4x + 17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "8x² + 4x + 72",
-        "rationale": "Constants add; they aren't multiplied."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Add like terms: (7 + 1)x² + (1 + 3)x + (8 + 9) = 8x² + 4x + 17.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
-    ],
-    "answer_verification": "result [8, 4, 17]"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0038",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 2x² − x − 3 when x = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Check the sign of the x-term."
-      },
-      {
-        "id": "B",
-        "text": "−2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "A squared negative is positive."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "Arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Substitute: 2(1)² − (1) − 3 = 2 − 1 − 3 = −2.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0039",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of x² + 2x + 1 when x = 1?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0,
-          "note": "Check the sign of the x-term."
-        },
-        {
-          "value": 2,
-          "note": "A squared negative is positive."
-        }
-      ]
-    },
-    "explanation": "Substitute: (1)² + 2(1) + 1 = 1 + 2 + 1 = 4.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0040",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 25x² − 15x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "x(25x − 15)",
-        "rationale": "Factor out the common numerical factor 5 as well."
-      },
-      {
-        "id": "B",
-        "text": "5(5x − 3)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "C",
-        "text": "5x(5x + 3)",
-        "rationale": "Check the sign of the second term."
-      },
-      {
-        "id": "D",
-        "text": "5x(5x − 3)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Both terms share the factor 5x: 25x² − 15x = 5x(5x − 3).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor 5x(5x − 3)"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0041",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 12x² − 54x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6(2x − 9)",
-        "rationale": "x is also a common factor of both terms."
-      },
-      {
-        "id": "B",
-        "text": "x(12x − 54)",
-        "rationale": "Factor out the common numerical factor 6 as well."
-      },
-      {
-        "id": "C",
-        "text": "6x(2x + 9)",
-        "rationale": "Check the sign of the second term."
-      },
-      {
-        "id": "D",
-        "text": "6x(2x − 9)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Both terms share the factor 6x: 12x² − 54x = 6x(2x − 9).",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "polynomials",
-      "factoring",
-      "family:poly_factor"
-    ],
-    "answer_verification": "factor 6x(2x − 9)"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0042",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "In the expansion of (3x + 6)(5x + 6), what is the constant term?",
-    "answer": {
-      "type": "numeric",
-      "value": 36,
-      "accepted": [
-        "36"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 48,
-          "note": "This is the coefficient of x, not the constant."
-        },
-        {
-          "value": 12,
-          "note": "Multiply the constants; don't add them."
-        },
-        {
-          "value": 15,
-          "note": "This is the coefficient of x², not the constant."
-        },
-        {
-          "value": -36,
-          "note": "Check the signs of the two constants."
-        }
-      ]
-    },
-    "explanation": "The constant term is (6)·(6) = 36.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "grid-in",
-      "family:ty_poly_expand"
-    ],
-    "answer_verification": "x2=15,x=48,c=36"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0043",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of x² + 6x + 5 when x = 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−3",
-        "rationale": "Check the sign of the x-term."
-      },
-      {
-        "id": "C",
-        "text": "19",
-        "rationale": "x² means square x before multiplying by 1."
-      },
-      {
-        "id": "D",
-        "text": "13",
-        "rationale": "A squared negative is positive."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Substitute: (2)² + 6(2) + 5 = 4 + 12 + 5 = 21.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
-    ],
-    "answer_verification": "val=21"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0044",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x + 7)(6x + 6), what is the constant term?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "This is the coefficient of x², not the constant."
-      },
-      {
-        "id": "B",
-        "text": "66",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The constant term is (7)·(6) = 42.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=24,x=66,c=42"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0045",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (6x + 5)(6x + 3), what is the coefficient of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "This is the constant term, not the x coefficient."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "This is the coefficient of x², not x."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "This includes only one of the two x-terms."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Using FOIL, the x-terms are 6x·(3) and (5)·6x, giving (18) + (30) = 48.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=36,x=48,c=15"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0046",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (3x + 9)(x + 7), what is the coefficient of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "This is the coefficient of x², not x."
-      },
-      {
-        "id": "B",
-        "text": "63",
-        "rationale": "This is the constant term, not the x coefficient."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "21",
-        "rationale": "This includes only one of the two x-terms."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Using FOIL, the x-terms are 3x·(7) and (9)·x, giving (21) + (9) = 30.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=3,x=30,c=63"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0047",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of 2x² − 2x + 8 when x = −3?",
-    "answer": {
-      "type": "numeric",
-      "value": 32,
-      "accepted": [
-        "32"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 8,
-          "note": "x² means square x before multiplying by 2."
-        },
-        {
-          "value": -4,
-          "note": "A squared negative is positive."
-        },
-        {
-          "value": 20,
-          "note": "Check the sign of the x-term."
-        }
-      ]
-    },
-    "explanation": "Substitute: 2(−3)² − 2(−3) + 8 = 18 + 6 + 8 = 32.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=32"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0048",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If (5x + 8)(4x + 4) is written in the form px² + qx + r, what is the value of q?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−12",
-        "rationale": "Add the Outer and Inner products; don't subtract."
-      },
-      {
-        "id": "B",
-        "text": "20",
-        "rationale": "This is the coefficient of x², not x."
-      },
-      {
-        "id": "C",
-        "text": "32",
-        "rationale": "This is the constant term, not the x coefficient."
-      },
-      {
-        "id": "D",
-        "text": "52",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Using FOIL, the x-terms are 5x·(4) and (8)·4x, giving (20) + (32) = 52.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=20,x=52,c=32"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0049",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (x + 8)(5x + 4), what is the coefficient of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "44",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "This includes only one of the two x-terms."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "This is the coefficient of x², not x."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "This is the constant term, not the x coefficient."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Using FOIL, the x-terms are x·(4) and (8)·5x, giving (4) + (40) = 44.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polynomials",
-      "foil",
-      "family:poly_expand"
-    ],
-    "answer_verification": "x2=5,x=44,c=32"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0050",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "polynomials",
-    "lesson_id": "psat-math-polynomials-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "operations",
-    "prompt": "What is the value of x² − 2x + 3 when x = 3?",
-    "answer": {
-      "type": "numeric",
-      "value": 6,
-      "accepted": [
-        "6"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 18,
-          "note": "Check the sign of the x-term."
-        },
-        {
-          "value": 0,
-          "note": "x² means square x before multiplying by 1."
-        },
-        {
-          "value": -12,
-          "note": "A squared negative is positive."
-        }
-      ]
-    },
-    "explanation": "Substitute: (3)² − 2(3) + 3 = 9 − 6 + 3 = 6.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "polynomials",
-      "evaluate",
-      "grid-in",
-      "family:ty_poly_evaluate"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "psat-math-polynomials-easy-b0051",
+    "question_id": "psat-math-polynomials-easy-b0014",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -2253,21 +1650,21 @@
       },
       {
         "id": "B",
-        "text": "x = −9 and x = −1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "x = −10",
         "rationale": "That is the sum of the zeros, not a zero."
       },
       {
+        "id": "C",
+        "text": "x = −9 and x = −1",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "x = 9 and x = 1",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "x = 1 and x = 9",
+        "rationale": "x + 1 is 0 at x = −1, not at x = 1."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "Set each factor to 0: x = −1 or x = −9.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -2276,6 +1673,3163 @@
       "family:poly_zeros"
     ],
     "answer_verification": "x = −9 and x = −1"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0015",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "The expression (7x² − 3x + 1) + (8x² + 9x − 6) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 6,
+      "accepted": [
+        "6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -12,
+          "note": "Add the terms, keeping the sign of each."
+        },
+        {
+          "value": -5,
+          "note": "This is the value of c."
+        },
+        {
+          "value": 15,
+          "note": "This is the value of a."
+        }
+      ]
+    },
+    "explanation": "Add like terms: the x-terms give −3 + 9 = 6.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=6"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0016",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "What are the zeros of the function f(x) = (x − 9)(x + 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 2",
+        "rationale": "That is the sum of the zeros, not a zero."
+      },
+      {
+        "id": "B",
+        "text": "x = 9 only",
+        "rationale": "Both factors give a zero."
+      },
+      {
+        "id": "C",
+        "text": "x = −7 and x = 9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "x = −9 and x = 7",
+        "rationale": "x − 9 is 0 at x = 9, not at x = −9."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Set each factor to 0: x = 9 or x = −7.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "family:poly_zeros"
+    ],
+    "answer_verification": "x = −7 and x = 9"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0017",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 14x² − 10x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2x(7x − 5)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2x(7x + 5)",
+        "rationale": "Multiplying this out gives 10x, not −10x."
+      },
+      {
+        "id": "C",
+        "text": "2(7x − 5)",
+        "rationale": "x is also a common factor of both terms."
+      },
+      {
+        "id": "D",
+        "text": "x(14x − 10)",
+        "rationale": "Factor out the common numerical factor 2 as well."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Both terms share the factor 2x: 14x² − 10x = 2x(7x − 5).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 2x(7x − 5)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0018",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "In the expansion of (3x + 1)(6x + 6), what is the coefficient of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 24,
+      "accepted": [
+        "24"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 12,
+          "note": "Add the Outer and Inner products; don't subtract."
+        },
+        {
+          "value": 18,
+          "note": "This is the coefficient of x², not x."
+        },
+        {
+          "value": 6,
+          "note": "This is the constant term, not the x coefficient."
+        }
+      ]
+    },
+    "explanation": "Two products contain x: 3x·6 = 18x and 1·6x = 6x. The coefficient of x is 18 + 6 = 24.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "grid-in",
+      "family:ty_poly_expand"
+    ],
+    "answer_verification": "x2=18,x=24,c=6"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x + 2",
+        "rationale": "This would make f(−2) = 0, but the graph does not meet the x-axis at −2. It does at 2."
+      },
+      {
+        "id": "B",
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3. It does at 3."
+      },
+      {
+        "id": "C",
+        "text": "x − 3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "x − 1",
+        "rationale": "This would make f(1) = 0, but the graph does not meet the x-axis at 1. It does at −1."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The graph meets the x-axis at x = −1, 2, and 3. A zero at 3 belongs to the factor x − 3.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "graph",
+      "zeros",
+      "family:sg_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1.6,
+                10
+              ],
+              [
+                -1.6,
+                9.94
+              ],
+              [
+                -1.5,
+                7.88
+              ],
+              [
+                -1.4,
+                5.98
+              ],
+              [
+                -1.3,
+                4.26
+              ],
+              [
+                -1.2,
+                2.69
+              ],
+              [
+                -1.1,
+                1.27
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                -1.13
+              ],
+              [
+                -0.8,
+                -2.13
+              ],
+              [
+                -0.7,
+                -3
+              ],
+              [
+                -0.6,
+                -3.74
+              ],
+              [
+                -0.5,
+                -4.38
+              ],
+              [
+                -0.4,
+                -4.9
+              ],
+              [
+                -0.3,
+                -5.31
+              ],
+              [
+                -0.2,
+                -5.63
+              ],
+              [
+                -0.1,
+                -5.86
+              ],
+              [
+                0,
+                -6
+              ],
+              [
+                0.13,
+                -6.06
+              ],
+              [
+                0.2,
+                -6.05
+              ],
+              [
+                0.3,
+                -5.97
+              ],
+              [
+                0.4,
+                -5.82
+              ],
+              [
+                0.5,
+                -5.62
+              ],
+              [
+                0.6,
+                -5.38
+              ],
+              [
+                0.7,
+                -5.08
+              ],
+              [
+                0.8,
+                -4.75
+              ],
+              [
+                0.9,
+                -4.39
+              ],
+              [
+                1,
+                -4
+              ],
+              [
+                1.1,
+                -3.59
+              ],
+              [
+                1.2,
+                -3.17
+              ],
+              [
+                1.3,
+                -2.74
+              ],
+              [
+                1.4,
+                -2.3
+              ],
+              [
+                1.5,
+                -1.88
+              ],
+              [
+                1.6,
+                -1.46
+              ],
+              [
+                1.7,
+                -1.05
+              ],
+              [
+                1.8,
+                -0.67
+              ],
+              [
+                1.9,
+                -0.32
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.1,
+                0.28
+              ],
+              [
+                2.2,
+                0.51
+              ],
+              [
+                2.3,
+                0.69
+              ],
+              [
+                2.4,
+                0.82
+              ],
+              [
+                2.54,
+                0.88
+              ],
+              [
+                2.6,
+                0.86
+              ],
+              [
+                2.7,
+                0.78
+              ],
+              [
+                2.8,
+                0.61
+              ],
+              [
+                2.9,
+                0.35
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3.1,
+                -0.45
+              ],
+              [
+                3.2,
+                -1.01
+              ],
+              [
+                3.3,
+                -1.68
+              ],
+              [
+                3.4,
+                -2.46
+              ],
+              [
+                3.5,
+                -3.38
+              ],
+              [
+                3.6,
+                -4.42
+              ],
+              [
+                3.7,
+                -5.59
+              ],
+              [
+                3.8,
+                -6.91
+              ],
+              [
+                3.9,
+                -8.38
+              ],
+              [
+                4,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1.6, 10), down to a low point at (0.13, −6.06), up to a high point at (2.54, 0.88), then down to (4, −10). Horizontal axis: x, −6 to 6. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "x − 3"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (7x² + 5x + 4) + (5x² + 7x + 2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12x² + 12x + 6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "35x² + 12x + 6",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      },
+      {
+        "id": "C",
+        "text": "12x² + 12x + 8",
+        "rationale": "Constants add; they aren't multiplied."
+      },
+      {
+        "id": "D",
+        "text": "2x² − 2x + 2",
+        "rationale": "This subtracts instead of adding."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Add like terms: (7 + 5)x² + (5 + 7)x + (4 + 2) = 12x² + 12x + 6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [12, 12, 6]"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "What is the value of 2x² + 8x − 5 when x = 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "The x-term is 8(5) = 40, not −40."
+      },
+      {
+        "id": "B",
+        "text": "85",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "70",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "D",
+        "text": "45",
+        "rationale": "This uses 5 where the first term needs 5² = 25."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute: 2(5)² + 8(5) − 5 = 50 + 40 − 5 = 85.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=85"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "What is the value of x² + 5x + 3 when x = −3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−15",
+        "rationale": "This uses (−3) where the first term needs (−3)² = 9."
+      },
+      {
+        "id": "B",
+        "text": "−21",
+        "rationale": "(−3)² is positive, 9."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "This leaves out the constant, 3."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Substitute: (−3)² + 5(−3) + 3 = 9 − 15 + 3 = −3.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=-3"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "The expression (3x² + 3x + 3) − (x² − 6x + 1) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "The minus sign applies to every term in the second parentheses."
+        },
+        {
+          "value": 2,
+          "note": "This is the value of c."
+        }
+      ]
+    },
+    "explanation": "Subtract like terms: the x-terms give 3 − (−6) = 9.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=9"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0024",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (4x + 6)(5x + 4), what is the coefficient of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "20",
+        "rationale": "This is the coefficient of x², not x."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "This is the constant term, not the x coefficient."
+      },
+      {
+        "id": "C",
+        "text": "16",
+        "rationale": "This includes only one of the two x-terms."
+      },
+      {
+        "id": "D",
+        "text": "46",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Two products contain x: 4x·4 = 16x and 6·5x = 30x. The coefficient of x is 16 + 30 = 46.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=20,x=46,c=24"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0025",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x − 4",
+        "rationale": "This would make f(4) = 0, but the graph does not meet the x-axis at 4."
+      },
+      {
+        "id": "B",
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3."
+      },
+      {
+        "id": "C",
+        "text": "x − 2",
+        "rationale": "This would make f(2) = 0, but the graph does not meet the x-axis at 2. It does at −2."
+      },
+      {
+        "id": "D",
+        "text": "x − 1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The graph meets the x-axis at x = −2, −1, and 1. A zero at 1 belongs to the factor x − 1.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "graph",
+      "zeros",
+      "family:sg_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -2.66,
+                4
+              ],
+              [
+                -2.6,
+                3.456
+              ],
+              [
+                -2.5,
+                2.625
+              ],
+              [
+                -2.4,
+                1.904
+              ],
+              [
+                -2.3,
+                1.287
+              ],
+              [
+                -2.2,
+                0.768
+              ],
+              [
+                -2.1,
+                0.341
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.9,
+                -0.261
+              ],
+              [
+                -1.8,
+                -0.448
+              ],
+              [
+                -1.7,
+                -0.567
+              ],
+              [
+                -1.6,
+                -0.624
+              ],
+              [
+                -1.55,
+                -0.631
+              ],
+              [
+                -1.4,
+                -0.576
+              ],
+              [
+                -1.3,
+                -0.483
+              ],
+              [
+                -1.2,
+                -0.352
+              ],
+              [
+                -1.1,
+                -0.189
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                0.209
+              ],
+              [
+                -0.8,
+                0.432
+              ],
+              [
+                -0.7,
+                0.663
+              ],
+              [
+                -0.6,
+                0.896
+              ],
+              [
+                -0.5,
+                1.125
+              ],
+              [
+                -0.4,
+                1.344
+              ],
+              [
+                -0.3,
+                1.547
+              ],
+              [
+                -0.2,
+                1.728
+              ],
+              [
+                -0.1,
+                1.881
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0.1,
+                2.079
+              ],
+              [
+                0.22,
+                2.113
+              ],
+              [
+                0.3,
+                2.093
+              ],
+              [
+                0.4,
+                2.016
+              ],
+              [
+                0.5,
+                1.875
+              ],
+              [
+                0.6,
+                1.664
+              ],
+              [
+                0.7,
+                1.377
+              ],
+              [
+                0.8,
+                1.008
+              ],
+              [
+                0.9,
+                0.551
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1.1,
+                -0.651
+              ],
+              [
+                1.2,
+                -1.408
+              ],
+              [
+                1.3,
+                -2.277
+              ],
+              [
+                1.4,
+                -3.264
+              ],
+              [
+                1.47,
+                -4
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−2.66, 4), down to a low point at (−1.55, −0.631), up to a high point at (0.22, 2.113), then down to (1.47, −4). Horizontal axis: x, −6 to 6. Vertical axis: y, −4 to 4."
+      }
+    },
+    "answer_verification": "x − 1"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0026",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "The expression (8x² + 4x − 6) + (6x² + 5x + 4) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of c?",
+    "answer": {
+      "type": "numeric",
+      "value": -2,
+      "accepted": [
+        "-2"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -10,
+          "note": "Add the terms, keeping the sign of each."
+        },
+        {
+          "value": 9,
+          "note": "This is the value of b."
+        },
+        {
+          "value": 14,
+          "note": "This is the value of a."
+        }
+      ]
+    },
+    "explanation": "Add like terms: the constants give −6 + 4 = −2.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=-2"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0027",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x + 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x + 4",
+        "rationale": "This would make f(−4) = 0, but the graph does not meet the x-axis at −4. It does at 4."
+      },
+      {
+        "id": "C",
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3. It does at 3."
+      },
+      {
+        "id": "D",
+        "text": "x − 1",
+        "rationale": "This would make f(1) = 0, but the graph does not meet the x-axis at 1. It does at −1."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The graph meets the x-axis at x = −1, 3, and 4. A zero at −1 belongs to the factor x + 1.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "graph",
+      "zeros",
+      "family:sg_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -20,
+        "y_max": 20,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -20,
+          -16,
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1.74,
+                20
+              ],
+              [
+                -1.7,
+                18.75
+              ],
+              [
+                -1.6,
+                15.46
+              ],
+              [
+                -1.5,
+                12.38
+              ],
+              [
+                -1.4,
+                9.5
+              ],
+              [
+                -1.3,
+                6.84
+              ],
+              [
+                -1.2,
+                4.37
+              ],
+              [
+                -1.1,
+                2.09
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                -1.91
+              ],
+              [
+                -0.8,
+                -3.65
+              ],
+              [
+                -0.7,
+                -5.22
+              ],
+              [
+                -0.6,
+                -6.62
+              ],
+              [
+                -0.5,
+                -7.88
+              ],
+              [
+                -0.4,
+                -8.98
+              ],
+              [
+                -0.3,
+                -9.93
+              ],
+              [
+                -0.2,
+                -10.75
+              ],
+              [
+                -0.1,
+                -11.44
+              ],
+              [
+                0,
+                -12
+              ],
+              [
+                0.1,
+                -12.44
+              ],
+              [
+                0.2,
+                -12.77
+              ],
+              [
+                0.3,
+                -12.99
+              ],
+              [
+                0.4,
+                -13.1
+              ],
+              [
+                0.47,
+                -13.13
+              ],
+              [
+                0.6,
+                -13.06
+              ],
+              [
+                0.7,
+                -12.9
+              ],
+              [
+                0.8,
+                -12.67
+              ],
+              [
+                0.9,
+                -12.37
+              ],
+              [
+                1,
+                -12
+              ],
+              [
+                1.1,
+                -11.57
+              ],
+              [
+                1.2,
+                -11.09
+              ],
+              [
+                1.3,
+                -10.56
+              ],
+              [
+                1.4,
+                -9.98
+              ],
+              [
+                1.5,
+                -9.38
+              ],
+              [
+                1.6,
+                -8.74
+              ],
+              [
+                1.7,
+                -8.07
+              ],
+              [
+                1.8,
+                -7.39
+              ],
+              [
+                1.9,
+                -6.7
+              ],
+              [
+                2,
+                -6
+              ],
+              [
+                2.1,
+                -5.3
+              ],
+              [
+                2.2,
+                -4.61
+              ],
+              [
+                2.3,
+                -3.93
+              ],
+              [
+                2.4,
+                -3.26
+              ],
+              [
+                2.5,
+                -2.62
+              ],
+              [
+                2.6,
+                -2.02
+              ],
+              [
+                2.7,
+                -1.44
+              ],
+              [
+                2.8,
+                -0.91
+              ],
+              [
+                2.9,
+                -0.43
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3.1,
+                0.37
+              ],
+              [
+                3.2,
+                0.67
+              ],
+              [
+                3.3,
+                0.9
+              ],
+              [
+                3.4,
+                1.06
+              ],
+              [
+                3.53,
+                1.13
+              ],
+              [
+                3.6,
+                1.1
+              ],
+              [
+                3.7,
+                0.99
+              ],
+              [
+                3.8,
+                0.77
+              ],
+              [
+                3.9,
+                0.44
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.1,
+                -0.56
+              ],
+              [
+                4.2,
+                -1.25
+              ],
+              [
+                4.3,
+                -2.07
+              ],
+              [
+                4.4,
+                -3.02
+              ],
+              [
+                4.5,
+                -4.12
+              ],
+              [
+                4.6,
+                -5.38
+              ],
+              [
+                4.7,
+                -6.78
+              ],
+              [
+                4.8,
+                -8.35
+              ],
+              [
+                4.9,
+                -10.09
+              ],
+              [
+                5,
+                -12
+              ],
+              [
+                5.1,
+                -14.09
+              ],
+              [
+                5.2,
+                -16.37
+              ],
+              [
+                5.3,
+                -18.84
+              ],
+              [
+                5.34,
+                -20
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1.74, 20), down to a low point at (0.47, −13.13), up to a high point at (3.53, 1.13), then down to (5.34, −20). Horizontal axis: x, −6 to 6. Vertical axis: y, −20 to 20."
+      }
+    },
+    "answer_verification": "x + 1"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0028",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 30x² + 5x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5x(6x − 1)",
+        "rationale": "Multiplying this out gives −5x, not 5x."
+      },
+      {
+        "id": "B",
+        "text": "x(30x + 5)",
+        "rationale": "Factor out the common numerical factor 5 as well."
+      },
+      {
+        "id": "C",
+        "text": "5(6x + 1)",
+        "rationale": "x is also a common factor of both terms."
+      },
+      {
+        "id": "D",
+        "text": "5x(6x + 1)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Both terms share the factor 5x: 30x² + 5x = 5x(6x + 1).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 5x(6x + 1)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0029",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 24x² + 28x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x(24x + 28)",
+        "rationale": "Factor out the common numerical factor 4 as well."
+      },
+      {
+        "id": "B",
+        "text": "4x(6x − 7)",
+        "rationale": "Multiplying this out gives −28x, not 28x."
+      },
+      {
+        "id": "C",
+        "text": "4x(6x + 7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4(6x + 7)",
+        "rationale": "x is also a common factor of both terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Both terms share the factor 4x: 24x² + 28x = 4x(6x + 7).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 4x(6x + 7)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0030",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "What is the value of 4x² + 8x + 7 when x = −2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−25",
+        "rationale": "(−2)² is positive, 4."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "This leaves out the constant, 7."
+      },
+      {
+        "id": "D",
+        "text": "−17",
+        "rationale": "This uses (−2) where the first term needs (−2)² = 4."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Substitute: 4(−2)² + 8(−2) + 7 = 16 − 16 + 7 = 7.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=7"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0031",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "In the expansion of (4x + 1)(4x + 9), what is the constant term?",
+    "answer": {
+      "type": "numeric",
+      "value": 9,
+      "accepted": [
+        "9"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 40,
+          "note": "This is the coefficient of x, not the constant."
+        },
+        {
+          "value": -9,
+          "note": "The product of 1 and 9 is positive."
+        },
+        {
+          "value": 10,
+          "note": "Multiply the constants; don't add them."
+        },
+        {
+          "value": 16,
+          "note": "This is the coefficient of x², not the constant."
+        }
+      ]
+    },
+    "explanation": "The constant term is 1·9 = 9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "grid-in",
+      "family:ty_poly_expand"
+    ],
+    "answer_verification": "x2=16,x=40,c=9"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0032",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x − 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x + 3",
+        "rationale": "This would make f(−3) = 0, but the graph does not meet the x-axis at −3."
+      },
+      {
+        "id": "C",
+        "text": "x + 4",
+        "rationale": "This would make f(−4) = 0, but the graph does not meet the x-axis at −4."
+      },
+      {
+        "id": "D",
+        "text": "x − 1",
+        "rationale": "This would make f(1) = 0, but the graph does not meet the x-axis at 1. It does at −1."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The graph meets the x-axis at x = −2, −1, and 2. A zero at 2 belongs to the factor x − 2.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "graph",
+      "zeros",
+      "family:sg_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -3,
+                10
+              ],
+              [
+                -2.9,
+                8.38
+              ],
+              [
+                -2.8,
+                6.91
+              ],
+              [
+                -2.7,
+                5.59
+              ],
+              [
+                -2.6,
+                4.42
+              ],
+              [
+                -2.5,
+                3.38
+              ],
+              [
+                -2.4,
+                2.46
+              ],
+              [
+                -2.3,
+                1.68
+              ],
+              [
+                -2.2,
+                1.01
+              ],
+              [
+                -2.1,
+                0.45
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.9,
+                -0.35
+              ],
+              [
+                -1.8,
+                -0.61
+              ],
+              [
+                -1.7,
+                -0.78
+              ],
+              [
+                -1.6,
+                -0.86
+              ],
+              [
+                -1.54,
+                -0.88
+              ],
+              [
+                -1.4,
+                -0.82
+              ],
+              [
+                -1.3,
+                -0.69
+              ],
+              [
+                -1.2,
+                -0.51
+              ],
+              [
+                -1.1,
+                -0.28
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                0.32
+              ],
+              [
+                -0.8,
+                0.67
+              ],
+              [
+                -0.7,
+                1.05
+              ],
+              [
+                -0.6,
+                1.46
+              ],
+              [
+                -0.5,
+                1.88
+              ],
+              [
+                -0.4,
+                2.3
+              ],
+              [
+                -0.3,
+                2.74
+              ],
+              [
+                -0.2,
+                3.17
+              ],
+              [
+                -0.1,
+                3.59
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                0.1,
+                4.39
+              ],
+              [
+                0.2,
+                4.75
+              ],
+              [
+                0.3,
+                5.08
+              ],
+              [
+                0.4,
+                5.38
+              ],
+              [
+                0.5,
+                5.62
+              ],
+              [
+                0.6,
+                5.82
+              ],
+              [
+                0.7,
+                5.97
+              ],
+              [
+                0.8,
+                6.05
+              ],
+              [
+                0.87,
+                6.06
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1.1,
+                5.86
+              ],
+              [
+                1.2,
+                5.63
+              ],
+              [
+                1.3,
+                5.31
+              ],
+              [
+                1.4,
+                4.9
+              ],
+              [
+                1.5,
+                4.38
+              ],
+              [
+                1.6,
+                3.74
+              ],
+              [
+                1.7,
+                3
+              ],
+              [
+                1.8,
+                2.13
+              ],
+              [
+                1.9,
+                1.13
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.1,
+                -1.27
+              ],
+              [
+                2.2,
+                -2.69
+              ],
+              [
+                2.3,
+                -4.26
+              ],
+              [
+                2.4,
+                -5.98
+              ],
+              [
+                2.5,
+                -7.88
+              ],
+              [
+                2.6,
+                -9.94
+              ],
+              [
+                2.6,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−3, 10), down to a low point at (−1.54, −0.88), up to a high point at (0.87, 6.06), then down to (2.6, −10). Horizontal axis: x, −6 to 6. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "x − 2"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0033",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (9x² + 7x + 6) + (6x² + 4x + 8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15x² + 11x + 48",
+        "rationale": "Constants add; they aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "3x² + 3x − 2",
+        "rationale": "This subtracts instead of adding."
+      },
+      {
+        "id": "C",
+        "text": "15x² + 11x + 14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "54x² + 11x + 14",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Add like terms: (9 + 6)x² + (7 + 4)x + (6 + 8) = 15x² + 11x + 14.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [15, 11, 14]"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0034",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "If (5x + 5)(x + 2) is written in the form px² + qx + r, what is the value of q?",
+    "answer": {
+      "type": "numeric",
+      "value": 15,
+      "accepted": [
+        "15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 5,
+          "note": "This is the coefficient of x², not x."
+        },
+        {
+          "value": 10,
+          "note": "This is the constant term, not the x coefficient."
+        }
+      ]
+    },
+    "explanation": "Two products contain x: 5x·2 = 10x and 5·x = 5x. The coefficient of x is 10 + 5 = 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "grid-in",
+      "family:ty_poly_expand"
+    ],
+    "answer_verification": "x2=5,x=15,c=10"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0035",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (6x + 4)(3x + 1), what is the constant term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−4",
+        "rationale": "The product of 4 and 1 is positive."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "Multiply the constants; don't add them."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "This is the coefficient of x, not the constant."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The constant term is 4·1 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=18,x=18,c=4"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0036",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 35x² + 10x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x(35x + 10)",
+        "rationale": "Factor out the common numerical factor 5 as well."
+      },
+      {
+        "id": "B",
+        "text": "5x(7x + 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5(7x + 2)",
+        "rationale": "x is also a common factor of both terms."
+      },
+      {
+        "id": "D",
+        "text": "5x(7x − 2)",
+        "rationale": "Multiplying this out gives −10x, not 10x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Both terms share the factor 5x: 35x² + 10x = 5x(7x + 2).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 5x(7x + 2)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0037",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x + 5",
+        "rationale": "This would make f(−5) = 0, but the graph does not meet the x-axis at −5."
+      },
+      {
+        "id": "B",
+        "text": "x − 2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x − 5",
+        "rationale": "This would make f(5) = 0, but the graph does not meet the x-axis at 5."
+      },
+      {
+        "id": "D",
+        "text": "x − 4",
+        "rationale": "This would make f(4) = 0, but the graph does not meet the x-axis at 4. It does at −4."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The graph meets the x-axis at x = −4, −2, and 2. A zero at 2 belongs to the factor x − 2.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "graph",
+      "zeros",
+      "family:sg_curve"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -20,
+        "y_max": 20,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -20,
+          -16,
+          -12,
+          -8,
+          -4,
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -4.97,
+                -20
+              ],
+              [
+                -4.9,
+                -18.01
+              ],
+              [
+                -4.8,
+                -15.23
+              ],
+              [
+                -4.7,
+                -12.66
+              ],
+              [
+                -4.6,
+                -10.3
+              ],
+              [
+                -4.5,
+                -8.12
+              ],
+              [
+                -4.4,
+                -6.14
+              ],
+              [
+                -4.3,
+                -4.35
+              ],
+              [
+                -4.2,
+                -2.73
+              ],
+              [
+                -4.1,
+                -1.28
+              ],
+              [
+                -4,
+                0
+              ],
+              [
+                -3.9,
+                1.12
+              ],
+              [
+                -3.8,
+                2.09
+              ],
+              [
+                -3.7,
+                2.91
+              ],
+              [
+                -3.6,
+                3.58
+              ],
+              [
+                -3.5,
+                4.12
+              ],
+              [
+                -3.4,
+                4.54
+              ],
+              [
+                -3.3,
+                4.82
+              ],
+              [
+                -3.2,
+                4.99
+              ],
+              [
+                -3.1,
+                5.05
+              ],
+              [
+                -3,
+                5
+              ],
+              [
+                -2.9,
+                4.85
+              ],
+              [
+                -2.8,
+                4.61
+              ],
+              [
+                -2.7,
+                4.28
+              ],
+              [
+                -2.6,
+                3.86
+              ],
+              [
+                -2.5,
+                3.38
+              ],
+              [
+                -2.4,
+                2.82
+              ],
+              [
+                -2.3,
+                2.19
+              ],
+              [
+                -2.2,
+                1.51
+              ],
+              [
+                -2.1,
+                0.78
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.9,
+                -0.82
+              ],
+              [
+                -1.8,
+                -1.67
+              ],
+              [
+                -1.7,
+                -2.55
+              ],
+              [
+                -1.6,
+                -3.46
+              ],
+              [
+                -1.5,
+                -4.38
+              ],
+              [
+                -1.4,
+                -5.3
+              ],
+              [
+                -1.3,
+                -6.24
+              ],
+              [
+                -1.2,
+                -7.17
+              ],
+              [
+                -1.1,
+                -8.09
+              ],
+              [
+                -1,
+                -9
+              ],
+              [
+                -0.9,
+                -9.89
+              ],
+              [
+                -0.8,
+                -10.75
+              ],
+              [
+                -0.7,
+                -11.58
+              ],
+              [
+                -0.6,
+                -12.38
+              ],
+              [
+                -0.5,
+                -13.12
+              ],
+              [
+                -0.4,
+                -13.82
+              ],
+              [
+                -0.3,
+                -14.47
+              ],
+              [
+                -0.2,
+                -15.05
+              ],
+              [
+                -0.1,
+                -15.56
+              ],
+              [
+                0,
+                -16
+              ],
+              [
+                0.1,
+                -16.36
+              ],
+              [
+                0.2,
+                -16.63
+              ],
+              [
+                0.3,
+                -16.81
+              ],
+              [
+                0.43,
+                -16.9
+              ],
+              [
+                0.5,
+                -16.88
+              ],
+              [
+                0.6,
+                -16.74
+              ],
+              [
+                0.7,
+                -16.5
+              ],
+              [
+                0.8,
+                -16.13
+              ],
+              [
+                0.9,
+                -15.63
+              ],
+              [
+                1,
+                -15
+              ],
+              [
+                1.1,
+                -14.23
+              ],
+              [
+                1.2,
+                -13.31
+              ],
+              [
+                1.3,
+                -12.24
+              ],
+              [
+                1.4,
+                -11.02
+              ],
+              [
+                1.5,
+                -9.62
+              ],
+              [
+                1.6,
+                -8.06
+              ],
+              [
+                1.7,
+                -6.33
+              ],
+              [
+                1.8,
+                -4.41
+              ],
+              [
+                1.9,
+                -2.3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.1,
+                2.5
+              ],
+              [
+                2.2,
+                5.21
+              ],
+              [
+                2.3,
+                8.13
+              ],
+              [
+                2.4,
+                11.26
+              ],
+              [
+                2.5,
+                14.62
+              ],
+              [
+                2.6,
+                18.22
+              ],
+              [
+                2.65,
+                20
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−4.97, −20), up to a high point at (−3.1, 5.05), down to a low point at (0.43, −16.9), then up to (2.65, 20). Horizontal axis: x, −6 to 6. Vertical axis: y, −20 to 20."
+      }
+    },
+    "answer_verification": "x − 2"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0038",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (2x² + 2x + 5) + (9x² + 8x + 8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18x² + 10x + 13",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      },
+      {
+        "id": "B",
+        "text": "−7x² − 6x − 3",
+        "rationale": "This subtracts instead of adding."
+      },
+      {
+        "id": "C",
+        "text": "11x² + 10x + 13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "11x² + 10x + 40",
+        "rationale": "Constants add; they aren't multiplied."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Add like terms: (2 + 9)x² + (2 + 8)x + (5 + 8) = 11x² + 10x + 13.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [11, 10, 13]"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0039",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "What is the value of 5x² − 5x + 2 when x = 5?",
+    "answer": {
+      "type": "numeric",
+      "value": 102,
+      "accepted": [
+        "102"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 152,
+          "note": "The x-term is −5(5) = −25, not 25."
+        },
+        {
+          "value": 100,
+          "note": "This leaves out the constant, 2."
+        },
+        {
+          "value": 602,
+          "note": "Only x is squared, not 5x."
+        },
+        {
+          "value": 2,
+          "note": "This uses 5 where the first term needs 5² = 25."
+        }
+      ]
+    },
+    "explanation": "Substitute: 5(5)² − 5(5) + 2 = 125 − 25 + 2 = 102.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "grid-in",
+      "family:ty_poly_evaluate"
+    ],
+    "answer_verification": "val=102"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0040",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "What are the zeros of the function f(x) = (x − 5)(x − 4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "x = 9",
+        "rationale": "That is the sum of the zeros, not a zero."
+      },
+      {
+        "id": "B",
+        "text": "x = 4 and x = 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "x = 5 only",
+        "rationale": "Both factors give a zero."
+      },
+      {
+        "id": "D",
+        "text": "x = −5 and x = −4",
+        "rationale": "x − 5 is 0 at x = 5, not at x = −5."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Set each factor to 0: x = 5 or x = 4.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "zeros",
+      "family:poly_zeros"
+    ],
+    "answer_verification": "x = 4 and x = 5"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0041",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "What is the value of x² + 7x + 6 when x = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "38",
+        "rationale": "This uses 4 where the first term needs 4² = 16."
+      },
+      {
+        "id": "B",
+        "text": "44",
+        "rationale": "This leaves out the constant, 6."
+      },
+      {
+        "id": "C",
+        "text": "50",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "The x-term is 7(4) = 28, not −28."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Substitute: (4)² + 7(4) + 6 = 16 + 28 + 6 = 50.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "family:poly_evaluate"
+    ],
+    "answer_verification": "val=50"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0042",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "What is the value of 2x² − x + 8 when x = 2?",
+    "answer": {
+      "type": "numeric",
+      "value": 14,
+      "accepted": [
+        "14"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 10,
+          "note": "This uses 2 where the first term needs 2² = 4."
+        },
+        {
+          "value": 6,
+          "note": "This leaves out the constant, 8."
+        },
+        {
+          "value": 18,
+          "note": "The x-term is −2 = −2, not 2."
+        },
+        {
+          "value": 22,
+          "note": "Only x is squared, not 2x."
+        }
+      ]
+    },
+    "explanation": "Substitute: 2(2)² − (2) + 8 = 8 − 2 + 8 = 14.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "polynomials",
+      "evaluate",
+      "grid-in",
+      "family:ty_poly_evaluate"
+    ],
+    "answer_verification": "val=14"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0043",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 12x² − 21x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3x(4x + 7)",
+        "rationale": "Multiplying this out gives 21x, not −21x."
+      },
+      {
+        "id": "B",
+        "text": "3x(4x − 7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3(4x − 7)",
+        "rationale": "x is also a common factor of both terms."
+      },
+      {
+        "id": "D",
+        "text": "x(12x − 21)",
+        "rationale": "Factor out the common numerical factor 3 as well."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Both terms share the factor 3x: 12x² − 21x = 3x(4x − 7).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 3x(4x − 7)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0044",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (x + 3)(5x + 7), what is the coefficient of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "21",
+        "rationale": "This is the constant term, not the x coefficient."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "This is the coefficient of x², not x."
+      },
+      {
+        "id": "C",
+        "text": "22",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "This includes only one of the two x-terms."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Two products contain x: x·7 = 7x and 3·5x = 15x. The coefficient of x is 7 + 15 = 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=5,x=22,c=21"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0045",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (4x + 1)(4x + 5), what is the constant term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "This is the coefficient of x², not the constant."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "Multiply the constants; don't add them."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "This is the coefficient of x, not the constant."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The constant term is 1·5 = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=16,x=24,c=5"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0046",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (2x + 1)(3x + 7), what is the coefficient of x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7",
+        "rationale": "This is the constant term, not the x coefficient."
+      },
+      {
+        "id": "C",
+        "text": "6",
+        "rationale": "This is the coefficient of x², not x."
+      },
+      {
+        "id": "D",
+        "text": "14",
+        "rationale": "This includes only one of the two x-terms."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Two products contain x: 2x·7 = 14x and 1·3x = 3x. The coefficient of x is 14 + 3 = 17.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=6,x=17,c=7"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0047",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "In the expansion of (4x + 8)(3x + 2), what is the coefficient of x?",
+    "answer": {
+      "type": "numeric",
+      "value": 32,
+      "accepted": [
+        "32"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 16,
+          "note": "This is the constant term, not the x coefficient."
+        },
+        {
+          "value": 12,
+          "note": "This is the coefficient of x², not x."
+        },
+        {
+          "value": 8,
+          "note": "This includes only one of the two x-terms."
+        },
+        {
+          "value": -16,
+          "note": "Add the Outer and Inner products; don't subtract."
+        }
+      ]
+    },
+    "explanation": "Two products contain x: 4x·2 = 8x and 8·3x = 24x. The coefficient of x is 8 + 24 = 32.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "grid-in",
+      "family:ty_poly_expand"
+    ],
+    "answer_verification": "x2=12,x=32,c=16"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0048",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is the completely factored form of 42x² − 54x?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6x(7x − 9)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "x(42x − 54)",
+        "rationale": "Factor out the common numerical factor 6 as well."
+      },
+      {
+        "id": "C",
+        "text": "6(7x − 9)",
+        "rationale": "x is also a common factor of both terms."
+      },
+      {
+        "id": "D",
+        "text": "6x(7x + 9)",
+        "rationale": "Multiplying this out gives 54x, not −54x."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Both terms share the factor 6x: 42x² − 54x = 6x(7x − 9).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "polynomials",
+      "factoring",
+      "family:poly_factor"
+    ],
+    "answer_verification": "factor 6x(7x − 9)"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0049",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (3x² + 3x + 7) + (4x² + 5x + 8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7x² + 8x + 15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "7x² + 8x + 56",
+        "rationale": "Constants add; they aren't multiplied."
+      },
+      {
+        "id": "C",
+        "text": "12x² + 8x + 15",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      },
+      {
+        "id": "D",
+        "text": "−x² − 2x − 1",
+        "rationale": "This subtracts instead of adding."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Add like terms: (3 + 4)x² + (3 + 5)x + (7 + 8) = 7x² + 8x + 15.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "add-subtract",
+      "family:poly_add_sub"
+    ],
+    "answer_verification": "result [7, 8, 15]"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0050",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "operations",
+    "prompt": "The expression (4x² − 8x − 10) + (3x² + 3x − 1) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of c?",
+    "answer": {
+      "type": "numeric",
+      "value": -11,
+      "accepted": [
+        "-11"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -9,
+          "note": "Add the terms, keeping the sign of each."
+        },
+        {
+          "value": -5,
+          "note": "This is the value of b."
+        },
+        {
+          "value": 7,
+          "note": "This is the value of a."
+        }
+      ]
+    },
+    "explanation": "Add like terms: the constants give −10 + (−1) = −11.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "polynomials",
+      "grid-in",
+      "family:ty_poly_combine"
+    ],
+    "answer_verification": "answer=-11"
+  },
+  {
+    "question_id": "psat-math-polynomials-easy-b0051",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "polynomials",
+    "lesson_id": "psat-math-polynomials-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "operations",
+    "prompt": "In the expansion of (2x + 4)(3x + 6), what is the constant term?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Multiply the constants; don't add them."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "This is the coefficient of x², not the constant."
+      },
+      {
+        "id": "C",
+        "text": "−24",
+        "rationale": "The product of 4 and 6 is positive."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The constant term is 4·6 = 24.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polynomials",
+      "foil",
+      "family:poly_expand"
+    ],
+    "answer_verification": "x2=6,x=24,c=24"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0052",
@@ -2288,39 +4842,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x + 2)(x + 4)?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (9x² + 3x + 8) + (8x² + 9x + 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "x = −6",
-        "rationale": "That is the sum of the zeros, not a zero."
-      },
-      {
-        "id": "B",
-        "text": "x = −2 only",
-        "rationale": "Both factors give a zero."
-      },
-      {
-        "id": "C",
-        "text": "x = −4 and x = −2",
+        "text": "17x² + 12x + 12",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x² − 6x + 4",
+        "rationale": "This subtracts instead of adding."
+      },
+      {
+        "id": "C",
+        "text": "72x² + 12x + 12",
+        "rationale": "Like terms add; coefficients aren't multiplied."
+      },
+      {
         "id": "D",
-        "text": "x = 4 and x = 2",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "17x² + 12x + 32",
+        "rationale": "Constants add; they aren't multiplied."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set each factor to 0: x = −2 or x = −4.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Add like terms: (9 + 8)x² + (3 + 9)x + (8 + 4) = 17x² + 12x + 12.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "x = −4 and x = −2"
+    "answer_verification": "result [17, 12, 12]"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0053",
@@ -2334,38 +4888,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 1)(x + 2)?",
+    "prompt": "What are the zeros of the function f(x) = (x − 1)(x − 6)?",
     "choices": [
       {
         "id": "A",
-        "text": "x = −1",
-        "rationale": "That is the sum of the zeros, not a zero."
+        "text": "x = 1 only",
+        "rationale": "Both factors give a zero."
       },
       {
         "id": "B",
-        "text": "x = 2 and x = −1",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "x = 7",
+        "rationale": "That is the sum of the zeros, not a zero."
       },
       {
         "id": "C",
-        "text": "x = −2 and x = 1",
-        "rationale": "Correct."
+        "text": "x = −6 and x = −1",
+        "rationale": "x − 1 is 0 at x = 1, not at x = −1."
       },
       {
         "id": "D",
-        "text": "x = 1 only",
-        "rationale": "Both factors give a zero."
+        "text": "x = 1 and x = 6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set each factor to 0: x = 1 or x = −2.",
+    "correct_choice": "D",
+    "explanation": "Set each factor to 0: x = 1 or x = 6.",
     "estimated_time_seconds": 70,
     "tags": [
       "polynomials",
       "zeros",
       "family:poly_zeros"
     ],
-    "answer_verification": "x = −2 and x = 1"
+    "answer_verification": "x = 1 and x = 6"
   },
   {
     "question_id": "psat-math-polynomials-easy-b0054",
@@ -2379,37 +4933,281 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x + 7)(x + 4)?",
+    "prompt": "The graph of the polynomial function f is shown. Which expression must be a factor of f(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "x = 7 and x = 4",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "x + 3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x = −7 only",
-        "rationale": "Both factors give a zero."
+        "text": "x − 4",
+        "rationale": "This would make f(4) = 0, but the graph does not meet the x-axis at 4."
       },
       {
         "id": "C",
-        "text": "x = −11",
-        "rationale": "That is the sum of the zeros, not a zero."
+        "text": "x + 5",
+        "rationale": "This would make f(−5) = 0, but the graph does not meet the x-axis at −5."
       },
       {
         "id": "D",
-        "text": "x = −7 and x = −4",
-        "rationale": "Correct."
+        "text": "x − 3",
+        "rationale": "This would make f(3) = 0, but the graph does not meet the x-axis at 3. It does at −3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Set each factor to 0: x = −7 or x = −4.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "The graph meets the x-axis at x = −3, −1, and 1. A zero at −3 belongs to the factor x + 3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "polynomials",
+      "graph",
       "zeros",
-      "family:poly_zeros"
+      "family:sg_curve"
     ],
-    "answer_verification": "x = −7 and x = −4"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -6,
+        "x_max": 6,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -3.38,
+                -4
+              ],
+              [
+                -3.3,
+                -2.967
+              ],
+              [
+                -3.2,
+                -1.848
+              ],
+              [
+                -3.1,
+                -0.861
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -2.9,
+                0.741
+              ],
+              [
+                -2.8,
+                1.368
+              ],
+              [
+                -2.7,
+                1.887
+              ],
+              [
+                -2.6,
+                2.304
+              ],
+              [
+                -2.5,
+                2.625
+              ],
+              [
+                -2.4,
+                2.856
+              ],
+              [
+                -2.3,
+                3.003
+              ],
+              [
+                -2.15,
+                3.079
+              ],
+              [
+                -2.1,
+                3.069
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                -1.9,
+                2.871
+              ],
+              [
+                -1.8,
+                2.688
+              ],
+              [
+                -1.7,
+                2.457
+              ],
+              [
+                -1.6,
+                2.184
+              ],
+              [
+                -1.5,
+                1.875
+              ],
+              [
+                -1.4,
+                1.536
+              ],
+              [
+                -1.3,
+                1.173
+              ],
+              [
+                -1.2,
+                0.792
+              ],
+              [
+                -1.1,
+                0.399
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.9,
+                -0.399
+              ],
+              [
+                -0.8,
+                -0.792
+              ],
+              [
+                -0.7,
+                -1.173
+              ],
+              [
+                -0.6,
+                -1.536
+              ],
+              [
+                -0.5,
+                -1.875
+              ],
+              [
+                -0.4,
+                -2.184
+              ],
+              [
+                -0.3,
+                -2.457
+              ],
+              [
+                -0.2,
+                -2.688
+              ],
+              [
+                -0.1,
+                -2.871
+              ],
+              [
+                0,
+                -3
+              ],
+              [
+                0.1,
+                -3.069
+              ],
+              [
+                0.15,
+                -3.079
+              ],
+              [
+                0.3,
+                -3.003
+              ],
+              [
+                0.4,
+                -2.856
+              ],
+              [
+                0.5,
+                -2.625
+              ],
+              [
+                0.6,
+                -2.304
+              ],
+              [
+                0.7,
+                -1.887
+              ],
+              [
+                0.8,
+                -1.368
+              ],
+              [
+                0.9,
+                -0.741
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1.1,
+                0.861
+              ],
+              [
+                1.2,
+                1.848
+              ],
+              [
+                1.3,
+                2.967
+              ],
+              [
+                1.38,
+                4
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−3.38, −4), up to a high point at (−2.15, 3.079), down to a low point at (0.15, −3.079), then up to (1.38, 4). Horizontal axis: x, −6 to 6. Vertical axis: y, −4 to 4."
+      }
+    },
+    "answer_verification": "x + 3"
   }
 ]

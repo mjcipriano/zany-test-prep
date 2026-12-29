@@ -11,39 +11,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The equation (x + 7)² + (y + 7)² = 49 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "prompt": "The graph of (x − 3)² + (y + 2)² = 9 in the xy-plane is moved 1 unit to the right and 4 units up. Which equation represents the circle in its new place?",
     "choices": [
       {
         "id": "A",
-        "text": "(7, 7)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "text": "(x − 3)² + (y + 2)² = 14",
+        "rationale": "A move does not change the radius; it changes the center."
       },
       {
         "id": "B",
-        "text": "(−7, 7)",
-        "rationale": "Check the sign of the y-coordinate."
+        "text": "(x − 4)² + (y + 6)² = 9",
+        "rationale": "One of the two moves goes the wrong way."
       },
       {
         "id": "C",
-        "text": "(−7, −7)",
-        "rationale": "Correct."
+        "text": "(x − 2)² + (y + 6)² = 9",
+        "rationale": "The center of this circle is (2, −6), on the opposite side."
       },
       {
         "id": "D",
-        "text": "(7, −7)",
-        "rationale": "Check the sign of the x-coordinate."
+        "text": "(x − 4)² + (y − 2)² = 9",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (−7, −7).",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The center moves from (3, −2) to (4, 2), and the radius stays 3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "circle",
       "equation",
-      "family:ci_equation"
+      "transformation",
+      "family:ci_moved"
     ],
-    "answer_verification": "center (-7,-7)"
+    "answer_verification": "(x − 4)² + (y − 2)² = 9"
   },
   {
     "question_id": "sat-math-circles-medium-b0002",
@@ -76,7 +77,7 @@
         },
         {
           "value": 5,
-          "note": "The center's coordinates don't give the radius."
+          "note": "This comes from a coordinate of the center, not from the radius."
         }
       ]
     },
@@ -102,40 +103,49 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 32°. What is the measure of the inscribed angle?",
+    "subskill": "circumference_area",
+    "prompt": "A circular garden has a radius of 4 feet. What is its area, in square feet, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
-        "rationale": "Halve, don't double."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "16π",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4π",
+        "rationale": "Area uses r², not r."
+      },
+      {
         "id": "C",
-        "text": "32",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "8π",
+        "rationale": "This is the circumference, not the area."
       },
       {
         "id": "D",
-        "text": "164",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "64π",
+        "rationale": "Area uses r², not r³."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "An inscribed angle is half its intercepted arc: 32/2 = 16°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Area = πr² = π·4² = 16π.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "family:ci_basic"
     ],
-    "answer_verification": "val=16"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "4"
+        }
+      }
+    },
+    "answer_verification": "16π"
   },
   {
     "question_id": "sat-math-circles-medium-b0004",
@@ -149,39 +159,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 48°. What is the measure of the inscribed angle?",
+    "prompt": "A circle has radius 10. What is the length of an arc with a central angle of 180°, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "24",
+        "text": "10π",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
+      },
+      {
         "id": "C",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "20π",
+        "rationale": "This is the whole circumference, not the arc."
       },
       {
         "id": "D",
-        "text": "19",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "50π",
+        "rationale": "That's the sector area, not the arc length."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "An inscribed angle is half its intercepted arc: 48/2 = 24°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Arc length = (θ/360)·2πr = (180/360)·2π·10 = 10π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "val=24"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "10",
+          "angle": "180°"
+        },
+        "sector": 180
+      }
+    },
+    "answer_verification": "10π"
   },
   {
     "question_id": "sat-math-circles-medium-b0005",
@@ -194,40 +216,41 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 40°. What is the measure of angle ABC?",
+    "subskill": "circumference_area",
+    "prompt": "The graph of (x − 6)² + (y + 3)² = 25 in the xy-plane is moved 4 units to the left and 5 units up. Which equation represents the circle in its new place?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
+        "text": "(x − 2)² + (y − 2)² = 25",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "80",
-        "rationale": "Halve, don't double."
+        "text": "(x − 2)² + (y + 8)² = 25",
+        "rationale": "One of the two moves goes the wrong way."
       },
       {
         "id": "C",
-        "text": "160",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "(x − 6)² + (y + 3)² = 26",
+        "rationale": "A move does not change the radius; it changes the center."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "(x − 10)² + (y + 8)² = 25",
+        "rationale": "The center of this circle is (10, −8), on the opposite side."
       }
     ],
     "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 40/2 = 20°.",
-    "estimated_time_seconds": 85,
+    "explanation": "The center moves from (6, −3) to (2, 2), and the radius stays 5.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "equation",
+      "transformation",
+      "family:ci_moved"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "(x − 2)² + (y − 2)² = 25"
   },
   {
     "question_id": "sat-math-circles-medium-b0006",
@@ -241,39 +264,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 70°. What is the measure of the inscribed angle?",
+    "prompt": "In the circle shown, the radius is 24 and the central angle of the highlighted arc is 30°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "140",
-        "rationale": "Halve, don't double."
+        "text": "2π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
         "id": "B",
-        "text": "145",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
-      },
-      {
-        "id": "C",
-        "text": "35",
+        "text": "4π",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "5π",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
         "id": "D",
-        "text": "70",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "48π",
+        "rationale": "This is the whole circumference, not the arc."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "An inscribed angle is half its intercepted arc: 70/2 = 35°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Arc length = (θ/360)·2πr = (30/360)·2π·24 = 4π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "val=35"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "24",
+          "angle": "30°"
+        },
+        "sector": 30
+      }
+    },
+    "answer_verification": "4π"
   },
   {
     "question_id": "sat-math-circles-medium-b0007",
@@ -287,30 +322,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 12 and the central angle of the highlighted arc is 30°. The length of the arc can be written as kπ, where k is a constant. What is the value of k?",
+    "prompt": "In the circle shown, the radius is 20 and the central angle of the highlighted arc is 72°. The length of the arc can be written as kπ, where k is a constant. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 2,
+      "value": 8,
       "accepted": [
-        "2"
+        "8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 12,
+          "value": 80,
           "note": "That's the sector area, not the arc length."
         },
         {
-          "value": 24,
-          "note": "This is the whole circumference, not the arc."
+          "value": 4,
+          "note": "Use 2πr (not πr) before taking the fraction."
         },
         {
-          "value": 1,
-          "note": "Use 2πr (not πr) before taking the fraction."
+          "value": 40,
+          "note": "This is the whole circumference, not the arc."
         }
       ]
     },
-    "explanation": "Arc length = (θ/360)·2πr = (30/360)·2π·12 = 2π. So k = 2.",
+    "explanation": "Arc length = (θ/360)·2πr = (72/360)·2π·20 = 8π. So k = 8.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -325,13 +360,13 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "12",
-          "angle": "30°"
+          "r": "20",
+          "angle": "72°"
         },
-        "sector": 30
+        "sector": 72
       }
     },
-    "answer_verification": "2π"
+    "answer_verification": "8π"
   },
   {
     "question_id": "sat-math-circles-medium-b0008",
@@ -345,39 +380,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 7 and 13. A 90° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "prompt": "A circle has an area of 400π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "9π",
-        "rationale": "Square each radius before subtracting."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "120π",
-        "rationale": "Take the fraction 90/360 = 1/4 of the ring."
+        "text": "800",
+        "rationale": "This doubles 400. Find the radius, 20, first and then double it."
       },
       {
         "id": "C",
-        "text": "169π/4",
-        "rationale": "Subtract the inner circle's part."
+        "text": "400",
+        "rationale": "Take the square root of 400."
       },
       {
         "id": "D",
-        "text": "30π",
-        "rationale": "Correct."
+        "text": "80",
+        "rationale": "Diameter is 2r."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Ring area (169 − 49)π = 120π; a 90° sector is 1/4 of it: 30π.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "A = πr² = 400π gives r = 20; the diameter is 2r = 40.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "family:ci_reverse"
     ],
-    "answer_verification": "30π"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "sat-math-circles-medium-b0009",
@@ -390,40 +424,52 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 10 and 12. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 12 and the central angle of the highlighted arc is 120°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "44π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+        "text": "8π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "72π",
-        "rationale": "Subtract the inner circle's part."
+        "text": "4π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
         "id": "C",
-        "text": "2π",
-        "rationale": "Square each radius before subtracting."
+        "text": "48π",
+        "rationale": "That's the sector area, not the arc length."
       },
       {
         "id": "D",
-        "text": "22π",
-        "rationale": "Correct."
+        "text": "24π",
+        "rationale": "This is the whole circumference, not the arc."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Ring area (144 − 100)π = 44π; a 180° sector is 1/2 of it: 22π.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Arc length = (θ/360)·2πr = (120/360)·2π·12 = 8π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "22π"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "12",
+          "angle": "120°"
+        },
+        "sector": 120
+      }
+    },
+    "answer_verification": "8π"
   },
   {
     "question_id": "sat-math-circles-medium-b0010",
@@ -437,43 +483,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The equation (x − 2)² + (y + 3)² = 121 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "A circle has an area of 361π. What is its diameter?",
     "answer": {
       "type": "numeric",
-      "value": 11,
+      "value": 38,
       "accepted": [
-        "11"
+        "38"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2,
-          "note": "The center's coordinates don't give the radius."
+          "value": 19,
+          "note": "That is the radius; the diameter is twice it."
         },
         {
-          "value": 22,
-          "note": "That is the diameter."
+          "value": 361,
+          "note": "Take the square root of 361."
         },
         {
-          "value": 60.5,
-          "note": "Take the square root, don't halve."
+          "value": 722,
+          "note": "This doubles 361. Find the radius, 19, first and then double it."
         },
         {
-          "value": 121,
-          "note": "That is r²; take the square root."
+          "value": 76,
+          "note": "Diameter is 2r."
         }
       ]
     },
-    "explanation": "The right side is r² = 121, so r = 11.",
-    "estimated_time_seconds": 75,
+    "explanation": "A = πr² = 361π gives r = 19; the diameter is 2r = 38.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "equation",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_reverse"
     ],
-    "answer_verification": "r=11"
+    "answer_verification": "val=38"
   },
   {
     "question_id": "sat-math-circles-medium-b0011",
@@ -487,48 +532,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The circle shown has radius 49. What is its area, in terms of π?",
+    "prompt": "Two concentric circles have radii 24 and 42. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "2401π",
-        "rationale": "Correct."
+        "text": "1,188π",
+        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
       },
       {
         "id": "B",
-        "text": "49π",
-        "rationale": "Area uses r², not r."
+        "text": "882π",
+        "rationale": "Subtract the inner circle's part."
       },
       {
         "id": "C",
-        "text": "98π",
-        "rationale": "This is the circumference, not the area."
+        "text": "162π",
+        "rationale": "Square each radius before subtracting."
       },
       {
         "id": "D",
-        "text": "117649π",
-        "rationale": "Area uses r², not r³."
+        "text": "594π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Area = πr² = π·49² = 2401π.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Ring area (1,764 − 576)π = 1,188π; a 180° sector is 1/2 of it: 594π.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "ring",
+      "family:ci_ring"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "49"
-        }
-      }
-    },
-    "answer_verification": "2401π"
+    "answer_verification": "594π"
   },
   {
     "question_id": "sat-math-circles-medium-b0012",
@@ -542,39 +578,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 2 and 27. A 90° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "prompt": "The graph of (x + 1)² + (y − 6)² = 16 in the xy-plane is moved 2 units to the left and 4 units down. Which equation represents the circle in its new place?",
     "choices": [
       {
         "id": "A",
-        "text": "725π",
-        "rationale": "Take the fraction 90/360 = 1/4 of the ring."
+        "text": "(x + 1)² + (y − 6)² = 10",
+        "rationale": "A move does not change the radius; it changes the center."
       },
       {
         "id": "B",
-        "text": "725π/4",
-        "rationale": "Correct."
+        "text": "(x − 1)² + (y − 10)² = 16",
+        "rationale": "The center of this circle is (1, 10), on the opposite side."
       },
       {
         "id": "C",
-        "text": "625π/4",
-        "rationale": "Square each radius before subtracting."
+        "text": "(x + 3)² + (y − 2)² = 16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "729π/4",
-        "rationale": "Subtract the inner circle's part."
+        "text": "(x + 3)² + (y − 10)² = 16",
+        "rationale": "One of the two moves goes the wrong way."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Ring area (729 − 4)π = 725π; a 90° sector is 1/4 of it: 725π/4.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The center moves from (−1, 6) to (−3, 2), and the radius stays 4.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "equation",
+      "transformation",
+      "family:ci_moved"
     ],
-    "answer_verification": "725π/4"
+    "answer_verification": "(x + 3)² + (y − 2)² = 16"
   },
   {
     "question_id": "sat-math-circles-medium-b0013",
@@ -587,40 +624,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 168°. What is the measure of the inscribed angle?",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x − 3)² + (y + 4)² = 100 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "336",
-        "rationale": "Halve, don't double."
+        "text": "(−3, 4)",
+        "rationale": "x − 3 is 0 at x = 3, and y + 4 is 0 at y = −4."
       },
       {
         "id": "B",
-        "text": "96",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "(3, 4)",
+        "rationale": "y + 4 is 0 at y = −4, not at y = 4."
       },
       {
         "id": "C",
-        "text": "84",
-        "rationale": "Correct."
+        "text": "(−4, 3)",
+        "rationale": "The x-coordinate comes from the x-term."
       },
       {
         "id": "D",
-        "text": "168",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "(3, −4)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "An inscribed angle is half its intercepted arc: 168/2 = 84°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (3, −4).",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "equation",
+      "family:ci_equation"
     ],
-    "answer_verification": "val=84"
+    "answer_verification": "center (3,-4)"
   },
   {
     "question_id": "sat-math-circles-medium-b0014",
@@ -633,49 +670,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "A circular garden has a radius of 16 feet. What is its area, in square feet, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 110°. What is the measure of the inscribed angle?",
     "choices": [
       {
         "id": "A",
-        "text": "32π",
-        "rationale": "This is the circumference, not the area."
+        "text": "55",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16π",
-        "rationale": "Area uses r², not r."
+        "text": "220",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "C",
-        "text": "4096π",
-        "rationale": "Area uses r², not r³."
+        "text": "110",
+        "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "D",
-        "text": "256π",
-        "rationale": "Correct."
+        "text": "125",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Area = πr² = π·16² = 256π.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "An inscribed angle is half its intercepted arc: 110/2 = 55°.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "16"
-        }
-      }
-    },
-    "answer_verification": "256π"
+    "answer_verification": "val=55"
   },
   {
     "question_id": "sat-math-circles-medium-b0015",
@@ -689,43 +717,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The equation (x − 9)² + (y + 3)² = 64 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "The area of a circle is 2,500π square units. What is the length of its diameter?",
     "answer": {
       "type": "numeric",
-      "value": 8,
+      "value": 100,
       "accepted": [
-        "8"
+        "100"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 32,
-          "note": "Take the square root, don't halve."
+          "value": 2500,
+          "note": "Take the square root of 2,500."
         },
         {
-          "value": 64,
-          "note": "That is r²; take the square root."
+          "value": 5000,
+          "note": "This doubles 2,500. Find the radius, 50, first and then double it."
         },
         {
-          "value": 9,
-          "note": "The center's coordinates don't give the radius."
+          "value": 50,
+          "note": "That is the radius; the diameter is twice it."
         },
         {
-          "value": 16,
-          "note": "That is the diameter."
+          "value": 200,
+          "note": "Diameter is 2r."
         }
       ]
     },
-    "explanation": "The right side is r² = 64, so r = 8.",
-    "estimated_time_seconds": 75,
+    "explanation": "A = πr² = 2,500π gives r = 50; the diameter is 2r = 100.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "equation",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_reverse"
     ],
-    "answer_verification": "r=8"
+    "answer_verification": "val=100"
   },
   {
     "question_id": "sat-math-circles-medium-b0016",
@@ -739,39 +766,51 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 134°. What is the measure of the inscribed angle?",
+    "prompt": "In the circle shown, the radius is 9 and the central angle of the highlighted arc is 40°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "67",
+        "text": "2π",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "134",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
         "id": "C",
-        "text": "268",
-        "rationale": "Halve, don't double."
+        "text": "18π",
+        "rationale": "This is the whole circumference, not the arc."
       },
       {
         "id": "D",
-        "text": "113",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "9π",
+        "rationale": "That's the sector area, not the arc length."
       }
     ],
     "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 134/2 = 67°.",
-    "estimated_time_seconds": 85,
+    "explanation": "Arc length = (θ/360)·2πr = (40/360)·2π·9 = 2π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "val=67"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "9",
+          "angle": "40°"
+        },
+        "sector": 40
+      }
+    },
+    "answer_verification": "2π"
   },
   {
     "question_id": "sat-math-circles-medium-b0017",
@@ -785,48 +824,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The circle shown has radius 60. What is its area, in terms of π?",
+    "prompt": "The area of a circle is 1,225π square units. What is the length of its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "3600π",
-        "rationale": "Correct."
+        "text": "2,450",
+        "rationale": "This doubles 1,225. Find the radius, 35, first and then double it."
       },
       {
         "id": "B",
-        "text": "120π",
-        "rationale": "This is the circumference, not the area."
+        "text": "1,225",
+        "rationale": "Take the square root of 1,225."
       },
       {
         "id": "C",
-        "text": "216000π",
-        "rationale": "Area uses r², not r³."
+        "text": "140",
+        "rationale": "Diameter is 2r."
       },
       {
         "id": "D",
-        "text": "60π",
-        "rationale": "Area uses r², not r."
+        "text": "70",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Area = πr² = π·60² = 3600π.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "A = πr² = 1,225π gives r = 35; the diameter is 2r = 70.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "family:ci_reverse"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "60"
-        }
-      }
-    },
-    "answer_verification": "3600π"
+    "answer_verification": "val=70"
   },
   {
     "question_id": "sat-math-circles-medium-b0018",
@@ -840,30 +869,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 24°. What is the measure, in degrees, of the inscribed angle?",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 48°. What is the measure, in degrees, of the inscribed angle?",
     "answer": {
       "type": "numeric",
-      "value": 12,
+      "value": 24,
       "accepted": [
-        "12"
+        "24"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
+          "value": 132,
+          "note": "The angle is half of the arc. This is what is left of 180°."
+        },
+        {
+          "value": 96,
+          "note": "This doubles the arc; the angle is half of it."
+        },
+        {
+          "value": 156,
+          "note": "The angle is half of the arc. This is what is left of 180°."
+        },
+        {
           "value": 48,
-          "note": "Halve, don't double."
-        },
-        {
-          "value": 168,
-          "note": "The inscribed angle is half the arc, not its supplement."
-        },
-        {
-          "value": 24,
           "note": "That is the central angle; the inscribed angle is half."
         }
       ]
     },
-    "explanation": "An inscribed angle is half its intercepted arc: 24/2 = 12°.",
+    "explanation": "An inscribed angle is half its intercepted arc: 48/2 = 24°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -872,7 +905,7 @@
       "grid-in",
       "family:ty_ci_inscribed_angle"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "sat-math-circles-medium-b0019",
@@ -885,78 +918,32 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The equation (x − 7)² + (y − 4)² = 144 represents a circle in the xy-plane. What is the radius of the circle?",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 40 and the central angle of the highlighted arc is 45°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
+        "text": "10π",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "72",
-        "rationale": "Take the square root, don't halve."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "That is the diameter."
-      },
-      {
-        "id": "D",
-        "text": "144",
-        "rationale": "That is r²; take the square root."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The right side is r² = 144, so r = 12.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "circle",
-      "equation",
-      "family:ci_equation"
-    ],
-    "answer_verification": "r=12"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0020",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "A circle has radius 6. What is the length of an arc with a central angle of 180°, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12π",
+        "text": "80π",
         "rationale": "This is the whole circumference, not the arc."
       },
       {
-        "id": "B",
-        "text": "3π",
+        "id": "C",
+        "text": "5π",
         "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
-        "id": "C",
-        "text": "18π",
-        "rationale": "That's the sector area, not the arc length."
-      },
-      {
         "id": "D",
-        "text": "6π",
-        "rationale": "Correct."
+        "text": "200π",
+        "rationale": "That's the sector area, not the arc length."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Arc length = (θ/360)·2πr = (180/360)·2π·6 = 6π.",
+    "correct_choice": "A",
+    "explanation": "Arc length = (θ/360)·2πr = (45/360)·2π·40 = 10π.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -970,13 +957,68 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "6",
-          "angle": "180°"
+          "r": "40",
+          "angle": "45°"
         },
-        "sector": 180
+        "sector": 45
       }
     },
-    "answer_verification": "6π"
+    "answer_verification": "10π"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0020",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "A circular garden has a radius of 39 feet. What is its area, in square feet, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "78π",
+        "rationale": "This is the circumference, not the area."
+      },
+      {
+        "id": "B",
+        "text": "59,319π",
+        "rationale": "Area uses r², not r³."
+      },
+      {
+        "id": "C",
+        "text": "1,521π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "39π",
+        "rationale": "Area uses r², not r."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area = πr² = π·39² = 1,521π.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "geometry",
+      "circle",
+      "family:ci_basic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "39"
+        }
+      }
+    },
+    "answer_verification": "1521π"
   },
   {
     "question_id": "sat-math-circles-medium-b0021",
@@ -990,39 +1032,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The equation (x − 1)² + (y − 1)² = 25 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "From a point P outside a circle, a tangent segment to the circle has length 35. If P is 91 units from the center of the circle, what is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "25/2",
-        "rationale": "Take the square root, don't halve."
+        "text": "56",
+        "rationale": "Subtract the squares, not the lengths."
       },
       {
         "id": "B",
-        "text": "5",
+        "text": "84",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "That is the diameter."
+        "text": "42",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "25",
-        "rationale": "That is r²; take the square root."
+        "text": "35",
+        "rationale": "That is the length of the tangent segment, not the radius."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The right side is r² = 25, so r = 5.",
-    "estimated_time_seconds": 75,
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 91² − 35² = 7,056, and r = 84.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "equation",
-      "family:ci_equation"
+      "tangent",
+      "family:ci_tangent"
     ],
-    "answer_verification": "r=5"
+    "answer_verification": "triple 84,35,91"
   },
   {
     "question_id": "sat-math-circles-medium-b0022",
@@ -1035,40 +1077,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 15 and 17. A 90° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 74°. What is the measure of the inscribed angle?",
     "choices": [
       {
         "id": "A",
-        "text": "64π",
-        "rationale": "Take the fraction 90/360 = 1/4 of the ring."
-      },
-      {
-        "id": "B",
-        "text": "16π",
+        "text": "37",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "74",
+        "rationale": "That is the central angle; the inscribed angle is half."
+      },
+      {
         "id": "C",
-        "text": "289π/4",
-        "rationale": "Subtract the inner circle's part."
+        "text": "148",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "D",
-        "text": "π",
-        "rationale": "Square each radius before subtracting."
+        "text": "143",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Ring area (289 − 225)π = 64π; a 90° sector is 1/4 of it: 16π.",
+    "correct_choice": "A",
+    "explanation": "An inscribed angle is half its intercepted arc: 74/2 = 37°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "answer_verification": "16π"
+    "answer_verification": "val=37"
   },
   {
     "question_id": "sat-math-circles-medium-b0023",
@@ -1082,43 +1124,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The equation (x + 5)² + (y + 8)² = 9 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "PT is tangent to a circle with center O at T. If PT = 60 and OP = 65, what is the radius of the circle?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 25,
       "accepted": [
-        "3"
+        "25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 4.5,
-          "note": "Take the square root, don't halve."
-        },
-        {
-          "value": 9,
-          "note": "That is r²; take the square root."
-        },
-        {
-          "value": 6,
-          "note": "That is the diameter."
+          "value": 65,
+          "note": "That is the distance from P to the center."
         },
         {
           "value": 5,
-          "note": "The center's coordinates don't give the radius."
+          "note": "Subtract the squares, not the lengths."
+        },
+        {
+          "value": 60,
+          "note": "That is the length of the tangent segment, not the radius."
+        },
+        {
+          "value": 625,
+          "note": "That is the square of the radius; take the square root."
         }
       ]
     },
-    "explanation": "The right side is r² = 9, so r = 3.",
-    "estimated_time_seconds": 75,
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 65² − 60² = 625, and r = 25.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "equation",
+      "tangent",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_tangent"
     ],
-    "answer_verification": "r=3"
+    "answer_verification": "triple 25,60,65"
   },
   {
     "question_id": "sat-math-circles-medium-b0024",
@@ -1132,48 +1174,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circular garden has a radius of 19 feet. What is its area, in square feet, in terms of π?",
+    "prompt": "From a point P outside a circle, a tangent segment to the circle has length 33. If P is 55 units from the center of the circle, what is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "19π",
-        "rationale": "Area uses r², not r."
+        "text": "55",
+        "rationale": "That is the distance from P to the center."
       },
       {
         "id": "B",
-        "text": "6859π",
-        "rationale": "Area uses r², not r³."
-      },
-      {
-        "id": "C",
-        "text": "361π",
+        "text": "44",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "22",
+        "rationale": "Subtract the squares, not the lengths."
+      },
+      {
         "id": "D",
-        "text": "38π",
-        "rationale": "This is the circumference, not the area."
+        "text": "1,936",
+        "rationale": "That is the square of the radius; take the square root."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Area = πr² = π·19² = 361π.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 55² − 33² = 1,936, and r = 44.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "tangent",
+      "family:ci_tangent"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "19"
-        }
-      }
-    },
-    "answer_verification": "361π"
+    "answer_verification": "triple 44,33,55"
   },
   {
     "question_id": "sat-math-circles-medium-b0025",
@@ -1186,52 +1219,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 32 and the central angle of the highlighted arc is 45°. What is the length of the arc, in terms of π?",
+    "subskill": "circumference_area",
+    "prompt": "From a point P outside a circle, a tangent segment to the circle has length 96. If P is 104 units from the center of the circle, what is the radius of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "8π",
-        "rationale": "Correct."
+        "text": "96",
+        "rationale": "That is the length of the tangent segment, not the radius."
       },
       {
         "id": "B",
-        "text": "64π",
-        "rationale": "This is the whole circumference, not the arc."
+        "text": "1,600",
+        "rationale": "That is the square of the radius; take the square root."
       },
       {
         "id": "C",
-        "text": "128π",
-        "rationale": "That's the sector area, not the arc length."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
+        "text": "104",
+        "rationale": "That is the distance from P to the center."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Arc length = (θ/360)·2πr = (45/360)·2π·32 = 8π.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 104² − 96² = 1,600, and r = 40.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "sector",
-      "family:ci_arc_sector"
+      "tangent",
+      "family:ci_tangent"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "32",
-          "angle": "45°"
-        },
-        "sector": 45
-      }
-    },
-    "answer_verification": "8π"
+    "answer_verification": "triple 40,96,104"
   },
   {
     "question_id": "sat-math-circles-medium-b0026",
@@ -1244,43 +1265,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "circumference_area",
-    "prompt": "A circle has an area of 1296π. What is its diameter?",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 134°. What is the measure, in degrees, of the inscribed angle?",
     "answer": {
       "type": "numeric",
-      "value": 72,
+      "value": 67,
       "accepted": [
-        "72"
+        "67"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2592,
-          "note": "Find r first, then double it."
+          "value": 113,
+          "note": "The angle is half of the arc. This is what is left of 180°."
         },
         {
-          "value": 1296,
-          "note": "Take the square root of 1296."
+          "value": 46,
+          "note": "The angle is half of the arc. This is what is left of 180°."
         },
         {
-          "value": 144,
-          "note": "Diameter is 2r."
+          "value": 134,
+          "note": "That is the central angle; the inscribed angle is half."
         },
         {
-          "value": 36,
-          "note": "That is the radius; the diameter is twice it."
+          "value": 268,
+          "note": "This doubles the arc; the angle is half of it."
         }
       ]
     },
-    "explanation": "A = πr² = 1296π gives r = 36; the diameter is 2r = 72.",
-    "estimated_time_seconds": 70,
+    "explanation": "An inscribed angle is half its intercepted arc: 134/2 = 67°.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
+      "inscribed",
       "grid-in",
-      "family:ty_ci_reverse"
+      "family:ty_ci_inscribed_angle"
     ],
-    "answer_verification": "val=72"
+    "answer_verification": "val=67"
   },
   {
     "question_id": "sat-math-circles-medium-b0027",
@@ -1293,40 +1315,49 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 166°. What is the measure of angle ABC?",
+    "subskill": "circumference_area",
+    "prompt": "The circle shown has radius 33. What is its area, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "97",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "66π",
+        "rationale": "This is the circumference, not the area."
       },
       {
         "id": "B",
-        "text": "332",
-        "rationale": "Halve, don't double."
+        "text": "33π",
+        "rationale": "Area uses r², not r."
       },
       {
         "id": "C",
-        "text": "83",
-        "rationale": "Correct."
+        "text": "35,937π",
+        "rationale": "Area uses r², not r³."
       },
       {
         "id": "D",
-        "text": "166",
-        "rationale": "That is the central angle; the inscribed angle is half."
+        "text": "1,089π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "An inscribed angle is half its intercepted arc: 166/2 = 83°.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Area = πr² = π·33² = 1,089π.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
       "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
+      "family:ci_basic"
     ],
-    "answer_verification": "val=83"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "33"
+        }
+      }
+    },
+    "answer_verification": "1089π"
   },
   {
     "question_id": "sat-math-circles-medium-b0028",
@@ -1339,40 +1370,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "PT is tangent to a circle with center O at T. If PT = 48 and OP = 52, what is the radius of the circle?",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 76°. What is the measure of the inscribed angle?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Arithmetic slip."
+        "text": "152",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "B",
-        "text": "53",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "142",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Correct."
+        "text": "76",
+        "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "38",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Radius ⟂ tangent, so r² = 52² − 48² = 400; r = 20.",
+    "correct_choice": "D",
+    "explanation": "An inscribed angle is half its intercepted arc: 76/2 = 38°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "tangent",
-      "family:ci_tangent"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "answer_verification": "triple 20,48,52"
+    "answer_verification": "val=38"
   },
   {
     "question_id": "sat-math-circles-medium-b0029",
@@ -1386,39 +1417,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The equation (x + 9)² + (y + 7)² = 100 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "prompt": "Circle A in the xy-plane has the equation (x + 5)² + (y − 4)² = 36. Circle B has the same center and a radius twice as long. Which equation represents circle B?",
     "choices": [
       {
         "id": "A",
-        "text": "(−7, −9)",
-        "rationale": "The x-coordinate comes from the x-term."
+        "text": "(x + 5)² + (y − 4)² = 12",
+        "rationale": "The right side is the square of the radius, not the radius."
       },
       {
         "id": "B",
-        "text": "(−9, 7)",
-        "rationale": "Check the sign of the y-coordinate."
+        "text": "(x + 5)² + (y − 4)² = 72",
+        "rationale": "The right side is the square of the radius. A radius of 12 gives 144."
       },
       {
         "id": "C",
-        "text": "(9, 7)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "text": "(x + 5)² + (y − 4)² = 144",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(−9, −7)",
-        "rationale": "Correct."
+        "text": "(x + 10)² + (y − 8)² = 36",
+        "rationale": "This moves the center and keeps the radius."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (−9, −7).",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Circle A has a radius of 6, so circle B has a radius of 12. The left side stays the same, and the right side becomes 12² = 144.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
       "equation",
-      "family:ci_equation"
+      "family:ci_moved"
     ],
-    "answer_verification": "center (-9,-7)"
+    "answer_verification": "(x + 5)² + (y − 4)² = 144"
   },
   {
     "question_id": "sat-math-circles-medium-b0030",
@@ -1432,39 +1463,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The equation (x − 2)² + (y − 6)² = 49 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "The area of a circle is 361π square units. What is the length of its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "That is the diameter."
+        "text": "722",
+        "rationale": "This doubles 361. Find the radius, 19, first and then double it."
       },
       {
         "id": "B",
-        "text": "49",
-        "rationale": "That is r²; take the square root."
+        "text": "361",
+        "rationale": "Take the square root of 361."
       },
       {
         "id": "C",
-        "text": "49/2",
-        "rationale": "Take the square root, don't halve."
+        "text": "19",
+        "rationale": "That is the radius; the diameter is twice it."
       },
       {
         "id": "D",
-        "text": "7",
+        "text": "38",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The right side is r² = 49, so r = 7.",
-    "estimated_time_seconds": 75,
+    "explanation": "A = πr² = 361π gives r = 19; the diameter is 2r = 38.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "equation",
-      "family:ci_equation"
+      "family:ci_reverse"
     ],
-    "answer_verification": "r=7"
+    "answer_verification": "val=38"
   },
   {
     "question_id": "sat-math-circles-medium-b0031",
@@ -1478,42 +1508,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The area of a circle is 625π square units. What is the length of its diameter?",
+    "prompt": "The equation (x + 1)² + (y + 2)² = 144 represents a circle in the xy-plane. What is the radius of the circle?",
     "answer": {
       "type": "numeric",
-      "value": 50,
+      "value": 12,
       "accepted": [
-        "50"
+        "12"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 100,
-          "note": "Diameter is 2r."
+          "value": 72,
+          "note": "Take the square root, don't halve."
         },
         {
-          "value": 625,
-          "note": "Take the square root of 625."
+          "value": 144,
+          "note": "That is r²; take the square root."
         },
         {
-          "value": 1250,
-          "note": "Find r first, then double it."
+          "value": 24,
+          "note": "That is the diameter."
         },
         {
-          "value": 25,
-          "note": "That is the radius; the diameter is twice it."
+          "value": 1,
+          "note": "This comes from a coordinate of the center, not from the radius."
         }
       ]
     },
-    "explanation": "A = πr² = 625π gives r = 25; the diameter is 2r = 50.",
-    "estimated_time_seconds": 70,
+    "explanation": "The right side is r² = 144, so r = 12.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
       "circle",
+      "equation",
       "grid-in",
-      "family:ty_ci_reverse"
+      "family:ty_ci_equation"
     ],
-    "answer_verification": "val=50"
+    "answer_verification": "r=12"
   },
   {
     "question_id": "sat-math-circles-medium-b0032",
@@ -1526,158 +1557,22 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "A circle has an area of 961π. What is its diameter?",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 20 and the central angle of the highlighted arc is 72°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "961",
-        "rationale": "Take the square root of 961."
+        "text": "40π",
+        "rationale": "This is the whole circumference, not the arc."
       },
       {
         "id": "B",
-        "text": "62",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1922",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "D",
-        "text": "31",
-        "rationale": "That is the radius; the diameter is twice it."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A = πr² = 961π gives r = 31; the diameter is 2r = 62.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "circle",
-      "family:ci_reverse"
-    ],
-    "answer_verification": "val=62"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0033",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The area of a circle is 576π square units. What is the length of its diameter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "576",
-        "rationale": "Take the square root of 576."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "That is the radius; the diameter is twice it."
-      },
-      {
-        "id": "C",
-        "text": "1152",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "D",
-        "text": "48",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A = πr² = 576π gives r = 24; the diameter is 2r = 48.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "circle",
-      "family:ci_reverse"
-    ],
-    "answer_verification": "val=48"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0034",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 46°. What is the measure, in degrees, of angle ABC?",
-    "answer": {
-      "type": "numeric",
-      "value": 23,
-      "accepted": [
-        "23"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 46,
-          "note": "That is the central angle; the inscribed angle is half."
-        },
-        {
-          "value": 92,
-          "note": "Halve, don't double."
-        },
-        {
-          "value": 157,
-          "note": "The inscribed angle is half the arc, not its supplement."
-        }
-      ]
-    },
-    "explanation": "An inscribed angle is half its intercepted arc: 46/2 = 23°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "inscribed",
-      "grid-in",
-      "family:ty_ci_inscribed_angle"
-    ],
-    "answer_verification": "val=23"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0035",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 60 and the central angle of the highlighted arc is 24°. What is the length of the arc, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
         "text": "4π",
         "rationale": "Use 2πr (not πr) before taking the fraction."
       },
       {
-        "id": "B",
-        "text": "120π",
-        "rationale": "This is the whole circumference, not the arc."
-      },
-      {
         "id": "C",
-        "text": "240π",
+        "text": "80π",
         "rationale": "That's the sector area, not the arc length."
       },
       {
@@ -1687,7 +1582,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "Arc length = (θ/360)·2πr = (24/360)·2π·60 = 8π.",
+    "explanation": "Arc length = (θ/360)·2πr = (72/360)·2π·20 = 8π.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -1701,13 +1596,168 @@
         "kind": "circle",
         "caption": "Circle",
         "labels": {
-          "r": "60",
-          "angle": "24°"
+          "r": "20",
+          "angle": "72°"
         },
-        "sector": 24
+        "sector": 72
       }
     },
     "answer_verification": "8π"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0033",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The graph of (x − 1)² + (y + 2)² = 64 in the xy-plane is moved 2 units to the left and 5 units up. Which equation represents the circle in its new place?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 1)² + (y − 3)² = 64",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "(x − 1)² + (y + 2)² = 67",
+        "rationale": "A move does not change the radius; it changes the center."
+      },
+      {
+        "id": "C",
+        "text": "(x + 1)² + (y + 7)² = 64",
+        "rationale": "One of the two moves goes the wrong way."
+      },
+      {
+        "id": "D",
+        "text": "(x − 3)² + (y + 7)² = 64",
+        "rationale": "The center of this circle is (3, −7), on the opposite side."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The center moves from (1, −2) to (−1, 3), and the radius stays 8.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "transformation",
+      "family:ci_moved"
+    ],
+    "answer_verification": "(x + 1)² + (y − 3)² = 64"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0034",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x + 6)² + (y − 3)² = 144 represents a circle in the xy-plane. What is the radius of the circle?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "This comes from a coordinate of the center, not from the radius."
+        },
+        {
+          "value": 24,
+          "note": "That is the diameter."
+        },
+        {
+          "value": 72,
+          "note": "Take the square root, don't halve."
+        },
+        {
+          "value": 144,
+          "note": "That is r²; take the square root."
+        }
+      ]
+    },
+    "explanation": "The right side is r² = 144, so r = 12.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "grid-in",
+      "family:ty_ci_equation"
+    ],
+    "answer_verification": "r=12"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0035",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 50 and the central angle of the highlighted arc is 36°. What is the length of the arc, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "250π",
+        "rationale": "That's the sector area, not the arc length."
+      },
+      {
+        "id": "B",
+        "text": "5π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
+      },
+      {
+        "id": "C",
+        "text": "100π",
+        "rationale": "This is the whole circumference, not the arc."
+      },
+      {
+        "id": "D",
+        "text": "10π",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Arc length = (θ/360)·2πr = (36/360)·2π·50 = 10π.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "circle",
+      "sector",
+      "family:ci_arc_sector"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "50",
+          "angle": "36°"
+        },
+        "sector": 36
+      }
+    },
+    "answer_verification": "10π"
   },
   {
     "question_id": "sat-math-circles-medium-b0036",
@@ -1721,48 +1771,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "A circular garden has a radius of 26 feet. What is its area, in square feet, in terms of π?",
+    "prompt": "Two concentric circles have radii 4 and 16. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "676π",
+        "text": "120π",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "17576π",
-        "rationale": "Area uses r², not r³."
+        "text": "240π",
+        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
       },
       {
         "id": "C",
-        "text": "26π",
-        "rationale": "Area uses r², not r."
+        "text": "72π",
+        "rationale": "Square each radius before subtracting."
       },
       {
         "id": "D",
-        "text": "52π",
-        "rationale": "This is the circumference, not the area."
+        "text": "128π",
+        "rationale": "Subtract the inner circle's part."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Area = πr² = π·26² = 676π.",
-    "estimated_time_seconds": 75,
+    "explanation": "Ring area (256 − 16)π = 240π; a 180° sector is 1/2 of it: 120π.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "ring",
+      "family:ci_ring"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "26"
-        }
-      }
-    },
-    "answer_verification": "676π"
+    "answer_verification": "120π"
   },
   {
     "question_id": "sat-math-circles-medium-b0037",
@@ -1775,39 +1816,52 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The area of a circle is 529π square units. What is the length of its diameter?",
+    "subskill": "arc_sector",
+    "prompt": "In the circle shown, the radius is 20 and the central angle of the highlighted arc is 36°. What is the length of the arc, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "529",
-        "rationale": "Take the square root of 529."
-      },
-      {
-        "id": "B",
-        "text": "1058",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "C",
-        "text": "46",
+        "text": "4π",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "5π",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "C",
+        "text": "2π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
+      },
+      {
         "id": "D",
-        "text": "23",
-        "rationale": "That is the radius; the diameter is twice it."
+        "text": "40π",
+        "rationale": "This is the whole circumference, not the arc."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A = πr² = 529π gives r = 23; the diameter is 2r = 46.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Arc length = (θ/360)·2πr = (36/360)·2π·20 = 4π.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_reverse"
+      "sector",
+      "family:ci_arc_sector"
     ],
-    "answer_verification": "val=46"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "20",
+          "angle": "36°"
+        },
+        "sector": 36
+      }
+    },
+    "answer_verification": "4π"
   },
   {
     "question_id": "sat-math-circles-medium-b0038",
@@ -1821,39 +1875,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "PT is tangent to a circle with center O at T. If PT = 5 and OP = 13, what is the radius of the circle?",
+    "prompt": "A circle has an area of 441π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "84",
+        "rationale": "Diameter is 2r."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "Subtract the squares, not the lengths."
+        "text": "441",
+        "rationale": "Take the square root of 441."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Arithmetic slip."
+        "text": "882",
+        "rationale": "This doubles 441. Find the radius, 21, first and then double it."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
+        "text": "42",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Radius ⟂ tangent, so r² = 13² − 5² = 144; r = 12.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "A = πr² = 441π gives r = 21; the diameter is 2r = 42.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "tangent",
-      "family:ci_tangent"
+      "family:ci_reverse"
     ],
-    "answer_verification": "triple 12,5,13"
+    "answer_verification": "val=42"
   },
   {
     "question_id": "sat-math-circles-medium-b0039",
@@ -1867,39 +1920,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The equation (x + 3)² + (y + 3)² = 16 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "A circle has an area of 144π. What is its diameter?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 24,
       "accepted": [
-        "4"
+        "24"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 16,
-          "note": "That is r²; take the square root."
+          "value": 144,
+          "note": "Take the square root of 144."
         },
         {
-          "value": 3,
-          "note": "The center's coordinates don't give the radius."
+          "value": 12,
+          "note": "That is the radius; the diameter is twice it."
         },
         {
-          "value": 8,
-          "note": "That is the diameter."
+          "value": 288,
+          "note": "This doubles 144. Find the radius, 12, first and then double it."
+        },
+        {
+          "value": 48,
+          "note": "Diameter is 2r."
         }
       ]
     },
-    "explanation": "The right side is r² = 16, so r = 4.",
-    "estimated_time_seconds": 75,
+    "explanation": "A = πr² = 144π gives r = 12; the diameter is 2r = 24.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "equation",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_reverse"
     ],
-    "answer_verification": "r=4"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "sat-math-circles-medium-b0040",
@@ -1912,49 +1968,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "A circular garden has a radius of 15 feet. What is its area, in square feet, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 48°. What is the measure of angle ABC?",
     "choices": [
       {
         "id": "A",
-        "text": "3375π",
-        "rationale": "Area uses r², not r³."
-      },
-      {
-        "id": "B",
-        "text": "225π",
+        "text": "24",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "96",
+        "rationale": "This doubles the arc; the angle is half of it."
+      },
+      {
         "id": "C",
-        "text": "30π",
-        "rationale": "This is the circumference, not the area."
+        "text": "156",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "D",
-        "text": "15π",
-        "rationale": "Area uses r², not r."
+        "text": "48",
+        "rationale": "That is the central angle; the inscribed angle is half."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Area = πr² = π·15² = 225π.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "An inscribed angle is half its intercepted arc: 48/2 = 24°.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "family:ci_basic"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "15"
-        }
-      }
-    },
-    "answer_verification": "225π"
+    "answer_verification": "val=24"
   },
   {
     "question_id": "sat-math-circles-medium-b0041",
@@ -1968,31 +2015,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "arc_sector",
-    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 122°. What is the measure of angle ABC?",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 30°. What is the measure of angle ABC?",
     "choices": [
       {
         "id": "A",
-        "text": "61",
-        "rationale": "Correct."
+        "text": "60",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "B",
-        "text": "122",
+        "text": "30",
         "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "C",
-        "text": "119",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
+        "text": "15",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "244",
-        "rationale": "Halve, don't double."
+        "text": "165",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 122/2 = 61°.",
+    "correct_choice": "C",
+    "explanation": "An inscribed angle is half its intercepted arc: 30/2 = 15°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -2000,7 +2047,7 @@
       "inscribed",
       "family:ci_inscribed_angle"
     ],
-    "answer_verification": "val=61"
+    "answer_verification": "val=15"
   },
   {
     "question_id": "sat-math-circles-medium-b0042",
@@ -2013,44 +2060,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "circumference_area",
-    "prompt": "The equation (x + 2)² + (y − 8)² = 121 represents a circle in the xy-plane. What is the radius of the circle?",
+    "subskill": "arc_sector",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 50°. What is the measure, in degrees, of angle ABC?",
     "answer": {
       "type": "numeric",
-      "value": 11,
+      "value": 25,
       "accepted": [
-        "11"
+        "25"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 22,
-          "note": "That is the diameter."
+          "value": 155,
+          "note": "The angle is half of the arc. This is what is left of 180°."
         },
         {
-          "value": 121,
-          "note": "That is r²; take the square root."
+          "value": 50,
+          "note": "That is the central angle; the inscribed angle is half."
         },
         {
-          "value": 60.5,
-          "note": "Take the square root, don't halve."
+          "value": 100,
+          "note": "This doubles the arc; the angle is half of it."
         },
         {
-          "value": 2,
-          "note": "The center's coordinates don't give the radius."
+          "value": 130,
+          "note": "The angle is half of the arc. This is what is left of 180°."
         }
       ]
     },
-    "explanation": "The right side is r² = 121, so r = 11.",
-    "estimated_time_seconds": 75,
+    "explanation": "An inscribed angle is half its intercepted arc: 50/2 = 25°.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "equation",
+      "inscribed",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_inscribed_angle"
     ],
-    "answer_verification": "r=11"
+    "answer_verification": "val=25"
   },
   {
     "question_id": "sat-math-circles-medium-b0043",
@@ -2064,12 +2111,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "The area of a circle is 196π square units. What is the length of its diameter?",
+    "prompt": "A circle has an area of 196π. What is its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "392",
-        "rationale": "Find r first, then double it."
+        "text": "28",
+        "rationale": "Correct."
       },
       {
         "id": "B",
@@ -2083,11 +2130,11 @@
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "Correct."
+        "text": "392",
+        "rationale": "This doubles 196. Find the radius, 14, first and then double it."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "A = πr² = 196π gives r = 14; the diameter is 2r = 28.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -2108,52 +2155,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "A circle has radius 6. What is the length of an arc with a central angle of 120°, in terms of π?",
+    "subskill": "circumference_area",
+    "prompt": "The area of a circle is 841π square units. What is the length of its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "5π",
-        "rationale": "Recheck the formula and recompute."
+        "text": "58",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12π",
-        "rationale": "This is the whole circumference, not the arc."
+        "text": "841",
+        "rationale": "Take the square root of 841."
       },
       {
         "id": "C",
-        "text": "2π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
+        "text": "1,682",
+        "rationale": "This doubles 841. Find the radius, 29, first and then double it."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "Correct."
+        "text": "116",
+        "rationale": "Diameter is 2r."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Arc length = (θ/360)·2πr = (120/360)·2π·6 = 4π.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "A = πr² = 841π gives r = 29; the diameter is 2r = 58.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "sector",
-      "family:ci_arc_sector"
+      "family:ci_reverse"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "6",
-          "angle": "120°"
-        },
-        "sector": 120
-      }
-    },
-    "answer_verification": "4π"
+    "answer_verification": "val=58"
   },
   {
     "question_id": "sat-math-circles-medium-b0045",
@@ -2166,52 +2200,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "A circle has radius 2. What is the length of an arc with a central angle of 180°, in terms of π?",
+    "subskill": "circumference_area",
+    "prompt": "The area of a circle is 100π square units. What is the length of its diameter?",
     "choices": [
       {
         "id": "A",
-        "text": "2π",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "Diameter is 2r."
       },
       {
         "id": "B",
-        "text": "3π",
-        "rationale": "Recheck the formula and recompute."
+        "text": "20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
+        "text": "100",
+        "rationale": "Take the square root of 100."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "This is the whole circumference, not the arc."
+        "text": "200",
+        "rationale": "This doubles 100. Find the radius, 10, first and then double it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Arc length = (θ/360)·2πr = (180/360)·2π·2 = 2π.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "A = πr² = 100π gives r = 10; the diameter is 2r = 20.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "circle",
-      "sector",
-      "family:ci_arc_sector"
+      "family:ci_reverse"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "2",
-          "angle": "180°"
-        },
-        "sector": 180
-      }
-    },
-    "answer_verification": "2π"
+    "answer_verification": "val=20"
   },
   {
     "question_id": "sat-math-circles-medium-b0046",
@@ -2224,40 +2245,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 16 and 29. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "subskill": "arc_sector",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 164°. What is the measure of angle ABC?",
     "choices": [
       {
         "id": "A",
-        "text": "841π/2",
-        "rationale": "Subtract the inner circle's part."
+        "text": "16",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
       },
       {
         "id": "B",
-        "text": "585π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+        "text": "328",
+        "rationale": "This doubles the arc; the angle is half of it."
       },
       {
         "id": "C",
-        "text": "585π/2",
-        "rationale": "Correct."
+        "text": "164",
+        "rationale": "That is the central angle; the inscribed angle is half."
       },
       {
         "id": "D",
-        "text": "169π/2",
-        "rationale": "Square each radius before subtracting."
+        "text": "82",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Ring area (841 − 256)π = 585π; a 180° sector is 1/2 of it: 585π/2.",
+    "correct_choice": "D",
+    "explanation": "An inscribed angle is half its intercepted arc: 164/2 = 82°.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "ring",
-      "family:ci_ring"
+      "inscribed",
+      "family:ci_inscribed_angle"
     ],
-    "answer_verification": "585π/2"
+    "answer_verification": "val=82"
   },
   {
     "question_id": "sat-math-circles-medium-b0047",
@@ -2271,7 +2292,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "circumference_area",
-    "prompt": "The equation (x − 1)² + (y − 3)² = 144 represents a circle in the xy-plane. What is the radius of the circle?",
+    "prompt": "PT is tangent to a circle with center O at T. If PT = 35 and OP = 37, what is the radius of the circle?",
     "answer": {
       "type": "numeric",
       "value": 12,
@@ -2281,33 +2302,33 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 72,
-          "note": "Take the square root, don't halve."
+          "value": 37,
+          "note": "That is the distance from P to the center."
         },
         {
-          "value": 1,
-          "note": "The center's coordinates don't give the radius."
+          "value": 2,
+          "note": "Subtract the squares, not the lengths."
         },
         {
-          "value": 24,
-          "note": "That is the diameter."
+          "value": 35,
+          "note": "That is the length of the tangent segment, not the radius."
         },
         {
           "value": 144,
-          "note": "That is r²; take the square root."
+          "note": "That is the square of the radius; take the square root."
         }
       ]
     },
-    "explanation": "The right side is r² = 144, so r = 12.",
-    "estimated_time_seconds": 75,
+    "explanation": "The radius to T is perpendicular to the tangent, so OP is the hypotenuse of a right triangle. Then r² = 37² − 35² = 144, and r = 12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "circle",
-      "equation",
+      "tangent",
       "grid-in",
-      "family:ty_ci_equation"
+      "family:ty_ci_tangent"
     ],
-    "answer_verification": "r=12"
+    "answer_verification": "triple 12,35,37"
   },
   {
     "question_id": "sat-math-circles-medium-b0048",
@@ -2321,273 +2342,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 2 and 9. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "prompt": "The equation (x + 2)² + (y + 3)² = 64 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "77π/2",
+        "text": "(−2, −3)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "81π/2",
-        "rationale": "Subtract the inner circle's part."
-      },
-      {
-        "id": "C",
-        "text": "77π",
-        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
-      },
-      {
-        "id": "D",
-        "text": "49π/2",
-        "rationale": "Square each radius before subtracting."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Ring area (81 − 4)π = 77π; a 180° sector is 1/2 of it: 77π/2.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "ring",
-      "family:ci_ring"
-    ],
-    "answer_verification": "77π/2"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0049",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 142°. What is the measure of the inscribed angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "71",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "284",
-        "rationale": "Halve, don't double."
-      },
-      {
-        "id": "C",
-        "text": "109",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
-      },
-      {
-        "id": "D",
-        "text": "142",
-        "rationale": "That is the central angle; the inscribed angle is half."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 142/2 = 71°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
-    ],
-    "answer_verification": "val=71"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0050",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "circumference_area",
-    "prompt": "The equation (x + 6)² + (y + 5)² = 16 represents a circle in the xy-plane. What is the radius of the circle?",
-    "answer": {
-      "type": "numeric",
-      "value": 4,
-      "accepted": [
-        "4"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 8,
-          "note": "That is the diameter."
-        },
-        {
-          "value": 6,
-          "note": "The center's coordinates don't give the radius."
-        },
-        {
-          "value": 16,
-          "note": "That is r²; take the square root."
-        }
-      ]
-    },
-    "explanation": "The right side is r² = 16, so r = 4.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "circle",
-      "equation",
-      "grid-in",
-      "family:ty_ci_equation"
-    ],
-    "answer_verification": "r=4"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0051",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "From a point P outside a circle, a tangent segment to the circle has length 7. If P is 25 units from the center of the circle, what is the radius of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "Subtract the squares, not the lengths."
-      },
-      {
-        "id": "D",
-        "text": "26",
-        "rationale": "The distance to the center is the hypotenuse; subtract."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Radius ⟂ tangent, so r² = 25² − 7² = 576; r = 24.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "tangent",
-      "family:ci_tangent"
-    ],
-    "answer_verification": "triple 24,7,25"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0052",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "In the circle shown, the radius is 27 and the central angle of the highlighted arc is 40°. What is the length of the arc, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3π",
-        "rationale": "Use 2πr (not πr) before taking the fraction."
-      },
-      {
-        "id": "B",
-        "text": "6π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "81π",
-        "rationale": "That's the sector area, not the arc length."
-      },
-      {
-        "id": "D",
-        "text": "54π",
-        "rationale": "This is the whole circumference, not the arc."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Arc length = (θ/360)·2πr = (40/360)·2π·27 = 6π.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "geometry",
-      "circle",
-      "sector",
-      "family:ci_arc_sector"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "27",
-          "angle": "40°"
-        },
-        "sector": 40
-      }
-    },
-    "answer_verification": "6π"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0053",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The equation (x + 6)² + (y + 2)² = 144 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(−6, −2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "(−2, −6)",
+        "text": "(−3, −2)",
         "rationale": "The x-coordinate comes from the x-term."
       },
       {
         "id": "C",
-        "text": "(−6, 2)",
-        "rationale": "Check the sign of the y-coordinate."
+        "text": "(2, 3)",
+        "rationale": "x + 2 is 0 at x = −2, and y + 3 is 0 at y = −3."
       },
       {
         "id": "D",
-        "text": "(6, 2)",
-        "rationale": "The center is (h, k) in (x − h)² + (y − k)²; the signs flip from what's written."
+        "text": "(−2, 3)",
+        "rationale": "y + 3 is 0 at y = −3, not at y = 3."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (−6, −2).",
+    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (−2, −3).",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -2595,297 +2374,10 @@
       "equation",
       "family:ci_equation"
     ],
-    "answer_verification": "center (-6,-2)"
+    "answer_verification": "center (-2,-3)"
   },
   {
-    "question_id": "sat-math-circles-medium-b0054",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "A circle has an area of 625π. What is its diameter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1250",
-        "rationale": "Find r first, then double it."
-      },
-      {
-        "id": "B",
-        "text": "50",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "25",
-        "rationale": "That is the radius; the diameter is twice it."
-      },
-      {
-        "id": "D",
-        "text": "625",
-        "rationale": "Take the square root of 625."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A = πr² = 625π gives r = 25; the diameter is 2r = 50.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "circle",
-      "family:ci_reverse"
-    ],
-    "answer_verification": "val=50"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0055",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "circumference_area",
-    "prompt": "A circle has an area of 81π. What is its diameter?",
-    "answer": {
-      "type": "numeric",
-      "value": 18,
-      "accepted": [
-        "18"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 162,
-          "note": "Find r first, then double it."
-        },
-        {
-          "value": 36,
-          "note": "Diameter is 2r."
-        },
-        {
-          "value": 81,
-          "note": "Take the square root of 81."
-        },
-        {
-          "value": 9,
-          "note": "That is the radius; the diameter is twice it."
-        }
-      ]
-    },
-    "explanation": "A = πr² = 81π gives r = 9; the diameter is 2r = 18.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "circle",
-      "grid-in",
-      "family:ty_ci_reverse"
-    ],
-    "answer_verification": "val=18"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0056",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "The circle shown has radius 55. What is its area, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "166375π",
-        "rationale": "Area uses r², not r³."
-      },
-      {
-        "id": "B",
-        "text": "110π",
-        "rationale": "This is the circumference, not the area."
-      },
-      {
-        "id": "C",
-        "text": "55π",
-        "rationale": "Area uses r², not r."
-      },
-      {
-        "id": "D",
-        "text": "3025π",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Area = πr² = π·55² = 3025π.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "geometry",
-      "circle",
-      "family:ci_basic"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "circle",
-        "caption": "Circle",
-        "labels": {
-          "r": "55"
-        }
-      }
-    },
-    "answer_verification": "3025π"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0057",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "arc_sector",
-    "prompt": "An inscribed angle in a circle intercepts an arc of 76°. What is the measure of the inscribed angle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "38",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "142",
-        "rationale": "The inscribed angle is half the arc, not its supplement."
-      },
-      {
-        "id": "C",
-        "text": "76",
-        "rationale": "That is the central angle; the inscribed angle is half."
-      },
-      {
-        "id": "D",
-        "text": "152",
-        "rationale": "Halve, don't double."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "An inscribed angle is half its intercepted arc: 76/2 = 38°.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "inscribed",
-      "family:ci_inscribed_angle"
-    ],
-    "answer_verification": "val=38"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0058",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "circumference_area",
-    "prompt": "PT is tangent to a circle with center O at T. If PT = 30 and OP = 78, what is the radius of the circle?",
-    "answer": {
-      "type": "numeric",
-      "value": 72,
-      "accepted": [
-        "72"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 79,
-          "note": "The distance to the center is the hypotenuse; subtract."
-        },
-        {
-          "value": 48,
-          "note": "Subtract the squares, not the lengths."
-        },
-        {
-          "value": 30,
-          "note": "That is the tangent length, not the radius."
-        }
-      ]
-    },
-    "explanation": "Radius ⟂ tangent, so r² = 78² − 30² = 5184; r = 72.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "tangent",
-      "grid-in",
-      "family:ty_ci_tangent"
-    ],
-    "answer_verification": "triple 72,30,78"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0059",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "circles",
-    "lesson_id": "sat-math-circles-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "circumference_area",
-    "prompt": "Two concentric circles have radii 17 and 30. A 90° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "169π/4",
-        "rationale": "Square each radius before subtracting."
-      },
-      {
-        "id": "B",
-        "text": "611π/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "611π",
-        "rationale": "Take the fraction 90/360 = 1/4 of the ring."
-      },
-      {
-        "id": "D",
-        "text": "225π",
-        "rationale": "Subtract the inner circle's part."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Ring area (900 − 289)π = 611π; a 90° sector is 1/4 of it: 611π/4.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "circle",
-      "ring",
-      "family:ci_ring"
-    ],
-    "answer_verification": "611π/4"
-  },
-  {
-    "question_id": "sat-math-circles-medium-b0060",
+    "question_id": "sat-math-circles-medium-b0049",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -2900,13 +2392,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "34",
-        "rationale": "Correct."
+        "text": "578",
+        "rationale": "This doubles 289. Find the radius, 17, first and then double it."
       },
       {
         "id": "B",
-        "text": "578",
-        "rationale": "Find r first, then double it."
+        "text": "17",
+        "rationale": "That is the radius; the diameter is twice it."
       },
       {
         "id": "C",
@@ -2915,11 +2407,11 @@
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "That is the radius; the diameter is twice it."
+        "text": "34",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "A = πr² = 289π gives r = 17; the diameter is 2r = 34.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -2928,5 +2420,539 @@
       "family:ci_reverse"
     ],
     "answer_verification": "val=34"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0050",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x − 5)² + (y + 3)² = 64 represents a circle in the xy-plane. What is the radius of the circle?",
+    "answer": {
+      "type": "numeric",
+      "value": 8,
+      "accepted": [
+        "8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 64,
+          "note": "That is r²; take the square root."
+        },
+        {
+          "value": 32,
+          "note": "Take the square root, don't halve."
+        },
+        {
+          "value": 16,
+          "note": "That is the diameter."
+        },
+        {
+          "value": 5,
+          "note": "This comes from a coordinate of the center, not from the radius."
+        }
+      ]
+    },
+    "explanation": "The right side is r² = 64, so r = 8.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "grid-in",
+      "family:ty_ci_equation"
+    ],
+    "answer_verification": "r=8"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0051",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "Two concentric circles have radii 20 and 34. A 90° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "49π",
+        "rationale": "Square each radius before subtracting."
+      },
+      {
+        "id": "B",
+        "text": "289π",
+        "rationale": "Subtract the inner circle's part."
+      },
+      {
+        "id": "C",
+        "text": "189π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "756π",
+        "rationale": "Take the fraction 90/360 = 1/4 of the ring."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Ring area (1,156 − 400)π = 756π; a 90° sector is 1/4 of it: 189π.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "circle",
+      "ring",
+      "family:ci_ring"
+    ],
+    "answer_verification": "189π"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0052",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x − 1)² + (y + 8)² = 25 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−8, 1)",
+        "rationale": "The x-coordinate comes from the x-term."
+      },
+      {
+        "id": "B",
+        "text": "(1, −8)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−1, 8)",
+        "rationale": "x − 1 is 0 at x = 1, and y + 8 is 0 at y = −8."
+      },
+      {
+        "id": "D",
+        "text": "(1, 8)",
+        "rationale": "y + 8 is 0 at y = −8, not at y = 8."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (1, −8).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "family:ci_equation"
+    ],
+    "answer_verification": "center (1,-8)"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0053",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The area of a circle is 144π square units. What is the length of its diameter?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "That is the radius; the diameter is twice it."
+      },
+      {
+        "id": "B",
+        "text": "288",
+        "rationale": "This doubles 144. Find the radius, 12, first and then double it."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "144",
+        "rationale": "Take the square root of 144."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A = πr² = 144π gives r = 12; the diameter is 2r = 24.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "circle",
+      "family:ci_reverse"
+    ],
+    "answer_verification": "val=24"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0054",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_sector",
+    "prompt": "A circle has radius 20. What is the length of an arc with a central angle of 18°, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "π",
+        "rationale": "Use 2πr (not πr) before taking the fraction."
+      },
+      {
+        "id": "B",
+        "text": "40π",
+        "rationale": "This is the whole circumference, not the arc."
+      },
+      {
+        "id": "C",
+        "text": "20π",
+        "rationale": "That's the sector area, not the arc length."
+      },
+      {
+        "id": "D",
+        "text": "2π",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Arc length = (θ/360)·2πr = (18/360)·2π·20 = 2π.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "geometry",
+      "circle",
+      "sector",
+      "family:ci_arc_sector"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "20",
+          "angle": "18°"
+        },
+        "sector": 18
+      }
+    },
+    "answer_verification": "2π"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0055",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "arc_sector",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 154°. What is the measure, in degrees, of angle ABC?",
+    "answer": {
+      "type": "numeric",
+      "value": 77,
+      "accepted": [
+        "77"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 308,
+          "note": "This doubles the arc; the angle is half of it."
+        },
+        {
+          "value": 154,
+          "note": "That is the central angle; the inscribed angle is half."
+        },
+        {
+          "value": 26,
+          "note": "The angle is half of the arc. This is what is left of 180°."
+        },
+        {
+          "value": 103,
+          "note": "The angle is half of the arc. This is what is left of 180°."
+        }
+      ]
+    },
+    "explanation": "An inscribed angle is half its intercepted arc: 154/2 = 77°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "circle",
+      "inscribed",
+      "grid-in",
+      "family:ty_ci_inscribed_angle"
+    ],
+    "answer_verification": "val=77"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0056",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The equation (x − 4)² + (y − 2)² = 100 represents a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(4, −2)",
+        "rationale": "y − 2 is 0 at y = 2, not at y = −2."
+      },
+      {
+        "id": "B",
+        "text": "(4, 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(−4, −2)",
+        "rationale": "x − 4 is 0 at x = 4, and y − 2 is 0 at y = 2."
+      },
+      {
+        "id": "D",
+        "text": "(2, 4)",
+        "rationale": "The x-coordinate comes from the x-term."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The standard form (x − h)² + (y − k)² = r² has center (h, k) = (4, 2).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "circle",
+      "equation",
+      "family:ci_equation"
+    ],
+    "answer_verification": "center (4,2)"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0057",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "The circle shown has radius 16. What is its area, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "256π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "16π",
+        "rationale": "Area uses r², not r."
+      },
+      {
+        "id": "C",
+        "text": "32π",
+        "rationale": "This is the circumference, not the area."
+      },
+      {
+        "id": "D",
+        "text": "4,096π",
+        "rationale": "Area uses r², not r³."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Area = πr² = π·16² = 256π.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "geometry",
+      "circle",
+      "family:ci_basic"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "circle",
+        "caption": "Circle",
+        "labels": {
+          "r": "16"
+        }
+      }
+    },
+    "answer_verification": "256π"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0058",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "arc_sector",
+    "prompt": "Points A, B, and C lie on a circle, and arc AC (not containing B) measures 72°. What is the measure, in degrees, of angle ABC?",
+    "answer": {
+      "type": "numeric",
+      "value": 36,
+      "accepted": [
+        "36"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 72,
+          "note": "That is the central angle; the inscribed angle is half."
+        },
+        {
+          "value": 144,
+          "note": "This doubles the arc; the angle is half of it."
+        },
+        {
+          "value": 108,
+          "note": "The angle is half of the arc. This is what is left of 180°."
+        }
+      ]
+    },
+    "explanation": "An inscribed angle is half its intercepted arc: 72/2 = 36°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "circle",
+      "inscribed",
+      "grid-in",
+      "family:ty_ci_inscribed_angle"
+    ],
+    "answer_verification": "val=36"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0059",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "circumference_area",
+    "prompt": "Two concentric circles have radii 21 and 36. A 180° sector is cut from the ring between them. What is the area of that piece of the ring, in terms of π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "855π/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "855π",
+        "rationale": "Take the fraction 180/360 = 1/2 of the ring."
+      },
+      {
+        "id": "C",
+        "text": "225π/2",
+        "rationale": "Square each radius before subtracting."
+      },
+      {
+        "id": "D",
+        "text": "648π",
+        "rationale": "Subtract the inner circle's part."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Ring area (1,296 − 441)π = 855π; a 180° sector is 1/2 of it: 855π/2.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "circle",
+      "ring",
+      "family:ci_ring"
+    ],
+    "answer_verification": "855π/2"
+  },
+  {
+    "question_id": "sat-math-circles-medium-b0060",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "circles",
+    "lesson_id": "sat-math-circles-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "arc_sector",
+    "prompt": "An inscribed angle in a circle intercepts an arc of 86°. What is the measure of the inscribed angle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "43",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "137",
+        "rationale": "The angle is half of the arc. This is what is left of 180°."
+      },
+      {
+        "id": "C",
+        "text": "172",
+        "rationale": "This doubles the arc; the angle is half of it."
+      },
+      {
+        "id": "D",
+        "text": "86",
+        "rationale": "That is the central angle; the inscribed angle is half."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "An inscribed angle is half its intercepted arc: 86/2 = 43°.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "circle",
+      "inscribed",
+      "family:ci_inscribed_angle"
+    ],
+    "answer_verification": "val=43"
   }
 ]

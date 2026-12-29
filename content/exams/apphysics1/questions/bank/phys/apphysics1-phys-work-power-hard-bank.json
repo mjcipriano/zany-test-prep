@@ -10,39 +10,87 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "An 8 kg sled starts from rest and is pushed 3 m across a floor by a horizontal force of 34 N. A friction force of 33 N opposes the motion. What is its kinetic energy after the 3 m?",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.3 m to an extension of 0.5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "3 J",
-        "rationale": "Correct."
+        "text": "3.2 J",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
       },
       {
         "id": "B",
-        "text": "201 J",
-        "rationale": "Friction does negative work."
+        "text": "6.4 J",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "99 J",
-        "rationale": "That is the energy dissipated by friction."
+        "text": "4.8 J",
+        "rationale": "That uses the first force for the whole stretch; the area is a trapezoid."
       },
       {
         "id": "D",
-        "text": "6 J",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "1.6 J",
+        "rationale": "The work is not ½k(Δx)²: the force is already above zero at the start. Find the area between the two extensions."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Net work = (34 − 33)(3) = 3 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(24 N + 40 N)(0.2 m) = 6.4 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "work",
-      "family:we_work"
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=3 J"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 40,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                40
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 40). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 40."
+      }
+    },
+    "answer_verification": "6.4 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-hard-b0002",
@@ -55,39 +103,87 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "power",
-    "prompt": "A lift raises a 50 kg load 6 m at constant speed in 10 s. What is its power output? Use g = 10 m/s².",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.1 m to an extension of 0.3 m?",
     "choices": [
       {
         "id": "A",
-        "text": "30000 W",
-        "rationale": "Divide by the time."
+        "text": "6.75 J",
+        "rationale": "That is the work from the natural length. Subtract the work up to the first extension."
       },
       {
         "id": "B",
-        "text": "3000 W",
-        "rationale": "That is the work; divide by the time."
+        "text": "1.5 J",
+        "rationale": "That is one fourth of the answer. Look for a factor of ½ used twice."
       },
       {
         "id": "C",
-        "text": "300 W",
+        "text": "6 J",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30 W",
-        "rationale": "The force needed is the weight, mg."
+        "text": "3 J",
+        "rationale": "The work is not ½k(Δx)²: the force is already above zero at the start. Find the area between the two extensions."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Work = mgh = (50)(10)(6) = 3000 J, so P = 3000/10 = 300 W.",
-    "estimated_time_seconds": 80,
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(15 N + 45 N)(0.2 m) = 6 J.",
+    "estimated_time_seconds": 90,
     "tags": [
       "energy",
-      "power",
-      "family:we_power"
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
     ],
-    "answer_verification": "val=300 W"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 75,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                75
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 75). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 75."
+      }
+    },
+    "answer_verification": "6 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-hard-b0003",
@@ -101,38 +197,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power",
-    "prompt": "A lift raises a 30 kg load 4 m at constant speed in 5 s. What is its power output? Use g = 10 m/s².",
+    "prompt": "A crane raises a 20 kg load 9 m at constant speed in 6 s. What is its power output? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "24 W",
+        "text": "30 W",
         "rationale": "The force needed is the weight, mg."
       },
       {
         "id": "B",
-        "text": "240 W",
+        "text": "300 W",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1200 W",
+        "text": "1800 W",
         "rationale": "That is the work; divide by the time."
       },
       {
         "id": "D",
-        "text": "6000 W",
+        "text": "10800 W",
         "rationale": "Divide by the time."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Work = mgh = (30)(10)(4) = 1200 J, so P = 1200/5 = 240 W.",
+    "explanation": "Work = mgh = (20)(10)(9) = 1800 J, so P = 1800/6 = 300 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "power",
       "family:we_power"
     ],
-    "answer_verification": "val=240 W"
+    "answer_verification": "val=300 W"
   },
   {
     "question_id": "apphysics1-phys-work-power-hard-b0004",
@@ -146,38 +242,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work_energy_theorem",
-    "prompt": "A 2 kg block starts from rest and is pushed 2 m across a floor by a horizontal force of 36 N. A friction force of 31 N opposes the motion. What is its kinetic energy after the 2 m?",
+    "prompt": "An 8 kg crate starts from rest and is pushed 5 m across a floor by a horizontal force of 36 N. A friction force of 27 N opposes the motion. What is its kinetic energy after the 5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "72 J",
-        "rationale": "Friction removes some of that energy."
+        "text": "90 J",
+        "rationale": "That is twice the answer. Look for a factor of ½ left out, or a 2 used twice."
       },
       {
         "id": "B",
-        "text": "10 J",
-        "rationale": "Correct."
+        "text": "315 J",
+        "rationale": "Friction does negative work."
       },
       {
         "id": "C",
-        "text": "62 J",
+        "text": "135 J",
         "rationale": "That is the energy dissipated by friction."
       },
       {
         "id": "D",
-        "text": "134 J",
-        "rationale": "Friction does negative work."
+        "text": "45 J",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Net work = (36 − 31)(2) = 10 J, which equals the change in kinetic energy.",
+    "correct_choice": "D",
+    "explanation": "Net work = (36 − 27)(5) = 45 J, which equals the change in kinetic energy.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
       "work",
       "family:we_work"
     ],
-    "answer_verification": "val=10 J"
+    "answer_verification": "val=45 J"
   },
   {
     "question_id": "apphysics1-phys-work-power-hard-b0005",
@@ -191,166 +287,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work_energy_theorem",
-    "prompt": "A 4 kg sled starts from rest and is pushed 12 m across a floor by a horizontal force of 34 N. A friction force of 14 N opposes the motion. What is its kinetic energy after the 12 m?",
+    "prompt": "The graph shows the net force on a crate as it moves along a straight, level track, plotted against its position. The crate has a mass of 4 kg and starts from rest at x = 0. What is its speed at x = 7 m?",
     "choices": [
       {
         "id": "A",
-        "text": "408 J",
-        "rationale": "Friction removes some of that energy."
+        "text": "0.3 m/s",
+        "rationale": "That is one tenth of the answer. Check the decimal point, and whether g was left out."
       },
       {
         "id": "B",
-        "text": "168 J",
-        "rationale": "That is the energy dissipated by friction."
-      },
-      {
-        "id": "C",
-        "text": "240 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "576 J",
-        "rationale": "Friction does negative work."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Net work = (34 − 14)(12) = 240 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=240 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0006",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "A 4 kg crate starts from rest and is pushed 4 m across a floor by a horizontal force of 25 N. A friction force of 4 N opposes the motion. What is its kinetic energy after the 4 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "100 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "B",
-        "text": "116 J",
-        "rationale": "Friction does negative work."
-      },
-      {
-        "id": "C",
-        "text": "84 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "16 J",
-        "rationale": "That is the energy dissipated by friction."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Net work = (25 − 4)(4) = 84 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=84 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0007",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "An 8 kg cart starts from rest and is pushed 9 m across a floor by a horizontal force of 22 N. A friction force of 5 N opposes the motion. What is its kinetic energy after the 9 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "198 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "B",
-        "text": "153 J",
+        "text": "3 m/s",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "243 J",
-        "rationale": "Friction does negative work."
+        "text": "2 m/s",
+        "rationale": "Close, but a value was misread. Read the figure again, tick by tick."
       },
       {
         "id": "D",
-        "text": "45 J",
-        "rationale": "That is the energy dissipated by friction."
+        "text": "1.5 m/s",
+        "rationale": "Set the work equal to ½mv²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Net work = (22 − 5)(9) = 153 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=153 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0008",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "The graph shows the net force on a sled as it moves along a straight, level track, plotted against its position. By how much does the sled's kinetic energy change from x = 0 to x = 5 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−16 J",
-        "rationale": "Area above the axis is positive work and area below it is negative work."
-      },
-      {
-        "id": "C",
-        "text": "12 J",
-        "rationale": "Find each area with its sign and add."
-      },
-      {
-        "id": "D",
-        "text": "−24 J",
-        "rationale": "That is the work done while the force is negative only."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The change in kinetic energy equals the net work, the signed area: 40 J above the axis and −24 J below it, a total of 16 J.",
+    "explanation": "The work done is the area under the graph, 18 J, and it becomes kinetic energy: ½(4)v² = 18, so v = 3 m/s.",
     "estimated_time_seconds": 90,
     "tags": [
       "energy",
@@ -366,12 +327,12 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Force on a sled",
+        "caption": "Force on a crate",
         "x_label": "Position (m)",
         "y_label": "Force (N)",
         "x_min": 0,
-        "x_max": 5,
-        "y_min": -16,
+        "x_max": 7,
+        "y_min": 0,
         "y_max": 16,
         "x_ticks": [
           0,
@@ -379,13 +340,11 @@
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7
         ],
         "y_ticks": [
-          -16,
-          -12,
-          -8,
-          -4,
           0,
           4,
           8,
@@ -397,30 +356,30 @@
             "points": [
               [
                 0,
-                16
+                0
               ],
               [
-                2,
-                16
-              ],
-              [
-                4,
-                -16
+                3,
+                4
               ],
               [
                 5,
-                -16
+                4
+              ],
+              [
+                7,
+                0
               ]
             ]
           }
         ],
-        "alt": "The line runs from (0, 16) through (2, 16), (4, −16) to (5, −16). Horizontal axis: Position (m), 0 to 5. Vertical axis: Force (N), −16 to 16."
+        "alt": "The line runs from (0, 0) through (3, 4), (5, 4) to (7, 0). Horizontal axis: Position (m), 0 to 7. Vertical axis: Force (N), 0 to 16."
       }
     },
-    "answer_verification": "16 J"
+    "answer_verification": "3 m/s"
   },
   {
-    "question_id": "apphysics1-phys-work-power-hard-b0009",
+    "question_id": "apphysics1-phys-work-power-hard-b0006",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -431,211 +390,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "work_energy_theorem",
-    "prompt": "A 4 kg cart starts from rest and is pushed 12 m across a floor by a horizontal force of 27 N. A friction force of 17 N opposes the motion. What is its kinetic energy after the 12 m?",
+    "prompt": "The graph shows the net force on a box as it moves along a straight, level track, plotted against its position. The box has a mass of 2 kg and starts from rest at x = 0. What is its speed at x = 5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "120 J",
-        "rationale": "Correct."
+        "text": "36 m/s",
+        "rationale": "That is v². Take the square root."
       },
       {
         "id": "B",
-        "text": "204 J",
-        "rationale": "That is the energy dissipated by friction."
+        "text": "18 m/s",
+        "rationale": "That is W/m. Set the work equal to ½mv² and solve for v."
       },
       {
         "id": "C",
-        "text": "324 J",
-        "rationale": "Friction removes some of that energy."
+        "text": "3 m/s",
+        "rationale": "Set the work equal to ½mv²."
       },
       {
         "id": "D",
-        "text": "528 J",
-        "rationale": "Friction does negative work."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Net work = (27 − 17)(12) = 120 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=120 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "An 8 kg cart starts from rest and is pushed 12 m across a floor by a horizontal force of 36 N. A friction force of 7 N opposes the motion. What is its kinetic energy after the 12 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "84 J",
-        "rationale": "That is the energy dissipated by friction."
-      },
-      {
-        "id": "B",
-        "text": "516 J",
-        "rationale": "Friction does negative work."
-      },
-      {
-        "id": "C",
-        "text": "432 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "D",
-        "text": "348 J",
+        "text": "6 m/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Net work = (36 − 7)(12) = 348 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=348 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "A 4 kg block starts from rest and is pushed 11 m across a floor by a horizontal force of 30 N. A friction force of 21 N opposes the motion. What is its kinetic energy after the 11 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "330 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "B",
-        "text": "561 J",
-        "rationale": "Friction does negative work."
-      },
-      {
-        "id": "C",
-        "text": "231 J",
-        "rationale": "That is the energy dissipated by friction."
-      },
-      {
-        "id": "D",
-        "text": "99 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Net work = (30 − 21)(11) = 99 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=99 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0012",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "An 8 kg block starts from rest and is pushed 7 m across a floor by a horizontal force of 21 N. A friction force of 20 N opposes the motion. What is its kinetic energy after the 7 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "147 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "B",
-        "text": "287 J",
-        "rationale": "Friction does negative work."
-      },
-      {
-        "id": "C",
-        "text": "140 J",
-        "rationale": "That is the energy dissipated by friction."
-      },
-      {
-        "id": "D",
-        "text": "7 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Net work = (21 − 20)(7) = 7 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=7 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "The graph shows the net force on a box as it moves along a straight, level track, plotted against its position. By how much does the box's kinetic energy change from x = 0 to x = 7 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−28 J",
-        "rationale": "That is the work done while the force is negative only."
-      },
-      {
-        "id": "B",
-        "text": "−12 J",
-        "rationale": "Find each area with its sign and add."
-      },
-      {
-        "id": "C",
-        "text": "−8 J",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "48 J",
-        "rationale": "Work done by a force in the negative direction is negative; it is subtracted."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The change in kinetic energy equals the net work, the signed area: 20 J above the axis and −28 J below it, a total of −8 J.",
+    "explanation": "The work done is the area under the graph, 36 J, and it becomes kinetic energy: ½(2)v² = 36, so v = 6 m/s.",
     "estimated_time_seconds": 90,
     "tags": [
       "energy",
@@ -655,55 +434,53 @@
         "x_label": "Position (m)",
         "y_label": "Force (N)",
         "x_min": 0,
-        "x_max": 7,
-        "y_min": -8,
-        "y_max": 8,
+        "x_max": 5,
+        "y_min": 0,
+        "y_max": 16,
         "x_ticks": [
           0,
           1,
           2,
           3,
           4,
-          5,
-          6,
-          7
+          5
         ],
         "y_ticks": [
-          -8,
-          -4,
           0,
           4,
-          8
+          8,
+          12,
+          16
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                8
+                0
               ],
               [
-                2,
-                8
+                3,
+                12
               ],
               [
                 4,
-                -8
+                12
               ],
               [
-                7,
-                -8
+                5,
+                0
               ]
             ]
           }
         ],
-        "alt": "The line runs from (0, 8) through (2, 8), (4, −8) to (7, −8). Horizontal axis: Position (m), 0 to 7. Vertical axis: Force (N), −8 to 8."
+        "alt": "The line runs from (0, 0) through (3, 12), (4, 12) to (5, 0). Horizontal axis: Position (m), 0 to 5. Vertical axis: Force (N), 0 to 16."
       }
     },
-    "answer_verification": "−8 J"
+    "answer_verification": "6 m/s"
   },
   {
-    "question_id": "apphysics1-phys-work-power-hard-b0014",
+    "question_id": "apphysics1-phys-work-power-hard-b0007",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -714,31 +491,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "power",
-    "prompt": "A lift raises an 80 kg load 3 m at constant speed in 8 s. What is its power output? Use g = 10 m/s².",
+    "prompt": "A crane raises a 60 kg load 5 m at constant speed in 10 s. What is its power output? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "2400 W",
+        "text": "3000 W",
         "rationale": "That is the work; divide by the time."
       },
       {
         "id": "B",
-        "text": "19200 W",
-        "rationale": "Divide by the time."
+        "text": "30 W",
+        "rationale": "The force needed is the weight, mg."
       },
       {
         "id": "C",
-        "text": "300 W",
-        "rationale": "Correct."
+        "text": "30000 W",
+        "rationale": "Divide by the time."
       },
       {
         "id": "D",
-        "text": "30 W",
-        "rationale": "The force needed is the weight, mg."
+        "text": "300 W",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Work = mgh = (80)(10)(3) = 2400 J, so P = 2400/8 = 300 W.",
+    "correct_choice": "D",
+    "explanation": "Work = mgh = (60)(10)(5) = 3000 J, so P = 3000/10 = 300 W.",
     "estimated_time_seconds": 80,
     "tags": [
       "energy",
@@ -748,52 +525,7 @@
     "answer_verification": "val=300 W"
   },
   {
-    "question_id": "apphysics1-phys-work-power-hard-b0015",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "energy",
-    "skill": "work_power",
-    "lesson_id": "apphysics1-phys-work-power-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "work_energy_theorem",
-    "prompt": "A 2 kg sled starts from rest and is pushed 2 m across a floor by a horizontal force of 25 N. A friction force of 2 N opposes the motion. What is its kinetic energy after the 2 m?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4 J",
-        "rationale": "That is the energy dissipated by friction."
-      },
-      {
-        "id": "B",
-        "text": "50 J",
-        "rationale": "Friction removes some of that energy."
-      },
-      {
-        "id": "C",
-        "text": "54 J",
-        "rationale": "Friction does negative work."
-      },
-      {
-        "id": "D",
-        "text": "46 J",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Net work = (25 − 2)(2) = 46 J, which equals the change in kinetic energy.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "energy",
-      "work",
-      "family:we_work"
-    ],
-    "answer_verification": "val=46 J"
-  },
-  {
-    "question_id": "apphysics1-phys-work-power-hard-b0016",
+    "question_id": "apphysics1-phys-work-power-hard-b0008",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -804,31 +536,169 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "spring_energy",
-    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.2 m to an extension of 0.5 m?",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.1 m to an extension of 0.5 m?",
     "choices": [
       {
         "id": "A",
-        "text": "4.5 J",
+        "text": "20 J",
         "rationale": "The work is not ½k(Δx)²: the force is already above zero at the start. Find the area between the two extensions."
       },
       {
         "id": "B",
-        "text": "12.5 J",
-        "rationale": "That is the work from the natural length. Subtract the work up to the first extension."
+        "text": "10 J",
+        "rationale": "That uses the first force for the whole stretch; the area is a trapezoid."
       },
       {
         "id": "C",
-        "text": "10.5 J",
+        "text": "31.25 J",
+        "rationale": "That is the work from the natural length. Subtract the work up to the first extension."
+      },
+      {
+        "id": "D",
+        "text": "30 J",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(25 N + 125 N)(0.4 m) = 30 J.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 125,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          25,
+          50,
+          75,
+          100,
+          125
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                125
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 125). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 125."
+      }
+    },
+    "answer_verification": "30 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0009",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "work_energy_theorem",
+    "prompt": "A 4 kg crate starts from rest and is pushed 12 m across a floor by a horizontal force of 23 N. A friction force of 16 N opposes the motion. What is its kinetic energy after the 12 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "276 J",
+        "rationale": "Friction removes some of that energy."
+      },
+      {
+        "id": "C",
+        "text": "192 J",
+        "rationale": "That is the energy dissipated by friction."
+      },
+      {
+        "id": "D",
+        "text": "468 J",
+        "rationale": "Friction does negative work."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Net work = (23 − 16)(12) = 84 J, which equals the change in kinetic energy.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "work",
+      "family:we_work"
+    ],
+    "answer_verification": "val=84 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0010",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.1 m to an extension of 0.2 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.5 J",
+        "rationale": "The work is not ½k(Δx)²: the force is already above zero at the start. Find the area between the two extensions."
+      },
+      {
+        "id": "B",
+        "text": "1 J",
+        "rationale": "That uses the first force for the whole stretch; the area is a trapezoid."
+      },
+      {
+        "id": "C",
+        "text": "1.5 J",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15 J",
-        "rationale": "That uses the final force for the whole stretch; the area is a trapezoid."
+        "text": "0.75 J",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(20 N + 50 N)(0.3 m) = 10.5 J.",
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(10 N + 20 N)(0.1 m) = 1.5 J.",
     "estimated_time_seconds": 90,
     "tags": [
       "energy",
@@ -883,6 +753,427 @@
         "alt": "The line runs from (0, 0) to (0.5, 50). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 50."
       }
     },
-    "answer_verification": "10.5 J"
+    "answer_verification": "1.5 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "work_energy_theorem",
+    "prompt": "The graph shows the net force on a box as it moves along a straight, level track, plotted against its position. The box has a mass of 8 kg and starts from rest at x = 0. What is its speed at x = 4 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9 m/s",
+        "rationale": "That is v². Take the square root."
+      },
+      {
+        "id": "B",
+        "text": "4.5 m/s",
+        "rationale": "That is W/m. Set the work equal to ½mv² and solve for v."
+      },
+      {
+        "id": "C",
+        "text": "36 m/s",
+        "rationale": "That is the work in joules, not a speed."
+      },
+      {
+        "id": "D",
+        "text": "3 m/s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The work done is the area under the graph, 36 J, and it becomes kinetic energy: ½(8)v² = 36, so v = 3 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "work",
+      "area",
+      "work_energy",
+      "figure",
+      "graph",
+      "fig:pf_force_position",
+      "family:pf_work_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force on a box",
+        "x_label": "Position (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 4,
+        "y_min": 0,
+        "y_max": 16,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                12
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 8) through (3, 8), (3, 12) to (4, 12). Horizontal axis: Position (m), 0 to 4. Vertical axis: Force (N), 0 to 16."
+      }
+    },
+    "answer_verification": "3 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "power",
+    "prompt": "A crane raises a 50 kg load 6 m at constant speed in 10 s. What is its power output? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "300 W",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "30000 W",
+        "rationale": "Divide by the time."
+      },
+      {
+        "id": "C",
+        "text": "30 W",
+        "rationale": "The force needed is the weight, mg."
+      },
+      {
+        "id": "D",
+        "text": "3000 W",
+        "rationale": "That is the work; divide by the time."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Work = mgh = (50)(10)(6) = 3000 J, so P = 3000/10 = 300 W.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "power",
+      "family:we_power"
+    ],
+    "answer_verification": "val=300 W"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.4 m to an extension of 0.5 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.7 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3 J",
+        "rationale": "That uses the final force for the whole stretch; the area is a trapezoid."
+      },
+      {
+        "id": "C",
+        "text": "6 J",
+        "rationale": "That is the change in force, in newtons, not the work."
+      },
+      {
+        "id": "D",
+        "text": "7.5 J",
+        "rationale": "That is the work from the natural length. Subtract the work up to the first extension."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(24 N + 30 N)(0.1 m) = 2.7 J.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 30,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                30
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 30). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 30."
+      }
+    },
+    "answer_verification": "2.7 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0014",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "work_energy_theorem",
+    "prompt": "A 2 kg sled starts from rest and is pushed 11 m across a floor by a horizontal force of 9 N. A friction force of 2 N opposes the motion. What is its kinetic energy after the 11 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22 J",
+        "rationale": "That is the energy dissipated by friction."
+      },
+      {
+        "id": "B",
+        "text": "77 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "99 J",
+        "rationale": "Friction removes some of that energy."
+      },
+      {
+        "id": "D",
+        "text": "121 J",
+        "rationale": "Friction does negative work."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Net work = (9 − 2)(11) = 77 J, which equals the change in kinetic energy.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "work",
+      "family:we_work"
+    ],
+    "answer_verification": "val=77 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0015",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "spring_energy",
+    "prompt": "The graph shows the force needed to hold a spring stretched, plotted against the spring's extension. How much work is needed to stretch the spring from an extension of 0.3 m to an extension of 0.5 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5 J",
+        "rationale": "That uses the final force for the whole stretch; the area is a trapezoid."
+      },
+      {
+        "id": "C",
+        "text": "6.25 J",
+        "rationale": "That is the work from the natural length. Subtract the work up to the first extension."
+      },
+      {
+        "id": "D",
+        "text": "1 J",
+        "rationale": "The work is not ½k(Δx)²: the force is already above zero at the start. Find the area between the two extensions."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The work is the area under the line between the two extensions, a trapezoid: ½(15 N + 25 N)(0.2 m) = 4 J.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "energy",
+      "springs",
+      "area",
+      "figure",
+      "graph",
+      "fig:pf_spring_graph",
+      "family:pf_work_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Force needed to stretch a spring",
+        "x_label": "Extension (m)",
+        "y_label": "Force (N)",
+        "x_min": 0,
+        "x_max": 0.5,
+        "y_min": 0,
+        "y_max": 25,
+        "x_ticks": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_ticks": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5,
+                25
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 0) to (0.5, 25). Horizontal axis: Extension (m), 0 to 0.5. Vertical axis: Force (N), 0 to 25."
+      }
+    },
+    "answer_verification": "4 J"
+  },
+  {
+    "question_id": "apphysics1-phys-work-power-hard-b0016",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "energy",
+    "skill": "work_power",
+    "lesson_id": "apphysics1-phys-work-power-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "work_energy_theorem",
+    "prompt": "A 2 kg block starts from rest and is pushed 5 m across a floor by a horizontal force of 25 N. A friction force of 24 N opposes the motion. What is its kinetic energy after the 5 m?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "120 J",
+        "rationale": "That is the energy dissipated by friction."
+      },
+      {
+        "id": "B",
+        "text": "5 J",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "245 J",
+        "rationale": "Friction does negative work."
+      },
+      {
+        "id": "D",
+        "text": "125 J",
+        "rationale": "Friction removes some of that energy."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Net work = (25 − 24)(5) = 5 J, which equals the change in kinetic energy.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "energy",
+      "work",
+      "family:we_work"
+    ],
+    "answer_verification": "val=5 J"
   }
 ]

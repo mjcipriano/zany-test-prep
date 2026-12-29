@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + 9x − 7) − (4x² + 4x − 10)?",
+    "prompt": "Which of the following is equivalent to (9x² − 8x − 1) − 4(5x² + 6x − 5)?",
     "choices": [
       {
         "id": "A",
-        "text": "12x² + 13x − 17",
-        "rationale": "This adds instead of subtracting."
-      },
-      {
-        "id": "B",
-        "text": "4x² + 13x − 17",
+        "text": "−11x² + 16x − 21",
         "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
+        "id": "B",
+        "text": "29x² + 16x − 21",
+        "rationale": "This adds instead of subtracting."
+      },
+      {
         "id": "C",
-        "text": "4x² + 5x + 3",
-        "rationale": "Correct."
+        "text": "−11x² − 14x + 4",
+        "rationale": "The factor 4 multiplies every term in the parentheses, not just the first."
       },
       {
         "id": "D",
-        "text": "−4x² − 5x − 3",
-        "rationale": "This subtracts in the wrong order."
+        "text": "−11x² − 32x + 19",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: 4x² + 5x + 3.",
+    "correct_choice": "D",
+    "explanation": "Multiply every term of the second polynomial by −4, then combine like terms: 9x² − 20x² − 8x − 24x − 1 + 20 = −11x² − 32x + 19.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "add-subtract",
       "family:poly_add_sub"
     ],
-    "answer_verification": "result [4, 5, 3]"
+    "answer_verification": "result [-11, -32, 19]"
   },
   {
     "question_id": "sat-math-polynomials-hard-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 9?",
+    "prompt": "Which of the following is a factor of 5x² − 33x − 14?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 2)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "(5x − 2)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = 2/5 the trinomial is −132/5."
       },
       {
         "id": "B",
-        "text": "(x + 4)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "(x + 7)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = −7 the trinomial is 462."
       },
       {
         "id": "C",
-        "text": "(x + 3)",
+        "text": "(5x + 2)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x − 4)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "(5x − 7)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = 7/5 the trinomial is −252/5."
       }
     ],
     "correct_choice": "C",
-    "explanation": "x² − 9 factors as (x − (−3))(x − (3)); the roots are −3 and 3, so (x + 3) is a factor.",
+    "explanation": "Two numbers that multiply to 5·(−14) = −70 and add to −33 are −35 and 2. Splitting the x-term with them gives 5x² − 33x − 14 = (5x + 2)(x − 7), so (5x + 2) is a factor.",
     "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
       "factoring",
       "family:poly_factor"
     ],
-    "answer_verification": "factor (x + 3)"
+    "answer_verification": "factor (5x + 2)"
   },
   {
     "question_id": "sat-math-polynomials-hard-q03",
@@ -101,34 +101,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = 3x³ − 8x² + 8x + k, where k is a constant, has (x + 4) as a factor. What is the value of k?",
+    "prompt": "The polynomial p(x) = 3x³ + 4x² + 7x + k, where k is a constant, has (x + 3) as a factor. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 352,
+      "value": 66,
       "accepted": [
-        "352"
+        "66"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -88,
+          "value": -22,
           "note": "x³ means the cube of x, not the square."
         },
         {
-          "value": -288,
-          "note": "Check the sign of the linear term when substituting."
+          "value": 24,
+          "note": "The x-term is 7(−3) = −21, not 21."
         },
         {
-          "value": -96,
-          "note": "(x + r) is a factor when p(−r) = 0; here the root is −4."
+          "value": -138,
+          "note": "This puts in x = 3. The factor x + 3 is 0 at x = −3."
         },
         {
-          "value": -352,
-          "note": "p(r) = 0 means k is the opposite of the other terms' sum."
+          "value": -66,
+          "note": "That is the sum of the other terms; k is its opposite, so that the total is 0."
         }
       ]
     },
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −4: −192 − 128 − 32 + k = 0, so k = 352.",
+    "explanation": "Since x + 3 is a factor, p(−3) = 0. Substituting x = −3: −81 + 36 − 21 + k = 0, so k = 66.",
     "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
@@ -136,7 +136,7 @@
       "grid-in",
       "family:ty_poly_evaluate"
     ],
-    "answer_verification": "val=352"
+    "answer_verification": "val=66"
   },
   {
     "question_id": "sat-math-polynomials-hard-q04",
@@ -150,38 +150,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = x³ − 6x² − 6x + k, where k is a constant, has (x − 4) as a factor. What is the value of k?",
+    "prompt": "The polynomial p(x) = 3x³ − 7x² + 5x + k, where k is a constant, has (x − 1) as a factor. What is the value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "−56",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "9",
+        "rationale": "The x-term is 5(1) = 5, not −5."
       },
       {
         "id": "B",
-        "text": "−8",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "1",
+        "rationale": "That is the sum of the other terms; k is its opposite, so that the total is 0."
       },
       {
         "id": "C",
-        "text": "136",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is 4."
+        "text": "−1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "56",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "This puts in x = −1. The factor x − 1 is 0 at x = 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = 4: 64 − 96 − 24 + k = 0, so k = 56.",
+    "correct_choice": "C",
+    "explanation": "Since x − 1 is a factor, p(1) = 0. Substituting x = 1: 3 − 7 + 5 + k = 0, so k = −1.",
     "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
       "evaluate",
       "family:poly_evaluate"
     ],
-    "answer_verification": "val=56"
+    "answer_verification": "val=-1"
   },
   {
     "question_id": "sat-math-polynomials-hard-q05",
@@ -195,38 +195,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "When (x² + 3x − 3)(x + 5) is expanded and written in standard form, what is the coefficient of x?",
+    "prompt": "When (x² + 5x − 4)(x + 6) is expanded and written in standard form, what is the coefficient of x?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Two products contribute to this term; add both."
+        "text": "30",
+        "rationale": "This leaves out the product of −4 and x."
       },
       {
         "id": "B",
-        "text": "−15",
-        "rationale": "That is a different coefficient of the product."
+        "text": "−24",
+        "rationale": "That is the constant term."
       },
       {
         "id": "C",
-        "text": "12",
+        "text": "26",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "That is a different coefficient of the product."
+        "text": "11",
+        "rationale": "That is the coefficient of x²."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Multiply each term: x³ + (3 + 5)x² + (−3 + (3)(5))x + (−3)(5) = x³ + 8x² + 12x − 15; the requested value is 12.",
+    "explanation": "Multiply each term: x³ + (5 + 6)x² + (−4 + (5)(6))x + (−4)(6) = x³ + 11x² + 26x − 24; the requested value is 26.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
       "expand",
       "family:poly_product_coeff"
     ],
-    "answer_verification": "[1, 8, 12, -15]"
+    "answer_verification": "[1, 11, 26, -24]"
   },
   {
     "question_id": "sat-math-polynomials-hard-q06",
@@ -240,38 +240,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "If (3x − 6)(2x + 2) is written in the form px² + qx + r, what is the value of q?",
+    "prompt": "In the expansion of (2x − 6)(6x + 7), what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "Add the Outer and Inner products; don't subtract."
+        "text": "−22",
+        "rationale": "This is the coefficient of x, not the constant."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Multiply the constants; don't add them."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "12",
+        "rationale": "This is the coefficient of x², not the constant."
       },
       {
         "id": "D",
-        "text": "−12",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "−42",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 3x·(2) and (−6)·2x, giving (6) + (−12) = −6.",
+    "correct_choice": "D",
+    "explanation": "The constant term is −6·7 = −42.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "foil",
       "family:poly_expand"
     ],
-    "answer_verification": "x2=6,x=-6,c=-12"
+    "answer_verification": "x2=12,x=-22,c=-42"
   },
   {
     "question_id": "sat-math-polynomials-hard-q07",
@@ -285,38 +285,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "What is the remainder when 2x² − 2x − 7 is divided by (x − 3)?",
+    "prompt": "What is the remainder when 3x² − x + 5 is divided by (x + 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "−5",
-        "rationale": "Sign slip."
+        "text": "5",
+        "rationale": "That is the value at x = 0. The remainder is the value at x = −1."
       },
       {
         "id": "B",
-        "text": "−7",
-        "rationale": "The remainder is p(r), not the constant term."
-      },
-      {
-        "id": "C",
-        "text": "5",
+        "text": "9",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−9",
+        "rationale": "The size is right, but the sign is wrong."
+      },
+      {
         "id": "D",
-        "text": "17",
-        "rationale": "Evaluate at x = 3, not −3."
+        "text": "7",
+        "rationale": "Evaluate at x = −1, not 1."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "By the remainder theorem the remainder is p(3) = 2(3)² − 2(3) − 7 = 5.",
+    "correct_choice": "B",
+    "explanation": "By the remainder theorem, the remainder is the value of the polynomial at x = −1: 3(−1)² − (−1) + 5 = 9.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
       "remainder",
       "family:poly_divide"
     ],
-    "answer_verification": "p(3)=5"
+    "answer_verification": "p(-1)=9"
   },
   {
     "question_id": "sat-math-polynomials-hard-q08",
@@ -330,34 +330,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "When (x² + x − 7)(x + 4) is expanded and written in standard form, what is the coefficient of x?",
+    "prompt": "When (x² + 6x + 8)(x − 6) is expanded and written in standard form, what is the constant term?",
     "answer": {
       "type": "numeric",
-      "value": -3,
+      "value": -48,
       "accepted": [
-        "-3"
+        "-48"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5,
-          "note": "That is a different coefficient of the product."
-        },
-        {
           "value": -28,
-          "note": "That is a different coefficient of the product."
+          "note": "That is the coefficient of x."
         },
         {
-          "value": 4,
-          "note": "Two products contribute to this term; add both."
+          "value": 0,
+          "note": "That is the coefficient of x²."
         },
         {
-          "value": 3,
-          "note": "Check the signs when multiplying."
+          "value": 48,
+          "note": "The size is right, but the sign is wrong."
+        },
+        {
+          "value": 2,
+          "note": "The constants 8 and −6 are multiplied, not added."
         }
       ]
     },
-    "explanation": "Multiply each term: x³ + (1 + 4)x² + (−7 + (1)(4))x + (−7)(4) = x³ + 5x² − 3x − 28; the requested value is −3.",
+    "explanation": "Multiply each term: x³ + (6 − 6)x² + (8 + (6)(−6))x + (8)(−6) = x³ − 28x − 48; the requested value is −48.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
@@ -365,7 +365,7 @@
       "grid-in",
       "family:ty_poly_product_coeff"
     ],
-    "answer_verification": "[1, 5, -3, -28]"
+    "answer_verification": "[1, 0, -28, -48]"
   },
   {
     "question_id": "sat-math-polynomials-hard-q09",
@@ -379,38 +379,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "The function f is defined by f(x) = (5x + 2)(x + 6)(x² + 3). How many real zeros does f have, and what is their sum?",
+    "prompt": "The function f is defined by f(x) = (5x + 7)(x − 4)(x² + 4). How many real zeros does f have, and what is their sum?",
     "choices": [
       {
         "id": "A",
-        "text": "3 real zeros with sum −32/5",
-        "rationale": "x² + c = 0 has no real solutions for c > 0."
+        "text": "2 real zeros with sum 23/7",
+        "rationale": "The zero of 5x + 7 is −7/5, not −5/7."
       },
       {
         "id": "B",
-        "text": "2 real zeros with sum −17/2",
-        "rationale": "The zero of 5x + 2 is −2/5, not −5/2."
+        "text": "3 real zeros with sum 13/5",
+        "rationale": "x² + 4 is never 0, because x² is never negative."
       },
       {
         "id": "C",
-        "text": "2 real zeros with sum −32/5",
+        "text": "2 real zeros with sum 13/5",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 real zeros with sum −32/5",
-        "rationale": "The quadratic factor contributes no real zeros."
+        "text": "4 real zeros with sum 13/5",
+        "rationale": "x² + 4 is never 0, because x² is never negative."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Real zeros: x = −2/5 and x = −6 (the factor x² + c has none); their sum is −32/5.",
+    "explanation": "The first two factors are 0 at x = −7/5 and at x = 4. The factor x² + 4 is never 0. So there are 2 real zeros, and their sum is 13/5.",
     "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
       "zeros",
       "family:poly_zeros"
     ],
-    "answer_verification": "2 real zeros with sum -32/5"
+    "answer_verification": "2 real zeros with sum 13/5"
   },
   {
     "question_id": "sat-math-polynomials-hard-q10",
@@ -424,38 +424,743 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + x + 2) − (21x² − 24x − 21)?",
+    "prompt": "The graph of a rational function is shown. The dashed lines are the lines that the graph approaches but does not meet. Which equation could define the function?",
     "choices": [
       {
         "id": "A",
-        "text": "−13x² + 25x + 23",
-        "rationale": "Correct."
+        "text": "y = 2/(x − 1) − 3",
+        "rationale": "This swaps the two dashed lines. It breaks at x = 1."
       },
       {
         "id": "B",
-        "text": "−13x² − 23x − 19",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "y = 2/(x + 3) − 1",
+        "rationale": "Far from 0 this comes close to −1, but the graph comes close to 1."
       },
       {
         "id": "C",
-        "text": "29x² − 23x − 19",
-        "rationale": "This adds instead of subtracting."
+        "text": "y = 2/(x + 3) + 1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "13x² − 25x − 23",
-        "rationale": "This subtracts in the wrong order."
+        "text": "y = 2/(x − 3) + 1",
+        "rationale": "This is undefined at x = 3, but the graph breaks at x = −3."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −13x² + 25x + 23.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The graph breaks at x = −3, so the denominator is 0 there: x + 3. Far to the left and right the fraction is close to 0 and y is close to 1, which is added.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "rational",
+      "graph",
+      "equation",
+      "family:sg_curve"
     ],
-    "answer_verification": "result [-13, 25, 23]"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "segments": [
+              [
+                [
+                  -10,
+                  0.71
+                ],
+                [
+                  -9.88,
+                  0.71
+                ],
+                [
+                  -9.75,
+                  0.7
+                ],
+                [
+                  -9.62,
+                  0.7
+                ],
+                [
+                  -9.5,
+                  0.69
+                ],
+                [
+                  -9.38,
+                  0.69
+                ],
+                [
+                  -9.25,
+                  0.68
+                ],
+                [
+                  -9.12,
+                  0.67
+                ],
+                [
+                  -9,
+                  0.67
+                ],
+                [
+                  -8.88,
+                  0.66
+                ],
+                [
+                  -8.75,
+                  0.65
+                ],
+                [
+                  -8.62,
+                  0.64
+                ],
+                [
+                  -8.5,
+                  0.64
+                ],
+                [
+                  -8.38,
+                  0.63
+                ],
+                [
+                  -8.25,
+                  0.62
+                ],
+                [
+                  -8.12,
+                  0.61
+                ],
+                [
+                  -8,
+                  0.6
+                ],
+                [
+                  -7.88,
+                  0.59
+                ],
+                [
+                  -7.75,
+                  0.58
+                ],
+                [
+                  -7.62,
+                  0.57
+                ],
+                [
+                  -7.5,
+                  0.56
+                ],
+                [
+                  -7.38,
+                  0.54
+                ],
+                [
+                  -7.25,
+                  0.53
+                ],
+                [
+                  -7.12,
+                  0.52
+                ],
+                [
+                  -7,
+                  0.5
+                ],
+                [
+                  -6.88,
+                  0.48
+                ],
+                [
+                  -6.75,
+                  0.47
+                ],
+                [
+                  -6.62,
+                  0.45
+                ],
+                [
+                  -6.5,
+                  0.43
+                ],
+                [
+                  -6.38,
+                  0.41
+                ],
+                [
+                  -6.25,
+                  0.38
+                ],
+                [
+                  -6.12,
+                  0.36
+                ],
+                [
+                  -6,
+                  0.33
+                ],
+                [
+                  -5.88,
+                  0.3
+                ],
+                [
+                  -5.75,
+                  0.27
+                ],
+                [
+                  -5.62,
+                  0.24
+                ],
+                [
+                  -5.5,
+                  0.2
+                ],
+                [
+                  -5.38,
+                  0.16
+                ],
+                [
+                  -5.25,
+                  0.11
+                ],
+                [
+                  -5.12,
+                  0.06
+                ],
+                [
+                  -5,
+                  0
+                ],
+                [
+                  -4.88,
+                  -0.07
+                ],
+                [
+                  -4.75,
+                  -0.14
+                ],
+                [
+                  -4.62,
+                  -0.23
+                ],
+                [
+                  -4.5,
+                  -0.33
+                ],
+                [
+                  -4.38,
+                  -0.45
+                ],
+                [
+                  -4.25,
+                  -0.6
+                ],
+                [
+                  -4.12,
+                  -0.78
+                ],
+                [
+                  -4,
+                  -1
+                ],
+                [
+                  -3.88,
+                  -1.29
+                ],
+                [
+                  -3.75,
+                  -1.67
+                ],
+                [
+                  -3.62,
+                  -2.2
+                ],
+                [
+                  -3.5,
+                  -3
+                ],
+                [
+                  -3.38,
+                  -4.33
+                ],
+                [
+                  -3.25,
+                  -7
+                ],
+                [
+                  -3.18,
+                  -10
+                ]
+              ],
+              [
+                [
+                  -2.78,
+                  10
+                ],
+                [
+                  -2.75,
+                  9
+                ],
+                [
+                  -2.62,
+                  6.33
+                ],
+                [
+                  -2.5,
+                  5
+                ],
+                [
+                  -2.38,
+                  4.2
+                ],
+                [
+                  -2.25,
+                  3.67
+                ],
+                [
+                  -2.12,
+                  3.29
+                ],
+                [
+                  -2,
+                  3
+                ],
+                [
+                  -1.88,
+                  2.78
+                ],
+                [
+                  -1.75,
+                  2.6
+                ],
+                [
+                  -1.62,
+                  2.45
+                ],
+                [
+                  -1.5,
+                  2.33
+                ],
+                [
+                  -1.38,
+                  2.23
+                ],
+                [
+                  -1.25,
+                  2.14
+                ],
+                [
+                  -1.12,
+                  2.07
+                ],
+                [
+                  -1,
+                  2
+                ],
+                [
+                  -0.88,
+                  1.94
+                ],
+                [
+                  -0.75,
+                  1.89
+                ],
+                [
+                  -0.62,
+                  1.84
+                ],
+                [
+                  -0.5,
+                  1.8
+                ],
+                [
+                  -0.38,
+                  1.76
+                ],
+                [
+                  -0.25,
+                  1.73
+                ],
+                [
+                  -0.12,
+                  1.7
+                ],
+                [
+                  0,
+                  1.67
+                ],
+                [
+                  0.12,
+                  1.64
+                ],
+                [
+                  0.25,
+                  1.62
+                ],
+                [
+                  0.38,
+                  1.59
+                ],
+                [
+                  0.5,
+                  1.57
+                ],
+                [
+                  0.62,
+                  1.55
+                ],
+                [
+                  0.75,
+                  1.53
+                ],
+                [
+                  0.88,
+                  1.52
+                ],
+                [
+                  1,
+                  1.5
+                ],
+                [
+                  1.12,
+                  1.48
+                ],
+                [
+                  1.25,
+                  1.47
+                ],
+                [
+                  1.38,
+                  1.46
+                ],
+                [
+                  1.5,
+                  1.44
+                ],
+                [
+                  1.62,
+                  1.43
+                ],
+                [
+                  1.75,
+                  1.42
+                ],
+                [
+                  1.88,
+                  1.41
+                ],
+                [
+                  2,
+                  1.4
+                ],
+                [
+                  2.12,
+                  1.39
+                ],
+                [
+                  2.25,
+                  1.38
+                ],
+                [
+                  2.38,
+                  1.37
+                ],
+                [
+                  2.5,
+                  1.36
+                ],
+                [
+                  2.62,
+                  1.36
+                ],
+                [
+                  2.75,
+                  1.35
+                ],
+                [
+                  2.88,
+                  1.34
+                ],
+                [
+                  3,
+                  1.33
+                ],
+                [
+                  3.12,
+                  1.33
+                ],
+                [
+                  3.25,
+                  1.32
+                ],
+                [
+                  3.38,
+                  1.31
+                ],
+                [
+                  3.5,
+                  1.31
+                ],
+                [
+                  3.62,
+                  1.3
+                ],
+                [
+                  3.75,
+                  1.3
+                ],
+                [
+                  3.88,
+                  1.29
+                ],
+                [
+                  4,
+                  1.29
+                ],
+                [
+                  4.12,
+                  1.28
+                ],
+                [
+                  4.25,
+                  1.28
+                ],
+                [
+                  4.38,
+                  1.27
+                ],
+                [
+                  4.5,
+                  1.27
+                ],
+                [
+                  4.62,
+                  1.26
+                ],
+                [
+                  4.75,
+                  1.26
+                ],
+                [
+                  4.88,
+                  1.25
+                ],
+                [
+                  5,
+                  1.25
+                ],
+                [
+                  5.12,
+                  1.25
+                ],
+                [
+                  5.25,
+                  1.24
+                ],
+                [
+                  5.38,
+                  1.24
+                ],
+                [
+                  5.5,
+                  1.24
+                ],
+                [
+                  5.62,
+                  1.23
+                ],
+                [
+                  5.75,
+                  1.23
+                ],
+                [
+                  5.88,
+                  1.23
+                ],
+                [
+                  6,
+                  1.22
+                ],
+                [
+                  6.12,
+                  1.22
+                ],
+                [
+                  6.25,
+                  1.22
+                ],
+                [
+                  6.38,
+                  1.21
+                ],
+                [
+                  6.5,
+                  1.21
+                ],
+                [
+                  6.62,
+                  1.21
+                ],
+                [
+                  6.75,
+                  1.21
+                ],
+                [
+                  6.88,
+                  1.2
+                ],
+                [
+                  7,
+                  1.2
+                ],
+                [
+                  7.12,
+                  1.2
+                ],
+                [
+                  7.25,
+                  1.2
+                ],
+                [
+                  7.38,
+                  1.19
+                ],
+                [
+                  7.5,
+                  1.19
+                ],
+                [
+                  7.62,
+                  1.19
+                ],
+                [
+                  7.75,
+                  1.19
+                ],
+                [
+                  7.88,
+                  1.18
+                ],
+                [
+                  8,
+                  1.18
+                ],
+                [
+                  8.12,
+                  1.18
+                ],
+                [
+                  8.25,
+                  1.18
+                ],
+                [
+                  8.38,
+                  1.18
+                ],
+                [
+                  8.5,
+                  1.17
+                ],
+                [
+                  8.62,
+                  1.17
+                ],
+                [
+                  8.75,
+                  1.17
+                ],
+                [
+                  8.88,
+                  1.17
+                ],
+                [
+                  9,
+                  1.17
+                ],
+                [
+                  9.12,
+                  1.16
+                ],
+                [
+                  9.25,
+                  1.16
+                ],
+                [
+                  9.38,
+                  1.16
+                ],
+                [
+                  9.5,
+                  1.16
+                ],
+                [
+                  9.62,
+                  1.16
+                ],
+                [
+                  9.75,
+                  1.16
+                ],
+                [
+                  9.88,
+                  1.16
+                ],
+                [
+                  10,
+                  1.15
+                ]
+              ]
+            ],
+            "curve": true,
+            "label_at": "none"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 1,
+            "label": ""
+          }
+        ],
+        "vlines": [
+          {
+            "x": -3,
+            "label": ""
+          }
+        ],
+        "alt": "The curve is drawn in 2 pieces: from (−10, 0.71), down to (−3.18, −10), passing through (−8.25, 0.62), (−6.5, 0.43), (−4.75, −0.14); from (−2.78, 10), down to (10, 1.15), passing through (0.38, 1.59), (3.62, 1.3), (6.88, 1.2). A dashed horizontal line marks a level at 1. A dashed vertical line marks a value at −3. Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y = 2/(x + 3) + 1"
   },
   {
     "question_id": "sat-math-polynomials-hard-q11",
@@ -469,34 +1174,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "factoring",
-    "prompt": "What is the remainder when 3x² − x + 7 is divided by (x + 4)?",
+    "prompt": "What is the remainder when 2x² − 2x − 7 is divided by (x + 3)?",
     "answer": {
       "type": "numeric",
-      "value": 59,
+      "value": 17,
       "accepted": [
-        "59"
+        "17"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -59,
-          "note": "Sign slip."
+          "value": 5,
+          "note": "Evaluate at x = −3, not 3."
         },
         {
-          "value": 51,
-          "note": "Evaluate at x = −4, not 4."
+          "value": 24,
+          "note": "This leaves out the constant term, −7."
         },
         {
-          "value": 52,
-          "note": "Include the constant term."
+          "value": -17,
+          "note": "The size is right, but the sign is wrong."
         },
         {
-          "value": 7,
-          "note": "The remainder is p(r), not the constant term."
+          "value": -7,
+          "note": "That is the value at x = 0. The remainder is the value at x = −3."
         }
       ]
     },
-    "explanation": "By the remainder theorem the remainder is p(−4) = 3(−4)² − (−4) + 7 = 59.",
+    "explanation": "By the remainder theorem, the remainder is the value of the polynomial at x = −3: 2(−3)² − 2(−3) − 7 = 17.",
     "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
@@ -504,7 +1209,7 @@
       "grid-in",
       "family:ty_poly_divide"
     ],
-    "answer_verification": "p(-4)=59"
+    "answer_verification": "p(-3)=17"
   },
   {
     "question_id": "sat-math-polynomials-hard-q12",
@@ -517,39 +1222,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 7x − 18?",
+    "subskill": "operations",
+    "prompt": "Which of the following is equivalent to (x² − 2x + 6) − 2(9x² + 8x + 9)?",
     "choices": [
       {
         "id": "A",
-        "text": "(x − 2)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−17x² + 14x + 24",
+        "rationale": "The minus sign must be distributed to every term, not just the first."
       },
       {
         "id": "B",
-        "text": "(x + 1)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "19x² + 14x + 24",
+        "rationale": "This adds instead of subtracting."
       },
       {
         "id": "C",
-        "text": "(x + 9)",
-        "rationale": "Expanding this doesn't reproduce the trinomial; its root isn't a solution."
+        "text": "−17x² − 18x − 12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x + 2)",
-        "rationale": "Correct."
+        "text": "−17x² − 10x − 3",
+        "rationale": "The factor 2 multiplies every term in the parentheses, not just the first."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "x² − 7x − 18 factors as (x − (−2))(x − (9)); the roots are −2 and 9, so (x + 2) is a factor.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Multiply every term of the second polynomial by −2, then combine like terms: x² − 18x² − 2x − 16x + 6 − 18 = −17x² − 18x − 12.",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "add-subtract",
+      "family:poly_add_sub"
     ],
-    "answer_verification": "factor (x + 2)"
+    "answer_verification": "result [-17, -18, -12]"
   },
   {
     "question_id": "sat-math-polynomials-hard-q13",
@@ -562,39 +1267,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "The polynomial p(x) = 2x³ − 6x² + 8x + k, where k is a constant, has (x + 1) as a factor. What is the value of k?",
+    "subskill": "factoring",
+    "prompt": "Which of the following is a factor of 5x² + 38x + 48?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "(x + r) is a factor when p(−r) = 0; here the root is −1."
-      },
-      {
-        "id": "B",
-        "text": "16",
+        "text": "(x + 6)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(5x − 8)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = 8/5 the trinomial is 608/5."
+      },
+      {
         "id": "C",
-        "text": "0",
-        "rationale": "Check the sign of the linear term when substituting."
+        "text": "(x − 6)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = 6 the trinomial is 456."
       },
       {
         "id": "D",
-        "text": "−16",
-        "rationale": "p(r) = 0 means k is the opposite of the other terms' sum."
+        "text": "(5x + 6)",
+        "rationale": "A factor is 0 where the trinomial is 0. At x = −6/5 the trinomial is 48/5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −1: −2 − 6 − 8 + k = 0, so k = 16.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Two numbers that multiply to 5·48 = 240 and add to 38 are 30 and 8. Splitting the x-term with them gives 5x² + 38x + 48 = (5x + 8)(x + 6), so (x + 6) is a factor.",
+    "estimated_time_seconds": 85,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "factoring",
+      "family:poly_factor"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "factor (x + 6)"
   },
   {
     "question_id": "sat-math-polynomials-hard-q14",
@@ -608,38 +1313,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "When (x² + 7x + 7)(x − 3) is expanded and written in standard form, what is the coefficient of x?",
+    "prompt": "The polynomial p(x) = 2x³ + 6x² + 9x + k, where k is a constant, has (x + 4) as a factor. What is the value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "Check the signs when multiplying."
+        "text": "−68",
+        "rationale": "That is the sum of the other terms; k is its opposite, so that the total is 0."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "That is a different coefficient of the product."
+        "text": "−260",
+        "rationale": "This puts in x = 4. The factor x + 4 is 0 at x = −4."
       },
       {
         "id": "C",
-        "text": "−14",
-        "rationale": "Correct."
+        "text": "−4",
+        "rationale": "The x-term is 9(−4) = −36, not 36."
       },
       {
         "id": "D",
-        "text": "−21",
-        "rationale": "That is a different coefficient of the product."
+        "text": "68",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Multiply each term: x³ + (7 − 3)x² + (7 + (7)(−3))x + (7)(−3) = x³ + 4x² − 14x − 21; the requested value is −14.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Since x + 4 is a factor, p(−4) = 0. Substituting x = −4: −128 + 96 − 36 + k = 0, so k = 68.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "expand",
-      "family:poly_product_coeff"
+      "evaluate",
+      "family:poly_evaluate"
     ],
-    "answer_verification": "[1, 4, -14, -21]"
+    "answer_verification": "val=68"
   },
   {
     "question_id": "sat-math-polynomials-hard-q15",
@@ -653,38 +1358,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "operations",
-    "prompt": "In the expansion of (7x − 4)(4x − 7), what is the coefficient of x²?",
+    "prompt": "When (x² + 7x + 8)(x + 2) is expanded and written in standard form, what is the constant term?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "Multiply the leading coefficients; don't add them."
+        "text": "9",
+        "rationale": "That is the coefficient of x²."
       },
       {
         "id": "B",
-        "text": "−65",
-        "rationale": "This is the coefficient of x, not x²."
-      },
-      {
-        "id": "C",
-        "text": "28",
+        "text": "16",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "22",
+        "rationale": "That is the coefficient of x."
+      },
+      {
         "id": "D",
-        "text": "−49",
-        "rationale": "That is one of the x-term products, not the x² product."
+        "text": "10",
+        "rationale": "The constants 8 and 2 are multiplied, not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The x² term is 7x·4x = 28x².",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Multiply each term: x³ + (7 + 2)x² + (8 + (7)(2))x + (8)(2) = x³ + 9x² + 22x + 16; the requested value is 16.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "expand",
+      "family:poly_product_coeff"
     ],
-    "answer_verification": "x2=28,x=-65,c=28"
+    "answer_verification": "[1, 9, 22, 16]"
   },
   {
     "question_id": "sat-math-polynomials-hard-q16",
@@ -698,34 +1403,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "(5x − 6)(6x² + kx + 2) = 30x³ − 21x² − 8x − 12\nIn the given equation, k is a constant and the equation is true for all values of x. What is the value of k?",
+    "prompt": "(6x − 7)(5x² + kx + 7) = 30x³ − 23x² + 28x − 49\nIn the given equation, k is a constant and the equation is true for all values of x. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 2,
       "accepted": [
-        "3"
+        "2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -21,
+          "value": -23,
           "note": "This is the coefficient of x² in the product. Set up an equation for k."
         },
         {
-          "value": -3,
+          "value": -2,
           "note": "Check the sign when you solve for k."
         },
         {
-          "value": -4.2,
-          "note": "The term −6 · 6x² also counts toward the x²-term."
+          "value": -3.8333333333333335,
+          "note": "The term −7 · 5x² also counts toward the x²-term."
         },
         {
-          "value": 15,
-          "note": "Divide by 5."
+          "value": 12,
+          "note": "Divide by 6."
         }
       ]
     },
-    "explanation": "Match the x²-terms: 5x · kx and −6 · 6x² give 5k − 36, which must equal −21. So 5k = 15 and k = 3. (The x-terms agree: 5 · 2 + (−6) · 3 = −8.)",
+    "explanation": "Match the x²-terms: 6x · kx and −7 · 5x² give 6k − 35, which must equal −23. So 6k = 12 and k = 2. (The x-terms agree: 6 · 7 + (−7) · 2 = 28.)",
     "estimated_time_seconds": 120,
     "tags": [
       "polynomials",
@@ -733,7 +1438,7 @@
       "grid-in",
       "family:ty_poly_combine"
     ],
-    "answer_verification": "answer=3"
+    "answer_verification": "answer=2"
   },
   {
     "question_id": "sat-math-polynomials-hard-q17",
@@ -746,39 +1451,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What is the remainder when 3x² + 4x + 3 is divided by (x + 5)?",
+    "subskill": "operations",
+    "prompt": "In the expansion of (4x + 4)(5x + 7), what is the coefficient of x²?",
     "choices": [
       {
         "id": "A",
-        "text": "58",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "Multiply the leading coefficients; don't add them."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "The remainder is p(r), not the constant term."
+        "text": "20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "98",
-        "rationale": "Evaluate at x = −5, not 5."
+        "text": "28",
+        "rationale": "This is the constant term, not the x² coefficient."
       },
       {
         "id": "D",
-        "text": "−58",
-        "rationale": "Sign slip."
+        "text": "48",
+        "rationale": "This is the coefficient of x, not x²."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "By the remainder theorem the remainder is p(−5) = 3(−5)² + 4(−5) + 3 = 58.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "The x² term is 4x·5x = 20x².",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "remainder",
-      "family:poly_divide"
+      "foil",
+      "family:poly_expand"
     ],
-    "answer_verification": "p(-5)=58"
+    "answer_verification": "x2=20,x=48,c=28"
   },
   {
     "question_id": "sat-math-polynomials-hard-q18",
@@ -792,38 +1497,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "factoring",
-    "prompt": "The function f is defined by f(x) = (3x − 1)(x + 7)(x² + 4). How many real zeros does f have, and what is their sum?",
+    "prompt": "What is the remainder when 3x² − 5x + 6 is divided by (x − 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "3 real zeros with sum −20/3",
-        "rationale": "x² + c = 0 has no real solutions for c > 0."
+        "text": "−34",
+        "rationale": "The size is right, but the sign is wrong."
       },
       {
         "id": "B",
-        "text": "2 real zeros with sum −4",
-        "rationale": "The zero of 3x − 1 is 1/3, not 3."
+        "text": "34",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4 real zeros with sum −20/3",
-        "rationale": "The quadratic factor contributes no real zeros."
+        "text": "28",
+        "rationale": "This leaves out the constant term, 6."
       },
       {
         "id": "D",
-        "text": "2 real zeros with sum −20/3",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "That is the value at x = 0. The remainder is the value at x = 4."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Real zeros: x = 1/3 and x = −7 (the factor x² + c has none); their sum is −20/3.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "By the remainder theorem, the remainder is the value of the polynomial at x = 4: 3(4)² − 5(4) + 6 = 34.",
+    "estimated_time_seconds": 95,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "remainder",
+      "family:poly_divide"
     ],
-    "answer_verification": "2 real zeros with sum -20/3"
+    "answer_verification": "p(4)=34"
   },
   {
     "question_id": "sat-math-polynomials-hard-q19",
@@ -837,34 +1542,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "operations",
-    "prompt": "The polynomial p(x) = 3x³ − 2x² − x + k, where k is a constant, has (x + 3) as a factor. What is the value of k?",
+    "prompt": "The polynomial p(x) = 3x³ − 5x² + x + k, where k is a constant, has (x − 2) as a factor. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 96,
+      "value": -6,
       "accepted": [
-        "96"
+        "-6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -32,
+          "value": 46,
+          "note": "This puts in x = −2. The factor x − 2 is 0 at x = 2."
+        },
+        {
+          "value": -2,
+          "note": "The x-term is 2 = 2, not −2."
+        },
+        {
+          "value": 6,
+          "note": "That is the sum of the other terms; k is its opposite, so that the total is 0."
+        },
+        {
+          "value": -3,
           "note": "x³ means the cube of x, not the square."
-        },
-        {
-          "value": -60,
-          "note": "(x + r) is a factor when p(−r) = 0; here the root is −3."
-        },
-        {
-          "value": -102,
-          "note": "Check the sign of the linear term when substituting."
-        },
-        {
-          "value": -96,
-          "note": "p(r) = 0 means k is the opposite of the other terms' sum."
         }
       ]
     },
-    "explanation": "If (x − r) is a factor then p(r) = 0. Substituting x = −3: −81 − 18 + 3 + k = 0, so k = 96.",
+    "explanation": "Since x − 2 is a factor, p(2) = 0. Substituting x = 2: 24 − 20 + 2 + k = 0, so k = −6.",
     "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
@@ -872,7 +1577,7 @@
       "grid-in",
       "family:ty_poly_evaluate"
     ],
-    "answer_verification": "val=96"
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "sat-math-polynomials-hard-q20",
@@ -885,38 +1590,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x² − 3x + 8) − (3x² − 27x − 27)?",
+    "subskill": "factoring",
+    "prompt": "The function f is defined by f(x) = (3x − 2)(x − 6)(x² + 4). How many real zeros does f have, and what is their sum?",
     "choices": [
       {
         "id": "A",
-        "text": "x² + 24x + 35",
+        "text": "2 real zeros with sum 20/3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x² − 30x − 19",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "4 real zeros with sum 20/3",
+        "rationale": "x² + 4 is never 0, because x² is never negative."
       },
       {
         "id": "C",
-        "text": "−x² − 24x − 35",
-        "rationale": "This subtracts in the wrong order."
+        "text": "2 real zeros with sum 15/2",
+        "rationale": "The zero of 3x − 2 is 2/3, not 3/2."
       },
       {
         "id": "D",
-        "text": "7x² − 30x − 19",
-        "rationale": "This adds instead of subtracting."
+        "text": "3 real zeros with sum 20/3",
+        "rationale": "x² + 4 is never 0, because x² is never negative."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: x² + 24x + 35.",
-    "estimated_time_seconds": 80,
+    "explanation": "The first two factors are 0 at x = 2/3 and at x = 6. The factor x² + 4 is never 0. So there are 2 real zeros, and their sum is 20/3.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "zeros",
+      "family:poly_zeros"
     ],
-    "answer_verification": "result [1, 24, 35]"
+    "answer_verification": "2 real zeros with sum 20/3"
   }
 ]

@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "Suppose the trend between 25 min and 30 min continued at the same rate. The temperature of the water at a time of 35 min would be closest to:",
+    "prompt": "Suppose the trend between 500 µmol/m²/s and 600 µmol/m²/s continued at the same rate. The rate of photosynthesis at a light intensity of 700 µmol/m²/s would be closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "27.1 °C",
-        "rationale": "This adds only half of the last change; the step size is the same as before."
+        "text": "33.5 bubbles/min",
+        "rationale": "This adds only half of the last change; one whole step remains to be taken."
       },
       {
         "id": "B",
-        "text": "25.5 °C",
-        "rationale": "Correct. The last change was −3.2; adding it again to 28.7 gives 25.5."
+        "text": "32.1 bubbles/min",
+        "rationale": "This goes back a step, to the value at 500 µmol/m²/s."
       },
       {
         "id": "C",
-        "text": "between 28.7 °C and 31.9 °C",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+        "text": "33.0 bubbles/min",
+        "rationale": "This assumes no further change, but the trend continues."
       },
       {
         "id": "D",
-        "text": "28.7 °C",
-        "rationale": "This assumes no further change, but the trend continues."
+        "text": "33.9 bubbles/min",
+        "rationale": "Correct. The last change was 0.9; adding it again to 33.0 gives 33.9."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The change between 25 min and 30 min is 28.7 − 31.9 = −3.2. One more step of 5 min adds the same change: 28.7 + (−3.2) = 25.5 °C.",
+    "correct_choice": "D",
+    "explanation": "The change between 500 µmol/m²/s and 600 µmol/m²/s is 33.0 − 32.1 = 0.9. One more step of 100 µmol/m²/s adds the same change: 33.0 + 0.9 = 33.9 bubbles/min.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -45,42 +45,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Cooling Curve",
+      "title": "Light and Photosynthesis",
       "table": {
-        "caption": "Table 1. Temperature of hot water in an open cup at several times after pouring.",
+        "caption": "Table 1. Rate of photosynthesis of a water plant at several light intensities.",
         "headers": [
-          "Time since pouring (min)",
-          "Water temperature (°C)"
+          "Light intensity (µmol/m²/s)",
+          "Bubbles per minute (bubbles/min)"
         ],
         "rows": [
           [
-            "5",
-            "68.7"
+            "100",
+            "19.7"
           ],
           [
-            "10",
-            "53.7"
+            "200",
+            "26.0"
           ],
           [
-            "15",
-            "43.6"
+            "300",
+            "29.1"
           ],
           [
-            "20",
-            "36.7"
+            "400",
+            "30.9"
           ],
           [
-            "25",
-            "31.9"
+            "500",
+            "32.1"
           ],
           [
-            "30",
-            "28.7"
+            "600",
+            "33.0"
           ]
         ]
       }
     },
-    "answer_verification": "science:extrap;x=35;col=1"
+    "answer_verification": "science:extrap;x=700;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q02",
@@ -94,31 +94,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Based on Table 1, the two values in the table were closest to each other in which year?",
+    "prompt": "Based on Table 1, in which year was the solar share first greater than the coal share?",
     "choices": [
       {
         "id": "A",
-        "text": "2014",
-        "rationale": "Correct. In 2014 the values are 83 and 81, a gap of only 2."
+        "text": "2019",
+        "rationale": "In 2019 the solar share (28) was still below the coal share (43)."
       },
       {
         "id": "B",
-        "text": "2013",
-        "rationale": "In 2013 the gap is 23, larger than in 2014."
+        "text": "2021",
+        "rationale": "Correct. In 2021 the solar share (40) exceeds the coal share (31) for the first time; the row before has 34 and 37."
       },
       {
         "id": "C",
-        "text": "2015",
-        "rationale": "In 2015 the gap is 19, larger than in 2014."
+        "text": "2020",
+        "rationale": "In 2020 the solar share (34) was still below the coal share (37)."
       },
       {
         "id": "D",
-        "text": "2012",
-        "rationale": "In 2012 the gap is 44, larger than in 2014."
+        "text": "2018",
+        "rationale": "In 2018 the solar share (22) was still below the coal share (49)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Find the difference between the two columns in each row; the smallest difference, 2, is in 2014.",
+    "correct_choice": "B",
+    "explanation": "Compare the two columns row by row; 2021 is the first row where the solar share is larger than the coal share.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -128,44 +128,49 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Native and Invasive Plants",
+      "title": "Electricity Sources",
       "table": {
-        "caption": "Table 1. Stems of a native grass and of an invasive knapweed counted in a 1 m² plot each summer.",
+        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
         "headers": [
           "Year",
-          "Native grass stems",
-          "Knapweed stems"
+          "Coal (%)",
+          "Solar (%)"
         ],
         "rows": [
           [
-            "2011",
-            "110",
-            "45"
+            "2017",
+            "55",
+            "16"
           ],
           [
-            "2012",
-            "101",
-            "57"
+            "2018",
+            "49",
+            "22"
           ],
           [
-            "2013",
-            "92",
-            "69"
+            "2019",
+            "43",
+            "28"
           ],
           [
-            "2014",
-            "83",
-            "81"
+            "2020",
+            "37",
+            "34"
           ],
           [
-            "2015",
-            "74",
-            "93"
+            "2021",
+            "31",
+            "40"
+          ],
+          [
+            "2022",
+            "25",
+            "46"
           ]
         ]
       }
     },
-    "answer_verification": "science:closest_pair"
+    "answer_verification": "science:first_exceed"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q03",
@@ -179,31 +184,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "Assume the chirping rate continues to change at the same rate as between 27 °C and 30 °C. It would first reach 279 chirps/min at approximately what temperature?",
+    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what mass would the stretch of the spring reach 17.7 cm?",
     "choices": [
       {
         "id": "A",
-        "text": "45 °C",
-        "rationale": "After 5 steps the value would be 301, not 279."
+        "text": "550 g",
+        "rationale": "After 5 steps the value would be 19.5, not 17.7."
       },
       {
         "id": "B",
-        "text": "It would never reach 279 chirps/min if the trend continued",
-        "rationale": "Continuing the change of 22 per step reaches 279 after 4 steps."
+        "text": "500 g",
+        "rationale": "Correct. Each step of 50 g changes the value by 1.8; 4 more steps are needed to go from 10.5 to 17.7."
       },
       {
         "id": "C",
-        "text": "39 °C",
-        "rationale": "After 3 steps the value would be 257, not 279."
+        "text": "650 g",
+        "rationale": "After 7 steps the value would be 23.1, not 17.7."
       },
       {
         "id": "D",
-        "text": "42 °C",
-        "rationale": "Correct. Each step of 3 °C changes the value by 22; 4 more steps are needed to go from 191 to 279."
+        "text": "600 g",
+        "rationale": "After 6 steps the value would be 21.3, not 17.7."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The last change is 22 per 3 °C. From 191, reaching 279 takes (279 − 191) ÷ (22) = 4 steps, so temperature ≈ 42 °C.",
+    "correct_choice": "B",
+    "explanation": "The last change is 1.8 per 50 g. From 10.5 to 17.7 is a change of 7.2, which takes 4 steps: mass ≈ 500 g.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -213,42 +218,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Temperature and Cricket Chirps",
+      "title": "Spring Stretch",
       "table": {
-        "caption": "Table 1. Number of chirps per minute made by a cricket at several air temperatures.",
+        "caption": "Table 1. Stretch of a spring when several masses are hung from it.",
         "headers": [
-          "Air temperature (°C)",
-          "Chirps per minute (chirps/min)"
+          "Mass (g)",
+          "Stretch (cm)"
         ],
         "rows": [
           [
-            "15",
-            "82"
+            "50",
+            "1.7"
           ],
           [
-            "18",
-            "104"
+            "100",
+            "3.5"
           ],
           [
-            "21",
-            "126"
+            "150",
+            "5.2"
           ],
           [
-            "24",
-            "147"
+            "200",
+            "7.0"
           ],
           [
-            "27",
-            "169"
+            "250",
+            "8.7"
           ],
           [
-            "30",
-            "191"
+            "300",
+            "10.5"
           ]
         ]
       }
     },
-    "answer_verification": "science:reach;v=279;col=1"
+    "answer_verification": "science:reach;v=17.7;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q04",
@@ -262,31 +267,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the total decrease in the dissolved oxygen concentration from 5 °C to 25 °C was larger under which condition, and how much larger was it than under the other condition?",
+    "prompt": "Compare the overall change in the volume of base needed between 0.05 mol/L and 0.30 mol/L under the two conditions in Table 1. Which condition showed the larger increase, and by how much did its increase exceed the other condition's?",
     "choices": [
       {
         "id": "A",
-        "text": "Fresh water, by 0.6 mg/L",
-        "rationale": "Correct. fresh water: 4.2; sea water: 3.6; the difference is 0.6."
+        "text": "Base 1, by 26.5 mL",
+        "rationale": "The condition is right, but 26.5 is the total change for Base 1, not how much more it changed."
       },
       {
         "id": "B",
-        "text": "Fresh water, by 4.2 mg/L",
-        "rationale": "4.2 is the total change for fresh water, not the difference between the two conditions."
+        "text": "Base 2, by 13.2 mL",
+        "rationale": "The amount is right, but the larger overall change was for Base 1."
       },
       {
         "id": "C",
-        "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 4.2 for fresh water versus 3.6 for sea water."
+        "text": "Base 1, by 13.2 mL",
+        "rationale": "Correct. Base 1: 26.5; Base 2: 13.3; the difference is 13.2."
       },
       {
         "id": "D",
-        "text": "Sea water, by 0.6 mg/L",
-        "rationale": "The amount is right, but the larger overall change was for fresh water."
+        "text": "Base 2, by 26.5 mL",
+        "rationale": "Base 1 showed the larger change, and 26.5 is the total change for Base 1, not how much more it changed."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Total change for fresh water: |8.8 − 13.0| = 4.2; for sea water: |7.4 − 11.0| = 3.6. Fresh water is larger by 0.6 mg/L.",
+    "correct_choice": "C",
+    "explanation": "Total change for Base 1: 31.8 − 5.3 = 26.5; for Base 2: 15.9 − 2.6 = 13.3. Base 1 is larger by 13.2 mL.",
     "estimated_time_seconds": 85,
     "tags": [
       "science",
@@ -296,39 +301,44 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Water Temperature and Dissolved Oxygen",
+      "title": "Acid Concentration and Titration",
       "table": {
-        "caption": "Table 1. Amount of oxygen that dissolves in water at several temperatures. Results are shown for two conditions: fresh water and sea water.",
+        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations. Results are shown for two conditions: Base 1 and Base 2.",
         "headers": [
-          "Water temperature (°C)",
-          "Dissolved oxygen (mg/L), fresh water",
-          "Dissolved oxygen (mg/L), sea water"
+          "Acid concentration (mol/L)",
+          "Volume of base (mL), Base 1",
+          "Volume of base (mL), Base 2"
         ],
         "rows": [
           [
-            "5",
-            "13.0",
-            "11.0"
+            "0.05",
+            "5.3",
+            "2.6"
           ],
           [
-            "10",
-            "11.5",
-            "9.7"
+            "0.10",
+            "10.6",
+            "5.3"
           ],
           [
-            "15",
-            "10.2",
-            "8.6"
-          ],
-          [
-            "20",
-            "9.3",
+            "0.15",
+            "15.9",
             "7.9"
           ],
           [
-            "25",
-            "8.8",
-            "7.4"
+            "0.20",
+            "21.2",
+            "10.6"
+          ],
+          [
+            "0.25",
+            "26.5",
+            "13.2"
+          ],
+          [
+            "0.30",
+            "31.8",
+            "15.9"
           ]
         ]
       }
@@ -347,31 +357,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Compare the two intervals in Table 1. The mass of soil eroded changed about how many times as fast between 15° to 20° as between 5° to 10°?",
+    "prompt": "According to Table 1, the rate of change of the count rate from 10 min to 20 min was approximately how many times its rate of change from 30 min to 40 min?",
     "choices": [
       {
         "id": "A",
-        "text": "85",
-        "rationale": "This is the change in soil eroded over the faster interval, not a ratio of rates."
+        "text": "2.2",
+        "rationale": "Correct. 38.2 ÷ 17.6 ≈ 2.2."
       },
       {
         "id": "B",
-        "text": "0.62",
-        "rationale": "This is the inverse ratio (slower interval over faster)."
+        "text": "0.5",
+        "rationale": "This uses the interval from 50 min to 60 min in place of the faster one."
       },
       {
         "id": "C",
-        "text": "3.2",
-        "rationale": "This doubles the ratio; recheck the division."
+        "text": "0.7",
+        "rationale": "This uses the interval from 40 min to 50 min in place of the faster one."
       },
       {
         "id": "D",
-        "text": "1.6",
-        "rationale": "Correct. 17 ÷ 10.6 ≈ 1.6."
+        "text": "1.5",
+        "rationale": "This compares the first interval with the one from 20 min to 30 min."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rate over 15° to 20°: 17 g per °; over 5° to 10°: 10.6. Dividing gives about 1.6.",
+    "correct_choice": "A",
+    "explanation": "Rate from 10 min to 20 min: 38.2 counts/min per min; from 30 min to 40 min: 17.6. Dividing gives about 2.2.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -382,38 +392,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Slope and Soil Erosion",
+      "title": "Radioactive Decay",
       "table": {
-        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
+        "caption": "Table 1. Counts per minute recorded from a radioactive sample at several times.",
         "headers": [
-          "Slope angle (°)",
-          "Soil eroded (g)"
+          "Time (min)",
+          "Counts per minute (counts/min)"
         ],
         "rows": [
           [
-            "5",
-            "36"
-          ],
-          [
             "10",
-            "89"
-          ],
-          [
-            "15",
-            "158"
+            "1188"
           ],
           [
             "20",
-            "243"
+            "806"
           ],
           [
-            "25",
-            "344"
+            "30",
+            "547"
+          ],
+          [
+            "40",
+            "371"
+          ],
+          [
+            "50",
+            "252"
+          ],
+          [
+            "60",
+            "171"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratecmp;a=15;b=5;col=1"
+    "answer_verification": "science:ratecmp;a=10;b=30;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q06",
@@ -427,31 +441,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, solar share will first be greater than coal share in:",
+    "prompt": "If the changes shown in the last two rows of Table 1 continue each year, the bullfrog count will first be greater than the leopard frog count in:",
     "choices": [
       {
         "id": "A",
-        "text": "2020",
-        "rationale": "After 4 steps: Coal ≈ 34, Solar ≈ 48; the crossing has already happened."
+        "text": "2021",
+        "rationale": "In 2021 the leopard frog count is 82 and the bullfrog count 180; the bullfrog count was already ahead in 2019."
       },
       {
         "id": "B",
-        "text": "Solar share would never exceed coal share",
-        "rationale": "Solar gains on Coal every step, so it must eventually pass it."
+        "text": "2022",
+        "rationale": "In 2022 the leopard frog count is 63 and the bullfrog count 200; the bullfrog count was already ahead in 2019."
       },
       {
         "id": "C",
-        "text": "2018",
-        "rationale": "After 2 steps: Coal ≈ 42, Solar ≈ 40; Solar is still behind."
+        "text": "2019",
+        "rationale": "Correct. Each year the leopard frog count changes by −19 and the bullfrog count by 20; after 2 years the bullfrog count is ahead for the first time."
       },
       {
         "id": "D",
-        "text": "2019",
-        "rationale": "Correct. Each step Coal changes by −4 and Solar by 4; after 3 steps Solar is ahead for the first time."
+        "text": "2020",
+        "rationale": "In 2020 the leopard frog count is 101 and the bullfrog count 160; the bullfrog count was already ahead in 2019."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Continue both columns: Coal 50 → … (changing −4 per step) and Solar 32 → … (changing 4 per step). Solar first passes Coal after 3 steps, in 2019.",
+    "correct_choice": "C",
+    "explanation": "Continue both columns from the last row: the leopard frog count from 158, changing by −19 a year, and the bullfrog count from 100, changing by 20 a year. The bullfrog count first passes the leopard frog count after 2 years, in 2019.",
     "estimated_time_seconds": 95,
     "tags": [
       "science",
@@ -462,39 +476,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Electricity Sources",
+      "title": "Two Frog Species",
       "table": {
-        "caption": "Table 1. Percent of a region's electricity generated from coal and from solar power each year.",
+        "caption": "Table 1. Counts of two frog species in a pond in the years after bullfrogs first appeared there.",
         "headers": [
           "Year",
-          "Coal (%)",
-          "Solar (%)"
+          "Leopard frogs",
+          "Bullfrogs"
         ],
         "rows": [
           [
-            "2012",
-            "66",
-            "16"
-          ],
-          [
-            "2013",
-            "62",
-            "20"
-          ],
-          [
             "2014",
-            "58",
-            "24"
+            "215",
+            "40"
           ],
           [
             "2015",
-            "54",
-            "28"
+            "196",
+            "60"
           ],
           [
             "2016",
-            "50",
-            "32"
+            "177",
+            "80"
+          ],
+          [
+            "2017",
+            "158",
+            "100"
           ]
         ]
       }
@@ -513,31 +522,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the number of colonies kept changing at the same rate as it did between 20 µg/mL and 25 µg/mL, its value at an antibiotic concentration of 30 µg/mL would be closest to:",
+    "prompt": "Suppose the trend between 0.20 mol/L and 0.25 mol/L continued at the same rate. The volume of base needed at an acid concentration of 0.3 mol/L would be closest to:",
     "choices": [
       {
         "id": "A",
-        "text": "0 colonies",
-        "rationale": "Correct. The last change was −8; adding it again to 8 gives 0."
+        "text": "37.1 mL",
+        "rationale": "This adds only half of the last change; one whole step remains to be taken."
       },
       {
         "id": "B",
-        "text": "between 8 colonies and 16 colonies",
-        "rationale": "This stays inside the measured range, but the trend carries the next value beyond the last row."
+        "text": "40.5 mL",
+        "rationale": "Correct. The last change was 6.8; adding it again to 33.7 gives 40.5."
       },
       {
         "id": "C",
-        "text": "4 colonies",
-        "rationale": "This adds only half of the last change; the step size is the same as before."
+        "text": "26.9 mL",
+        "rationale": "This goes back a step, to the value at 0.20 mol/L."
       },
       {
         "id": "D",
-        "text": "8 colonies",
+        "text": "33.7 mL",
         "rationale": "This assumes no further change, but the trend continues."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The change between 20 µg/mL and 25 µg/mL is 8 − 16 = −8. One more step of 5 µg/mL adds the same change: 8 + (−8) = 0 colonies.",
+    "correct_choice": "B",
+    "explanation": "The change between 0.20 mol/L and 0.25 mol/L is 33.7 − 26.9 = 6.8. One more step of 0.05 mol/L adds the same change: 33.7 + 6.8 = 40.5 mL.",
     "estimated_time_seconds": 80,
     "tags": [
       "science",
@@ -547,42 +556,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Antibiotic Dose and Bacterial Growth",
+      "title": "Acid Concentration and Titration",
       "table": {
-        "caption": "Table 1. Number of bacterial colonies on plates with several antibiotic concentrations.",
+        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
         "headers": [
-          "Antibiotic concentration (µg/mL)",
-          "Colony count (colonies)"
+          "Acid concentration (mol/L)",
+          "Volume of base (mL)"
         ],
         "rows": [
           [
-            "0",
-            "257"
+            "0.05",
+            "6.7"
           ],
           [
-            "5",
-            "129"
+            "0.10",
+            "13.5"
           ],
           [
-            "10",
-            "64"
+            "0.15",
+            "20.2"
           ],
           [
-            "15",
-            "32"
+            "0.20",
+            "26.9"
           ],
           [
-            "20",
-            "16"
-          ],
-          [
-            "25",
-            "8"
+            "0.25",
+            "33.7"
           ]
         ]
       }
     },
-    "answer_verification": "science:extrap;x=30;col=1"
+    "answer_verification": "science:extrap;x=0.3;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q08",
@@ -596,31 +601,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "series_crossing",
-    "prompt": "Based on Table 1, in which year was solar share first greater than coal share?",
+    "prompt": "Based on Table 1, in which year was the solar share first greater than the coal share?",
     "choices": [
       {
         "id": "A",
-        "text": "2022",
-        "rationale": "In 2022, Solar (27) was still below Coal (40)."
+        "text": "2017",
+        "rationale": "Correct. In 2017 the solar share (40) exceeds the coal share (33) for the first time; the row before has 35 and 37."
       },
       {
         "id": "B",
-        "text": "2021",
-        "rationale": "In 2021, Solar (23) was still below Coal (47)."
+        "text": "2016",
+        "rationale": "In 2016 the solar share (35) was still below the coal share (37)."
       },
       {
         "id": "C",
-        "text": "2023",
-        "rationale": "In 2023, Solar (31) was still below Coal (33)."
+        "text": "2015",
+        "rationale": "In 2015 the solar share (30) was still below the coal share (41)."
       },
       {
         "id": "D",
-        "text": "2024",
-        "rationale": "Correct. In 2024, Solar (35) exceeds Coal (26) for the first time; the row before has 31 versus 33."
+        "text": "2014",
+        "rationale": "In 2014 the solar share (25) was still below the coal share (45)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Compare the two columns row by row; 2024 is the first row where the Solar value is larger than the Coal value.",
+    "correct_choice": "A",
+    "explanation": "Compare the two columns row by row; 2017 is the first row where the solar share is larger than the coal share.",
     "estimated_time_seconds": 75,
     "tags": [
       "science",
@@ -640,34 +645,29 @@
         ],
         "rows": [
           [
-            "2019",
-            "61",
-            "15"
+            "2013",
+            "49",
+            "20"
           ],
           [
-            "2020",
-            "54",
-            "19"
+            "2014",
+            "45",
+            "25"
           ],
           [
-            "2021",
-            "47",
-            "23"
+            "2015",
+            "41",
+            "30"
           ],
           [
-            "2022",
-            "40",
-            "27"
-          ],
-          [
-            "2023",
-            "33",
-            "31"
-          ],
-          [
-            "2024",
-            "26",
+            "2016",
+            "37",
             "35"
+          ],
+          [
+            "2017",
+            "33",
+            "40"
           ]
         ]
       }
@@ -686,31 +686,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what sugar mass would the volume of carbon dioxide produced reach 61 mL?",
+    "prompt": "If the rate of change shown in the last two rows of Table 1 continued, at approximately what depth would the salinity of the water reach 35.68 g/kg?",
     "choices": [
       {
         "id": "A",
-        "text": "18 g",
-        "rationale": "After 4 steps the value would be 64, not 61."
+        "text": "700 m",
+        "rationale": "Correct. Each step of 100 m changes the value by 0.31; 3 more steps are needed to go from 34.75 to 35.68."
       },
       {
         "id": "B",
-        "text": "It would never reach 61 mL if the trend continued",
-        "rationale": "Continuing the change of 3 per step reaches 61 after 3 steps."
+        "text": "500 m",
+        "rationale": "After 1 step the value would be 35.06, not 35.68."
       },
       {
         "id": "C",
-        "text": "16 g",
-        "rationale": "Correct. Each step of 2 g changes the value by 3; 3 more steps are needed to go from 52 to 61."
+        "text": "400 m",
+        "rationale": "This is the last row of the table, where the value is still 34.75."
       },
       {
         "id": "D",
-        "text": "14 g",
-        "rationale": "After 2 steps the value would be 58, not 61."
+        "text": "600 m",
+        "rationale": "After 2 steps the value would be 35.37, not 35.68."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The last change is 3 per 2 g. From 52, reaching 61 takes (61 − 52) ÷ (3) = 3 steps, so sugar mass ≈ 16 g.",
+    "correct_choice": "A",
+    "explanation": "The last change is 0.31 per 100 m. From 34.75 to 35.68 is a change of 0.93, which takes 3 steps: depth ≈ 700 m.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -720,42 +720,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Sugar and Yeast Fermentation",
+      "title": "Ocean Salinity and Depth",
       "table": {
-        "caption": "Table 1. Volume of carbon dioxide produced in 30 minutes by yeast given several amounts of sugar.",
+        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
         "headers": [
-          "Sugar (g)",
-          "CO₂ produced (mL)"
+          "Depth (m)",
+          "Salinity (g/kg)"
         ],
         "rows": [
           [
             "0",
-            "0"
+            "32.29"
           ],
           [
-            "2",
-            "26"
+            "100",
+            "33.31"
           ],
           [
-            "4",
-            "37"
+            "200",
+            "33.99"
           ],
           [
-            "6",
-            "44"
+            "300",
+            "34.44"
           ],
           [
-            "8",
-            "49"
-          ],
-          [
-            "10",
-            "52"
+            "400",
+            "34.75"
           ]
         ]
       }
     },
-    "answer_verification": "science:reach;v=61;col=1"
+    "answer_verification": "science:reach;v=35.68;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q10",
@@ -769,31 +765,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Compare the overall change in the pitch of the song between 20 g and 60 g under the two conditions in Table 1. Which condition showed the larger decrease, and by how much did its decrease exceed the other condition's?",
+    "prompt": "Compare the overall change in the water temperature between 2 m and 10 m under the two conditions in Table 1. Which condition showed the larger decrease, and by how much did its decrease exceed the other condition's?",
     "choices": [
       {
         "id": "A",
-        "text": "Open grassland, by 1.41 kHz",
-        "rationale": "1.41 is the total change for open grassland, not the difference between the two conditions."
+        "text": "September, by 0.3°C",
+        "rationale": "July showed the larger change, and 0.3 is the gap between the two last values, not between the two changes."
       },
       {
         "id": "B",
-        "text": "Neither; both conditions changed by the same total amount",
-        "rationale": "The totals differ: 1.41 for open grassland versus 1.06 for dense forest."
+        "text": "September, by 2.3°C",
+        "rationale": "The amount is right, but the larger overall change was for July."
       },
       {
         "id": "C",
-        "text": "Dense forest, by 0.35 kHz",
-        "rationale": "The amount is right, but the larger overall change was for open grassland."
+        "text": "July, by 2.3°C",
+        "rationale": "Correct. July: 6.9; September: 4.6; the difference is 2.3."
       },
       {
         "id": "D",
-        "text": "Open grassland, by 0.35 kHz",
-        "rationale": "Correct. open grassland: 1.41; dense forest: 1.06; the difference is 0.35."
+        "text": "July, by 0.3°C",
+        "rationale": "The condition is right, but 0.3 is the gap between the two last values, not between the two changes."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Total change for open grassland: |2.56 − 3.97| = 1.41; for dense forest: |1.92 − 2.98| = 1.06. Open grassland is larger by 0.35 kHz.",
+    "correct_choice": "C",
+    "explanation": "Total change for July: 16.6 − 9.7 = 6.9; for September: 14.0 − 9.4 = 4.6. July is larger by 2.3°C.",
     "estimated_time_seconds": 85,
     "tags": [
       "science",
@@ -803,39 +799,39 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Body Size and Song Pitch",
+      "title": "Lake Temperature and Depth",
       "table": {
-        "caption": "Table 1. Average pitch of the song of several songbird species of different body mass. Results are shown for two conditions: open grassland and dense forest.",
+        "caption": "Table 1. Water temperature of a lake measured at several depths. Results are shown for two conditions: July and September.",
         "headers": [
-          "Body mass (g)",
-          "Song pitch (kHz), open grassland",
-          "Song pitch (kHz), dense forest"
+          "Depth (m)",
+          "Water temperature (°C), July",
+          "Water temperature (°C), September"
         ],
         "rows": [
           [
-            "20",
-            "3.97",
-            "2.98"
+            "2",
+            "16.6",
+            "14.0"
           ],
           [
-            "30",
-            "3.37",
-            "2.54"
+            "4",
+            "13.4",
+            "11.8"
           ],
           [
-            "40",
-            "3.01",
-            "2.26"
+            "6",
+            "11.5",
+            "10.5"
           ],
           [
-            "50",
-            "2.75",
-            "2.07"
+            "8",
+            "10.3",
+            "9.8"
           ],
           [
-            "60",
-            "2.56",
-            "1.92"
+            "10",
+            "9.7",
+            "9.4"
           ]
         ]
       }
@@ -854,31 +850,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Compare the two intervals in Table 1. The salinity of the water changed about how many times as fast between 100 m to 200 m as between 200 m to 300 m?",
+    "prompt": "According to Table 1, the rate of change of the ground motion from 100 km to 150 km was approximately how many times its rate of change from 250 km to 300 km?",
     "choices": [
       {
         "id": "A",
-        "text": "0.46",
-        "rationale": "This is the change in salinity over the faster interval, not a ratio of rates."
+        "text": "0.3",
+        "rationale": "This compares the first interval with the one from 50 km to 100 km."
       },
       {
         "id": "B",
-        "text": "1.8",
-        "rationale": "Correct. 0.0046 ÷ 0.0026 ≈ 1.8."
+        "text": "2.4",
+        "rationale": "This compares the first interval with the one from 150 km to 200 km."
       },
       {
         "id": "C",
-        "text": "0.57",
-        "rationale": "This is the inverse ratio (slower interval over faster)."
+        "text": "7.2",
+        "rationale": "Correct. 0.0144 ÷ 0.002 ≈ 7.2."
       },
       {
         "id": "D",
-        "text": "3.6",
-        "rationale": "This doubles the ratio; recheck the division."
+        "text": "28.8",
+        "rationale": "This uses the interval from 50 km to 100 km in place of the faster one."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rate over 100 m to 200 m: 0.0046 g/kg per m; over 200 m to 300 m: 0.0026. Dividing gives about 1.8.",
+    "correct_choice": "C",
+    "explanation": "Rate from 100 km to 150 km: 0.0144 mm per km; from 250 km to 300 km: 0.002. Dividing gives about 7.2.",
     "estimated_time_seconds": 90,
     "tags": [
       "science",
@@ -889,42 +885,42 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Ocean Salinity and Depth",
+      "title": "Earthquake Distance and Shaking",
       "table": {
-        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
+        "caption": "Table 1. Maximum ground motion recorded by seismographs at several distances from an earthquake.",
         "headers": [
-          "Depth (m)",
-          "Salinity (g/kg)"
+          "Distance from epicenter (km)",
+          "Ground motion (mm)"
         ],
         "rows": [
           [
+            "50",
+            "4.46"
+          ],
+          [
             "100",
-            "33.66"
+            "1.58"
+          ],
+          [
+            "150",
+            "0.86"
           ],
           [
             "200",
-            "34.12"
+            "0.56"
+          ],
+          [
+            "250",
+            "0.40"
           ],
           [
             "300",
-            "34.38"
-          ],
-          [
-            "400",
-            "34.53"
-          ],
-          [
-            "500",
-            "34.62"
-          ],
-          [
-            "600",
-            "34.67"
+            "0.30"
           ]
         ]
       }
     },
-    "answer_verification": "science:ratecmp;a=100;b=200;col=1"
+    "answer_verification": "science:ratecmp;a=100;b=250;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-hard-q12",
@@ -942,27 +938,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "2021",
-        "rationale": "After 3 steps: Coal ≈ 35, Solar ≈ 49; the crossing has already happened."
+        "text": "2020",
+        "rationale": "Correct. Each year the coal share changes by −5 and the solar share by 4; after 3 years the solar share is ahead for the first time."
       },
       {
         "id": "B",
-        "text": "2020",
-        "rationale": "Correct. Each step Coal changes by −5 and Solar by 6; after 2 steps Solar is ahead for the first time."
+        "text": "2019",
+        "rationale": "In 2019 the coal share is 31 and the solar share 30; the solar share is still behind."
       },
       {
         "id": "C",
-        "text": "Solar share would never exceed coal share",
-        "rationale": "Solar gains on Coal every step, so it must eventually pass it."
+        "text": "2022",
+        "rationale": "In 2022 the coal share is 16 and the solar share 42; the solar share was already ahead in 2020."
       },
       {
         "id": "D",
-        "text": "2019",
-        "rationale": "After 1 step: Coal ≈ 45, Solar ≈ 37; Solar is still behind."
+        "text": "2021",
+        "rationale": "In 2021 the coal share is 21 and the solar share 38; the solar share was already ahead in 2020."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Continue both columns: Coal 50 → … (changing −5 per step) and Solar 31 → … (changing 6 per step). Solar first passes Coal after 2 steps, in 2020.",
+    "correct_choice": "A",
+    "explanation": "Continue both columns from the last row: the coal share from 41, changing by −5 a year, and the solar share from 22, changing by 4 a year. The solar share first passes the coal share after 3 years, in 2020.",
     "estimated_time_seconds": 95,
     "tags": [
       "science",
@@ -983,29 +979,29 @@
         ],
         "rows": [
           [
+            "2013",
+            "61",
+            "6"
+          ],
+          [
             "2014",
-            "70",
-            "7"
+            "56",
+            "10"
           ],
           [
             "2015",
-            "65",
-            "13"
+            "51",
+            "14"
           ],
           [
             "2016",
-            "60",
-            "19"
+            "46",
+            "18"
           ],
           [
             "2017",
-            "55",
-            "25"
-          ],
-          [
-            "2018",
-            "50",
-            "31"
+            "41",
+            "22"
           ]
         ]
       }

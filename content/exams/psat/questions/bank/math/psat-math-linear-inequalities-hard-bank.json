@@ -10,40 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y ≤ −4x − 5\ny ≥ x + 1\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "What is the solution set of the inequality 8x − 4 ≥ 10x − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "(−1, 10)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "x ≤ 1",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(−1, −2)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "x ≤ −1",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 1."
       },
       {
         "id": "C",
-        "text": "(−1, 9)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "x ≥ 1",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "D",
-        "text": "(−3, −2)",
-        "rationale": "Correct."
+        "text": "x ≥ −1",
+        "rationale": "Both the direction and the sign are wrong."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(−3, −2) satisfies both: −2 ≤ 7 and −2 ≥ −2.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Collect: −2x ≥ −2. Dividing by the negative −2 flips the sign: x ≤ 1.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "family:li_solution_set"
     ],
-    "answer_verification": "(-3,-2) satisfies both"
+    "answer_verification": "8x - 4 ≥ 10x - 6 -> x ≤ 1"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0002",
@@ -57,43 +56,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $8 plus $2 per mile. Keiko has budgeted at most $61 for the trip. Based on the inequality 2m + 8 ≤ 61, what is the greatest whole number of miles possible?",
+    "prompt": "How many integers x satisfy 0 ≤ 2x − 8 < 12?",
     "answer": {
       "type": "numeric",
-      "value": 26,
+      "value": 6,
       "accepted": [
-        "26"
+        "6"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 30,
-          "note": "Subtract the fixed fee before dividing."
-        },
-        {
-          "value": 34,
-          "note": "Subtract the fee; don't add it."
-        },
-        {
-          "value": 27,
-          "note": "That many would exceed the budget."
-        },
-        {
-          "value": 25,
-          "note": "One more still fits the budget."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "2m ≤ 61 − 8 = 53, so m ≤ 26.50; the greatest whole number is 26.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract −8 and divide by 2: 4 ≤ x < 10. The integers from 4 to 9 number 6.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
       "grid-in",
-      "family:ty_li_interpret"
+      "family:li_gridin"
     ],
-    "answer_verification": "max=26"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0003",
@@ -105,41 +85,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $28 each. Each shirt costs $15 to make, and the club paid $148 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $574?",
+    "prompt": "A caterer charges $25 per guest and a setup fee of $102. Keiko can spend at most $1,209. Based on the inequality 25g + 102 ≤ 1,209, what is the greatest number of guests possible?",
     "choices": [
       {
         "id": "A",
-        "text": "55",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "45",
+        "rationale": "That many would exceed the budget."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "The setup cost must be covered too."
+        "text": "48",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "C",
-        "text": "26",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "43",
+        "rationale": "One more still fits the budget."
       },
       {
         "id": "D",
-        "text": "56",
+        "text": "44",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Profit = (28 − 15)n − 148 ≥ 574 → n ≥ 55.54, so n = 56.",
-    "estimated_time_seconds": 90,
+    "explanation": "25g ≤ 1,209 − 102 = 1,107. Dividing by 25 gives g ≤ about 44.28, so the greatest whole number is 44.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "n=56"
+    "answer_verification": "max=44"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0004",
@@ -153,39 +133,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 4x + 3 < 11 or 3x − 3 > 21?",
+    "prompt": "How many integer values of x satisfy 50 < 7x + 15 ≤ 71?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "x = 1 satisfies x < 2."
+        "text": "21",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "x = 12 satisfies x > 8."
+        "text": "4",
+        "rationale": "The left endpoint is not included (strict inequality)."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "x = −3 satisfies x < 2."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first part gives x < 2 and the second gives x > 8; values from 2 to 8 satisfy neither, so 4 is not a solution.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Subtract 15 and divide by 7: 5 < x ≤ 8. The integers from 6 to 8 number 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "x<2 or x>8; not 4"
+    "answer_verification": "50 < 7x + 15 ≤ 71 -> how many 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0005",
@@ -199,39 +178,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −14 ≤ 6x − 2 < 4?",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 8 minutes of oven time and each scone takes 9 minutes, and the oven is available for at most 219 minutes. The bakery must make at least 25 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "x = −2 satisfies −2 ≤ x < 1."
+        "text": "8m + 9s ≥ 219; m + s ≤ 25",
+        "rationale": "Both inequality directions are reversed."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "9m + 8s ≤ 219; m + s ≥ 25",
+        "rationale": "The minutes per muffin and per scone are swapped."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "x = 0 satisfies −2 ≤ x < 1."
+        "text": "8m + 9s ≤ 219; m + s ≥ 25",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "x = −1 satisfies −2 ≤ x < 1."
+        "text": "8m + 9s ≤ 219; m + s ≤ 25",
+        "rationale": "'At least' 25 items means m + s ≥ 25."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives −2 ≤ x < 1. The value 1 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Oven time 8m + 9s cannot exceed 219, and the count m + s must be at least 25.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "solution -2 ≤ x < 1; not 1"
+    "answer_verification": "model 8m + 9s ≤ 219; m + s ≥ 25"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0006",
@@ -245,31 +224,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "graph_regions",
-    "prompt": "y > −3x − 5\ny ≤ 3x + 2\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "prompt": "y > x − 2\ny < −3x − 2\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 8)",
-        "rationale": "This pair fails at least one of the two inequalities."
-      },
-      {
-        "id": "B",
-        "text": "(1, −9)",
-        "rationale": "This pair fails at least one of the two inequalities."
-      },
-      {
-        "id": "C",
-        "text": "(1, 2)",
+        "text": "(−2, −3)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(−4, −7)",
+        "rationale": "It passes the second inequality but not the first: −7 > −6 is false."
+      },
+      {
+        "id": "C",
+        "text": "(−1, 7)",
+        "rationale": "It passes the first inequality but not the second: 7 < 1 is false."
+      },
+      {
         "id": "D",
-        "text": "(−1, 1)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(0, −8)",
+        "rationale": "It passes the second inequality but not the first: −8 > −2 is false."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(1, 2) satisfies both: 2 > −8 and 2 ≤ 5.",
+    "correct_choice": "A",
+    "explanation": "(−2, −3) satisfies both: −3 > −4 and −3 < 4.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -277,7 +256,7 @@
       "graph",
       "family:li_ordered_pair"
     ],
-    "answer_verification": "(1,2) satisfies both"
+    "answer_verification": "(-2,-3) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0007",
@@ -291,24 +270,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integers x satisfy 12 ≤ 2x + 10 < 18?",
+    "prompt": "A ride-share costs $15 plus $5 per mile. Zoe has budgeted at most $214 for the trip. Based on the inequality 5m + 15 ≤ 214, what is the greatest whole number of miles possible?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 39,
       "accepted": [
-        "3"
+        "39"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 45,
+          "note": "Subtract the fee; don't add it."
+        },
+        {
+          "value": 42,
+          "note": "Subtract the fixed fee before dividing."
+        },
+        {
+          "value": 38,
+          "note": "One more still fits the budget."
+        },
+        {
+          "value": 40,
+          "note": "That many would exceed the budget."
+        }
+      ]
     },
-    "explanation": "Subtract 10, divide by 2: 1 ≤ x < 4, which holds 3 integers.",
-    "estimated_time_seconds": 75,
+    "explanation": "5m ≤ 214 − 15 = 199. Dividing by 5 gives m ≤ about 39.8, so the greatest whole number is 39.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "interpret",
       "grid-in",
-      "family:li_gridin"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "max=39"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0008",
@@ -322,39 +320,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 3x + 9 < 3 or 3x − 9 > −6?",
+    "prompt": "How many integer values of x satisfy 31 < 5x + 6 ≤ 56?",
     "choices": [
       {
         "id": "A",
-        "text": "−8",
-        "rationale": "x = −8 satisfies x < −2."
+        "text": "6",
+        "rationale": "The left endpoint is not included (strict inequality)."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x = 2 satisfies x > 1."
+        "text": "25",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "C",
-        "text": "−6",
-        "rationale": "x = −6 satisfies x < −2."
+        "text": "4",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "D",
-        "text": "−1",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The first part gives x < −2 and the second gives x > 1; values from −2 to 1 satisfy neither, so −1 is not a solution.",
-    "estimated_time_seconds": 95,
+    "explanation": "Subtract 6 and divide by 5: 5 < x ≤ 10. The integers from 6 to 10 number 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "x<-2 or x>1; not -1"
+    "answer_verification": "31 < 5x + 6 ≤ 56 -> how many 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0009",
@@ -367,40 +364,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A bakery makes muffins and scones. Each muffin takes 3 minutes of oven time and each scone takes 8 minutes, and the oven is available for at most 71 minutes. The bakery must make at least 11 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
+    "subskill": "graph_regions",
+    "prompt": "y < −4x + 1\ny > −2x − 2\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "3m + 8s ≥ 71; m + s ≤ 11",
-        "rationale": "Both inequality directions are reversed."
+        "text": "(2, 9)",
+        "rationale": "It passes the second inequality but not the first: 9 < −7 is false."
       },
       {
         "id": "B",
-        "text": "3m + 8s ≤ 71; m + s ≥ 11",
+        "text": "(−3, 5)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8m + 3s ≤ 71; m + s ≥ 11",
-        "rationale": "The minutes per muffin and per scone are swapped."
+        "text": "(2, −4)",
+        "rationale": "It passes the second inequality but not the first: −4 < −7 is false."
       },
       {
         "id": "D",
-        "text": "3m + 8s ≤ 71; m + s ≤ 11",
-        "rationale": "'At least' 11 items means m + s ≥ 11."
+        "text": "(−5, 6)",
+        "rationale": "It passes the first inequality but not the second: 6 > 8 is false."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Oven time 3m + 8s cannot exceed 71, and the count m + s must be at least 11.",
-    "estimated_time_seconds": 85,
+    "explanation": "(−3, 5) satisfies both: 5 < 13 and 5 > 4.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "model 3m + 8s ≤ 71; m + s ≥ 11"
+    "answer_verification": "(-3,5) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0010",
@@ -414,42 +411,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 20 < 8x − 4 ≤ 44?",
+    "prompt": "How many integers x satisfy 30 ≤ 7x − 5 < 65?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 5,
       "accepted": [
-        "3"
+        "5"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 2,
-          "note": "The right endpoint is included; count it."
-        },
-        {
-          "value": 24,
-          "note": "Divide by the coefficient before counting."
-        },
-        {
-          "value": 4,
-          "note": "The left endpoint is not included (strict inequality)."
-        },
-        {
-          "value": 6,
-          "note": "Count the integers in the interval, not the endpoint value."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract −4 and divide by 8: 3 < x ≤ 6. The integers from 4 to 6 number 3.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract −5 and divide by 7: 5 ≤ x < 10. The integers from 5 to 9 number 5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "20 < 8x - 4 ≤ 44 -> how many 3"
+    "answer_verification": "val=5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0011",
@@ -463,31 +442,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $33 each. Each shirt costs $10 to make, and the club paid $263 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $973?",
+    "prompt": "A club sells T-shirts for $28 each. Each shirt costs $11 to make, and the club paid $73 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $238?",
     "choices": [
       {
         "id": "A",
-        "text": "53",
+        "text": "18",
         "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "B",
-        "text": "54",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "38",
+        "text": "12",
         "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
-        "id": "D",
-        "text": "43",
+        "id": "C",
+        "text": "14",
         "rationale": "The setup cost must be covered too."
+      },
+      {
+        "id": "D",
+        "text": "19",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Profit = (33 − 10)n − 263 ≥ 973 → n ≥ 53.74, so n = 54.",
+    "correct_choice": "D",
+    "explanation": "Each shirt brings in 28 − 11 = 17 dollars, so 17n − 73 ≥ 238 and 17n ≥ 311. 311 ÷ 17 ≈ 18.29, so the least whole number is 19.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -495,7 +474,7 @@
       "word-problem",
       "family:li_word_max"
     ],
-    "answer_verification": "n=54"
+    "answer_verification": "n=19"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0012",
@@ -509,39 +488,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 4x + 3 < −5 or 4x − 3 > 13?",
+    "prompt": "Which of the following describes all solutions to 9x + 13 > 16x − 43?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "x = 7 satisfies x > 4."
+        "text": "x < −8",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 8."
       },
       {
         "id": "B",
-        "text": "−7",
-        "rationale": "x = −7 satisfies x < −2."
-      },
-      {
-        "id": "C",
-        "text": "0",
+        "text": "x < 8",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x > 8",
+        "rationale": "The direction of the inequality is reversed."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "x = 5 satisfies x > 4."
+        "text": "x > −8",
+        "rationale": "Both the direction and the sign are wrong."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The first part gives x < −2 and the second gives x > 4; values from −2 to 4 satisfy neither, so 0 is not a solution.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Collect: −7x > −56. Dividing by the negative −7 flips the sign: x < 8.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_solution_set"
     ],
-    "answer_verification": "x<-2 or x>4; not 0"
+    "answer_verification": "9x + 13 > 16x - 43 -> x < 8"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0013",
@@ -555,39 +533,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club pays $384 to rent a hall and $24 per attendee for food, with a total budget of at most $1260. Based on the inequality 24n + 384 ≤ 1260, what is the greatest number of attendees possible?",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 7 minutes of oven time and each scone takes 6 minutes, and the oven is available for at most 139 minutes. The bakery must make at least 20 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "52",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "7m + 6s ≤ 139; m + s ≤ 20",
+        "rationale": "'At least' 20 items means m + s ≥ 20."
       },
       {
         "id": "B",
-        "text": "36",
+        "text": "7m + 6s ≤ 139; m + s ≥ 20",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "35",
-        "rationale": "One more still fits the budget."
+        "text": "7m + 6s ≥ 139; m + s ≤ 20",
+        "rationale": "Both inequality directions are reversed."
       },
       {
         "id": "D",
-        "text": "37",
-        "rationale": "That many would exceed the budget."
+        "text": "6m + 7s ≤ 139; m + s ≥ 20",
+        "rationale": "The minutes per muffin and per scone are swapped."
       }
     ],
     "correct_choice": "B",
-    "explanation": "24n ≤ 1260 − 384 = 876, so n ≤ 36.50; the greatest whole number is 36.",
+    "explanation": "Oven time 7m + 6s cannot exceed 139, and the count m + s must be at least 20.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "max=36"
+    "answer_verification": "model 7m + 6s ≤ 139; m + s ≥ 20"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0014",
@@ -599,41 +577,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $17 each. Each shirt costs $9 to make, and the club paid $52 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $332?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 6x − 8 < −14 or 2x + 8 > 22?",
     "choices": [
       {
         "id": "A",
-        "text": "47",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "8",
+        "rationale": "x = 8 satisfies x > 7."
       },
       {
         "id": "B",
-        "text": "48",
+        "text": "0",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "11",
+        "rationale": "x = 11 satisfies x > 7."
       },
       {
         "id": "D",
-        "text": "42",
-        "rationale": "The setup cost must be covered too."
+        "text": "10",
+        "rationale": "x = 10 satisfies x > 7."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Profit = (17 − 9)n − 52 ≥ 332 → n ≥ 48.00, so n = 48.",
-    "estimated_time_seconds": 90,
+    "explanation": "The first part gives x < −1 and the second gives x > 7; values from −1 to 7 satisfy neither, so 0 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "n=48"
+    "answer_verification": "x<-1 or x>7; not 0"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0015",
@@ -647,38 +625,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 35 < 4x + 11 ≤ 43?",
+    "prompt": "A club sells T-shirts for $21 each. Each shirt costs $5 to make, and the club paid $368 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $522?",
     "answer": {
       "type": "numeric",
-      "value": 2,
+      "value": 56,
       "accepted": [
-        "2"
+        "56"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 8,
-          "note": "Divide by the coefficient before counting."
+          "value": 57,
+          "note": "One fewer shirt already reaches the target."
         },
         {
-          "value": 1,
-          "note": "The right endpoint is included; count it."
+          "value": 55,
+          "note": "That many shirts leaves the profit below the target."
         },
         {
-          "value": 3,
-          "note": "The left endpoint is not included (strict inequality)."
+          "value": 33,
+          "note": "The setup cost must be covered too."
+        },
+        {
+          "value": 43,
+          "note": "Use the profit per shirt (price − cost), not the price."
         }
       ]
     },
-    "explanation": "Subtract 11 and divide by 4: 6 < x ≤ 8. The integers from 7 to 8 number 2.",
-    "estimated_time_seconds": 80,
+    "explanation": "Each shirt brings in 21 − 5 = 16 dollars, so 16n − 368 ≥ 522 and 16n ≥ 890. 890 ÷ 16 ≈ 55.63, so the least whole number is 56.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
+      "word-problem",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_word_max"
     ],
-    "answer_verification": "35 < 4x + 11 ≤ 43 -> how many 2"
+    "answer_verification": "n=56"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0016",
@@ -692,38 +675,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 58 < 8x + 10 ≤ 98?",
+    "prompt": "Which of the following describes all solutions to 8x − 13 ≥ 11x − 28?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The right endpoint is included; count it."
+        "text": "x ≤ −5",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 5."
       },
       {
         "id": "B",
-        "text": "5",
+        "text": "x ≤ 5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "Divide by the coefficient before counting."
+        "text": "x ≥ −5",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "The left endpoint is not included (strict inequality)."
+        "text": "x ≥ 5",
+        "rationale": "The direction of the inequality is reversed."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Subtract 10 and divide by 8: 6 < x ≤ 11. The integers from 7 to 11 number 5.",
-    "estimated_time_seconds": 80,
+    "explanation": "Collect: −3x ≥ −15. Dividing by the negative −3 flips the sign: x ≤ 5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "family:li_solution_set"
     ],
-    "answer_verification": "58 < 8x + 10 ≤ 98 -> how many 5"
+    "answer_verification": "8x - 13 ≥ 11x - 28 -> x ≤ 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0017",
@@ -737,31 +720,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −22 ≤ 2x − 14 < −14?",
+    "prompt": "Each of the following values of x satisfies −19 ≤ 4x + 1 < 1 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "x = −3 satisfies −4 ≤ x < 0."
+        "text": "−5",
+        "rationale": "x = −5 satisfies −5 ≤ x < 0."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "x = −2 satisfies −4 ≤ x < 0."
+        "text": "−3",
+        "rationale": "x = −3 satisfies −5 ≤ x < 0."
       },
       {
         "id": "C",
-        "text": "−4",
-        "rationale": "x = −4 satisfies −4 ≤ x < 0."
+        "text": "−2",
+        "rationale": "x = −2 satisfies −5 ≤ x < 0."
       },
       {
         "id": "D",
-        "text": "−6",
+        "text": "−7",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Solving gives −4 ≤ x < 0. The value −6 does not satisfy this, while the other choices do.",
+    "explanation": "Solving gives −5 ≤ x < 0. The value −7 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -769,7 +752,7 @@
       "not-solution",
       "family:li_not_solution"
     ],
-    "answer_verification": "solution -4 ≤ x < 0; not -6"
+    "answer_verification": "solution -5 ≤ x < 0; not -7"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0018",
@@ -783,43 +766,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club pays $237 to rent a hall and $30 per attendee for food, with a total budget of at most $2151. Based on the inequality 30n + 237 ≤ 2151, what is the greatest number of attendees possible?",
+    "prompt": "A club sells T-shirts for $38 each. Each shirt costs $7 to make, and the club paid $145 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $1,510?",
     "answer": {
       "type": "numeric",
-      "value": 63,
+      "value": 54,
       "accepted": [
-        "63"
+        "54"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 64,
-          "note": "That many would exceed the budget."
+          "value": 49,
+          "note": "The setup cost must be covered too."
         },
         {
-          "value": 79,
-          "note": "Subtract the fee; don't add it."
+          "value": 55,
+          "note": "One fewer shirt already reaches the target."
         },
         {
-          "value": 71,
-          "note": "Subtract the fixed fee before dividing."
+          "value": 44,
+          "note": "Use the profit per shirt (price − cost), not the price."
         },
         {
-          "value": 62,
-          "note": "One more still fits the budget."
+          "value": 53,
+          "note": "That many shirts leaves the profit below the target."
         }
       ]
     },
-    "explanation": "30n ≤ 2151 − 237 = 1914, so n ≤ 63.80; the greatest whole number is 63.",
-    "estimated_time_seconds": 85,
+    "explanation": "Each shirt brings in 38 − 7 = 31 dollars, so 31n − 145 ≥ 1,510 and 31n ≥ 1,655. 1,655 ÷ 31 ≈ 53.39, so the least whole number is 54.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
+      "word-problem",
       "grid-in",
-      "family:ty_li_interpret"
+      "family:ty_li_word_max"
     ],
-    "answer_verification": "max=63"
+    "answer_verification": "n=54"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0019",
@@ -832,39 +815,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality 2x + 10 > 6x + 14?",
+    "subskill": "graph_regions",
+    "prompt": "y ≥ 3x − 5\ny < 4x − 3\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "x < 1",
-        "rationale": "Sign slip on the boundary value."
+        "text": "(3, 8)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x > 1",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "(5, 9)",
+        "rationale": "It passes the second inequality but not the first: 9 ≥ 10 is false."
       },
       {
         "id": "C",
-        "text": "x > −1",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "(−4, −2)",
+        "rationale": "It passes the first inequality but not the second: −2 < −19 is false."
       },
       {
         "id": "D",
-        "text": "x < −1",
-        "rationale": "Correct."
+        "text": "(−5, −7)",
+        "rationale": "It passes the first inequality but not the second: −7 < −23 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Collect: −4x > 4. Dividing by the negative −4 flips the sign: x < −1.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "(3, 8) satisfies both: 8 ≥ 4 and 8 < 9.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "2x + 10 > 6x + 14 -> x < -1"
+    "answer_verification": "(3,8) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0020",
@@ -876,41 +860,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A club pays $156 to rent a hall and $22 per attendee for food, with a total budget of at most $1919. Based on the inequality 22n + 156 ≤ 1919, what is the greatest number of attendees possible?",
+    "prompt": "A club sells T-shirts for $16 each. Each shirt costs $11 to make, and the club paid $50 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $77?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
+        "text": "26",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "81",
-        "rationale": "That many would exceed the budget."
+        "text": "8",
+        "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
         "id": "C",
-        "text": "87",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "16",
+        "rationale": "The setup cost must be covered too."
       },
       {
         "id": "D",
-        "text": "79",
-        "rationale": "One more still fits the budget."
+        "text": "25",
+        "rationale": "That many shirts leaves the profit below the target."
       }
     ],
     "correct_choice": "A",
-    "explanation": "22n ≤ 1919 − 156 = 1763, so n ≤ 80.14; the greatest whole number is 80.",
-    "estimated_time_seconds": 85,
+    "explanation": "Each shirt brings in 16 − 11 = 5 dollars, so 5n − 50 ≥ 77 and 5n ≥ 127. 127 ÷ 5 = 25.4, so the least whole number is 26.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "max=80"
+    "answer_verification": "n=26"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0021",
@@ -924,39 +908,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $10 plus $2 per mile. Sofia has budgeted at most $69 for the trip. Based on the inequality 2m + 10 ≤ 69, what is the greatest whole number of miles possible?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 3x + 10 < 10 or 6x − 10 > 20?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "That many would exceed the budget."
+        "text": "11",
+        "rationale": "x = 11 satisfies x > 5."
       },
       {
         "id": "B",
-        "text": "29",
+        "text": "3",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "34",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "8",
+        "rationale": "x = 8 satisfies x > 5."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "One more still fits the budget."
+        "text": "9",
+        "rationale": "x = 9 satisfies x > 5."
       }
     ],
     "correct_choice": "B",
-    "explanation": "2m ≤ 69 − 10 = 59, so m ≤ 29.50; the greatest whole number is 29.",
-    "estimated_time_seconds": 85,
+    "explanation": "The first part gives x < 0 and the second gives x > 5; values from 0 to 5 satisfy neither, so 3 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "max=29"
+    "answer_verification": "x<0 or x>5; not 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0022",
@@ -970,39 +954,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality 1 ≤ 6x + 1 < 19?",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 5 minutes of oven time and each scone takes 3 minutes, and the oven is available for at most 149 minutes. The bakery must make at least 33 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
+        "text": "5m + 3s ≤ 149; m + s ≥ 33",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x = 2 satisfies 0 ≤ x < 3."
+        "text": "3m + 5s ≤ 149; m + s ≥ 33",
+        "rationale": "The minutes per muffin and per scone are swapped."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "x = 0 satisfies 0 ≤ x < 3."
+        "text": "5m + 3s ≥ 149; m + s ≤ 33",
+        "rationale": "Both inequality directions are reversed."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "x = 1 satisfies 0 ≤ x < 3."
+        "text": "5m + 3s ≤ 149; m + s ≤ 33",
+        "rationale": "'At least' 33 items means m + s ≥ 33."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Solving gives 0 ≤ x < 3. The value −1 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "explanation": "Oven time 5m + 3s cannot exceed 149, and the count m + s must be at least 33.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "solution 0 ≤ x < 3; not -1"
+    "answer_verification": "model 5m + 3s ≤ 149; m + s ≥ 33"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0023",
@@ -1016,43 +1000,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $30 each. Each shirt costs $14 to make, and the club paid $342 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $473?",
+    "prompt": "How many integer values of x satisfy 24 < 3x + 6 ≤ 39?",
     "answer": {
       "type": "numeric",
-      "value": 51,
+      "value": 5,
       "accepted": [
-        "51"
+        "5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 30,
-          "note": "The setup cost must be covered too."
+          "value": 11,
+          "note": "Count the integers in the interval; this is the size of an endpoint."
         },
         {
-          "value": 28,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 15,
+          "note": "Divide by the coefficient before counting."
         },
         {
-          "value": 50,
-          "note": "That many shirts leaves the profit below the target."
+          "value": 4,
+          "note": "The right endpoint is included; count it."
         },
         {
-          "value": 52,
-          "note": "One fewer shirt already reaches the target."
+          "value": 6,
+          "note": "The left endpoint is not included (strict inequality)."
         }
       ]
     },
-    "explanation": "Profit = (30 − 14)n − 342 ≥ 473 → n ≥ 50.94, so n = 51.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract 6 and divide by 3: 6 < x ≤ 11. The integers from 7 to 11 number 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:ty_li_extreme_integer"
     ],
-    "answer_verification": "n=51"
+    "answer_verification": "24 < 3x + 6 ≤ 39 -> how many 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0024",
@@ -1066,38 +1049,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to 3x − 15 ≥ 8x − 45?",
+    "prompt": "A club pays $288 to rent a hall and $10 per attendee for food, with a total budget of at most $1,040. Based on the inequality 10n + 288 ≤ 1,040, what is the greatest number of attendees possible?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ 6",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "76",
+        "rationale": "That many would exceed the budget."
       },
       {
         "id": "B",
-        "text": "x ≤ −6",
-        "rationale": "Sign slip on the boundary value."
+        "text": "75",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x ≥ −6",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "104",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "D",
-        "text": "x ≤ 6",
-        "rationale": "Correct."
+        "text": "132",
+        "rationale": "Subtract the fee; don't add it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Collect: −5x ≥ −30. Dividing by the negative −5 flips the sign: x ≤ 6.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "10n ≤ 1,040 − 288 = 752. Dividing by 10 gives n ≤ about 75.2, so the greatest whole number is 75.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "3x - 15 ≥ 8x - 45 -> x ≤ 6"
+    "answer_verification": "max=75"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0025",
@@ -1111,39 +1095,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A bakery makes muffins and scones. Each muffin takes 6 minutes of oven time and each scone takes 3 minutes, and the oven is available for at most 90 minutes. The bakery must make at least 16 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
+    "prompt": "Which of the following describes all solutions to 7x − 1 > 12x + 9?",
     "choices": [
       {
         "id": "A",
-        "text": "3m + 6s ≤ 90; m + s ≥ 16",
-        "rationale": "The minutes per muffin and per scone are swapped."
+        "text": "x > 2",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "B",
-        "text": "6m + 3s ≤ 90; m + s ≤ 16",
-        "rationale": "'At least' 16 items means m + s ≥ 16."
+        "text": "x > −2",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "C",
-        "text": "6m + 3s ≥ 90; m + s ≤ 16",
-        "rationale": "Both inequality directions are reversed."
+        "text": "x < 2",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = −2."
       },
       {
         "id": "D",
-        "text": "6m + 3s ≤ 90; m + s ≥ 16",
+        "text": "x < −2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Oven time 6m + 3s cannot exceed 90, and the count m + s must be at least 16.",
-    "estimated_time_seconds": 85,
+    "explanation": "Collect: −5x > 10. Dividing by the negative −5 flips the sign: x < −2.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "family:li_solution_set"
     ],
-    "answer_verification": "model 6m + 3s ≤ 90; m + s ≥ 16"
+    "answer_verification": "7x - 1 > 12x + 9 -> x < -2"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0026",
@@ -1157,16 +1140,16 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integers x satisfy 0 ≤ 3x + 9 < 21?",
+    "prompt": "How many integers x satisfy 14 ≤ 4x − 2 < 46?",
     "answer": {
       "type": "numeric",
-      "value": 7,
+      "value": 8,
       "accepted": [
-        "7"
+        "8"
       ],
       "tolerance": 0.0
     },
-    "explanation": "Subtract 9, divide by 3: −3 ≤ x < 4, which holds 7 integers.",
+    "explanation": "Subtract −2 and divide by 4: 4 ≤ x < 12. The integers from 4 to 11 number 8.",
     "estimated_time_seconds": 75,
     "tags": [
       "algebra",
@@ -1174,7 +1157,7 @@
       "grid-in",
       "family:li_gridin"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0027",
@@ -1188,39 +1171,63 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $10 each. Each shirt costs $2 to make, and the club paid $235 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $17?",
+    "prompt": "All three pairs of values in the table are solutions to the inequality y > 2x + k, where k is an integer constant. What is the greatest possible value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Correct."
+        "text": "−3",
+        "rationale": "This works for one pair, but not for all three."
       },
       {
         "id": "B",
-        "text": "31",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "−6",
+        "rationale": "With this k, one pair would make the two sides equal, and > leaves that out."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "The setup cost must be covered too."
+        "text": "−7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "−5",
+        "rationale": "This works for two pairs, but not for the third."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Profit = (10 − 2)n − 235 ≥ 17 → n ≥ 31.50, so n = 32.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Rewrite the inequality as k < y − 2x. The three pairs give −2, −6 and −4. So k must be less than −6, and the greatest integer is −7.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "table",
+      "constant",
+      "family:li_table"
     ],
-    "answer_verification": "n=32"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−3",
+            "−8"
+          ],
+          [
+            "1",
+            "−4"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-7"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0028",
@@ -1232,41 +1239,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $24 each. Each shirt costs $14 to make, and the club paid $190 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $39?",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "y ≤ −x − 1\ny > 2x + 5\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "(−2, 8)",
+        "rationale": "It passes the second inequality but not the first: 8 ≤ 1 is false."
       },
       {
         "id": "B",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "(−5, −10)",
+        "rationale": "It passes the first inequality but not the second: −10 > −5 is false."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "(−5, −4)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "The setup cost must be covered too."
+        "text": "(1, 10)",
+        "rationale": "It passes the second inequality but not the first: 10 ≤ −2 is false."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Profit = (24 − 14)n − 190 ≥ 39 → n ≥ 22.90, so n = 23.",
+    "correct_choice": "C",
+    "explanation": "(−5, −4) satisfies both: −4 ≤ 4 and −4 > −5.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "n=23"
+    "answer_verification": "(-5,-4) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0029",
@@ -1280,38 +1287,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to 4x + 6 ≥ 7x + 3?",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 2 minutes of oven time and each scone takes 6 minutes, and the oven is available for at most 156 minutes. The bakery must make at least 36 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ −1",
-        "rationale": "Sign slip on the boundary value."
+        "text": "6m + 2s ≤ 156; m + s ≥ 36",
+        "rationale": "The minutes per muffin and per scone are swapped."
       },
       {
         "id": "B",
-        "text": "x ≥ −1",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "2m + 6s ≤ 156; m + s ≤ 36",
+        "rationale": "'At least' 36 items means m + s ≥ 36."
       },
       {
         "id": "C",
-        "text": "x ≥ 1",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "2m + 6s ≤ 156; m + s ≥ 36",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x ≤ 1",
-        "rationale": "Correct."
+        "text": "2m + 6s ≥ 156; m + s ≤ 36",
+        "rationale": "Both inequality directions are reversed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Collect: −3x ≥ −3. Dividing by the negative −3 flips the sign: x ≤ 1.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Oven time 2m + 6s cannot exceed 156, and the count m + s must be at least 36.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "4x + 6 ≥ 7x + 3 -> x ≤ 1"
+    "answer_verification": "model 2m + 6s ≤ 156; m + s ≥ 36"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0030",
@@ -1324,39 +1332,129 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to 5x − 13 ≥ 6x − 22?",
+    "subskill": "graph_regions",
+    "prompt": "The graph shows the lines y = 2x and y = −x and the points P, Q, R, and S, one in each of the four regions between the lines. Which point is a solution to the system y > 2x and y < −x?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ −9",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "S",
+        "rationale": "This point lies above y = 2x and above y = −x."
       },
       {
         "id": "B",
-        "text": "x ≤ 9",
-        "rationale": "Correct."
+        "text": "Q",
+        "rationale": "This point lies below y = 2x and below y = −x."
       },
       {
         "id": "C",
-        "text": "x ≥ 9",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "R",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x ≤ −9",
-        "rationale": "Sign slip on the boundary value."
+        "text": "P",
+        "rationale": "This point lies below y = 2x and above y = −x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Collect: −x ≥ −9. Dividing by the negative −1 flips the sign: x ≤ 9.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "A solution must lie above y = 2x and below y = −x. Only R does.",
+    "estimated_time_seconds": 105,
     "tags": [
-      "algebra",
       "inequality",
-      "family:li_solution_set"
+      "graph",
+      "system",
+      "family:sg_region"
     ],
-    "answer_verification": "5x - 13 ≥ 6x - 22 -> x ≤ 9"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                -10.0
+              ],
+              [
+                5.0,
+                10.0
+              ]
+            ],
+            "arrows": "both"
+          },
+          {
+            "points": [
+              [
+                -10.0,
+                10.0
+              ],
+              [
+                10.0,
+                -10.0
+              ]
+            ],
+            "arrows": "both"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": -6,
+            "label": "Q"
+          },
+          {
+            "x": 6,
+            "y": 0,
+            "label": "P"
+          },
+          {
+            "x": -6,
+            "y": 0,
+            "label": "R"
+          },
+          {
+            "x": 0,
+            "y": 6,
+            "label": "S"
+          }
+        ],
+        "alt": "The line runs from (−5, −10) to (5, 10). The line runs from (−10, 10) to (10, −10). Point Q is at (0, −6). Point P is at (6, 0). Point R is at (−6, 0). Point S is at (0, 6). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "R"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0031",
@@ -1370,43 +1468,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $38 each. Each shirt costs $23 to make, and the club paid $209 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $560?",
+    "prompt": "A club pays $365 to rent a hall and $23 per attendee for food, with a total budget of at most $1,724. Based on the inequality 23n + 365 ≤ 1,724, what is the greatest number of attendees possible?",
     "answer": {
       "type": "numeric",
-      "value": 52,
+      "value": 59,
       "accepted": [
-        "52"
+        "59"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 38,
-          "note": "The setup cost must be covered too."
+          "value": 90,
+          "note": "Subtract the fee; don't add it."
         },
         {
-          "value": 53,
-          "note": "One fewer shirt already reaches the target."
+          "value": 74,
+          "note": "Subtract the fixed fee before dividing."
         },
         {
-          "value": 21,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 60,
+          "note": "That many would exceed the budget."
         },
         {
-          "value": 51,
-          "note": "That many shirts leaves the profit below the target."
+          "value": 58,
+          "note": "One more still fits the budget."
         }
       ]
     },
-    "explanation": "Profit = (38 − 23)n − 209 ≥ 560 → n ≥ 51.27, so n = 52.",
-    "estimated_time_seconds": 90,
+    "explanation": "23n ≤ 1,724 − 365 = 1,359. Dividing by 23 gives n ≤ about 59.09, so the greatest whole number is 59.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
+      "interpret",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "n=52"
+    "answer_verification": "max=59"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0032",
@@ -1420,31 +1518,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 3x − 7 < −7 or 5x + 7 > 22?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 6x + 9 < 27 or 5x − 9 > 21?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "x = −4 satisfies x < 0."
+        "text": "10",
+        "rationale": "x = 10 satisfies x > 6."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "x = 0 satisfies x < 3."
       },
       {
         "id": "C",
-        "text": "−6",
-        "rationale": "x = −6 satisfies x < 0."
+        "text": "2",
+        "rationale": "x = 2 satisfies x < 3."
       },
       {
         "id": "D",
         "text": "4",
-        "rationale": "x = 4 satisfies x > 3."
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The first part gives x < 0 and the second gives x > 3; values from 0 to 3 satisfy neither, so 1 is not a solution.",
+    "correct_choice": "D",
+    "explanation": "The first part gives x < 3 and the second gives x > 6; values from 3 to 6 satisfy neither, so 4 is not a solution.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
@@ -1452,7 +1550,7 @@
       "compound",
       "family:li_compound"
     ],
-    "answer_verification": "x<0 or x>3; not 1"
+    "answer_verification": "x<3 or x>6; not 4"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0033",
@@ -1465,40 +1563,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A ride-share costs $7 plus $3 per mile. Diego has budgeted at most $25 for the trip. Based on the inequality 3m + 7 ≤ 25, what is the greatest whole number of miles possible?",
+    "subskill": "graph_regions",
+    "prompt": "y ≥ 3x − 6\ny ≥ −3x + 4\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "One more still fits the budget."
+        "text": "(1, 2)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "That many would exceed the budget."
+        "text": "(−6, 6)",
+        "rationale": "It passes the first inequality but not the second: 6 ≥ 22 is false."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "(0, −5)",
+        "rationale": "It passes the first inequality but not the second: −5 ≥ 4 is false."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "(−5, −9)",
+        "rationale": "It passes the first inequality but not the second: −9 ≥ 19 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "3m ≤ 25 − 7 = 18, so m ≤ 6.00; the greatest whole number is 6.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "(1, 2) satisfies both: 2 ≥ −3 and 2 ≥ 1.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "max=6"
+    "answer_verification": "(1,2) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0034",
@@ -1512,24 +1610,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integers x satisfy 12 ≤ 5x − 8 < 27?",
+    "prompt": "A ride-share costs $7 plus $4 per mile. Tariq has budgeted at most $170 for the trip. Based on the inequality 4m + 7 ≤ 170, what is the greatest whole number of miles possible?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 40,
       "accepted": [
-        "3"
+        "40"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "Subtract the fee; don't add it."
+        },
+        {
+          "value": 39,
+          "note": "One more still fits the budget."
+        },
+        {
+          "value": 41,
+          "note": "That many would exceed the budget."
+        },
+        {
+          "value": 42,
+          "note": "Subtract the fixed fee before dividing."
+        }
+      ]
     },
-    "explanation": "Subtract −8, divide by 5: 4 ≤ x < 7, which holds 3 integers.",
-    "estimated_time_seconds": 75,
+    "explanation": "4m ≤ 170 − 7 = 163. Dividing by 4 gives m ≤ about 40.75, so the greatest whole number is 40.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "interpret",
       "grid-in",
-      "family:li_gridin"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "max=40"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0035",
@@ -1543,39 +1660,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A bakery makes muffins and scones. Each muffin takes 9 minutes of oven time and each scone takes 4 minutes, and the oven is available for at most 174 minutes. The bakery must make at least 20 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x − 4 < 0 or 2x + 4 > 22?",
     "choices": [
       {
         "id": "A",
-        "text": "9m + 4s ≥ 174; m + s ≤ 20",
-        "rationale": "Both inequality directions are reversed."
+        "text": "11",
+        "rationale": "x = 11 satisfies x > 9."
       },
       {
         "id": "B",
-        "text": "4m + 9s ≤ 174; m + s ≥ 20",
-        "rationale": "The minutes per muffin and per scone are swapped."
+        "text": "12",
+        "rationale": "x = 12 satisfies x > 9."
       },
       {
         "id": "C",
-        "text": "9m + 4s ≤ 174; m + s ≥ 20",
-        "rationale": "Correct."
+        "text": "−4",
+        "rationale": "x = −4 satisfies x < 2."
       },
       {
         "id": "D",
-        "text": "9m + 4s ≤ 174; m + s ≤ 20",
-        "rationale": "'At least' 20 items means m + s ≥ 20."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Oven time 9m + 4s cannot exceed 174, and the count m + s must be at least 20.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The first part gives x < 2 and the second gives x > 9; values from 2 to 9 satisfy neither, so 3 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "model 9m + 4s ≤ 174; m + s ≥ 20"
+    "answer_verification": "x<2 or x>9; not 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0036",
@@ -1588,40 +1705,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y ≥ −x + 5\ny ≥ −3x − 5\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "A ride-share costs $11 plus $3 per mile. Ivy has budgeted at most $49 for the trip. Based on the inequality 3m + 11 ≤ 49, what is the greatest whole number of miles possible?",
     "choices": [
       {
         "id": "A",
-        "text": "(4, 0)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "13",
+        "rationale": "That many would exceed the budget."
       },
       {
         "id": "B",
-        "text": "(0, −2)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "20",
+        "rationale": "Subtract the fee; don't add it."
       },
       {
         "id": "C",
-        "text": "(0, −1)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "16",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "D",
-        "text": "(2, 3)",
+        "text": "12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(2, 3) satisfies both: 3 ≥ 3 and 3 ≥ −11.",
-    "estimated_time_seconds": 90,
+    "explanation": "3m ≤ 49 − 11 = 38. Dividing by 3 gives m ≤ about 12.67, so the greatest whole number is 12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "(2,3) satisfies both"
+    "answer_verification": "max=12"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0037",
@@ -1635,31 +1752,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies 3 ≤ 8x + 11 < 67 EXCEPT",
+    "prompt": "Which of the following is NOT a solution to the inequality −58 ≤ 5x − 18 < −28?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "x = 3 satisfies −1 ≤ x < 7."
+        "text": "−8",
+        "rationale": "x = −8 satisfies −8 ≤ x < −2."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "x = 4 satisfies −1 ≤ x < 7."
-      },
-      {
-        "id": "C",
-        "text": "−4",
+        "text": "−9",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−3",
+        "rationale": "x = −3 satisfies −8 ≤ x < −2."
+      },
+      {
         "id": "D",
-        "text": "−1",
-        "rationale": "x = −1 satisfies −1 ≤ x < 7."
+        "text": "−7",
+        "rationale": "x = −7 satisfies −8 ≤ x < −2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving gives −1 ≤ x < 7. The value −4 does not satisfy this, while the other choices do.",
+    "correct_choice": "B",
+    "explanation": "Solving gives −8 ≤ x < −2. The value −9 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -1667,7 +1784,7 @@
       "not-solution",
       "family:li_not_solution"
     ],
-    "answer_verification": "solution -1 ≤ x < 7; not -4"
+    "answer_verification": "solution -8 ≤ x < -2; not -9"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0038",
@@ -1680,40 +1797,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y ≤ 4x − 4\ny < −3x − 5\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "How many integer values of x satisfy 2 < 3x + 2 ≤ 17?",
     "choices": [
       {
         "id": "A",
-        "text": "(4, −8)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "4",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "B",
-        "text": "(5, −6)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "6",
+        "rationale": "The left endpoint is not included (strict inequality)."
       },
       {
         "id": "C",
-        "text": "(4, −3)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "15",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "D",
-        "text": "(−1, −8)",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(−1, −8) satisfies both: −8 ≤ −8 and −8 < −2.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract 2 and divide by 3: 0 < x ≤ 5. The integers from 1 to 5 number 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "(-1,-8) satisfies both"
+    "answer_verification": "2 < 3x + 2 ≤ 17 -> how many 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0039",
@@ -1727,42 +1843,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −11 < 7x + 10 ≤ 17?",
+    "prompt": "How many integers x satisfy −36 ≤ 6x − 6 < −18?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 3,
       "accepted": [
-        "4"
+        "3"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 3,
-          "note": "The right endpoint is included; count it."
-        },
-        {
-          "value": 28,
-          "note": "Divide by the coefficient before counting."
-        },
-        {
-          "value": 1,
-          "note": "Count the integers in the interval, not the endpoint value."
-        },
-        {
-          "value": 5,
-          "note": "The left endpoint is not included (strict inequality)."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 10 and divide by 7: −3 < x ≤ 1. The integers from −2 to 1 number 4.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract −6 and divide by 6: −5 ≤ x < −2. The integers from −5 to −3 number 3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "-11 < 7x + 10 ≤ 17 -> how many 4"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0040",
@@ -1776,38 +1874,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −13 < 7x + 15 ≤ 50?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 4x + 6 < −6 or 3x − 6 > 0?",
     "choices": [
       {
         "id": "A",
-        "text": "63",
-        "rationale": "Divide by the coefficient before counting."
-      },
-      {
-        "id": "B",
-        "text": "9",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−9",
+        "rationale": "x = −9 satisfies x < −3."
+      },
+      {
         "id": "C",
-        "text": "10",
-        "rationale": "The left endpoint is not included (strict inequality)."
+        "text": "6",
+        "rationale": "x = 6 satisfies x > 2."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "The right endpoint is included; count it."
+        "text": "7",
+        "rationale": "x = 7 satisfies x > 2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract 15 and divide by 7: −4 < x ≤ 5. The integers from −3 to 5 number 9.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The first part gives x < −3 and the second gives x > 2; values from −3 to 2 satisfy neither, so −1 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "-13 < 7x + 15 ≤ 50 -> how many 9"
+    "answer_verification": "x<-3 or x>2; not -1"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0041",
@@ -1820,40 +1919,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality 3 ≤ 7x + 3 < 38?",
+    "subskill": "graph_regions",
+    "prompt": "y > −x − 4\ny ≥ −3x + 4\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "x = 1 satisfies 0 ≤ x < 5."
-      },
-      {
-        "id": "B",
-        "text": "−3",
+        "text": "(2, 2)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "(1, −4)",
+        "rationale": "It passes the first inequality but not the second: −4 ≥ 1 is false."
+      },
+      {
         "id": "C",
-        "text": "2",
-        "rationale": "x = 2 satisfies 0 ≤ x < 5."
+        "text": "(−1, 4)",
+        "rationale": "It passes the first inequality but not the second: 4 ≥ 7 is false."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "x = 0 satisfies 0 ≤ x < 5."
+        "text": "(0, 2)",
+        "rationale": "It passes the first inequality but not the second: 2 ≥ 4 is false."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Solving gives 0 ≤ x < 5. The value −3 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "(2, 2) satisfies both: 2 > −6 and 2 ≥ −2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "solution 0 ≤ x < 5; not -3"
+    "answer_verification": "(2,2) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0042",
@@ -1867,34 +1966,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club pays $123 to rent a hall and $20 per attendee for food, with a total budget of at most $1658. Based on the inequality 20n + 123 ≤ 1658, what is the greatest number of attendees possible?",
+    "prompt": "A ride-share costs $7 plus $5 per mile. Lucas has budgeted at most $167 for the trip. Based on the inequality 5m + 7 ≤ 167, what is the greatest whole number of miles possible?",
     "answer": {
       "type": "numeric",
-      "value": 76,
+      "value": 32,
       "accepted": [
-        "76"
+        "32"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 75,
-          "note": "One more still fits the budget."
-        },
-        {
-          "value": 89,
-          "note": "Subtract the fee; don't add it."
-        },
-        {
-          "value": 77,
+          "value": 33,
           "note": "That many would exceed the budget."
         },
         {
-          "value": 82,
-          "note": "Subtract the fixed fee before dividing."
+          "value": 34,
+          "note": "Subtract the fee; don't add it."
+        },
+        {
+          "value": 31,
+          "note": "One more still fits the budget."
         }
       ]
     },
-    "explanation": "20n ≤ 1658 − 123 = 1535, so n ≤ 76.75; the greatest whole number is 76.",
+    "explanation": "5m ≤ 167 − 7 = 160. Dividing by 5 gives m ≤ 32, so the greatest whole number is 32.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -1903,7 +1998,7 @@
       "grid-in",
       "family:ty_li_interpret"
     ],
-    "answer_verification": "max=76"
+    "answer_verification": "max=32"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0043",
@@ -1916,40 +2011,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y ≥ 2x − 4\ny ≥ 4x − 6\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 3 minutes of oven time and each scone takes 8 minutes, and the oven is available for at most 68 minutes. The bakery must make at least 12 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "(−6, −9)",
+        "text": "3m + 8s ≤ 68; m + s ≥ 12",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(2, 1)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "3m + 8s ≥ 68; m + s ≤ 12",
+        "rationale": "Both inequality directions are reversed."
       },
       {
         "id": "C",
-        "text": "(3, 2)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "3m + 8s ≤ 68; m + s ≤ 12",
+        "rationale": "'At least' 12 items means m + s ≥ 12."
       },
       {
         "id": "D",
-        "text": "(−1, −9)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "8m + 3s ≤ 68; m + s ≥ 12",
+        "rationale": "The minutes per muffin and per scone are swapped."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(−6, −9) satisfies both: −9 ≥ −16 and −9 ≥ −30.",
-    "estimated_time_seconds": 90,
+    "explanation": "Oven time 3m + 8s cannot exceed 68, and the count m + s must be at least 12.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "(-6,-9) satisfies both"
+    "answer_verification": "model 3m + 8s ≤ 68; m + s ≥ 12"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0044",
@@ -1962,40 +2057,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y > x\ny ≤ −x + 1\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "How many integer values of x satisfy −20 < 6x + 10 ≤ −2?",
     "choices": [
       {
         "id": "A",
-        "text": "(0, −10)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(−2, −5)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "4",
+        "rationale": "The left endpoint is not included (strict inequality)."
       },
       {
         "id": "C",
-        "text": "(0, −9)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "18",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "D",
-        "text": "(−6, 1)",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "The right endpoint is included; count it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(−6, 1) satisfies both: 1 > −6 and 1 ≤ 7.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Subtract 10 and divide by 6: −5 < x ≤ −2. The integers from −4 to −2 number 3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "(-6,1) satisfies both"
+    "answer_verification": "-20 < 6x + 10 ≤ -2 -> how many 3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0045",
@@ -2009,39 +2103,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A caterer charges $18 per guest and a setup fee of $120. Aria can spend at most $940. Based on the inequality 18g + 120 ≤ 940, what is the greatest number of guests possible?",
+    "prompt": "Which of the following is NOT a solution to the inequality 12 ≤ 5x + 17 < 47?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "x = 5 satisfies −1 ≤ x < 6."
       },
       {
         "id": "B",
-        "text": "46",
-        "rationale": "That many would exceed the budget."
+        "text": "2",
+        "rationale": "x = 2 satisfies −1 ≤ x < 6."
       },
       {
         "id": "C",
-        "text": "44",
-        "rationale": "One more still fits the budget."
+        "text": "−3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "3",
+        "rationale": "x = 3 satisfies −1 ≤ x < 6."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "18g ≤ 940 − 120 = 820, so g ≤ 45.56; the greatest whole number is 45.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Solving gives −1 ≤ x < 6. The value −3 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "max=45"
+    "answer_verification": "solution -1 ≤ x < 6; not -3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0046",
@@ -2055,31 +2149,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $10 plus $3 per mile. Priya has budgeted at most $122 for the trip. Based on the inequality 3m + 10 ≤ 122, what is the greatest whole number of miles possible?",
+    "prompt": "A club pays $143 to rent a hall and $16 per attendee for food, with a total budget of at most $1,046. Based on the inequality 16n + 143 ≤ 1,046, what is the greatest number of attendees possible?",
     "choices": [
       {
         "id": "A",
-        "text": "36",
-        "rationale": "One more still fits the budget."
-      },
-      {
-        "id": "B",
-        "text": "38",
-        "rationale": "That many would exceed the budget."
-      },
-      {
-        "id": "C",
-        "text": "40",
+        "text": "65",
         "rationale": "Subtract the fixed fee before dividing."
       },
       {
+        "id": "B",
+        "text": "55",
+        "rationale": "One more still fits the budget."
+      },
+      {
+        "id": "C",
+        "text": "57",
+        "rationale": "That many would exceed the budget."
+      },
+      {
         "id": "D",
-        "text": "37",
+        "text": "56",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "3m ≤ 122 − 10 = 112, so m ≤ 37.33; the greatest whole number is 37.",
+    "explanation": "16n ≤ 1,046 − 143 = 903. Dividing by 16 gives n ≤ about 56.44, so the greatest whole number is 56.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -2087,7 +2181,7 @@
       "interpret",
       "family:li_interpret"
     ],
-    "answer_verification": "max=37"
+    "answer_verification": "max=56"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0047",
@@ -2101,43 +2195,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $17 each. Each shirt costs $7 to make, and the club paid $89 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $234?",
+    "prompt": "A ride-share costs $6 plus $3 per mile. Dmitri has budgeted at most $113 for the trip. Based on the inequality 3m + 6 ≤ 113, what is the greatest whole number of miles possible?",
     "answer": {
       "type": "numeric",
-      "value": 33,
+      "value": 35,
       "accepted": [
-        "33"
+        "35"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 32,
-          "note": "That many shirts leaves the profit below the target."
-        },
-        {
           "value": 34,
-          "note": "One fewer shirt already reaches the target."
+          "note": "One more still fits the budget."
         },
         {
-          "value": 19,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 39,
+          "note": "Subtract the fee; don't add it."
         },
         {
-          "value": 24,
-          "note": "The setup cost must be covered too."
+          "value": 36,
+          "note": "That many would exceed the budget."
+        },
+        {
+          "value": 37,
+          "note": "Subtract the fixed fee before dividing."
         }
       ]
     },
-    "explanation": "Profit = (17 − 7)n − 89 ≥ 234 → n ≥ 32.30, so n = 33.",
-    "estimated_time_seconds": 90,
+    "explanation": "3m ≤ 113 − 6 = 107. Dividing by 3 gives m ≤ about 35.67, so the greatest whole number is 35.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
+      "interpret",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "n=33"
+    "answer_verification": "max=35"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0048",
@@ -2151,31 +2245,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "graph_regions",
-    "prompt": "y ≤ 2x − 4\ny ≤ x + 6\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "prompt": "y ≥ x + 1\ny ≥ −3x\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "(−6, −2)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(−3, 2)",
+        "rationale": "It passes the first inequality but not the second: 2 ≥ 9 is false."
       },
       {
         "id": "B",
-        "text": "(4, 7)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(−2, −1)",
+        "rationale": "It passes the first inequality but not the second: −1 ≥ 6 is false."
       },
       {
         "id": "C",
-        "text": "(−5, −5)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(0, 3)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(4, 3)",
-        "rationale": "Correct."
+        "text": "(6, 6)",
+        "rationale": "It passes the second inequality but not the first: 6 ≥ 7 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(4, 3) satisfies both: 3 ≤ 4 and 3 ≤ 10.",
+    "correct_choice": "C",
+    "explanation": "(0, 3) satisfies both: 3 ≥ 1 and 3 ≥ 0.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -2183,7 +2277,7 @@
       "graph",
       "family:li_ordered_pair"
     ],
-    "answer_verification": "(4,3) satisfies both"
+    "answer_verification": "(0,3) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0049",
@@ -2197,38 +2291,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to 5x + 3 < 12x − 39?",
+    "prompt": "A caterer charges $39 per guest and a setup fee of $167. Kwame can spend at most $2,217. Based on the inequality 39g + 167 ≤ 2,217, what is the greatest number of guests possible?",
     "choices": [
       {
         "id": "A",
-        "text": "x > 6",
-        "rationale": "Correct."
+        "text": "53",
+        "rationale": "That many would exceed the budget."
       },
       {
         "id": "B",
-        "text": "x > −6",
-        "rationale": "Sign slip on the boundary value."
+        "text": "56",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "C",
-        "text": "x < 6",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "52",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x < −6",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "51",
+        "rationale": "One more still fits the budget."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Collect: −7x < −42. Dividing by the negative −7 flips the sign: x > 6.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "39g ≤ 2,217 − 167 = 2,050. Dividing by 39 gives g ≤ about 52.56, so the greatest whole number is 52.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "5x + 3 < 12x - 39 -> x > 6"
+    "answer_verification": "max=52"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0050",
@@ -2242,43 +2337,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $27 each. Each shirt costs $6 to make, and the club paid $311 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $913?",
+    "prompt": "How many integers x satisfy 26 ≤ 8x + 10 < 74?",
     "answer": {
       "type": "numeric",
-      "value": 59,
+      "value": 6,
       "accepted": [
-        "59"
+        "6"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 58,
-          "note": "That many shirts leaves the profit below the target."
-        },
-        {
-          "value": 46,
-          "note": "Use the profit per shirt (price − cost), not the price."
-        },
-        {
-          "value": 60,
-          "note": "One fewer shirt already reaches the target."
-        },
-        {
-          "value": 44,
-          "note": "The setup cost must be covered too."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Profit = (27 − 6)n − 311 ≥ 913 → n ≥ 58.29, so n = 59.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract 10 and divide by 8: 2 ≤ x < 8. The integers from 2 to 7 number 6.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:li_gridin"
     ],
-    "answer_verification": "n=59"
+    "answer_verification": "val=6"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0051",
@@ -2292,38 +2368,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 8 < 3x + 14 ≤ 32?",
+    "prompt": "What is the solution set of the inequality 7x − 14 < 8x − 23?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "x < 9",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "Divide by the coefficient before counting."
+        "text": "x > 9",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "The left endpoint is not included (strict inequality)."
+        "text": "x < −9",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "The right endpoint is included; count it."
+        "text": "x > −9",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 9."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Subtract 14 and divide by 3: −2 < x ≤ 6. The integers from −1 to 6 number 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Collect: −x < −9. Dividing by the negative −1 flips the sign: x > 9.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "family:li_solution_set"
     ],
-    "answer_verification": "8 < 3x + 14 ≤ 32 -> how many 8"
+    "answer_verification": "7x - 14 < 8x - 23 -> x > 9"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0052",
@@ -2335,41 +2411,65 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A bakery makes muffins and scones. Each muffin takes 5 minutes of oven time and each scone takes 4 minutes, and the oven is available for at most 130 minutes. The bakery must make at least 27 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
+    "prompt": "All three pairs of values in the table are solutions to the inequality y > 4x + k, where k is an integer constant. What is the greatest possible value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "4m + 5s ≤ 130; m + s ≥ 27",
-        "rationale": "The minutes per muffin and per scone are swapped."
-      },
-      {
-        "id": "B",
-        "text": "5m + 4s ≤ 130; m + s ≤ 27",
-        "rationale": "'At least' 27 items means m + s ≥ 27."
-      },
-      {
-        "id": "C",
-        "text": "5m + 4s ≤ 130; m + s ≥ 27",
+        "text": "−6",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−5",
+        "rationale": "With this k, one pair would make the two sides equal, and > leaves that out."
+      },
+      {
+        "id": "C",
+        "text": "−7",
+        "rationale": "This works, but it is not the greatest value."
+      },
+      {
         "id": "D",
-        "text": "5m + 4s ≥ 130; m + s ≤ 27",
-        "rationale": "Both inequality directions are reversed."
+        "text": "−4",
+        "rationale": "This works for one pair, but not for all three."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Oven time 5m + 4s cannot exceed 130, and the count m + s must be at least 27.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Rewrite the inequality as k < y − 4x. The three pairs give −4, −5 and −3. So k must be less than −5, and the greatest integer is −6.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "table",
+      "constant",
+      "family:li_table"
     ],
-    "answer_verification": "model 5m + 4s ≤ 130; m + s ≥ 27"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "5",
+            "15"
+          ],
+          [
+            "6",
+            "21"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-6"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0053",
@@ -2383,31 +2483,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $11 plus $2 per mile. Theo has budgeted at most $55 for the trip. Based on the inequality 2m + 11 ≤ 55, what is the greatest whole number of miles possible?",
+    "prompt": "A caterer charges $14 per guest and a setup fee of $82. Zoe can spend at most $563. Based on the inequality 14g + 82 ≤ 563, what is the greatest number of guests possible?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "One more still fits the budget."
+        "text": "34",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "27",
-        "rationale": "Subtract the fixed fee before dividing."
-      },
-      {
-        "id": "C",
-        "text": "23",
+        "text": "35",
         "rationale": "That many would exceed the budget."
       },
       {
+        "id": "C",
+        "text": "40",
+        "rationale": "Subtract the fixed fee before dividing."
+      },
+      {
         "id": "D",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "One more still fits the budget."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "2m ≤ 55 − 11 = 44, so m ≤ 22.00; the greatest whole number is 22.",
+    "correct_choice": "A",
+    "explanation": "14g ≤ 563 − 82 = 481. Dividing by 14 gives g ≤ about 34.36, so the greatest whole number is 34.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -2415,7 +2515,7 @@
       "interpret",
       "family:li_interpret"
     ],
-    "answer_verification": "max=22"
+    "answer_verification": "max=34"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0054",
@@ -2428,40 +2528,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y > −2x − 6\ny < x + 5\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "subskill": "one_variable",
+    "prompt": "How many integer values of x satisfy −17 < 5x + 13 ≤ 18?",
     "choices": [
       {
         "id": "A",
-        "text": "(−3, 6)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "6",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "B",
-        "text": "(0, 5)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "35",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "C",
-        "text": "(3, −3)",
+        "text": "7",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(−3, −1)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "8",
+        "rationale": "The left endpoint is not included (strict inequality)."
       }
     ],
     "correct_choice": "C",
-    "explanation": "(3, −3) satisfies both: −3 > −12 and −3 < 8.",
-    "estimated_time_seconds": 90,
+    "explanation": "Subtract 13 and divide by 5: −6 < x ≤ 1. The integers from −5 to 1 number 7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "(3,-3) satisfies both"
+    "answer_verification": "-17 < 5x + 13 ≤ 18 -> how many 7"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0055",
@@ -2475,42 +2574,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −2 < 4x + 6 ≤ 14?",
+    "prompt": "How many integers x satisfy −7 ≤ 5x − 7 < 8?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 3,
       "accepted": [
-        "4"
+        "3"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 16,
-          "note": "Divide by the coefficient before counting."
-        },
-        {
-          "value": 2,
-          "note": "Count the integers in the interval, not the endpoint value."
-        },
-        {
-          "value": 5,
-          "note": "The left endpoint is not included (strict inequality)."
-        },
-        {
-          "value": 3,
-          "note": "The right endpoint is included; count it."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract 6 and divide by 4: −2 < x ≤ 2. The integers from −1 to 2 number 4.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract −7 and divide by 5: 0 ≤ x < 3. The integers from 0 to 2 number 3.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "-2 < 4x + 6 ≤ 14 -> how many 4"
+    "answer_verification": "val=3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0056",
@@ -2524,38 +2605,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 0 < 4x − 4 ≤ 24?",
+    "prompt": "Each of the following values of x satisfies −67 ≤ 9x + 5 < −13 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "Divide by the coefficient before counting."
+        "text": "−5",
+        "rationale": "x = −5 satisfies −8 ≤ x < −2."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "−3",
+        "rationale": "x = −3 satisfies −8 ≤ x < −2."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "The left endpoint is not included (strict inequality)."
+        "text": "−7",
+        "rationale": "x = −7 satisfies −8 ≤ x < −2."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "The right endpoint is included; count it."
+        "text": "−10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Subtract −4 and divide by 4: 1 < x ≤ 7. The integers from 2 to 7 number 6.",
+    "correct_choice": "D",
+    "explanation": "Solving gives −8 ≤ x < −2. The value −10 does not satisfy this, while the other choices do.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "0 < 4x - 4 ≤ 24 -> how many 6"
+    "answer_verification": "solution -8 ≤ x < -2; not -10"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0057",
@@ -2569,39 +2651,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −31 ≤ 5x − 6 < −1 EXCEPT",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x − 1 < −11 or 3x + 1 > 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "x = 4 satisfies x > 0."
       },
       {
         "id": "B",
-        "text": "−1",
-        "rationale": "x = −1 satisfies −5 ≤ x < 1."
+        "text": "3",
+        "rationale": "x = 3 satisfies x > 0."
       },
       {
         "id": "C",
-        "text": "−4",
-        "rationale": "x = −4 satisfies −5 ≤ x < 1."
+        "text": "−9",
+        "rationale": "x = −9 satisfies x < −5."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "x = 0 satisfies −5 ≤ x < 1."
+        "text": "−3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving gives −5 ≤ x < 1. The value −6 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The first part gives x < −5 and the second gives x > 0; values from −5 to 0 satisfy neither, so −3 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "solution -5 ≤ x < 1; not -6"
+    "answer_verification": "x<-5 or x>0; not -3"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0058",
@@ -2615,43 +2697,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $21 each. Each shirt costs $4 to make, and the club paid $258 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $433?",
+    "prompt": "A club pays $245 to rent a hall and $29 per attendee for food, with a total budget of at most $2,092. Based on the inequality 29n + 245 ≤ 2,092, what is the greatest number of attendees possible?",
     "answer": {
       "type": "numeric",
-      "value": 41,
+      "value": 63,
       "accepted": [
-        "41"
+        "63"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 42,
-          "note": "One fewer shirt already reaches the target."
+          "value": 72,
+          "note": "Subtract the fixed fee before dividing."
         },
         {
-          "value": 33,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 80,
+          "note": "Subtract the fee; don't add it."
         },
         {
-          "value": 40,
-          "note": "That many shirts leaves the profit below the target."
+          "value": 62,
+          "note": "One more still fits the budget."
         },
         {
-          "value": 26,
-          "note": "The setup cost must be covered too."
+          "value": 64,
+          "note": "That many would exceed the budget."
         }
       ]
     },
-    "explanation": "Profit = (21 − 4)n − 258 ≥ 433 → n ≥ 40.65, so n = 41.",
-    "estimated_time_seconds": 90,
+    "explanation": "29n ≤ 2,092 − 245 = 1,847. Dividing by 29 gives n ≤ about 63.69, so the greatest whole number is 63.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
+      "interpret",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "n=41"
+    "answer_verification": "max=63"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0059",
@@ -2665,38 +2747,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality 3x + 8 < 4x + 4?",
+    "prompt": "A club pays $222 to rent a hall and $15 per attendee for food, with a total budget of at most $572. Based on the inequality 15n + 222 ≤ 572, what is the greatest number of attendees possible?",
     "choices": [
       {
         "id": "A",
-        "text": "x > −4",
-        "rationale": "Sign slip on the boundary value."
-      },
-      {
-        "id": "B",
-        "text": "x < −4",
-        "rationale": "Both the direction and the sign are wrong."
-      },
-      {
-        "id": "C",
-        "text": "x > 4",
+        "text": "23",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "24",
+        "rationale": "That many would exceed the budget."
+      },
+      {
+        "id": "C",
+        "text": "38",
+        "rationale": "Subtract the fixed fee before dividing."
+      },
+      {
         "id": "D",
-        "text": "x < 4",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "22",
+        "rationale": "One more still fits the budget."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Collect: −x < −4. Dividing by the negative −1 flips the sign: x > 4.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "15n ≤ 572 − 222 = 350. Dividing by 15 gives n ≤ about 23.33, so the greatest whole number is 23.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "3x + 8 < 4x + 4 -> x > 4"
+    "answer_verification": "max=23"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0060",
@@ -2710,39 +2793,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x − 1 < 3 or 6x + 1 > 49?",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 6 minutes of oven time and each scone takes 7 minutes, and the oven is available for at most 189 minutes. The bakery must make at least 27 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "x = −3 satisfies x < 2."
+        "text": "6m + 7s ≤ 189; m + s ≥ 27",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "x = 14 satisfies x > 8."
+        "text": "6m + 7s ≤ 189; m + s ≤ 27",
+        "rationale": "'At least' 27 items means m + s ≥ 27."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "x = 12 satisfies x > 8."
+        "text": "7m + 6s ≤ 189; m + s ≥ 27",
+        "rationale": "The minutes per muffin and per scone are swapped."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "6m + 7s ≥ 189; m + s ≤ 27",
+        "rationale": "Both inequality directions are reversed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The first part gives x < 2 and the second gives x > 8; values from 2 to 8 satisfy neither, so 3 is not a solution.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Oven time 6m + 7s cannot exceed 189, and the count m + s must be at least 27.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "x<2 or x>8; not 3"
+    "answer_verification": "model 6m + 7s ≤ 189; m + s ≥ 27"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0061",
@@ -2755,40 +2838,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A club pays $201 to rent a hall and $28 per attendee for food, with a total budget of at most $2360. Based on the inequality 28n + 201 ≤ 2360, what is the greatest number of attendees possible?",
+    "subskill": "graph_regions",
+    "prompt": "y > −3x − 5\ny < 3x − 4\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "76",
-        "rationale": "One more still fits the budget."
+        "text": "(3, 8)",
+        "rationale": "It passes the first inequality but not the second: 8 < 5 is false."
       },
       {
         "id": "B",
-        "text": "78",
-        "rationale": "That many would exceed the budget."
+        "text": "(0, 7)",
+        "rationale": "It passes the first inequality but not the second: 7 < −4 is false."
       },
       {
         "id": "C",
-        "text": "77",
-        "rationale": "Correct."
+        "text": "(0, −1)",
+        "rationale": "It passes the first inequality but not the second: −1 < −4 is false."
       },
       {
         "id": "D",
-        "text": "84",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "(6, 5)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "28n ≤ 2360 − 201 = 2159, so n ≤ 77.11; the greatest whole number is 77.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "(6, 5) satisfies both: 5 > −23 and 5 < 14.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "max=77"
+    "answer_verification": "(6,5) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0062",
@@ -2800,41 +2883,40 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $39 each. Each shirt costs $5 to make, and the club paid $208 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $1781?",
+    "prompt": "How many integer values of x satisfy 50 < 9x + 14 ≤ 68?",
     "choices": [
       {
         "id": "A",
-        "text": "58",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "18",
+        "rationale": "Divide by the coefficient before counting."
       },
       {
         "id": "B",
-        "text": "59",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "The left endpoint is not included (strict inequality)."
       },
       {
         "id": "C",
-        "text": "51",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "1",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "D",
-        "text": "53",
-        "rationale": "The setup cost must be covered too."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Profit = (39 − 5)n − 208 ≥ 1781 → n ≥ 58.50, so n = 59.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Subtract 14 and divide by 9: 4 < x ≤ 6. The integers from 5 to 6 number 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "n=59"
+    "answer_verification": "50 < 9x + 14 ≤ 68 -> how many 2"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0063",
@@ -2848,34 +2930,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $25 each. Each shirt costs $19 to make, and the club paid $306 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $54?",
+    "prompt": "A club sells T-shirts for $22 each. Each shirt costs $6 to make, and the club paid $359 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $574?",
     "answer": {
       "type": "numeric",
-      "value": 60,
+      "value": 59,
       "accepted": [
-        "60"
+        "59"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 61,
-          "note": "One fewer shirt already reaches the target."
-        },
-        {
-          "value": 9,
+          "value": 36,
           "note": "The setup cost must be covered too."
         },
         {
-          "value": 15,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 60,
+          "note": "One fewer shirt already reaches the target."
         },
         {
-          "value": 59,
+          "value": 58,
           "note": "That many shirts leaves the profit below the target."
+        },
+        {
+          "value": 43,
+          "note": "Use the profit per shirt (price − cost), not the price."
         }
       ]
     },
-    "explanation": "Profit = (25 − 19)n − 306 ≥ 54 → n ≥ 60.00, so n = 60.",
+    "explanation": "Each shirt brings in 22 − 6 = 16 dollars, so 16n − 359 ≥ 574 and 16n ≥ 933. 933 ÷ 16 ≈ 58.31, so the least whole number is 59.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -2884,7 +2966,7 @@
       "grid-in",
       "family:ty_li_word_max"
     ],
-    "answer_verification": "n=60"
+    "answer_verification": "n=59"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0064",
@@ -2898,38 +2980,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following describes all solutions to 8x + 5 ≤ 13x + 25?",
+    "prompt": "Each of the following values of x satisfies 34 ≤ 4x + 14 < 46 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "x ≤ 4",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "6",
+        "rationale": "x = 6 satisfies 5 ≤ x < 8."
       },
       {
         "id": "B",
-        "text": "x ≤ −4",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "5",
+        "rationale": "x = 5 satisfies 5 ≤ x < 8."
       },
       {
         "id": "C",
-        "text": "x ≥ −4",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "x = 7 satisfies 5 ≤ x < 8."
       },
       {
         "id": "D",
-        "text": "x ≥ 4",
-        "rationale": "Sign slip on the boundary value."
+        "text": "8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Collect: −5x ≤ 20. Dividing by the negative −5 flips the sign: x ≥ −4.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Solving gives 5 ≤ x < 8. The value 8 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "8x + 5 ≤ 13x + 25 -> x ≥ -4"
+    "answer_verification": "solution 5 ≤ x < 8; not 8"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0065",
@@ -2943,31 +3026,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "graph_regions",
-    "prompt": "y ≤ 2x + 2\ny > x + 3\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "prompt": "y ≥ −2x + 5\ny ≥ −x\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "(4, 10)",
-        "rationale": "Correct."
+        "text": "(−3, 4)",
+        "rationale": "It passes the second inequality but not the first: 4 ≥ 11 is false."
       },
       {
         "id": "B",
-        "text": "(1, −6)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(0, 4)",
+        "rationale": "It passes the second inequality but not the first: 4 ≥ 5 is false."
       },
       {
         "id": "C",
-        "text": "(−4, 9)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(−4, 5)",
+        "rationale": "It passes the second inequality but not the first: 5 ≥ 13 is false."
       },
       {
         "id": "D",
-        "text": "(3, 10)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(2, 5)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(4, 10) satisfies both: 10 ≤ 10 and 10 > 7.",
+    "correct_choice": "D",
+    "explanation": "(2, 5) satisfies both: 5 ≥ 1 and 5 ≥ −2.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -2975,7 +3058,7 @@
       "graph",
       "family:li_ordered_pair"
     ],
-    "answer_verification": "(4,10) satisfies both"
+    "answer_verification": "(2,5) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0066",
@@ -2989,34 +3072,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 22 < 3x + 4 ≤ 46?",
+    "prompt": "How many integer values of x satisfy −10 < 7x − 3 ≤ 53?",
     "answer": {
       "type": "numeric",
-      "value": 8,
+      "value": 9,
       "accepted": [
-        "8"
+        "9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 9,
-          "note": "The left endpoint is not included (strict inequality)."
-        },
-        {
-          "value": 14,
-          "note": "Count the integers in the interval, not the endpoint value."
-        },
-        {
-          "value": 7,
+          "value": 8,
           "note": "The right endpoint is included; count it."
         },
         {
-          "value": 24,
+          "value": 63,
           "note": "Divide by the coefficient before counting."
+        },
+        {
+          "value": 10,
+          "note": "The left endpoint is not included (strict inequality)."
         }
       ]
     },
-    "explanation": "Subtract 4 and divide by 3: 6 < x ≤ 14. The integers from 7 to 14 number 8.",
+    "explanation": "Subtract −3 and divide by 7: −1 < x ≤ 8. The integers from 0 to 8 number 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "algebra",
@@ -3024,7 +3103,7 @@
       "grid-in",
       "family:ty_li_extreme_integer"
     ],
-    "answer_verification": "22 < 3x + 4 ≤ 46 -> how many 8"
+    "answer_verification": "-10 < 7x - 3 ≤ 53 -> how many 9"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0067",
@@ -3038,39 +3117,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 3x − 5 < 4 or 2x + 5 > 21?",
+    "prompt": "A ride-share costs $8 plus $4 per mile. Nina has budgeted at most $125 for the trip. Based on the inequality 4m + 8 ≤ 125, what is the greatest whole number of miles possible?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Correct."
+        "text": "31",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "x = 9 satisfies x > 8."
+        "text": "33",
+        "rationale": "Subtract the fee; don't add it."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "x = 12 satisfies x > 8."
+        "text": "29",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "x = 13 satisfies x > 8."
+        "text": "30",
+        "rationale": "That many would exceed the budget."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first part gives x < 3 and the second gives x > 8; values from 3 to 8 satisfy neither, so 5 is not a solution.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "4m ≤ 125 − 8 = 117. Dividing by 4 gives m ≤ about 29.25, so the greatest whole number is 29.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "x<3 or x>8; not 5"
+    "answer_verification": "max=29"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0068",
@@ -3084,39 +3163,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club pays $278 to rent a hall and $26 per attendee for food, with a total budget of at most $2344. Based on the inequality 26n + 278 ≤ 2344, what is the greatest number of attendees possible?",
+    "prompt": "How many integer values of x satisfy −11 < 7x + 10 ≤ 3?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "That many would exceed the budget."
+        "text": "1",
+        "rationale": "The right endpoint is included; count it."
       },
       {
         "id": "B",
-        "text": "90",
-        "rationale": "Subtract the fixed fee before dividing."
-      },
-      {
-        "id": "C",
-        "text": "79",
+        "text": "2",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "14",
+        "rationale": "Divide by the coefficient before counting."
+      },
+      {
         "id": "D",
-        "text": "78",
-        "rationale": "One more still fits the budget."
+        "text": "3",
+        "rationale": "The left endpoint is not included (strict inequality)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "26n ≤ 2344 − 278 = 2066, so n ≤ 79.46; the greatest whole number is 79.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Subtract 10 and divide by 7: −3 < x ≤ −1. The integers from −2 to −1 number 2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "family:li_extreme_integer"
     ],
-    "answer_verification": "max=79"
+    "answer_verification": "-11 < 7x + 10 ≤ 3 -> how many 2"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0069",
@@ -3128,41 +3206,40 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $8 each. Each shirt costs $4 to make, and the club paid $56 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $58?",
+    "prompt": "What is the solution set of the inequality 7x + 13 ≥ 12x − 12?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "x ≤ −5",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 5."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "One fewer shirt already reaches the target."
-      },
-      {
-        "id": "C",
-        "text": "29",
+        "text": "x ≤ 5",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x ≥ −5",
+        "rationale": "Both the direction and the sign are wrong."
+      },
+      {
         "id": "D",
-        "text": "28",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "x ≥ 5",
+        "rationale": "The direction of the inequality is reversed."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Profit = (8 − 4)n − 56 ≥ 58 → n ≥ 28.50, so n = 29.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Collect: −5x ≥ −25. Dividing by the negative −5 flips the sign: x ≤ 5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "family:li_solution_set"
     ],
-    "answer_verification": "n=29"
+    "answer_verification": "7x + 13 ≥ 12x - 12 -> x ≤ 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0070",
@@ -3174,41 +3251,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y < −4x + 4\ny ≤ −2x − 4\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "question_type": "multi_step_math",
+    "subskill": "one_variable",
+    "prompt": "A club sells T-shirts for $27 each. Each shirt costs $9 to make, and the club paid $301 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $48?",
     "choices": [
       {
         "id": "A",
-        "text": "(−5, 4)",
-        "rationale": "Correct."
+        "text": "13",
+        "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
         "id": "B",
-        "text": "(−1, 6)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "3",
+        "rationale": "The setup cost must be covered too."
       },
       {
         "id": "C",
-        "text": "(0, −2)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "19",
+        "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "D",
-        "text": "(2, −7)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "20",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(−5, 4) satisfies both: 4 < 24 and 4 ≤ 6.",
+    "correct_choice": "D",
+    "explanation": "Each shirt brings in 27 − 9 = 18 dollars, so 18n − 301 ≥ 48 and 18n ≥ 349. 349 ÷ 18 ≈ 19.39, so the least whole number is 20.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "(-5,4) satisfies both"
+    "answer_verification": "n=20"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0071",
@@ -3222,43 +3299,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $16 each. Each shirt costs $8 to make, and the club paid $249 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $222?",
+    "prompt": "A caterer charges $31 per guest and a setup fee of $105. Jonas can spend at most $1,739. Based on the inequality 31g + 105 ≤ 1,739, what is the greatest number of guests possible?",
     "answer": {
       "type": "numeric",
-      "value": 59,
+      "value": 52,
       "accepted": [
-        "59"
+        "52"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 30,
-          "note": "Use the profit per shirt (price − cost), not the price."
+          "value": 59,
+          "note": "Subtract the fee; don't add it."
         },
         {
-          "value": 28,
-          "note": "The setup cost must be covered too."
+          "value": 51,
+          "note": "One more still fits the budget."
         },
         {
-          "value": 58,
-          "note": "That many shirts leaves the profit below the target."
+          "value": 53,
+          "note": "That many would exceed the budget."
         },
         {
-          "value": 60,
-          "note": "One fewer shirt already reaches the target."
+          "value": 56,
+          "note": "Subtract the fixed fee before dividing."
         }
       ]
     },
-    "explanation": "Profit = (16 − 8)n − 249 ≥ 222 → n ≥ 58.88, so n = 59.",
-    "estimated_time_seconds": 90,
+    "explanation": "31g ≤ 1,739 − 105 = 1,634. Dividing by 31 gives g ≤ about 52.71, so the greatest whole number is 52.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
+      "interpret",
       "grid-in",
-      "family:ty_li_word_max"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "n=59"
+    "answer_verification": "max=52"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0072",
@@ -3272,31 +3349,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "graph_regions",
-    "prompt": "y > 2x + 4\ny ≥ x + 3\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "prompt": "y ≥ −2x + 2\ny < x + 6\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "(−3, 5)",
-        "rationale": "Correct."
+        "text": "(−2, −7)",
+        "rationale": "It passes the second inequality but not the first: −7 ≥ 6 is false."
       },
       {
         "id": "B",
-        "text": "(4, 9)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(4, −3)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(2, 5)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(−2, −9)",
+        "rationale": "It passes the second inequality but not the first: −9 ≥ 6 is false."
       },
       {
         "id": "D",
-        "text": "(4, 7)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "(4, −8)",
+        "rationale": "It passes the second inequality but not the first: −8 ≥ −6 is false."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(−3, 5) satisfies both: 5 > −2 and 5 ≥ 0.",
+    "correct_choice": "B",
+    "explanation": "(4, −3) satisfies both: −3 ≥ −6 and −3 < 10.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -3304,7 +3381,7 @@
       "graph",
       "family:li_ordered_pair"
     ],
-    "answer_verification": "(-3,5) satisfies both"
+    "answer_verification": "(4,-3) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0073",
@@ -3318,31 +3395,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A ride-share costs $8 plus $5 per mile. Priya has budgeted at most $208 for the trip. Based on the inequality 5m + 8 ≤ 208, what is the greatest whole number of miles possible?",
+    "prompt": "A caterer charges $14 per guest and a setup fee of $150. Ravi can spend at most $596. Based on the inequality 14g + 150 ≤ 596, what is the greatest number of guests possible?",
     "choices": [
       {
         "id": "A",
-        "text": "39",
-        "rationale": "One more still fits the budget."
+        "text": "31",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "43",
-        "rationale": "Subtract the fee; don't add it."
-      },
-      {
-        "id": "C",
-        "text": "41",
+        "text": "32",
         "rationale": "That many would exceed the budget."
       },
       {
+        "id": "C",
+        "text": "42",
+        "rationale": "Subtract the fixed fee before dividing."
+      },
+      {
         "id": "D",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "One more still fits the budget."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "5m ≤ 208 − 8 = 200, so m ≤ 40.00; the greatest whole number is 40.",
+    "correct_choice": "A",
+    "explanation": "14g ≤ 596 − 150 = 446. Dividing by 14 gives g ≤ about 31.86, so the greatest whole number is 31.",
     "estimated_time_seconds": 85,
     "tags": [
       "algebra",
@@ -3350,7 +3427,7 @@
       "interpret",
       "family:li_interpret"
     ],
-    "answer_verification": "max=40"
+    "answer_verification": "max=31"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0074",
@@ -3364,42 +3441,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −18 < 8x − 2 ≤ 22?",
+    "prompt": "How many integers x satisfy 10 ≤ 8x + 2 < 74?",
     "answer": {
       "type": "numeric",
-      "value": 5,
+      "value": 8,
       "accepted": [
-        "5"
+        "8"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 3,
-          "note": "Count the integers in the interval, not the endpoint value."
-        },
-        {
-          "value": 40,
-          "note": "Divide by the coefficient before counting."
-        },
-        {
-          "value": 4,
-          "note": "The right endpoint is included; count it."
-        },
-        {
-          "value": 6,
-          "note": "The left endpoint is not included (strict inequality)."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Subtract −2 and divide by 8: −2 < x ≤ 3. The integers from −1 to 3 number 5.",
-    "estimated_time_seconds": 80,
+    "explanation": "Subtract 2 and divide by 8: 1 ≤ x < 9. The integers from 1 to 8 number 8.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:li_gridin"
     ],
-    "answer_verification": "-18 < 8x - 2 ≤ 22 -> how many 5"
+    "answer_verification": "val=8"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0075",
@@ -3413,39 +3472,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A bakery makes muffins and scones. Each muffin takes 5 minutes of oven time and each scone takes 4 minutes, and the oven is available for at most 73 minutes. The bakery must make at least 13 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x − 3 < −5 or 4x + 3 > 7?",
     "choices": [
       {
         "id": "A",
-        "text": "5m + 4s ≤ 73; m + s ≥ 13",
-        "rationale": "Correct."
+        "text": "−6",
+        "rationale": "x = −6 satisfies x < −1."
       },
       {
         "id": "B",
-        "text": "4m + 5s ≤ 73; m + s ≥ 13",
-        "rationale": "The minutes per muffin and per scone are swapped."
+        "text": "7",
+        "rationale": "x = 7 satisfies x > 1."
       },
       {
         "id": "C",
-        "text": "5m + 4s ≤ 73; m + s ≤ 13",
-        "rationale": "'At least' 13 items means m + s ≥ 13."
+        "text": "−1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5m + 4s ≥ 73; m + s ≤ 13",
-        "rationale": "Both inequality directions are reversed."
+        "text": "−7",
+        "rationale": "x = −7 satisfies x < −1."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Oven time 5m + 4s cannot exceed 73, and the count m + s must be at least 13.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The first part gives x < −1 and the second gives x > 1; values from −1 to 1 satisfy neither, so −1 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "model",
-      "family:li_model"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "model 5m + 4s ≤ 73; m + s ≥ 13"
+    "answer_verification": "x<-1 or x>1; not -1"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0076",
@@ -3457,41 +3516,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $34 each. Each shirt costs $15 to make, and the club paid $353 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $391?",
+    "prompt": "Each of the following values of x satisfies 48 ≤ 4x + 16 < 72 EXCEPT",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "The setup cost must be covered too."
+        "text": "7",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "22",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "12",
+        "rationale": "x = 12 satisfies 8 ≤ x < 14."
       },
       {
         "id": "C",
-        "text": "39",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "10",
+        "rationale": "x = 10 satisfies 8 ≤ x < 14."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "x = 8 satisfies 8 ≤ x < 14."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Profit = (34 − 15)n − 353 ≥ 391 → n ≥ 39.16, so n = 40.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Solving gives 8 ≤ x < 14. The value 7 does not satisfy this, while the other choices do.",
+    "estimated_time_seconds": 80,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "not-solution",
+      "family:li_not_solution"
     ],
-    "answer_verification": "n=40"
+    "answer_verification": "solution 8 ≤ x < 14; not 7"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0077",
@@ -3503,41 +3562,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies 86 ≤ 8x + 6 < 150 EXCEPT",
+    "prompt": "A club sells T-shirts for $18 each. Each shirt costs $9 to make, and the club paid $92 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $59?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "x = 15 satisfies 10 ≤ x < 18."
+        "text": "18",
+        "rationale": "One fewer shirt already reaches the target."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "x = 10 satisfies 10 ≤ x < 18."
+        "text": "17",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "x = 14 satisfies 10 ≤ x < 18."
+        "text": "9",
+        "rationale": "Use the profit per shirt (price − cost), not the price."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving gives 10 ≤ x < 18. The value 8 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Each shirt brings in 18 − 9 = 9 dollars, so 9n − 92 ≥ 59 and 9n ≥ 151. 151 ÷ 9 ≈ 16.78, so the least whole number is 17.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "solution 10 ≤ x < 18; not 8"
+    "answer_verification": "n=17"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0078",
@@ -3551,39 +3610,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies 13 ≤ 3x − 2 < 34 EXCEPT",
+    "prompt": "A bakery makes muffins and scones. Each muffin takes 5 minutes of oven time and each scone takes 9 minutes, and the oven is available for at most 121 minutes. The bakery must make at least 16 items in all. If m muffins and s scones are made, which system of inequalities represents the constraints?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "5m + 9s ≥ 121; m + s ≤ 16",
+        "rationale": "Both inequality directions are reversed."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "x = 10 satisfies 5 ≤ x < 12."
+        "text": "9m + 5s ≤ 121; m + s ≥ 16",
+        "rationale": "The minutes per muffin and per scone are swapped."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "x = 5 satisfies 5 ≤ x < 12."
+        "text": "5m + 9s ≤ 121; m + s ≥ 16",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "x = 6 satisfies 5 ≤ x < 12."
+        "text": "5m + 9s ≤ 121; m + s ≤ 16",
+        "rationale": "'At least' 16 items means m + s ≥ 16."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Solving gives 5 ≤ x < 12. The value 4 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Oven time 5m + 9s cannot exceed 121, and the count m + s must be at least 16.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "model",
+      "family:li_model"
     ],
-    "answer_verification": "solution 5 ≤ x < 12; not 4"
+    "answer_verification": "model 5m + 9s ≤ 121; m + s ≥ 16"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0079",
@@ -3597,43 +3656,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "A caterer charges $12 per guest and a setup fee of $43. Noah can spend at most $456. Based on the inequality 12g + 43 ≤ 456, what is the greatest number of guests possible?",
+    "prompt": "How many integers x satisfy −4 ≤ 8x − 4 < 28?",
     "answer": {
       "type": "numeric",
-      "value": 34,
+      "value": 4,
       "accepted": [
-        "34"
+        "4"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 38,
-          "note": "Subtract the fixed fee before dividing."
-        },
-        {
-          "value": 41,
-          "note": "Subtract the fee; don't add it."
-        },
-        {
-          "value": 35,
-          "note": "That many would exceed the budget."
-        },
-        {
-          "value": 33,
-          "note": "One more still fits the budget."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "12g ≤ 456 − 43 = 413, so g ≤ 34.42; the greatest whole number is 34.",
-    "estimated_time_seconds": 85,
+    "explanation": "Subtract −4 and divide by 8: 0 ≤ x < 4. The integers from 0 to 3 number 4.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
       "grid-in",
-      "family:ty_li_interpret"
+      "family:li_gridin"
     ],
-    "answer_verification": "max=34"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0080",
@@ -3645,41 +3685,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "graph_regions",
-    "prompt": "y > 3x + 6\ny > −4x + 1\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
+    "question_type": "multi_step_math",
+    "subskill": "one_variable",
+    "prompt": "A club sells T-shirts for $34 each. Each shirt costs $4 to make, and the club paid $306 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $618?",
     "choices": [
       {
         "id": "A",
-        "text": "(3, 7)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "28",
+        "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
         "id": "B",
-        "text": "(−1, 7)",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "One fewer shirt already reaches the target."
       },
       {
         "id": "C",
-        "text": "(6, 1)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "30",
+        "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "D",
-        "text": "(5, −10)",
-        "rationale": "This pair fails at least one of the two inequalities."
+        "text": "31",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "(−1, 7) satisfies both: 7 > 3 and 7 > 5.",
+    "correct_choice": "D",
+    "explanation": "Each shirt brings in 34 − 4 = 30 dollars, so 30n − 306 ≥ 618 and 30n ≥ 924. 924 ÷ 30 = 30.8, so the least whole number is 31.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "graph",
-      "family:li_ordered_pair"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "(-1,7) satisfies both"
+    "answer_verification": "n=31"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0081",
@@ -3691,41 +3731,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 4x − 5 < 7 or 5x + 5 > 40?",
+    "prompt": "A club sells T-shirts for $20 each. Each shirt costs $3 to make, and the club paid $100 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $554?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
-        "rationale": "x = −1 satisfies x < 3."
+        "text": "40",
+        "rationale": "One fewer shirt already reaches the target."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "x = 9 satisfies x > 7."
+        "text": "38",
+        "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "x = −3 satisfies x < 3."
+        "text": "33",
+        "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
         "id": "D",
-        "text": "6",
+        "text": "39",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The first part gives x < 3 and the second gives x > 7; values from 3 to 7 satisfy neither, so 6 is not a solution.",
-    "estimated_time_seconds": 95,
+    "explanation": "Each shirt brings in 20 − 3 = 17 dollars, so 17n − 100 ≥ 554 and 17n ≥ 654. 654 ÷ 17 ≈ 38.47, so the least whole number is 39.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "word-problem",
+      "family:li_word_max"
     ],
-    "answer_verification": "x<3 or x>7; not 6"
+    "answer_verification": "n=39"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0082",
@@ -3739,42 +3779,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 55 < 9x + 10 ≤ 73?",
+    "prompt": "A ride-share costs $10 plus $4 per mile. Priya has budgeted at most $173 for the trip. Based on the inequality 4m + 10 ≤ 173, what is the greatest whole number of miles possible?",
     "answer": {
       "type": "numeric",
-      "value": 2,
+      "value": 40,
       "accepted": [
-        "2"
+        "40"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 18,
-          "note": "Divide by the coefficient before counting."
+          "value": 45,
+          "note": "Subtract the fee; don't add it."
         },
         {
-          "value": 3,
-          "note": "The left endpoint is not included (strict inequality)."
+          "value": 41,
+          "note": "That many would exceed the budget."
         },
         {
-          "value": 7,
-          "note": "Count the integers in the interval, not the endpoint value."
+          "value": 39,
+          "note": "One more still fits the budget."
         },
         {
-          "value": 1,
-          "note": "The right endpoint is included; count it."
+          "value": 43,
+          "note": "Subtract the fixed fee before dividing."
         }
       ]
     },
-    "explanation": "Subtract 10 and divide by 9: 5 < x ≤ 7. The integers from 6 to 7 number 2.",
-    "estimated_time_seconds": 80,
+    "explanation": "4m ≤ 173 − 10 = 163. Dividing by 4 gives m ≤ about 40.75, so the greatest whole number is 40.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "interpret",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "55 < 9x + 10 ≤ 73 -> how many 2"
+    "answer_verification": "max=40"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0083",
@@ -3788,39 +3829,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following is NOT a solution to the inequality −16 ≤ 2x − 18 < −2?",
+    "prompt": "What is the solution set of the inequality 8x − 5 < 13x − 30?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "x = 6 satisfies 1 ≤ x < 8."
+        "text": "x > 5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "x = 5 satisfies 1 ≤ x < 8."
+        "text": "x < 5",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "x = 3 satisfies 1 ≤ x < 8."
+        "text": "x > −5",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 5."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "x < −5",
+        "rationale": "Both the direction and the sign are wrong."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Solving gives 1 ≤ x < 8. The value 0 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Collect: −5x < −25. Dividing by the negative −5 flips the sign: x > 5.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "family:li_solution_set"
     ],
-    "answer_verification": "solution 1 ≤ x < 8; not 0"
+    "answer_verification": "8x - 5 < 13x - 30 -> x > 5"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0084",
@@ -3832,41 +3872,65 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "Each of the following values of x satisfies −16 ≤ 7x − 16 < 12 EXCEPT",
+    "prompt": "All three pairs of values in the table are solutions to the inequality y > 2x + k, where k is an integer constant. What is the greatest possible value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "x = 1 satisfies 0 ≤ x < 4."
+        "text": "−9",
+        "rationale": "With this k, one pair would make the two sides equal, and > leaves that out."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "x = 0 satisfies 0 ≤ x < 4."
-      },
-      {
-        "id": "C",
-        "text": "−2",
+        "text": "−10",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "This works for one pair, but not for all three."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "x = 2 satisfies 0 ≤ x < 4."
+        "text": "−2",
+        "rationale": "This works for two pairs, but not for the third."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Solving gives 0 ≤ x < 4. The value −2 does not satisfy this, while the other choices do.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "Rewrite the inequality as k < y − 2x. The three pairs give −9, −1 and 2. So k must be less than −9, and the greatest integer is −10.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "algebra",
       "inequality",
-      "not-solution",
-      "family:li_not_solution"
+      "table",
+      "constant",
+      "family:li_table"
     ],
-    "answer_verification": "solution 0 ≤ x < 4; not -2"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−2",
+            "−13"
+          ],
+          [
+            "0",
+            "−1"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=-10"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0085",
@@ -3880,38 +3944,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "What is the solution set of the inequality 3x − 6 ≥ 7x − 42?",
+    "prompt": "A club pays $202 to rent a hall and $19 per attendee for food, with a total budget of at most $837. Based on the inequality 19n + 202 ≤ 837, what is the greatest number of attendees possible?",
     "choices": [
       {
         "id": "A",
-        "text": "x ≥ −9",
-        "rationale": "Both the direction and the sign are wrong."
+        "text": "34",
+        "rationale": "That many would exceed the budget."
       },
       {
         "id": "B",
-        "text": "x ≤ −9",
-        "rationale": "Sign slip on the boundary value."
+        "text": "32",
+        "rationale": "One more still fits the budget."
       },
       {
         "id": "C",
-        "text": "x ≤ 9",
-        "rationale": "Correct."
+        "text": "44",
+        "rationale": "Subtract the fixed fee before dividing."
       },
       {
         "id": "D",
-        "text": "x ≥ 9",
-        "rationale": "The direction of the inequality is reversed."
+        "text": "33",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Collect: −4x ≥ −36. Dividing by the negative −4 flips the sign: x ≤ 9.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "19n ≤ 837 − 202 = 635. Dividing by 19 gives n ≤ about 33.42, so the greatest whole number is 33.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_solution_set"
+      "interpret",
+      "family:li_interpret"
     ],
-    "answer_verification": "3x - 6 ≥ 7x - 42 -> x ≤ 9"
+    "answer_verification": "max=33"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0086",
@@ -3923,41 +3988,41 @@
     "lesson_id": "psat-math-linear-inequalities-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $28 each. Each shirt costs $9 to make, and the club paid $382 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $109?",
+    "question_type": "multiple_choice",
+    "subskill": "graph_regions",
+    "prompt": "y ≥ −x − 6\ny ≤ 2x + 3\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "The setup cost must be covered too."
+        "text": "(1, 9)",
+        "rationale": "It passes the first inequality but not the second: 9 ≤ 5 is false."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "(5, −5)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "(−3, 9)",
+        "rationale": "It passes the first inequality but not the second: 9 ≤ −3 is false."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "Correct."
+        "text": "(−3, 2)",
+        "rationale": "It passes the first inequality but not the second: 2 ≤ −3 is false."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Profit = (28 − 9)n − 382 ≥ 109 → n ≥ 25.84, so n = 26.",
+    "correct_choice": "B",
+    "explanation": "(5, −5) satisfies both: −5 ≥ −11 and −5 ≤ 13.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "n=26"
+    "answer_verification": "(5,-5) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0087",
@@ -3971,24 +4036,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integers x satisfy −3 ≤ 3x − 3 < 6?",
+    "prompt": "A caterer charges $21 per guest and a setup fee of $183. Maya can spend at most $752. Based on the inequality 21g + 183 ≤ 752, what is the greatest number of guests possible?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 27,
       "accepted": [
-        "3"
+        "27"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 26,
+          "note": "One more still fits the budget."
+        },
+        {
+          "value": 35,
+          "note": "Subtract the fixed fee before dividing."
+        },
+        {
+          "value": 28,
+          "note": "That many would exceed the budget."
+        },
+        {
+          "value": 44,
+          "note": "Subtract the fee; don't add it."
+        }
+      ]
     },
-    "explanation": "Subtract −3, divide by 3: 0 ≤ x < 3, which holds 3 integers.",
-    "estimated_time_seconds": 75,
+    "explanation": "21g ≤ 752 − 183 = 569. Dividing by 21 gives g ≤ about 27.1, so the greatest whole number is 27.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "interpret",
       "grid-in",
-      "family:li_gridin"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "max=27"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0088",
@@ -4002,39 +4086,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x + 2 < 4 or 2x − 2 > 4?",
+    "prompt": "What is the solution set of the inequality 2x − 1 ≤ 5x − 13?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "x ≥ −4",
+        "rationale": "The sign of the boundary is wrong: the two sides are equal at x = 4."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "x = 5 satisfies x > 3."
+        "text": "x ≤ −4",
+        "rationale": "Both the direction and the sign are wrong."
       },
       {
         "id": "C",
-        "text": "−4",
-        "rationale": "x = −4 satisfies x < 1."
+        "text": "x ≤ 4",
+        "rationale": "The direction of the inequality is reversed."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "x = 7 satisfies x > 3."
+        "text": "x ≥ 4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The first part gives x < 1 and the second gives x > 3; values from 1 to 3 satisfy neither, so 3 is not a solution.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "Collect: −3x ≤ −12. Dividing by the negative −3 flips the sign: x ≥ 4.",
+    "estimated_time_seconds": 75,
     "tags": [
       "algebra",
       "inequality",
-      "compound",
-      "family:li_compound"
+      "family:li_solution_set"
     ],
-    "answer_verification": "x<1 or x>3; not 3"
+    "answer_verification": "2x - 1 ≤ 5x - 13 -> x ≥ 4"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0089",
@@ -4047,40 +4130,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "one_variable",
-    "prompt": "A caterer charges $25 per guest and a setup fee of $121. Hana can spend at most $1038. Based on the inequality 25g + 121 ≤ 1038, what is the greatest number of guests possible?",
+    "subskill": "graph_regions",
+    "prompt": "y < −3x + 5\ny < −2x − 3\nWhich ordered pair (x, y) is a solution to the system of inequalities above?",
     "choices": [
       {
         "id": "A",
-        "text": "41",
-        "rationale": "Subtract the fixed fee before dividing."
+        "text": "(−4, 6)",
+        "rationale": "It passes the first inequality but not the second: 6 < 5 is false."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "Correct."
+        "text": "(0, 3)",
+        "rationale": "It passes the first inequality but not the second: 3 < −3 is false."
       },
       {
         "id": "C",
-        "text": "37",
-        "rationale": "That many would exceed the budget."
+        "text": "(−2, 6)",
+        "rationale": "It passes the first inequality but not the second: 6 < 1 is false."
       },
       {
         "id": "D",
-        "text": "35",
-        "rationale": "One more still fits the budget."
+        "text": "(−3, −5)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "25g ≤ 1038 − 121 = 917, so g ≤ 36.68; the greatest whole number is 36.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "(−3, −5) satisfies both: −5 < 14 and −5 < 3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
-      "interpret",
-      "family:li_interpret"
+      "graph",
+      "family:li_ordered_pair"
     ],
-    "answer_verification": "max=36"
+    "answer_verification": "(-3,-5) satisfies both"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0090",
@@ -4094,42 +4177,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy −33 < 6x − 15 ≤ 3?",
+    "prompt": "A club sells T-shirts for $34 each. Each shirt costs $9 to make, and the club paid $185 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $1,084?",
     "answer": {
       "type": "numeric",
-      "value": 6,
+      "value": 51,
       "accepted": [
-        "6"
+        "51"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5,
-          "note": "The right endpoint is included; count it."
+          "value": 50,
+          "note": "That many shirts leaves the profit below the target."
         },
         {
-          "value": 7,
-          "note": "The left endpoint is not included (strict inequality)."
+          "value": 38,
+          "note": "Use the profit per shirt (price − cost), not the price."
         },
         {
-          "value": 3,
-          "note": "Count the integers in the interval, not the endpoint value."
+          "value": 44,
+          "note": "The setup cost must be covered too."
         },
         {
-          "value": 36,
-          "note": "Divide by the coefficient before counting."
+          "value": 52,
+          "note": "One fewer shirt already reaches the target."
         }
       ]
     },
-    "explanation": "Subtract −15 and divide by 6: −3 < x ≤ 3. The integers from −2 to 3 number 6.",
-    "estimated_time_seconds": 80,
+    "explanation": "Each shirt brings in 34 − 9 = 25 dollars, so 25n − 185 ≥ 1,084 and 25n ≥ 1,269. 1,269 ÷ 25 = 50.76, so the least whole number is 51.",
+    "estimated_time_seconds": 90,
     "tags": [
       "algebra",
       "inequality",
+      "word-problem",
       "grid-in",
-      "family:ty_li_extreme_integer"
+      "family:ty_li_word_max"
     ],
-    "answer_verification": "-33 < 6x - 15 ≤ 3 -> how many 6"
+    "answer_verification": "n=51"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0091",
@@ -4143,31 +4227,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $29 each. Each shirt costs $7 to make, and the club paid $183 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $319?",
+    "prompt": "A club sells T-shirts for $40 each. Each shirt costs $35 to make, and the club paid $189 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $28?",
     "choices": [
       {
         "id": "A",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "43",
+        "rationale": "That many shirts leaves the profit below the target."
       },
       {
         "id": "B",
-        "text": "18",
+        "text": "6",
         "rationale": "Use the profit per shirt (price − cost), not the price."
       },
       {
         "id": "C",
-        "text": "22",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "45",
+        "rationale": "One fewer shirt already reaches the target."
       },
       {
         "id": "D",
-        "text": "15",
-        "rationale": "The setup cost must be covered too."
+        "text": "44",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Profit = (29 − 7)n − 183 ≥ 319 → n ≥ 22.82, so n = 23.",
+    "correct_choice": "D",
+    "explanation": "Each shirt brings in 40 − 35 = 5 dollars, so 5n − 189 ≥ 28 and 5n ≥ 217. 217 ÷ 5 = 43.4, so the least whole number is 44.",
     "estimated_time_seconds": 90,
     "tags": [
       "algebra",
@@ -4175,7 +4259,7 @@
       "word-problem",
       "family:li_word_max"
     ],
-    "answer_verification": "n=23"
+    "answer_verification": "n=44"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0092",
@@ -4189,38 +4273,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "How many integer values of x satisfy 19 < 4x − 1 ≤ 27?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 5x − 2 < −22 or 4x + 2 > 18?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The left endpoint is not included (strict inequality)."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Divide by the coefficient before counting."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9",
+        "rationale": "x = 9 satisfies x > 4."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "x = −5 satisfies x < −4."
+      },
+      {
         "id": "D",
-        "text": "1",
-        "rationale": "The right endpoint is included; count it."
+        "text": "6",
+        "rationale": "x = 6 satisfies x > 4."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract −1 and divide by 4: 5 < x ≤ 7. The integers from 6 to 7 number 2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The first part gives x < −4 and the second gives x > 4; values from −4 to 4 satisfy neither, so −1 is not a solution.",
+    "estimated_time_seconds": 95,
     "tags": [
       "algebra",
       "inequality",
-      "family:li_extreme_integer"
+      "compound",
+      "family:li_compound"
     ],
-    "answer_verification": "19 < 4x - 1 ≤ 27 -> how many 2"
+    "answer_verification": "x<-4 or x>4; not -1"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0093",
@@ -4234,31 +4319,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_variable",
-    "prompt": "Which of the following integers is NOT a solution to the compound inequality 5x + 3 < −7 or 6x − 3 > −3?",
+    "prompt": "Which of the following integers is NOT a solution to the compound inequality 2x − 12 < −20 or 4x + 12 > 20?",
     "choices": [
       {
         "id": "A",
-        "text": "−5",
-        "rationale": "x = −5 satisfies x < −2."
+        "text": "2",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "x = 2 satisfies x > 0."
+        "text": "−6",
+        "rationale": "x = −6 satisfies x < −4."
       },
       {
         "id": "C",
-        "text": "−7",
-        "rationale": "x = −7 satisfies x < −2."
+        "text": "−5",
+        "rationale": "x = −5 satisfies x < −4."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "x = 5 satisfies x > 2."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The first part gives x < −2 and the second gives x > 0; values from −2 to 0 satisfy neither, so 0 is not a solution.",
+    "correct_choice": "A",
+    "explanation": "The first part gives x < −4 and the second gives x > 2; values from −4 to 2 satisfy neither, so 2 is not a solution.",
     "estimated_time_seconds": 95,
     "tags": [
       "algebra",
@@ -4266,7 +4351,7 @@
       "compound",
       "family:li_compound"
     ],
-    "answer_verification": "x<-2 or x>0; not 0"
+    "answer_verification": "x<-4 or x>2; not 2"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0094",
@@ -4280,39 +4365,63 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "one_variable",
-    "prompt": "A club sells T-shirts for $26 each. Each shirt costs $12 to make, and the club paid $70 for a printing setup. What is the least number of shirts the club must sell to make a profit of at least $568?",
+    "prompt": "All three pairs of values in the table are solutions to the inequality y > 3x + k, where k is an integer constant. What is the greatest possible value of k?",
     "choices": [
       {
         "id": "A",
-        "text": "45",
-        "rationale": "That many shirts leaves the profit below the target."
+        "text": "3",
+        "rationale": "This works, but it is not the greatest value."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Use the profit per shirt (price − cost), not the price."
+        "text": "6",
+        "rationale": "This works for one pair, but not for all three."
       },
       {
         "id": "C",
-        "text": "46",
+        "text": "4",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "41",
-        "rationale": "The setup cost must be covered too."
+        "text": "5",
+        "rationale": "With this k, one pair would make the two sides equal, and > leaves that out."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Profit = (26 − 12)n − 70 ≥ 568 → n ≥ 45.57, so n = 46.",
-    "estimated_time_seconds": 90,
+    "explanation": "Rewrite the inequality as k < y − 3x. The three pairs give 5, 7 and 6. So k must be less than 5, and the greatest integer is 4.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "algebra",
       "inequality",
-      "word-problem",
-      "family:li_word_max"
+      "table",
+      "constant",
+      "family:li_table"
     ],
-    "answer_verification": "n=46"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of x and y",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "−1",
+            "2"
+          ],
+          [
+            "0",
+            "7"
+          ],
+          [
+            "5",
+            "21"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=4"
   },
   {
     "question_id": "psat-math-linear-inequalities-hard-b0095",
@@ -4326,23 +4435,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "one_variable",
-    "prompt": "How many integers x satisfy 1 ≤ 3x + 4 < 19?",
+    "prompt": "A caterer charges $31 per guest and a setup fee of $81. Lena can spend at most $854. Based on the inequality 31g + 81 ≤ 854, what is the greatest number of guests possible?",
     "answer": {
       "type": "numeric",
-      "value": 6,
+      "value": 24,
       "accepted": [
-        "6"
+        "24"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 25,
+          "note": "That many would exceed the budget."
+        },
+        {
+          "value": 23,
+          "note": "One more still fits the budget."
+        },
+        {
+          "value": 30,
+          "note": "Subtract the fee; don't add it."
+        },
+        {
+          "value": 27,
+          "note": "Subtract the fixed fee before dividing."
+        }
+      ]
     },
-    "explanation": "Subtract 4, divide by 3: −1 ≤ x < 5, which holds 6 integers.",
-    "estimated_time_seconds": 75,
+    "explanation": "31g ≤ 854 − 81 = 773. Dividing by 31 gives g ≤ about 24.94, so the greatest whole number is 24.",
+    "estimated_time_seconds": 85,
     "tags": [
       "algebra",
       "inequality",
+      "interpret",
       "grid-in",
-      "family:li_gridin"
+      "family:ty_li_interpret"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "max=24"
   }
 ]

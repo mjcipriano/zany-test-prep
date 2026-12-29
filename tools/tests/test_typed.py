@@ -240,7 +240,7 @@ def mean_table(q):
     p = plain(q["prompt"])
     if q.get("stimulus"):
         pairs = [(F(a), F(b[0])) for a, b in table(q).items()]
-        assert sum(n for _, n in pairs) == one(r"survey of (\d+)", p)[0]
+        assert sum(n for _, n in pairs) == one(r"(?:each of|in each of|of) (\d+)", p)[0]
         return sum(v * n for v, n in pairs) / sum(n for _, n in pairs)
     if "What is the mean of these values" in p:
         vals = [F(v) for v in re.search(r"were (.+)\. What", q["prompt"]).group(1).replace("and ", "").split(", ")]
@@ -337,7 +337,7 @@ class KeyTests(unittest.TestCase):
             if hasattr(fn, "base"):
                 continue
             for q in draws(fn, d, 80):
-                want = SOLVE[fn.__name__](q)
+                want = SOLVE[fn.__name__]({**q, "prompt": re.sub(r"(?<=\d),(?=\d{3}\b)", "", q["prompt"])})
                 got = keys(q) if isinstance(want, set) else key(q)
                 self.assertEqual(got, want, f"{fn.__name__}/{d}: {q['prompt']}")
                 asked[fn.__name__] += 1
@@ -391,7 +391,7 @@ class KeyTests(unittest.TestCase):
     def test_the_quadratic_in_a_rational_equation_is_the_product_of_its_factors(self):
         fn = next(f for f in t.FAMILIES["nonlinear_equations"]["hard"] if f.__name__ == "ty_ne_rational")
         for q in draws(fn, "hard", 80):
-            left, one_, two = re.search(r"numerators: (.+?) = 0 factors as (\(.+?\))(\(.+?\)) = 0", q["explanation"]).groups()
+            left, one_, two = re.search(r"must be equal: (.+?) = 0, or (\(.+?\))(\(.+?\)) = 0", q["explanation"]).groups()
             for x in (-3, 0, 1, 7):
                 self.assertEqual(calc(left, x=x), calc(one_, x=x) * calc(two, x=x), q["explanation"])
 
@@ -427,6 +427,12 @@ class FormTests(unittest.TestCase):
                     self.assertIn("dollars", p)
                 if q["explanation"].endswith(f"Type {q['answer']['accepted'][0]}.") and "%" in q["explanation"]:
                     self.assertIn("percent", p)
+
+    def test_a_year_has_no_comma(self):
+        for d in ("easy", "medium"):
+            for seed in range(150):
+                q = t.ty_bar_compare(random.Random(seed), d)
+                self.assertNotRegex(f"{q['prompt']} {q['explanation']} {q['answer']}", r"\b2,0[12]\d\b")
 
     def test_mistakes_are_wrong_and_explained(self):
         told = total = 0

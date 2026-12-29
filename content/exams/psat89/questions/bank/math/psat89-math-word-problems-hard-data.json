@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A crew planned to lay 24 meters of pipe each day. After 6 days it began to lay 30 meters a day and finished 6 days ahead of the plan. How many meters of pipe did the crew lay in all?",
+    "prompt": "A crew planned to lay 16 meters of pipe each day. After 7 days it began to lay 22 meters a day and finished 6 days ahead of the plan. How many meters of pipe did the crew lay in all?",
     "choices": [
       {
         "id": "A",
-        "text": "900",
-        "rationale": "This uses the faster rate for the whole time."
-      },
-      {
-        "id": "B",
-        "text": "1,080",
+        "text": "638",
         "rationale": "This uses the faster rate over the planned time."
       },
       {
+        "id": "B",
+        "text": "506",
+        "rationale": "This uses the faster rate for the whole time."
+      },
+      {
         "id": "C",
-        "text": "864",
+        "text": "464",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1,044",
-        "rationale": "At the faster rate the rest did not take the full 30 days."
+        "text": "596",
+        "rationale": "At the faster rate the rest did not take the full 22 days."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Let n be the number of days planned for the rest. The rest is the same amount either way: 24n = 30(n − 6), so 6n = 180 and n = 30. In all, 24 × (6 + 30) = 864.",
+    "explanation": "Let n be the number of days planned for the rest. The rest is the same amount either way: 16n = 22(n − 6), so 6n = 132 and n = 22. In all, 16 × (7 + 22) = 464.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:wp_pace"
     ],
-    "answer_verification": "864"
+    "answer_verification": "464"
   },
   {
     "question_id": "psat89-math-word-problems-hard-d0002",
@@ -99,16 +99,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "Sofia and Maya have 165 trading cards altogether. If Sofia gives 25 of them to Maya, then Maya will have four times as many as Sofia has left. How many cards does Sofia have now, before giving any away?",
+    "prompt": "Sora, Mateo and Noah collected 153 postcards in all. Sora collected 15 fewer than twice as many as Mateo. The number that Noah collected is the mean of the other two numbers. How many postcards did Sora collect?",
     "answer": {
       "type": "numeric",
-      "value": 58,
+      "value": 63,
       "accepted": [
-        "58"
+        "63"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 39,
+          "note": "This is the number for Mateo."
+        },
+        {
+          "value": 51,
+          "note": "This is the number for Noah."
+        },
+        {
+          "value": 78,
+          "note": "This leaves out the 15 fewer."
+        },
+        {
+          "value": 93,
+          "note": "The 15 is on the wrong side."
+        }
+      ]
     },
-    "explanation": "Afterward the 165 cards split into 5 equal parts, 1 for Sofia and 4 for Maya. Each part is 165/5 = 33. Before giving 25 away, Sofia has 33 + 25 = 58.",
+    "explanation": "The mean of the other two is a third of the total, 51, so Sora and Mateo have 102 together. If Mateo has n, then n + 2n − 15 = 102, so n is 39. Sora has 2 × 39 − 15 = 63.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -127,16 +145,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "A phone plan charges $60 a month for up to 35 gigabytes of data and $4 for each gigabyte beyond that. In March Mateo paid $140. In April Mateo used three times as many gigabytes as in March. What was the cost, in dollars, for April?",
+    "prompt": "A courier charges $45 to deliver a load of up to 25 pounds and $3 for each pound beyond that. The cost of Keiko's first delivery was $99. The second delivery was three times as many pounds. What was the cost, in dollars, of the second delivery?",
     "answer": {
       "type": "numeric",
-      "value": 580,
+      "value": 357,
       "accepted": [
-        "580"
+        "357"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 297,
+          "note": "The number of pounds is multiplied, not the cost."
+        },
+        {
+          "value": 207,
+          "note": "This multiplies only the pounds past the first 25."
+        },
+        {
+          "value": 432,
+          "note": "The first 25 are covered by the $45."
+        },
+        {
+          "value": 312,
+          "note": "This leaves out the $45."
+        }
+      ]
     },
-    "explanation": "The first time, (140 − 60)/4 = 20 gigabytes were extra, so there were 35 + 20 = 55. The second time there were 3 × 55 = 165, and 165 − 35 = 130 were extra. The cost was 60 + 4 × 130 = 580.",
+    "explanation": "The first time, (99 − 45)/3 = 18 pounds were extra, so there were 25 + 18 = 43. The second time there were 3 × 43 = 129, and 129 − 25 = 104 were extra. The cost was 45 + 3 × 104 = 357.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",

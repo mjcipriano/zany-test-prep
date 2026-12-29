@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −3. What is its position at t = 8?",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −4. What is its position at t = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "−6.5",
-        "rationale": "Add the displacement; do not subtract it."
+        "text": "−5.5",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3.5",
-        "rationale": "That is the displacement. Add it to the starting position."
+        "text": "−7.5",
+        "rationale": "The signed areas are −3 on [0, 2], 2 on [2, 5], −0.5 on [5, 6]. Add them."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "The velocity at the end is not the change in position."
+        "text": "−9.5",
+        "rationale": "Position uses displacement, the signed area."
       },
       {
         "id": "D",
-        "text": "0.5",
-        "rationale": "Correct."
+        "text": "−6.5",
+        "rationale": "The signed areas are −3 on [0, 2], 2 on [2, 5], −0.5 on [5, 6]. Add them."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Position = starting position + displacement. Signed areas: −3 on [0, 3], 4.5 on [3, 6], 2 on [6, 8], total 3.5. −3 + (3.5) = 0.5.",
+    "correct_choice": "A",
+    "explanation": "Position = starting position + displacement. Signed areas: −3 on [0, 2], 2 on [2, 5], −0.5 on [5, 6], total −1.5. −4 − 1.5 = −5.5.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -81,33 +81,45 @@
             "points": [
               [
                 0,
-                -2
+                -3
+              ],
+              [
+                2,
+                0
               ],
               [
                 3,
-                0
+                1
+              ],
+              [
+                4,
+                1
               ],
               [
                 5,
-                3
-              ],
-              [
-                6,
                 0
               ],
               [
+                6,
+                -1
+              ],
+              [
+                7,
+                -1
+              ],
+              [
                 8,
-                2
+                0
               ]
             ],
             "label_at": "none",
             "color": "accent"
           }
         ],
-        "alt": "Graph through (0,-2) (3,0) (5,3) (6,0) (8,2). It is the graph of v: line segments joining (0, −2), (3, 0), (5, 3), (6, 0), (8, 2). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph through (0,-3) (2,0) (3,1) (4,1) (5,0) (6,-1) (7,-1) (8,0). It is the graph of v: line segments joining (0, −3), (2, 0), (3, 1), (4, 1), (5, 0), (6, −1), (7, −1), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "0.5"
+    "answer_verification": "−5.5"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0002",
@@ -120,39 +132,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 2t − 2 and is at x = 8 when t = 0. What is its position at t = 2?",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 9 + 6t − 3t² liters per hour, while 4 liters per hour leave. There are 21 liters in the tank at t = 0. How many liters are there at t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "21/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "44",
+        "rationale": "4 per hour for 3 hours is 12, not 4."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "Position uses displacement, not total distance."
+        "text": "60",
+        "rationale": "What goes out is subtracted."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "Subtract what is lost: 4 per hour for 3 hours."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Add the initial position."
+        "text": "36",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x(2) = x(0) + the integral of v from 0 to 2 = 8 + (0) = 8.",
+    "correct_choice": "D",
+    "explanation": "The integral of r from 0 to 3 is 27, and 4·3 = 12 are lost: 21 + 27 − 12 = 36.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "36"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0003",
@@ -166,31 +177,165 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = 3. What is its position at t = 8?",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 4t − 12 and is at x = −5 when t = 0. What is its position at t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Position uses displacement, not total distance."
+        "text": "15",
+        "rationale": "The position changes by the displacement, not by the total distance."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Add the displacement; do not subtract it."
+        "text": "−16",
+        "rationale": "That is the displacement. Add the starting position, −5."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "The velocity at the end is not the change in position."
+        "text": "−23",
+        "rationale": "That is the position at t = 3, when the particle turns around."
       },
       {
         "id": "D",
-        "text": "1",
+        "text": "−21",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Position = starting position + displacement. Signed areas: −1.5 on [0, 3], 1 on [3, 5], −1.5 on [5, 8], total −2. 3 + (−2) = 1.",
+    "explanation": "The displacement is the integral of the velocity from 0 to 4, which is −16. So x(4) = −5 + (−16) = −21.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "motion",
+      "position",
+      "family:ia_motion"
+    ],
+    "answer_verification": "-21"
+  },
+  {
+    "question_id": "apcalcab-calc-average-value-motion-hard-b0004",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcab-calc-average-value-motion-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 2t − 6 and is at x = 4 when t = 0. What is its position at t = 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "The velocity at the end is not the change in position."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "The position changes by the displacement, not by the total distance."
+      },
+      {
+        "id": "C",
+        "text": "−8",
+        "rationale": "That is the displacement. Add the starting position, 4."
+      },
+      {
+        "id": "D",
+        "text": "−4",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The displacement is the integral of the velocity from 0 to 4, which is −8. So x(4) = 4 + (−8) = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "motion",
+      "position",
+      "family:ia_motion"
+    ],
+    "answer_verification": "-4"
+  },
+  {
+    "question_id": "apcalcab-calc-average-value-motion-hard-b0005",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcab-calc-average-value-motion-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation",
+    "prompt": "Water flows into a tank at a rate of r(t) = 5 + 12t − 3t² liters per hour, while 4 liters per hour leave. There are 34 liters in the tank at t = 0. How many liters are there at t = 2 hours?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "68",
+        "rationale": "What goes out is subtracted."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "Subtract what is lost: 4 per hour for 2 hours."
+      },
+      {
+        "id": "C",
+        "text": "52",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "56",
+        "rationale": "4 per hour for 2 hours is 8, not 4."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The integral of r from 0 to 2 is 26, and 4·2 = 8 are lost: 34 + 26 − 8 = 52.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "net-change",
+      "family:ia_accumulation"
+    ],
+    "answer_verification": "52"
+  },
+  {
+    "question_id": "apcalcab-calc-average-value-motion-hard-b0006",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcab-calc-average-value-motion-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −3. What is its position at t = 7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "Position uses displacement, not total distance."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "That is the displacement. Add it to the starting position."
+      },
+      {
+        "id": "D",
+        "text": "−4",
+        "rationale": "The velocity at the end is not the change in position."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Position = starting position + displacement. Signed areas: 3 on [0, 2], −1.5 on [2, 5], −1.5 on [5, 7], total 0. −3 + 0 = −3.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -207,8 +352,8 @@
         "y_label": "v (m/s)",
         "x_min": 0,
         "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
+        "y_min": -4,
+        "y_max": 4,
         "x_ticks": [
           0,
           1,
@@ -221,28 +366,30 @@
           8
         ],
         "y_ticks": [
+          -4,
           -3,
           -2,
           -1,
           0,
           1,
           2,
-          3
+          3,
+          4
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                -1
+                3
               ],
               [
-                3,
+                2,
                 0
               ],
               [
                 4,
-                1
+                -1
               ],
               [
                 5,
@@ -250,6 +397,10 @@
               ],
               [
                 6,
+                -1
+              ],
+              [
+                7,
                 -1
               ],
               [
@@ -261,143 +412,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Graph through (0,-1) (3,0) (4,1) (5,0) (6,-1) (8,0). It is the graph of v: line segments joining (0, −1), (3, 0), (4, 1), (5, 0), (6, −1), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
+        "alt": "Graph through (0,3) (2,0) (4,-1) (5,0) (6,-1) (7,-1) (8,0). It is the graph of v: line segments joining (0, 3), (2, 0), (4, −1), (5, 0), (6, −1), (7, −1), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "1"
-  },
-  {
-    "question_id": "apcalcab-calc-average-value-motion-hard-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcab-calc-average-value-motion-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Water flows into a tank at a rate of r(t) = −3t² + 10t + 4 liters per hour while 2 liters per hour leave. There are 51 liters at t = 0. How many liters are there at t = 3 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "24",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "56",
-        "rationale": "Integrate the rates over the interval."
-      },
-      {
-        "id": "D",
-        "text": "81",
-        "rationale": "Subtract the amount that leaves."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "51 + (integral of r from 0 to 3) − 2·3 = 51 + 30 − 6 = 75.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=75"
-  },
-  {
-    "question_id": "apcalcab-calc-average-value-motion-hard-b0005",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcab-calc-average-value-motion-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 4t − 16 and is at x = 6 when t = 0. What is its position at t = 7?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "Position uses displacement, not total distance."
-      },
-      {
-        "id": "B",
-        "text": "−8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−14",
-        "rationale": "Add the initial position."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Integrate the velocity."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x(7) = x(0) + the integral of v from 0 to 7 = 6 + (−14) = −8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
-    ],
-    "answer_verification": "val=-8"
-  },
-  {
-    "question_id": "apcalcab-calc-average-value-motion-hard-b0006",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcab-calc-average-value-motion-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation",
-    "prompt": "Sand is added to a pile at a rate of r(t) = −3t² + 4t + 5 kilograms per hour while 3 kilograms per hour leave. There are 11 kilograms at t = 0. How many kilograms are there at t = 4 hours?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−24",
-        "rationale": "Add the starting amount."
-      },
-      {
-        "id": "C",
-        "text": "−1",
-        "rationale": "Subtract the amount that leaves."
-      },
-      {
-        "id": "D",
-        "text": "−19",
-        "rationale": "Integrate the rates over the interval."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "11 + (integral of r from 0 to 4) − 3·4 = 11 − 12 − 12 = −13.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "net-change",
-      "family:ia_accumulation"
-    ],
-    "answer_verification": "val=-13"
+    "answer_verification": "−3"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0007",
@@ -410,38 +428,112 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = −6x² + 4x on the interval [1, 3]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −3. What is its position at t = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "−36",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "−12.5",
+        "rationale": "Position uses displacement, the signed area."
       },
       {
         "id": "B",
-        "text": "−22",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "−8.5",
+        "rationale": "That is the displacement. Add it to the starting position."
       },
       {
         "id": "C",
-        "text": "−20",
-        "rationale": "That is the average rate of change."
+        "text": "−13.5",
+        "rationale": "The signed areas are −9 on [0, 4], 0.5 on [4, 5]. Add them."
       },
       {
         "id": "D",
-        "text": "−18",
+        "text": "−11.5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(1/(2))·(integral from 1 to 3) = −36/2 = −18.",
-    "estimated_time_seconds": 80,
+    "explanation": "Position = starting position + displacement. Signed areas: −9 on [0, 4], 0.5 on [4, 5], total −8.5. −3 − 8.5 = −11.5.",
+    "estimated_time_seconds": 120,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "graph",
+      "motion",
+      "position",
+      "family:gm_velocity_distance"
     ],
-    "answer_verification": "val=-18"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Velocity of a particle",
+        "x_label": "t (seconds)",
+        "y_label": "v (m/s)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -3
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                -3
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,-3) (3,-3) (4,0) (5,1) (7,0) (8,-3). It is the graph of v: line segments joining (0, 0), (1, −3), (3, −3), (4, 0), (5, 1), (7, 0), (8, −3). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−11.5"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0008",
@@ -455,76 +547,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 4t − 12 and is at x = −2 when t = 0. What is its position at t = 6?",
+    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At what time in that interval is the particle farthest to the left?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "−18",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "−12",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "−2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x(6) = x(0) + the integral of v from 0 to 6 = −2 + (0) = −2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
-    ],
-    "answer_verification": "val=-2"
-  },
-  {
-    "question_id": "apcalcab-calc-average-value-motion-hard-b0009",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "average_value_motion",
-    "lesson_id": "apcalcab-calc-average-value-motion-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At what time in that interval is the particle farthest to the right?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "t = 4",
+        "text": "t = 2",
         "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "t = 8",
-        "rationale": "The particle is farther to the right at t = 4: compare the signed areas."
+        "rationale": "The particle is farther to the left at t = 2: compare the signed areas."
       },
       {
         "id": "C",
-        "text": "t = 1",
-        "rationale": "The particle is farther to the right at t = 4: compare the signed areas."
+        "text": "t = 6",
+        "rationale": "The velocity does not change sign then, so the particle is still moving the same way."
       },
       {
         "id": "D",
         "text": "t = 0",
-        "rationale": "The particle is farther to the right at t = 4: compare the signed areas."
+        "rationale": "The particle is farther to the left at t = 2: compare the signed areas."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The position can only be extreme at the start, at the end, or when the velocity changes sign. Displacement from the start: t = 0: 0, t = 1: −1, t = 4: 2, t = 8: −1. Farthest to the right at t = 4.",
+    "explanation": "The position can only be extreme at the start, at the end, or when the velocity changes sign. Displacement from the start: t = 0: 0, t = 2: −3, t = 8: 5. Farthest to the left at t = 2.",
     "estimated_time_seconds": 130,
     "tags": [
       "graph",
@@ -542,8 +589,8 @@
         "y_label": "v (m/s)",
         "x_min": 0,
         "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
+        "y_min": -4,
+        "y_max": 4,
         "x_ticks": [
           0,
           1,
@@ -556,54 +603,92 @@
           8
         ],
         "y_ticks": [
+          -4,
           -3,
           -2,
           -1,
           0,
           1,
           2,
-          3
+          3,
+          4
         ],
         "lines": [
           {
             "points": [
               [
                 0,
-                -2
-              ],
-              [
-                1,
-                0
+                -3
               ],
               [
                 2,
-                2
-              ],
-              [
-                4,
                 0
               ],
               [
-                5,
-                -1
+                3,
+                3
               ],
               [
-                7,
-                -1
+                6,
+                0
               ],
               [
                 8,
-                0
+                2
               ]
             ],
             "label_at": "none",
             "color": "accent"
           }
         ],
-        "alt": "Graph through (0,-2) (1,0) (2,2) (4,0) (5,-1) (7,-1) (8,0). It is the graph of v: line segments joining (0, −2), (1, 0), (2, 2), (4, 0), (5, −1), (7, −1), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
+        "alt": "Graph through (0,-3) (2,0) (3,3) (6,0) (8,2). It is the graph of v: line segments joining (0, −3), (2, 0), (3, 3), (6, 0), (8, 2). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "t = 4"
+    "answer_verification": "t = 2"
+  },
+  {
+    "question_id": "apcalcab-calc-average-value-motion-hard-b0009",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "average_value_motion",
+    "lesson_id": "apcalcab-calc-average-value-motion-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 5eˣ on the interval [0, 4]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5(e⁴ − 1)/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5(e⁴ + 1)/2",
+        "rationale": "That is the average of the two end values. The graph is not a line."
+      },
+      {
+        "id": "C",
+        "text": "5e⁴/4",
+        "rationale": "Subtract the value of the antiderivative at 0, where e⁰ = 1."
+      },
+      {
+        "id": "D",
+        "text": "5(e⁴ − 1)",
+        "rationale": "That is the integral. Divide it by the length of the interval, 4."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The integral is 5e⁴ − 5. Dividing by the length of the interval, 4, gives the average value.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "average-value",
+      "family:ia_average"
+    ],
+    "answer_verification": "5(e⁴ − 1)/4"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0010",
@@ -616,116 +701,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −3. What is its position at t = 6?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 3√x on the interval [0, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "That is the displacement. Add it to the starting position."
+        "text": "3",
+        "rationale": "That is the average of the two end values. The graph is not a line."
       },
       {
         "id": "B",
-        "text": "−9",
-        "rationale": "Position uses displacement, the signed area."
-      },
-      {
-        "id": "C",
-        "text": "−3",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "6",
+        "rationale": "That is the greatest value, at the right end."
+      },
+      {
         "id": "D",
-        "text": "−4",
-        "rationale": "Find each area from the grid."
+        "text": "16",
+        "rationale": "That is the integral. Divide it by the length of the interval, 4."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Position = starting position + displacement. Signed areas: −1 on [0, 1], 3 on [1, 3], −2 on [3, 6], total 0. −3 + (0) = −3.",
-    "estimated_time_seconds": 120,
+    "correct_choice": "B",
+    "explanation": "The integral is 2·4^(3/2) = 16. Dividing by 4 gives 4.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "motion",
-      "position",
-      "family:gm_velocity_distance"
+      "average-value",
+      "family:ia_average"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                -2
-              ],
-              [
-                1,
-                0
-              ],
-              [
-                2,
-                3
-              ],
-              [
-                3,
-                0
-              ],
-              [
-                4,
-                -1
-              ],
-              [
-                5,
-                -1
-              ],
-              [
-                6,
-                0
-              ],
-              [
-                8,
-                -3
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,-2) (1,0) (2,3) (3,0) (4,-1) (5,-1) (6,0) (8,-3). It is the graph of v: line segments joining (0, −2), (1, 0), (2, 3), (3, 0), (4, −1), (5, −1), (6, 0), (8, −3). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−3"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0011",
@@ -738,39 +745,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 2t − 2 and is at x = −5 when t = 0. What is its position at t = 3?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 6eˣ on the interval [0, 4]?",
     "choices": [
       {
         "id": "A",
-        "text": "−5",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6(e⁴ + 1)/2",
+        "rationale": "That is the average of the two end values. The graph is not a line."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "Correct."
+        "text": "6e⁴/4",
+        "rationale": "Subtract the value of the antiderivative at 0, where e⁰ = 1."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6(e⁴ − 1)/4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "6(e⁴ − 1)",
+        "rationale": "That is the integral. Divide it by the length of the interval, 4."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x(3) = x(0) + the integral of v from 0 to 3 = −5 + (3) = −2.",
+    "correct_choice": "C",
+    "explanation": "The integral is 6e⁴ − 6. Dividing by the length of the interval, 4, gives the average value.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
+      "average-value",
+      "family:ia_average"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "6(e⁴ − 1)/4"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0012",
@@ -783,39 +789,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 6t − 6 and is at x = 1 when t = 0. What is its position at t = 2?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 3√x on the interval [0, 9]?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "Position uses displacement, not total distance."
-      },
-      {
-        "id": "B",
-        "text": "1",
+        "text": "6",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9",
+        "rationale": "That is the greatest value, at the right end."
+      },
+      {
         "id": "C",
-        "text": "−4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "54",
+        "rationale": "That is the integral. Divide it by the length of the interval, 9."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Add the initial position."
+        "text": "1",
+        "rationale": "That is the average rate of change."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x(2) = x(0) + the integral of v from 0 to 2 = 1 + (0) = 1.",
+    "correct_choice": "A",
+    "explanation": "The integral is 2·9^(3/2) = 54. Dividing by 9 gives 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
+      "average-value",
+      "family:ia_average"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0013",
@@ -828,39 +833,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 4t − 4 and is at x = −5 when t = 0. What is its position at t = 3?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 4eˣ on the interval [0, 2]?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Position uses displacement, not total distance."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Integrate the velocity."
-      },
-      {
-        "id": "C",
-        "text": "1",
+        "text": "4(e² − 1)/2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4e²/2",
+        "rationale": "Subtract the value of the antiderivative at 0, where e⁰ = 1."
+      },
+      {
+        "id": "C",
+        "text": "4(e² − 1)",
+        "rationale": "That is the integral. Divide it by the length of the interval, 2."
+      },
+      {
         "id": "D",
-        "text": "6",
-        "rationale": "Add the initial position."
+        "text": "4(e² + 1)/2",
+        "rationale": "That is the average of the two end values. The graph is not a line."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x(3) = x(0) + the integral of v from 0 to 3 = −5 + (6) = 1.",
+    "correct_choice": "A",
+    "explanation": "The integral is 4e² − 4. Dividing by the length of the interval, 2, gives the average value.",
     "estimated_time_seconds": 80,
     "tags": [
-      "motion",
-      "position",
-      "family:ia_motion"
+      "average-value",
+      "family:ia_average"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "4(e² − 1)/2"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0014",
@@ -873,116 +877,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At t = 0 the particle is at x = −6. What is its position at t = 5?",
+    "subskill": "average_value",
+    "prompt": "What is the average value of f(x) = 6eˣ on the interval [0, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "−5",
-        "rationale": "Correct."
+        "text": "6(e³ + 1)/2",
+        "rationale": "That is the average of the two end values. The graph is not a line."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "The velocity at the end is not the change in position."
+        "text": "6(e³ − 1)/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−13",
-        "rationale": "Position uses displacement, the signed area."
+        "text": "6(e³ − 1)",
+        "rationale": "That is the integral. Divide it by the length of the interval, 3."
       },
       {
         "id": "D",
-        "text": "−7",
-        "rationale": "Add the displacement; do not subtract it."
+        "text": "6e³/3",
+        "rationale": "Subtract the value of the antiderivative at 0, where e⁰ = 1."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Position = starting position + displacement. Signed areas: −3 on [0, 2], 4 on [2, 5], total 1. −6 + (1) = −5.",
-    "estimated_time_seconds": 120,
+    "correct_choice": "B",
+    "explanation": "The integral is 6e³ − 6. Dividing by the length of the interval, 3, gives the average value.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
-      "motion",
-      "position",
-      "family:gm_velocity_distance"
+      "average-value",
+      "family:ia_average"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                0
-              ],
-              [
-                1,
-                -3
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                2
-              ],
-              [
-                4,
-                2
-              ],
-              [
-                5,
-                0
-              ],
-              [
-                7,
-                -3
-              ],
-              [
-                8,
-                0
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,0) (1,-3) (2,0) (3,2) (4,2) (5,0) (7,-3) (8,0). It is the graph of v: line segments joining (0, 0), (1, −3), (2, 0), (3, 2), (4, 2), (5, 0), (7, −3), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−5"
+    "answer_verification": "6(e³ − 1)/3"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0015",
@@ -996,38 +922,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis with velocity v(t) = 6t − 6 and is at x = −2 when t = 0. What is its position at t = 3?",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 24 − 6t and is at x = 6 when t = 0. What is its position at t = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Integrate the velocity."
+        "text": "57",
+        "rationale": "The position changes by the displacement, not by the total distance."
       },
       {
         "id": "B",
-        "text": "13",
-        "rationale": "Position uses displacement, not total distance."
+        "text": "45",
+        "rationale": "That is the displacement. Add the starting position, 6."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Add the initial position."
+        "text": "0",
+        "rationale": "The velocity at the end is not the change in position."
       },
       {
         "id": "D",
-        "text": "7",
+        "text": "51",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "x(3) = x(0) + the integral of v from 0 to 3 = −2 + (9) = 7.",
+    "explanation": "The displacement is the integral of the velocity from 0 to 5, which is 45. So x(5) = 6 + 45 = 51.",
     "estimated_time_seconds": 80,
     "tags": [
       "motion",
       "position",
       "family:ia_motion"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "51"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0016",
@@ -1041,37 +967,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = 6x² − 6x + 1 on the interval [1, 5]?",
+    "prompt": "What is the average value of f(x) = 4eˣ on the interval [0, 3]?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "That is the average rate of change."
+        "text": "4(e³ − 1)",
+        "rationale": "That is the integral. Divide it by the length of the interval, 3."
       },
       {
         "id": "B",
-        "text": "61",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "4(e³ + 1)/2",
+        "rationale": "That is the average of the two end values. The graph is not a line."
       },
       {
         "id": "C",
-        "text": "180",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "4(e³ − 1)/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "45",
-        "rationale": "Correct."
+        "text": "4e³/3",
+        "rationale": "Subtract the value of the antiderivative at 0, where e⁰ = 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(1/(4))·(integral from 1 to 5) = 180/4 = 45.",
+    "correct_choice": "C",
+    "explanation": "The integral is 4e³ − 4. Dividing by the length of the interval, 3, gives the average value.",
     "estimated_time_seconds": 80,
     "tags": [
       "average-value",
       "family:ia_average"
     ],
-    "answer_verification": "val=45"
+    "answer_verification": "4(e³ − 1)/3"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0017",
@@ -1085,112 +1011,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At what time in that interval is the particle farthest to the left?",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 6t − 6 and is at x = −2 when t = 0. What is its position at t = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "t = 0",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "The velocity at the end is not the change in position."
       },
       {
         "id": "B",
-        "text": "t = 3",
-        "rationale": "The particle is farther to the left at t = 0: compare the signed areas."
+        "text": "−26",
+        "rationale": "The displacement is added to the starting position."
       },
       {
         "id": "C",
-        "text": "t = 5",
-        "rationale": "The particle is farther to the left at t = 0: compare the signed areas."
+        "text": "22",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "t = 8",
-        "rationale": "The particle is farther to the left at t = 0: compare the signed areas."
+        "text": "24",
+        "rationale": "That is the displacement. Add the starting position, −2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The position can only be extreme at the start, at the end, or when the velocity changes sign. Displacement from the start: t = 0: 0, t = 3: 4.5, t = 5: 1.5, t = 8: 3.5. Farthest to the left at t = 0.",
-    "estimated_time_seconds": 130,
+    "correct_choice": "C",
+    "explanation": "The displacement is the integral of the velocity from 0 to 4, which is 24. So x(4) = −2 + 24 = 22.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
       "motion",
       "position",
-      "extrema",
-      "family:gm_velocity_distance"
+      "family:ia_motion"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                3
-              ],
-              [
-                3,
-                0
-              ],
-              [
-                4,
-                -3
-              ],
-              [
-                5,
-                0
-              ],
-              [
-                6,
-                1
-              ],
-              [
-                7,
-                1
-              ],
-              [
-                8,
-                0
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,3) (3,0) (4,-3) (5,0) (6,1) (7,1) (8,0). It is the graph of v: line segments joining (0, 3), (3, 0), (4, −3), (5, 0), (6, 1), (7, 1), (8, 0). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "t = 0"
+    "answer_verification": "22"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0018",
@@ -1203,38 +1055,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = −6x² + 6x + 1 on the interval [2, 5]?",
+    "subskill": "accumulation",
+    "prompt": "Customers enter a store at a rate of r(t) = 9 + 6t − 3t² people per hour, while 2 people per hour leave. There are 37 people in the store at t = 0. How many people are there at t = 3 hours?",
     "choices": [
       {
         "id": "A",
-        "text": "−65",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
-      },
-      {
-        "id": "B",
-        "text": "−36",
-        "rationale": "That is the average rate of change."
-      },
-      {
-        "id": "C",
-        "text": "−56",
+        "text": "58",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "21",
+        "rationale": "That is the change. Add the 37 at the start."
+      },
+      {
+        "id": "C",
+        "text": "64",
+        "rationale": "Subtract what is lost: 2 per hour for 3 hours."
+      },
+      {
         "id": "D",
-        "text": "−168",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "35",
+        "rationale": "That adds the net rate at t = 3. Integrate the rates."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "(1/(3))·(integral from 2 to 5) = −168/3 = −56.",
+    "correct_choice": "A",
+    "explanation": "The integral of r from 0 to 3 is 27, and 2·3 = 6 leave: 37 + 27 − 6 = 58.",
     "estimated_time_seconds": 80,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "net-change",
+      "family:ia_accumulation"
     ],
-    "answer_verification": "val=-56"
+    "answer_verification": "58"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0019",
@@ -1247,38 +1099,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_value",
-    "prompt": "What is the average value of f(x) = −3x² + 2x on the interval [1, 3]?",
+    "subskill": "motion",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 4t − 8 and is at x = −2 when t = 0. What is its position at t = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "−11",
-        "rationale": "Averaging the endpoint values is not the average value of a curve."
+        "text": "−12",
+        "rationale": "The displacement is added to the starting position."
       },
       {
         "id": "B",
-        "text": "−10",
-        "rationale": "That is the average rate of change."
+        "text": "10",
+        "rationale": "That is the displacement. Add the starting position, −2."
       },
       {
         "id": "C",
-        "text": "−18",
-        "rationale": "Divide the integral by the length of the interval."
+        "text": "8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−9",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "The position changes by the displacement, not by the total distance."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(1/(2))·(integral from 1 to 3) = −18/2 = −9.",
+    "correct_choice": "C",
+    "explanation": "The displacement is the integral of the velocity from 0 to 5, which is 10. So x(5) = −2 + 10 = 8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "average-value",
-      "family:ia_average"
+      "motion",
+      "position",
+      "family:ia_motion"
     ],
-    "answer_verification": "val=-9"
+    "answer_verification": "8"
   },
   {
     "question_id": "apcalcab-calc-average-value-motion-hard-b0020",
@@ -1292,113 +1145,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion",
-    "prompt": "A particle moves along the x-axis. The graph shows its velocity v, in meters per second, for 0 ≤ t ≤ 8 seconds. At what time in that interval is the particle farthest to the left?",
+    "prompt": "A particle moves along the x-axis with velocity v(t) = 6 − 6t and is at x = −5 when t = 0. What is its position at t = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "t = 0",
-        "rationale": "The particle is farther to the left at t = 2: compare the signed areas."
-      },
-      {
-        "id": "B",
-        "text": "t = 7",
-        "rationale": "The particle is farther to the left at t = 2: compare the signed areas."
-      },
-      {
-        "id": "C",
-        "text": "t = 2",
+        "text": "−5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0",
+        "rationale": "That is the displacement. Add the starting position, −5."
+      },
+      {
+        "id": "C",
+        "text": "−17",
+        "rationale": "The velocity is not constant, so multiplying it by the time does not work."
+      },
+      {
         "id": "D",
-        "text": "t = 8",
-        "rationale": "The particle is farther to the left at t = 2: compare the signed areas."
+        "text": "−11",
+        "rationale": "The velocity at the end is not the change in position."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The position can only be extreme at the start, at the end, or when the velocity changes sign. Displacement from the start: t = 0: 0, t = 2: −2, t = 7: 3, t = 8: 2.5. Farthest to the left at t = 2.",
-    "estimated_time_seconds": 130,
+    "correct_choice": "A",
+    "explanation": "The displacement is the integral of the velocity from 0 to 2, which is 0. So x(2) = −5 + 0 = −5.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
       "motion",
       "position",
-      "extrema",
-      "family:gm_velocity_distance"
+      "family:ia_motion"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Velocity of a particle",
-        "x_label": "t (seconds)",
-        "y_label": "v (m/s)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                -2
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                1
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
-                2
-              ],
-              [
-                6,
-                2
-              ],
-              [
-                7,
-                0
-              ],
-              [
-                8,
-                -1
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (0,-2) (2,0) (3,1) (4,0) (5,2) (6,2) (7,0) (8,-1). It is the graph of v: line segments joining (0, −2), (2, 0), (3, 1), (4, 0), (5, 2), (6, 2), (7, 0), (8, −1). Horizontal axis: t (seconds), 0 to 8. Vertical axis: v (m/s), −3 to 3. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "t = 2"
+    "answer_verification": "-5"
   }
 ]

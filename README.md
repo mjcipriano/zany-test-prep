@@ -24,9 +24,9 @@ no network.
   so nothing feels like one template with new numbers.
   - SAT: 126 lessons, 33,389 questions
     (18,432 Math, a quarter of them typed answers, and 14,957 Reading & Writing).
-  - ACT: 156 lessons, 24,328 questions
-    (6,703 English, 15,438 Math, 615 Reading incl.
-    15 ACT-length passage sets, 1,572 Science), with 4-choice Math and NO CHANGE-style English.
+  - ACT: 156 lessons, 24,840 questions
+    (6,763 English, 15,713 Math, 678 Reading incl.
+    22 ACT-length passage sets, 1,686 Science), with 4-choice Math and NO CHANGE-style English.
   - PSAT: 117 lessons, 7,316 questions, none of them in the SAT course, with the SAT's
     question types and test layout, a 320–1520 score estimate and the National Merit
     Selection Index.
@@ -34,29 +34,32 @@ no network.
     same layout and a 240–1440 estimate, pitched a step below the PSAT/NMSQT (its medium
     and hard tiers draw on easier forms, the densest reading passages are left out, and
     so are trigonometry and the other topics its framework does not list).
-  - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,684; Calculus AB
-    20 / 60 / 1,991; Calculus BC 26 / 78 / 2,577 (all three with graphs to
-    read); Statistics 16 / 48 / 1,294
+  - AP (topics / lessons / questions): Precalculus 15 / 45 / 1,965; Calculus AB
+    20 / 60 / 2,153; Calculus BC 26 / 78 / 2,820 (all three with graphs to
+    read); Statistics 17 / 51 / 1,777
     (the five-unit course examined from May 2027, with histograms, box plots,
     normal curves, scatterplots and residual plots to read); Physics 1
-    17 / 51 / 1,692 (with motion graphs, free-body diagrams and lab data);
-    Chemistry 19 / 57 / 1,822; Biology 12 / 36 / 1,129; U.S. History 16 / 48 / 1,218;
-    World History 15 / 45 / 1,210; U.S. Government 10 / 30 / 867; Psychology
-    13 / 39 / 1,149; Human Geography 11 / 33 / 954 (with maps to read: an invented
+    17 / 51 / 1,967 (with motion graphs, free-body diagrams and lab data);
+    Chemistry 19 / 57 / 2,102; Biology 12 / 36 / 1,403; U.S. History 16 / 48 / 1,374;
+    World History 15 / 45 / 1,369; U.S. Government 10 / 30 / 1,286; Psychology
+    13 / 39 / 1,631; Human Geography 11 / 33 / 1,401 (with maps to read: an invented
     country in Unit 1, real states and the organizations they belong to in
-    Unit 4); English Language 11 / 33 / 636
-    (21 nonfiction passages and 15 student drafts, twelve and nine of them of the exam's
-    length, every question written by hand); Environmental Science 12 / 36 / 914 (with data tables, graphs and
+    Unit 4); English Language 11 / 33 / 684
+    (23 nonfiction passages and 18 student drafts, fourteen and twelve of them of the exam's
+    length, every question written by hand); Environmental Science 12 / 36 / 1,200 (with data tables, graphs and
     diagrams to read: food webs, matter cycles, soil and atmosphere layers);
-    Macroeconomics 11 / 33 / 907 and Microeconomics 11 / 33 / 904 (with
+    Macroeconomics 11 / 33 / 1,180 and Microeconomics 11 / 33 / 1,209 (with
     graphs to read: supply and demand, monopoly, production possibilities,
     AD–AS, the money market, loanable funds, foreign exchange); Computer Science
-    Principles 14 / 42 / 1,059 (programs in the exam's pseudocode, robot-grid
+    Principles 14 / 42 / 1,358 (programs in the exam's pseudocode, robot-grid
     programs, reading sets and two-answer questions); European History
-    10 / 30 / 882; English Literature 10 / 30 / 1,020 (29 poems and 32 passages
+    10 / 30 / 1,035; English Literature 10 / 30 / 1,104 (29 poems and 32 passages
     of fiction and drama, from Shakespeare to Faulkner; 56 are in the public domain and
     five were written for the app; every question on them written by hand).
-    The three histories have 54 source sets each (a document, a historian's passage, a
+    Every topic of the official course descriptions that multiple choice can test has at least four
+    questions (`content/coverage/`). Human Geography and both economics courses show five answer
+    choices, as their exams do; all other exams show four.
+    The three histories have more than a hundred source sets each (a document, a historian's passage, a
     picture, a map, a chart or a table with three questions), and a practice test is made of them.
     In every AP course the hard lessons teach how to plan a problem of several steps. Eight math and science courses, the SAT suite and ACT Math have
     questions of several steps that practice tests set aside as their hardest.
@@ -71,6 +74,10 @@ no network.
 - **Learning:** an optional placement check at onboarding, "Recommended for you"
   picks and Smart practice that adapts difficulty, per-question lesson resume, an
   adaptive SAT practice test (module 2 adapts to module 1), and opt-in reminders.
+- **Every piece of content is reviewed, and the review is logged** (`content/reviews/`,
+  summary in `docs/reviews.md`): how the answer was checked, whether each fact was read on a page, taken
+  from a search summary or from memory, and which pages. A review lapses when its text changes, and CI
+  fails if anything ships without one.
 - **Answer keys are audited** (`tools/audit/`): for every exam, CI works out again the
   answer keys and the arithmetic in the explanations that it can read. Stratified samples
   were also solved blind.

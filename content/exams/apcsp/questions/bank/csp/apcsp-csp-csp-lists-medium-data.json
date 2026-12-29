@@ -253,5 +253,209 @@
       "text": "count ← 0\nFOR EACH item IN nums\n{\n   IF(<MISSING CONDITION>)\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
     },
     "answer_verification": "(item ≥ 6) AND (item ≤ 14)"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-medium-d0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[14, 13, 7, 2]",
+        "rationale": "Each element is added to the one before it, not to the one after it."
+      },
+      {
+        "id": "B",
+        "text": "[6, 14, 19, 21]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "[12, 20, 25, 27]",
+        "rationale": "i starts at 2, so the first element does not change."
+      },
+      {
+        "id": "D",
+        "text": "[6, 14, 19, 2]",
+        "rationale": "The loop also runs when i is the last index."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each element gets the element before it added, and that one has already been changed. So every element becomes the sum of all up to it: [6, 14, 19, 21].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "points ← [6, 8, 5, 2]\ni ← 2\nREPEAT UNTIL(i > LENGTH(points))\n{\n   points[i] ← points[i] + points[i − 1]\n   i ← i + 1\n}\nDISPLAY(points)"
+    },
+    "answer_verification": "[6, 14, 19, 21]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-medium-d0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[7, 13, 8, 6]",
+        "rationale": "By the time an element is used, the pass before has already changed it."
+      },
+      {
+        "id": "B",
+        "text": "[7, 13, 15, 19]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "[13, 8, 6, 4]",
+        "rationale": "Each element is added to the one before it, not to the one after it."
+      },
+      {
+        "id": "D",
+        "text": "[14, 20, 22, 26]",
+        "rationale": "i starts at 2, so the first element does not change."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each element gets the element before it added, and that one has already been changed. So every element becomes the sum of all up to it: [7, 13, 15, 19].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "steps ← [7, 6, 2, 4]\ni ← 2\nREPEAT UNTIL(i > LENGTH(steps))\n{\n   steps[i] ← steps[i] + steps[i − 1]\n   i ← i + 1\n}\nDISPLAY(steps)"
+    },
+    "answer_verification": "[7, 13, 15, 19]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-medium-d0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[3, 5, 13, 22]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "[6, 8, 16, 25]",
+        "rationale": "i starts at 2, so the first element does not change."
+      },
+      {
+        "id": "C",
+        "text": "[3, 5, 13, 9]",
+        "rationale": "The loop also runs when i is the last index."
+      },
+      {
+        "id": "D",
+        "text": "[3, 5, 10, 17]",
+        "rationale": "By the time an element is used, the pass before has already changed it."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Each element gets the element before it added, and that one has already been changed. So every element becomes the sum of all up to it: [3, 5, 13, 22].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "marks ← [3, 2, 8, 9]\ni ← 2\nREPEAT UNTIL(i > LENGTH(marks))\n{\n   marks[i] ← marks[i] + marks[i − 1]\n   i ← i + 1\n}\nDISPLAY(marks)"
+    },
+    "answer_verification": "[3, 5, 13, 22]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-medium-d0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[9, 6, 10, 6]",
+        "rationale": "Each element is added to the one before it, not to the one after it."
+      },
+      {
+        "id": "B",
+        "text": "[7, 9, 6, 10]",
+        "rationale": "By the time an element is used, the pass before has already changed it."
+      },
+      {
+        "id": "C",
+        "text": "[14, 16, 20, 26]",
+        "rationale": "i starts at 2, so the first element does not change."
+      },
+      {
+        "id": "D",
+        "text": "[7, 9, 13, 19]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each element gets the element before it added, and that one has already been changed. So every element becomes the sum of all up to it: [7, 9, 13, 19].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "marks ← [7, 2, 4, 6]\ni ← 2\nREPEAT UNTIL(i > LENGTH(marks))\n{\n   marks[i] ← marks[i] + marks[i − 1]\n   i ← i + 1\n}\nDISPLAY(marks)"
+    },
+    "answer_verification": "[7, 9, 13, 19]"
   }
 ]

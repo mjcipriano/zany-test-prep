@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_kinematics",
-    "prompt": "A wheel spinning at 3 rad/s speeds up with a constant angular acceleration of 3 rad/s² for 4 s. What is its final angular speed?",
+    "prompt": "A wheel of radius 0.3 m rotates at 12 rad/s. What is the linear speed of a point on its rim?",
     "choices": [
       {
         "id": "A",
-        "text": "30 rad/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "43.2 m/s",
+        "rationale": "That is the centripetal acceleration."
       },
       {
         "id": "B",
-        "text": "6 rad/s",
-        "rationale": "Multiply the acceleration by the time."
+        "text": "12 m/s",
+        "rationale": "Multiply by the radius."
       },
       {
         "id": "C",
-        "text": "15 rad/s",
-        "rationale": "Correct."
+        "text": "40 m/s",
+        "rationale": "v = rω."
       },
       {
         "id": "D",
-        "text": "12 rad/s",
-        "rationale": "Add the initial angular speed."
+        "text": "3.6 m/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ω = ω₀ + αt = 3 + (3)(4) = 15 rad/s.",
+    "correct_choice": "D",
+    "explanation": "v = rω = (0.3)(12) = 3.6 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "kinematics",
       "family:tr_kinematics"
     ],
-    "answer_verification": "val=15 rad/s"
+    "answer_verification": "val=3.6 m/s"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0002",
@@ -55,42 +55,278 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_dynamics",
-    "prompt": "A net torque of 16 N·m acts on a wheel with rotational inertia 2 kg·m². What is its angular acceleration?",
+    "subskill": "rotational_kinematics",
+    "prompt": "The graph shows the angular velocity of a turntable that turns about a fixed axle. What is the turntable's angular acceleration from t = 4 s to t = 6 s?",
     "choices": [
       {
         "id": "A",
-        "text": "32 rad/s²",
-        "rationale": "α = τ/I."
-      },
-      {
-        "id": "B",
-        "text": "8 rad/s²",
+        "text": "−4 rad/s²",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2 rad/s²",
+        "rationale": "That is the angular velocity at the end of the interval."
+      },
+      {
         "id": "C",
-        "text": "16 rad/s²",
-        "rationale": "Divide by the rotational inertia."
+        "text": "4 rad/s²",
+        "rationale": "Check whether the line rises or falls during that interval."
       },
       {
         "id": "D",
-        "text": "0.12 rad/s²",
-        "rationale": "That is I/τ, the reciprocal."
+        "text": "−0.25 rad/s²",
+        "rationale": "Slope is the change in angular velocity divided by the change in time, not the other way up."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "α = τ_net/I = 16/2 = 8 rad/s².",
+    "correct_choice": "A",
+    "explanation": "Angular acceleration is the slope of the graph: (2 − 10) rad/s ÷ (6 − 4) s = −4 rad/s².",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rotation",
+      "angular_velocity",
+      "figure",
+      "graph",
+      "fig:pf_omega_time",
+      "family:pf_omega_time"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Angular velocity of a turntable",
+        "x_label": "Time (s)",
+        "y_label": "Angular velocity (rad/s)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 10,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 6) through (2, 10), (4, 10) to (6, 2). Horizontal axis: Time (s), 0 to 6. Vertical axis: Angular velocity (rad/s), 0 to 10."
+      }
+    },
+    "answer_verification": "−4 rad/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0003",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_dynamics",
+    "prompt": "A net torque of 0.6 N·m acts on a wheel with rotational inertia 0.2 kg·m². What is its angular acceleration?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3 rad/s²",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.33 rad/s²",
+        "rationale": "That is I/τ, the reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "0.12 rad/s²",
+        "rationale": "α = τ/I."
+      },
+      {
+        "id": "D",
+        "text": "0.6 rad/s²",
+        "rationale": "Divide by the rotational inertia."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "α = τ_net/I = 0.6/0.2 = 3 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "dynamics",
       "family:tr_newton2"
     ],
-    "answer_verification": "val=8 rad/s²"
+    "answer_verification": "val=3 rad/s²"
   },
   {
-    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0003",
+    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0004",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_dynamics",
+    "prompt": "A net torque of 25 N·m acts on a wheel with rotational inertia 5 kg·m². What is its angular acceleration?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25 rad/s²",
+        "rationale": "Divide by the rotational inertia."
+      },
+      {
+        "id": "B",
+        "text": "0.2 rad/s²",
+        "rationale": "That is I/τ, the reciprocal."
+      },
+      {
+        "id": "C",
+        "text": "125 rad/s²",
+        "rationale": "α = τ/I."
+      },
+      {
+        "id": "D",
+        "text": "5 rad/s²",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "α = τ_net/I = 25/5 = 5 rad/s².",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rotation",
+      "dynamics",
+      "family:tr_newton2"
+    ],
+    "answer_verification": "val=5 rad/s²"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0005",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_kinematics",
+    "prompt": "A wheel of radius 1.5 m rotates at 4 rad/s. What is the linear speed of a point on its rim?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24 m/s",
+        "rationale": "That is the centripetal acceleration."
+      },
+      {
+        "id": "B",
+        "text": "6 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4 m/s",
+        "rationale": "Multiply by the radius."
+      },
+      {
+        "id": "D",
+        "text": "2.67 m/s",
+        "rationale": "v = rω."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "v = rω = (1.5)(4) = 6 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rotation",
+      "kinematics",
+      "family:tr_kinematics"
+    ],
+    "answer_verification": "val=6 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0006",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "torque",
+    "skill": "rotational_dynamics",
+    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rotational_kinematics",
+    "prompt": "A wheel starting from rest speeds up with a constant angular acceleration of 2 rad/s² for 3 s. What is its final angular speed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12 rad/s",
+        "rationale": "That is twice the answer. Look for a factor of ½ left out, or a 2 used twice."
+      },
+      {
+        "id": "B",
+        "text": "2 rad/s",
+        "rationale": "Multiply the acceleration by the time."
+      },
+      {
+        "id": "C",
+        "text": "3 rad/s",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
+      },
+      {
+        "id": "D",
+        "text": "6 rad/s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "ω = ω₀ + αt = 0 + (2)(3) = 6 rad/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rotation",
+      "kinematics",
+      "family:tr_kinematics"
+    ],
+    "answer_verification": "val=6 rad/s"
+  },
+  {
+    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0007",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -110,18 +346,18 @@
       },
       {
         "id": "B",
-        "text": "3.5 rad/s²",
-        "rationale": "Divide by the rotational inertia."
-      },
-      {
-        "id": "C",
         "text": "0.14 rad/s²",
         "rationale": "That is I/τ, the reciprocal."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "1.75 rad/s²",
         "rationale": "α = τ/I."
+      },
+      {
+        "id": "D",
+        "text": "3.5 rad/s²",
+        "rationale": "Divide by the rotational inertia."
       }
     ],
     "correct_choice": "A",
@@ -135,247 +371,6 @@
     "answer_verification": "val=7 rad/s²"
   },
   {
-    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0004",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "The graph shows the angular velocity of a flywheel that turns about a fixed axle. What is the flywheel's angular acceleration from t = 2 s to t = 4 s?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1 rad/s²",
-        "rationale": "Check whether the line rises or falls during that interval."
-      },
-      {
-        "id": "B",
-        "text": "−1 rad/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−2 rad/s²",
-        "rationale": "That is the change in angular velocity. Divide it by the time taken."
-      },
-      {
-        "id": "D",
-        "text": "−3 rad/s²",
-        "rationale": "Recheck the sign and the size of each step."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Angular acceleration is the slope of the graph: (8 − 10) rad/s ÷ (4 − 2) s = −1 rad/s².",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "rotation",
-      "angular_velocity",
-      "figure",
-      "graph",
-      "fig:pf_omega_time",
-      "family:pf_omega_time"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Angular velocity of a flywheel",
-        "x_label": "Time (s)",
-        "y_label": "Angular velocity (rad/s)",
-        "x_min": 0,
-        "x_max": 7,
-        "y_min": 0,
-        "y_max": 10,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "y_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                2
-              ],
-              [
-                2,
-                10
-              ],
-              [
-                4,
-                8
-              ],
-              [
-                5,
-                8
-              ],
-              [
-                7,
-                6
-              ]
-            ]
-          }
-        ],
-        "alt": "The line runs from (0, 2) through (2, 10), (4, 8), (5, 8) to (7, 6). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular velocity (rad/s), 0 to 10."
-      }
-    },
-    "answer_verification": "−1 rad/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0005",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A 0.5 kg ball is attached to the end of a light rod and swung in a circle of radius 0.3 m. What is the ball's rotational inertia about the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.15 kg·m²",
-        "rationale": "The distance is squared."
-      },
-      {
-        "id": "B",
-        "text": "0.0225 kg·m²",
-        "rationale": "A point mass has I = mr², with no factor of ½."
-      },
-      {
-        "id": "C",
-        "text": "0.045 kg·m²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.09 kg·m²",
-        "rationale": "I = mr² for a single point mass."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "I = mr² = (0.5)(0.3)² = 0.045 kg·m².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "inertia",
-      "family:tr_inertia"
-    ],
-    "answer_verification": "val=0.045 kg·m²"
-  },
-  {
-    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0006",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A wheel of radius 1.5 m rotates at 12 rad/s. What is the linear speed of a point on its rim?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8 m/s",
-        "rationale": "v = rω."
-      },
-      {
-        "id": "C",
-        "text": "216 m/s",
-        "rationale": "That is the centripetal acceleration."
-      },
-      {
-        "id": "D",
-        "text": "12 m/s",
-        "rationale": "Multiply by the radius."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "v = rω = (1.5)(12) = 18 m/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "kinematics",
-      "family:tr_kinematics"
-    ],
-    "answer_verification": "val=18 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-rotational-dynamics-easy-b0007",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "torque",
-    "skill": "rotational_dynamics",
-    "lesson_id": "apphysics1-phys-rotational-dynamics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A 3 kg ball is attached to the end of a light rod and swung in a circle of radius 1 m. What is the ball's rotational inertia about the center of the circle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6 kg·m²",
-        "rationale": "I = mr² for a single point mass."
-      },
-      {
-        "id": "B",
-        "text": "12 kg·m²",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "3 kg·m²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1.5 kg·m²",
-        "rationale": "A point mass has I = mr², with no factor of ½."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "I = mr² = (3)(1)² = 3 kg·m².",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rotation",
-      "inertia",
-      "family:tr_inertia"
-    ],
-    "answer_verification": "val=3 kg·m²"
-  },
-  {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0008",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
@@ -386,39 +381,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A wheel of radius 0.5 m rotates at 9 rad/s. What is the linear speed of a point on its rim?",
+    "subskill": "rotational_inertia",
+    "prompt": "A 0.5 kg ball is attached to the end of a light rod and swung in a circle of radius 1 m. What is the ball's rotational inertia about the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "9 m/s",
-        "rationale": "Multiply by the radius."
+        "text": "1 kg·m²",
+        "rationale": "I = mr² for a single point mass."
       },
       {
         "id": "B",
-        "text": "40.5 m/s",
-        "rationale": "That is the centripetal acceleration."
+        "text": "0.25 kg·m²",
+        "rationale": "A point mass has I = mr², with no factor of ½."
       },
       {
         "id": "C",
-        "text": "18 m/s",
-        "rationale": "v = rω."
+        "text": "0.5 kg·m²",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4.5 m/s",
-        "rationale": "Correct."
+        "text": "2 kg·m²",
+        "rationale": "That is four times the answer. Look for a 2 that was squared, or a square that was left out."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "v = rω = (0.5)(9) = 4.5 m/s.",
+    "correct_choice": "C",
+    "explanation": "I = mr² = (0.5)(1)² = 0.5 kg·m².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "inertia",
+      "family:tr_inertia"
     ],
-    "answer_verification": "val=4.5 m/s"
+    "answer_verification": "val=0.5 kg·m²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0009",
@@ -431,100 +426,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "The graph shows the angular velocity of a fan that turns about a fixed axle. What is the fan's angular acceleration from t = 5 s to t = 7 s?",
+    "subskill": "rotational_dynamics",
+    "prompt": "A net torque of 8 N·m acts on a wheel with rotational inertia 4 kg·m². What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
         "text": "8 rad/s²",
-        "rationale": "That is the angular velocity at the end of the interval."
+        "rationale": "Divide by the rotational inertia."
       },
       {
         "id": "B",
-        "text": "−1 rad/s²",
-        "rationale": "Correct."
+        "text": "0.5 rad/s²",
+        "rationale": "That is I/τ, the reciprocal."
       },
       {
         "id": "C",
-        "text": "−2 rad/s²",
-        "rationale": "That is the change in angular velocity. Divide it by the time taken."
+        "text": "32 rad/s²",
+        "rationale": "α = τ/I."
       },
       {
         "id": "D",
-        "text": "1 rad/s²",
-        "rationale": "Check whether the line rises or falls during that interval."
+        "text": "2 rad/s²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Angular acceleration is the slope of the graph: (8 − 10) rad/s ÷ (7 − 5) s = −1 rad/s².",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "α = τ_net/I = 8/4 = 2 rad/s².",
+    "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "angular_velocity",
-      "figure",
-      "graph",
-      "fig:pf_omega_time",
-      "family:pf_omega_time"
+      "dynamics",
+      "family:tr_newton2"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Angular velocity of a fan",
-        "x_label": "Time (s)",
-        "y_label": "Angular velocity (rad/s)",
-        "x_min": 0,
-        "x_max": 7,
-        "y_min": 0,
-        "y_max": 10,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "y_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                4
-              ],
-              [
-                2,
-                6
-              ],
-              [
-                3,
-                8
-              ],
-              [
-                5,
-                10
-              ],
-              [
-                7,
-                8
-              ]
-            ]
-          }
-        ],
-        "alt": "The line runs from (0, 4) through (2, 6), (3, 8), (5, 10) to (7, 8). Horizontal axis: Time (s), 0 to 7. Vertical axis: Angular velocity (rad/s), 0 to 10."
-      }
-    },
-    "answer_verification": "−1 rad/s²"
+    "answer_verification": "val=2 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0010",
@@ -537,39 +471,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_inertia",
-    "prompt": "A 1 kg ball is attached to the end of a light rod and swung in a circle of radius 0.3 m. What is the ball's rotational inertia about the center of the circle?",
+    "subskill": "rotational_kinematics",
+    "prompt": "A wheel of radius 0.5 m rotates at 8 rad/s. What is the linear speed of a point on its rim?",
     "choices": [
       {
         "id": "A",
-        "text": "0.3 kg·m²",
-        "rationale": "The distance is squared."
+        "text": "32 m/s",
+        "rationale": "That is the centripetal acceleration."
       },
       {
         "id": "B",
-        "text": "0.045 kg·m²",
-        "rationale": "A point mass has I = mr², with no factor of ½."
+        "text": "16 m/s",
+        "rationale": "v = rω."
       },
       {
         "id": "C",
-        "text": "0.18 kg·m²",
-        "rationale": "I = mr² for a single point mass."
+        "text": "8 m/s",
+        "rationale": "Multiply by the radius."
       },
       {
         "id": "D",
-        "text": "0.09 kg·m²",
+        "text": "4 m/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "I = mr² = (1)(0.3)² = 0.09 kg·m².",
+    "explanation": "v = rω = (0.5)(8) = 4 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "inertia",
-      "family:tr_inertia"
+      "kinematics",
+      "family:tr_kinematics"
     ],
-    "answer_verification": "val=0.09 kg·m²"
+    "answer_verification": "val=4 m/s"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0011",
@@ -583,38 +517,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_kinematics",
-    "prompt": "A wheel of radius 2 m rotates at 2 rad/s. What is the linear speed of a point on its rim?",
+    "prompt": "A wheel of radius 0.2 m rotates at 4 rad/s. What is the linear speed of a point on its rim?",
     "choices": [
       {
         "id": "A",
-        "text": "8 m/s",
+        "text": "3.2 m/s",
         "rationale": "That is the centripetal acceleration."
       },
       {
         "id": "B",
-        "text": "1 m/s",
+        "text": "20 m/s",
         "rationale": "v = rω."
       },
       {
         "id": "C",
         "text": "4 m/s",
-        "rationale": "Correct."
+        "rationale": "Multiply by the radius."
       },
       {
         "id": "D",
-        "text": "2 m/s",
-        "rationale": "Multiply by the radius."
+        "text": "0.8 m/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "v = rω = (2)(2) = 4 m/s.",
+    "correct_choice": "D",
+    "explanation": "v = rω = (0.2)(4) = 0.8 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "kinematics",
       "family:tr_kinematics"
     ],
-    "answer_verification": "val=4 m/s"
+    "answer_verification": "val=0.8 m/s"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0012",
@@ -628,38 +562,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_dynamics",
-    "prompt": "A net torque of 10 N·m acts on a wheel with rotational inertia 5 kg·m². What is its angular acceleration?",
+    "prompt": "A net torque of 20 N·m acts on a wheel with rotational inertia 5 kg·m². What is its angular acceleration?",
     "choices": [
       {
         "id": "A",
-        "text": "50 rad/s²",
-        "rationale": "α = τ/I."
+        "text": "0.25 rad/s²",
+        "rationale": "That is I/τ, the reciprocal."
       },
       {
         "id": "B",
-        "text": "10 rad/s²",
+        "text": "20 rad/s²",
         "rationale": "Divide by the rotational inertia."
       },
       {
         "id": "C",
-        "text": "0.5 rad/s²",
-        "rationale": "That is I/τ, the reciprocal."
+        "text": "4 rad/s²",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2 rad/s²",
-        "rationale": "Correct."
+        "text": "100 rad/s²",
+        "rationale": "α = τ/I."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "α = τ_net/I = 10/5 = 2 rad/s².",
+    "correct_choice": "C",
+    "explanation": "α = τ_net/I = 20/5 = 4 rad/s².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "dynamics",
       "family:tr_newton2"
     ],
-    "answer_verification": "val=2 rad/s²"
+    "answer_verification": "val=4 rad/s²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0013",
@@ -673,38 +607,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rotational_inertia",
-    "prompt": "A 0.5 kg ball is attached to the end of a light rod and swung in a circle of radius 0.5 m. What is the ball's rotational inertia about the center of the circle?",
+    "prompt": "A 1 kg ball is attached to the end of a light rod and swung in a circle of radius 0.2 m. What is the ball's rotational inertia about the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "0.0625 kg·m²",
-        "rationale": "A point mass has I = mr², with no factor of ½."
+        "text": "0.08 kg·m²",
+        "rationale": "I = mr² for a single point mass."
       },
       {
         "id": "B",
-        "text": "0.125 kg·m²",
+        "text": "0.04 kg·m²",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.5 kg·m²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.02 kg·m²",
+        "rationale": "A point mass has I = mr², with no factor of ½."
       },
       {
         "id": "D",
-        "text": "0.25 kg·m²",
+        "text": "0.2 kg·m²",
         "rationale": "The distance is squared."
       }
     ],
     "correct_choice": "B",
-    "explanation": "I = mr² = (0.5)(0.5)² = 0.125 kg·m².",
+    "explanation": "I = mr² = (1)(0.2)² = 0.04 kg·m².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
       "inertia",
       "family:tr_inertia"
     ],
-    "answer_verification": "val=0.125 kg·m²"
+    "answer_verification": "val=0.04 kg·m²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0014",
@@ -717,39 +651,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "A wheel of radius 0.2 m rotates at 12 rad/s. What is the linear speed of a point on its rim?",
+    "subskill": "rotational_inertia",
+    "prompt": "A 4 kg ball is attached to the end of a light rod and swung in a circle of radius 1 m. What is the ball's rotational inertia about the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "2.4 m/s",
-        "rationale": "Correct."
+        "text": "2 kg·m²",
+        "rationale": "A point mass has I = mr², with no factor of ½."
       },
       {
         "id": "B",
-        "text": "28.8 m/s",
-        "rationale": "That is the centripetal acceleration."
+        "text": "4 kg·m²",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "12 m/s",
-        "rationale": "Multiply by the radius."
+        "text": "16 kg·m²",
+        "rationale": "That is four times the answer. Look for a 2 that was squared, or a square that was left out."
       },
       {
         "id": "D",
-        "text": "60 m/s",
-        "rationale": "v = rω."
+        "text": "8 kg·m²",
+        "rationale": "I = mr² for a single point mass."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "v = rω = (0.2)(12) = 2.4 m/s.",
+    "correct_choice": "B",
+    "explanation": "I = mr² = (4)(1)² = 4 kg·m².",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "kinematics",
-      "family:tr_kinematics"
+      "inertia",
+      "family:tr_inertia"
     ],
-    "answer_verification": "val=2.4 m/s"
+    "answer_verification": "val=4 kg·m²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0015",
@@ -762,94 +696,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_kinematics",
-    "prompt": "The graph shows the angular velocity of a fan that turns about a fixed axle. What is the fan's angular acceleration from t = 4 s to t = 6 s?",
+    "subskill": "rotational_inertia",
+    "prompt": "A 3 kg ball is attached to the end of a light rod and swung in a circle of radius 0.5 m. What is the ball's rotational inertia about the center of the circle?",
     "choices": [
       {
         "id": "A",
-        "text": "−3 rad/s²",
-        "rationale": "Check whether the line rises or falls during that interval."
+        "text": "0.375 kg·m²",
+        "rationale": "A point mass has I = mr², with no factor of ½."
       },
       {
         "id": "B",
-        "text": "3 rad/s²",
-        "rationale": "Correct."
+        "text": "3 kg·m²",
+        "rationale": "That is four times the answer. Look for a 2 that was squared, or a square that was left out."
       },
       {
         "id": "C",
-        "text": "6 rad/s²",
-        "rationale": "That is the change in angular velocity. Divide it by the time taken."
+        "text": "1.5 kg·m²",
+        "rationale": "The distance is squared."
       },
       {
         "id": "D",
-        "text": "0.333 rad/s²",
-        "rationale": "Slope is the change in angular velocity divided by the change in time, not the other way up."
+        "text": "0.75 kg·m²",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Angular acceleration is the slope of the graph: (8 − 2) rad/s ÷ (6 − 4) s = 3 rad/s².",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "I = mr² = (3)(0.5)² = 0.75 kg·m².",
+    "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "angular_velocity",
-      "figure",
-      "graph",
-      "fig:pf_omega_time",
-      "family:pf_omega_time"
+      "inertia",
+      "family:tr_inertia"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Angular velocity of a fan",
-        "x_label": "Time (s)",
-        "y_label": "Angular velocity (rad/s)",
-        "x_min": 0,
-        "x_max": 6,
-        "y_min": 0,
-        "y_max": 8,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "y_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                8
-              ],
-              [
-                1,
-                8
-              ],
-              [
-                4,
-                2
-              ],
-              [
-                6,
-                8
-              ]
-            ]
-          }
-        ],
-        "alt": "The line runs from (0, 8) through (1, 8), (4, 2) to (6, 8). Horizontal axis: Time (s), 0 to 6. Vertical axis: Angular velocity (rad/s), 0 to 8."
-      }
-    },
-    "answer_verification": "3 rad/s²"
+    "answer_verification": "val=0.75 kg·m²"
   },
   {
     "question_id": "apphysics1-phys-rotational-dynamics-easy-b0016",
@@ -862,38 +741,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rotational_dynamics",
-    "prompt": "A net torque of 1.6 N·m acts on a wheel with rotational inertia 0.2 kg·m². What is its angular acceleration?",
+    "subskill": "rotational_kinematics",
+    "prompt": "A wheel spinning at 3 rad/s speeds up with a constant angular acceleration of 4 rad/s² for 3 s. What is its final angular speed?",
     "choices": [
       {
         "id": "A",
-        "text": "4 rad/s²",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "13 rad/s",
+        "rationale": "Use ω = ω₀ + αt."
       },
       {
         "id": "B",
-        "text": "1.6 rad/s²",
-        "rationale": "Divide by the rotational inertia."
+        "text": "7 rad/s",
+        "rationale": "Multiply the acceleration by the time."
       },
       {
         "id": "C",
-        "text": "8 rad/s²",
+        "text": "15 rad/s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.12 rad/s²",
-        "rationale": "That is I/τ, the reciprocal."
+        "text": "12 rad/s",
+        "rationale": "Add the initial angular speed."
       }
     ],
     "correct_choice": "C",
-    "explanation": "α = τ_net/I = 1.6/0.2 = 8 rad/s².",
+    "explanation": "ω = ω₀ + αt = 3 + (4)(3) = 15 rad/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "rotation",
-      "dynamics",
-      "family:tr_newton2"
+      "kinematics",
+      "family:tr_kinematics"
     ],
-    "answer_verification": "val=8 rad/s²"
+    "answer_verification": "val=15 rad/s"
   }
 ]

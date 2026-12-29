@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A 99% confidence interval for the proportion of voters in a city who favor a new park is 0.55 to 0.63. Which is a correct interpretation?",
+    "prompt": "A pollster wants a margin of error of at most 0.02 at 95% confidence, and uses p̂ = 0.5 to be safe (z* = 1.96). What is the smallest sample size that works?",
     "choices": [
       {
         "id": "A",
-        "text": "99% of all voters in a city are between 0.55 and 0.63",
-        "rationale": "The interval is about a proportion, not about individuals."
+        "text": "49",
+        "rationale": "Square the ratio z*/ME."
       },
       {
         "id": "B",
-        "text": "99% of all samples will give a proportion between 0.55 and 0.63",
-        "rationale": "Other samples give other intervals."
+        "text": "625",
+        "rationale": "Include the square of z*."
       },
       {
         "id": "C",
-        "text": "We are 99% confident that the true proportion of all voters in a city who favor a new park is between 0.55 and 0.63",
-        "rationale": "Correct."
+        "text": "9604",
+        "rationale": "p̂(1 − p̂) is 0.25 here, not 1."
       },
       {
         "id": "D",
-        "text": "There is a 99% probability that the sample proportion is between 0.55 and 0.63",
-        "rationale": "The sample proportion is known and is at the center."
+        "text": "2401",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
+    "correct_choice": "D",
+    "explanation": "n ≥ (z*)²·p̂(1 − p̂)/ME² = (1.96)²(0.25)/(0.02)² = 2401, so n is 2401.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "interpretation",
-      "family:ci_interpret"
+      "sample_size",
+      "family:ci_size"
     ],
-    "answer_verification": "We are 99% confident that the true proportion of all voters in a city who favor a new park is between 0.55 and 0.63"
+    "answer_verification": "2401"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0002",
@@ -56,39 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 150 adults, 90 support a proposal. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
+    "prompt": "From a random sample, a 90% confidence interval for the proportion of voters in a city who favor a new park is 0.18 to 0.28. Which is a correct interpretation?",
     "choices": [
       {
         "id": "A",
-        "text": "0.157",
-        "rationale": "That is the full width of the interval."
+        "text": "We are 90% confident that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.04",
-        "rationale": "Multiply the standard error by z*."
+        "text": "90% of all random samples of this size would give a sample proportion between 0.18 and 0.28",
+        "rationale": "Other samples give other intervals. This one does not describe their proportions."
       },
       {
         "id": "C",
-        "text": "0.003",
-        "rationale": "Take the square root inside the standard error."
+        "text": "We are 90% confident that the proportion of people in this sample who favor a new park is between 0.18 and 0.28",
+        "rationale": "The sample proportion is known: it is the center of the interval. The interval estimates the population."
       },
       {
         "id": "D",
-        "text": "0.078",
-        "rationale": "Correct."
+        "text": "There is a 90% probability that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28",
+        "rationale": "The population proportion is a fixed number, inside this interval or not. The 90% says how often the method works."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "ME = z*·SE = (1.96)(0.04) = 0.078.",
+    "correct_choice": "A",
+    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
+      "interpretation",
+      "family:ci_interpret"
     ],
-    "answer_verification": "0.078"
+    "answer_verification": "We are 90% confident that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0003",
@@ -102,38 +101,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A 95% confidence interval for the proportion of students at a university who commute is 0.42 to 0.52. Which is a correct interpretation?",
+    "prompt": "In a random sample of 600 adults in a state, 240 support a proposal. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
     "choices": [
       {
         "id": "A",
-        "text": "There is a 95% probability that the sample proportion is between 0.42 and 0.52",
-        "rationale": "The sample proportion is known and is at the center."
+        "text": "0.001",
+        "rationale": "Take the square root inside the standard error."
       },
       {
         "id": "B",
-        "text": "We are 95% confident that the true proportion of all students at a university who commute is between 0.42 and 0.52",
+        "text": "0.033",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "95% of all samples will give a proportion between 0.42 and 0.52",
-        "rationale": "Other samples give other intervals."
+        "text": "0.066",
+        "rationale": "That is the full width of the interval."
       },
       {
         "id": "D",
-        "text": "95% of all students at a university are between 0.42 and 0.52",
-        "rationale": "The interval is about a proportion, not about individuals."
+        "text": "0.049",
+        "rationale": "That is too large: check each step."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
+    "explanation": "ME = z*·SE = (1.645)(0.02) = 0.033.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "interpretation",
-      "family:ci_interpret"
+      "proportion",
+      "margin_of_error",
+      "family:ci_prop"
     ],
-    "answer_verification": "We are 95% confident that the true proportion of all students at a university who commute is between 0.42 and 0.52"
+    "answer_verification": "0.033"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0004",
@@ -147,17 +147,17 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 300 adults, 75 support a proposal. What is the margin of error of a 99% confidence interval for the population proportion? (z* = 2.576)",
+    "prompt": "In a random sample of 400 students at a large university, 200 live off campus. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
     "choices": [
       {
         "id": "A",
-        "text": "0.064",
-        "rationale": "Correct."
+        "text": "0.082",
+        "rationale": "That is the full width of the interval."
       },
       {
         "id": "B",
-        "text": "0.002",
-        "rationale": "Take the square root inside the standard error."
+        "text": "0.041",
+        "rationale": "Correct."
       },
       {
         "id": "C",
@@ -166,12 +166,12 @@
       },
       {
         "id": "D",
-        "text": "0.129",
-        "rationale": "That is the full width of the interval."
+        "text": "0.001",
+        "rationale": "Take the square root inside the standard error."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ME = z*·SE = (2.576)(0.025) = 0.064.",
+    "correct_choice": "B",
+    "explanation": "ME = z*·SE = (1.645)(0.025) = 0.041.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -179,7 +179,7 @@
       "margin_of_error",
       "family:ci_prop"
     ],
-    "answer_verification": "0.064"
+    "answer_verification": "0.041"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0005",
@@ -193,22 +193,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 400 adults, 80 support a proposal. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
+    "prompt": "In a random sample of 600 students at a large university, 240 live off campus. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
     "choices": [
       {
         "id": "A",
+        "text": "0.039",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
         "text": "0.02",
         "rationale": "Multiply the standard error by z*."
       },
       {
-        "id": "B",
-        "text": "0.066",
-        "rationale": "That is the full width of the interval."
-      },
-      {
         "id": "C",
-        "text": "0.033",
-        "rationale": "Correct."
+        "text": "0.078",
+        "rationale": "That is the full width of the interval."
       },
       {
         "id": "D",
@@ -216,8 +216,8 @@
         "rationale": "Take the square root inside the standard error."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ME = z*·SE = (1.645)(0.02) = 0.033.",
+    "correct_choice": "A",
+    "explanation": "ME = z*·SE = (1.96)(0.02) = 0.039.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -225,7 +225,7 @@
       "margin_of_error",
       "family:ci_prop"
     ],
-    "answer_verification": "0.033"
+    "answer_verification": "0.039"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0006",
@@ -239,39 +239,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 400 adults, 200 support a proposal. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
+    "prompt": "From a random sample, a 95% confidence interval for the proportion of voters in a city who favor a new park is 0.63 to 0.73. Which is a correct interpretation?",
     "choices": [
       {
         "id": "A",
-        "text": "0.025",
-        "rationale": "Multiply the standard error by z*."
+        "text": "95% of all random samples of this size would give a sample proportion between 0.63 and 0.73",
+        "rationale": "Other samples give other intervals. This one does not describe their proportions."
       },
       {
         "id": "B",
-        "text": "0.049",
+        "text": "We are 95% confident that the proportion of all voters in a city who favor a new park is between 0.63 and 0.73",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.098",
-        "rationale": "That is the full width of the interval."
+        "text": "There is a 95% probability that the proportion of all voters in a city who favor a new park is between 0.63 and 0.73",
+        "rationale": "The population proportion is a fixed number, inside this interval or not. The 95% says how often the method works."
       },
       {
         "id": "D",
-        "text": "0.001",
-        "rationale": "Take the square root inside the standard error."
+        "text": "We are 95% confident that the proportion of people in this sample who favor a new park is between 0.63 and 0.73",
+        "rationale": "The sample proportion is known: it is the center of the interval. The interval estimates the population."
       }
     ],
     "correct_choice": "B",
-    "explanation": "ME = z*·SE = (1.96)(0.025) = 0.049.",
+    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
+      "interpretation",
+      "family:ci_interpret"
     ],
-    "answer_verification": "0.049"
+    "answer_verification": "We are 95% confident that the proportion of all voters in a city who favor a new park is between 0.63 and 0.73"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0007",
@@ -285,39 +284,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 2100 adults, 630 support a proposal. What is the margin of error of a 99% confidence interval for the population proportion? (z* = 2.576)",
+    "prompt": "From a random sample, a 95% confidence interval for the proportion of students at a university who commute is 0.31 to 0.39. Which is a correct interpretation?",
     "choices": [
       {
         "id": "A",
-        "text": "0.026",
-        "rationale": "Correct."
+        "text": "There is a 95% probability that the proportion of all students at a university who commute is between 0.31 and 0.39",
+        "rationale": "The population proportion is a fixed number, inside this interval or not. The 95% says how often the method works."
       },
       {
         "id": "B",
-        "text": "0.052",
-        "rationale": "That is the full width of the interval."
+        "text": "95% of all random samples of this size would give a sample proportion between 0.31 and 0.39",
+        "rationale": "Other samples give other intervals. This one does not describe their proportions."
       },
       {
         "id": "C",
-        "text": "0.01",
-        "rationale": "Multiply the standard error by z*."
+        "text": "We are 95% confident that the proportion of people in this sample who commute is between 0.31 and 0.39",
+        "rationale": "The sample proportion is known: it is the center of the interval. The interval estimates the population."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Take the square root inside the standard error."
+        "text": "We are 95% confident that the proportion of all students at a university who commute is between 0.31 and 0.39",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "ME = z*·SE = (2.576)(0.01) = 0.026.",
+    "correct_choice": "D",
+    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
+      "interpretation",
+      "family:ci_interpret"
     ],
-    "answer_verification": "0.026"
+    "answer_verification": "We are 95% confident that the proportion of all students at a university who commute is between 0.31 and 0.39"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0008",
@@ -331,119 +329,27 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 100 adults, 50 support a proposal. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
+    "prompt": "In a random sample of 400 households in a county, 80 recycle glass. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
     "choices": [
       {
         "id": "A",
-        "text": "0.05",
-        "rationale": "Multiply the standard error by z*."
-      },
-      {
-        "id": "B",
-        "text": "0.082",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "0.041",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "0.004",
-        "rationale": "Take the square root inside the standard error."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "ME = z*·SE = (1.645)(0.05) = 0.082.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
-    ],
-    "answer_verification": "0.082"
-  },
-  {
-    "question_id": "apstats-stat-stat-ci-proportion-medium-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_ci_proportion",
-    "lesson_id": "apstats-stat-stat-ci-proportion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 2100 adults, 630 support a proposal. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.01",
-        "rationale": "Multiply the standard error by z*."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Take the square root inside the standard error."
-      },
-      {
-        "id": "C",
-        "text": "0.02",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.039",
-        "rationale": "That is the full width of the interval."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "ME = z*·SE = (1.96)(0.01) = 0.02.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
-    ],
-    "answer_verification": "0.02"
-  },
-  {
-    "question_id": "apstats-stat-stat-ci-proportion-medium-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u3",
-    "skill": "stat_ci_proportion",
-    "lesson_id": "apstats-stat-stat-ci-proportion-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 400 adults, 80 support a proposal. What is the margin of error of a 95% confidence interval for the population proportion? (z* = 1.96)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.001",
-        "rationale": "Take the square root inside the standard error."
-      },
-      {
-        "id": "B",
-        "text": "0.039",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
         "text": "0.078",
         "rationale": "That is the full width of the interval."
       },
       {
+        "id": "B",
+        "text": "0.039",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.118",
+        "rationale": "That is three times the answer: check each step."
+      },
+      {
         "id": "D",
-        "text": "0.02",
-        "rationale": "Multiply the standard error by z*."
+        "text": "0.059",
+        "rationale": "That is too large: check each step."
       }
     ],
     "correct_choice": "B",
@@ -458,6 +364,98 @@
     "answer_verification": "0.039"
   },
   {
+    "question_id": "apstats-stat-stat-ci-proportion-medium-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_ci_proportion",
+    "lesson_id": "apstats-stat-stat-ci-proportion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "confidence_intervals",
+    "prompt": "In a random sample of 600 students at a large university, 240 live off campus. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.001",
+        "rationale": "Take the square root inside the standard error."
+      },
+      {
+        "id": "B",
+        "text": "0.033",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.016",
+        "rationale": "That is half the answer: check each step."
+      },
+      {
+        "id": "D",
+        "text": "0.02",
+        "rationale": "Multiply the standard error by z*."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "ME = z*·SE = (1.645)(0.02) = 0.033.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "proportion",
+      "margin_of_error",
+      "family:ci_prop"
+    ],
+    "answer_verification": "0.033"
+  },
+  {
+    "question_id": "apstats-stat-stat-ci-proportion-medium-b0010",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u3",
+    "skill": "stat_ci_proportion",
+    "lesson_id": "apstats-stat-stat-ci-proportion-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "confidence_intervals",
+    "prompt": "In a random sample of 100 adults in a state, 50 support a proposal. What is the margin of error of a 99% confidence interval for the population proportion? (z* = 2.576)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.258",
+        "rationale": "That is the full width of the interval."
+      },
+      {
+        "id": "B",
+        "text": "0.129",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.193",
+        "rationale": "That is too large: check each step."
+      },
+      {
+        "id": "D",
+        "text": "0.006",
+        "rationale": "Take the square root inside the standard error."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "ME = z*·SE = (2.576)(0.05) = 0.129.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "proportion",
+      "margin_of_error",
+      "family:ci_prop"
+    ],
+    "answer_verification": "0.129"
+  },
+  {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0011",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
@@ -469,39 +467,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 150 adults, 90 support a proposal. What is the margin of error of a 90% confidence interval for the population proportion? (z* = 1.645)",
+    "prompt": "From a random sample, a 95% confidence interval for the proportion of voters in a city who favor a new park is 0.18 to 0.28. Which is a correct interpretation?",
     "choices": [
       {
         "id": "A",
-        "text": "0.132",
-        "rationale": "That is the full width of the interval."
+        "text": "There is a 95% probability that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28",
+        "rationale": "The population proportion is a fixed number, inside this interval or not. The 95% says how often the method works."
       },
       {
         "id": "B",
-        "text": "0.003",
-        "rationale": "Take the square root inside the standard error."
+        "text": "We are 95% confident that the proportion of people in this sample who favor a new park is between 0.18 and 0.28",
+        "rationale": "The sample proportion is known: it is the center of the interval. The interval estimates the population."
       },
       {
         "id": "C",
-        "text": "0.066",
+        "text": "We are 95% confident that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.04",
-        "rationale": "Multiply the standard error by z*."
+        "text": "95% of all random samples of this size would give a sample proportion between 0.18 and 0.28",
+        "rationale": "Other samples give other intervals. This one does not describe their proportions."
       }
     ],
     "correct_choice": "C",
-    "explanation": "ME = z*·SE = (1.645)(0.04) = 0.066.",
+    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "proportion",
-      "margin_of_error",
-      "family:ci_prop"
+      "interpretation",
+      "family:ci_interpret"
     ],
-    "answer_verification": "0.066"
+    "answer_verification": "We are 95% confident that the proportion of all voters in a city who favor a new park is between 0.18 and 0.28"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-medium-b0012",
@@ -515,37 +512,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A 90% confidence interval for the proportion of voters in a city who favor a new park is 0.63 to 0.71. Which is a correct interpretation?",
+    "prompt": "In a random sample of 400 adults in a state, 80 support a proposal. What is the margin of error of a 99% confidence interval for the population proportion? (z* = 2.576)",
     "choices": [
       {
         "id": "A",
-        "text": "There is a 90% probability that the sample proportion is between 0.63 and 0.71",
-        "rationale": "The sample proportion is known and is at the center."
+        "text": "0.103",
+        "rationale": "That is the full width of the interval."
       },
       {
         "id": "B",
-        "text": "90% of all voters in a city are between 0.63 and 0.71",
-        "rationale": "The interval is about a proportion, not about individuals."
+        "text": "0.052",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "90% of all samples will give a proportion between 0.63 and 0.71",
-        "rationale": "Other samples give other intervals."
+        "text": "0.155",
+        "rationale": "That is three times the answer: check each step."
       },
       {
         "id": "D",
-        "text": "We are 90% confident that the true proportion of all voters in a city who favor a new park is between 0.63 and 0.71",
-        "rationale": "Correct."
+        "text": "0.077",
+        "rationale": "That is too large: check each step."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The interval estimates the population proportion; the confidence is in the method that produced it.",
+    "correct_choice": "B",
+    "explanation": "ME = z*·SE = (2.576)(0.02) = 0.052.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "interpretation",
-      "family:ci_interpret"
+      "proportion",
+      "margin_of_error",
+      "family:ci_prop"
     ],
-    "answer_verification": "We are 90% confident that the true proportion of all voters in a city who favor a new park is between 0.63 and 0.71"
+    "answer_verification": "0.052"
   }
 ]

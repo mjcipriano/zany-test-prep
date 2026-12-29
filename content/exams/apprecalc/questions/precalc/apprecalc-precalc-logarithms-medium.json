@@ -11,38 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_32(8)?",
+    "prompt": "What is the value of log₄(1/2)?",
     "choices": [
       {
         "id": "A",
-        "text": "5/3",
-        "rationale": "This inverts the exponent: check 32^(3/5) = 8."
-      },
-      {
-        "id": "B",
-        "text": "3/5",
+        "text": "−1/2",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1/2",
+        "rationale": "4 to this power is 2."
+      },
+      {
         "id": "C",
-        "text": "8/5",
-        "rationale": "Write both as powers of a common base."
+        "text": "−2",
+        "rationale": "4 must be raised to the power −1/2. This turns the fraction over."
       },
       {
         "id": "D",
-        "text": "1/4",
-        "rationale": "A logarithm is an exponent, not a quotient."
+        "text": "1/8",
+        "rationale": "That is a quotient. The logarithm is an exponent."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "32^(3/5) = 8, so log_32(8) = 3/5.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "4 = 2² and 1/2 = 2⁻¹. If 4^y = 1/2, then 2y = −1 and y = −1/2.",
+    "estimated_time_seconds": 70,
     "tags": [
       "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "family:lx_value"
     ],
-    "answer_verification": "val=3/5"
+    "answer_verification": "−1/2"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q02",
@@ -55,39 +54,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convert_forms",
-    "prompt": "Which exponential equation expresses the same relationship as log_2(16) = 4?",
+    "subskill": "features",
+    "prompt": "Which describes the graph of f(x) = 4 log₄ x?",
     "choices": [
       {
         "id": "A",
-        "text": "4^2 = 16",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "Increasing, and concave up everywhere",
+        "rationale": "Look at equal steps in x: the changes in the output get smaller and smaller in size as x grows."
       },
       {
         "id": "B",
-        "text": "16^4 = 2",
-        "rationale": "The argument 16 is the result of the power."
+        "text": "Decreasing, and concave down everywhere",
+        "rationale": "f(1) = 0 and f(4) = 4."
       },
       {
         "id": "C",
-        "text": "2^16 = 4",
-        "rationale": "The log's value is the exponent."
+        "text": "Decreasing, and concave up everywhere",
+        "rationale": "f(1) = 0 and f(4) = 4, and the changes over equal steps in x get smaller in size."
       },
       {
         "id": "D",
-        "text": "2^4 = 16",
+        "text": "Increasing, and concave down everywhere",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "log_b(x) = y means b^y = x: 2^4 = 16.",
-    "estimated_time_seconds": 70,
+    "explanation": "f(1) = 0, f(4) = 4 and f(16) = 8: the outputs rise, but each equal change needs a step in x that is 4 times as long. So the graph gets flatter as it rises: concave down.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "convert",
-      "family:lg_convert"
+      "concavity",
+      "family:lx_features"
     ],
-    "answer_verification": "2^4 = 16"
+    "answer_verification": "Increasing, and concave down everywhere"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q03",
@@ -101,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "If log 2 ≈ 0.3 and log 11 ≈ 1.04, what is the approximate value of log(11/2)?",
+    "prompt": "Which is equal to log₅(x³·√y/z) for positive x, y and z?",
     "choices": [
       {
         "id": "A",
-        "text": "0.74",
+        "text": "3 log₅ x + (1/2) log₅ y − log₅ z",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1.34",
-        "rationale": "Addition is for a product."
+        "text": "(3 log₅ x)(1/2 log₅ y)/(log₅ z)",
+        "rationale": "A product inside becomes a sum, and a quotient a difference."
       },
       {
         "id": "C",
-        "text": "3.47",
-        "rationale": "Logs of a quotient subtract."
+        "text": "3 log₅ x − (1/2) log₅ y − log₅ z",
+        "rationale": "√y is a factor of the top, so its logarithm is added."
       },
       {
         "id": "D",
-        "text": "−0.74",
-        "rationale": "Numerator minus denominator."
+        "text": "3 log₅ x + log₅ y − log₅ z",
+        "rationale": "That is right for y in place of √y."
       }
     ],
     "correct_choice": "A",
-    "explanation": "log(11/2) = log 11 − log 2 ≈ 1.04 − 0.3 = 0.74.",
-    "estimated_time_seconds": 85,
+    "explanation": "The logarithm of x³ is 3 log₅ x, that of √y is half of log₅ y, and dividing by z subtracts log₅ z.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
       "properties",
-      "family:lg_properties"
+      "family:lx_rewrite"
     ],
-    "answer_verification": "val=0.74"
+    "answer_verification": "3 log₅ x + (1/2) log₅ y − log₅ z"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q04",
@@ -145,39 +144,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "What is the solution to log_4(x − 2) = 2?",
+    "subskill": "solve",
+    "prompt": "What is the solution of 5e^(−3x) + 1 = 56?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Subtract −2 after rewriting."
+        "text": "x = −(ln 55)/3",
+        "rationale": "Divide by 5 before you take the logarithm."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "4^2 means 4 raised to the 2, not 4·2."
+        "text": "x = (ln 11)/3",
+        "rationale": "−3x = ln 11, so the sign is the other one."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "Correct."
+        "text": "x = −(ln 56)/3",
+        "rationale": "The logarithm comes last: first undo + 1 and the factor 5."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Rewrite the log as a power first."
+        "text": "x = −(ln 11)/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rewrite: x − 2 = 4^2 = 16, so x = 18.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "5e^(−3x) = 55, so e^(−3x) = 11, −3x = ln 11 and x = −(ln 11)/3.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "solve",
-      "family:lg_solve"
+      "natural-base",
+      "equations",
+      "family:lx_solve"
     ],
-    "answer_verification": "x=18"
+    "answer_verification": "x = −(ln 11)/3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q05",
@@ -189,40 +189,69 @@
     "lesson_id": "apprecalc-precalc-logarithms-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "Sound intensity relates to loudness by L = 10·log(I/I₀). How many times more intense is a 40-decibel sound than a 30-decibel sound?",
+    "question_type": "data_interpretation",
+    "subskill": "log_models",
+    "prompt": "What type of function models the data in the table, and why?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "The exponent is the difference 4 − 3 = 1."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
-        "rationale": "The scale is logarithmic; don't divide the readings."
-      },
-      {
-        "id": "C",
-        "text": "10",
+        "text": "Exponential, because equal steps in x multiply y by equal factors",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Logarithmic, because equal steps in x multiply y by equal factors",
+        "rationale": "That is what an exponential function does."
+      },
+      {
+        "id": "C",
+        "text": "Logarithmic, because equal factors of x add equal amounts to y",
+        "rationale": "In this table equal steps in x multiply y by equal factors."
+      },
+      {
         "id": "D",
-        "text": "1",
-        "rationale": "A difference of 1 on a log scale is a factor of 10^1."
+        "text": "Exponential, because equal factors of x add equal amounts to y",
+        "rationale": "In this table equal steps in x multiply y by equal factors."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "I/I₀ = 10^(L/10): 10^4/10^3 = 10^1 = 10.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "x rises by 2 each time, and each y is 4 times the one before. That is how an exponential function changes.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
-      "word-problem",
-      "family:lg_word"
+      "models",
+      "table",
+      "family:lx_model"
     ],
-    "answer_verification": "val=10"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Data",
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "7",
+            "40"
+          ],
+          [
+            "9",
+            "160"
+          ],
+          [
+            "11",
+            "640"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Exponential, because equal steps in x multiply y by equal factors"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q06",
@@ -235,39 +264,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^x = 67?",
+    "subskill": "estimate",
+    "prompt": "Which of these is the greatest?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(67)",
-        "rationale": "Correct."
+        "text": "log₂ 12",
+        "rationale": "2³ = 8 and 2⁴ = 16, so this is between 3 and 4."
       },
       {
         "id": "B",
-        "text": "x = 67/e",
-        "rationale": "x is an exponent; use ln."
+        "text": "log₄ 665",
+        "rationale": "4⁴ = 256 and 4⁵ = 1,024, so this is between 4 and 5."
       },
       {
         "id": "C",
-        "text": "x = log(67)",
-        "rationale": "The base is e, so use the natural log (ln), not log base 10."
+        "text": "log₃ 554",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x = e^67",
-        "rationale": "Apply ln to both sides, not e^x."
+        "text": "log₅ 11",
+        "rationale": "5¹ = 5 and 5² = 25, so this is between 1 and 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Take ln of both sides: ln(e^x) = x = ln(67).",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "3⁵ = 243 and 3⁶ = 729, so log₃ 554 is between 5 and 6. The others are less.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "natural",
-      "family:lg_natural"
+      "estimate",
+      "family:lx_estimate"
     ],
-    "answer_verification": "x = ln(67)"
+    "answer_verification": "log₃ 554"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q07",
@@ -280,39 +309,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "What is the value of log_4(2)?",
+    "subskill": "inequalities",
+    "prompt": "What are all solutions of (1/2)ˣ ≥ 1/8?",
     "choices": [
       {
         "id": "A",
-        "text": "−1/2",
-        "rationale": "The exponent is positive here."
+        "text": "x ≥ −3",
+        "rationale": "(1/2)⁻³ is 8, not 1/8."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "This inverts the exponent: check 4^(1/2) = 2."
-      },
-      {
-        "id": "C",
-        "text": "1/2",
+        "text": "x ≤ 3",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x ≥ 3",
+        "rationale": "(1/2)ˣ is decreasing: a greater x gives a smaller power, so the direction turns around."
+      },
+      {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Write both as powers of a common base."
+        "text": "x ≤ 1/3",
+        "rationale": "1/8 is a power of 1/2, with the exponent 3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "4^(1/2) = 2, so log_4(2) = 1/2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "1/8 = (1/2)³. The function (1/2)ˣ is decreasing, so the powers and the exponents compare the opposite way: x ≤ 3.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "logarithms",
-      "evaluate",
-      "family:lg_evaluate"
+      "exponential",
+      "inequalities",
+      "family:lx_inequality"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "x ≤ 3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q08",
@@ -325,39 +354,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "convert_forms",
-    "prompt": "The equation log_10(100) = 2 is equivalent to which of the following?",
+    "subskill": "log_scale",
+    "prompt": "A laboratory reports the brightness of a lamp, B, by the number L = log₁₀ B. Two samples have L = 0.7 and L = 4.7. The greater value of B is how many times the other?",
     "choices": [
       {
         "id": "A",
-        "text": "10^2 = 100",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "That is the difference of the two values of L. Turn it into a power of 10."
       },
       {
         "id": "B",
-        "text": "2^10 = 100",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "10,000",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10^100 = 2",
-        "rationale": "The log's value is the exponent."
+        "text": "40",
+        "rationale": "The factor is 10⁴, not 10·4."
       },
       {
         "id": "D",
-        "text": "100^2 = 10",
-        "rationale": "The argument 100 is the result of the power."
+        "text": "6.7",
+        "rationale": "That divides the values of L, not the values of B."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log_b(x) = y means b^y = x: 10^2 = 100.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "B = 10ᴸ, so the quotient is 10^(4.7 − 0.7) = 10⁴ = 10,000.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
-      "convert",
-      "family:lg_convert"
+      "scale",
+      "family:lx_scale"
     ],
-    "answer_verification": "10^2 = 100"
+    "answer_verification": "10,000"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q09",
@@ -370,39 +399,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "properties",
-    "prompt": "If log 2 ≈ 0.3, what is the approximate value of log(20)?",
+    "subskill": "evaluate",
+    "prompt": "What is the value of log₈(32)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "log(10x) = log x + 1, not 10·log x."
+        "text": "4",
+        "rationale": "That is a quotient. The logarithm is an exponent."
       },
       {
         "id": "B",
-        "text": "10.3",
-        "rationale": "log 10 = 1."
+        "text": "3/5",
+        "rationale": "8 must be raised to the power 5/3. This turns the fraction over."
       },
       {
         "id": "C",
-        "text": "1.3",
+        "text": "5/3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.3",
-        "rationale": "Multiplying by 10 adds 1 to a base-10 log."
+        "text": "−5/3",
+        "rationale": "8 to this power is 1/32."
       }
     ],
     "correct_choice": "C",
-    "explanation": "log(2·10) = log 2 + log 10 = 0.3 + 1 = 1.3.",
-    "estimated_time_seconds": 85,
+    "explanation": "8 = 2³ and 32 = 2⁵. If 8^y = 32, then 3y = 5 and y = 5/3.",
+    "estimated_time_seconds": 70,
     "tags": [
       "logarithms",
-      "properties",
-      "family:lg_properties"
+      "family:lx_value"
     ],
-    "answer_verification": "val=1.3"
+    "answer_verification": "5/3"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q10",
@@ -415,39 +443,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "What is the solution to log_7(x + 2) = 2?",
+    "subskill": "features",
+    "prompt": "Which describes the graph of f(x) = 2 log_b x, where b = 1/10?",
     "choices": [
       {
         "id": "A",
-        "text": "47",
+        "text": "Decreasing, and concave up everywhere",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "7^2 means 7 raised to the 2, not 7·2."
+        "text": "Decreasing, and concave down everywhere",
+        "rationale": "Look at equal steps in x: the changes in the output get smaller and smaller in size as x grows."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Rewrite the log as a power first."
+        "text": "Increasing, and concave up everywhere",
+        "rationale": "f(1) = 0 and f(10) = −2."
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Subtract 2 after rewriting."
+        "text": "Increasing, and concave down everywhere",
+        "rationale": "f(1) = 0 and f(10) = −2, and the changes over equal steps in x get smaller in size."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Rewrite: x + 2 = 7^2 = 49, so x = 47.",
+    "explanation": "f(1) = 0, f(10) = −2 and f(100) = −4: the outputs fall, but each equal change needs a step in x that is 10 times as long. So the graph gets flatter as it falls: concave up.",
     "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
-      "solve",
-      "family:lg_solve"
+      "concavity",
+      "family:lx_features"
     ],
-    "answer_verification": "x=47"
+    "answer_verification": "Decreasing, and concave up everywhere"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q11",
@@ -460,39 +488,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "evaluate",
-    "prompt": "Sound intensity relates to loudness by L = 10·log(I/I₀). How many times more intense is a 70-decibel sound than a 50-decibel sound?",
+    "subskill": "properties",
+    "prompt": "Which is equal to 5 log₂ x − 4 log₂ y + log₂ z for positive x, y and z?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
+        "text": "log₂(x⁵z/y⁴)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1000",
-        "rationale": "The exponent is the difference 7 − 5 = 2."
+        "text": "log₂(xz/y)",
+        "rationale": "The factors 5 and 4 become powers. They do not disappear."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Each unit is a factor of 10, so the factor is 10^2, not 10·2."
+        "text": "log₂(x⁵/(y⁴z))",
+        "rationale": "log₂ z is added, so z is a factor of the top."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "A difference of 2 on a log scale is a factor of 10^2."
+        "text": "log₂(x⁵ − y⁴ + z)",
+        "rationale": "Sums of logarithms are logarithms of products, not of sums."
       }
     ],
     "correct_choice": "A",
-    "explanation": "I/I₀ = 10^(L/10): 10^7/10^5 = 10^2 = 100.",
-    "estimated_time_seconds": 95,
+    "explanation": "5 log₂ x = log₂ x⁵ and 4 log₂ y = log₂ y⁴. Adding gives a product and subtracting gives a quotient.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
-      "word-problem",
-      "family:lg_word"
+      "properties",
+      "family:lx_rewrite"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "log₂(x⁵z/y⁴)"
   },
   {
     "question_id": "apprecalc-precalc-logarithms-medium-q12",
@@ -505,38 +533,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "solve_exponential",
-    "prompt": "If e^x = 35, which expression gives x?",
+    "subskill": "solve",
+    "prompt": "What is the solution of 3e^(6x) − 1 = 35?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(35)",
-        "rationale": "Correct."
+        "text": "x = (ln 35)/6",
+        "rationale": "The logarithm comes last: first undo − 1 and the factor 3."
       },
       {
         "id": "B",
-        "text": "x = 35/e",
-        "rationale": "x is an exponent; use ln."
+        "text": "x = 6 ln 12",
+        "rationale": "The exponent is 6x, so divide by 6. Do not multiply."
       },
       {
         "id": "C",
-        "text": "x = e^35",
-        "rationale": "Apply ln to both sides, not e^x."
+        "text": "x = −(ln 12)/6",
+        "rationale": "6x = ln 12, so the sign is the other one."
       },
       {
         "id": "D",
-        "text": "x = log(35)",
-        "rationale": "The base is e, so use the natural log (ln), not log base 10."
+        "text": "x = (ln 12)/6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Take ln of both sides: ln(e^x) = x = ln(35).",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "3e^(6x) = 36, so e^(6x) = 12, 6x = ln 12 and x = (ln 12)/6.",
+    "estimated_time_seconds": 100,
     "tags": [
       "logarithms",
-      "natural",
-      "family:lg_natural"
+      "natural-base",
+      "equations",
+      "family:lx_solve"
     ],
-    "answer_verification": "x = ln(35)"
+    "answer_verification": "x = (ln 12)/6"
   }
 ]

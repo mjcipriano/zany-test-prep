@@ -7,7 +7,7 @@ done and say where the evidence is.
 
 ## Where things stand
 
-- 23 exams (SAT, PSAT, PSAT 8/9, ACT, 19 AP courses), 95,439 questions, all passing the
+- 23 exams (SAT, PSAT, PSAT 8/9, ACT, 19 AP courses), 101,060 questions, all passing the
   validator and the answer-key audit, both of which CI runs on every push.
 - Until v3.19.0 CI showed green while part of the Python tests failed or did not load
   (`tools/tests/test_ci.py` now guards against it), and a release did not wait for CI. Since
@@ -23,10 +23,10 @@ done and say where the evidence is.
 1. **The owner uses it on a phone** (`docs/phone-check.md`). Only the owner can.
 2. **From 1 January 2027** the works of 1931 are in the public domain in the United States, not
    before. `docs/aplit-1931.md` ranks what AP Literature could take and what to check.
-3. **Topics with no question yet** and, for Human Geography, Macroeconomics and Microeconomics,
-   a fifth answer choice: both in `docs/roadmap.md`. The AP exams are in May.
-4. **Hard-tier lessons for the SAT, PSAT and ACT.** The mechanism is
-   `tools/content_gen/hard_lessons.py`; module names `sat_math` and `act` are reserved.
+3. **What the review log still marks** `search`: open the page if it can be opened (`review_log.py todo --exam X --basis search`), and
+   the single SAT-suite passages longer than the official 150 words.
+4. **Hard-tier lessons for the ACT and for reading and writing.** SAT and PSAT math have them since v3.21.0
+   (`teaching_suite.py`), ACT Math in 7 of 30 skills (`hard_lessons_act.py`); the rest has one lesson for all tiers.
 5. **Several data questions on one study** (Biology, Chemistry, Psychology, Government) and
    pictures for Government and Human Geography (`history_sets.image`, `tools/dev/add_image.py`).
 6. **Calculator-active items** for the calculus courses and Precalculus.
@@ -52,6 +52,13 @@ in Bluebook), most figures in the AP Language student drafts, and the lines mark
   show which were used.
 
 ## Things learned the hard way
+
+**Before a release (v3.21.0)**
+
+- Run what CI runs, and look at the exit code, not at the last lines: `python tools/audit/automated_checks.py --strict; echo $?`. Read
+  through `tail`, its result looked clean while two questions failed.
+- Math draws and reading draws of the SAT suite share one random sequence, so a change in one can push a type of the other over a limit in
+  `test_length_tells`. Run it on the built bundles after the last merge.
 
 **Several writers at once (v3.19.0, v3.20.0)**
 

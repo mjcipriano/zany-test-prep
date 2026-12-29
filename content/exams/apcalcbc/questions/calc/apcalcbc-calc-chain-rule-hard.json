@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = (f(g(x)))², what is h′(4)?",
+    "prompt": "Using the table, if h(x) = [f(g(x))]², what is h′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "161",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−32",
+        "rationale": "Multiply by f′(4) as well: there are three layers."
       },
       {
         "id": "B",
-        "text": "160",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "The square brings down a factor of 2·f(g(3))."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Multiply by the derivative of the inside as well."
+        "text": "64",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40",
-        "rationale": "The chain rule continues through g: multiply by g′."
+        "text": "−16",
+        "rationale": "Multiply by g′(3) as well: there are three layers."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h′ = 2f(g(x))·f′(g(x))·g′(x). With g(4) = 4: 2(4)(5)(4) = 160.",
+    "correct_choice": "C",
+    "explanation": "h′(x) = 2f(g(x))·f′(g(x))·g′(x). With g(3) = 4: 2(4)(−2)(−4) = 64.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -56,36 +56,36 @@
         "rows": [
           [
             "1",
-            "5",
-            "6",
-            "3",
-            "−2"
+            "−4",
+            "−1",
+            "2",
+            "6"
           ],
           [
             "2",
+            "6",
+            "−2",
+            "3",
+            "4"
+          ],
+          [
+            "3",
             "1",
+            "−4",
+            "4",
+            "−4"
+          ],
+          [
+            "4",
+            "4",
             "−2",
             "1",
-            "4"
-          ],
-          [
-            "3",
-            "3",
-            "−3",
-            "2",
-            "1"
-          ],
-          [
-            "4",
-            "4",
-            "5",
-            "4",
-            "4"
+            "−4"
           ]
         ]
       }
     },
-    "answer_verification": "val=160"
+    "answer_verification": "64"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-hard-q02",
@@ -99,37 +99,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (x² + 3)³, what is f′(−2)?",
+    "prompt": "If f(x) = (x² − 1)², what is f′(−2)?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "Keep the inside function; differentiate around it."
+        "text": "−24",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "147",
+        "text": "6",
         "rationale": "Multiply by the derivative of the inside, 2x."
       },
       {
         "id": "C",
-        "text": "−588",
-        "rationale": "Correct."
+        "text": "−72",
+        "rationale": "The exponent goes down by 1."
       },
       {
         "id": "D",
-        "text": "343",
-        "rationale": "That is f at the point."
+        "text": "9",
+        "rationale": "That is f(−2)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "f′(x) = 3(x² + 3)²·2x; at x = −2 that is −588.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 2(x² − 1)·2x. At x = −2 that is 2·3·(−4) = −24.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "family:ch_power"
     ],
-    "answer_verification": "val=-588"
+    "answer_verification": "-24"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-hard-q03",
@@ -143,651 +143,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(x² + 2), what is f′(2)?",
+    "prompt": "If f(x) = ln(x² + 2), what is f′(3)?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
-        "rationale": "Correct."
+        "text": "11/6",
+        "rationale": "The fraction is upside down."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Keep the whole inside expression in the denominator."
+        "text": "1/11",
+        "rationale": "Multiply by the derivative of the inside, 2x."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "The derivative of x² is 2x."
+        "text": "6/11",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/6",
-        "rationale": "Multiply by the derivative of the inside, 2x."
+        "text": "2/3",
+        "rationale": "The whole inside, x² + 2, goes in the denominator."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 2x/(x² + 2), so f′(2) = 2/3.",
+    "correct_choice": "C",
+    "explanation": "f′(x) = 2x/(x² + 2), so f′(3) = 6/11.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "ln",
       "family:ch_exp_log"
     ],
-    "answer_verification": "val=2/3"
+    "answer_verification": "6/11"
   },
   {
     "question_id": "apcalcbc-calc-chain-rule-hard-q04",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = [f(g(x))]². What is h′(4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−0.25",
-        "rationale": "That is the derivative of f(g(x)). The square brings down a factor of 2·f(g(4))."
-      },
-      {
-        "id": "C",
-        "text": "−0.5",
-        "rationale": "The power rule gives 2·f(g(4)), not 2, as the first factor."
-      },
-      {
-        "id": "D",
-        "text": "0.5",
-        "rationale": "That is the derivative of the square alone. Multiply by f′(4.5) and by g′(4)."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "h′(4) = 2·f(g(4))·f′(g(4))·g′(4). From the graphs, g(4) = 4.5 and g′(4) = −0.5; at x = 4.5 the graph of f has height 0.25 and slope 0.5. So h′(4) = 2(0.25)(0.5)(−0.5) = −1/8.",
-    "estimated_time_seconds": 140,
-    "tags": [
-      "graph",
-      "chain-rule",
-      "composite",
-      "two-graphs",
-      "power",
-      "family:gd_chain_graphs"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graphs of f and g",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 6,
-        "y_min": 0,
-        "y_max": 6,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lines": [
-          {
-            "label": "f",
-            "points": [
-              [
-                0,
-                3
-              ],
-              [
-                1,
-                6
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                6,
-                1
-              ]
-            ],
-            "color": "accent"
-          },
-          {
-            "label": "g",
-            "points": [
-              [
-                0,
-                5
-              ],
-              [
-                1,
-                6
-              ],
-              [
-                5,
-                4
-              ],
-              [
-                6,
-                6
-              ]
-            ],
-            "dashed": true,
-            "color": "ink"
-          }
-        ],
-        "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 3), (1, 6), (4, 0), (6, 1). The graph of g is made of straight segments through (0, 5), (1, 6), (5, 4), (6, 6). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−1/8"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = (f(g(x)))², what is h′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "Multiply by the derivative of the inside as well."
-      },
-      {
-        "id": "B",
-        "text": "216",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "72",
-        "rationale": "The chain rule continues through g: multiply by g′."
-      },
-      {
-        "id": "D",
-        "text": "215",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "h′ = 2f(g(x))·f′(g(x))·g′(x). With g(1) = 1: 2(6)(6)(3) = 216.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "6",
-            "6",
-            "1",
-            "3"
-          ],
-          [
-            "2",
-            "−2",
-            "4",
-            "2",
-            "2"
-          ],
-          [
-            "3",
-            "4",
-            "4",
-            "3",
-            "3"
-          ],
-          [
-            "4",
-            "4",
-            "−2",
-            "4",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=216"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = (x² − 2)³, what is f′(−1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Multiply by the derivative of the inside, 2x."
-      },
-      {
-        "id": "C",
-        "text": "−1",
-        "rationale": "That is f at the point."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Keep the inside function; differentiate around it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3(x² − 2)²·2x; at x = −1 that is −6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=-6"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(x² + 5), what is f′(3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3/7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1/14",
-        "rationale": "Multiply by the derivative of the inside, 2x."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "Keep the whole inside expression in the denominator."
-      },
-      {
-        "id": "D",
-        "text": "3/14",
-        "rationale": "The derivative of x² is 2x."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 2x/(x² + 5), so f′(3) = 3/7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "ln",
-      "family:ch_exp_log"
-    ],
-    "answer_verification": "val=3/7"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = [f(g(x))]². What is h′(1)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1",
-        "rationale": "The power rule gives 2·f(g(1)), not 2, as the first factor."
-      },
-      {
-        "id": "B",
-        "text": "−4.5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "9",
-        "rationale": "That is the derivative of the square alone. Multiply by f′(3.5) and by g′(1)."
-      },
-      {
-        "id": "D",
-        "text": "−0.5",
-        "rationale": "That is the derivative of f(g(x)). The square brings down a factor of 2·f(g(1))."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "h′(1) = 2·f(g(1))·f′(g(1))·g′(1). From the graphs, g(1) = 3.5 and g′(1) = 0.5; at x = 3.5 the graph of f has height 4.5 and slope −1. So h′(1) = 2(4.5)(−1)(0.5) = −4.5.",
-    "estimated_time_seconds": 140,
-    "tags": [
-      "graph",
-      "chain-rule",
-      "composite",
-      "two-graphs",
-      "power",
-      "family:gd_chain_graphs"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graphs of f and g",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 6,
-        "y_min": 0,
-        "y_max": 6,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lines": [
-          {
-            "label": "f",
-            "points": [
-              [
-                0,
-                4
-              ],
-              [
-                2,
-                6
-              ],
-              [
-                5,
-                3
-              ],
-              [
-                6,
-                5
-              ]
-            ],
-            "color": "accent"
-          },
-          {
-            "label": "g",
-            "points": [
-              [
-                0,
-                3
-              ],
-              [
-                2,
-                4
-              ],
-              [
-                5,
-                1
-              ],
-              [
-                6,
-                3
-              ]
-            ],
-            "dashed": true,
-            "color": "ink"
-          }
-        ],
-        "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 4), (2, 6), (5, 3), (6, 5). The graph of g is made of straight segments through (0, 3), (2, 4), (5, 1), (6, 3). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "−4.5"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q09",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = (f(g(x)))², what is h′(3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "The chain rule continues through g: multiply by g′."
-      },
-      {
-        "id": "B",
-        "text": "160",
-        "rationale": "Evaluate f and f′ at g(a), not at a."
-      },
-      {
-        "id": "C",
-        "text": "−4",
-        "rationale": "Multiply by the derivative of the inside as well."
-      },
-      {
-        "id": "D",
-        "text": "32",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "h′ = 2f(g(x))·f′(g(x))·g′(x). With g(3) = 2: 2(−2)(−2)(4) = 32.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "table",
-      "family:ch_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f, g and their derivatives",
-        "headers": [
-          "x",
-          "f(x)",
-          "f′(x)",
-          "g(x)",
-          "g′(x)"
-        ],
-        "rows": [
-          [
-            "1",
-            "−4",
-            "−5",
-            "1",
-            "−5"
-          ],
-          [
-            "2",
-            "−2",
-            "−2",
-            "4",
-            "6"
-          ],
-          [
-            "3",
-            "−4",
-            "−5",
-            "2",
-            "4"
-          ],
-          [
-            "4",
-            "2",
-            "5",
-            "3",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=32"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q10",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = (x² + 3)³, what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "343",
-        "rationale": "That is f at the point."
-      },
-      {
-        "id": "B",
-        "text": "588",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "48",
-        "rationale": "Keep the inside function; differentiate around it."
-      },
-      {
-        "id": "D",
-        "text": "147",
-        "rationale": "Multiply by the derivative of the inside, 2x."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3(x² + 3)²·2x; at x = 2 that is 588.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "family:ch_power"
-    ],
-    "answer_verification": "val=588"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q11",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_composite",
-    "skill": "chain_rule",
-    "lesson_id": "apcalcbc-calc-chain-rule-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(x² + 3), what is f′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/7",
-        "rationale": "Multiply by the derivative of the inside, 2x."
-      },
-      {
-        "id": "B",
-        "text": "4/7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2/7",
-        "rationale": "The derivative of x² is 2x."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Keep the whole inside expression in the denominator."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 2x/(x² + 3), so f′(2) = 4/7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "chain-rule",
-      "ln",
-      "family:ch_exp_log"
-    ],
-    "answer_verification": "val=4/7"
-  },
-  {
-    "question_id": "apcalcbc-calc-chain-rule-hard-q12",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -802,27 +192,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "That is the derivative of the square alone. Multiply by g′(3) and by f′(2)."
+        "text": "5/8",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−1",
-        "rationale": "That is the derivative of g(f(x)). The square brings down a factor of 2·g(f(2))."
+        "text": "−5/8",
+        "rationale": "Check the sign of each slope."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
+        "text": "0.5",
+        "rationale": "The power rule gives 2·g(f(2)), not 2, as the first factor."
       },
       {
         "id": "D",
-        "text": "−4",
-        "rationale": "Correct."
+        "text": "0.25",
+        "rationale": "That is the derivative of g(f(x)). The square brings down a factor of 2·g(f(2))."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "h′(2) = 2·g(f(2))·g′(f(2))·f′(2). From the graphs, f(2) = 3 and f′(2) = −1; at x = 3 the graph of g has height 2 and slope 1. So h′(2) = 2(2)(1)(−1) = −4.",
+    "correct_choice": "A",
+    "explanation": "h′(2) = 2·g(f(2))·g′(f(2))·f′(2). From the graphs, f(2) = 1.5 and f′(2) = 0.5; at x = 1.5 the graph of g has height 1.25 and slope 0.5. So h′(2) = 2(1.25)(0.5)(0.5) = 5/8.",
     "estimated_time_seconds": 140,
     "tags": [
       "graph",
@@ -867,19 +257,19 @@
             "points": [
               [
                 0,
-                3
+                5
               ],
               [
                 1,
-                4
+                1
               ],
               [
                 5,
-                0
+                3
               ],
               [
                 6,
-                2
+                4
               ]
             ],
             "color": "accent"
@@ -889,19 +279,19 @@
             "points": [
               [
                 0,
-                2
+                6
               ],
               [
                 1,
-                0
+                1
               ],
               [
                 5,
-                4
+                3
               ],
               [
                 6,
-                3
+                2
               ]
             ],
             "dashed": true,
@@ -909,9 +299,619 @@
           }
         ],
         "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 3), (1, 4), (5, 0), (6, 2). The graph of g is made of straight segments through (0, 2), (1, 0), (5, 4), (6, 3). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+        "alt": "The graph of f is made of straight segments through (0, 5), (1, 1), (5, 3), (6, 4). The graph of g is made of straight segments through (0, 6), (1, 1), (5, 3), (6, 2). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−4"
+    "answer_verification": "5/8"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "Using the table, if h(x) = [f(g(x))]², what is h′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−144",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−12",
+        "rationale": "The square brings down a factor of 2·f(g(4))."
+      },
+      {
+        "id": "C",
+        "text": "72",
+        "rationale": "Multiply by g′(4) as well: there are three layers."
+      },
+      {
+        "id": "D",
+        "text": "−24",
+        "rationale": "Multiply by f′(2) as well: there are three layers."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "h′(x) = 2f(g(x))·f′(g(x))·g′(x). With g(4) = 2: 2(6)(6)(−2) = −144.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "table",
+      "family:ch_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−3",
+            "−4",
+            "3",
+            "−4"
+          ],
+          [
+            "2",
+            "6",
+            "6",
+            "1",
+            "−4"
+          ],
+          [
+            "3",
+            "5",
+            "3",
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "5",
+            "3",
+            "2",
+            "−2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "-144"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = √(4x − 12), what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1/4",
+        "rationale": "Multiply by the derivative of the inside, 4."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "The derivative of √u is 1/(2√u)."
+      },
+      {
+        "id": "D",
+        "text": "1/2",
+        "rationale": "The denominator is 2√4 = 4."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "f′(x) = 4/(2√(4x − 12)). At x = 4 the root is √4 = 2, so f′(4) = 4/4 = 1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "1"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = ln(x² + 2), what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/4",
+        "rationale": "The fraction is upside down."
+      },
+      {
+        "id": "B",
+        "text": "1/18",
+        "rationale": "Multiply by the derivative of the inside, 2x."
+      },
+      {
+        "id": "C",
+        "text": "1/2",
+        "rationale": "The whole inside, x² + 2, goes in the denominator."
+      },
+      {
+        "id": "D",
+        "text": "4/9",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2x/(x² + 2), so f′(4) = 8/18 = 4/9.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "ln",
+      "family:ch_exp_log"
+    ],
+    "answer_verification": "4/9"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = [f(g(x))]². What is h′(5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.5",
+        "rationale": "Multiply by g′(5) as well: there are three layers."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "That is the derivative of the square alone. Multiply by f′(1) and by g′(5)."
+      },
+      {
+        "id": "C",
+        "text": "−0.5",
+        "rationale": "That is the derivative of f(g(x)). The square brings down a factor of 2·f(g(5))."
+      },
+      {
+        "id": "D",
+        "text": "−2.5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "h′(5) = 2·f(g(5))·f′(g(5))·g′(5). From the graphs, g(5) = 1 and g′(5) = −1; at x = 1 the graph of f has height 2.5 and slope 0.5. So h′(5) = 2(2.5)(0.5)(−1) = −2.5.",
+    "estimated_time_seconds": 140,
+    "tags": [
+      "graph",
+      "chain-rule",
+      "composite",
+      "two-graphs",
+      "power",
+      "family:gd_chain_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 6,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "f",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "color": "accent"
+          },
+          {
+            "label": "g",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "dashed": true,
+            "color": "ink"
+          }
+        ],
+        "legend": true,
+        "alt": "The graph of f is made of straight segments through (0, 2), (2, 3), (4, 2), (6, 0). The graph of g is made of straight segments through (0, 6), (1, 0), (3, 3), (6, 0). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−2.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "Using the table, if h(x) = [f(g(x))]², what is h′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10",
+        "rationale": "Multiply by f′(1) as well: there are three layers."
+      },
+      {
+        "id": "B",
+        "text": "−10",
+        "rationale": "The square brings down a factor of 2·f(g(4))."
+      },
+      {
+        "id": "C",
+        "text": "−4",
+        "rationale": "Multiply by g′(4) as well: there are three layers."
+      },
+      {
+        "id": "D",
+        "text": "20",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "h′(x) = 2f(g(x))·f′(g(x))·g′(x). With g(4) = 1: 2(−1)(2)(−5) = 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "table",
+      "family:ch_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f, g and their derivatives",
+        "headers": [
+          "x",
+          "f(x)",
+          "f′(x)",
+          "g(x)",
+          "g′(x)"
+        ],
+        "rows": [
+          [
+            "1",
+            "−1",
+            "2",
+            "3",
+            "−4"
+          ],
+          [
+            "2",
+            "−2",
+            "−1",
+            "2",
+            "6"
+          ],
+          [
+            "3",
+            "2",
+            "−1",
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "3",
+            "−5",
+            "1",
+            "−5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "20"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q10",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = √(3x − 8), what is f′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/2",
+        "rationale": "The derivative of √u is 1/(2√u)."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is f(4)."
+      },
+      {
+        "id": "C",
+        "text": "3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/4",
+        "rationale": "Multiply by the derivative of the inside, 3."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "f′(x) = 3/(2√(3x − 8)). At x = 4 the root is √4 = 2, so f′(4) = 3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "family:ch_power"
+    ],
+    "answer_verification": "3/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q11",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "If f(x) = ln(x² + 3), what is f′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2/3",
+        "rationale": "The whole inside, x² + 3, goes in the denominator."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "The fraction is upside down."
+      },
+      {
+        "id": "C",
+        "text": "1/12",
+        "rationale": "Multiply by the derivative of the inside, 2x."
+      },
+      {
+        "id": "D",
+        "text": "1/2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "f′(x) = 2x/(x² + 3), so f′(3) = 6/12 = 1/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "chain-rule",
+      "ln",
+      "family:ch_exp_log"
+    ],
+    "answer_verification": "1/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-chain-rule-hard-q12",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_composite",
+    "skill": "chain_rule",
+    "lesson_id": "apcalcbc-calc-chain-rule-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "chain_rule",
+    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = [g(f(x))]². What is h′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−14.5",
+        "rationale": "Read each slope as rise over run, from two points of its segment."
+      },
+      {
+        "id": "B",
+        "text": "−12.5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−13.5",
+        "rationale": "Read each slope as rise over run, from two points of its segment."
+      },
+      {
+        "id": "D",
+        "text": "−25",
+        "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "h′(4) = 2·g(f(4))·g′(f(4))·f′(4). From the graphs, f(4) = 3.5 and f′(4) = −2.5; at x = 3.5 the graph of g has height 2.5 and slope 1. So h′(4) = 2(2.5)(1)(−2.5) = −12.5.",
+    "estimated_time_seconds": 140,
+    "tags": [
+      "graph",
+      "chain-rule",
+      "composite",
+      "two-graphs",
+      "power",
+      "family:gd_chain_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 6,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lines": [
+          {
+            "label": "f",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "color": "accent"
+          },
+          {
+            "label": "g",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "dashed": true,
+            "color": "ink"
+          }
+        ],
+        "legend": true,
+        "alt": "The graph of f is made of straight segments through (0, 0), (3, 6), (5, 1), (6, 3). The graph of g is made of straight segments through (0, 4), (2, 1), (5, 4), (6, 1). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−12.5"
   }
 ]

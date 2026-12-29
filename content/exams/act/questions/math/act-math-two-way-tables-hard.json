@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 152 survey responses. Given that a response is “Adults”, what is the probability that it is also “Soccer”?",
+    "prompt": "The table shows 141 survey responses. Given that a response is “Grade 9”, what is the probability that it is also “Left-handed”?",
     "choices": [
       {
         "id": "A",
-        "text": "59/106",
-        "rationale": "Correct."
+        "text": "40/141",
+        "rationale": "The response is known to be “Grade 9”, so divide by 99, not by 141."
       },
       {
         "id": "B",
-        "text": "59/96",
-        "rationale": "Condition on the column, not the row."
+        "text": "59/99",
+        "rationale": "This is the probability of the other row in the column."
       },
       {
         "id": "C",
-        "text": "59/152",
-        "rationale": "Condition on the column total, not the grand total."
+        "text": "40/99",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "47/106",
-        "rationale": "This is the probability of the other row in the column."
+        "text": "40/71",
+        "rationale": "This divides by the “Left-handed” row. The response is known to be “Grade 9”, so divide by that column."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Restrict to the “Adults” column (59 + 47 = 106); of those, 59 are “Soccer”: 59/106.",
+    "correct_choice": "C",
+    "explanation": "Restrict to the “Grade 9” column (40 + 59 = 99); of those, 40 are “Left-handed”: 40/99.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -49,33 +49,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Adults",
-          "Students",
+          "Grade 9",
+          "Grade 10",
           "Total"
         ],
         "rows": [
           [
-            "Soccer",
-            "59",
-            "37",
-            "96"
+            "Left-handed",
+            "40",
+            "31",
+            "71"
           ],
           [
-            "Basketball",
-            "47",
-            "9",
-            "56"
+            "Right-handed",
+            "59",
+            "11",
+            "70"
           ],
           [
             "Total",
-            "106",
-            "46",
-            "152"
+            "99",
+            "42",
+            "141"
           ]
         ]
       }
     },
-    "answer_verification": "P=59/106"
+    "answer_verification": "P=40/99"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q02",
@@ -89,31 +89,899 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Two values in the table of 92 responses are missing. How many more responses were “Basketball” than “Soccer” in the “Rural” column?",
+    "prompt": "Two values in the table of 141 responses are missing. How many more responses were “Dogs” than “Cats” in the “Rural” column?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
+        "text": "44",
+        "rationale": "That is the “Dogs” cell, not the difference."
+      },
+      {
+        "id": "B",
+        "text": "64",
+        "rationale": "That is the total of the “Rural” column; subtract the two cells instead of adding them."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "That is one of the missing values, not the difference."
+      },
+      {
+        "id": "D",
+        "text": "24",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Missing “Cats”/“Rural” = 55 − 35 = 20; the “Dogs”/“Rural” cell is 44. Then 44 − 20 = 24.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_count"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Cats",
+            "35",
+            "?",
+            "55"
+          ],
+          [
+            "Dogs",
+            "?",
+            "44",
+            "86"
+          ],
+          [
+            "Total",
+            "77",
+            "64",
+            "141"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=24"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q03",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows a random sample of 81 responses from a population of 500. Based on the sample, approximately how many people in the whole population would be expected to be “Grade 9”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "27",
+        "rationale": "That is the number in the sample; scale it to the population."
+      },
+      {
+        "id": "B",
+        "text": "37",
+        "rationale": "Use the whole “Grade 9” column, not one cell."
+      },
+      {
+        "id": "C",
+        "text": "99",
+        "rationale": "That is the expected number for “Fiction”."
+      },
+      {
+        "id": "D",
+        "text": "167",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "In the sample, 27 of 81 are “Grade 9”. The same share of the population is 27/81 × 500 ≈ 167.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_fraction_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Fiction",
+            "6",
+            "10",
+            "16"
+          ],
+          [
+            "Nonfiction",
+            "21",
+            "44",
+            "65"
+          ],
+          [
+            "Total",
+            "27",
+            "54",
+            "81"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=167"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q04",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 215 responses, which of the following statements must be true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The “Grade 9” group has a higher proportion of “Bus” responses simply because it is the larger group.",
+        "rationale": "Group size doesn't determine the within-group proportion."
+      },
+      {
+        "id": "B",
+        "text": "The proportion of “Bus” responses is higher among “Grade 9” responses than among “Grade 10” responses.",
+        "rationale": "0.48 vs 0.56: the higher proportion is in “Grade 10”."
+      },
+      {
+        "id": "C",
+        "text": "Fewer than half of all responses are “Bus”.",
+        "rationale": "“Bus” accounts for 112 of 215 responses."
+      },
+      {
+        "id": "D",
+        "text": "The proportion of “Bus” responses is higher among “Grade 10” responses than among “Grade 9” responses.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Within “Grade 9”: 52/108 ≈ 0.48; within “Grade 10”: 60/107 ≈ 0.56. So the proportion is higher among “Grade 10”.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:tw_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Bus",
+            "52",
+            "60",
+            "112"
+          ],
+          [
+            "Bike",
+            "56",
+            "47",
+            "103"
+          ],
+          [
+            "Total",
+            "108",
+            "107",
+            "215"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.481 vs 0.561"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q05",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 110 seniors and juniors in a survey, 44 of them seniors. Of the seniors, 35 voted for the new schedule, and of the juniors, 31 voted for the new schedule. If one of those who did not vote for the new schedule is chosen at random, what is the probability that it is one of the seniors?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/44",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "That is the missing cell itself, not the difference."
+        "text": "35/66",
+        "rationale": "This chooses among those who voted for the new schedule."
       },
       {
         "id": "C",
-        "text": "37",
-        "rationale": "Subtract; don't add."
+        "text": "9/110",
+        "rationale": "The choice is made only from the 44 who did not vote for the new schedule, not from all 110."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "The comparison is reversed."
+        "text": "35/44",
+        "rationale": "That is the probability of one of the juniors."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Missing “Soccer”/“Rural” = 29 − 11 = 18; the “Basketball”/“Rural” cell is 19. Then 19 − 18 = 1.",
+    "explanation": "44 − 35 = 9 of the seniors and 110 − 44 − 31 = 35 of the juniors did not vote for the new schedule, 44 in all. The probability is 9/44.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 35,9,31,35"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q06",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows relative frequencies for 250 responses. Given that a response is “Dogs”, what is the probability that it is “Urban”? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.25",
+        "rationale": "That is the share of all responses. The response is known to be “Dogs”, so divide by 0.73."
+      },
+      {
+        "id": "B",
+        "text": "0.34",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.66",
+        "rationale": "That is the probability of the other column."
+      },
+      {
+        "id": "D",
+        "text": "0.63",
+        "rationale": "This divides by the “Urban” column. Divide by the “Dogs” row."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The “Dogs” row has a relative frequency of 0.25 + 0.48 = 0.73. Of it, 0.25 is “Urban”: 0.25/0.73 ≈ 0.34.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "relative-frequency",
+      "family:tw_relative_freq"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Relative frequencies (n = 250)",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Cats",
+            "0.15",
+            "0.12",
+            "0.27"
+          ],
+          [
+            "Dogs",
+            "0.25",
+            "0.48",
+            "0.73"
+          ],
+          [
+            "Total",
+            "0.40",
+            "0.60",
+            "1.00"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.15,0.12,0.25,0.48"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q07",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows 163 survey responses. Given that a response is “Urban”, what is the probability that it is also “Cats”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6/11",
+        "rationale": "This divides by the “Cats” row. The response is known to be “Urban”, so divide by that column."
+      },
+      {
+        "id": "B",
+        "text": "54/163",
+        "rationale": "The response is known to be “Urban”, so divide by 62, not by 163."
+      },
+      {
+        "id": "C",
+        "text": "27/31",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4/31",
+        "rationale": "This is the probability of the other row in the column."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Restrict to the “Urban” column (54 + 8 = 62); of those, 54 are “Cats”: 27/31.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "probability",
+      "table",
+      "family:tw_probability"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Cats",
+            "54",
+            "45",
+            "99"
+          ],
+          [
+            "Dogs",
+            "8",
+            "56",
+            "64"
+          ],
+          [
+            "Total",
+            "62",
+            "101",
+            "163"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=27/31"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q08",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Two values in the table of 134 responses are missing. How many more responses were “Bike” than “Bus” in the “Evening” column?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "41",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That is one of the missing values, not the difference."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is the difference in the “Morning” column."
+      },
+      {
+        "id": "D",
+        "text": "69",
+        "rationale": "That is the total of the “Evening” column; subtract the two cells instead of adding them."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Missing “Bus”/“Evening” = 48 − 34 = 14; the “Bike”/“Evening” cell is 55. Then 55 − 14 = 41.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_count"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Morning",
+          "Evening",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Bus",
+            "34",
+            "?",
+            "48"
+          ],
+          [
+            "Bike",
+            "?",
+            "55",
+            "86"
+          ],
+          [
+            "Total",
+            "65",
+            "69",
+            "134"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=41"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q09",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows a random sample of 140 responses from a population of 1,200. Based on the sample, approximately how many people in the whole population would be expected to be “Morning”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "651",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "351",
+        "rationale": "Use the whole “Morning” column, not one cell."
+      },
+      {
+        "id": "C",
+        "text": "549",
+        "rationale": "That is the expected number for “Evening”."
+      },
+      {
+        "id": "D",
+        "text": "76",
+        "rationale": "That is the number in the sample; scale it to the population."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In the sample, 76 of 140 are “Morning”. The same share of the population is 76/140 × 1,200 ≈ 651.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "family:tw_fraction_percent"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Morning",
+          "Evening",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Bus",
+            "41",
+            "51",
+            "92"
+          ],
+          [
+            "Bike",
+            "35",
+            "13",
+            "48"
+          ],
+          [
+            "Total",
+            "76",
+            "64",
+            "140"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=651"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q10",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Based on the table of 118 responses, which of the following statements must be true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The proportion of “Left-handed” responses is higher among “Grade 10” responses than among “Grade 9” responses.",
+        "rationale": "0.68 vs 0.64: the higher proportion is in “Grade 9”."
+      },
+      {
+        "id": "B",
+        "text": "The “Grade 10” group has a higher proportion of “Left-handed” responses simply because it is the larger group.",
+        "rationale": "Group size doesn't determine the within-group proportion."
+      },
+      {
+        "id": "C",
+        "text": "Fewer than half of all responses are “Left-handed”.",
+        "rationale": "“Left-handed” accounts for 77 of 118 responses."
+      },
+      {
+        "id": "D",
+        "text": "The proportion of “Left-handed” responses is higher among “Grade 9” responses than among “Grade 10” responses.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Within “Grade 9”: 30/44 ≈ 0.68; within “Grade 10”: 47/74 ≈ 0.64. So the proportion is higher among “Grade 9”.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "compare",
+      "family:tw_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Left-handed",
+            "30",
+            "47",
+            "77"
+          ],
+          [
+            "Right-handed",
+            "14",
+            "27",
+            "41"
+          ],
+          [
+            "Total",
+            "44",
+            "74",
+            "118"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.682 vs 0.635"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q11",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "conditional_probability",
+    "prompt": "There were 164 seniors and juniors in a survey, 101 of them seniors. Of the seniors, 46 voted for the new schedule, and of the juniors, 36 voted for the new schedule. If one of those who did not vote for the new schedule is chosen at random, what is the probability that it is one of the seniors?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "55/101",
+        "rationale": "This chooses among the seniors. The choice is made from those who did not vote for the new schedule."
+      },
+      {
+        "id": "B",
+        "text": "27/82",
+        "rationale": "That is the probability of one of the juniors."
+      },
+      {
+        "id": "C",
+        "text": "55/164",
+        "rationale": "The choice is made only from the 82 who did not vote for the new schedule, not from all 164."
+      },
+      {
+        "id": "D",
+        "text": "55/82",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "101 − 46 = 55 of the seniors and 164 − 101 − 36 = 27 of the juniors did not vote for the new schedule, 82 in all. The probability is 55/82.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "data",
+      "table",
+      "build",
+      "family:tw_build"
+    ],
+    "answer_verification": "cells 46,55,36,27"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q12",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows relative frequencies for 500 responses. Given that a response is “Dogs”, what is the probability that it is “Urban”? (Round to the nearest hundredth.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.86",
+        "rationale": "That is the probability of the other column."
+      },
+      {
+        "id": "B",
+        "text": "0.33",
+        "rationale": "This divides by the “Urban” column. Divide by the “Dogs” row."
+      },
+      {
+        "id": "C",
+        "text": "0.7",
+        "rationale": "That is the share of “Dogs” among all responses."
+      },
+      {
+        "id": "D",
+        "text": "0.14",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The “Dogs” row has a relative frequency of 0.10 + 0.60 = 0.70. Of it, 0.10 is “Urban”: 0.10/0.70 ≈ 0.14.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "table",
+      "relative-frequency",
+      "family:tw_relative_freq"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Relative frequencies (n = 500)",
+        "headers": [
+          "",
+          "Urban",
+          "Rural",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Cats",
+            "0.20",
+            "0.10",
+            "0.30"
+          ],
+          [
+            "Dogs",
+            "0.10",
+            "0.60",
+            "0.70"
+          ],
+          [
+            "Total",
+            "0.30",
+            "0.70",
+            "1.00"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.2,0.1,0.1,0.6"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q13",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "The table shows 99 survey responses. Given that a response is “Grade 9”, what is the probability that it is also “Soccer”?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "10/17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "30/47",
+        "rationale": "This divides by the “Soccer” row. The response is known to be “Grade 9”, so divide by that column."
+      },
+      {
+        "id": "C",
+        "text": "10/33",
+        "rationale": "The response is known to be “Grade 9”, so divide by 51, not by 99."
+      },
+      {
+        "id": "D",
+        "text": "7/17",
+        "rationale": "This is the probability of the other row in the column."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Restrict to the “Grade 9” column (30 + 21 = 51); of those, 30 are “Soccer”: 10/17.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data",
+      "probability",
+      "table",
+      "family:tw_probability"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey responses",
+        "headers": [
+          "",
+          "Grade 9",
+          "Grade 10",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Soccer",
+            "30",
+            "17",
+            "47"
+          ],
+          [
+            "Basketball",
+            "21",
+            "31",
+            "52"
+          ],
+          [
+            "Total",
+            "51",
+            "48",
+            "99"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=10/17"
+  },
+  {
+    "question_id": "act-math-two-way-tables-hard-q14",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "statistics_probability",
+    "skill": "two_way_tables",
+    "lesson_id": "act-math-two-way-tables-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "conditional_probability",
+    "prompt": "Two values in the table of 186 responses are missing. How many more responses were “Basketball” than “Soccer” in the “Rural” column?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "48",
+        "rationale": "That is one of the missing values, not the difference."
+      },
+      {
+        "id": "B",
+        "text": "28",
+        "rationale": "That is the difference in the “Urban” column."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "98",
+        "rationale": "That is the total of the “Rural” column; subtract the two cells instead of adding them."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Missing “Soccer”/“Rural” = 106 − 58 = 48; the “Basketball”/“Rural” cell is 50. Then 50 − 48 = 2.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -133,29 +1001,29 @@
         "rows": [
           [
             "Soccer",
-            "11",
+            "58",
             "?",
-            "29"
+            "106"
           ],
           [
             "Basketball",
             "?",
-            "19",
-            "63"
+            "50",
+            "80"
           ],
           [
             "Total",
-            "55",
-            "37",
-            "92"
+            "88",
+            "98",
+            "186"
           ]
         ]
       }
     },
-    "answer_verification": "val=1"
+    "answer_verification": "val=2"
   },
   {
-    "question_id": "act-math-two-way-tables-hard-q03",
+    "question_id": "act-math-two-way-tables-hard-q15",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -166,393 +1034,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows a random sample of 103 responses from a population of 500. Based on the sample, approximately how many people in the whole population would be expected to be “Grade 9”?",
+    "prompt": "The table shows a random sample of 131 responses from a population of 1,500. Based on the sample, approximately how many people in the whole population would be expected to be “Morning”?",
     "choices": [
       {
         "id": "A",
-        "text": "228",
-        "rationale": "Correct."
+        "text": "664",
+        "rationale": "That is the expected number for “Evening”."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "That is the sample count; scale it to the population."
+        "text": "73",
+        "rationale": "That is the number in the sample; scale it to the population."
       },
       {
         "id": "C",
-        "text": "272",
-        "rationale": "That is the expected count for “Grade 10”."
+        "text": "275",
+        "rationale": "Use the whole “Morning” column, not one cell."
       },
       {
         "id": "D",
-        "text": "63",
-        "rationale": "Use the whole “Grade 9” column, not one cell."
+        "text": "836",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Sample proportion = 47/103; × 500 ≈ 228.",
+    "correct_choice": "D",
+    "explanation": "In the sample, 73 of 131 are “Morning”. The same share of the population is 73/131 × 1,500 ≈ 836.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
       "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Grade 9",
-          "Grade 10",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "13",
-            "49",
-            "62"
-          ],
-          [
-            "Dogs",
-            "34",
-            "7",
-            "41"
-          ],
-          [
-            "Total",
-            "47",
-            "56",
-            "103"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=228"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q04",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 71 responses, which of the following statements must be true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The “Weekday” group has a higher proportion of “Left-handed” responses simply because it is the larger group.",
-        "rationale": "Group size doesn't determine the within-group proportion."
-      },
-      {
-        "id": "B",
-        "text": "The proportion of “Left-handed” responses is higher among “Weekend” responses than among “Weekday” responses.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Fewer than half of all responses are “Left-handed”.",
-        "rationale": "“Left-handed” accounts for 42 of 71 responses."
-      },
-      {
-        "id": "D",
-        "text": "The proportion of “Left-handed” responses is higher among “Weekday” responses than among “Weekend” responses.",
-        "rationale": "0.55 vs 0.67: the higher proportion is in “Weekend”."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Within “Weekday”: 24/44 ≈ 0.55; within “Weekend”: 18/27 ≈ 0.67. So the proportion is higher among “Weekend”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "24",
-            "18",
-            "42"
-          ],
-          [
-            "Right-handed",
-            "20",
-            "9",
-            "29"
-          ],
-          [
-            "Total",
-            "44",
-            "27",
-            "71"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.545 vs 0.667"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q05",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 74 cats and dogs surveyed, 42 were cats. 21 of the cats and 22 of the dogs were full. Given that a randomly chosen respondent did NOT meet the condition (were full), what is the probability that the respondent is one of the cats?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10/31",
-        "rationale": "That is the probability of a dog."
-      },
-      {
-        "id": "B",
-        "text": "21/31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "21/74",
-        "rationale": "Condition on the 'did not' group, not everyone."
-      },
-      {
-        "id": "D",
-        "text": "1/2",
-        "rationale": "Condition on the 'did not' group, not on the cats."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Those who did not: 21 cats + 10 dogs = 31; of them 21 are cats: 21/31.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 21,21,22,10"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q06",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 200 responses. Given that a response is “Right-handed”, what is the probability that it is “Adults”? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.14",
-        "rationale": "Divide by the row's relative frequency to condition on it."
-      },
-      {
-        "id": "B",
-        "text": "0.78",
-        "rationale": "That is the probability of the other column."
-      },
-      {
-        "id": "C",
-        "text": "0.54",
-        "rationale": "Condition on the row, not the column."
-      },
-      {
-        "id": "D",
-        "text": "0.22",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "P(Adults | Right-handed) = 0.14/(0.14 + 0.49) = 0.22.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 200)",
-        "headers": [
-          "",
-          "Adults",
-          "Students",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "0.12",
-            "0.25",
-            "0.37"
-          ],
-          [
-            "Right-handed",
-            "0.14",
-            "0.49",
-            "0.63"
-          ],
-          [
-            "Total",
-            "0.26",
-            "0.74",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.12,0.25,0.14,0.49"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q07",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 96 survey responses. Given that a response is “Weekday”, what is the probability that it is also “Bus”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11/48",
-        "rationale": "Condition on the column total, not the grand total."
-      },
-      {
-        "id": "B",
-        "text": "51/73",
-        "rationale": "This is the probability of the other row in the column."
-      },
-      {
-        "id": "C",
-        "text": "22/73",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "11/14",
-        "rationale": "Condition on the column, not the row."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the “Weekday” column (22 + 51 = 73); of those, 22 are “Bus”: 22/73.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Bus",
-            "22",
-            "6",
-            "28"
-          ],
-          [
-            "Bike",
-            "51",
-            "17",
-            "68"
-          ],
-          [
-            "Total",
-            "73",
-            "23",
-            "96"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=22/73"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q08",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Two values in the table of 128 responses are missing. How many more responses were “Coffee” than “Tea” in the “Evening” column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−9",
-        "rationale": "The comparison is reversed."
-      },
-      {
-        "id": "B",
-        "text": "9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "57",
-        "rationale": "Subtract; don't add."
-      },
-      {
-        "id": "D",
-        "text": "33",
-        "rationale": "That is the missing cell itself, not the difference."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Missing “Coffee”/“Evening” = 69 − 36 = 33; the “Tea”/“Evening” cell is 24. Then 33 − 24 = 9.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
     ],
     "stimulus": {
       "type": "table",
@@ -567,537 +1078,26 @@
         "rows": [
           [
             "Coffee",
-            "36",
-            "?",
-            "69"
+            "24",
+            "47",
+            "71"
           ],
           [
             "Tea",
-            "?",
-            "24",
-            "59"
-          ],
-          [
-            "Total",
-            "71",
-            "57",
-            "128"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q09",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows a random sample of 63 responses from a population of 1000. Based on the sample, approximately how many people in the whole population would be expected to be “Morning”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18",
-        "rationale": "That is the sample count; scale it to the population."
-      },
-      {
-        "id": "B",
-        "text": "175",
-        "rationale": "Use the whole “Morning” column, not one cell."
-      },
-      {
-        "id": "C",
-        "text": "286",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "714",
-        "rationale": "That is the expected count for “Evening”."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Sample proportion = 18/63; × 1000 ≈ 286.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
+            "49",
             "11",
-            "16",
-            "27"
-          ],
-          [
-            "Nonfiction",
-            "7",
-            "29",
-            "36"
-          ],
-          [
-            "Total",
-            "18",
-            "45",
-            "63"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=286"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q10",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Based on the table of 127 responses, which of the following statements must be true?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Fewer than half of all responses are “Cats”.",
-        "rationale": "“Cats” accounts for 81 of 127 responses."
-      },
-      {
-        "id": "B",
-        "text": "The proportion of “Cats” responses is higher among “Weekday” responses than among “Weekend” responses.",
-        "rationale": "0.48 vs 0.75: the higher proportion is in “Weekend”."
-      },
-      {
-        "id": "C",
-        "text": "The “Weekend” group has a higher proportion of “Cats” responses simply because it is the larger group.",
-        "rationale": "Group size doesn't determine the within-group proportion."
-      },
-      {
-        "id": "D",
-        "text": "The proportion of “Cats” responses is higher among “Weekend” responses than among “Weekday” responses.",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Within “Weekday”: 25/52 ≈ 0.48; within “Weekend”: 56/75 ≈ 0.75. So the proportion is higher among “Weekend”.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "compare",
-      "family:tw_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Cats",
-            "25",
-            "56",
-            "81"
-          ],
-          [
-            "Dogs",
-            "27",
-            "19",
-            "46"
-          ],
-          [
-            "Total",
-            "52",
-            "75",
-            "127"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.481 vs 0.747"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q11",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "conditional_probability",
-    "prompt": "Of the 124 cats and dogs surveyed, 73 were cats. 45 of the cats and 20 of the dogs attended the workshop. Given that a randomly chosen respondent did NOT meet the condition (attended the workshop), what is the probability that the respondent is one of the cats?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28/73",
-        "rationale": "Condition on the 'did not' group, not on the cats."
-      },
-      {
-        "id": "B",
-        "text": "31/59",
-        "rationale": "That is the probability of a dog."
-      },
-      {
-        "id": "C",
-        "text": "7/31",
-        "rationale": "Condition on the 'did not' group, not everyone."
-      },
-      {
-        "id": "D",
-        "text": "28/59",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Those who did not: 28 cats + 31 dogs = 59; of them 28 are cats: 28/59.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "data",
-      "table",
-      "build",
-      "family:tw_build"
-    ],
-    "answer_verification": "cells 45,28,20,31"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q12",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 400 responses. Given that a response is “Right-handed”, what is the probability that it is “Weekday”? (Round to the nearest hundredth.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.75",
-        "rationale": "That is the probability of the other column."
-      },
-      {
-        "id": "B",
-        "text": "0.15",
-        "rationale": "Divide by the row's relative frequency to condition on it."
-      },
-      {
-        "id": "C",
-        "text": "0.25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.37",
-        "rationale": "Condition on the row, not the column."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "P(Weekday | Right-handed) = 0.15/(0.15 + 0.45) = 0.25.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "relative-frequency",
-      "family:tw_relative_freq"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Relative frequencies (n = 400)",
-        "headers": [
-          "",
-          "Weekday",
-          "Weekend",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "0.25",
-            "0.15",
-            "0.40"
-          ],
-          [
-            "Right-handed",
-            "0.15",
-            "0.45",
-            "0.60"
-          ],
-          [
-            "Total",
-            "0.40",
-            "0.60",
-            "1.00"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.25,0.15,0.15,0.45"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q13",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows 135 survey responses. Given that a response is “Morning”, what is the probability that it is also “Left-handed”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "41/70",
-        "rationale": "This is the probability of the other row in the column."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "Condition on the column, not the row."
-      },
-      {
-        "id": "C",
-        "text": "29/70",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "29/135",
-        "rationale": "Condition on the column total, not the grand total."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Restrict to the “Morning” column (29 + 41 = 70); of those, 29 are “Left-handed”: 29/70.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "probability",
-      "table",
-      "family:tw_probability"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Left-handed",
-            "29",
-            "58",
-            "87"
-          ],
-          [
-            "Right-handed",
-            "41",
-            "7",
-            "48"
-          ],
-          [
-            "Total",
-            "70",
-            "65",
-            "135"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=29/70"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q14",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "Two values in the table of 156 responses are missing. How many more responses were “Soccer” than “Basketball” in the “Evening” column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "31",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−31",
-        "rationale": "The comparison is reversed."
-      },
-      {
-        "id": "C",
-        "text": "79",
-        "rationale": "Subtract; don't add."
-      },
-      {
-        "id": "D",
-        "text": "55",
-        "rationale": "That is the missing cell itself, not the difference."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Missing “Soccer”/“Evening” = 88 − 33 = 55; the “Basketball”/“Evening” cell is 24. Then 55 − 24 = 31.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_count"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Soccer",
-            "33",
-            "?",
-            "88"
-          ],
-          [
-            "Basketball",
-            "?",
-            "24",
-            "68"
-          ],
-          [
-            "Total",
-            "77",
-            "79",
-            "156"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=31"
-  },
-  {
-    "question_id": "act-math-two-way-tables-hard-q15",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "statistics_probability",
-    "skill": "two_way_tables",
-    "lesson_id": "act-math-two-way-tables-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "conditional_probability",
-    "prompt": "The table shows a random sample of 165 responses from a population of 400. Based on the sample, approximately how many people in the whole population would be expected to be “Morning”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "223",
-        "rationale": "That is the expected count for “Evening”."
-      },
-      {
-        "id": "B",
-        "text": "177",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "124",
-        "rationale": "Use the whole “Morning” column, not one cell."
-      },
-      {
-        "id": "D",
-        "text": "73",
-        "rationale": "That is the sample count; scale it to the population."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Sample proportion = 73/165; × 400 ≈ 177.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "data",
-      "table",
-      "family:tw_fraction_percent"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey responses",
-        "headers": [
-          "",
-          "Morning",
-          "Evening",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Fiction",
-            "51",
-            "39",
-            "90"
-          ],
-          [
-            "Nonfiction",
-            "22",
-            "53",
-            "75"
+            "60"
           ],
           [
             "Total",
             "73",
-            "92",
-            "165"
+            "58",
+            "131"
           ]
         ]
       }
     },
-    "answer_verification": "val=177"
+    "answer_verification": "val=836"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q16",
@@ -1111,31 +1111,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Based on the table of 176 responses, which of the following statements must be true?",
+    "prompt": "Based on the table of 96 responses, which of the following statements must be true?",
     "choices": [
       {
         "id": "A",
-        "text": "The proportion of “Left-handed” responses is higher among “Grade 9” responses than among “Grade 10” responses.",
-        "rationale": "0.37 vs 0.60: the higher proportion is in “Grade 10”."
+        "text": "Fewer than half of all responses are “Coffee”.",
+        "rationale": "“Coffee” accounts for 52 of 96 responses."
       },
       {
         "id": "B",
-        "text": "The “Grade 10” group has a higher proportion of “Left-handed” responses simply because it is the larger group.",
-        "rationale": "Group size doesn't determine the within-group proportion."
-      },
-      {
-        "id": "C",
-        "text": "The proportion of “Left-handed” responses is higher among “Grade 10” responses than among “Grade 9” responses.",
+        "text": "The proportion of “Coffee” responses is higher among “Weekend” responses than among “Weekday” responses.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "The proportion of “Coffee” responses is higher among “Weekday” responses than among “Weekend” responses.",
+        "rationale": "0.36 vs 0.57: the higher proportion is in “Weekend”."
+      },
+      {
         "id": "D",
-        "text": "More than half of all responses are “Left-handed”.",
-        "rationale": "“Left-handed” accounts for 88 of 176 responses."
+        "text": "The “Weekend” group has a higher proportion of “Coffee” responses simply because it is the larger group.",
+        "rationale": "Group size doesn't determine the within-group proportion."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Within “Grade 9”: 28/76 ≈ 0.37; within “Grade 10”: 60/100 ≈ 0.60. So the proportion is higher among “Grade 10”.",
+    "correct_choice": "B",
+    "explanation": "Within “Weekday”: 5/14 ≈ 0.36; within “Weekend”: 47/82 ≈ 0.57. So the proportion is higher among “Weekend”.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1149,33 +1149,33 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Weekday",
+          "Weekend",
           "Total"
         ],
         "rows": [
           [
-            "Left-handed",
-            "28",
-            "60",
-            "88"
+            "Coffee",
+            "5",
+            "47",
+            "52"
           ],
           [
-            "Right-handed",
-            "48",
-            "40",
-            "88"
+            "Tea",
+            "9",
+            "35",
+            "44"
           ],
           [
             "Total",
-            "76",
-            "100",
-            "176"
+            "14",
+            "82",
+            "96"
           ]
         ]
       }
     },
-    "answer_verification": "0.368 vs 0.600"
+    "answer_verification": "0.357 vs 0.573"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q17",
@@ -1189,31 +1189,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "conditional_probability",
-    "prompt": "Of the 143 seniors and juniors surveyed, 77 were seniors. 38 of the seniors and 33 of the juniors were adopted. Given that a randomly chosen respondent did NOT meet the condition (were adopted), what is the probability that the respondent is one of the seniors?",
+    "prompt": "There were 178 cats and dogs at a shelter last year, 66 of them cats. Of the cats, 25 were adopted, and of the dogs, 60 were adopted. If one of those that were not adopted is chosen at random, what is the probability that it is one of the cats?",
     "choices": [
       {
         "id": "A",
-        "text": "39/77",
-        "rationale": "Condition on the 'did not' group, not on the seniors."
+        "text": "41/178",
+        "rationale": "The choice is made only from the 93 that were not adopted, not from all 178."
       },
       {
         "id": "B",
-        "text": "3/11",
-        "rationale": "Condition on the 'did not' group, not everyone."
+        "text": "41/93",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "11/24",
-        "rationale": "That is the probability of a junior."
+        "text": "41/66",
+        "rationale": "This chooses among the cats. The choice is made from those that were not adopted."
       },
       {
         "id": "D",
-        "text": "13/24",
-        "rationale": "Correct."
+        "text": "5/17",
+        "rationale": "This chooses among those that were adopted."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Those who did not: 39 seniors + 33 juniors = 72; of them 39 are seniors: 13/24.",
+    "correct_choice": "B",
+    "explanation": "66 − 25 = 41 of the cats and 178 − 66 − 60 = 52 of the dogs were not adopted, 93 in all. The probability is 41/93.",
     "estimated_time_seconds": 100,
     "tags": [
       "data",
@@ -1221,7 +1221,7 @@
       "build",
       "family:tw_build"
     ],
-    "answer_verification": "cells 38,39,33,33"
+    "answer_verification": "cells 25,41,60,52"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q18",
@@ -1235,31 +1235,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows relative frequencies for 500 responses. Given that a response is “Nonfiction”, what is the probability that it is “Grade 9”? (Round to the nearest hundredth.)",
+    "prompt": "The table shows relative frequencies for 200 responses. Given that a response is “Dogs”, what is the probability that it is “Urban”? (Round to the nearest hundredth.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.1",
-        "rationale": "Divide by the row's relative frequency to condition on it."
+        "text": "0.4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.82",
+        "text": "0.6",
         "rationale": "That is the probability of the other column."
       },
       {
         "id": "C",
-        "text": "0.29",
-        "rationale": "Condition on the row, not the column."
+        "text": "0.5",
+        "rationale": "This divides by the “Urban” column. Divide by the “Dogs” row."
       },
       {
         "id": "D",
-        "text": "0.18",
-        "rationale": "Correct."
+        "text": "0.2",
+        "rationale": "That is the share of all responses. The response is known to be “Dogs”, so divide by 0.50."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(Grade 9 | Nonfiction) = 0.10/(0.10 + 0.45) = 0.18.",
+    "correct_choice": "A",
+    "explanation": "The “Dogs” row has a relative frequency of 0.20 + 0.30 = 0.50. Of it, 0.20 is “Urban”: 0.20/0.50 = 0.4.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1270,36 +1270,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Relative frequencies (n = 500)",
+        "caption": "Relative frequencies (n = 200)",
         "headers": [
           "",
-          "Grade 9",
-          "Grade 10",
+          "Urban",
+          "Rural",
           "Total"
         ],
         "rows": [
           [
-            "Fiction",
-            "0.25",
+            "Cats",
             "0.20",
-            "0.45"
+            "0.30",
+            "0.50"
           ],
           [
-            "Nonfiction",
-            "0.10",
-            "0.45",
-            "0.55"
+            "Dogs",
+            "0.20",
+            "0.30",
+            "0.50"
           ],
           [
             "Total",
-            "0.35",
-            "0.65",
+            "0.40",
+            "0.60",
             "1.00"
           ]
         ]
       }
     },
-    "answer_verification": "0.25,0.2,0.1,0.45"
+    "answer_verification": "0.2,0.3,0.2,0.3"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q19",
@@ -1313,31 +1313,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "The table shows 144 survey responses. Given that a response is “Adults”, what is the probability that it is also “Left-handed”?",
+    "prompt": "The table shows 123 survey responses. Given that a response is “Adults”, what is the probability that it is also “Cats”?",
     "choices": [
       {
         "id": "A",
-        "text": "19/35",
-        "rationale": "This is the probability of the other row in the column."
+        "text": "1/9",
+        "rationale": "This divides by the “Cats” row. The response is known to be “Adults”, so divide by that column."
       },
       {
         "id": "B",
-        "text": "6/7",
-        "rationale": "Condition on the column, not the row."
+        "text": "7/20",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1/3",
-        "rationale": "Condition on the column total, not the grand total."
+        "text": "7/123",
+        "rationale": "The response is known to be “Adults”, so divide by 20, not by 123."
       },
       {
         "id": "D",
-        "text": "16/35",
-        "rationale": "Correct."
+        "text": "20/123",
+        "rationale": "That is the probability of the column itself."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Restrict to the “Adults” column (48 + 57 = 105); of those, 48 are “Left-handed”: 16/35.",
+    "correct_choice": "B",
+    "explanation": "Restrict to the “Adults” column (7 + 13 = 20); of those, 7 are “Cats”: 7/20.",
     "estimated_time_seconds": 90,
     "tags": [
       "data",
@@ -1357,27 +1357,27 @@
         ],
         "rows": [
           [
-            "Left-handed",
-            "48",
-            "8",
-            "56"
+            "Cats",
+            "7",
+            "56",
+            "63"
           ],
           [
-            "Right-handed",
-            "57",
-            "31",
-            "88"
+            "Dogs",
+            "13",
+            "47",
+            "60"
           ],
           [
             "Total",
-            "105",
-            "39",
-            "144"
+            "20",
+            "103",
+            "123"
           ]
         ]
       }
     },
-    "answer_verification": "P=16/35"
+    "answer_verification": "P=7/20"
   },
   {
     "question_id": "act-math-two-way-tables-hard-q20",
@@ -1391,31 +1391,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "conditional_probability",
-    "prompt": "Two values in the table of 107 responses are missing. How many more responses were “Cats” than “Dogs” in the “Students” column?",
+    "prompt": "Two values in the table of 143 responses are missing. How many more responses were “Tea” than “Coffee” in the “Weekend” column?",
     "choices": [
       {
         "id": "A",
-        "text": "−12",
-        "rationale": "The comparison is reversed."
+        "text": "40",
+        "rationale": "That is the difference in the “Weekday” column."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "11",
+        "rationale": "That is one of the missing values, not the difference."
       },
       {
         "id": "C",
-        "text": "34",
-        "rationale": "That is the missing cell itself, not the difference."
+        "text": "37",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "56",
-        "rationale": "Subtract; don't add."
+        "text": "43",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Missing “Cats”/“Students” = 50 − 16 = 34; the “Dogs”/“Students” cell is 22. Then 34 − 22 = 12.",
+    "correct_choice": "D",
+    "explanation": "Missing “Coffee”/“Weekend” = 70 − 59 = 11; the “Tea”/“Weekend” cell is 54. Then 54 − 11 = 43.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -1428,32 +1428,32 @@
         "caption": "Survey responses",
         "headers": [
           "",
-          "Adults",
-          "Students",
+          "Weekday",
+          "Weekend",
           "Total"
         ],
         "rows": [
           [
-            "Cats",
-            "16",
+            "Coffee",
+            "59",
             "?",
-            "50"
+            "70"
           ],
           [
-            "Dogs",
+            "Tea",
             "?",
-            "22",
-            "57"
+            "54",
+            "73"
           ],
           [
             "Total",
-            "51",
-            "56",
-            "107"
+            "78",
+            "65",
+            "143"
           ]
         ]
       }
     },
-    "answer_verification": "val=12"
+    "answer_verification": "val=43"
   }
 ]

@@ -253,5 +253,209 @@
       "text": "place ← 1\ni ← 1\nREPEAT LENGTH(nums) TIMES\n{\n   IF(<MISSING CONDITION>)\n   {\n      place ← i\n   }\n   i ← i + 1\n}\nDISPLAY(place)"
     },
     "answer_verification": "nums[i] < nums[place]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-d0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[9, 2, 7, 8, 4]",
+        "rationale": "Even elements that are tested are removed."
+      },
+      {
+        "id": "B",
+        "text": "[2, 8, 4]",
+        "rationale": "MOD 2 = 0 is true for even numbers, and those are the ones removed."
+      },
+      {
+        "id": "C",
+        "text": "[9, 7, 8, 4]",
+        "rationale": "The loop does not stop after the first REMOVE."
+      },
+      {
+        "id": "D",
+        "text": "[9, 7, 4]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "REMOVE shifts the later elements one place to the left, and then i goes up by 1. The element just after a removed one is skipped, so 4 stays: [9, 7, 4].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "nums ← [9, 2, 7, 8, 4]\ni ← 1\nREPEAT UNTIL(i > LENGTH(nums))\n{\n   IF(nums[i] MOD 2 = 0)\n   {\n      REMOVE(nums, i)\n   }\n   i ← i + 1\n}\nDISPLAY(nums)"
+    },
+    "answer_verification": "[9, 7, 4]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-d0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[5, 7]",
+        "rationale": "After a REMOVE the next element moves into place i, and then i goes up, so 8 is never tested."
+      },
+      {
+        "id": "B",
+        "text": "[8, 5]",
+        "rationale": "Only even elements are removed."
+      },
+      {
+        "id": "C",
+        "text": "[8, 5, 7]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[6, 8, 4, 5, 7]",
+        "rationale": "Even elements that are tested are removed."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "REMOVE shifts the later elements one place to the left, and then i goes up by 1. The element just after a removed one is skipped, so 8 stays: [8, 5, 7].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "points ← [6, 8, 4, 5, 7]\ni ← 1\nREPEAT UNTIL(i > LENGTH(points))\n{\n   IF(points[i] MOD 2 = 0)\n   {\n      REMOVE(points, i)\n   }\n   i ← i + 1\n}\nDISPLAY(points)"
+    },
+    "answer_verification": "[8, 5, 7]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-d0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[7, 3, 9, 2, 4]",
+        "rationale": "Even elements that are tested are removed."
+      },
+      {
+        "id": "B",
+        "text": "[7, 3, 9]",
+        "rationale": "After a REMOVE the next element moves into place i, and then i goes up, so 4 is never tested."
+      },
+      {
+        "id": "C",
+        "text": "[2, 4]",
+        "rationale": "MOD 2 = 0 is true for even numbers, and those are the ones removed."
+      },
+      {
+        "id": "D",
+        "text": "[7, 3, 9, 4]",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "REMOVE shifts the later elements one place to the left, and then i goes up by 1. The element just after a removed one is skipped, so 4 stays: [7, 3, 9, 4].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "steps ← [7, 3, 9, 2, 4]\ni ← 1\nREPEAT UNTIL(i > LENGTH(steps))\n{\n   IF(steps[i] MOD 2 = 0)\n   {\n      REMOVE(steps, i)\n   }\n   i ← i + 1\n}\nDISPLAY(steps)"
+    },
+    "answer_verification": "[7, 3, 9, 4]"
+  },
+  {
+    "question_id": "apcsp-csp-csp-lists-hard-d0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_lists",
+    "lesson_id": "apcsp-csp-csp-lists-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "What does the program display?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[3, 6, 9]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "[3, 8, 6, 9]",
+        "rationale": "The loop does not stop after the first REMOVE."
+      },
+      {
+        "id": "C",
+        "text": "[3, 9]",
+        "rationale": "After a REMOVE the next element moves into place i, and then i goes up, so 6 is never tested."
+      },
+      {
+        "id": "D",
+        "text": "[4, 8, 6]",
+        "rationale": "MOD 2 = 0 is true for even numbers, and those are the ones removed."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "REMOVE shifts the later elements one place to the left, and then i goes up by 1. The element just after a removed one is skipped, so 6 stays: [3, 6, 9].",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:index_walk"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "marks ← [4, 3, 8, 6, 9]\ni ← 1\nREPEAT UNTIL(i > LENGTH(marks))\n{\n   IF(marks[i] MOD 2 = 0)\n   {\n      REMOVE(marks, i)\n   }\n   i ← i + 1\n}\nDISPLAY(marks)"
+    },
+    "answer_verification": "[3, 6, 9]"
   }
 ]

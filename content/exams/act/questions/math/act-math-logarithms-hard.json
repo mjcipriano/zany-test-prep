@@ -9,40 +9,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_10(10000/10)?",
+    "prompt": "What is the value of log₅(1,000) − log₅(8)?",
     "choices": [
       {
         "id": "A",
-        "text": "1000",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "8",
+        "rationale": "That is the number inside the second logarithm."
       },
       {
         "id": "B",
+        "text": "992",
+        "rationale": "That subtracts the numbers inside. The difference of the logarithms is the logarithm of their quotient."
+      },
+      {
+        "id": "C",
         "text": "3",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "4",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
-      },
-      {
         "id": "D",
-        "text": "5",
-        "rationale": "Check the operation."
+        "text": "125",
+        "rationale": "That is the quotient of the numbers inside. Find the exponent that turns 5 into it."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "10000/10 = 10^3, so the logarithm is 3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Subtracting logarithms with the same base divides the numbers inside: log₅(1,000 ÷ 8) = log₅(125). Since 5³ = 125, the value is 3.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "3"
   },
   {
     "question_id": "act-math-logarithms-hard-q02",
@@ -54,40 +54,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "convert_forms",
-    "prompt": "If log_6(y) = 2, which of the following gives y?",
+    "prompt": "The letters a, c, and t stand for positive numbers, and a is not equal to 1. If a^(2t) = c, which of the following gives t in terms of a and c?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 6·2",
-        "rationale": "A logarithm is an exponent."
+        "text": "t = c/(2a)",
+        "rationale": "2t is an exponent, not a factor, so a logarithm is needed."
       },
       {
         "id": "B",
-        "text": "y = 2^6",
-        "rationale": "The log's base is the base of the power."
+        "text": "t = log_a(c)/2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "y = 2/6",
-        "rationale": "Rewrite as a power: y = 6^2."
+        "text": "t = log_c(a)/2",
+        "rationale": "The base of the power, a, is the base of the logarithm."
       },
       {
         "id": "D",
-        "text": "y = 6^2",
-        "rationale": "Correct."
+        "text": "t = 2 · log_a(c)",
+        "rationale": "log_a(c) is equal to 2t. Divide by 2; do not multiply."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log_6(y) = 2 means 6^2 = y.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Write the power as a logarithm: log_a(c) = 2t. Divide by 2: t = log_a(c)/2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "y = 6^2"
+    "answer_verification": "t = log_a(c)/2"
   },
   {
     "question_id": "act-math-logarithms-hard-q03",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "Which of the following is equivalent to 3·log(x) + log(a) − log(x) for positive x and a?",
+    "prompt": "For positive numbers x and n, which of the following is equal to log₇(x²/n⁴)?",
     "choices": [
       {
         "id": "A",
-        "text": "log(x^3·a)",
-        "rationale": "The −log(x) term divides by x, lowering the exponent."
+        "text": "(2 · log₇(x))/(4 · log₇(n))",
+        "rationale": "A quotient inside the logarithm gives a difference of logarithms, not a quotient."
       },
       {
         "id": "B",
-        "text": "log(x^3 + a − x)",
-        "rationale": "Sums of logs become products, not sums of arguments."
+        "text": "(2/4) · log₇(x/n)",
+        "rationale": "Each exponent belongs to its own letter. They cannot be divided and put in front."
       },
       {
         "id": "C",
-        "text": "log(x^2 + a)",
-        "rationale": "Adding logs multiplies the arguments."
+        "text": "2 · log₇(x) − 4 · log₇(n)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "log(x^2·a)",
-        "rationale": "Correct."
+        "text": "log₇(2x) − log₇(4n)",
+        "rationale": "An exponent comes out in front of the logarithm. It does not become a factor inside."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Combine: 3·log p − log p = 2·log p = log(p^2); adding log q gives log(x^2·a).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "The logarithm of a quotient is a difference: log₇(x²) − log₇(n⁴). Each exponent comes out in front: 2 · log₇(x) − 4 · log₇(n).",
+    "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "log(x^2·a)"
+    "answer_verification": "2 · log₇(x) − 4 · log₇(n)"
   },
   {
     "question_id": "act-math-logarithms-hard-q04",
@@ -146,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "What is the solution to 25^(2x) = 125?",
+    "prompt": "Which of the following is the solution to the equation 6^(2x) = 7?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "x is an exponent, not a quotient."
+        "text": "x = 7/12",
+        "rationale": "x is in the exponent. It is found with a logarithm, not by dividing."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Account for 25 = 5^2."
+        "text": "x = log(6)/(2 · log(7))",
+        "rationale": "That is upside down. Taking logarithms gives 2x · log(6) = log(7)."
       },
       {
         "id": "C",
-        "text": "3/4",
-        "rationale": "Correct."
+        "text": "x = log(7/12)",
+        "rationale": "The logarithm of a quotient is a difference of logarithms, not their quotient."
       },
       {
         "id": "D",
-        "text": "4/3",
-        "rationale": "This inverts the exponent ratio."
+        "text": "x = log(7)/(2 · log(6))",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Write both sides with base 5: 5^(4x) = 5^3, so x = 3/4.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Take the logarithm of both sides: 2x · log(6) = log(7). Divide by 2 · log(6): x = log(7)/(2 · log(6)).",
+    "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x=3/4"
+    "answer_verification": "x = log(7)/(2 · log(6))"
   },
   {
     "question_id": "act-math-logarithms-hard-q05",
@@ -189,40 +189,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "An account earning 10% interest compounded annually grows from $4000 to $4000(1.10)^t after t years. Which expression gives the number of years needed for the account to reach $16000?",
+    "prompt": "An account starts with $1,500 and earns 2% interest once a year, so after t years it holds 1500(1.02)ᵗ dollars. Which expression gives the value of t at which the account holds $4,500?",
     "choices": [
       {
         "id": "A",
-        "text": "t = log(1.10)/log(4)",
-        "rationale": "Solve (1.10)^t = 4 by taking logs: t·log(1.10) = log 4."
+        "text": "log(3/1.02)",
+        "rationale": "The logarithm of a quotient is a difference of logarithms, not their quotient."
       },
       {
         "id": "B",
-        "text": "t = 4/1.10",
-        "rationale": "t is an exponent; use logarithms."
-      },
-      {
-        "id": "C",
-        "text": "t = log(4)/log(1.10)",
+        "text": "log(3)/log(1.02)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "log(4500)/log(1.02)",
+        "rationale": "Divide both sides by 1,500 before taking logarithms."
+      },
+      {
         "id": "D",
-        "text": "t = log(4·1.10)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "3/1.02",
+        "rationale": "t is an exponent. It is found with a logarithm, not by dividing."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "4000(1.10)^t = 16000 → (1.10)^t = 4 → t·log(1.10) = log 4 → t = log(4)/log(1.10).",
-    "estimated_time_seconds": 100,
+    "correct_choice": "B",
+    "explanation": "Solve 1500(1.02)ᵗ = 4500. Divide by 1500: (1.02)ᵗ = 3. Take logarithms: t · log(1.02) = log(3). So t = log(3)/log(1.02).",
+    "estimated_time_seconds": 105,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "t = log(4)/log(1.10)"
+    "answer_verification": "log(3)/log(1.02)"
   },
   {
     "question_id": "act-math-logarithms-hard-q06",
@@ -234,40 +234,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(3x + 8) = 17?",
+    "prompt": "Which of the following is the solution to the equation ln(6x − 6) = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(17 − 8)/3",
-        "rationale": "ln applies to 17 alone; move 8 afterward."
-      },
-      {
-        "id": "B",
-        "text": "x = (ln(17) − 8)/3",
+        "text": "x = (e² + 6)/6",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x = e²/6 + 6",
+        "rationale": "Both terms are divided by 6, not only e²."
+      },
+      {
         "id": "C",
-        "text": "x = (ln(17) + 8)/3",
-        "rationale": "Subtract 8 after taking ln; the sign is wrong."
+        "text": "x = (e² − 6)/6",
+        "rationale": "Moving −6 to the other side changes its sign."
       },
       {
         "id": "D",
-        "text": "x = ln(17)/3 + 8",
-        "rationale": "Divide the whole expression ln(17) − (8) by 3."
+        "text": "x = (ln(2) + 6)/6",
+        "rationale": "To undo ln, raise e to the power 2; do not take another logarithm."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ln both sides: 3x + 8 = ln(17), so x = (ln(17) − 8)/3.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The equation says that 6x − 6 = e². So 6x = e² + 6, and x = (e² + 6)/6.",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = (ln(17) − 8)/3"
+    "answer_verification": "x = (e² + 6)/6"
   },
   {
     "question_id": "act-math-logarithms-hard-q07",
@@ -279,40 +279,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_2(16) − log_2(8)?",
+    "prompt": "What is the value of log₆(180) − log₆(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "36",
+        "rationale": "That is the quotient of the numbers inside. Find the exponent that turns 6 into it."
       },
       {
         "id": "B",
-        "text": "4/3",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "1",
+        "rationale": "6 is 6, not 36."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "175",
+        "rationale": "That subtracts the numbers inside. The difference of the logarithms is the logarithm of their quotient."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Check the operation."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log_2(16) = 4 and log_2(8) = 3; 4 − 3 = 1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Subtracting logarithms with the same base divides the numbers inside: log₆(180 ÷ 5) = log₆(36). Since 6² = 36, the value is 2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "2"
   },
   {
     "question_id": "act-math-logarithms-hard-q08",
@@ -324,40 +324,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "convert_forms",
-    "prompt": "Which of the following is equivalent to 4^(3/2) = 8?",
+    "prompt": "The letters m, n, and k stand for positive numbers, and m is not equal to 1. If m^(2k) = n, which of the following gives k in terms of m and n?",
     "choices": [
       {
         "id": "A",
-        "text": "log_4(8) = 2/3",
-        "rationale": "The log equals the exponent 3/2, not its reciprocal."
+        "text": "k = n/(2m)",
+        "rationale": "2k is an exponent, not a factor, so a logarithm is needed."
       },
       {
         "id": "B",
-        "text": "log_8(4) = 3/2",
-        "rationale": "The base of the power is the base of the log."
+        "text": "k = 2 · log_m(n)",
+        "rationale": "log_m(n) is equal to 2k. Divide by 2; do not multiply."
       },
       {
         "id": "C",
-        "text": "log_4(8) = 3/2",
-        "rationale": "Correct."
+        "text": "k = log_n(m)/2",
+        "rationale": "The base of the power, m, is the base of the logarithm."
       },
       {
         "id": "D",
-        "text": "log_4(3/2) = 8",
-        "rationale": "The argument is 8."
+        "text": "k = log_m(n)/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "b^y = x ⇔ log_b(x) = y, so log_4(8) = 3/2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Write the power as a logarithm: log_m(n) = 2k. Divide by 2: k = log_m(n)/2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "log_4(8) = 3/2"
+    "answer_verification": "k = log_m(n)/2"
   },
   {
     "question_id": "act-math-logarithms-hard-q09",
@@ -371,38 +371,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "Which of the following is equivalent to log_3(a^5/x^3) for positive a and x?",
+    "prompt": "For a positive number n, which of the following is equal to log₅(125n³)?",
     "choices": [
       {
         "id": "A",
-        "text": "5·log_3(a) / (3·log_3(x))",
-        "rationale": "Quotient inside becomes subtraction outside, not division."
+        "text": "3 · (3 + log₅(n))",
+        "rationale": "The exponent 3 belongs to n only, not to 125."
       },
       {
         "id": "B",
-        "text": "5·log_3(a) − 3·log_3(x)",
+        "text": "3 + 3 · log₅(n)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(5/3)·log_3(a/x)",
-        "rationale": "Each exponent applies to its own log."
+        "text": "9 · log₅(n)",
+        "rationale": "log₅(125) is the number 3. It is added; it does not join the other factor."
       },
       {
         "id": "D",
-        "text": "5·log_3(a) + 3·log_3(x)",
-        "rationale": "A quotient gives a difference of logs."
+        "text": "125 + 3 · log₅(n)",
+        "rationale": "log₅(125) is 3, not 125."
       }
     ],
     "correct_choice": "B",
-    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 5·log_3(a) − 3·log_3(x).",
-    "estimated_time_seconds": 90,
+    "explanation": "The logarithm of the product is log₅(125) + log₅(n³). The first is 3, because 5³ = 125, and the second is 3 · log₅(n).",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "5·log_3(a) − 3·log_3(x)"
+    "answer_verification": "3 + 3 · log₅(n)"
   },
   {
     "question_id": "act-math-logarithms-hard-q10",
@@ -414,40 +414,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to 8^x = 25?",
+    "prompt": "What value of x satisfies the equation log₅(x) − log₅(5) = 4?",
     "choices": [
       {
         "id": "A",
-        "text": "x = log(25)/log(8)",
+        "text": "3,125",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "x = log(25/8)",
-        "rationale": "x = log c ÷ log b, not log(c ÷ b)."
+        "text": "625",
+        "rationale": "That leaves out log₅(5)."
       },
       {
         "id": "C",
-        "text": "x = log(25) − log(8)",
-        "rationale": "Divide the logs; don't subtract."
+        "text": "630",
+        "rationale": "Subtracting logarithms does not subtract the numbers inside; it divides them."
       },
       {
         "id": "D",
-        "text": "x = log(8)/log(25)",
-        "rationale": "Taking logs gives x·log(8) = log(25), so x = log(25)/log(8)."
+        "text": "125",
+        "rationale": "Subtracting the logarithms divides the numbers inside: log₅(x/5) = 4."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Take the log of both sides: x·log 8 = log 25, so x = log(25)/log(8).",
-    "estimated_time_seconds": 90,
+    "explanation": "Put the two logarithms together: log₅(x/5) = 4. So x/5 = 5⁴ = 625 and x = 3,125.",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x = log(25)/log(8)"
+    "answer_verification": "3,125"
   },
   {
     "question_id": "act-math-logarithms-hard-q11",
@@ -459,40 +459,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "An account earning 4% interest compounded annually grows from $1000 to $1000(1.04)^t after t years. Which expression gives the number of years needed for the account to reach $2000?",
+    "prompt": "A herd of 3,000 deer grows by 2% a year, so after t years it has 3000(1.02)ᵗ deer. Which expression gives the value of t at which the herd has 6,000 deer?",
     "choices": [
       {
         "id": "A",
-        "text": "t = 2/1.04",
-        "rationale": "t is an exponent; use logarithms."
+        "text": "2/1.02",
+        "rationale": "t is an exponent. It is found with a logarithm, not by dividing."
       },
       {
         "id": "B",
-        "text": "t = log(1.04)/log(2)",
-        "rationale": "Solve (1.04)^t = 2 by taking logs: t·log(1.04) = log 2."
+        "text": "log(2/1.02)",
+        "rationale": "The logarithm of a quotient is a difference of logarithms, not their quotient."
       },
       {
         "id": "C",
-        "text": "t = log(2)/log(1.04)",
-        "rationale": "Correct."
+        "text": "log(6000)/log(1.02)",
+        "rationale": "Divide both sides by 3,000 before taking logarithms."
       },
       {
         "id": "D",
-        "text": "t = log(2·1.04)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "log(2)/log(1.02)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "1000(1.04)^t = 2000 → (1.04)^t = 2 → t·log(1.04) = log 2 → t = log(2)/log(1.04).",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "Solve 3000(1.02)ᵗ = 6000. Divide by 3000: (1.02)ᵗ = 2. Take logarithms: t · log(1.02) = log(2). So t = log(2)/log(1.02).",
+    "estimated_time_seconds": 105,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "t = log(2)/log(1.04)"
+    "answer_verification": "log(2)/log(1.02)"
   },
   {
     "question_id": "act-math-logarithms-hard-q12",
@@ -504,40 +504,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(3x − 3) = 44?",
+    "prompt": "Which of the following is the solution to the equation e^(8x − 7) = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(44 + 3)/3",
-        "rationale": "ln applies to 44 alone; move −3 afterward."
-      },
-      {
-        "id": "B",
-        "text": "x = (ln(44) − 3)/3",
-        "rationale": "Subtract −3 after taking ln; the sign is wrong."
-      },
-      {
-        "id": "C",
-        "text": "x = (ln(44) + 3)/3",
+        "text": "x = (ln(5) + 7)/8",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x = ln(5 + 7)/8",
+        "rationale": "ln belongs to 5 alone. The 7 is added afterward."
+      },
+      {
+        "id": "C",
+        "text": "x = (log(5) + 7)/8",
+        "rationale": "The base of the power is e, so it takes the natural logarithm, ln."
+      },
+      {
         "id": "D",
-        "text": "x = ln(44)/3 − 3",
-        "rationale": "Divide the whole expression ln(44) − (−3) by 3."
+        "text": "x = (ln(5) − 7)/8",
+        "rationale": "Moving −7 to the other side changes its sign."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "ln both sides: 3x − 3 = ln(44), so x = (ln(44) + 3)/3.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Take ln of both sides: 8x − 7 = ln(5). So 8x = ln(5) + 7, and x = (ln(5) + 7)/8.",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = (ln(44) + 3)/3"
+    "answer_verification": "x = (ln(5) + 7)/8"
   },
   {
     "question_id": "act-math-logarithms-hard-q13",
@@ -549,40 +549,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_3(243)?",
+    "prompt": "What is the value of log₃(1,944) − log₃(8)?",
     "choices": [
       {
         "id": "A",
-        "text": "243",
-        "rationale": "That is the argument, not the logarithm."
+        "text": "1,936",
+        "rationale": "That subtracts the numbers inside. The difference of the logarithms is the logarithm of their quotient."
       },
       {
         "id": "B",
+        "text": "243",
+        "rationale": "That is the quotient of the numbers inside. Find the exponent that turns 3 into it."
+      },
+      {
+        "id": "C",
         "text": "5",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "3",
-        "rationale": "Check the operation."
-      },
-      {
         "id": "D",
         "text": "4",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "rationale": "3⁴ is 81, not 243."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "243 = 3^5, so the logarithm is 5.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "Subtracting logarithms with the same base divides the numbers inside: log₃(1,944 ÷ 8) = log₃(243). Since 3⁵ = 243, the value is 5.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "5"
   },
   {
     "question_id": "act-math-logarithms-hard-q14",
@@ -594,40 +594,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "convert_forms",
-    "prompt": "If log_9(y) = 4, which of the following gives y?",
+    "prompt": "The letters a, c, and t stand for positive numbers, and a is not equal to 1. If a^(5t) = c, which of the following gives t in terms of a and c?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 9·4",
-        "rationale": "A logarithm is an exponent."
+        "text": "t = log_c(a)/5",
+        "rationale": "The base of the power, a, is the base of the logarithm."
       },
       {
         "id": "B",
-        "text": "y = 9^4",
-        "rationale": "Correct."
+        "text": "t = log_a(c/5)",
+        "rationale": "The logarithm is divided by 5, not the number inside it."
       },
       {
         "id": "C",
-        "text": "y = 4^9",
-        "rationale": "The log's base is the base of the power."
+        "text": "t = c/(5a)",
+        "rationale": "5t is an exponent, not a factor, so a logarithm is needed."
       },
       {
         "id": "D",
-        "text": "y = 4/9",
-        "rationale": "Rewrite as a power: y = 9^4."
+        "text": "t = log_a(c)/5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "log_9(y) = 4 means 9^4 = y.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Write the power as a logarithm: log_a(c) = 5t. Divide by 5: t = log_a(c)/5.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "y = 9^4"
+    "answer_verification": "t = log_a(c)/5"
   },
   {
     "question_id": "act-math-logarithms-hard-q15",
@@ -641,38 +641,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "Which of the following is equivalent to log_2(m^5/a^2) for positive m and a?",
+    "prompt": "For positive numbers a and x, which of the following is equal to log₅(a² · √x)?",
     "choices": [
       {
         "id": "A",
-        "text": "5·log_2(m) − 2·log_2(a)",
-        "rationale": "Correct."
+        "text": "2 · log₅(a) · (1/2) · log₅(x)",
+        "rationale": "The logarithm of a product is a sum, not a product."
       },
       {
         "id": "B",
-        "text": "5·log_2(m) + 2·log_2(a)",
-        "rationale": "A quotient gives a difference of logs."
+        "text": "2 · log₅(a) + 2 · log₅(x)",
+        "rationale": "A square root is the power 1/2, not the power 2."
       },
       {
         "id": "C",
-        "text": "5·log_2(m) / (2·log_2(a))",
-        "rationale": "Quotient inside becomes subtraction outside, not division."
+        "text": "(2/2) · log₅(ax)",
+        "rationale": "The root covers x only, and the exponent 2 belongs to a only."
       },
       {
         "id": "D",
-        "text": "(5/2)·log_2(m/a)",
-        "rationale": "Each exponent applies to its own log."
+        "text": "2 · log₅(a) + (1/2) · log₅(x)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log(p^k/q^j) = log(p^k) − log(q^j) = 5·log_2(m) − 2·log_2(a).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "√x is x to the power 1/2. The logarithm of the product is log₅(a²) + log₅(x^(1/2)) = 2 · log₅(a) + (1/2) · log₅(x).",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "5·log_2(m) − 2·log_2(a)"
+    "answer_verification": "2 · log₅(a) + (1/2) · log₅(x)"
   },
   {
     "question_id": "act-math-logarithms-hard-q16",
@@ -686,38 +686,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to 3^x = 4?",
+    "prompt": "Which of the following is the solution to the equation 2^(4x) = 42?",
     "choices": [
       {
         "id": "A",
-        "text": "x = log(4/3)",
-        "rationale": "x = log c ÷ log b, not log(c ÷ b)."
+        "text": "x = 42/8",
+        "rationale": "x is in the exponent. It is found with a logarithm, not by dividing."
       },
       {
         "id": "B",
-        "text": "x = log(4) − log(3)",
-        "rationale": "Divide the logs; don't subtract."
+        "text": "x = log(2)/(4 · log(42))",
+        "rationale": "That is upside down. Taking logarithms gives 4x · log(2) = log(42)."
       },
       {
         "id": "C",
-        "text": "x = log(4)/log(3)",
+        "text": "x = log(42)/(4 · log(2))",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x = log(3)/log(4)",
-        "rationale": "Taking logs gives x·log(3) = log(4), so x = log(4)/log(3)."
+        "text": "x = log(42/8)",
+        "rationale": "The logarithm of a quotient is a difference of logarithms, not their quotient."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Take the log of both sides: x·log 3 = log 4, so x = log(4)/log(3).",
-    "estimated_time_seconds": 90,
+    "explanation": "Take the logarithm of both sides: 4x · log(2) = log(42). Divide by 4 · log(2): x = log(42)/(4 · log(2)).",
+    "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x = log(4)/log(3)"
+    "answer_verification": "x = log(42)/(4 · log(2))"
   },
   {
     "question_id": "act-math-logarithms-hard-q17",
@@ -729,40 +729,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "An account earning 5% interest compounded annually grows from $2500 to $2500(1.05)^t after t years. Which expression gives the number of years needed for the account to reach $12500?",
+    "prompt": "An account starts with $1,500 and earns 6% interest once a year, so after t years it holds 1500(1.06)ᵗ dollars. Which expression gives the value of t at which the account holds $3,000?",
     "choices": [
       {
         "id": "A",
-        "text": "t = 5/1.05",
-        "rationale": "t is an exponent; use logarithms."
+        "text": "log(2) + log(1.06)",
+        "rationale": "log(1.06) multiplies t, so divide by it; do not add it."
       },
       {
         "id": "B",
-        "text": "t = log(5)/log(1.05)",
+        "text": "log(2)/log(1.06)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "t = log(5·1.05)",
-        "rationale": "Divide the logs; don't multiply the arguments."
+        "text": "log(3000)/log(1.06)",
+        "rationale": "Divide both sides by 1,500 before taking logarithms."
       },
       {
         "id": "D",
-        "text": "t = log(1.05)/log(5)",
-        "rationale": "Solve (1.05)^t = 5 by taking logs: t·log(1.05) = log 5."
+        "text": "log(1500)/log(1.06)",
+        "rationale": "Divide by 1,500; do not subtract it."
       }
     ],
     "correct_choice": "B",
-    "explanation": "2500(1.05)^t = 12500 → (1.05)^t = 5 → t·log(1.05) = log 5 → t = log(5)/log(1.05).",
-    "estimated_time_seconds": 100,
+    "explanation": "Solve 1500(1.06)ᵗ = 3000. Divide by 1500: (1.06)ᵗ = 2. Take logarithms: t · log(1.06) = log(2). So t = log(2)/log(1.06).",
+    "estimated_time_seconds": 105,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "t = log(5)/log(1.05)"
+    "answer_verification": "log(2)/log(1.06)"
   },
   {
     "question_id": "act-math-logarithms-hard-q18",
@@ -774,40 +774,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^(3x − 5) = 41?",
+    "prompt": "Which of the following is the solution to the equation e^(3x + 8) = 43?",
     "choices": [
       {
         "id": "A",
-        "text": "x = ln(41)/3 − 5",
-        "rationale": "Divide the whole expression ln(41) − (−5) by 3."
-      },
-      {
-        "id": "B",
-        "text": "x = (ln(41) + 5)/3",
+        "text": "x = (ln(43) − 8)/3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x = ln(43)/3 − 8",
+        "rationale": "Both terms are divided by 3, not only ln(43)."
+      },
+      {
         "id": "C",
-        "text": "x = (ln(41) − 5)/3",
-        "rationale": "Subtract −5 after taking ln; the sign is wrong."
+        "text": "x = ln(43 − 8)/3",
+        "rationale": "ln belongs to 43 alone. The 8 is subtracted afterward."
       },
       {
         "id": "D",
-        "text": "x = ln(41 + 5)/3",
-        "rationale": "ln applies to 41 alone; move −5 afterward."
+        "text": "x = (ln(43) + 8)/3",
+        "rationale": "Moving 8 to the other side changes its sign."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "ln both sides: 3x − 5 = ln(41), so x = (ln(41) + 5)/3.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Take ln of both sides: 3x + 8 = ln(43). So 3x = ln(43) − 8, and x = (ln(43) − 8)/3.",
+    "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = (ln(41) + 5)/3"
+    "answer_verification": "x = (ln(43) − 8)/3"
   },
   {
     "question_id": "act-math-logarithms-hard-q19",
@@ -819,40 +819,40 @@
     "lesson_id": "act-math-logarithms-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_3(9/27)?",
+    "prompt": "What is the value of log₆(54) + log₆(24)?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Check the operation."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "That is the argument, not the logarithm."
-      },
-      {
-        "id": "C",
-        "text": "−1",
+        "text": "4",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1,296",
+        "rationale": "That is the product of the numbers inside. Find the exponent that turns 6 into it."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "6³ is 216, not 1,296."
+      },
+      {
         "id": "D",
-        "text": "2/3",
-        "rationale": "Logs of a product add; logs of a quotient subtract (exponents, not multiply/divide)."
+        "text": "78",
+        "rationale": "That adds the numbers inside. The sum of the logarithms is the logarithm of their product."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "9/27 = 3^−1, so the logarithm is −1.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Adding logarithms with the same base multiplies the numbers inside: log₆(54 · 24) = log₆(1,296). Since 6⁴ = 1,296, the value is 4.",
+    "estimated_time_seconds": 90,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "4"
   },
   {
     "question_id": "act-math-logarithms-hard-q20",
@@ -866,37 +866,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convert_forms",
-    "prompt": "If log_3(y) = 9, which of the following gives y?",
+    "prompt": "Which of the following equations is equivalent to 8^(5/3) = 32?",
     "choices": [
       {
         "id": "A",
-        "text": "y = 3·9",
-        "rationale": "A logarithm is an exponent."
+        "text": "log₈(5/3) = 32",
+        "rationale": "That says that 8 to the power 32 is 5/3. The number inside the logarithm is the result of the power."
       },
       {
         "id": "B",
-        "text": "y = 3^9",
-        "rationale": "Correct."
+        "text": "log₃₂(8) = 5/3",
+        "rationale": "That says that 32 to the power 5/3 is 8. The base is 8."
       },
       {
         "id": "C",
-        "text": "y = 9^3",
-        "rationale": "The log's base is the base of the power."
+        "text": "log₈(32) = 5/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "y = 9/3",
-        "rationale": "Rewrite as a power: y = 3^9."
+        "text": "log₈(32) = 3/5",
+        "rationale": "The logarithm is equal to the exponent, 5/3, not to its reciprocal."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "log_3(y) = 9 means 3^9 = y.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The logarithm with base 8 is the exponent that is put on 8. That exponent is 5/3 and the result is 32, so log₈(32) = 5/3.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "y = 3^9"
+    "answer_verification": "log₈(32) = 5/3"
   }
 ]

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "Which is an antiderivative of cos(5x)?",
+    "prompt": "Which is an antiderivative of cos(7x)?",
     "choices": [
       {
         "id": "A",
-        "text": "(1/5)sin(5x)",
-        "rationale": "Correct."
+        "text": "−(1/7) sin(7x)",
+        "rationale": "Check the sign: the derivative of sin(7x) is 7 times cos(7x)."
       },
       {
         "id": "B",
-        "text": "−(1/5)sin(5x)",
-        "rationale": "Check the sign by differentiating your answer."
+        "text": "sin(7x)",
+        "rationale": "Its derivative is 7 cos(7x), too large by a factor of 7."
       },
       {
         "id": "C",
-        "text": "5sin(5x)",
-        "rationale": "Divide by the inside constant; differentiating would multiply by it."
+        "text": "7 sin(7x)",
+        "rationale": "Divide by 7. Multiplying by 7 is for derivatives."
       },
       {
         "id": "D",
-        "text": "sin(5x)",
-        "rationale": "Its derivative is too large by a factor of 5."
+        "text": "(1/7) sin(7x)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Let u = 5x, so dx = du/5. Differentiating (1/5)sin(5x) returns cos(5x).",
+    "correct_choice": "D",
+    "explanation": "Let u = 7x, so dx = du/7. Check: the derivative of (1/7) sin(7x) is cos(7x).",
     "estimated_time_seconds": 80,
     "tags": [
       "substitution",
       "family:in_substitution"
     ],
-    "answer_verification": "(1/5)sin(5x)"
+    "answer_verification": "(1/7) sin(7x)"
   },
   {
     "question_id": "apcalcbc-calc-substitution-easy-q02",
@@ -55,310 +55,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "Using the substitution u = x² + 5, the integral from 0 to 3 of 2x(x² + 5)⁵ dx becomes which integral?",
+    "prompt": "Using the substitution u = x² + 4, the integral from 0 to 2 of 2x(x² + 4)³ dx becomes which integral?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 5 to 14 of 2u⁵ du",
-        "rationale": "du = 2x dx already accounts for the factor 2x."
+        "text": "The integral from 0 to 2 of u³ du",
+        "rationale": "Those are values of x. With u = x² + 4 the limits become 4 and 8."
       },
       {
         "id": "B",
-        "text": "The integral from 5 to 14 of u⁵ du",
-        "rationale": "Correct."
+        "text": "The integral from 0 to 4 of u³ du",
+        "rationale": "u is x² + 4, not x²: add 4 to each limit."
       },
       {
         "id": "C",
-        "text": "The integral from 0 to 3 of u⁵ du",
-        "rationale": "Change the limits to values of u."
+        "text": "The integral from 4 to 8 of u³ du",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The integral from 0 to 9 of u⁵ du",
-        "rationale": "u = x² + 5, so add 5 to each limit."
+        "text": "The integral from 4 to 8 of 2u³ du",
+        "rationale": "du = 2x dx, so 2x dx is du."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "du = 2x dx. When x = 0, u = 5; when x = 3, u = 14. So the integral is ∫ u⁵ du from 5 to 14.",
+    "correct_choice": "C",
+    "explanation": "du = 2x dx, so 2x dx = du. When x = 0, u = 4; when x = 2, u = 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "substitution",
       "family:in_usub_bounds"
     ],
-    "answer_verification": "The integral from 5 to 14 of u⁵ du"
+    "answer_verification": "The integral from 4 to 8 of u³ du"
   },
   {
     "question_id": "apcalcbc-calc-substitution-easy-q03",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "antiderivative_forms",
-    "prompt": "What is the indefinite integral of 7/x dx, for x > 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−7/x² + C",
-        "rationale": "That is the derivative of 7/x."
-      },
-      {
-        "id": "B",
-        "text": "ln(7x) + C",
-        "rationale": "The constant multiplies the logarithm."
-      },
-      {
-        "id": "C",
-        "text": "7 ln x + C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7x⁰ + C",
-        "rationale": "The power rule fails for x⁻¹; the antiderivative is a logarithm."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "∫ (1/x) dx = ln x + C for x > 0, so ∫ 7/x dx = 7 ln x + C.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "antiderivative",
-      "logarithm",
-      "family:in_antideriv_forms"
-    ],
-    "answer_verification": "7 ln x + C"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q04",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "Which is an antiderivative of e^(2x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−(1/2)e^(2x)",
-        "rationale": "Check the sign by differentiating your answer."
-      },
-      {
-        "id": "B",
-        "text": "(1/2)e^(2x)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2e^(2x)",
-        "rationale": "Divide by the inside constant; differentiating would multiply by it."
-      },
-      {
-        "id": "D",
-        "text": "e^(2x)",
-        "rationale": "Its derivative is too large by a factor of 2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Let u = 2x, so dx = du/2. Differentiating (1/2)e^(2x) returns e^(2x).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "substitution",
-      "family:in_substitution"
-    ],
-    "answer_verification": "(1/2)e^(2x)"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "Using the substitution u = x² + 6, the integral from 0 to 4 of 2x(x² + 6)⁴ dx becomes which integral?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 6 to 22 of 2u⁴ du",
-        "rationale": "du = 2x dx already accounts for the factor 2x."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 6 to 22 of u⁴ du",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 0 to 16 of u⁴ du",
-        "rationale": "u = x² + 6, so add 6 to each limit."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 0 to 4 of u⁴ du",
-        "rationale": "Change the limits to values of u."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "du = 2x dx. When x = 0, u = 6; when x = 4, u = 22. So the integral is ∫ u⁴ du from 6 to 22.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "substitution",
-      "family:in_usub_bounds"
-    ],
-    "answer_verification": "The integral from 6 to 22 of u⁴ du"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "antiderivative_forms",
-    "prompt": "What is the indefinite integral of 7e^(6x) dx?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "42e^(6x) + C",
-        "rationale": "That is the derivative; integrate by dividing by 6."
-      },
-      {
-        "id": "B",
-        "text": "7e^(6x) + C",
-        "rationale": "Divide by the coefficient of x in the exponent."
-      },
-      {
-        "id": "C",
-        "text": "(7/6)e^(6x) + C",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7e^(7x)/7 + C",
-        "rationale": "The power rule does not apply to exponentials."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "∫ e^(ax) dx = e^(ax)/a + C, so the answer is (7/6)e^(6x) + C.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "antiderivative",
-      "family:in_antideriv_forms"
-    ],
-    "answer_verification": "(7/6)e^(6x) + C"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "Which is an antiderivative of e^(8x)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−(1/8)e^(8x)",
-        "rationale": "Check the sign by differentiating your answer."
-      },
-      {
-        "id": "B",
-        "text": "e^(8x)",
-        "rationale": "Its derivative is too large by a factor of 8."
-      },
-      {
-        "id": "C",
-        "text": "(1/8)e^(8x)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "8e^(8x)",
-        "rationale": "Divide by the inside constant; differentiating would multiply by it."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Let u = 8x, so dx = du/8. Differentiating (1/8)e^(8x) returns e^(8x).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "substitution",
-      "family:in_substitution"
-    ],
-    "answer_verification": "(1/8)e^(8x)"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "substitution",
-    "lesson_id": "apcalcbc-calc-substitution-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "substitution",
-    "prompt": "Using the substitution u = x² + 3, the integral from 0 to 4 of 2x(x² + 3)³ dx becomes which integral?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The integral from 0 to 4 of u³ du",
-        "rationale": "Change the limits to values of u."
-      },
-      {
-        "id": "B",
-        "text": "The integral from 3 to 19 of u³ du",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The integral from 3 to 19 of 2u³ du",
-        "rationale": "du = 2x dx already accounts for the factor 2x."
-      },
-      {
-        "id": "D",
-        "text": "The integral from 0 to 16 of u³ du",
-        "rationale": "u = x² + 3, so add 3 to each limit."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "du = 2x dx. When x = 0, u = 3; when x = 4, u = 19. So the integral is ∫ u³ du from 3 to 19.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "substitution",
-      "family:in_usub_bounds"
-    ],
-    "answer_verification": "The integral from 3 to 19 of u³ du"
-  },
-  {
-    "question_id": "apcalcbc-calc-substitution-easy-q09",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -373,13 +104,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "ln(3x) + C",
-        "rationale": "The constant multiplies the logarithm."
+        "text": "3 ln(x²) + C",
+        "rationale": "That equals 6 ln x, and its derivative is 6/x."
       },
       {
         "id": "B",
-        "text": "3x⁰ + C",
-        "rationale": "The power rule fails for x⁻¹; the antiderivative is a logarithm."
+        "text": "ln(3x) + C",
+        "rationale": "Its derivative is 1/x. The factor 3 stays in front."
       },
       {
         "id": "C",
@@ -393,7 +124,7 @@
       }
     ],
     "correct_choice": "C",
-    "explanation": "∫ (1/x) dx = ln x + C for x > 0, so ∫ 3/x dx = 3 ln x + C.",
+    "explanation": "The derivative of ln x is 1/x, so an antiderivative of 3/x is 3 ln x.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
@@ -404,7 +135,141 @@
     "answer_verification": "3 ln x + C"
   },
   {
-    "question_id": "apcalcbc-calc-substitution-easy-q10",
+    "question_id": "apcalcbc-calc-substitution-easy-q04",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "Which is an antiderivative of e^(4x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "e^(4x)",
+        "rationale": "Its derivative is 4e^(4x), too large by a factor of 4."
+      },
+      {
+        "id": "B",
+        "text": "4e^(4x)",
+        "rationale": "Divide by 4. Multiplying by 4 is for derivatives."
+      },
+      {
+        "id": "C",
+        "text": "(1/4)e^(4x)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(1/5)e^(5x)",
+        "rationale": "The power rule is for powers of x. The exponent of e does not change."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Let u = 4x, so dx = du/4. Check: the derivative of (1/4)e^(4x) is e^(4x).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "substitution",
+      "family:in_substitution"
+    ],
+    "answer_verification": "(1/4)e^(4x)"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "Using the substitution u = x² + 1, the integral from 0 to 2 of 2x(x² + 1)² dx becomes which integral?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 1 to 5 of u² du",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 1 to 5 of 2u² du",
+        "rationale": "du = 2x dx, so 2x dx is du."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 0 to 4 of u² du",
+        "rationale": "u is x² + 1, not x²: add 1 to each limit."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 0 to 2 of u² du",
+        "rationale": "Those are values of x. With u = x² + 1 the limits become 1 and 5."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "du = 2x dx, so 2x dx = du. When x = 0, u = 1; when x = 2, u = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "substitution",
+      "family:in_usub_bounds"
+    ],
+    "answer_verification": "The integral from 1 to 5 of u² du"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "antiderivative_forms",
+    "prompt": "What is the indefinite integral of 2/x⁵ dx?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2 ln(x⁵) + C",
+        "rationale": "The logarithm is for 1/x only. Here the power rule works."
+      },
+      {
+        "id": "B",
+        "text": "−10/x⁶ + C",
+        "rationale": "That is the derivative."
+      },
+      {
+        "id": "C",
+        "text": "−1/(3x⁶) + C",
+        "rationale": "Adding 1 to −5 gives −4, not −6."
+      },
+      {
+        "id": "D",
+        "text": "−1/(2x⁴) + C",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "2/x⁵ = 2x⁻⁵. Add 1 to the exponent and divide by the new exponent, −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "antiderivative",
+      "family:in_antideriv_forms"
+    ],
+    "answer_verification": "−1/(2x⁴) + C"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q07",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -419,33 +284,168 @@
     "choices": [
       {
         "id": "A",
-        "text": "−(1/3)cos(3x)",
+        "text": "−(1/3) cos(3x)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−3cos(3x)",
-        "rationale": "Divide by the inside constant; differentiating would multiply by it."
+        "text": "(1/3) cos(3x)",
+        "rationale": "Check the sign: the derivative of cos(3x) is 3 times −sin(3x)."
       },
       {
         "id": "C",
-        "text": "(1/3)cos(3x)",
-        "rationale": "Check the sign by differentiating your answer."
+        "text": "−3 cos(3x)",
+        "rationale": "Divide by 3. Multiplying by 3 is for derivatives."
       },
       {
         "id": "D",
         "text": "−cos(3x)",
-        "rationale": "Its derivative is too large by a factor of 3."
+        "rationale": "Its derivative is 3 sin(3x), too large by a factor of 3."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Let u = 3x, so dx = du/3. Differentiating −(1/3)cos(3x) returns sin(3x).",
+    "explanation": "Let u = 3x, so dx = du/3. Check: the derivative of −(1/3) cos(3x) is sin(3x).",
     "estimated_time_seconds": 80,
     "tags": [
       "substitution",
       "family:in_substitution"
     ],
-    "answer_verification": "−(1/3)cos(3x)"
+    "answer_verification": "−(1/3) cos(3x)"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "Using the substitution u = x² + 4, the integral from 0 to 4 of 2x(x² + 4)⁵ dx becomes which integral?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The integral from 0 to 4 of u⁵ du",
+        "rationale": "Those are values of x. With u = x² + 4 the limits become 4 and 20."
+      },
+      {
+        "id": "B",
+        "text": "The integral from 4 to 20 of 2u⁵ du",
+        "rationale": "du = 2x dx, so 2x dx is du."
+      },
+      {
+        "id": "C",
+        "text": "The integral from 0 to 16 of u⁵ du",
+        "rationale": "u is x² + 4, not x²: add 4 to each limit."
+      },
+      {
+        "id": "D",
+        "text": "The integral from 4 to 20 of u⁵ du",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "du = 2x dx, so 2x dx = du. When x = 0, u = 4; when x = 4, u = 20.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "substitution",
+      "family:in_usub_bounds"
+    ],
+    "answer_verification": "The integral from 4 to 20 of u⁵ du"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "antiderivative_forms",
+    "prompt": "What is the indefinite integral of 7/x dx, for x > 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7 ln(x²) + C",
+        "rationale": "That equals 14 ln x, and its derivative is 14/x."
+      },
+      {
+        "id": "B",
+        "text": "ln(7x) + C",
+        "rationale": "Its derivative is 1/x. The factor 7 stays in front."
+      },
+      {
+        "id": "C",
+        "text": "−7/x² + C",
+        "rationale": "That is the derivative of 7/x."
+      },
+      {
+        "id": "D",
+        "text": "7 ln x + C",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The derivative of ln x is 1/x, so an antiderivative of 7/x is 7 ln x.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "antiderivative",
+      "logarithm",
+      "family:in_antideriv_forms"
+    ],
+    "answer_verification": "7 ln x + C"
+  },
+  {
+    "question_id": "apcalcbc-calc-substitution-easy-q10",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "substitution",
+    "lesson_id": "apcalcbc-calc-substitution-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "substitution",
+    "prompt": "Which is an antiderivative of sin(9x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−9 cos(9x)",
+        "rationale": "Divide by 9. Multiplying by 9 is for derivatives."
+      },
+      {
+        "id": "B",
+        "text": "(1/9) cos(9x)",
+        "rationale": "Check the sign: the derivative of cos(9x) is 9 times −sin(9x)."
+      },
+      {
+        "id": "C",
+        "text": "−(1/9) cos(9x)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−cos(9x)",
+        "rationale": "Its derivative is 9 sin(9x), too large by a factor of 9."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Let u = 9x, so dx = du/9. Check: the derivative of −(1/9) cos(9x) is sin(9x).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "substitution",
+      "family:in_substitution"
+    ],
+    "answer_verification": "−(1/9) cos(9x)"
   },
   {
     "question_id": "apcalcbc-calc-substitution-easy-q11",
@@ -459,38 +459,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "substitution",
-    "prompt": "Using the substitution u = x² + 3, the integral from 0 to 2 of 2x(x² + 3)⁴ dx becomes which integral?",
+    "prompt": "Using the substitution u = x² + 2, the integral from 0 to 3 of 2x(x² + 2)⁵ dx becomes which integral?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral from 3 to 7 of 2u⁴ du",
-        "rationale": "du = 2x dx already accounts for the factor 2x."
+        "text": "The integral from 0 to 9 of u⁵ du",
+        "rationale": "u is x² + 2, not x²: add 2 to each limit."
       },
       {
         "id": "B",
-        "text": "The integral from 0 to 4 of u⁴ du",
-        "rationale": "u = x² + 3, so add 3 to each limit."
+        "text": "The integral from 0 to 3 of u⁵ du",
+        "rationale": "Those are values of x. With u = x² + 2 the limits become 2 and 11."
       },
       {
         "id": "C",
-        "text": "The integral from 3 to 7 of u⁴ du",
-        "rationale": "Correct."
+        "text": "The integral from 2 to 11 of 2u⁵ du",
+        "rationale": "du = 2x dx, so 2x dx is du."
       },
       {
         "id": "D",
-        "text": "The integral from 0 to 2 of u⁴ du",
-        "rationale": "Change the limits to values of u."
+        "text": "The integral from 2 to 11 of u⁵ du",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "du = 2x dx. When x = 0, u = 3; when x = 2, u = 7. So the integral is ∫ u⁴ du from 3 to 7.",
+    "correct_choice": "D",
+    "explanation": "du = 2x dx, so 2x dx = du. When x = 0, u = 2; when x = 3, u = 11.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "substitution",
       "family:in_usub_bounds"
     ],
-    "answer_verification": "The integral from 3 to 7 of u⁴ du"
+    "answer_verification": "The integral from 2 to 11 of u⁵ du"
   },
   {
     "question_id": "apcalcbc-calc-substitution-easy-q12",
@@ -504,38 +504,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "antiderivative_forms",
-    "prompt": "What is the indefinite integral of 2/x dx, for x > 0?",
+    "prompt": "What is the indefinite integral of 8/x⁴ dx?",
     "choices": [
       {
         "id": "A",
-        "text": "2 ln x + C",
-        "rationale": "Correct."
+        "text": "−8/(5x⁵) + C",
+        "rationale": "Adding 1 to −4 gives −3, not −5."
       },
       {
         "id": "B",
-        "text": "−2/x² + C",
-        "rationale": "That is the derivative of 2/x."
+        "text": "−32/x⁵ + C",
+        "rationale": "That is the derivative."
       },
       {
         "id": "C",
-        "text": "2x⁰ + C",
-        "rationale": "The power rule fails for x⁻¹; the antiderivative is a logarithm."
+        "text": "8 ln(x⁴) + C",
+        "rationale": "The logarithm is for 1/x only. Here the power rule works."
       },
       {
         "id": "D",
-        "text": "ln(2x) + C",
-        "rationale": "The constant multiplies the logarithm."
+        "text": "−8/(3x³) + C",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "∫ (1/x) dx = ln x + C for x > 0, so ∫ 2/x dx = 2 ln x + C.",
+    "correct_choice": "D",
+    "explanation": "8/x⁴ = 8x⁻⁴. Add 1 to the exponent and divide by the new exponent, −3.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "antiderivative",
-      "logarithm",
       "family:in_antideriv_forms"
     ],
-    "answer_verification": "2 ln x + C"
+    "answer_verification": "−8/(3x³) + C"
   }
 ]
