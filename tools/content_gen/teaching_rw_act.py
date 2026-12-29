@@ -36,7 +36,7 @@ TEACHING_ACT = {
             {"title": "Two, or three or more",
              "body": ("Use -er or 'more' when exactly two things are compared and -est or 'most' for "
                       "three or more. Mark a comparison once: 'more shorter' and 'most tallest' are "
-                      "always wrong. An adverb in -ly takes 'more' or 'most': she reads more quickly than he does."),
+                      "always wrong. Most adverbs in -ly take 'more' or 'most': she reads more quickly than he does."),
              "key_points": ["Of the two routes, the coastal one is SHORTER.",
                             "Of the three routes, the coastal one is the SHORTEST."]},
             {"title": "The exact word, and only once",

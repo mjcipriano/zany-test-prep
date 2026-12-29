@@ -252,7 +252,7 @@ PASSAGES2 = [
               "A grandmother teaches her grandson that hard work matters more than a prize."],
              2,
              ["She plans next year's entry at the end, and he has not tried to talk her out of anything.",
-              "He checked the cloth and the soil every night; the pumpkin was sound, only smaller than another.",
+              "He checked the cloth every night and the soil every morning; the pumpkin was sound, only smaller than another.",
               "Correct. The passage begins with her “settled view” and ends with “I couldn't have done it.”",
               "No such lesson is stated, and it is she who learns something."],
              "Set the first paragraph beside the last line: the opinion that she starts with is the one "
