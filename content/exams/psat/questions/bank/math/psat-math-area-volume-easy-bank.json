@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 6-foot by 6-foot rectangle from one corner of a 10-foot by 15-foot rectangle. What is the area of the floor, in square feet?",
+    "prompt": "An L-shaped floor is formed by removing a 3-foot by 9-foot rectangle from one corner of a 16-foot by 18-foot rectangle. What is the area of the floor, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "114",
+        "text": "261",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "36",
-        "rationale": "Only one corner rectangle is removed, not strips along two sides."
+        "text": "288",
+        "rationale": "Subtract the removed corner."
       },
       {
         "id": "C",
-        "text": "138",
-        "rationale": "Subtract the corner's AREA a·b."
+        "text": "27",
+        "rationale": "That is the area of the piece that was removed."
       },
       {
         "id": "D",
-        "text": "150",
-        "rationale": "Subtract the removed corner."
+        "text": "117",
+        "rationale": "Only one corner rectangle is removed, not strips along two sides."
       }
     ],
     "correct_choice": "A",
-    "explanation": "10·15 − 6·6 = 150 − 36 = 114.",
+    "explanation": "16·18 − 3·9 = 288 − 27 = 261.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -43,7 +43,7 @@
       "composite",
       "family:av_composite_shapes"
     ],
-    "answer_verification": "val=114"
+    "answer_verification": "val=261"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0002",
@@ -57,23 +57,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "A rectangle has a length of 4 and a width of 23. What is its area?",
+    "prompt": "An L-shaped floor is formed by removing a 9-foot by 5-foot rectangle from one corner of a 20-foot by 11-foot rectangle. What is the area of the floor, in square feet?",
     "answer": {
       "type": "numeric",
-      "value": 92,
+      "value": 175,
       "accepted": [
-        "92"
+        "175"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 66,
+          "note": "Only one corner rectangle is removed, not strips along two sides."
+        },
+        {
+          "value": 206,
+          "note": "Subtract the area of the corner, 9·5, not its side lengths."
+        },
+        {
+          "value": 220,
+          "note": "Subtract the removed corner."
+        },
+        {
+          "value": 45,
+          "note": "That is the area of the piece that was removed."
+        }
+      ]
     },
-    "explanation": "4 × 23 = 92.",
-    "estimated_time_seconds": 70,
+    "explanation": "20·11 − 9·5 = 220 − 45 = 175.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
+      "composite",
       "grid-in",
-      "family:av_gridin"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=92"
+    "answer_verification": "val=175"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0003",
@@ -87,49 +107,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangle has a length of 8 and a width of 17. What is its perimeter?",
+    "prompt": "A circular piece of radius 37 inches is cut from a square board whose sides equal the circle's diameter. What is the area of the board left over, in square inches, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "33",
-        "rationale": "Both widths and both lengths are counted."
+        "text": "5,476 − 1,369π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Count all four sides."
+        "text": "1,369π − 5,476",
+        "rationale": "Subtract the circle from the square, not the reverse."
       },
       {
         "id": "C",
-        "text": "136",
-        "rationale": "That is the area, not the perimeter."
+        "text": "1,369 − 1,369π",
+        "rationale": "The side of the square is 74, so its area is 5,476."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "Correct."
+        "text": "5,476 − 74π",
+        "rationale": "Use the circle's area πr², not its circumference."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Perimeter = 2(length + width) = 2(8 + 17) = 50.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Square side = diameter = 74, area 5,476; circle area π·37² = 1,369π; shaded = 5,476 − 1,369π.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "rect",
-        "caption": "Rectangle",
-        "labels": {
-          "w": "8",
-          "h": "17"
-        }
-      }
-    },
-    "answer_verification": "val=50"
+    "answer_verification": "5476 − 1369π"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0004",
@@ -143,38 +153,49 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangular sheet of paper 20 inches by 12 inches has a square of side 3 inches cut out of one corner. What is the area, in square inches, of the remaining paper?",
+    "prompt": "A rectangle has a length of 25 and a width of 11. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "237",
-        "rationale": "The cut-out is a square with area s², not s."
-      },
-      {
-        "id": "B",
-        "text": "228",
-        "rationale": "Subtract the square's area, not its perimeter."
-      },
-      {
-        "id": "C",
-        "text": "231",
+        "text": "72",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "275",
+        "rationale": "That is the area, not the perimeter."
+      },
+      {
+        "id": "C",
+        "text": "36",
+        "rationale": "That is only two of the four sides."
+      },
+      {
         "id": "D",
-        "text": "240",
-        "rationale": "Subtract the cut-out square."
+        "text": "61",
+        "rationale": "This leaves out one of the sides of length 11."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Rectangle area 20×12 = 240; minus the square 3² = 9: 231.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Perimeter = 2(length + width) = 2(25 + 11) = 72.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "answer_verification": "val=231"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "25",
+          "h": "11"
+        }
+      }
+    },
+    "answer_verification": "val=72"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0005",
@@ -188,31 +209,87 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangular garden is 6 meters by 20 meters. What is its area, in square meters?",
+    "prompt": "A rectangular garden is 5 meters by 8 meters. What is its area, in square meters?",
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Halving applies to triangles, not rectangles."
-      },
-      {
-        "id": "B",
-        "text": "26",
+        "text": "13",
         "rationale": "This adds the sides instead of multiplying."
       },
       {
+        "id": "B",
+        "text": "40",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "52",
-        "rationale": "This is the perimeter, not the area."
+        "text": "20",
+        "rationale": "Halving applies to triangles, not rectangles."
       },
       {
         "id": "D",
-        "text": "120",
-        "rationale": "Correct."
+        "text": "26",
+        "rationale": "This is the perimeter, not the area."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Area of a rectangle = width × height = 6 × 20 = 120.",
+    "correct_choice": "B",
+    "explanation": "Area of a rectangle = width × height = 5 × 8 = 40.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "area",
+      "family:av_rect_tri"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "5",
+          "h": "8"
+        }
+      }
+    },
+    "answer_verification": "area=40"
+  },
+  {
+    "question_id": "psat-math-area-volume-easy-b0006",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The rectangle shown has a width of 6 and a height of 12. What is its area?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "36",
+        "rationale": "This is the perimeter, not the area."
+      },
+      {
+        "id": "B",
+        "text": "74",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "C",
+        "text": "72",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "This adds the sides instead of multiplying."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Area of a rectangle = width × height = 6 × 12 = 72.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -226,57 +303,11 @@
         "caption": "Rectangle",
         "labels": {
           "w": "6",
-          "h": "20"
+          "h": "12"
         }
       }
     },
-    "answer_verification": "area=120"
-  },
-  {
-    "question_id": "psat-math-area-volume-easy-b0006",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A pyramid has a base of area 15 and a height of 8. What is its volume?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "Multiply, don't add."
-      },
-      {
-        "id": "B",
-        "text": "40",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·15·8 = 40.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "V=40"
+    "answer_verification": "area=72"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0007",
@@ -289,40 +320,55 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 4-foot by 4-foot rectangle from one corner of a 9-foot by 20-foot rectangle. What is the area of the floor, in square feet?",
+    "subskill": "volume",
+    "prompt": "A cube has edges of length 23. What is its volume?",
     "answer": {
       "type": "numeric",
-      "value": 164,
+      "value": 12167,
       "accepted": [
-        "164"
+        "12167"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 172,
-          "note": "Subtract the corner's AREA a·b."
+          "value": 69,
+          "note": "Multiply the three edges; don't add."
         },
         {
-          "value": 180,
-          "note": "Subtract the removed corner."
+          "value": 529,
+          "note": "That is the area of one face."
         },
         {
-          "value": 80,
-          "note": "Only one corner rectangle is removed, not strips along two sides."
+          "value": 276,
+          "note": "That is the total length of the 12 edges."
+        },
+        {
+          "value": 3174,
+          "note": "That is the surface area."
         }
       ]
     },
-    "explanation": "9·20 − 4·4 = 180 − 16 = 164.",
-    "estimated_time_seconds": 85,
+    "explanation": "Volume of a cube = edge³ = 23³ = 12,167.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "area",
-      "composite",
+      "volume",
       "grid-in",
-      "family:ty_av_composite_shapes"
+      "family:ty_av_volume"
     ],
-    "answer_verification": "val=164"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Cube",
+        "labels": {
+          "l": "23",
+          "w": "23",
+          "h": "23"
+        }
+      }
+    },
+    "answer_verification": "V=12167"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0008",
@@ -335,40 +381,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 3-foot by 6-foot rectangle from one corner of a 9-foot by 11-foot rectangle. What is the area of the floor, in square feet?",
+    "subskill": "volume",
+    "prompt": "A pyramid has a base of area 45 and a height of 14. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "81",
+        "text": "210",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "54",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "315",
+        "rationale": "The factor is ⅓, not ½."
       },
       {
         "id": "C",
-        "text": "72",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "630",
+        "rationale": "That is the volume of a prism with this base and height; a pyramid has one third of it."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Only one corner rectangle is removed, not strips along two sides."
+        "text": "59",
+        "rationale": "Multiply the base area and the height, and take one third."
       }
     ],
     "correct_choice": "A",
-    "explanation": "9·11 − 3·6 = 99 − 18 = 81.",
-    "estimated_time_seconds": 85,
+    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·45·14 = 210.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "area",
-      "composite",
-      "family:av_composite_shapes"
+      "volume",
+      "solids",
+      "family:av_solids"
     ],
-    "answer_verification": "val=81"
+    "answer_verification": "V=210"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0009",
@@ -381,40 +427,50 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A prism has a base of area 32 and a height of 20. What is its volume?",
+    "subskill": "area",
+    "prompt": "A rectangle has a length of 21 and a width of 15. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "640/3",
-        "rationale": "The factor ⅓ is for pyramids and cones, not prisms."
-      },
-      {
-        "id": "B",
-        "text": "84",
-        "rationale": "That is not a volume formula."
-      },
-      {
-        "id": "C",
-        "text": "640",
+        "text": "72",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "57",
+        "rationale": "This leaves out one of the sides of length 15."
+      },
+      {
+        "id": "C",
+        "text": "315",
+        "rationale": "That is the area, not the perimeter."
+      },
+      {
         "id": "D",
-        "text": "52",
-        "rationale": "Multiply, don't add."
+        "text": "36",
+        "rationale": "That is only two of the four sides."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Volume of a prism = base area × height = 32·20 = 640.",
+    "correct_choice": "A",
+    "explanation": "Perimeter = 2(length + width) = 2(21 + 15) = 72.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "answer_verification": "V=640"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "21",
+          "h": "15"
+        }
+      }
+    },
+    "answer_verification": "val=72"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0010",
@@ -427,40 +483,55 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 5-foot by 15-foot rectangle from one corner of a 10-foot by 20-foot rectangle. What is the area of the floor, in square feet?",
+    "subskill": "volume",
+    "prompt": "A storage cube measures 33 inches on each edge. What is its volume, in cubic inches?",
     "answer": {
       "type": "numeric",
-      "value": 125,
+      "value": 35937,
       "accepted": [
-        "125"
+        "35937"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 25,
-          "note": "Only one corner rectangle is removed, not strips along two sides."
+          "value": 6534,
+          "note": "That is the surface area."
         },
         {
-          "value": 180,
-          "note": "Subtract the corner's AREA a·b."
+          "value": 396,
+          "note": "That is the total length of the 12 edges."
         },
         {
-          "value": 200,
-          "note": "Subtract the removed corner."
+          "value": 1089,
+          "note": "That is the area of one face."
+        },
+        {
+          "value": 99,
+          "note": "Multiply the three edges; don't add."
         }
       ]
     },
-    "explanation": "10·20 − 5·15 = 200 − 75 = 125.",
-    "estimated_time_seconds": 85,
+    "explanation": "Volume of a cube = edge³ = 33³ = 35,937.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "area",
-      "composite",
+      "volume",
       "grid-in",
-      "family:ty_av_composite_shapes"
+      "family:ty_av_volume"
     ],
-    "answer_verification": "val=125"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Cube",
+        "labels": {
+          "l": "33",
+          "w": "33",
+          "h": "33"
+        }
+      }
+    },
+    "answer_verification": "V=35937"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0011",
@@ -474,31 +545,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A pyramid has a base of area 33 and a height of 14. What is its volume?",
+    "prompt": "A prism has a base of area 31 and a height of 11. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "462",
-        "rationale": "A pyramid's volume is one third of the prism's."
+        "text": "341/2",
+        "rationale": "The factor ½ belongs to the area of a triangle, not to the volume of a prism."
       },
       {
         "id": "B",
-        "text": "47",
+        "text": "42",
         "rationale": "Multiply, don't add."
       },
       {
         "id": "C",
-        "text": "154",
-        "rationale": "Correct."
+        "text": "341/3",
+        "rationale": "The factor ⅓ is for pyramids and cones, not prisms."
       },
       {
         "id": "D",
-        "text": "231",
-        "rationale": "The factor is ⅓, not ½."
+        "text": "341",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·33·14 = 154.",
+    "correct_choice": "D",
+    "explanation": "Volume of a prism = base area × height = 31·11 = 341.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -506,7 +577,7 @@
       "solids",
       "family:av_solids"
     ],
-    "answer_verification": "V=154"
+    "answer_verification": "V=341"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0012",
@@ -520,50 +591,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A storage cube measures 33 inches on each edge. What is its volume, in cubic inches?",
+    "prompt": "A prism has a base of area 43 and a height of 12. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "35937",
-        "rationale": "Correct."
+        "text": "172",
+        "rationale": "The factor ⅓ is for pyramids and cones, not prisms."
       },
       {
         "id": "B",
-        "text": "1089",
-        "rationale": "That is the area of one face."
+        "text": "258",
+        "rationale": "The factor ½ belongs to the area of a triangle, not to the volume of a prism."
       },
       {
         "id": "C",
-        "text": "6534",
-        "rationale": "That is the surface area."
+        "text": "516",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "37026",
-        "rationale": "Arithmetic slip; recompute s·s·s."
+        "text": "55",
+        "rationale": "Multiply, don't add."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume of a cube = edge³ = 33³ = 35937.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Volume of a prism = base area × height = 43·12 = 516.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
       "volume",
-      "family:av_volume"
+      "solids",
+      "family:av_solids"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Cube",
-        "labels": {
-          "l": "33",
-          "w": "33",
-          "h": "33"
-        }
-      }
-    },
-    "answer_verification": "V=35937"
+    "answer_verification": "V=516"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0013",
@@ -576,40 +636,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A pyramid has a base of area 30 and a height of 12. What is its volume?",
+    "subskill": "area",
+    "prompt": "A rectangular sheet of paper 13 inches by 17 inches has a square of side 3 inches cut out of one corner. What is the area, in square inches, of the remaining paper?",
     "choices": [
       {
         "id": "A",
-        "text": "360",
-        "rationale": "A pyramid's volume is one third of the prism's."
+        "text": "212",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "42",
-        "rationale": "Multiply, don't add."
+        "text": "218",
+        "rationale": "The square cut out has an area of 9 square inches, not 3."
       },
       {
         "id": "C",
-        "text": "180",
-        "rationale": "The factor is ⅓, not ½."
+        "text": "221",
+        "rationale": "Subtract the cut-out square."
       },
       {
         "id": "D",
-        "text": "120",
-        "rationale": "Correct."
+        "text": "209",
+        "rationale": "Subtract the square's area, not its perimeter."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·30·12 = 120.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "Rectangle area 13×17 = 221; minus the square 3² = 9: 212.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
+      "composite",
+      "family:av_composite"
     ],
-    "answer_verification": "V=120"
+    "answer_verification": "val=212"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0014",
@@ -623,31 +682,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 4-foot by 3-foot rectangle from one corner of a 15-foot by 18-foot rectangle. What is the area of the floor, in square feet?",
+    "prompt": "An L-shaped floor is formed by removing a 5-foot by 4-foot rectangle from one corner of a 10-foot by 16-foot rectangle. What is the area of the floor, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "270",
-        "rationale": "Subtract the removed corner."
+        "text": "151",
+        "rationale": "Subtract the area of the corner, 5·4, not its side lengths."
       },
       {
         "id": "B",
-        "text": "258",
+        "text": "140",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "165",
-        "rationale": "Only one corner rectangle is removed, not strips along two sides."
+        "text": "160",
+        "rationale": "Subtract the removed corner."
       },
       {
         "id": "D",
-        "text": "263",
-        "rationale": "Subtract the corner's AREA a·b."
+        "text": "60",
+        "rationale": "Only one corner rectangle is removed, not strips along two sides."
       }
     ],
     "correct_choice": "B",
-    "explanation": "15·18 − 4·3 = 270 − 12 = 258.",
+    "explanation": "10·16 − 5·4 = 160 − 20 = 140.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -655,7 +714,7 @@
       "composite",
       "family:av_composite_shapes"
     ],
-    "answer_verification": "val=258"
+    "answer_verification": "val=140"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0015",
@@ -668,55 +727,54 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A cube has edges of length 7. What is its volume?",
+    "subskill": "area",
+    "prompt": "The rectangle shown has width 24 and height 22. What is the perimeter of the rectangle?",
     "answer": {
       "type": "numeric",
-      "value": 343,
+      "value": 92,
       "accepted": [
-        "343"
+        "92"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 294,
-          "note": "That is the surface area."
+          "value": 528,
+          "note": "That is the area, not the perimeter."
         },
         {
-          "value": 49,
-          "note": "That is the area of one face."
+          "value": 68,
+          "note": "This leaves out one of the sides of length 24."
         },
         {
-          "value": 21,
-          "note": "Multiply the three edges; don't add."
+          "value": 46,
+          "note": "That is only two of the four sides."
         },
         {
-          "value": 84,
-          "note": "That is the total edge length."
+          "value": 70,
+          "note": "This leaves out one of the sides of length 22."
         }
       ]
     },
-    "explanation": "Volume of a cube = edge³ = 7³ = 343.",
-    "estimated_time_seconds": 75,
+    "explanation": "Perimeter = 2(length + width) = 2(24 + 22) = 92.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
+      "perimeter",
       "grid-in",
-      "family:ty_av_volume"
+      "family:ty_av_perimeter"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
-        "kind": "box",
-        "caption": "Cube",
+        "kind": "rect",
+        "caption": "Rectangle",
         "labels": {
-          "l": "7",
-          "w": "7",
-          "h": "7"
+          "w": "24",
+          "h": "22"
         }
       }
     },
-    "answer_verification": "V=343"
+    "answer_verification": "val=92"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0016",
@@ -730,36 +788,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The rectangle shown has a width of 11 and a height of 20. What is its area?",
+    "prompt": "The rectangle shown has width 14 and height 7. What is the perimeter of the rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "220",
-        "rationale": "Correct."
+        "text": "98",
+        "rationale": "That is the area, not the perimeter."
       },
       {
         "id": "B",
-        "text": "62",
-        "rationale": "This is the perimeter, not the area."
+        "text": "42",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "110",
-        "rationale": "Halving applies to triangles, not rectangles."
+        "text": "35",
+        "rationale": "This leaves out one of the sides of length 7."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "This adds the sides instead of multiplying."
+        "text": "21",
+        "rationale": "That is only two of the four sides."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Area of a rectangle = width × height = 11 × 20 = 220.",
+    "correct_choice": "B",
+    "explanation": "Perimeter = 2(length + width) = 2(14 + 7) = 42.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "area",
-      "family:av_rect_tri"
+      "perimeter",
+      "family:av_perimeter"
     ],
     "stimulus": {
       "type": "figure",
@@ -767,12 +825,12 @@
         "kind": "rect",
         "caption": "Rectangle",
         "labels": {
-          "w": "11",
-          "h": "20"
+          "w": "14",
+          "h": "7"
         }
       }
     },
-    "answer_verification": "area=220"
+    "answer_verification": "val=42"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0017",
@@ -786,31 +844,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A prism has a base of area 50 and a height of 5. What is its volume?",
+    "prompt": "A prism has a base of area 15 and a height of 18. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "55",
-        "rationale": "Multiply, don't add."
-      },
-      {
-        "id": "B",
-        "text": "250/3",
+        "text": "90",
         "rationale": "The factor ⅓ is for pyramids and cones, not prisms."
       },
       {
+        "id": "B",
+        "text": "270",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "105",
-        "rationale": "That is not a volume formula."
+        "text": "33",
+        "rationale": "Multiply, don't add."
       },
       {
         "id": "D",
-        "text": "250",
-        "rationale": "Correct."
+        "text": "135",
+        "rationale": "The factor ½ belongs to the area of a triangle, not to the volume of a prism."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume of a prism = base area × height = 50·5 = 250.",
+    "correct_choice": "B",
+    "explanation": "Volume of a prism = base area × height = 15·18 = 270.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -818,7 +876,7 @@
       "solids",
       "family:av_solids"
     ],
-    "answer_verification": "V=250"
+    "answer_verification": "V=270"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0018",
@@ -831,40 +889,54 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A pyramid has a base of area 6 and a height of 5. What is its volume?",
+    "subskill": "area",
+    "prompt": "The rectangle shown has width 25 and height 5. What is the perimeter of the rectangle?",
     "answer": {
       "type": "numeric",
-      "value": 10,
+      "value": 60,
       "accepted": [
-        "10"
+        "60"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 11,
-          "note": "Multiply, don't add."
-        },
-        {
-          "value": 15,
-          "note": "The factor is ⅓, not ½."
-        },
-        {
           "value": 30,
-          "note": "A pyramid's volume is one third of the prism's."
+          "note": "That is only two of the four sides."
+        },
+        {
+          "value": 35,
+          "note": "This leaves out one of the sides of length 25."
+        },
+        {
+          "value": 55,
+          "note": "This leaves out one of the sides of length 5."
+        },
+        {
+          "value": 125,
+          "note": "That is the area, not the perimeter."
         }
       ]
     },
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·6·5 = 10.",
+    "explanation": "Perimeter = 2(length + width) = 2(25 + 5) = 60.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "solids",
+      "perimeter",
       "grid-in",
-      "family:ty_av_solids"
+      "family:ty_av_perimeter"
     ],
-    "answer_verification": "V=10"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "25",
+          "h": "5"
+        }
+      }
+    },
+    "answer_verification": "val=60"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0019",
@@ -877,40 +949,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A pyramid has a base of area 27 and a height of 15. What is its volume?",
+    "subskill": "area",
+    "prompt": "An L-shaped floor is formed by removing a 7-foot by 17-foot rectangle from one corner of a 16-foot by 20-foot rectangle. What is the area of the floor, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "202",
-        "rationale": "The factor is ⅓, not ½."
+        "text": "296",
+        "rationale": "Subtract the area of the corner, 7·17, not its side lengths."
       },
       {
         "id": "B",
-        "text": "405",
-        "rationale": "A pyramid's volume is one third of the prism's."
+        "text": "320",
+        "rationale": "Subtract the removed corner."
       },
       {
         "id": "C",
-        "text": "42",
-        "rationale": "Multiply, don't add."
+        "text": "27",
+        "rationale": "Only one corner rectangle is removed, not strips along two sides."
       },
       {
         "id": "D",
-        "text": "135",
+        "text": "201",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·27·15 = 135.",
-    "estimated_time_seconds": 70,
+    "explanation": "16·20 − 7·17 = 320 − 119 = 201.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
+      "area",
+      "composite",
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "V=135"
+    "answer_verification": "val=201"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0020",
@@ -923,51 +995,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A storage cube measures 33 inches on each edge. What is its volume, in cubic inches?",
+    "subskill": "area",
+    "prompt": "A rectangular sheet of paper 6 inches by 19 inches has a square of side 3 inches cut out of one corner. What is the area, in square inches, of the remaining paper?",
     "choices": [
       {
         "id": "A",
-        "text": "6534",
-        "rationale": "That is the surface area."
+        "text": "102",
+        "rationale": "Subtract the square's area, not its perimeter."
       },
       {
         "id": "B",
-        "text": "99",
-        "rationale": "Multiply the three edges; don't add."
+        "text": "111",
+        "rationale": "The square cut out has an area of 9 square inches, not 3."
       },
       {
         "id": "C",
-        "text": "1089",
-        "rationale": "That is the area of one face."
+        "text": "105",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "35937",
-        "rationale": "Correct."
+        "text": "114",
+        "rationale": "Subtract the cut-out square."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume of a cube = edge³ = 33³ = 35937.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Rectangle area 6×19 = 114; minus the square 3² = 9: 105.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "composite",
+      "family:av_composite"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Cube",
-        "labels": {
-          "l": "33",
-          "w": "33",
-          "h": "33"
-        }
-      }
-    },
-    "answer_verification": "V=35937"
+    "answer_verification": "val=105"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0021",
@@ -981,31 +1041,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The rectangle shown has width 18 and height 9. What is the perimeter of the rectangle?",
+    "prompt": "A rectangle has a length of 15 and a width of 5. What is its perimeter?",
     "choices": [
       {
         "id": "A",
-        "text": "162",
-        "rationale": "That is the area, not the perimeter."
+        "text": "35",
+        "rationale": "This leaves out one of the sides of length 5."
       },
       {
         "id": "B",
-        "text": "45",
-        "rationale": "Both widths and both lengths are counted."
-      },
-      {
-        "id": "C",
-        "text": "54",
+        "text": "40",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "25",
+        "rationale": "This leaves out one of the sides of length 15."
+      },
+      {
         "id": "D",
-        "text": "27",
-        "rationale": "Count all four sides."
+        "text": "20",
+        "rationale": "That is only two of the four sides."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Perimeter = 2(length + width) = 2(18 + 9) = 54.",
+    "correct_choice": "B",
+    "explanation": "Perimeter = 2(length + width) = 2(15 + 5) = 40.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -1018,12 +1078,12 @@
         "kind": "rect",
         "caption": "Rectangle",
         "labels": {
-          "w": "18",
-          "h": "9"
+          "w": "15",
+          "h": "5"
         }
       }
     },
-    "answer_verification": "val=54"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0022",
@@ -1036,51 +1096,50 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The box shown is a cube with edge length 24. What is the volume of the cube?",
+    "subskill": "area",
+    "prompt": "The rectangle shown has a width of 6 and a height of 18. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "3456",
-        "rationale": "That is the surface area."
+        "text": "24",
+        "rationale": "This adds the sides instead of multiplying."
       },
       {
         "id": "B",
-        "text": "576",
-        "rationale": "That is the area of one face."
+        "text": "48",
+        "rationale": "This is the perimeter, not the area."
       },
       {
         "id": "C",
-        "text": "13824",
-        "rationale": "Correct."
+        "text": "54",
+        "rationale": "Halving applies to triangles, not rectangles."
       },
       {
         "id": "D",
-        "text": "14400",
-        "rationale": "Arithmetic slip; recompute s·s·s."
+        "text": "108",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Volume of a cube = edge³ = 24³ = 13824.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Area of a rectangle = width × height = 6 × 18 = 108.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "family:av_rect_tri"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
-        "kind": "box",
-        "caption": "Cube",
+        "kind": "rect",
+        "caption": "Rectangle",
         "labels": {
-          "l": "24",
-          "w": "24",
-          "h": "24"
+          "w": "6",
+          "h": "18"
         }
       }
     },
-    "answer_verification": "V=13824"
+    "answer_verification": "area=108"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0023",
@@ -1094,172 +1153,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "volume",
-    "prompt": "A pyramid has a base of area 51 and a height of 13. What is its volume?",
+    "prompt": "A storage cube measures 36 inches on each edge. What is its volume, in cubic inches?",
     "answer": {
       "type": "numeric",
-      "value": 221,
+      "value": 46656,
       "accepted": [
-        "221"
+        "46656"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 663,
-          "note": "A pyramid's volume is one third of the prism's."
-        },
-        {
-          "value": 331,
-          "note": "The factor is ⅓, not ½."
-        },
-        {
-          "value": 64,
-          "note": "Multiply, don't add."
-        }
-      ]
-    },
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·51·13 = 221.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "volume",
-      "solids",
-      "grid-in",
-      "family:ty_av_solids"
-    ],
-    "answer_verification": "V=221"
-  },
-  {
-    "question_id": "psat-math-area-volume-easy-b0024",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A pyramid has a base of area 60 and a height of 16. What is its volume?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "76",
-        "rationale": "Multiply, don't add."
-      },
-      {
-        "id": "B",
-        "text": "320",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "272",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "288",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Volume of a pyramid = ⅓ × base area × height = ⅓·60·16 = 320.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "geometry",
-      "volume",
-      "solids",
-      "family:av_solids"
-    ],
-    "answer_verification": "V=320"
-  },
-  {
-    "question_id": "psat-math-area-volume-easy-b0025",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 6-foot by 12-foot rectangle from one corner of a 13-foot by 17-foot rectangle. What is the area of the floor, in square feet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "221",
-        "rationale": "Subtract the removed corner."
-      },
-      {
-        "id": "B",
-        "text": "35",
-        "rationale": "Only one corner rectangle is removed, not strips along two sides."
-      },
-      {
-        "id": "C",
-        "text": "149",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "203",
-        "rationale": "Subtract the corner's AREA a·b."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "13·17 − 6·12 = 221 − 72 = 149.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "area",
-      "composite",
-      "family:av_composite_shapes"
-    ],
-    "answer_verification": "val=149"
-  },
-  {
-    "question_id": "psat-math-area-volume-easy-b0026",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "area_volume",
-    "lesson_id": "psat-math-area-volume-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A cube has edges of length 27. What is its volume?",
-    "answer": {
-      "type": "numeric",
-      "value": 19683,
-      "accepted": [
-        "19683"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 4374,
+          "value": 7776,
           "note": "That is the surface area."
         },
         {
-          "value": 324,
-          "note": "That is the total edge length."
-        },
-        {
-          "value": 81,
+          "value": 108,
           "note": "Multiply the three edges; don't add."
         },
         {
-          "value": 729,
+          "value": 1296,
           "note": "That is the area of one face."
+        },
+        {
+          "value": 432,
+          "note": "That is the total length of the 12 edges."
         }
       ]
     },
-    "explanation": "Volume of a cube = edge³ = 27³ = 19683.",
+    "explanation": "Volume of a cube = edge³ = 36³ = 46,656.",
     "estimated_time_seconds": 75,
     "tags": [
       "geometry",
@@ -1273,13 +1194,175 @@
         "kind": "box",
         "caption": "Cube",
         "labels": {
-          "l": "27",
-          "w": "27",
-          "h": "27"
+          "l": "36",
+          "w": "36",
+          "h": "36"
         }
       }
     },
-    "answer_verification": "V=19683"
+    "answer_verification": "V=46656"
+  },
+  {
+    "question_id": "psat-math-area-volume-easy-b0024",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "A prism has a base of area 11 and a height of 5. What is its volume?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "55",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "55/2",
+        "rationale": "The factor ½ belongs to the area of a triangle, not to the volume of a prism."
+      },
+      {
+        "id": "C",
+        "text": "55/3",
+        "rationale": "The factor ⅓ is for pyramids and cones, not prisms."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "Multiply, don't add."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Volume of a prism = base area × height = 11·5 = 55.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "volume",
+      "solids",
+      "family:av_solids"
+    ],
+    "answer_verification": "V=55"
+  },
+  {
+    "question_id": "psat-math-area-volume-easy-b0025",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The rectangle shown has width 16 and height 7. What is the perimeter of the rectangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "112",
+        "rationale": "That is the area, not the perimeter."
+      },
+      {
+        "id": "B",
+        "text": "46",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "39",
+        "rationale": "This leaves out one of the sides of length 7."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "That is only two of the four sides."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Perimeter = 2(length + width) = 2(16 + 7) = 46.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "family:av_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "16",
+          "h": "7"
+        }
+      }
+    },
+    "answer_verification": "val=46"
+  },
+  {
+    "question_id": "psat-math-area-volume-easy-b0026",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "area_volume",
+    "lesson_id": "psat-math-area-volume-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "area",
+    "prompt": "A rectangle has a length of 23 and a width of 8. What is its perimeter?",
+    "answer": {
+      "type": "numeric",
+      "value": 62,
+      "accepted": [
+        "62"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 39,
+          "note": "This leaves out one of the sides of length 23."
+        },
+        {
+          "value": 31,
+          "note": "That is only two of the four sides."
+        },
+        {
+          "value": 54,
+          "note": "This leaves out one of the sides of length 8."
+        },
+        {
+          "value": 184,
+          "note": "That is the area, not the perimeter."
+        }
+      ]
+    },
+    "explanation": "Perimeter = 2(length + width) = 2(23 + 8) = 62.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "geometry",
+      "perimeter",
+      "grid-in",
+      "family:ty_av_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "rect",
+        "caption": "Rectangle",
+        "labels": {
+          "w": "23",
+          "h": "8"
+        }
+      }
+    },
+    "answer_verification": "val=62"
   },
   {
     "question_id": "psat-math-area-volume-easy-b0027",
@@ -1293,31 +1376,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "An L-shaped floor is formed by removing a 2-foot by 10-foot rectangle from one corner of a 10-foot by 16-foot rectangle. What is the area of the floor, in square feet?",
+    "prompt": "An L-shaped floor is formed by removing a 2-foot by 3-foot rectangle from one corner of a 16-foot by 11-foot rectangle. What is the area of the floor, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "48",
+        "text": "112",
         "rationale": "Only one corner rectangle is removed, not strips along two sides."
       },
       {
+        "id": "B",
+        "text": "6",
+        "rationale": "That is the area of the piece that was removed."
+      },
+      {
         "id": "C",
-        "text": "132",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "170",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "140",
-        "rationale": "Correct."
+        "text": "162",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "10·16 − 2·10 = 160 − 20 = 140.",
+    "correct_choice": "C",
+    "explanation": "16·11 − 2·3 = 176 − 6 = 170.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1325,6 +1408,6 @@
       "composite",
       "family:av_composite_shapes"
     ],
-    "answer_verification": "val=140"
+    "answer_verification": "val=170"
   }
 ]

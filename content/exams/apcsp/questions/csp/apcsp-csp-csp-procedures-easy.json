@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "24",
-        "rationale": "The second line replaces that element with a sum."
+        "text": "37",
+        "rationale": "The first element has index 1, not 0."
       },
       {
         "id": "B",
-        "text": "37",
+        "text": "9",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "nums[1] is the first element."
+        "text": "19",
+        "rationale": "Count from the left end of the list, not the right."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "The first element has index 1, not 0."
+        "text": "21",
+        "rationale": "That element is at index 1."
       }
     ],
     "correct_choice": "B",
-    "explanation": "nums[1] is 13 and nums[2] is 24. Their sum, 37, is stored at index 2.",
+    "explanation": "Indexes start at 1, so nums[2] is element number 2 from the left: 9.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,9 +46,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [13, 24, 12, 29, 21]\nnums[2] ← nums[1] + nums[2]\nDISPLAY(nums[2])"
+      "text": "nums ← [21, 9, 37, 19, 10]\nDISPLAY(nums[2])"
     },
-    "answer_verification": "37"
+    "answer_verification": "9"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q02",
@@ -66,27 +66,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "28",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "63",
-        "rationale": "Inside the procedure the multiplication is done before the addition."
+        "text": "25",
+        "rationale": "The procedure is called twice, once with 5 and once with 6; add the two results."
       },
       {
         "id": "C",
-        "text": "444",
-        "rationale": "The two results are added."
+        "text": "195",
+        "rationale": "The two results are added, not multiplied."
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Correct."
+        "text": "55",
+        "rationale": "Inside the procedure the multiplication is done before the addition."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "convert(2) returns 2 × 5 + 2 = 12; convert(7) returns 37. The sum is 49.",
+    "correct_choice": "A",
+    "explanation": "scale(5) returns 5 × 2 + 3 = 13; scale(6) returns 15. The sum is 28.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,9 +97,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE convert(n)\n{\n   RETURN(n * 5 + 2)\n}\nDISPLAY(convert(2) + convert(7))"
+      "text": "PROCEDURE scale(n)\n{\n   RETURN(n * 2 + 3)\n}\nDISPLAY(scale(5) + scale(6))"
     },
-    "answer_verification": "49"
+    "answer_verification": "28"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q03",
@@ -117,27 +117,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is how many values the list holds, not their total."
+        "text": "13",
+        "rationale": "Every element is added, not only the largest."
       },
       {
         "id": "B",
+        "text": "16",
+        "rationale": "FOR EACH starts with the first element."
+      },
+      {
+        "id": "C",
         "text": "23",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "19",
-        "rationale": "FOR EACH starts with the first element."
-      },
-      {
         "id": "D",
-        "text": "11",
+        "text": "3",
         "rationale": "RETURN comes after the loop, when every value has been added."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The loop adds every element: 4 + 8 + 11 = 23.",
+    "correct_choice": "C",
+    "explanation": "The loop adds every element: 7 + 13 + 3 = 23.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -149,7 +149,7 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([4, 8, 11]))"
+      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([7, 13, 3]))"
     },
     "answer_verification": "23"
   },
@@ -169,27 +169,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "62",
-        "rationale": "Use the element at index 3, counting from 1."
+        "text": "2",
+        "rationale": "That is the index, not the element stored there."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "16",
+        "rationale": "The first element has index 1, not 0."
       },
       {
         "id": "C",
-        "text": "47",
+        "text": "32",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "49",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "5",
+        "rationale": "Count from the left end of the list, not the right."
       }
     ],
     "correct_choice": "C",
-    "explanation": "nums[1] is 33 and nums[3] is 14. Their sum, 47, is stored at index 3.",
+    "explanation": "Indexes start at 1, so nums[2] is element number 2 from the left: 32.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -200,9 +200,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [33, 13, 14, 29, 17]\nnums[3] ← nums[1] + nums[3]\nDISPLAY(nums[3])"
+      "text": "nums ← [17, 32, 16, 5, 27]\nDISPLAY(nums[2])"
     },
-    "answer_verification": "47"
+    "answer_verification": "32"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q05",
@@ -220,27 +220,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "46",
-        "rationale": "Add the result of the second call."
+        "text": "192",
+        "rationale": "The two results are added, not multiplied."
       },
       {
         "id": "B",
-        "text": "75",
-        "rationale": "Each call also adds 6."
+        "text": "28",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "81",
-        "rationale": "The procedure is called twice, once with 8 and once with 7; add the two results."
+        "text": "60",
+        "rationale": "Inside the procedure the multiplication is done before the addition."
       },
       {
         "id": "D",
-        "text": "87",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "The procedure is called twice, once with 4 and once with 6; add the two results."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "scale(8) returns 8 × 5 + 6 = 46; scale(7) returns 41. The sum is 87.",
+    "correct_choice": "B",
+    "explanation": "boost(4) returns 4 × 2 + 4 = 12; boost(6) returns 16. The sum is 28.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -251,9 +251,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE scale(n)\n{\n   RETURN(n * 5 + 6)\n}\nDISPLAY(scale(8) + scale(7))"
+      "text": "PROCEDURE boost(n)\n{\n   RETURN(n * 2 + 4)\n}\nDISPLAY(boost(4) + boost(6))"
     },
-    "answer_verification": "87"
+    "answer_verification": "28"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q06",
@@ -271,27 +271,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "sum starts at 0, so the first element is added once."
+        "text": "13",
+        "rationale": "Every element is added, not only the largest."
       },
       {
         "id": "B",
         "text": "4",
-        "rationale": "RETURN comes after the loop, when every value has been added."
+        "rationale": "That is how many values the list holds, not their total."
       },
       {
         "id": "C",
-        "text": "28",
+        "text": "38",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "Each pass adds the element n and nothing else."
+        "text": "11",
+        "rationale": "RETURN comes after the loop, when every value has been added."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The loop adds every element: 7 + 11 + 6 + 4 = 28.",
+    "explanation": "The loop adds every element: 13 + 5 + 9 + 11 = 38.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -303,9 +303,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([7, 11, 6, 4]))"
+      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([13, 5, 9, 11]))"
     },
-    "answer_verification": "28"
+    "answer_verification": "38"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q07",
@@ -323,27 +323,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Add the elements stored at those indexes, not the indexes."
+        "text": "31",
+        "rationale": "The second line replaces that element with a sum."
       },
       {
         "id": "B",
-        "text": "44",
+        "text": "60",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "The second line replaces that element with a sum."
+        "text": "23",
+        "rationale": "The first element has index 1, not 0."
       },
       {
         "id": "D",
-        "text": "14",
-        "rationale": "The second line stores a sum, not nums[1] alone."
+        "text": "32",
+        "rationale": "Use the element at index 3, counting from 1."
       }
     ],
     "correct_choice": "B",
-    "explanation": "nums[1] is 14 and nums[2] is 30. Their sum, 44, is stored at index 2.",
+    "explanation": "nums[1] is 29 and nums[3] is 31. Their sum, 60, is stored at index 3.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -354,9 +354,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [14, 30, 39, 31, 15]\nnums[2] ← nums[1] + nums[2]\nDISPLAY(nums[2])"
+      "text": "nums ← [29, 20, 31, 3, 13]\nnums[3] ← nums[1] + nums[3]\nDISPLAY(nums[3])"
     },
-    "answer_verification": "44"
+    "answer_verification": "60"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q08",
@@ -374,27 +374,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "208",
-        "rationale": "The two results are added."
+        "text": "61",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "28",
-        "rationale": "The procedure is called twice, once with 4 and once with 5; add the two results."
+        "text": "774",
+        "rationale": "The two results are added, not multiplied."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "Add the result of the second call."
+        "text": "88",
+        "rationale": "Inside the procedure the multiplication is done before the addition."
       },
       {
         "id": "D",
-        "text": "29",
-        "rationale": "Correct."
+        "text": "58",
+        "rationale": "The procedure is called twice, once with 8 and once with 3; add the two results."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "convert(4) returns 4 × 3 + 1 = 13; convert(5) returns 16. The sum is 29.",
+    "correct_choice": "A",
+    "explanation": "scale(8) returns 8 × 5 + 3 = 43; scale(3) returns 18. The sum is 61.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -405,9 +405,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE convert(n)\n{\n   RETURN(n * 3 + 1)\n}\nDISPLAY(convert(4) + convert(5))"
+      "text": "PROCEDURE scale(n)\n{\n   RETURN(n * 5 + 3)\n}\nDISPLAY(scale(8) + scale(3))"
     },
-    "answer_verification": "29"
+    "answer_verification": "61"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q09",
@@ -425,27 +425,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "25",
+        "text": "35",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "Each pass adds the element n and nothing else."
+        "text": "38",
+        "rationale": "Follow the program one line at a time: this is off by three."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "RETURN comes after the loop, when every value has been added."
+        "text": "39",
+        "rationale": "Each pass adds the element n and nothing else."
       },
       {
         "id": "D",
-        "text": "39",
+        "text": "42",
         "rationale": "sum starts at 0, so the first element is added once."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The loop adds every element: 14 + 5 + 2 + 4 = 25.",
+    "explanation": "The loop adds every element: 7 + 5 + 9 + 14 = 35.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -457,9 +457,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([14, 5, 2, 4]))"
+      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([7, 5, 9, 14]))"
     },
-    "answer_verification": "25"
+    "answer_verification": "35"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q10",
@@ -477,27 +477,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "19",
+        "text": "4",
         "rationale": "The first element has index 1, not 0."
       },
       {
         "id": "B",
-        "text": "27",
-        "rationale": "Use the element at index 4, counting from 1."
+        "text": "24",
+        "rationale": "That element is at index 1."
       },
       {
         "id": "C",
-        "text": "46",
+        "text": "36",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "The second line replaces that element with a sum."
+        "text": "3",
+        "rationale": "That is the index, not the element stored there."
       }
     ],
     "correct_choice": "C",
-    "explanation": "nums[1] is 24 and nums[4] is 22. Their sum, 46, is stored at index 4.",
+    "explanation": "Indexes start at 1, so nums[3] is element number 3 from the left: 36.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -508,9 +508,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [24, 16, 33, 22, 3]\nnums[4] ← nums[1] + nums[4]\nDISPLAY(nums[4])"
+      "text": "nums ← [24, 16, 36, 4, 19]\nDISPLAY(nums[3])"
     },
-    "answer_verification": "46"
+    "answer_verification": "36"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q11",
@@ -528,27 +528,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "425",
-        "rationale": "The two results are added."
+        "text": "27",
+        "rationale": "Follow the program one line at a time: this is off by three."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Add the result of the second call."
+        "text": "40",
+        "rationale": "Inside the procedure the multiplication is done before the addition."
       },
       {
         "id": "C",
-        "text": "42",
-        "rationale": "Correct."
+        "text": "128",
+        "rationale": "The two results are added, not multiplied."
       },
       {
         "id": "D",
-        "text": "37",
-        "rationale": "The procedure is called twice, once with 5 and once with 3; add the two results."
+        "text": "24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "scale(5) returns 5 × 4 + 5 = 25; scale(3) returns 17. The sum is 42.",
+    "correct_choice": "D",
+    "explanation": "scale(7) returns 7 × 2 + 2 = 16; scale(3) returns 8. The sum is 24.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -559,9 +559,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE scale(n)\n{\n   RETURN(n * 4 + 5)\n}\nDISPLAY(scale(5) + scale(3))"
+      "text": "PROCEDURE scale(n)\n{\n   RETURN(n * 2 + 2)\n}\nDISPLAY(scale(7) + scale(3))"
     },
-    "answer_verification": "42"
+    "answer_verification": "24"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-easy-q12",
@@ -579,27 +579,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "43",
-        "rationale": "sum starts at 0, so the first element is added once."
+        "text": "12",
+        "rationale": "Every element is added, not only the largest."
       },
       {
         "id": "B",
-        "text": "31",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "4",
+        "rationale": "That is how many values the list holds, not their total."
       },
       {
         "id": "C",
-        "text": "33",
-        "rationale": "Each pass adds the element n and nothing else."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "RETURN comes after the loop, when every value has been added."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The loop adds every element: 13 + 5 + 12 = 30.",
+    "correct_choice": "C",
+    "explanation": "The loop adds every element: 12 + 10 + 5 + 9 = 36.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -611,8 +611,8 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([13, 5, 12]))"
+      "text": "PROCEDURE total(list)\n{\n   sum ← 0\n   FOR EACH n IN list\n   {\n      sum ← sum + n\n   }\n   RETURN(sum)\n}\nDISPLAY(total([12, 10, 5, 9]))"
     },
-    "answer_verification": "30"
+    "answer_verification": "36"
   }
 ]

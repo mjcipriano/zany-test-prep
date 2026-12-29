@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, approximately what percent of the total points were recorded for Wolves?",
+    "prompt": "Based on the table, approximately what percent of the total points were recorded for Hawks?",
     "choices": [
       {
         "id": "A",
-        "text": "50%",
-        "rationale": "Divide by the total of all rows, not the other rows."
+        "text": "85%",
+        "rationale": "That is the percent for all the other rows."
       },
       {
         "id": "B",
-        "text": "60%",
+        "text": "29%",
         "rationale": "That is the count, not a percent."
       },
       {
         "id": "C",
-        "text": "33%",
-        "rationale": "Correct."
+        "text": "18%",
+        "rationale": "Divide by the total of all rows, not the other rows."
       },
       {
         "id": "D",
-        "text": "67%",
-        "rationale": "That is the percent for all the other rows."
+        "text": "15%",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "60/180 × 100 ≈ 33%.",
+    "correct_choice": "D",
+    "explanation": "The total is 189, and 29/189 × 100 ≈ 15%.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
@@ -54,28 +54,28 @@
         "rows": [
           [
             "Hawks",
-            "49"
+            "29"
           ],
           [
             "Bears",
-            "37"
+            "28"
           ],
           [
             "Otters",
-            "20"
+            "35"
           ],
           [
             "Lynx",
-            "14"
+            "47"
           ],
           [
             "Wolves",
-            "60"
+            "50"
           ]
         ]
       }
     },
-    "answer_verification": "60/180"
+    "answer_verification": "29/189"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0002",
@@ -89,66 +89,70 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more visitors came in June than in July?",
+    "prompt": "The table shows the number of points for 4 teams, but the value for Otters is missing. If the total for all 4 is 179, what is the missing value?",
     "answer": {
       "type": "numeric",
-      "value": 470,
+      "value": 22,
       "accepted": [
-        "470"
+        "22"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 780,
-          "note": "This is the number for June alone. Subtract the number for July."
+          "value": 61,
+          "note": "This leaves one of the known rows out of the subtraction."
         },
         {
-          "value": 1090,
-          "note": "This is the sum. The question asks for the difference."
+          "value": 44,
+          "note": "That is the mean, not necessarily the missing value."
+        },
+        {
+          "value": 179,
+          "note": "That is the total, not the missing value."
+        },
+        {
+          "value": 157,
+          "note": "That is the sum of the other rows, not the missing one."
         }
       ]
     },
-    "explanation": "The table shows 780 for June and 310 for July. The difference is 780 − 310 = 470.",
-    "estimated_time_seconds": 65,
+    "explanation": "179 − (59 + 59 + 39) = 22.",
+    "estimated_time_seconds": 75,
     "tags": [
       "data",
       "table",
       "grid-in",
-      "family:ty_table_compare"
+      "family:ty_da_mean_from_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Visitors to a museum",
+        "caption": "Points scored",
         "headers": [
-          "Month",
-          "Visitors to a museum"
+          "Team",
+          "Points scored"
         ],
         "rows": [
           [
-            "April",
-            "260"
+            "Hawks",
+            "59"
           ],
           [
-            "May",
-            "620"
+            "Bears",
+            "59"
           ],
           [
-            "June",
-            "780"
+            "Otters",
+            "?"
           ],
           [
-            "July",
-            "310"
-          ],
-          [
-            "August",
-            "910"
+            "Lynx",
+            "39"
           ]
         ]
       }
     },
-    "answer_verification": "answer=470"
+    "answer_verification": "missing=22"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0003",
@@ -161,68 +165,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. At this rate, what is the distance when the first column is 21?",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the mean number of tickets per day?",
     "choices": [
       {
         "id": "A",
-        "text": "9450",
-        "rationale": "Use the unit rate, not the last table value."
+        "text": "170",
+        "rationale": "This is the total; divide by the number of days."
       },
       {
         "id": "B",
-        "text": "462",
-        "rationale": "Each unit adds 50, not 1."
+        "text": "34",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "71",
-        "rationale": "Multiply the rate by 21; don't add."
+        "text": "49",
+        "rationale": "This is the largest value, not the average."
       },
       {
         "id": "D",
-        "text": "1050",
-        "rationale": "Correct."
+        "text": "31",
+        "rationale": "This is the range, not the mean."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Rate = 50/1 = 50; 50 × 21 = 1050.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Mean = total ÷ count = 170 ÷ 5 = 34.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "rate",
-      "family:da_rate_table"
+      "mean",
+      "family:da_mean_from_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Recorded values",
+        "caption": "Daily ticket sales",
         "headers": [
-          "Time (hours)",
-          "Distance (miles)"
+          "Day",
+          "Tickets sold"
         ],
         "rows": [
           [
-            "1",
-            "50"
+            "Mon",
+            "34"
           ],
           [
-            "4",
-            "200"
+            "Tue",
+            "21"
           ],
           [
-            "6",
-            "300"
+            "Wed",
+            "48"
           ],
           [
-            "9",
-            "450"
+            "Thu",
+            "18"
+          ],
+          [
+            "Fri",
+            "49"
           ]
         ]
       }
     },
-    "answer_verification": "r=50,val=1050"
+    "answer_verification": "mean=34"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0004",
@@ -236,31 +244,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, how many more points does the greatest team have than the least?",
+    "prompt": "According to the table, which is the greatest number of borrowed books recorded for a single month?",
     "choices": [
       {
         "id": "A",
-        "text": "38",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "This is the average, not the maximum."
       },
       {
         "id": "B",
-        "text": "49",
-        "rationale": "This is only the greatest value."
+        "text": "28",
+        "rationale": "This is the least value."
       },
       {
         "id": "C",
-        "text": "148",
-        "rationale": "This is the total, not the difference."
+        "text": "135",
+        "rationale": "That is the total of all values."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "Subtract; don't add."
+        "text": "47",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Greatest 49 − least 11 = 38.",
+    "correct_choice": "D",
+    "explanation": "The largest value in the table is 47 (Apr).",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
@@ -270,32 +278,32 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Books borrowed by month",
         "headers": [
-          "Team",
-          "Points scored"
+          "Month",
+          "Books borrowed"
         ],
         "rows": [
           [
-            "Hawks",
-            "46"
+            "Jan",
+            "32"
           ],
           [
-            "Bears",
-            "42"
+            "Feb",
+            "28"
           ],
           [
-            "Otters",
-            "49"
+            "Mar",
+            "28"
           ],
           [
-            "Lynx",
-            "11"
+            "Apr",
+            "47"
           ]
         ]
       }
     },
-    "answer_verification": "val=38"
+    "answer_verification": "val=47"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0005",
@@ -308,78 +316,68 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of millimeters of rain for 5 months in 2021 and 2022 (a total of 318 in 2021 and 340 in 2022). Which month had the greatest decrease in millimeters of rain from 2021 to 2022?",
+    "subskill": "graphs",
+    "prompt": "The table shows a constant rate. At this rate, what is the cost, in dollars, of 23 items?",
     "choices": [
       {
         "id": "A",
-        "text": "Mar",
-        "rationale": "Mar changed by 3, which is not the greatest decrease."
-      },
-      {
-        "id": "B",
-        "text": "Apr",
+        "text": "322",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "140",
+        "rationale": "Each unit adds 14, not 1."
+      },
+      {
         "id": "C",
-        "text": "Feb",
-        "rationale": "Feb changed by 11, which is not the greatest decrease."
+        "text": "336",
+        "rationale": "That is the cost, in dollars, of 24 items."
       },
       {
         "id": "D",
-        "text": "Jan",
-        "rationale": "Jan changed by 4, which is not the greatest decrease."
+        "text": "2,898",
+        "rationale": "Use the unit rate, not the last table value."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Apr went from 61 to 50, a decrease of 11, the largest drop.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "A",
+    "explanation": "Rate = 28/2 = 14; 14 × 23 = 322.",
+    "estimated_time_seconds": 90,
     "tags": [
       "data",
       "table",
-      "compare",
-      "family:da_two_year"
+      "rate",
+      "family:da_rate_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall, 2021 and 2022",
+        "caption": "Recorded values",
         "headers": [
-          "Month",
-          "2021",
-          "2022"
+          "Number of items",
+          "Cost (dollars)"
         ],
         "rows": [
           [
-            "Jan",
-            "78",
-            "82"
+            "2",
+            "28"
           ],
           [
-            "Feb",
-            "72",
-            "83"
+            "4",
+            "56"
           ],
           [
-            "Mar",
-            "37",
-            "40"
+            "5",
+            "70"
           ],
           [
-            "Apr",
-            "61",
-            "50"
-          ],
-          [
-            "May",
-            "70",
-            "85"
+            "9",
+            "126"
           ]
         ]
       }
     },
-    "answer_verification": "Apr"
+    "answer_verification": "r=14,val=322"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0006",
@@ -393,72 +391,66 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the rainfall, in millimeters, in each of 4 months, in two parts. The values add up to 362. What is the total of the two parts for Jan?",
+    "prompt": "Based on the table, what is the total number of borrowed books for all 4 months combined?",
     "choices": [
       {
         "id": "A",
-        "text": "28",
-        "rationale": "That is only the “Days 1–15” value."
+        "text": "136",
+        "rationale": "This omits the smallest value."
       },
       {
         "id": "B",
-        "text": "73",
+        "text": "152",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "45",
-        "rationale": "That is only the “Days 16 on” value."
+        "text": "38",
+        "rationale": "That is the mean, not the total."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "Add the two columns; don't subtract."
+        "text": "52",
+        "rationale": "This is only the largest single value."
       }
     ],
     "correct_choice": "B",
-    "explanation": "28 + 45 = 73.",
+    "explanation": "Add the values: 16 + 48 + 36 + 52 = 152.",
     "estimated_time_seconds": 70,
     "tags": [
       "data",
       "table",
-      "two-series",
-      "family:da_two_series"
+      "family:da_read"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Monthly rainfall",
+        "caption": "Books borrowed by month",
         "headers": [
           "Month",
-          "Days 1–15",
-          "Days 16 on"
+          "Books borrowed"
         ],
         "rows": [
           [
             "Jan",
-            "28",
-            "45"
+            "16"
           ],
           [
             "Feb",
-            "77",
-            "10"
+            "48"
           ],
           [
             "Mar",
-            "76",
-            "69"
+            "36"
           ],
           [
             "Apr",
-            "42",
-            "15"
+            "52"
           ]
         ]
       }
     },
-    "answer_verification": "val=73"
+    "answer_verification": "val=152"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0007",
@@ -472,30 +464,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows the number of meals for five days, with one value missing. The mean of the five values is 322. What is the missing value?",
+    "prompt": "The table shows how many books were checked out in each of five weeks, with one value missing. The mean of the five values is 110. What is the missing value?",
     "answer": {
       "type": "numeric",
-      "value": 425,
+      "value": 72,
       "accepted": [
-        "425"
+        "72"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 322,
+          "value": 110,
           "note": "This is the mean of the five values, not the missing value."
         },
         {
-          "value": 296.25,
+          "value": 119.5,
           "note": "This is the mean of the four known values."
         },
         {
-          "value": 1185,
+          "value": 478,
           "note": "This is the sum of the four known values."
         }
       ]
     },
-    "explanation": "The five values add up to 5 · 322 = 1,610. The four known values add up to 1,185. The missing value is 1,610 − 1,185 = 425.",
+    "explanation": "The five values add up to 5 · 110 = 550. The four known values add up to 478. The missing value is 550 − 478 = 72.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -507,36 +499,36 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Meals served",
+        "caption": "Books checked out",
         "headers": [
-          "Day",
-          "Meals served"
+          "Week",
+          "Books checked out"
         ],
         "rows": [
           [
-            "Monday",
-            "345"
+            "Week 1",
+            "170"
           ],
           [
-            "Tuesday",
+            "Week 2",
+            "98"
+          ],
+          [
+            "Week 3",
             "?"
           ],
           [
-            "Wednesday",
-            "335"
+            "Week 4",
+            "66"
           ],
           [
-            "Thursday",
-            "240"
-          ],
-          [
-            "Friday",
-            "265"
+            "Week 5",
+            "144"
           ]
         ]
       }
     },
-    "answer_verification": "answer=425"
+    "answer_verification": "answer=72"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0008",
@@ -554,27 +546,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "24",
+        "text": "56",
         "rationale": "That is a value from the table, not the rate."
       },
       {
         "id": "B",
-        "text": "16",
+        "text": "35",
         "rationale": "Divide by the change in the first column too."
       },
       {
         "id": "C",
-        "text": "1/8",
-        "rationale": "Divide the second column by the first, not the reverse."
+        "text": "21",
+        "rationale": "That is a value from the table, not the rate."
       },
       {
         "id": "D",
-        "text": "8",
+        "text": "7",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Divide any row: 24 ÷ 3 = 8 dollars per item.",
+    "explanation": "Divide any row: 21 ÷ 3 = 7 dollars per item.",
     "estimated_time_seconds": 75,
     "tags": [
       "data",
@@ -593,24 +585,24 @@
         "rows": [
           [
             "3",
-            "24"
+            "21"
           ],
           [
             "5",
-            "40"
+            "35"
           ],
           [
-            "6",
-            "48"
+            "7",
+            "49"
           ],
           [
             "8",
-            "64"
+            "56"
           ]
         ]
       }
     },
-    "answer_verification": "r=8,val=8"
+    "answer_verification": "r=7,val=7"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0009",
@@ -624,348 +616,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the mean number of millimeters of rain per month?",
+    "prompt": "The table groups 58 students by score. In which interval does the median score lie?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "40",
+        "text": "80–84",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "24",
-        "rationale": "This is the range, not the mean."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Mean = total ÷ count = 200 ÷ 5 = 40.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "mean",
-      "family:da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "40"
-          ],
-          [
-            "Feb",
-            "50"
-          ],
-          [
-            "Mar",
-            "35"
-          ],
-          [
-            "Apr",
-            "26"
-          ],
-          [
-            "May",
-            "49"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "mean=40"
-  },
-  {
-    "question_id": "psat89-math-data-analysis-medium-b0010",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "psat89-math-data-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "tables",
-    "prompt": "The table shows millimeters of rain for 4 months, but the value for Mar is missing. If the total for all 4 is 140, what is the missing value?",
-    "answer": {
-      "type": "numeric",
-      "value": 56,
-      "accepted": [
-        "56"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 140,
-          "note": "That is the total, not the missing value."
-        },
-        {
-          "value": 70,
-          "note": "Subtract every known row from the total."
-        },
-        {
-          "value": 84,
-          "note": "That is the sum of the other rows, not the missing one."
-        },
-        {
-          "value": 35,
-          "note": "That is the mean, not necessarily the missing value."
-        }
-      ]
-    },
-    "explanation": "140 − (54 + 14 + 16) = 56.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "data",
-      "table",
-      "grid-in",
-      "family:ty_da_mean_from_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Monthly rainfall",
-        "headers": [
-          "Month",
-          "Rainfall (mm)"
-        ],
-        "rows": [
-          [
-            "Jan",
-            "54"
-          ],
-          [
-            "Feb",
-            "14"
-          ],
-          [
-            "Mar",
-            "?"
-          ],
-          [
-            "Apr",
-            "16"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "missing=56"
-  },
-  {
-    "question_id": "psat89-math-data-analysis-medium-b0011",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "psat89-math-data-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table shows the number of points that each of 5 teams scored, in two parts. The values add up to 358. For which team does the “At home” value exceed the “Away” value by the greatest amount?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Lynx",
-        "rationale": "For Lynx the difference is 10 − 34 = −24, which is not the greatest."
-      },
-      {
         "id": "B",
-        "text": "Bears",
-        "rationale": "For Bears the difference is 14 − 47 = −33, which is not the greatest."
+        "text": "75–79",
+        "rationale": "The intervals up to 75–79 hold 23 of the 58 values, not yet half of them."
       },
       {
         "id": "C",
-        "text": "Otters",
-        "rationale": "Correct."
+        "text": "85–89",
+        "rationale": "The intervals up to 85–89 hold 44 of the 58 values, but the half is already reached before this one."
       },
       {
         "id": "D",
-        "text": "Hawks",
-        "rationale": "For Hawks the difference is 60 − 28 = 32, which is not the greatest."
+        "text": "70–74",
+        "rationale": "The intervals up to 70–74 hold 13 of the 58 values, not yet half of them."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Subtract the “Away” value from the “At home” value in each row. The greatest difference is 65 − 30 = 35, for Otters.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "data",
-      "table",
-      "two-series",
-      "family:da_two_series"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Points scored",
-        "headers": [
-          "Team",
-          "At home",
-          "Away"
-        ],
-        "rows": [
-          [
-            "Hawks",
-            "60",
-            "28"
-          ],
-          [
-            "Bears",
-            "14",
-            "47"
-          ],
-          [
-            "Otters",
-            "65",
-            "30"
-          ],
-          [
-            "Lynx",
-            "10",
-            "34"
-          ],
-          [
-            "Wolves",
-            "38",
-            "32"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Otters"
-  },
-  {
-    "question_id": "psat89-math-data-analysis-medium-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "psat89-math-data-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 34 items by price (dollars). How many items have a price of at least 130?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "11",
-        "rationale": "The interval 110–129 is below the cutoff."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "26",
-        "rationale": "That counts the intervals below the cutoff."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Add the frequencies of the intervals from 130–149 upward: 8 = 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "data",
-      "table",
-      "histogram",
-      "family:da_interval_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Frequency table",
-        "headers": [
-          "Price (dollars)",
-          "Number of items"
-        ],
-        "rows": [
-          [
-            "50–69",
-            "4"
-          ],
-          [
-            "70–89",
-            "9"
-          ],
-          [
-            "90–109",
-            "10"
-          ],
-          [
-            "110–129",
-            "3"
-          ],
-          [
-            "130–149",
-            "8"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "psat89-math-data-analysis-medium-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "data_analysis",
-    "lesson_id": "psat89-math-data-analysis-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "The table groups 49 students by score. In which interval does the median score lie?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "160–179",
-        "rationale": "The cumulative count reaches the middle position (49 values → position 25) in a different interval."
-      },
-      {
-        "id": "B",
-        "text": "120–139",
-        "rationale": "The cumulative count reaches the middle position (49 values → position 25) in a different interval."
-      },
-      {
-        "id": "C",
-        "text": "140–159",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "100–119",
-        "rationale": "The cumulative count reaches the middle position (49 values → position 25) in a different interval."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The median is the 25th value of 49; cumulative frequencies reach that position in the 140–159 interval.",
+    "correct_choice": "A",
+    "explanation": "In order, the median is between the 29th and the 30th of the 58 values. Adding up the frequencies gives 13, 23, 33, 44, 58, so the middle falls in the interval 80–84.",
     "estimated_time_seconds": 95,
     "tags": [
       "data",
@@ -984,29 +659,332 @@
         ],
         "rows": [
           [
-            "100–119",
-            "12"
+            "70–74",
+            "13"
           ],
           [
-            "120–139",
-            "12"
-          ],
-          [
-            "140–159",
-            "5"
-          ],
-          [
-            "160–179",
+            "75–79",
             "10"
           ],
           [
-            "180–199",
+            "80–84",
             "10"
+          ],
+          [
+            "85–89",
+            "11"
+          ],
+          [
+            "90–94",
+            "14"
           ]
         ]
       }
     },
-    "answer_verification": "median interval 140–159"
+    "answer_verification": "median interval 80–84"
+  },
+  {
+    "question_id": "psat89-math-data-analysis-medium-b0010",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "psat89-math-data-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "tables",
+    "prompt": "Based on the table, how many more trees were planted in 2020 than in 2023?",
+    "answer": {
+      "type": "numeric",
+      "value": 32,
+      "accepted": [
+        "32"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 104,
+          "note": "This is the number for 2020 alone. Subtract the number for 2023."
+        },
+        {
+          "value": 176,
+          "note": "This is the sum. The question asks for the difference."
+        }
+      ]
+    },
+    "explanation": "The table shows 104 for 2020 and 72 for 2023. The difference is 104 − 72 = 32.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "data",
+      "table",
+      "grid-in",
+      "family:ty_table_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Trees planted",
+        "headers": [
+          "Year",
+          "Trees planted"
+        ],
+        "rows": [
+          [
+            "2019",
+            "80"
+          ],
+          [
+            "2020",
+            "104"
+          ],
+          [
+            "2021",
+            "224"
+          ],
+          [
+            "2022",
+            "284"
+          ],
+          [
+            "2023",
+            "72"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "answer=32"
+  },
+  {
+    "question_id": "psat89-math-data-analysis-medium-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "psat89-math-data-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the mean number of points per team?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "32",
+        "rationale": "This is the largest value, not the average."
+      },
+      {
+        "id": "B",
+        "text": "20",
+        "rationale": "This is the range, not the mean."
+      },
+      {
+        "id": "C",
+        "text": "105",
+        "rationale": "This is the total; divide by the number of teams."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Mean = total ÷ count = 105 ÷ 5 = 21.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Points scored",
+        "headers": [
+          "Team",
+          "Points scored"
+        ],
+        "rows": [
+          [
+            "Hawks",
+            "12"
+          ],
+          [
+            "Bears",
+            "20"
+          ],
+          [
+            "Otters",
+            "25"
+          ],
+          [
+            "Lynx",
+            "16"
+          ],
+          [
+            "Wolves",
+            "32"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "mean=21"
+  },
+  {
+    "question_id": "psat89-math-data-analysis-medium-b0012",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "psat89-math-data-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes recorded for 4 stores, 218 in all. Which of the following statements is supported by the data?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The total number of bikes for all 4 stores is 236.",
+        "rationale": "The values sum to 218."
+      },
+      {
+        "id": "B",
+        "text": "North recorded more bikes than any other store.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "East recorded more bikes than any other store.",
+        "rationale": "East has the least value, 26."
+      },
+      {
+        "id": "D",
+        "text": "West recorded the greatest number of bikes of any store.",
+        "rationale": "North has 78, more than West."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "North has the largest value in the table (78).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "statement",
+      "family:da_statement"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "78"
+          ],
+          [
+            "South",
+            "56"
+          ],
+          [
+            "East",
+            "26"
+          ],
+          [
+            "West",
+            "58"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "statement"
+  },
+  {
+    "question_id": "psat89-math-data-analysis-medium-b0013",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "data_analysis",
+    "lesson_id": "psat89-math-data-analysis-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "tables",
+    "prompt": "Based on the table, what is the mean number of bikes per store?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "175",
+        "rationale": "This is the total; divide by the number of stores."
+      },
+      {
+        "id": "B",
+        "text": "43",
+        "rationale": "This is the range, not the mean."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "This is the largest value, not the average."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Mean = total ÷ count = 175 ÷ 5 = 35.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "data",
+      "table",
+      "mean",
+      "family:da_mean_from_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Bike sales by store",
+        "headers": [
+          "Store",
+          "Bikes sold"
+        ],
+        "rows": [
+          [
+            "North",
+            "30"
+          ],
+          [
+            "South",
+            "37"
+          ],
+          [
+            "East",
+            "11"
+          ],
+          [
+            "West",
+            "54"
+          ],
+          [
+            "Central",
+            "43"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "mean=35"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0014",
@@ -1020,67 +998,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "The table shows the number of points recorded for 4 teams, 188 in all. Which of the following statements is supported by the data?",
+    "prompt": "The table groups 49 members by age. How many members are at least 25 years old?",
     "choices": [
       {
         "id": "A",
-        "text": "Bears recorded more points than any other team.",
-        "rationale": "Correct."
+        "text": "49",
+        "rationale": "The interval 20–24 is below the cutoff."
       },
       {
         "id": "B",
-        "text": "Otters recorded more points than any other team.",
-        "rationale": "Otters has the least value, 33."
+        "text": "35",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The total number of points for all 4 teams is 196.",
-        "rationale": "The values sum to 188."
+        "text": "33",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "Hawks recorded the greatest number of points of any team.",
-        "rationale": "Bears has 58, more than Hawks."
+        "text": "14",
+        "rationale": "That is the number of members in the intervals below 25."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Bears has the largest value in the table (58).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Add the frequencies of the intervals from 25–29 upward: 14 + 4 + 12 + 5 = 35.",
+    "estimated_time_seconds": 80,
     "tags": [
       "data",
       "table",
-      "statement",
-      "family:da_statement"
+      "histogram",
+      "family:da_interval_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Points scored",
+        "caption": "Frequency table",
         "headers": [
-          "Team",
-          "Points scored"
+          "Age (years)",
+          "Number of members"
         ],
         "rows": [
           [
-            "Hawks",
-            "56"
+            "20–24",
+            "14"
           ],
           [
-            "Bears",
-            "58"
+            "25–29",
+            "14"
           ],
           [
-            "Otters",
-            "33"
+            "30–34",
+            "4"
           ],
           [
-            "Lynx",
-            "41"
+            "35–39",
+            "12"
+          ],
+          [
+            "40–44",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "statement"
+    "answer_verification": "val=35"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0015",
@@ -1094,71 +1076,71 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows the number of bicycles for five days. By what percent did the number decrease from Tuesday to Thursday?",
+    "prompt": "Based on the table, what is the mean number of points per team?",
     "answer": {
       "type": "numeric",
-      "value": 50,
+      "value": 35,
       "accepted": [
-        "50"
+        "35"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 41,
-          "note": "This is the change itself. Divide it by the first value and write it as a percent."
+          "value": 175,
+          "note": "This is the total; divide by the number of teams."
         },
         {
-          "value": 100,
-          "note": "Divide by the first value, not the second."
+          "value": 60,
+          "note": "This is the largest value, not the average."
         },
         {
-          "value": 0.5,
-          "note": "The question asks for a percent. Multiply by 100."
+          "value": 40,
+          "note": "This is the range, not the mean."
         }
       ]
     },
-    "explanation": "The change is 41. Divide by the first value: 41/82 = 0.5, which is 50%. Type 50.",
-    "estimated_time_seconds": 95,
+    "explanation": "Mean = total ÷ count = 175 ÷ 5 = 35.",
+    "estimated_time_seconds": 85,
     "tags": [
       "data",
       "table",
-      "percent",
+      "mean",
       "grid-in",
-      "family:ty_table_percent"
+      "family:ty_da_mean_from_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bicycles rented",
+        "caption": "Points scored",
         "headers": [
-          "Day",
-          "Bicycles rented"
+          "Team",
+          "Points scored"
         ],
         "rows": [
           [
-            "Monday",
-            "81"
+            "Hawks",
+            "38"
           ],
           [
-            "Tuesday",
-            "82"
+            "Bears",
+            "20"
           ],
           [
-            "Wednesday",
-            "13"
+            "Otters",
+            "35"
           ],
           [
-            "Thursday",
-            "41"
+            "Lynx",
+            "22"
           ],
           [
-            "Friday",
-            "63"
+            "Wolves",
+            "60"
           ]
         ]
       }
     },
-    "answer_verification": "answer=50"
+    "answer_verification": "mean=35"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0016",
@@ -1172,66 +1154,71 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "tables",
-    "prompt": "Based on the table, what is the combined number of bikes for South and West?",
+    "prompt": "The table groups 44 members by age. How many members are at least 30 years old?",
     "choices": [
       {
         "id": "A",
-        "text": "65",
-        "rationale": "Add only the two requested rows."
+        "text": "6",
+        "rationale": "That is only the interval 30–39. Include the higher ones too."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "Add the two values; don't subtract."
+        "text": "44",
+        "rationale": "The interval 20–29 is below the cutoff."
       },
       {
         "id": "C",
-        "text": "153",
-        "rationale": "Only two of the stores are asked about."
+        "text": "30",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "53",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "That is the number of members in the intervals below 30."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "41 + 12 = 53.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "C",
+    "explanation": "Add the frequencies of the intervals from 30–39 upward: 6 + 9 + 2 + 13 = 30.",
+    "estimated_time_seconds": 80,
     "tags": [
       "data",
       "table",
-      "family:da_read"
+      "histogram",
+      "family:da_interval_table"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Bike sales by store",
+        "caption": "Frequency table",
         "headers": [
-          "Store",
-          "Bikes sold"
+          "Age (years)",
+          "Number of members"
         ],
         "rows": [
           [
-            "North",
-            "49"
+            "20–29",
+            "14"
           ],
           [
-            "South",
-            "41"
+            "30–39",
+            "6"
           ],
           [
-            "East",
-            "51"
+            "40–49",
+            "9"
           ],
           [
-            "West",
-            "12"
+            "50–59",
+            "2"
+          ],
+          [
+            "60–69",
+            "13"
           ]
         ]
       }
     },
-    "answer_verification": "val=53"
+    "answer_verification": "val=30"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0017",
@@ -1243,73 +1230,110 @@
     "lesson_id": "psat89-math-data-analysis-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "tables",
-    "prompt": "Based on the table, what is the mean number of centimeters per plant?",
+    "question_type": "multiple_choice",
+    "subskill": "graphs",
+    "prompt": "Priya takes a bus to the library. The graph shows the distance from home, in miles, x minutes after the start. During which part of the trip was Priya fastest?",
     "choices": [
       {
         "id": "A",
-        "text": "31",
-        "rationale": "Correct."
+        "text": "from 50 to 70 minutes",
+        "rationale": "3 miles in 20 minutes is slower than 5 miles in 10 minutes."
       },
       {
         "id": "B",
-        "text": "155",
-        "rationale": "This is the total; divide by the number of plants."
+        "text": "from 0 to 30 minutes",
+        "rationale": "5 miles in 30 minutes is slower than 5 miles in 10 minutes."
       },
       {
         "id": "C",
-        "text": "38",
-        "rationale": "This is the largest value, not the average."
+        "text": "from 30 to 50 minutes",
+        "rationale": "0 miles in 20 minutes is slower than 5 miles in 10 minutes."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "This is the range, not the mean."
+        "text": "from 70 to 80 minutes",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Mean = total ÷ count = 155 ÷ 5 = 31.",
+    "correct_choice": "D",
+    "explanation": "The speed is the slope of the graph. From 70 to 80 minutes the distance grows by 5 miles in 10 minutes, the steepest part.",
     "estimated_time_seconds": 85,
     "tags": [
       "data",
-      "table",
-      "mean",
-      "family:da_mean_from_table"
+      "graph",
+      "rate",
+      "family:sg_journey"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Plant heights",
-        "headers": [
-          "Plant",
-          "Height (cm)"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (minutes)",
+        "y_label": "Distance (miles)",
+        "x_min": 0,
+        "x_max": 90,
+        "y_min": 0,
+        "y_max": 14,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90
         ],
-        "rows": [
-          [
-            "A",
-            "38"
-          ],
-          [
-            "B",
-            "28"
-          ],
-          [
-            "C",
-            "18"
-          ],
-          [
-            "D",
-            "37"
-          ],
-          [
-            "E",
-            "34"
-          ]
-        ]
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                30,
+                5
+              ],
+              [
+                50,
+                5
+              ],
+              [
+                70,
+                8
+              ],
+              [
+                80,
+                13
+              ]
+            ],
+            "markers": true
+          }
+        ],
+        "alt": "Straight lines join the points (0, 0), (30, 5), (50, 5), (70, 8), (80, 13). Horizontal axis: Time (minutes), 0 to 90. Vertical axis: Distance (miles), 0 to 14."
       }
     },
-    "answer_verification": "mean=31"
+    "answer_verification": "from 70 to 80 minutes"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0018",
@@ -1323,70 +1347,66 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "tables",
-    "prompt": "The table shows tickets for 4 days, but the value for Thu is missing. If the total for all 4 is 156, what is the missing value?",
+    "prompt": "Based on the table, how many more cars were repaired in May than in April?",
     "answer": {
       "type": "numeric",
-      "value": 38,
+      "value": 36,
       "accepted": [
-        "38"
+        "36"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 39,
-          "note": "That is the mean, not necessarily the missing value."
-        },
-        {
-          "value": 156,
-          "note": "That is the total, not the missing value."
-        },
-        {
-          "value": 118,
-          "note": "That is the sum of the other rows, not the missing one."
-        },
-        {
           "value": 65,
-          "note": "Subtract every known row from the total."
+          "note": "This is the number for May alone. Subtract the number for April."
+        },
+        {
+          "value": 94,
+          "note": "This is the sum. The question asks for the difference."
         }
       ]
     },
-    "explanation": "156 − (27 + 59 + 32) = 38.",
-    "estimated_time_seconds": 75,
+    "explanation": "The table shows 65 for May and 29 for April. The difference is 65 − 29 = 36.",
+    "estimated_time_seconds": 65,
     "tags": [
       "data",
       "table",
       "grid-in",
-      "family:ty_da_mean_from_table"
+      "family:ty_table_compare"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily ticket sales",
+        "caption": "Cars repaired",
         "headers": [
-          "Day",
-          "Tickets sold"
+          "Month",
+          "Cars repaired"
         ],
         "rows": [
           [
-            "Mon",
-            "27"
+            "January",
+            "34"
           ],
           [
-            "Tue",
-            "59"
+            "February",
+            "35"
           ],
           [
-            "Wed",
-            "32"
+            "March",
+            "51"
           ],
           [
-            "Thu",
-            "?"
+            "April",
+            "29"
+          ],
+          [
+            "May",
+            "65"
           ]
         ]
       }
     },
-    "answer_verification": "missing=38"
+    "answer_verification": "answer=36"
   },
   {
     "question_id": "psat89-math-data-analysis-medium-b0019",
@@ -1399,67 +1419,77 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "graphs",
-    "prompt": "The table shows a constant rate. At this rate, what is the amount when the first column is 12?",
+    "subskill": "tables",
+    "prompt": "The table shows the number of bikes for 5 stores in 2021 and 2022 (a total of 213 in 2021 and 196 in 2022). Which store had the greatest decrease in bikes from 2021 to 2022?",
     "choices": [
       {
         "id": "A",
-        "text": "37",
-        "rationale": "Multiply the rate by 12; don't add."
-      },
-      {
-        "id": "B",
-        "text": "300",
+        "text": "North",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "East",
+        "rationale": "East changed by −9, which is not the greatest decrease."
+      },
+      {
         "id": "C",
-        "text": "175",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "South",
+        "rationale": "South changed by 17, which is not the greatest decrease."
       },
       {
         "id": "D",
-        "text": "228",
-        "rationale": "Each unit adds 25, not 1."
+        "text": "West",
+        "rationale": "West changed by 11, which is not the greatest decrease."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rate = 125/5 = 25; 25 × 12 = 300.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "North went from 38 to 18, a decrease of 20, the largest drop.",
+    "estimated_time_seconds": 100,
     "tags": [
       "data",
       "table",
-      "rate",
-      "family:da_rate_table"
+      "compare",
+      "family:da_two_year"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Recorded values",
+        "caption": "Bike sales by store, 2021 and 2022",
         "headers": [
-          "Minutes",
-          "Gallons pumped"
+          "Store",
+          "2021",
+          "2022"
         ],
         "rows": [
           [
-            "5",
-            "125"
+            "North",
+            "38",
+            "18"
           ],
           [
-            "7",
-            "175"
+            "South",
+            "47",
+            "64"
           ],
           [
-            "8",
-            "200"
+            "East",
+            "30",
+            "21"
           ],
           [
-            "9",
-            "225"
+            "West",
+            "52",
+            "63"
+          ],
+          [
+            "Central",
+            "46",
+            "30"
           ]
         ]
       }
     },
-    "answer_verification": "r=25,val=300"
+    "answer_verification": "North"
   }
 ]

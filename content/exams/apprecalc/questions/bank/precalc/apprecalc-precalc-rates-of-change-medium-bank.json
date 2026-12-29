@@ -10,75 +10,6 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f least?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[8, 9]",
-        "rationale": "There the average rate of change is 9."
-      },
-      {
-        "id": "B",
-        "text": "[0, 1]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "[5, 8]",
-        "rationale": "There the average rate of change is 13/3."
-      },
-      {
-        "id": "D",
-        "text": "[1, 5]",
-        "rationale": "There the average rate of change is −3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Average rates: [0, 1]: −15, [1, 5]: −3, [5, 8]: 13/3, [8, 9]: 9. The least is on [0, 1].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "5",
-          "8",
-          "9"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "18",
-            "3",
-            "−9",
-            "4",
-            "13"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[0, 1]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0002",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "concavity",
     "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
     "choices": [
@@ -89,13 +20,13 @@
       },
       {
         "id": "B",
-        "text": "Increasing and concave down",
-        "rationale": "Check whether the outputs rise or fall."
+        "text": "Decreasing and concave up",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
       },
       {
         "id": "C",
-        "text": "Decreasing and concave up",
-        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+        "text": "Increasing and concave down",
+        "rationale": "Check whether the outputs rise or fall."
       },
       {
         "id": "D",
@@ -104,7 +35,7 @@
       }
     ],
     "correct_choice": "A",
-    "explanation": "The outputs fall, and the consecutive differences (−2, −4, −8, −9) are decreasing, so the graph is concave down.",
+    "explanation": "The outputs fall, and the consecutive differences (−2, −3, −7, −10) are decreasing, so the graph is concave down.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
@@ -126,16 +57,89 @@
         "rows": [
           [
             "f(x)",
-            "4",
             "2",
-            "−2",
+            "0",
+            "−3",
             "−10",
-            "−19"
+            "−20"
           ]
         ]
       }
     },
     "answer_verification": "Decreasing and concave down"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0002",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "rate_at_a_point",
+    "prompt": "The table gives values of a function f. How do the rates of change of f at x = 4 and at x = 7 compare?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is greater at x = 4: about 12, compared with about −126 at x = 7.",
+        "rationale": "Those are the values of f, not its rates of change."
+      },
+      {
+        "id": "B",
+        "text": "It is greater at x = 4: about −1.381, compared with about −8.971 at x = 7.",
+        "rationale": "Those are the changes in f. Divide them by the change in x, 0.1."
+      },
+      {
+        "id": "C",
+        "text": "It is greater at x = 7: about −89.71, compared with about −13.81 at x = 4.",
+        "rationale": "The rates have to be compared with their signs: a negative number is less than a positive one, and −5 is less than −2."
+      },
+      {
+        "id": "D",
+        "text": "It is greater at x = 4: about −13.81, compared with about −89.71 at x = 7.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Near x = 4: (10.619 − 12)/0.1 = −13.81. Near x = 7: (−134.971 − (−126))/0.1 = −89.71.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rp_point"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "4",
+            "12"
+          ],
+          [
+            "4.1",
+            "10.619"
+          ],
+          [
+            "7",
+            "−126"
+          ],
+          [
+            "7.1",
+            "−134.971"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "It is greater at x = 4: about −13.81, compared with about −89.71 at x = 7."
   },
   {
     "question_id": "apprecalc-precalc-rates-of-change-medium-b0003",
@@ -147,64 +151,231 @@
     "lesson_id": "apprecalc-precalc-rates-of-change-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "question_type": "data_interpretation",
+    "subskill": "change_in_tandem",
+    "prompt": "The number of people in a hall, P, in hundreds, varies with the time t, in hours, as the graph shows. Which describes how P varies as t increases?",
     "choices": [
       {
         "id": "A",
-        "text": "[4, 8]",
-        "rationale": "There the average rate of change is −21/4."
-      },
-      {
-        "id": "B",
-        "text": "[9, 13]",
-        "rationale": "There the average rate of change is 1."
-      },
-      {
-        "id": "C",
-        "text": "[8, 9]",
+        "text": "It falls faster and faster, then rises more and more slowly.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "It falls faster and faster, then rises faster and faster.",
+        "rationale": "From t = 6 to t = 10 the graph gets flatter, so equal steps in t bring smaller and smaller changes."
+      },
+      {
+        "id": "C",
+        "text": "It falls more and more slowly, then rises more and more slowly.",
+        "rationale": "From t = 0 to t = 6 the graph gets steeper, so equal steps in t bring greater and greater changes."
+      },
+      {
         "id": "D",
-        "text": "[0, 4]",
-        "rationale": "There the average rate of change is 4."
+        "text": "It falls more and more slowly, then rises faster and faster.",
+        "rationale": "Compare the changes over equal steps in t, on both curved parts."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Average rates: [0, 4]: 4, [4, 8]: −21/4, [8, 9]: 22, [9, 13]: 1. The greatest is on [8, 9].",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Going from left to right, the graph goes down and gets steeper until t = 6, then the graph goes up and gets flatter until t = 10.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rate-of-change",
-      "table",
-      "family:rc_compare"
+      "graph",
+      "family:vt_story"
     ],
     "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "4",
-          "8",
-          "9",
-          "13"
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "P at time t",
+        "x_label": "t",
+        "y_label": "P",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 7,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
         ],
-        "rows": [
-          [
-            "f(x)",
-            "−2",
-            "14",
-            "−7",
-            "15",
-            "19"
-          ]
-        ]
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                0.38,
+                5.988
+              ],
+              [
+                0.75,
+                5.953
+              ],
+              [
+                1.12,
+                5.895
+              ],
+              [
+                1.5,
+                5.812
+              ],
+              [
+                1.88,
+                5.707
+              ],
+              [
+                2.25,
+                5.578
+              ],
+              [
+                2.62,
+                5.426
+              ],
+              [
+                3,
+                5.25
+              ],
+              [
+                3.38,
+                5.051
+              ],
+              [
+                3.75,
+                4.828
+              ],
+              [
+                4.12,
+                4.582
+              ],
+              [
+                4.5,
+                4.312
+              ],
+              [
+                4.88,
+                4.02
+              ],
+              [
+                5.25,
+                3.703
+              ],
+              [
+                5.62,
+                3.363
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          },
+          {
+            "label": "",
+            "points": [
+              [
+                6,
+                3
+              ],
+              [
+                6.25,
+                3.242
+              ],
+              [
+                6.5,
+                3.469
+              ],
+              [
+                6.75,
+                3.68
+              ],
+              [
+                7,
+                3.875
+              ],
+              [
+                7.25,
+                4.055
+              ],
+              [
+                7.5,
+                4.219
+              ],
+              [
+                7.75,
+                4.367
+              ],
+              [
+                8,
+                4.5
+              ],
+              [
+                8.25,
+                4.617
+              ],
+              [
+                8.5,
+                4.719
+              ],
+              [
+                8.75,
+                4.805
+              ],
+              [
+                9,
+                4.875
+              ],
+              [
+                9.25,
+                4.93
+              ],
+              [
+                9.5,
+                4.969
+              ],
+              [
+                9.75,
+                4.992
+              ],
+              [
+                10,
+                5
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "alt": "Graph from (0, 6) to (6, 3) a curve that gets steeper; from (6, 3) to (10, 5) a curve that gets flatter. Horizontal axis: t, 0 to 10. Vertical axis: P, 0 to 7. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "[8, 9]"
+    "answer_verification": "It falls faster and faster, then rises more and more slowly."
   },
   {
     "question_id": "apprecalc-precalc-rates-of-change-medium-b0004",
@@ -217,32 +388,553 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = −1.5. How many solutions does the equation f(x) = −1.5 have in that interval?",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = x³ − 4x + 4 on the interval [−2, 2]?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "1",
+        "rationale": "f(−2) and f(2) are equal, so the change in f is 0."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "0",
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "2",
+        "rationale": "Use the change in f and the change in x, not the values at one point."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "That is the average of two outputs, not a rate."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(f(2) − f(−2))/(2 − (−2)) = (4 − 4)/4 = 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "0"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0005",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rates_of_quadratics",
+    "prompt": "For a quadratic function f, the average rate of change from x = 1 to 2 is 0, and from x = 2 to 3 it is 2. What is the average rate of change from x = 4 to 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That is the rate from x = 3 to 4."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "Check whether the rates go up or down."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "The average rate of a quadratic function is not constant. It changes by the same amount from interval to interval."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "From one interval to the next the rate changes by 2 − 0 = 2. From the first interval to x = 4 to 5 there are 3 such steps: 0 + 3·2 = 6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rate-of-change",
+      "family:rq_rates"
+    ],
+    "answer_verification": "6"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0006",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Decreasing and concave down",
+        "rationale": "Check both the outputs and their differences."
+      },
+      {
+        "id": "B",
+        "text": "Increasing and concave down",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+      },
+      {
+        "id": "C",
+        "text": "Increasing and concave up",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "Decreasing and concave up",
+        "rationale": "Check whether the outputs rise or fall."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The graph meets the line y = −1.5 on 2 of its 4 pieces, once on each, so there are 2 solutions.",
+    "explanation": "The outputs rise, and the consecutive differences (5, 8, 9, 10) are increasing, so the graph is concave up.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−1",
+            "4",
+            "12",
+            "21",
+            "31"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Increasing and concave up"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0007",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = x³ + x + 4 on the interval [−2, 0]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "That is the average of two outputs, not a rate."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
+        "id": "D",
+        "text": "−5",
+        "rationale": "Subtract in the same order on top and bottom."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(f(0) − f(−2))/(0 − (−2)) = (4 − (−6))/2 = 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "5"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0008",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Quadratic",
+        "rationale": "The changes from one output to the next are −3, −3, −3 and −3. They are all equal, so the function is linear."
+      },
+      {
+        "id": "B",
+        "text": "Logarithmic",
+        "rationale": "The table has a value at x = 0, where a logarithm of x is not defined, and the changes do not shrink the way a logarithm's do."
+      },
+      {
+        "id": "C",
+        "text": "Exponential",
+        "rationale": "The quotients of successive outputs are not equal."
+      },
+      {
+        "id": "D",
+        "text": "Linear",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The outputs change by a constant amount over equal input intervals.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "2",
+            "−1",
+            "−4",
+            "−7",
+            "−10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Linear"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Logarithmic",
+        "rationale": "The table has a value at x = 0, where a logarithm of x is not defined, and the changes do not shrink the way a logarithm's do."
+      },
+      {
+        "id": "B",
+        "text": "Exponential",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Quadratic",
+        "rationale": "The changes from one output to the next are 4, 12, 36 and 108. For a quadratic function these would rise or fall by equal steps."
+      },
+      {
+        "id": "D",
+        "text": "Linear",
+        "rationale": "The changes from one output to the next are 4, 12, 36 and 108. A linear function would have equal changes."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each output is 3 times the previous one: the outputs change proportionally.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "2",
+            "6",
+            "18",
+            "54",
+            "162"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Exponential"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0010",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = 2x³ + 5x − 6 on the interval [3, 7]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−163",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "B",
+        "text": "652",
+        "rationale": "Divide the change in f by the change in x."
+      },
+      {
+        "id": "C",
+        "text": "715/7",
+        "rationale": "Use the change in f and the change in x, not the values at one point."
+      },
+      {
+        "id": "D",
+        "text": "163",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "(f(7) − f(3))/(7 − 3) = (715 − 63)/4 = 163.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "163"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0011",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The table gives values of f at equally spaced inputs. Which type of function best models f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Logarithmic",
+        "rationale": "The table has a value at x = 0, where a logarithm of x is not defined, and the changes do not shrink the way a logarithm's do."
+      },
+      {
+        "id": "B",
+        "text": "Exponential",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Linear",
+        "rationale": "The changes from one output to the next are 2, 4, 8 and 16. A linear function would have equal changes."
+      },
+      {
+        "id": "D",
+        "text": "Quadratic",
+        "rationale": "The changes from one output to the next are 2, 4, 8 and 16. For a quadratic function these would rise or fall by equal steps."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each output is 2 times the previous one: the outputs change proportionally.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_function_type"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Exponential"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0012",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Increasing and concave down",
+        "rationale": "Check whether the outputs rise or fall."
+      },
+      {
+        "id": "B",
+        "text": "Increasing and concave up",
+        "rationale": "Check both the outputs and their differences."
+      },
+      {
+        "id": "C",
+        "text": "Decreasing and concave down",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Decreasing and concave up",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The outputs fall, and the consecutive differences (−2, −3, −7, −8) are decreasing, so the graph is concave down.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−1",
+            "−3",
+            "−6",
+            "−13",
+            "−21"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Decreasing and concave down"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0013",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = −2.5. How many solutions does the equation f(x) = −2.5 have in that interval?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The graph meets the line y = −2.5 on 1 of its 4 pieces, once on each, so there is 1 solution.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -289,28 +981,1439 @@
           {
             "points": [
               [
-                -5,
-                -4
+                -5.0,
+                1.0
               ],
               [
-                -1,
-                0
+                -4.75,
+                0.822
+              ],
+              [
+                -4.5,
+                0.588
+              ],
+              [
+                -4.25,
+                0.297
+              ],
+              [
+                -4.0,
+                -0.05
+              ],
+              [
+                -3.75,
+                -0.453
+              ],
+              [
+                -3.5,
+                -0.912
+              ],
+              [
+                -3.25,
+                -1.428
+              ],
+              [
+                -3.0,
+                -2.0
               ]
             ],
+            "curve": true,
             "label_at": "none",
             "color": "accent"
           },
           {
             "points": [
               [
+                -3.0,
+                3.0
+              ],
+              [
+                -2.625,
+                2.619
+              ],
+              [
+                -2.25,
+                2.275
+              ],
+              [
+                -1.875,
+                1.969
+              ],
+              [
+                -1.5,
+                1.7
+              ],
+              [
+                -1.125,
+                1.469
+              ],
+              [
+                -0.75,
+                1.275
+              ],
+              [
+                -0.375,
+                1.119
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                -1.0
+              ],
+              [
+                0.25,
+                -1.119
+              ],
+              [
+                0.5,
+                -1.275
+              ],
+              [
+                0.75,
+                -1.469
+              ],
+              [
+                1.0,
+                -1.7
+              ],
+              [
+                1.25,
+                -1.969
+              ],
+              [
+                1.5,
+                -2.275
+              ],
+              [
+                1.75,
+                -2.619
+              ],
+              [
+                2.0,
+                -3.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2.0,
+                3.0
+              ],
+              [
+                2.375,
+                2.809
+              ],
+              [
+                2.75,
+                2.637
+              ],
+              [
+                3.125,
+                2.484
+              ],
+              [
+                3.5,
+                2.35
+              ],
+              [
+                3.875,
+                2.234
+              ],
+              [
+                4.25,
+                2.137
+              ],
+              [
+                4.625,
+                2.059
+              ],
+              [
+                5.0,
+                2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": -1,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -3,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights 1 and 2; x = −3: break from height −2 to 3 (dot at −2); x = 0: break from height 1 to −1 (dot at −1); x = 2: break from height −3 to 3 (dot at 3). Its pieces run (−5, 1) to (−3, −2); (−3, 3) to (0, 1); (0, −1) to (2, −3); (2, 3) to (5, 2). At x = −3 the graph breaks: the part on the left ends at (−3, −2) with a filled dot and the part on the right starts at (−3, 3) with an open circle. At x = 0 the graph breaks: the part on the left ends at (0, 1) with an open circle and the part on the right starts at (0, −1) with a filled dot. At x = 2 the graph breaks: the part on the left ends at (2, −3) with an open circle and the part on the right starts at (2, 3) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = −2.5.",
+        "hlines": [
+          {
+            "y": -2.5
+          }
+        ]
+      }
+    },
+    "answer_verification": "1"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0014",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The graph of the function f is shown. On which of these intervals is the average rate of change of f least?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[4, 5]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "[−3, −1]",
+        "rationale": "There the average rate of change is −1."
+      },
+      {
+        "id": "C",
+        "text": "[3, 4]",
+        "rationale": "There the average rate of change is −1."
+      },
+      {
+        "id": "D",
+        "text": "[−5, −3]",
+        "rationale": "There the average rate of change is 1."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Average rates of change: [−5, −3]: 1, [−3, −1]: −1, [−1, 2]: 1, [2, 3]: 1, [3, 4]: −1, [4, 5]: −2. The least is on [4, 5]. A negative rate is less than a positive one.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "rate-of-change",
+      "graph",
+      "compare",
+      "family:pg_avg_rate"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -3
+              ],
+              [
+                -3,
+                -1
+              ],
+              [
                 -1,
+                -3
+              ],
+              [
+                2,
                 0
               ],
               [
-                1,
+                3,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
                 -2
               ]
             ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (−5, −3), (−3, −1), (−1, −3), (2, 0), (3, 1), (4, 0), (5, −2). It is the graph of f; from (−5, −3): a high point at (−3, −1), then a low point at (−1, −3), then crossing the x-axis at x = 2 going up, then a high point at (3, 1), then crossing the x-axis at x = 4 going down, ending at (5, −2). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "[4, 5]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0015",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Increasing and concave down",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+      },
+      {
+        "id": "B",
+        "text": "Decreasing and concave down",
+        "rationale": "Check both the outputs and their differences."
+      },
+      {
+        "id": "C",
+        "text": "Increasing and concave up",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Decreasing and concave up",
+        "rationale": "Check whether the outputs rise or fall."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The outputs rise, and the consecutive differences (5, 6, 7, 11) are increasing, so the graph is concave up.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "3",
+            "8",
+            "14",
+            "21",
+            "32"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Increasing and concave up"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0016",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "The graph of the function f is shown. On which of these intervals is the average rate of change of f least?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[3, 5]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "[−5, −3]",
+        "rationale": "There the average rate of change is 1."
+      },
+      {
+        "id": "C",
+        "text": "[1, 3]",
+        "rationale": "There the average rate of change is 0.5."
+      },
+      {
+        "id": "D",
+        "text": "[−2, 1]",
+        "rationale": "There the average rate of change is −1/3."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Average rates of change: [−5, −3]: 1, [−3, −2]: 2, [−2, 1]: −1/3, [1, 3]: 0.5, [3, 5]: −0.5. The least is on [3, 5]. A negative rate is less than a positive one.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "rate-of-change",
+      "graph",
+      "compare",
+      "family:pg_avg_rate"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -2
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -2,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (−5, −2), (−3, 0), (−2, 2), (1, 1), (3, 2), (5, 1). It is the graph of f; from (−5, −2): crossing the x-axis at x = −3 going up, then a high point at (−2, 2), then a low point at (1, 1), then a high point at (3, 2), ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "[3, 5]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0017",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "Using the table, on which interval is the average rate of change of f least?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[0, 1]",
+        "rationale": "There the average rate of change is −3."
+      },
+      {
+        "id": "B",
+        "text": "[1, 2]",
+        "rationale": "There the average rate of change is 25."
+      },
+      {
+        "id": "C",
+        "text": "[3, 5]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[2, 3]",
+        "rationale": "There the average rate of change is −2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Average rates: [0, 1]: −3, [1, 2]: 25, [2, 3]: −2, [3, 5]: −6. The least is on [3, 5].",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−5",
+            "−8",
+            "17",
+            "15",
+            "3"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "[3, 5]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0018",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Decreasing and concave down",
+        "rationale": "Check both the outputs and their differences."
+      },
+      {
+        "id": "B",
+        "text": "Decreasing and concave up",
+        "rationale": "Check whether the outputs rise or fall."
+      },
+      {
+        "id": "C",
+        "text": "Increasing and concave down",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+      },
+      {
+        "id": "D",
+        "text": "Increasing and concave up",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The outputs rise, and the consecutive differences (3, 8, 9, 10) are increasing, so the graph is concave up.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "4",
+            "7",
+            "15",
+            "24",
+            "34"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Increasing and concave up"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0019",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "[0, 4]",
+        "rationale": "There the average rate of change is −3."
+      },
+      {
+        "id": "B",
+        "text": "[6, 10]",
+        "rationale": "There the average rate of change is −3/2."
+      },
+      {
+        "id": "C",
+        "text": "[5, 6]",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "[4, 5]",
+        "rationale": "There the average rate of change is −5."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Average rates: [0, 4]: −3, [4, 5]: −5, [5, 6]: 15, [6, 10]: −3/2. The greatest is on [5, 6].",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rc_compare"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "4",
+          "5",
+          "6",
+          "10"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "16",
+            "4",
+            "−1",
+            "14",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "[5, 6]"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0020",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "rate_at_a_point",
+    "prompt": "The table gives values of a function f. How do the rates of change of f at x = 4 and at x = 7 compare?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is greater at x = 7: about 90.71, compared with about 14.81 at x = 4.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "It is greater at x = 4: about −14.81, compared with about −90.71 at x = 7.",
+        "rationale": "Work out both rates and compare them again."
+      },
+      {
+        "id": "C",
+        "text": "It is greater at x = 4: about 90.71, compared with about 14.81 at x = 7.",
+        "rationale": "The two rates are exchanged: from x = 4 to x = 4.1 f changes by 1.481."
+      },
+      {
+        "id": "D",
+        "text": "It is greater at x = 7: about 9.071, compared with about 1.481 at x = 4.",
+        "rationale": "Those are the changes in f. Divide them by the change in x, 0.1."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Near x = 4: (9.481 − 8)/0.1 = 14.81. Near x = 7: (158.071 − 149)/0.1 = 90.71.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rp_point"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "4",
+            "8"
+          ],
+          [
+            "4.1",
+            "9.481"
+          ],
+          [
+            "7",
+            "149"
+          ],
+          [
+            "7.1",
+            "158.071"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "It is greater at x = 7: about 90.71, compared with about 14.81 at x = 4."
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "rate_at_a_point",
+    "prompt": "The table gives values of a function f. How do the rates of change of f at x = 4 and at x = 6 compare?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It is greater at x = 4: about 111.81, compared with about 51.21 at x = 6.",
+        "rationale": "The two rates are exchanged: from x = 4 to x = 4.1 f changes by 5.121."
+      },
+      {
+        "id": "B",
+        "text": "It is greater at x = 4: about −51.21, compared with about −111.81 at x = 6.",
+        "rationale": "Work out both rates and compare them again."
+      },
+      {
+        "id": "C",
+        "text": "It is greater at x = 6: about 111.81, compared with about 51.21 at x = 4.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "It is greater at x = 6: about 234, compared with about 78 at x = 4.",
+        "rationale": "Those are the values of f, not its rates of change."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Near x = 4: (83.121 − 78)/0.1 = 51.21. Near x = 6: (245.181 − 234)/0.1 = 111.81.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "rate-of-change",
+      "table",
+      "family:rp_point"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "4",
+            "78"
+          ],
+          [
+            "4.1",
+            "83.121"
+          ],
+          [
+            "6",
+            "234"
+          ],
+          [
+            "6.1",
+            "245.181"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "It is greater at x = 6: about 111.81, compared with about 51.21 at x = 4."
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0022",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "average_rate",
+    "prompt": "What is the average rate of change of f(x) = −2x³ + 5x on the interval [3, 6]?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "121",
+        "rationale": "Subtract in the same order on top and bottom."
+      },
+      {
+        "id": "B",
+        "text": "−121",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−363/4",
+        "rationale": "From 3 to 6 the input changes by 3."
+      },
+      {
+        "id": "D",
+        "text": "−67",
+        "rationale": "Use the change in f and the change in x, not the values at one point."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "(f(6) − f(3))/(6 − 3) = (−402 − (−39))/3 = −121.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "family:rc_average"
+    ],
+    "answer_verification": "−121"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0023",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rates_of_quadratics",
+    "prompt": "For a quadratic function f, the average rate of change from x = 0 to 1 is 7, and from x = 1 to 2 it is 15. What is the average rate of change from x = 4 to 5?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "The average rate of a quadratic function is not constant. It changes by the same amount from interval to interval."
+      },
+      {
+        "id": "B",
+        "text": "47",
+        "rationale": "That is the rate from x = 5 to 6."
+      },
+      {
+        "id": "C",
+        "text": "31",
+        "rationale": "That is the rate from x = 3 to 4."
+      },
+      {
+        "id": "D",
+        "text": "39",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "From one interval to the next the rate changes by 15 − 7 = 8. From the first interval to x = 4 to 5 there are 4 such steps: 7 + 4·8 = 39.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rate-of-change",
+      "family:rq_rates"
+    ],
+    "answer_verification": "39"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0024",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "change_in_tandem",
+    "prompt": "The temperature in a kiln, T, in hundreds of degrees, varies with the time t, in hours, as the graph shows. Which describes how T varies as t increases?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It rises faster and faster, then falls faster and faster.",
+        "rationale": "Compare the changes over equal steps in t, on both curved parts."
+      },
+      {
+        "id": "B",
+        "text": "It rises more and more slowly, then falls faster and faster.",
+        "rationale": "From t = 7 to t = 10 the graph gets flatter, so equal steps in t bring smaller and smaller changes."
+      },
+      {
+        "id": "C",
+        "text": "It rises faster and faster, then falls more and more slowly.",
+        "rationale": "From t = 0 to t = 7 the graph gets flatter, so equal steps in t bring smaller and smaller changes."
+      },
+      {
+        "id": "D",
+        "text": "It rises more and more slowly, then falls more and more slowly.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Going from left to right, the graph goes up and gets flatter until t = 7, then the graph goes down and gets flatter until t = 10.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rate-of-change",
+      "graph",
+      "family:vt_story"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "T at time t",
+        "x_label": "t",
+        "y_label": "T",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 7,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                0.44,
+                1.242
+              ],
+              [
+                0.88,
+                1.469
+              ],
+              [
+                1.31,
+                1.68
+              ],
+              [
+                1.75,
+                1.875
+              ],
+              [
+                2.19,
+                2.055
+              ],
+              [
+                2.62,
+                2.219
+              ],
+              [
+                3.06,
+                2.367
+              ],
+              [
+                3.5,
+                2.5
+              ],
+              [
+                3.94,
+                2.617
+              ],
+              [
+                4.38,
+                2.719
+              ],
+              [
+                4.81,
+                2.805
+              ],
+              [
+                5.25,
+                2.875
+              ],
+              [
+                5.69,
+                2.93
+              ],
+              [
+                6.12,
+                2.969
+              ],
+              [
+                6.56,
+                2.992
+              ],
+              [
+                7,
+                3
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          },
+          {
+            "label": "",
+            "points": [
+              [
+                7,
+                3
+              ],
+              [
+                7.19,
+                2.637
+              ],
+              [
+                7.38,
+                2.297
+              ],
+              [
+                7.56,
+                1.98
+              ],
+              [
+                7.75,
+                1.688
+              ],
+              [
+                7.94,
+                1.418
+              ],
+              [
+                8.12,
+                1.172
+              ],
+              [
+                8.31,
+                0.949
+              ],
+              [
+                8.5,
+                0.75
+              ],
+              [
+                8.69,
+                0.574
+              ],
+              [
+                8.88,
+                0.422
+              ],
+              [
+                9.06,
+                0.293
+              ],
+              [
+                9.25,
+                0.188
+              ],
+              [
+                9.44,
+                0.105
+              ],
+              [
+                9.62,
+                0.047
+              ],
+              [
+                9.81,
+                0.012
+              ],
+              [
+                10,
+                0
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
+          }
+        ],
+        "alt": "Graph from (0, 1) to (7, 3) a curve that gets flatter; from (7, 3) to (10, 0) a curve that gets flatter. Horizontal axis: t, 0 to 10. Vertical axis: T, 0 to 7. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "It rises more and more slowly, then falls more and more slowly."
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0025",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "concavity",
+    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Decreasing and concave down",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Increasing and concave up",
+        "rationale": "Check both the outputs and their differences."
+      },
+      {
+        "id": "C",
+        "text": "Increasing and concave down",
+        "rationale": "Check whether the outputs rise or fall."
+      },
+      {
+        "id": "D",
+        "text": "Decreasing and concave up",
+        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The outputs fall, and the consecutive differences (−2, −4, −5, −7) are decreasing, so the graph is concave down.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rate-of-change",
+      "concavity",
+      "family:rc_concavity"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "0",
+            "−2",
+            "−6",
+            "−11",
+            "−18"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Decreasing and concave down"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0026",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "function_types",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = −0.5. How many solutions does the equation f(x) = −0.5 have in that interval?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 2 of the 4 pieces do."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 2 of the 4 pieces do."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 2 of the 4 pieces do."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The graph meets the line y = −0.5 on 2 of its 4 pieces, once on each, so there are 2 solutions.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "piecewise",
+      "solutions",
+      "family:pg_piecewise"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5.0,
+                1.0
+              ],
+              [
+                -4.75,
+                0.822
+              ],
+              [
+                -4.5,
+                0.588
+              ],
+              [
+                -4.25,
+                0.297
+              ],
+              [
+                -4.0,
+                -0.05
+              ],
+              [
+                -3.75,
+                -0.453
+              ],
+              [
+                -3.5,
+                -0.912
+              ],
+              [
+                -3.25,
+                -1.428
+              ],
+              [
+                -3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                1.0
+              ],
+              [
+                -2.5,
+                0.297
+              ],
+              [
+                -2.0,
+                -0.312
+              ],
+              [
+                -1.5,
+                -0.828
+              ],
+              [
+                -1.0,
+                -1.25
+              ],
+              [
+                -0.5,
+                -1.578
+              ],
+              [
+                0.0,
+                -1.812
+              ],
+              [
+                0.5,
+                -1.953
+              ],
+              [
+                1.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
             "label_at": "none",
             "color": "accent"
           },
@@ -318,39 +2421,39 @@
             "points": [
               [
                 1.0,
-                2.0
+                -2.0
               ],
               [
                 1.25,
-                2.059
+                -1.984
               ],
               [
                 1.5,
-                2.137
+                -1.938
               ],
               [
                 1.75,
-                2.234
+                -1.859
               ],
               [
                 2.0,
-                2.35
+                -1.75
               ],
               [
                 2.25,
-                2.484
+                -1.609
               ],
               [
                 2.5,
-                2.637
+                -1.438
               ],
               [
                 2.75,
-                2.809
+                -1.234
               ],
               [
                 3.0,
-                3.0
+                -1.0
               ]
             ],
             "curve": true,
@@ -403,6 +2506,17 @@
         ],
         "points": [
           {
+            "x": -3,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
             "x": 1,
             "y": -2,
             "open": true,
@@ -410,12 +2524,12 @@
           },
           {
             "x": 1,
-            "y": 2,
+            "y": 1,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 3,
+            "y": -1,
             "color": "accent"
           },
           {
@@ -425,10 +2539,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Graph of f, ends at heights −4 and 0; x = −1: sharp corner at height 0; x = 1: break from height −2 to 2 (dot at 2); x = 3: break from height 3 to 1 (dot at 3). Its pieces run (−5, −4) to (−1, 0); (−1, 0) to (1, −2); (1, 2) to (3, 3); (3, 1) to (5, 0). At (−1, 0) the unbroken graph has a sharp corner. At x = 1 the graph breaks: the part on the left ends at (1, −2) with an open circle and the part on the right starts at (1, 2) with a filled dot. At x = 3 the graph breaks: the part on the left ends at (3, 3) with a filled dot and the part on the right starts at (3, 1) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = −1.5.",
+        "alt": "Graph of f, ends at heights 1 and 0; x = −3: break from height −2 to 1 (dot at −2); x = 1: open circle at height −2, dot at 1; x = 3: break from height −1 to 1 (dot at −1). Its pieces run (−5, 1) to (−3, −2); (−3, 1) to (1, −2); (1, −2) to (3, −1); (3, 1) to (5, 0). At x = −3 the graph breaks: the part on the left ends at (−3, −2) with a filled dot and the part on the right starts at (−3, 1) with an open circle. At x = 1 the curve passes through an open circle at (1, −2), and a separate filled dot is at (1, 1). At x = 3 the graph breaks: the part on the left ends at (3, −1) with a filled dot and the part on the right starts at (3, 1) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = −0.5.",
         "hlines": [
           {
-            "y": -1.5
+            "y": -0.5
           }
         ]
       }
@@ -436,76 +2550,7 @@
     "answer_verification": "2"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0005",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Increasing and concave down",
-        "rationale": "Check both the outputs and their differences."
-      },
-      {
-        "id": "B",
-        "text": "Decreasing and concave up",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Increasing and concave up",
-        "rationale": "Check whether the outputs rise or fall."
-      },
-      {
-        "id": "D",
-        "text": "Decreasing and concave down",
-        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The outputs fall, and the consecutive differences (−8, −7, −5, −4) are increasing, so the graph is concave up.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "concavity",
-      "family:rc_concavity"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "2",
-            "−6",
-            "−13",
-            "−18",
-            "−22"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Decreasing and concave up"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0006",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0027",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -516,592 +2561,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "average_rate",
-    "prompt": "The graph of the function f is shown. On which of these intervals is the average rate of change of f greatest?",
+    "prompt": "The number of subscribers to a service was 566 subscribers at the end of month 4 and 698 subscribers at the end of month 7. If the average rate of change over that interval continues, what is the predicted number of subscribers at the end of month 10?",
     "choices": [
       {
         "id": "A",
-        "text": "[−5, −2]",
-        "rationale": "There the average rate of change is 1/3."
+        "text": "566",
+        "rationale": "Check whether the quantity rises or falls."
       },
       {
         "id": "B",
-        "text": "[3, 4]",
-        "rationale": "There the average rate of change is −2."
+        "text": "742",
+        "rationale": "That is one month later. The prediction is for 3 months later."
       },
       {
         "id": "C",
-        "text": "[4, 5]",
-        "rationale": "There the average rate of change is −1."
-      },
-      {
-        "id": "D",
-        "text": "[2, 3]",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Average rates of change: [−5, −2]: 1/3, [−2, −1]: −2, [−1, 0]: −2, [0, 2]: 1, [2, 3]: 2, [3, 4]: −2, [4, 5]: −1. The greatest is on [2, 3].",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "rate-of-change",
-      "graph",
-      "compare",
-      "family:pg_avg_rate"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                1
-              ],
-              [
-                -2,
-                2
-              ],
-              [
-                -1,
-                0
-              ],
-              [
-                0,
-                -2
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                2
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
-                -1
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (−5, 1), (−2, 2), (−1, 0), (0, −2), (2, 0), (3, 2), (4, 0), (5, −1). It is the graph of f; from (−5, 1): a high point at (−2, 2), then crossing the x-axis at x = −1 going down, then a low point at (0, −2), then crossing the x-axis at x = 2 going up, then a high point at (3, 2), then crossing the x-axis at x = 4 going down, ending at (5, −1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "[2, 3]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = 2x³ + 5x + 5 on the interval [3, 4]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "79",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "227/2",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "C",
-        "text": "−79",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "D",
-        "text": "77",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(f(4) − f(3))/(4 − (3)) = (153 − (74))/1 = 79.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=79"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = x³ − 5x on the interval [−1, 1]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−8",
-        "rationale": "Divide the change in f by the change in x."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Subtract in the same order on top and bottom."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "(f(1) − f(−1))/(1 − (−1)) = (−4 − (4))/2 = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0009",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "What is the average rate of change of f(x) = −x³ − 3x − 1 on the interval [−3, 0]?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−36",
-        "rationale": "Divide the change in f by the change in x."
-      },
-      {
-        "id": "C",
-        "text": "17",
-        "rationale": "That is the average of two outputs, not a rate."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "Subtract in the same order on top and bottom."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(f(0) − f(−3))/(0 − (−3)) = (−1 − (35))/3 = −12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "family:rc_average"
-    ],
-    "answer_verification": "val=-12"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0010",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The population of a town was 274 people at year 4 and 424 people at year 7. If the average rate of change over that interval continues, what is the predicted population at year 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "374",
-        "rationale": "Start from the later measurement."
-      },
-      {
-        "id": "B",
-        "text": "426",
-        "rationale": "Use the rate of change, not 1 per unit."
-      },
-      {
-        "id": "C",
-        "text": "474",
-        "rationale": "Multiply the rate by the number of additional time units."
-      },
-      {
-        "id": "D",
-        "text": "524",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The rate is 50 people per year; 2 more years change the population by 100, giving 524.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "context",
-      "family:rc_context"
-    ],
-    "answer_verification": "val=524"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0011",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The graph of the function f is shown. On which of these intervals is the average rate of change of f least?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[4, 5]",
-        "rationale": "There the average rate of change is 1."
-      },
-      {
-        "id": "B",
-        "text": "[−3, 0]",
-        "rationale": "There the average rate of change is 1/3."
-      },
-      {
-        "id": "C",
-        "text": "[2, 3]",
+        "text": "830",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "[−5, −4]",
-        "rationale": "There the average rate of change is −1."
+        "text": "698",
+        "rationale": "Start from the later value, 698."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Average rates of change: [−5, −4]: −1, [−4, −3]: 2, [−3, 0]: 1/3, [0, 2]: −0.5, [2, 3]: −3, [3, 4]: 3, [4, 5]: 1. The least is on [2, 3]. A negative rate is less than a positive one.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "rate-of-change",
-      "graph",
-      "compare",
-      "family:pg_avg_rate"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                -1
-              ],
-              [
-                -4,
-                -2
-              ],
-              [
-                -3,
-                0
-              ],
-              [
-                0,
-                1
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                -3
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                5,
-                1
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (−5, −1), (−4, −2), (−3, 0), (0, 1), (2, 0), (3, −3), (4, 0), (5, 1). It is the graph of f; from (−5, −1): a low point at (−4, −2), then crossing the x-axis at x = −3 going up, then a high point at (0, 1), then crossing the x-axis at x = 2 going down, then a low point at (3, −3), then crossing the x-axis at x = 4 going up, ending at (5, 1). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "[2, 3]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0012",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The graph of the function f is shown. On which of these intervals is the average rate of change of f least?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[1, 4]",
-        "rationale": "There the average rate of change is −2/3."
-      },
-      {
-        "id": "B",
-        "text": "[−2, 0]",
-        "rationale": "There the average rate of change is 1.5."
-      },
-      {
-        "id": "C",
-        "text": "[4, 5]",
-        "rationale": "There the average rate of change is 2."
-      },
-      {
-        "id": "D",
-        "text": "[−5, −4]",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Average rates of change: [−5, −4]: −3, [−4, −2]: −1.5, [−2, 0]: 1.5, [0, 1]: 3, [1, 4]: −2/3, [4, 5]: 2. The least is on [−5, −4]. A negative rate is less than a positive one.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "rate-of-change",
-      "graph",
-      "compare",
-      "family:pg_avg_rate"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5,
-                3
-              ],
-              [
-                -4,
-                0
-              ],
-              [
-                -2,
-                -3
-              ],
-              [
-                0,
-                0
-              ],
-              [
-                1,
-                3
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                5,
-                3
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (−5, 3), (−4, 0), (−2, −3), (0, 0), (1, 3), (4, 1), (5, 3). It is the graph of f; from (−5, 3): crossing the x-axis at x = −4 going down, then a low point at (−2, −3), then crossing the x-axis at x = 0 going up, then a high point at (1, 3), then a low point at (4, 1), ending at (5, 3). It is a smooth curve, level at its high and low points. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "[−5, −4]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0013",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The depth of water in a reservoir was 218 feet at day 0 and 464 feet at day 6. If the average rate of change over that interval continues, what is the predicted depth at day 9?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "505",
-        "rationale": "Multiply the rate by the number of additional time units."
-      },
-      {
-        "id": "B",
-        "text": "467",
-        "rationale": "Use the rate of change, not 1 per unit."
-      },
-      {
-        "id": "C",
-        "text": "341",
-        "rationale": "Start from the later measurement."
-      },
-      {
-        "id": "D",
-        "text": "587",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The rate is 41 feet per day; 3 more days change the depth by 123, giving 587.",
+    "explanation": "The rate is 44 subscribers per month; 3 more months change the number of subscribers by 132, giving 830.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
       "context",
       "family:rc_context"
     ],
-    "answer_verification": "val=587"
+    "answer_verification": "830"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0014",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0028",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1112,31 +2606,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "function_types",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = −2.5. How many solutions does the equation f(x) = −2.5 have in that interval?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = −0.5. How many solutions does the equation f(x) = −0.5 have in that interval?",
     "choices": [
       {
         "id": "A",
         "text": "3",
-        "rationale": "Correct."
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "2",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "4",
+        "rationale": "Each piece of the graph can meet the dashed line once at most, and only 1 of the 4 pieces does."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The graph meets the line y = −2.5 on 3 of its 4 pieces, once on each, so there are 3 solutions.",
+    "correct_choice": "C",
+    "explanation": "The graph meets the line y = −0.5 on 1 of its 4 pieces, once on each, so there is 1 solution.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1184,39 +2678,39 @@
             "points": [
               [
                 -5.0,
-                -3.0
+                -4.0
               ],
               [
                 -4.625,
-                -2.881
+                -3.941
               ],
               [
                 -4.25,
-                -2.725
+                -3.863
               ],
               [
                 -3.875,
-                -2.531
+                -3.766
               ],
               [
                 -3.5,
-                -2.3
+                -3.65
               ],
               [
                 -3.125,
-                -2.031
+                -3.516
               ],
               [
                 -2.75,
-                -1.725
+                -3.363
               ],
               [
                 -2.375,
-                -1.381
+                -3.191
               ],
               [
                 -2.0,
-                -1.0
+                -3.0
               ]
             ],
             "curve": true,
@@ -1227,39 +2721,39 @@
             "points": [
               [
                 -2.0,
-                -3.0
+                -1.0
               ],
               [
                 -1.625,
-                -2.047
+                -0.237
               ],
               [
                 -1.25,
-                -1.187
+                0.45
               ],
               [
                 -0.875,
-                -0.422
+                1.062
               ],
               [
                 -0.5,
-                0.25
+                1.6
               ],
               [
                 -0.125,
-                0.828
+                2.062
               ],
               [
                 0.25,
-                1.312
+                2.45
               ],
               [
                 0.625,
-                1.703
+                2.763
               ],
               [
                 1.0,
-                2.0
+                3.0
               ]
             ],
             "curve": true,
@@ -1270,39 +2764,39 @@
             "points": [
               [
                 1.0,
-                -2.0
+                0.0
               ],
               [
                 1.25,
-                -2.059
+                0.059
               ],
               [
                 1.5,
-                -2.137
+                0.137
               ],
               [
                 1.75,
-                -2.234
+                0.234
               ],
               [
                 2.0,
-                -2.35
+                0.35
               ],
               [
                 2.25,
-                -2.484
+                0.484
               ],
               [
                 2.5,
-                -2.637
+                0.638
               ],
               [
                 2.75,
-                -2.809
+                0.809
               ],
               [
                 3.0,
-                -3.0
+                1.0
               ]
             ],
             "curve": true,
@@ -1313,39 +2807,39 @@
             "points": [
               [
                 3.0,
-                2.0
+                -1.0
               ],
               [
                 3.25,
-                1.428
+                -1.572
               ],
               [
                 3.5,
-                0.912
+                -2.087
               ],
               [
                 3.75,
-                0.453
+                -2.547
               ],
               [
                 4.0,
-                0.05
+                -2.95
               ],
               [
                 4.25,
-                -0.297
+                -3.297
               ],
               [
                 4.5,
-                -0.588
+                -3.588
               ],
               [
                 4.75,
-                -0.822
+                -3.822
               ],
               [
                 5.0,
-                -1.0
+                -4.0
               ]
             ],
             "curve": true,
@@ -1356,50 +2850,50 @@
         "points": [
           {
             "x": -2,
-            "y": -1,
+            "y": -3,
             "color": "accent"
           },
           {
             "x": -2,
-            "y": -3,
+            "y": -1,
             "open": true,
             "color": "accent"
           },
           {
             "x": 1,
-            "y": 2,
+            "y": 3,
             "color": "accent"
           },
           {
             "x": 1,
-            "y": -2,
+            "y": 0,
             "open": true,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": -3,
+            "y": 1,
             "open": true,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 2,
+            "y": -1,
             "color": "accent"
           }
         ],
-        "alt": "Graph of f, ends at heights −3 and −1; x = −2: break from height −1 to −3 (dot at −1); x = 1: break from height 2 to −2 (dot at 2); x = 3: break from height −3 to 2 (dot at 2). Its pieces run (−5, −3) to (−2, −1); (−2, −3) to (1, 2); (1, −2) to (3, −3); (3, 2) to (5, −1). At x = −2 the graph breaks: the part on the left ends at (−2, −1) with a filled dot and the part on the right starts at (−2, −3) with an open circle. At x = 1 the graph breaks: the part on the left ends at (1, 2) with a filled dot and the part on the right starts at (1, −2) with an open circle. At x = 3 the graph breaks: the part on the left ends at (3, −3) with an open circle and the part on the right starts at (3, 2) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = −2.5.",
+        "alt": "Graph of f, ends at heights −4 and −4; x = −2: break from height −3 to −1 (dot at −3); x = 1: break from height 3 to 0 (dot at 3); x = 3: break from height 1 to −1 (dot at −1). Its pieces run (−5, −4) to (−2, −3); (−2, −1) to (1, 3); (1, 0) to (3, 1); (3, −1) to (5, −4). At x = −2 the graph breaks: the part on the left ends at (−2, −3) with a filled dot and the part on the right starts at (−2, −1) with an open circle. At x = 1 the graph breaks: the part on the left ends at (1, 3) with a filled dot and the part on the right starts at (1, 0) with an open circle. At x = 3 the graph breaks: the part on the left ends at (3, 1) with an open circle and the part on the right starts at (3, −1) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = −0.5.",
         "hlines": [
           {
-            "y": -2.5
+            "y": -0.5
           }
         ]
       }
     },
-    "answer_verification": "3"
+    "answer_verification": "1"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0015",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0029",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1408,205 +2902,71 @@
     "lesson_id": "apprecalc-precalc-rates-of-change-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "question_type": "data_interpretation",
+    "subskill": "rate_at_a_point",
+    "prompt": "The table gives values of a function f. How do the rates of change of f at x = 3 and at x = 5 compare?",
     "choices": [
       {
         "id": "A",
-        "text": "Increasing and concave up",
-        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
+        "text": "It is greater at x = 3: about −44.21, compared with about −104.81 at x = 5.",
+        "rationale": "Work out both rates and compare them again."
       },
       {
         "id": "B",
-        "text": "Increasing and concave down",
-        "rationale": "Correct."
+        "text": "It is greater at x = 3: about 104.81, compared with about 44.21 at x = 5.",
+        "rationale": "The two rates are exchanged: from x = 3 to x = 3.1 f changes by 4.421."
       },
       {
         "id": "C",
-        "text": "Decreasing and concave down",
-        "rationale": "Check whether the outputs rise or fall."
+        "text": "It is greater at x = 5: about 10.481, compared with about 4.421 at x = 3.",
+        "rationale": "Those are the changes in f. Divide them by the change in x, 0.1."
       },
       {
         "id": "D",
-        "text": "Decreasing and concave up",
-        "rationale": "Check both the outputs and their differences."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The outputs rise, and the consecutive differences (10, 6, 3, 1) are decreasing, so the graph is concave down.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "concavity",
-      "family:rc_concavity"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−4",
-            "6",
-            "12",
-            "15",
-            "16"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Increasing and concave down"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0016",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[2, 4]",
-        "rationale": "There the average rate of change is −3/2."
-      },
-      {
-        "id": "B",
-        "text": "[0, 2]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "[4, 8]",
-        "rationale": "There the average rate of change is 0."
-      },
-      {
-        "id": "D",
-        "text": "[8, 10]",
-        "rationale": "There the average rate of change is −6."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Average rates: [0, 2]: 23/2, [2, 4]: −3/2, [4, 8]: 0, [8, 10]: −6. The greatest is on [0, 2].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "8",
-          "10"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "−3",
-            "20",
-            "17",
-            "17",
-            "5"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[0, 2]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0017",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[3, 4]",
-        "rationale": "There the average rate of change is −6."
-      },
-      {
-        "id": "B",
-        "text": "[6, 7]",
-        "rationale": "There the average rate of change is −16."
-      },
-      {
-        "id": "C",
-        "text": "[0, 3]",
-        "rationale": "There the average rate of change is 11/3."
-      },
-      {
-        "id": "D",
-        "text": "[4, 6]",
+        "text": "It is greater at x = 5: about 104.81, compared with about 44.21 at x = 3.",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Average rates: [0, 3]: 11/3, [3, 4]: −6, [4, 6]: 4, [6, 7]: −16. The greatest is on [4, 6].",
-    "estimated_time_seconds": 80,
+    "explanation": "Near x = 3: (69.421 − 65)/0.1 = 44.21. Near x = 5: (217.481 − 207)/0.1 = 104.81.",
+    "estimated_time_seconds": 120,
     "tags": [
       "rate-of-change",
       "table",
-      "family:rc_compare"
+      "family:rp_point"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Selected values of f",
+        "caption": "Values of f",
         "headers": [
           "x",
-          "0",
-          "3",
-          "4",
-          "6",
-          "7"
+          "f(x)"
         ],
         "rows": [
           [
-            "f(x)",
-            "−4",
-            "7",
-            "1",
-            "9",
-            "−7"
+            "3",
+            "65"
+          ],
+          [
+            "3.1",
+            "69.421"
+          ],
+          [
+            "5",
+            "207"
+          ],
+          [
+            "5.1",
+            "217.481"
           ]
         ]
       }
     },
-    "answer_verification": "[4, 6]"
+    "answer_verification": "It is greater at x = 5: about 104.81, compared with about 44.21 at x = 3."
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0018",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0030",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1615,67 +2975,71 @@
     "lesson_id": "apprecalc-precalc-rates-of-change-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
+    "question_type": "data_interpretation",
+    "subskill": "rate_at_a_point",
+    "prompt": "The table gives values of a function f. How do the rates of change of f at x = 3 and at x = 5 compare?",
     "choices": [
       {
         "id": "A",
-        "text": "[0, 4]",
-        "rationale": "There the average rate of change is −5/4."
+        "text": "It is greater at x = 5: about 124.72, compared with about 39.52 at x = 3.",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "[8, 9]",
-        "rationale": "There the average rate of change is −18."
+        "text": "It is greater at x = 5: about 199, compared with about 47 at x = 3.",
+        "rationale": "Those are the values of f, not its rates of change."
       },
       {
         "id": "C",
-        "text": "[7, 8]",
-        "rationale": "There the average rate of change is −10."
+        "text": "It is greater at x = 5: about 12.472, compared with about 3.952 at x = 3.",
+        "rationale": "Those are the changes in f. Divide them by the change in x, 0.1."
       },
       {
         "id": "D",
-        "text": "[4, 7]",
-        "rationale": "Correct."
+        "text": "It is greater at x = 3: about 124.72, compared with about 39.52 at x = 5.",
+        "rationale": "The two rates are exchanged: from x = 3 to x = 3.1 f changes by 3.952."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Average rates: [0, 4]: −5/4, [4, 7]: 11/3, [7, 8]: −10, [8, 9]: −18. The greatest is on [4, 7].",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Near x = 3: (50.952 − 47)/0.1 = 39.52. Near x = 5: (211.472 − 199)/0.1 = 124.72.",
+    "estimated_time_seconds": 120,
     "tags": [
       "rate-of-change",
       "table",
-      "family:rc_compare"
+      "family:rp_point"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Selected values of f",
+        "caption": "Values of f",
         "headers": [
           "x",
-          "0",
-          "4",
-          "7",
-          "8",
-          "9"
+          "f(x)"
         ],
         "rows": [
           [
-            "f(x)",
-            "14",
-            "9",
-            "20",
-            "10",
-            "−8"
+            "3",
+            "47"
+          ],
+          [
+            "3.1",
+            "50.952"
+          ],
+          [
+            "5",
+            "199"
+          ],
+          [
+            "5.1",
+            "211.472"
           ]
         ]
       }
     },
-    "answer_verification": "[4, 7]"
+    "answer_verification": "It is greater at x = 5: about 124.72, compared with about 39.52 at x = 3."
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0019",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0031",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1685,111 +3049,85 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "concavity",
-    "prompt": "The table gives values of f at equally spaced inputs. Which describes the graph of f on the interval shown?",
+    "subskill": "rates_of_quadratics",
+    "prompt": "For a quadratic function f, the average rate of change from x = 0 to 1 is 0, and from x = 1 to 2 it is −2. What is the average rate of change from x = 3 to 4?",
     "choices": [
       {
         "id": "A",
-        "text": "Increasing and concave down",
-        "rationale": "Check both the outputs and their differences."
+        "text": "6",
+        "rationale": "Check whether the rates go up or down."
       },
       {
         "id": "B",
-        "text": "Decreasing and concave down",
-        "rationale": "Concavity follows whether the rates of change are increasing or decreasing."
-      },
-      {
-        "id": "C",
-        "text": "Decreasing and concave up",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Increasing and concave up",
-        "rationale": "Check whether the outputs rise or fall."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The outputs fall, and the consecutive differences (−11, −7, −6, −3) are increasing, so the graph is concave up.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "concavity",
-      "family:rc_concavity"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "6",
-            "−5",
-            "−12",
-            "−18",
-            "−21"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Decreasing and concave up"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0020",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "The population of a town was 279 people at year 1 and 435 people at year 7. If the average rate of change over that interval continues, what is the predicted population at year 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "305",
-        "rationale": "Start from the later measurement."
-      },
-      {
-        "id": "B",
-        "text": "461",
+        "text": "−6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "436",
-        "rationale": "Use the rate of change, not 1 per unit."
+        "text": "−2",
+        "rationale": "The average rate of a quadratic function is not constant. It changes by the same amount from interval to interval."
       },
       {
         "id": "D",
-        "text": "465",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−4",
+        "rationale": "That is the rate from x = 2 to 3."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The rate is 26 people per year; 1 more year changes the population by 26, giving 461.",
-    "estimated_time_seconds": 80,
+    "explanation": "From one interval to the next the rate changes by −2 − 0 = −2. From the first interval to x = 3 to 4 there are 3 such steps: 0 + 3·(−2) = −6.",
+    "estimated_time_seconds": 90,
     "tags": [
       "rate-of-change",
-      "context",
-      "family:rc_context"
+      "family:rq_rates"
     ],
-    "answer_verification": "val=461"
+    "answer_verification": "−6"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0021",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0032",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "polynomial_rational",
+    "skill": "rates_of_change",
+    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rates_of_quadratics",
+    "prompt": "For a quadratic function f, the average rate of change from x = 6 to 8 is 38, and from x = 8 to 10 it is 50. What is the average rate of change from x = 12 to 14?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "74",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "62",
+        "rationale": "That is the rate from x = 10 to 12."
+      },
+      {
+        "id": "C",
+        "text": "86",
+        "rationale": "That is the rate from x = 14 to 16."
+      },
+      {
+        "id": "D",
+        "text": "50",
+        "rationale": "The average rate of a quadratic function is not constant. It changes by the same amount from interval to interval."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "From one interval to the next the rate changes by 50 − 38 = 12. From the first interval to x = 12 to 14 there are 3 such steps: 38 + 3·12 = 74.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "rate-of-change",
+      "family:rq_rates"
+    ],
+    "answer_verification": "74"
+  },
+  {
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0033",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1804,27 +3142,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "Exponential",
-        "rationale": "Check the first differences, second differences and successive ratios."
+        "text": "Linear",
+        "rationale": "The changes from one output to the next are −4, −8, −12 and −16. A linear function would have equal changes."
       },
       {
         "id": "B",
-        "text": "Constant",
-        "rationale": "The outputs change."
+        "text": "Exponential",
+        "rationale": "The quotients of successive outputs are not equal."
       },
       {
         "id": "C",
-        "text": "Linear",
+        "text": "Quadratic",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Quadratic",
-        "rationale": "Check the first differences, second differences and successive ratios."
+        "text": "Logarithmic",
+        "rationale": "The table has a value at x = 0, where a logarithm of x is not defined, and the changes do not shrink the way a logarithm's do."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The outputs change by a constant amount over equal input intervals.",
+    "explanation": "The first differences are not constant, but the second differences are.",
     "estimated_time_seconds": 80,
     "tags": [
       "rate-of-change",
@@ -1846,19 +3184,19 @@
         "rows": [
           [
             "f(x)",
-            "−4",
-            "−5",
-            "−6",
+            "5",
+            "1",
             "−7",
-            "−8"
+            "−19",
+            "−35"
           ]
         ]
       }
     },
-    "answer_verification": "Linear"
+    "answer_verification": "Quadratic"
   },
   {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0022",
+    "question_id": "apprecalc-precalc-rates-of-change-medium-b0034",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1867,361 +3205,230 @@
     "lesson_id": "apprecalc-precalc-rates-of-change-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "function_types",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. The dashed line is y = 0.5. How many solutions does the equation f(x) = 0.5 have in that interval?",
+    "question_type": "data_interpretation",
+    "subskill": "change_in_tandem",
+    "prompt": "The distance of a hiker from her car, s, in miles, varies with the time t, in hours, as the graph shows. Which describes how s varies as t increases?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "It rises more and more slowly, then falls more and more slowly.",
+        "rationale": "Compare the changes over equal steps in t, on both curved parts."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "It rises more and more slowly, then falls faster and faster.",
+        "rationale": "From t = 0 to t = 5 the graph gets steeper, so equal steps in t bring greater and greater changes."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Count the points where the graph meets the dashed line; each piece of the graph can meet it once at most."
+        "text": "It rises faster and faster, then falls more and more slowly.",
+        "rationale": "From t = 5 to t = 10 the graph gets steeper, so equal steps in t bring greater and greater changes."
       },
       {
         "id": "D",
-        "text": "4",
+        "text": "It rises faster and faster, then falls faster and faster.",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The graph meets the line y = 0.5 on 4 of its 4 pieces, once on each, so there are 4 solutions.",
+    "explanation": "Going from left to right, the graph goes up and gets steeper until t = 5, then the graph goes down and gets steeper until t = 10.",
     "estimated_time_seconds": 90,
     "tags": [
+      "rate-of-change",
       "graph",
-      "piecewise",
-      "solutions",
-      "family:pg_piecewise"
+      "family:vt_story"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
+        "caption": "s at time t",
+        "x_label": "t",
+        "y_label": "s",
+        "x_min": 0,
+        "x_max": 10,
+        "y_min": 0,
+        "y_max": 7,
         "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
           0,
           1,
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
         ],
         "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
           0,
           1,
           2,
           3,
-          4
+          4,
+          5,
+          6,
+          7
         ],
         "lines": [
           {
+            "label": "",
             "points": [
               [
-                -5,
-                2
+                0,
+                0
               ],
               [
-                -3,
-                -3
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                -3,
-                -3
+                0.31,
+                0.02
               ],
               [
-                1,
-                1
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
+                0.62,
+                0.078
+              ],
               [
-                1.0,
-                -2.0
+                0.94,
+                0.176
               ],
               [
                 1.25,
-                -1.822
+                0.312
               ],
               [
-                1.5,
-                -1.587
+                1.56,
+                0.488
               ],
               [
-                1.75,
-                -1.297
+                1.88,
+                0.703
               ],
               [
-                2.0,
-                -0.95
-              ],
-              [
-                2.25,
-                -0.547
+                2.19,
+                0.957
               ],
               [
                 2.5,
-                -0.087
+                1.25
               ],
               [
-                2.75,
-                0.428
+                2.81,
+                1.582
               ],
               [
-                3.0,
-                1.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                3.0,
-                3.0
+                3.12,
+                1.953
               ],
               [
-                3.25,
-                2.047
-              ],
-              [
-                3.5,
-                1.188
+                3.44,
+                2.363
               ],
               [
                 3.75,
-                0.422
+                2.812
               ],
               [
-                4.0,
-                -0.25
+                4.06,
+                3.301
               ],
               [
-                4.25,
-                -0.828
+                4.38,
+                3.828
               ],
               [
-                4.5,
-                -1.312
+                4.69,
+                4.395
               ],
               [
-                4.75,
-                -1.703
-              ],
-              [
-                5.0,
-                -2.0
+                5,
+                5
               ]
             ],
             "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 1,
-            "open": true,
-            "color": "accent"
+            "color": "accent",
+            "label_at": "none"
           },
           {
-            "x": 1,
-            "y": -2,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 1,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 3,
-            "open": true,
-            "color": "accent"
+            "label": "",
+            "points": [
+              [
+                5,
+                5
+              ],
+              [
+                5.31,
+                4.992
+              ],
+              [
+                5.62,
+                4.969
+              ],
+              [
+                5.94,
+                4.93
+              ],
+              [
+                6.25,
+                4.875
+              ],
+              [
+                6.56,
+                4.805
+              ],
+              [
+                6.88,
+                4.719
+              ],
+              [
+                7.19,
+                4.617
+              ],
+              [
+                7.5,
+                4.5
+              ],
+              [
+                7.81,
+                4.367
+              ],
+              [
+                8.12,
+                4.219
+              ],
+              [
+                8.44,
+                4.055
+              ],
+              [
+                8.75,
+                3.875
+              ],
+              [
+                9.06,
+                3.68
+              ],
+              [
+                9.38,
+                3.469
+              ],
+              [
+                9.69,
+                3.242
+              ],
+              [
+                10,
+                3
+              ]
+            ],
+            "curve": true,
+            "color": "accent",
+            "label_at": "none"
           }
         ],
-        "alt": "Graph of f, ends at heights 2 and −2; x = −3: sharp corner at height −3; x = 1: break from height 1 to −2 (dot at −2); x = 3: break from height 1 to 3 (dot at 1). Its pieces run (−5, 2) to (−3, −3); (−3, −3) to (1, 1); (1, −2) to (3, 1); (3, 3) to (5, −2). At (−3, −3) the unbroken graph has a sharp corner. At x = 1 the graph breaks: the part on the left ends at (1, 1) with an open circle and the part on the right starts at (1, −2) with a filled dot. At x = 3 the graph breaks: the part on the left ends at (3, 1) with a filled dot and the part on the right starts at (3, 3) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1. A dashed horizontal line is drawn at y = 0.5.",
-        "hlines": [
-          {
-            "y": 0.5
-          }
-        ]
+        "alt": "Graph from (0, 0) to (5, 5) a curve that gets steeper; from (5, 5) to (10, 3) a curve that gets steeper. Horizontal axis: t, 0 to 10. Vertical axis: s, 0 to 7. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "4"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0023",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f least?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[0, 2]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "[3, 4]",
-        "rationale": "There the average rate of change is 5."
-      },
-      {
-        "id": "C",
-        "text": "[2, 3]",
-        "rationale": "There the average rate of change is 18."
-      },
-      {
-        "id": "D",
-        "text": "[4, 8]",
-        "rationale": "There the average rate of change is −17/4."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Average rates: [0, 2]: −10, [2, 3]: 18, [3, 4]: 5, [4, 8]: −17/4. The least is on [0, 2].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "3",
-          "4",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "11",
-            "−9",
-            "9",
-            "14",
-            "−3"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[0, 2]"
-  },
-  {
-    "question_id": "apprecalc-precalc-rates-of-change-medium-b0024",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "polynomial_rational",
-    "skill": "rates_of_change",
-    "lesson_id": "apprecalc-precalc-rates-of-change-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "average_rate",
-    "prompt": "Using the table, on which interval is the average rate of change of f greatest?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "[12, 14]",
-        "rationale": "There the average rate of change is −5/2."
-      },
-      {
-        "id": "B",
-        "text": "[0, 4]",
-        "rationale": "There the average rate of change is −11/4."
-      },
-      {
-        "id": "C",
-        "text": "[8, 12]",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "[4, 8]",
-        "rationale": "There the average rate of change is −2."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Average rates: [0, 4]: −11/4, [4, 8]: −2, [8, 12]: 4, [12, 14]: −5/2. The greatest is on [8, 12].",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rate-of-change",
-      "table",
-      "family:rc_compare"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "4",
-          "8",
-          "12",
-          "14"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "10",
-            "−1",
-            "−9",
-            "7",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "[8, 12]"
+    "answer_verification": "It rises faster and faster, then falls faster and faster."
   }
 ]

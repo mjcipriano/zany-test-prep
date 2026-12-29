@@ -9,23 +9,39 @@
     "lesson_id": "psat-math-nonlinear-equations-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "y = x² + 6x + 4\ny = −6x + k\nIn the given system of equations, k is a constant. The system has exactly one solution (x, y). What is the value of k?",
-    "answer": {
-      "type": "numeric",
-      "value": -32,
-      "accepted": [
-        "-32"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "Setting the right sides equal gives x² + 12x + 4 − k = 0. One solution means that the discriminant is 0: 144 − 4(4 − k) = 0, so 4 − k is 36 and k = −32.",
+    "prompt": "y = x² + 3x + 9\ny = 13x + k\nIn the given system of equations, k is a constant. The system has exactly one solution (x, y). What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−91",
+        "rationale": "Halve the coefficient of x before squaring it."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "This is the x-coordinate of the solution."
+      },
+      {
+        "id": "C",
+        "text": "−16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "49",
+        "rationale": "This is the y-coordinate of the solution."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Setting the right sides equal gives x² − 10x + 9 − k = 0. One solution means that the discriminant is 0: 100 − 4(9 − k) = 0, so 9 − k is 25 and k = −16.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:ne_touch"
-    ]
+    ],
+    "answer_verification": "−16"
   },
   {
     "question_id": "psat-math-nonlinear-equations-hard-d0002",
@@ -39,16 +55,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "multistep",
-    "prompt": "y = x² − 12x + 3\ny = −4x − 9\nThe graphs of the given equations meet at two points in the xy-plane. What is the greater of the two x-coordinates?",
+    "prompt": "y = x² + x − 5\ny = −x − 2\nThe graphs of the given equations meet at two points in the xy-plane. What is the greater of the two x-coordinates?",
     "answer": {
       "type": "numeric",
-      "value": 6,
+      "value": 1,
       "accepted": [
-        "6"
+        "1"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -3,
+          "note": "This is the lesser x-coordinate."
+        },
+        {
+          "value": 3,
+          "note": "The factor x + 3 is 0 at x = −3, not at its opposite."
+        },
+        {
+          "value": -1,
+          "note": "The factor x − 1 is 0 at x = 1, not at its opposite."
+        },
+        {
+          "value": -2,
+          "note": "This is the sum of the x-coordinates."
+        }
+      ]
     },
-    "explanation": "Setting the right sides equal gives x² − 8x + 12 = 0, which factors as (x − 2)(x − 6) = 0. The x-coordinates are 2 and 6, and the greater is 6.",
+    "explanation": "Setting the right sides equal gives x² + 2x − 3 = 0, which factors as (x + 3)(x − 1) = 0. The x-coordinates are −3 and 1, and the greater is 1.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -118,7 +152,25 @@
       "accepted": [
         "5"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 9,
+          "note": "This is the number of members after 4 more joined."
+        },
+        {
+          "value": 45,
+          "note": "This is the first share, in dollars."
+        },
+        {
+          "value": 13,
+          "note": "This adds the 4 newcomers twice."
+        },
+        {
+          "value": 1,
+          "note": "The 4 newcomers are not part of the first number, so they are not taken from it."
+        }
+      ]
     },
     "explanation": "If there were n at first, then 225/n − 225/(n + 4) = 20. Multiplying by n(n + 4) and dividing by 20 gives n(n + 4) = 45. The positive solution is n = 5.",
     "estimated_time_seconds": 120,
@@ -190,7 +242,25 @@
       "accepted": [
         "56"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 33,
+          "note": "This is the greater number."
+        },
+        {
+          "value": 23,
+          "note": "This is the lesser number."
+        },
+        {
+          "value": 46,
+          "note": "This counts the lesser number twice."
+        },
+        {
+          "value": 66,
+          "note": "This counts the greater number twice."
+        }
+      ]
     },
     "explanation": "If the lesser number is n, then n(n + 10) = 759. The positive solution is n = 23, so the numbers are 23 and 33, and their sum is 56.",
     "estimated_time_seconds": 120,

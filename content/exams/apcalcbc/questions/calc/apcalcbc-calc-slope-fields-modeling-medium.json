@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = xy. What is the slope of the segment at the point (−3, 1)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = x(y + 1). What is the slope of the segment at the point (1, 2)?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "That uses y = −2. Check its sign."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "4",
+        "rationale": "x and y have changed places."
       },
       {
         "id": "C",
-        "text": "−1/3",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "−3",
+        "rationale": "That uses x = −1. Check its sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute x = −3 and y = 1 into xy: the slope is −3.",
+    "correct_choice": "C",
+    "explanation": "Substitute x = 1 and y = 2 into x(y + 1): the slope is 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "modeling",
-    "prompt": "The rate of change of the value V of a machine with respect to time t is proportional to the amount present, and the amount is decreasing. Which equation models this, where k is a positive constant?",
+    "prompt": "The rate of change of the balance B of a savings account with respect to time t is proportional to B itself, and B is increasing. Which equation models this, where k is a positive constant?",
     "choices": [
       {
         "id": "A",
-        "text": "dV/dt = −kt",
-        "rationale": "The rate is proportional to the amount, not to time."
+        "text": "dB/dt = kt",
+        "rationale": "The rate is proportional to B, not to the time."
       },
       {
         "id": "B",
-        "text": "dV/dt = −kV",
+        "text": "dB/dt = kB",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dV/dt = kV",
-        "rationale": "Check the sign: growth needs a positive rate."
+        "text": "dB/dt = k",
+        "rationale": "That is a constant rate. Here the rate depends on B."
       },
       {
         "id": "D",
-        "text": "dV/dt = −k",
-        "rationale": "A constant rate is not proportional to the amount."
+        "text": "B = kt",
+        "rationale": "The rate of change is dB/dt, not B."
       }
     ],
     "correct_choice": "B",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "explanation": "“Proportional to B” means a constant times B. B is increasing, so the rate is positive.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_verify"
     ],
-    "answer_verification": "dV/dt = −kV"
+    "answer_verification": "dB/dt = kB"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q03",
@@ -100,38 +100,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider a quantity y, which varies with time t. Suppose the rate of change of y is proportional to the difference between y and a constant level A. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is inversely proportional to P. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dy/dt = kA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dP/dt = kP",
+        "rationale": "That is directly proportional to P."
       },
       {
         "id": "B",
-        "text": "dy/dt = k(y − A)",
-        "rationale": "Correct."
+        "text": "dP/dt = k/t",
+        "rationale": "It is inversely proportional to P, not to the time."
       },
       {
         "id": "C",
-        "text": "dy/dt = ky − A",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dP/dt = k/P",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "dy/dt = kyA",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dP/dt = −kP",
+        "rationale": "Inversely proportional means divided by P. It does not mean a minus sign."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "'Rate of change of y' is dy/dt, and the description gives its right-hand side: dy/dt = k(y − A).",
+    "correct_choice": "C",
+    "explanation": "The rate of change of P is dP/dt, and the description gives the other side: dP/dt = k/P.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dy/dt = k(y − A)"
+    "answer_verification": "dP/dt = k/P"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q04",
@@ -149,27 +149,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "dy/dx = −x − y − 1",
-        "rationale": "That equation gives slope −3 at (1, 1), −1 at (−1, 1) and −2 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = y − x + 1",
+        "rationale": "That equation gives slope 1 at (1, 1), 3 at (−1, 1) and −2 at (2, −1); compare with the segments drawn there."
       },
       {
         "id": "B",
-        "text": "dy/dx = x(y − 1)",
-        "rationale": "That equation gives slope 0 at (1, 1), 0 at (−1, 1) and −4 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = x − y − 1",
+        "rationale": "That equation gives slope −1 at (1, 1), −3 at (−1, 1) and 2 at (2, −1); compare with the segments drawn there."
       },
       {
         "id": "C",
-        "text": "dy/dx = −x(y + 1)",
-        "rationale": "Correct."
+        "text": "dy/dx = x(1 − y)",
+        "rationale": "That equation gives slope 0 at (1, 1), 0 at (−1, 1) and 4 at (2, −1); compare with the segments drawn there."
       },
       {
         "id": "D",
-        "text": "dy/dx = x + y + 1",
-        "rationale": "That equation gives slope 3 at (1, 1), 1 at (−1, 1) and 2 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = −x − y",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Test points: at (1, 1) the slope is −2, at (−1, 1) it is 2, and at (2, −1) it is 0. Only dy/dx = −x(y + 1) gives all three.",
+    "correct_choice": "D",
+    "explanation": "Test points: at (1, 1) the slope is −2, at (−1, 1) it is 0, and at (2, −1) it is −1. Only dy/dx = −x − y gives all three.",
     "estimated_time_seconds": 100,
     "tags": [
       "graph",
@@ -339,51 +339,51 @@
           {
             "type": "line",
             "from": [
-              45.0,
-              34.0
-            ],
-            "to": [
-              47.0,
-              10.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              80.5,
-              33.9
-            ],
-            "to": [
-              83.5,
-              10.1
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              115.1,
-              33.6
-            ],
-            "to": [
-              120.9,
-              10.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
+              34.0,
               22.0
             ],
             "to": [
-              166.0,
+              58.0,
               22.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              73.5,
+              13.5
+            ],
+            "to": [
+              90.5,
+              30.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              112.6,
+              11.3
+            ],
+            "to": [
+              123.4,
+              32.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              150.2,
+              10.6
+            ],
+            "to": [
+              157.8,
+              33.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -404,12 +404,12 @@
           {
             "type": "line",
             "from": [
-              224.5,
-              10.1
+              223.6,
+              10.2
             ],
             "to": [
-              227.5,
-              33.9
+              228.4,
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -417,12 +417,12 @@
           {
             "type": "line",
             "from": [
-              261.0,
-              10.0
+              260.0,
+              10.2
             ],
             "to": [
-              263.0,
-              34.0
+              264.0,
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -430,12 +430,12 @@
           {
             "type": "line",
             "from": [
-              44.7,
-              69.9
+              37.5,
+              66.5
             ],
             "to": [
-              47.3,
-              46.1
+              54.5,
+              49.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -443,38 +443,38 @@
           {
             "type": "line",
             "from": [
-              80.0,
-              69.8
-            ],
-            "to": [
-              84.0,
-              46.2
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              114.2,
-              69.4
-            ],
-            "to": [
-              121.8,
-              46.6
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
+              70.0,
               58.0
             ],
             "to": [
-              166.0,
+              94.0,
               58.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              49.5
+            ],
+            "to": [
+              126.5,
+              66.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              148.6,
+              47.3
+            ],
+            "to": [
+              159.4,
+              68.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -495,11 +495,24 @@
           {
             "type": "line",
             "from": [
-              224.0,
+              223.1,
+              46.4
+            ],
+            "to": [
+              228.9,
+              69.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.6,
               46.2
             ],
             "to": [
-              228.0,
+              264.4,
               69.8
             ],
             "stroke": "accent",
@@ -508,50 +521,11 @@
           {
             "type": "line",
             "from": [
-              260.7,
-              46.1
-            ],
-            "to": [
-              263.3,
-              69.9
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              44.0,
-              105.8
-            ],
-            "to": [
-              48.0,
-              82.2
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              79.1,
-              105.6
-            ],
-            "to": [
-              84.9,
-              82.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              112.6,
+              40.6,
               104.7
             ],
             "to": [
-              123.4,
+              51.4,
               83.3
             ],
             "stroke": "accent",
@@ -560,12 +534,38 @@
           {
             "type": "line",
             "from": [
-              142.0,
+              73.5,
+              102.5
+            ],
+            "to": [
+              90.5,
+              85.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
               94.0
             ],
             "to": [
-              166.0,
+              130.0,
               94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              145.5,
+              85.5
+            ],
+            "to": [
+              162.5,
+              102.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -586,12 +586,12 @@
           {
             "type": "line",
             "from": [
-              223.1,
-              82.4
+              222.2,
+              82.6
             ],
             "to": [
-              228.9,
-              105.6
+              229.8,
+              105.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -599,12 +599,12 @@
           {
             "type": "line",
             "from": [
-              260.0,
-              82.2
+              259.1,
+              82.4
             ],
             "to": [
-              264.0,
-              105.8
+              264.9,
+              105.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -703,12 +703,12 @@
           {
             "type": "line",
             "from": [
-              34.0,
-              166.0
+              43.1,
+              177.6
             ],
             "to": [
-              58.0,
-              166.0
+              48.9,
+              154.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -716,12 +716,12 @@
           {
             "type": "line",
             "from": [
-              70.0,
-              166.0
+              78.2,
+              177.4
             ],
             "to": [
-              94.0,
-              166.0
+              85.8,
+              154.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -729,12 +729,12 @@
           {
             "type": "line",
             "from": [
-              106.0,
-              166.0
+              112.6,
+              176.7
             ],
             "to": [
-              130.0,
-              166.0
+              123.4,
+              155.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -742,12 +742,12 @@
           {
             "type": "line",
             "from": [
-              142.0,
-              166.0
+              145.5,
+              174.5
             ],
             "to": [
-              166.0,
-              166.0
+              162.5,
+              157.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -768,12 +768,12 @@
           {
             "type": "line",
             "from": [
-              214.0,
-              166.0
+              217.5,
+              157.5
             ],
             "to": [
-              238.0,
-              166.0
+              234.5,
+              174.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -781,12 +781,12 @@
           {
             "type": "line",
             "from": [
-              250.0,
-              166.0
+              256.6,
+              155.3
             ],
             "to": [
-              274.0,
-              166.0
+              267.4,
+              176.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -794,51 +794,51 @@
           {
             "type": "line",
             "from": [
-              42.2,
-              190.6
+              43.6,
+              213.8
             ],
             "to": [
-              49.8,
+              48.4,
+              190.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              213.6
+            ],
+            "to": [
+              84.9,
+              190.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              114.2,
               213.4
             ],
+            "to": [
+              121.8,
+              190.6
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              76.6,
-              191.3
-            ],
-            "to": [
-              87.4,
+              148.6,
               212.7
             ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              109.5,
-              193.5
-            ],
             "to": [
-              126.5,
-              210.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              202.0
-            ],
-            "to": [
-              166.0,
-              202.0
+              159.4,
+              191.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -859,12 +859,12 @@
           {
             "type": "line",
             "from": [
-              220.6,
-              212.7
+              214.0,
+              202.0
             ],
             "to": [
-              231.4,
-              191.3
+              238.0,
+              202.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -872,12 +872,12 @@
           {
             "type": "line",
             "from": [
-              258.2,
-              213.4
+              253.5,
+              193.5
             ],
             "to": [
-              265.8,
-              190.6
+              270.5,
+              210.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -886,37 +886,37 @@
             "type": "line",
             "from": [
               44.0,
-              226.2
+              249.8
             ],
             "to": [
               48.0,
+              226.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.6,
               249.8
             ],
+            "to": [
+              84.4,
+              226.2
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              79.1,
-              226.4
-            ],
-            "to": [
-              84.9,
+              115.1,
               249.6
             ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              112.6,
-              227.3
-            ],
             "to": [
-              123.4,
-              248.7
+              120.9,
+              226.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -924,12 +924,12 @@
           {
             "type": "line",
             "from": [
-              142.0,
-              238.0
+              150.2,
+              249.4
             ],
             "to": [
-              166.0,
-              238.0
+              157.8,
+              226.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -950,12 +950,12 @@
           {
             "type": "line",
             "from": [
-              223.1,
-              249.6
+              217.5,
+              246.5
             ],
             "to": [
-              228.9,
-              226.4
+              234.5,
+              229.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -963,21 +963,21 @@
           {
             "type": "line",
             "from": [
-              260.0,
-              249.8
+              250.0,
+              238.0
             ],
             "to": [
-              264.0,
-              226.2
+              274.0,
+              238.0
             ],
             "stroke": "accent",
             "line_width": 1.8
           }
         ],
-        "alt": "y = 3: 12, 8, 4, 0, −4, −8, −12; y = 2: 9, 6, 3, 0, −3, −6, −9; y = 1: 6, 4, 2, 0, −2, −4, −6; y = 0: 3, 2, 1, 0, −1, −2, −3; y = −1: 0, 0, 0, 0, 0, 0, 0; y = −2: −3, −2, −1, 0, 1, 2, 3; y = −3: −6, −4, −2, 0, 2, 4, 6. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
+        "alt": "y = 3: 0, −1, −2, −3, −4, −5, −6; y = 2: 1, 0, −1, −2, −3, −4, −5; y = 1: 2, 1, 0, −1, −2, −3, −4; y = 0: 3, 2, 1, 0, −1, −2, −3; y = −1: 4, 3, 2, 1, 0, −1, −2; y = −2: 5, 4, 3, 2, 1, 0, −1; y = −3: 6, 5, 4, 3, 2, 1, 0. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
       }
     },
-    "answer_verification": "dy/dx = −x(y + 1)"
+    "answer_verification": "dy/dx = −x − y"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q05",
@@ -991,37 +991,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = y − x². What is the slope of the segment at the point (−2, −1)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = x² − y. What is the slope of the segment at the point (−1, 3)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/2",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "−3",
+        "rationale": "That is the slope of the line from the origin to the point. The slope comes from the equation."
       },
       {
         "id": "B",
-        "text": "5",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "−2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "Use the given expression for dy/dx."
+        "text": "−5",
+        "rationale": "x² is x times x, not 2x."
       },
       {
         "id": "D",
-        "text": "−5",
-        "rationale": "Correct."
+        "text": "4",
+        "rationale": "That uses y = −3. Check its sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Substitute x = −2 and y = −1 into y − x²: the slope is −5.",
+    "correct_choice": "B",
+    "explanation": "Substitute x = −1 and y = 3 into x² − y: the slope is −2.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "-2"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q06",
@@ -1035,38 +1035,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "modeling",
-    "prompt": "The rate of change of the amount A of a drug in the bloodstream with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
+    "prompt": "The rate of change of the number D of people who own a new device with respect to time t is proportional to D itself, and D is increasing. Which equation models this, where k is a positive constant?",
     "choices": [
       {
         "id": "A",
-        "text": "dA/dt = kA",
-        "rationale": "Correct."
+        "text": "D = kt",
+        "rationale": "The rate of change is dD/dt, not D."
       },
       {
         "id": "B",
-        "text": "dA/dt = kt",
-        "rationale": "The rate is proportional to the amount, not to time."
+        "text": "dD/dt = kt",
+        "rationale": "The rate is proportional to D, not to the time."
       },
       {
         "id": "C",
-        "text": "dA/dt = −kA",
-        "rationale": "Check the sign: growth needs a positive rate."
+        "text": "dD/dt = k",
+        "rationale": "That is a constant rate. Here the rate depends on D."
       },
       {
         "id": "D",
-        "text": "dA/dt = k",
-        "rationale": "A constant rate is not proportional to the amount."
+        "text": "dD/dt = kD",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "correct_choice": "D",
+    "explanation": "“Proportional to D” means a constant times D. D is increasing, so the rate is positive.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_verify"
     ],
-    "answer_verification": "dA/dt = kA"
+    "answer_verification": "dD/dt = kD"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q07",
@@ -1080,38 +1080,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider a population P, which varies with time t. Suppose the rate of change of P is proportional to the square of P. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider the number N of people who have heard a rumor, which varies with time t. Suppose the rate of change of N is proportional to the square root of N. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dP/dt = kP",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "B",
-        "text": "dP/dt = kt²",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
-      },
-      {
-        "id": "C",
-        "text": "dP/dt = kP²",
+        "text": "dN/dt = k√N",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "dN/dt = kN²",
+        "rationale": "That is the square of N, not the square root."
+      },
+      {
+        "id": "C",
+        "text": "dN/dt = k/√N",
+        "rationale": "That is inversely proportional to the square root."
+      },
+      {
         "id": "D",
-        "text": "dP/dt = 2kP",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dN/dt = k√t",
+        "rationale": "It is the square root of N, not of the time."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "'Rate of change of P' is dP/dt, and the description gives its right-hand side: dP/dt = kP².",
+    "correct_choice": "A",
+    "explanation": "The rate of change of N is dN/dt, and the description gives the other side: dN/dt = k√N.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dP/dt = kP²"
+    "answer_verification": "dN/dt = k√N"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q08",
@@ -1129,27 +1129,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "dy/dx = x − y − 1",
-        "rationale": "That equation gives slope −1 at (1, 1), −3 at (−1, 1) and 2 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = x(y + 1)",
+        "rationale": "That equation gives slope 2 at (1, 1), −2 at (−1, 1) and 0 at (2, −1); compare with the segments drawn there."
       },
       {
         "id": "B",
-        "text": "dy/dx = xy",
+        "text": "dy/dx = x − y",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "dy/dx = y − x + 1",
-        "rationale": "That equation gives slope 1 at (1, 1), 3 at (−1, 1) and −2 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = 1 − x − y",
+        "rationale": "That equation gives slope −1 at (1, 1), 1 at (−1, 1) and 0 at (2, −1); compare with the segments drawn there."
       },
       {
         "id": "D",
-        "text": "dy/dx = x(1 − y)",
-        "rationale": "That equation gives slope 0 at (1, 1), 0 at (−1, 1) and 4 at (2, −1); compare with the segments drawn there."
+        "text": "dy/dx = y − x + 1",
+        "rationale": "That equation gives slope 1 at (1, 1), 3 at (−1, 1) and −2 at (2, −1); compare with the segments drawn there."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Test points: at (1, 1) the slope is 1, at (−1, 1) it is −1, and at (2, −1) it is −2. Only dy/dx = xy gives all three.",
+    "explanation": "Test points: at (1, 1) the slope is 0, at (−1, 1) it is −2, and at (2, −1) it is 3. Only dy/dx = x − y gives all three.",
     "estimated_time_seconds": 100,
     "tags": [
       "graph",
@@ -1319,103 +1319,12 @@
           {
             "type": "line",
             "from": [
-              44.7,
-              10.1
-            ],
-            "to": [
-              47.3,
-              33.9
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              80.0,
-              10.2
-            ],
-            "to": [
-              84.0,
-              33.8
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              114.2,
-              10.6
-            ],
-            "to": [
-              121.8,
-              33.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              22.0
-            ],
-            "to": [
-              166.0,
-              22.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              186.2,
-              33.4
-            ],
-            "to": [
-              193.8,
-              10.6
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              224.0,
-              33.8
-            ],
-            "to": [
-              228.0,
-              10.2
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              260.7,
-              33.9
-            ],
-            "to": [
-              263.3,
-              10.1
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
               44.0,
-              46.2
+              10.2
             ],
             "to": [
               48.0,
-              69.8
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1423,12 +1332,12 @@
           {
             "type": "line",
             "from": [
-              79.1,
-              46.4
+              79.6,
+              10.2
             ],
             "to": [
-              84.9,
-              69.6
+              84.4,
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1436,12 +1345,12 @@
           {
             "type": "line",
             "from": [
-              112.6,
-              47.3
+              115.1,
+              10.4
             ],
             "to": [
-              123.4,
-              68.7
+              120.9,
+              33.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1449,12 +1358,12 @@
           {
             "type": "line",
             "from": [
-              142.0,
-              58.0
+              150.2,
+              10.6
             ],
             "to": [
-              166.0,
-              58.0
+              157.8,
+              33.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1463,11 +1372,11 @@
             "type": "line",
             "from": [
               184.6,
-              68.7
+              11.3
             ],
             "to": [
               195.4,
-              47.3
+              32.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1475,194 +1384,12 @@
           {
             "type": "line",
             "from": [
-              223.1,
-              69.6
+              217.5,
+              13.5
             ],
             "to": [
-              228.9,
-              46.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              260.0,
-              69.8
-            ],
-            "to": [
-              264.0,
-              46.2
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              42.2,
-              82.6
-            ],
-            "to": [
-              49.8,
-              105.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              76.6,
-              83.3
-            ],
-            "to": [
-              87.4,
-              104.7
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              109.5,
-              85.5
-            ],
-            "to": [
-              126.5,
-              102.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              94.0
-            ],
-            "to": [
-              166.0,
-              94.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              181.5,
-              102.5
-            ],
-            "to": [
-              198.5,
-              85.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              220.6,
-              104.7
-            ],
-            "to": [
-              231.4,
-              83.3
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              258.2,
-              105.4
-            ],
-            "to": [
-              265.8,
-              82.6
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              34.0,
-              130.0
-            ],
-            "to": [
-              58.0,
-              130.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              70.0,
-              130.0
-            ],
-            "to": [
-              94.0,
-              130.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              106.0,
-              130.0
-            ],
-            "to": [
-              130.0,
-              130.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              130.0
-            ],
-            "to": [
-              166.0,
-              130.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              178.0,
-              130.0
-            ],
-            "to": [
-              202.0,
-              130.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              214.0,
-              130.0
-            ],
-            "to": [
-              238.0,
-              130.0
+              234.5,
+              30.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1671,11 +1398,11 @@
             "type": "line",
             "from": [
               250.0,
-              130.0
+              22.0
             ],
             "to": [
               274.0,
-              130.0
+              22.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1683,103 +1410,12 @@
           {
             "type": "line",
             "from": [
-              42.2,
-              177.4
+              43.6,
+              46.2
             ],
             "to": [
-              49.8,
-              154.6
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              76.6,
-              176.7
-            ],
-            "to": [
-              87.4,
-              155.3
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              109.5,
-              174.5
-            ],
-            "to": [
-              126.5,
-              157.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              166.0
-            ],
-            "to": [
-              166.0,
-              166.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              181.5,
-              157.5
-            ],
-            "to": [
-              198.5,
-              174.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              220.6,
-              155.3
-            ],
-            "to": [
-              231.4,
-              176.7
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              258.2,
-              154.6
-            ],
-            "to": [
-              265.8,
-              177.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              44.0,
-              213.8
-            ],
-            "to": [
-              48.0,
-              190.2
+              48.4,
+              69.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1788,102 +1424,11 @@
             "type": "line",
             "from": [
               79.1,
-              213.6
+              46.4
             ],
             "to": [
               84.9,
-              190.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              112.6,
-              212.7
-            ],
-            "to": [
-              123.4,
-              191.3
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              202.0
-            ],
-            "to": [
-              166.0,
-              202.0
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              184.6,
-              191.3
-            ],
-            "to": [
-              195.4,
-              212.7
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              223.1,
-              190.4
-            ],
-            "to": [
-              228.9,
-              213.6
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              260.0,
-              190.2
-            ],
-            "to": [
-              264.0,
-              213.8
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              44.7,
-              249.9
-            ],
-            "to": [
-              47.3,
-              226.1
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              80.0,
-              249.8
-            ],
-            "to": [
-              84.0,
-              226.2
+              69.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1892,11 +1437,193 @@
             "type": "line",
             "from": [
               114.2,
-              249.4
+              46.6
             ],
             "to": [
               121.8,
-              226.6
+              69.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              148.6,
+              47.3
+            ],
+            "to": [
+              159.4,
+              68.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              181.5,
+              49.5
+            ],
+            "to": [
+              198.5,
+              66.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              214.0,
+              58.0
+            ],
+            "to": [
+              238.0,
+              58.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              253.5,
+              66.5
+            ],
+            "to": [
+              270.5,
+              49.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              43.1,
+              82.4
+            ],
+            "to": [
+              48.9,
+              105.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              78.2,
+              82.6
+            ],
+            "to": [
+              85.8,
+              105.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              112.6,
+              83.3
+            ],
+            "to": [
+              123.4,
+              104.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              145.5,
+              85.5
+            ],
+            "to": [
+              162.5,
+              102.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              178.0,
+              94.0
+            ],
+            "to": [
+              202.0,
+              94.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              217.5,
+              102.5
+            ],
+            "to": [
+              234.5,
+              85.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              256.6,
+              104.7
+            ],
+            "to": [
+              267.4,
+              83.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              42.2,
+              118.6
+            ],
+            "to": [
+              49.8,
+              141.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              76.6,
+              119.3
+            ],
+            "to": [
+              87.4,
+              140.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              121.5
+            ],
+            "to": [
+              126.5,
+              138.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1905,11 +1632,193 @@
             "type": "line",
             "from": [
               142.0,
-              238.0
+              130.0
             ],
             "to": [
               166.0,
-              238.0
+              130.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              181.5,
+              138.5
+            ],
+            "to": [
+              198.5,
+              121.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              220.6,
+              140.7
+            ],
+            "to": [
+              231.4,
+              119.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              258.2,
+              141.4
+            ],
+            "to": [
+              265.8,
+              118.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              40.6,
+              155.3
+            ],
+            "to": [
+              51.4,
+              176.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              73.5,
+              157.5
+            ],
+            "to": [
+              90.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              106.0,
+              166.0
+            ],
+            "to": [
+              130.0,
+              166.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              145.5,
+              174.5
+            ],
+            "to": [
+              162.5,
+              157.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              184.6,
+              176.7
+            ],
+            "to": [
+              195.4,
+              155.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              222.2,
+              177.4
+            ],
+            "to": [
+              229.8,
+              154.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.1,
+              177.6
+            ],
+            "to": [
+              264.9,
+              154.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              37.5,
+              193.5
+            ],
+            "to": [
+              54.5,
+              210.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              70.0,
+              202.0
+            ],
+            "to": [
+              94.0,
+              202.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              210.5
+            ],
+            "to": [
+              126.5,
+              193.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              148.6,
+              212.7
+            ],
+            "to": [
+              159.4,
+              191.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -1918,46 +1827,137 @@
             "type": "line",
             "from": [
               186.2,
-              226.6
+              213.4
             ],
             "to": [
               193.8,
+              190.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.1,
+              213.6
+            ],
+            "to": [
+              228.9,
+              190.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              259.6,
+              213.8
+            ],
+            "to": [
+              264.4,
+              190.2
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              34.0,
+              238.0
+            ],
+            "to": [
+              58.0,
+              238.0
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              73.5,
+              246.5
+            ],
+            "to": [
+              90.5,
+              229.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              112.6,
+              248.7
+            ],
+            "to": [
+              123.4,
+              227.3
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              150.2,
               249.4
             ],
+            "to": [
+              157.8,
+              226.6
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              224.0,
-              226.2
+              187.1,
+              249.6
             ],
             "to": [
-              228.0,
+              192.9,
+              226.4
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              223.6,
               249.8
             ],
+            "to": [
+              228.4,
+              226.2
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              260.7,
-              226.1
+              260.0,
+              249.8
             ],
             "to": [
-              263.3,
-              249.9
+              264.0,
+              226.2
             ],
             "stroke": "accent",
             "line_width": 1.8
           }
         ],
-        "alt": "y = 3: −9, −6, −3, 0, 3, 6, 9; y = 2: −6, −4, −2, 0, 2, 4, 6; y = 1: −3, −2, −1, 0, 1, 2, 3; y = 0: 0, 0, 0, 0, 0, 0, 0; y = −1: 3, 2, 1, 0, −1, −2, −3; y = −2: 6, 4, 2, 0, −2, −4, −6; y = −3: 9, 6, 3, 0, −3, −6, −9. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
+        "alt": "y = 3: −6, −5, −4, −3, −2, −1, 0; y = 2: −5, −4, −3, −2, −1, 0, 1; y = 1: −4, −3, −2, −1, 0, 1, 2; y = 0: −3, −2, −1, 0, 1, 2, 3; y = −1: −2, −1, 0, 1, 2, 3, 4; y = −2: −1, 0, 1, 2, 3, 4, 5; y = −3: 0, 1, 2, 3, 4, 5, 6. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
       }
     },
-    "answer_verification": "dy/dx = xy"
+    "answer_verification": "dy/dx = x − y"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q09",
@@ -1971,37 +1971,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "slope_fields",
-    "prompt": "A slope field is drawn for the differential equation dy/dx = x² − y. What is the slope of the segment at the point (3, −2)?",
+    "prompt": "A slope field is drawn for the differential equation dy/dx = y − x². What is the slope of the segment at the point (1, 1)?",
     "choices": [
       {
         "id": "A",
-        "text": "−11",
-        "rationale": "Substitute both coordinates with their signs."
+        "text": "−1",
+        "rationale": "x² is x times x, not 2x."
       },
       {
         "id": "B",
-        "text": "−2/3",
-        "rationale": "The slope comes from the equation, not from y/x."
+        "text": "−2",
+        "rationale": "That uses y = −1. Check its sign."
       },
       {
         "id": "C",
-        "text": "11",
+        "text": "0",
         "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "1",
-        "rationale": "Use the given expression for dy/dx."
+        "rationale": "That is the slope of the line from the origin to the point. The slope comes from the equation."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Substitute x = 3 and y = −2 into x² − y: the slope is 11.",
+    "explanation": "Substitute x = 1 and y = 1 into y − x²: the slope is 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "slope-field",
       "family:de_slope"
     ],
-    "answer_verification": "val=11"
+    "answer_verification": "0"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q10",
@@ -2015,38 +2015,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "modeling",
-    "prompt": "The rate of change of the number N of bacteria with respect to time t is proportional to the amount present, and the amount is increasing. Which equation models this, where k is a positive constant?",
+    "prompt": "The rate of change of the number D of people who own a new device with respect to time t is proportional to D itself, and D is increasing. Which equation models this, where k is a positive constant?",
     "choices": [
       {
         "id": "A",
-        "text": "dN/dt = kt",
-        "rationale": "The rate is proportional to the amount, not to time."
+        "text": "dD/dt = kt",
+        "rationale": "The rate is proportional to D, not to the time."
       },
       {
         "id": "B",
-        "text": "dN/dt = k",
-        "rationale": "A constant rate is not proportional to the amount."
+        "text": "dD/dt = k",
+        "rationale": "That is a constant rate. Here the rate depends on D."
       },
       {
         "id": "C",
-        "text": "dN/dt = kN",
+        "text": "dD/dt = kD",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "dN/dt = −kN",
-        "rationale": "Check the sign: growth needs a positive rate."
+        "text": "dD/dt = −kD",
+        "rationale": "k and D are positive, so this makes D decrease."
       }
     ],
     "correct_choice": "C",
-    "explanation": "“Proportional to the amount present” means the derivative equals a constant times the amount.",
+    "explanation": "“Proportional to D” means a constant times D. D is increasing, so the rate is positive.",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_verify"
     ],
-    "answer_verification": "dN/dt = kN"
+    "answer_verification": "dD/dt = kD"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q11",
@@ -2060,38 +2060,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "de_modeling",
-    "prompt": "Consider the mass M of a substance, which varies with time t. Suppose the rate of change of M is proportional to the square root of M. Which differential equation, with k a constant, models this situation?",
+    "prompt": "Consider the temperature H of an object, which varies with time t. Suppose the rate of change of H is proportional to the difference between H and a constant level L. Which differential equation, with k a constant, models this situation?",
     "choices": [
       {
         "id": "A",
-        "text": "dM/dt = kM²",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dH/dt = k(H − L)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "dM/dt = √(kMt)",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dH/dt = kH − L",
+        "rationale": "k multiplies the whole difference H − L."
       },
       {
         "id": "C",
-        "text": "dM/dt = k/√t",
-        "rationale": "Translate 'rate of change' as the derivative and 'proportional to' as k times."
+        "text": "dH/dt = H − L",
+        "rationale": "“Proportional to” brings in a constant factor k."
       },
       {
         "id": "D",
-        "text": "dM/dt = k√M",
-        "rationale": "Correct."
+        "text": "dH/dt = kH/L",
+        "rationale": "A difference is a subtraction, not a quotient."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "'Rate of change of M' is dM/dt, and the description gives its right-hand side: dM/dt = k√M.",
+    "correct_choice": "A",
+    "explanation": "The rate of change of H is dH/dt, and the description gives the other side: dH/dt = k(H − L).",
     "estimated_time_seconds": 80,
     "tags": [
       "differential-equations",
       "modeling",
       "family:de_model"
     ],
-    "answer_verification": "dM/dt = k√M"
+    "answer_verification": "dH/dt = k(H − L)"
   },
   {
     "question_id": "apcalcbc-calc-slope-fields-modeling-medium-q12",
@@ -2109,27 +2109,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "dy/dx = y − x",
-        "rationale": "That equation gives slope 0 at (1, 1), 2 at (−1, 1) and −3 at (2, −1); compare with the segments drawn there."
-      },
-      {
-        "id": "B",
-        "text": "dy/dx = (x − 1)y",
-        "rationale": "That equation gives slope 0 at (1, 1), −2 at (−1, 1) and −1 at (2, −1); compare with the segments drawn there."
-      },
-      {
-        "id": "C",
         "text": "dy/dx = xy",
         "rationale": "That equation gives slope 1 at (1, 1), −1 at (−1, 1) and −2 at (2, −1); compare with the segments drawn there."
       },
       {
-        "id": "D",
-        "text": "dy/dx = 1 − x − y",
+        "id": "B",
+        "text": "dy/dx = x − y − 1",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "dy/dx = y − x",
+        "rationale": "That equation gives slope 0 at (1, 1), 2 at (−1, 1) and −3 at (2, −1); compare with the segments drawn there."
+      },
+      {
+        "id": "D",
+        "text": "dy/dx = (x + 1)y",
+        "rationale": "That equation gives slope 2 at (1, 1), 0 at (−1, 1) and −3 at (2, −1); compare with the segments drawn there."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Test points: at (1, 1) the slope is −1, at (−1, 1) it is 1, and at (2, −1) it is 0. Only dy/dx = 1 − x − y gives all three.",
+    "correct_choice": "B",
+    "explanation": "Test points: at (1, 1) the slope is −1, at (−1, 1) it is −3, and at (2, −1) it is 2. Only dy/dx = x − y − 1 gives all three.",
     "estimated_time_seconds": 100,
     "tags": [
       "graph",
@@ -2299,12 +2299,12 @@
           {
             "type": "line",
             "from": [
-              37.5,
-              30.5
+              44.3,
+              10.1
             ],
             "to": [
-              54.5,
-              13.5
+              47.7,
+              33.9
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2312,12 +2312,12 @@
           {
             "type": "line",
             "from": [
-              70.0,
-              22.0
+              80.0,
+              10.2
             ],
             "to": [
-              94.0,
-              22.0
+              84.0,
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2325,12 +2325,12 @@
           {
             "type": "line",
             "from": [
-              109.5,
-              13.5
+              115.6,
+              10.2
             ],
             "to": [
-              126.5,
-              30.5
+              120.4,
+              33.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2338,12 +2338,12 @@
           {
             "type": "line",
             "from": [
-              148.6,
-              11.3
+              151.1,
+              10.4
             ],
             "to": [
-              159.4,
-              32.7
+              156.9,
+              33.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2364,12 +2364,12 @@
           {
             "type": "line",
             "from": [
-              223.1,
-              10.4
+              220.6,
+              11.3
             ],
             "to": [
-              228.9,
-              33.6
+              231.4,
+              32.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2377,12 +2377,12 @@
           {
             "type": "line",
             "from": [
-              259.6,
-              10.2
+              253.5,
+              13.5
             ],
             "to": [
-              264.4,
-              33.8
+              270.5,
+              30.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2390,12 +2390,12 @@
           {
             "type": "line",
             "from": [
-              40.6,
-              68.7
+              44.0,
+              46.2
             ],
             "to": [
-              51.4,
-              47.3
+              48.0,
+              69.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2403,12 +2403,12 @@
           {
             "type": "line",
             "from": [
-              73.5,
-              66.5
+              79.6,
+              46.2
             ],
             "to": [
-              90.5,
-              49.5
+              84.4,
+              69.8
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2416,12 +2416,12 @@
           {
             "type": "line",
             "from": [
-              106.0,
-              58.0
+              115.1,
+              46.4
             ],
             "to": [
-              130.0,
-              58.0
+              120.9,
+              69.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2429,12 +2429,12 @@
           {
             "type": "line",
             "from": [
-              145.5,
-              49.5
+              150.2,
+              46.6
             ],
             "to": [
-              162.5,
-              66.5
+              157.8,
+              69.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2455,12 +2455,12 @@
           {
             "type": "line",
             "from": [
-              222.2,
-              46.6
+              217.5,
+              49.5
             ],
             "to": [
-              229.8,
-              69.4
+              234.5,
+              66.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2468,12 +2468,12 @@
           {
             "type": "line",
             "from": [
-              259.1,
-              46.4
+              250.0,
+              58.0
             ],
             "to": [
-              264.9,
-              69.6
+              274.0,
+              58.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2481,51 +2481,51 @@
           {
             "type": "line",
             "from": [
-              42.2,
-              105.4
+              43.6,
+              82.2
             ],
             "to": [
-              49.8,
+              48.4,
+              105.8
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              79.1,
+              82.4
+            ],
+            "to": [
+              84.9,
+              105.6
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              114.2,
               82.6
             ],
+            "to": [
+              121.8,
+              105.4
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              76.6,
-              104.7
-            ],
-            "to": [
-              87.4,
+              148.6,
               83.3
             ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              109.5,
-              102.5
-            ],
             "to": [
-              126.5,
-              85.5
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              142.0,
-              94.0
-            ],
-            "to": [
-              166.0,
-              94.0
+              159.4,
+              104.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2546,12 +2546,12 @@
           {
             "type": "line",
             "from": [
-              220.6,
-              83.3
+              214.0,
+              94.0
             ],
             "to": [
-              231.4,
-              104.7
+              238.0,
+              94.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2559,12 +2559,12 @@
           {
             "type": "line",
             "from": [
-              258.2,
-              82.6
+              253.5,
+              102.5
             ],
             "to": [
-              265.8,
-              105.4
+              270.5,
+              85.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2573,11 +2573,11 @@
             "type": "line",
             "from": [
               43.1,
-              141.6
+              118.4
             ],
             "to": [
               48.9,
-              118.4
+              141.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2586,11 +2586,11 @@
             "type": "line",
             "from": [
               78.2,
-              141.4
+              118.6
             ],
             "to": [
               85.8,
-              118.6
+              141.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2599,11 +2599,11 @@
             "type": "line",
             "from": [
               112.6,
-              140.7
+              119.3
             ],
             "to": [
               123.4,
-              119.3
+              140.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2612,11 +2612,11 @@
             "type": "line",
             "from": [
               145.5,
-              138.5
+              121.5
             ],
             "to": [
               162.5,
-              121.5
+              138.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2638,11 +2638,11 @@
             "type": "line",
             "from": [
               217.5,
-              121.5
+              138.5
             ],
             "to": [
               234.5,
-              138.5
+              121.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2651,11 +2651,11 @@
             "type": "line",
             "from": [
               256.6,
-              119.3
+              140.7
             ],
             "to": [
               267.4,
-              140.7
+              119.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2663,51 +2663,51 @@
           {
             "type": "line",
             "from": [
-              43.6,
-              177.8
-            ],
-            "to": [
-              48.4,
-              154.2
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              79.1,
-              177.6
-            ],
-            "to": [
-              84.9,
-              154.4
-            ],
-            "stroke": "accent",
-            "line_width": 1.8
-          },
-          {
-            "type": "line",
-            "from": [
-              114.2,
-              177.4
-            ],
-            "to": [
-              121.8,
+              42.2,
               154.6
             ],
+            "to": [
+              49.8,
+              177.4
+            ],
             "stroke": "accent",
             "line_width": 1.8
           },
           {
             "type": "line",
             "from": [
-              148.6,
-              176.7
+              76.6,
+              155.3
             ],
             "to": [
-              159.4,
-              155.3
+              87.4,
+              176.7
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              109.5,
+              157.5
+            ],
+            "to": [
+              126.5,
+              174.5
+            ],
+            "stroke": "accent",
+            "line_width": 1.8
+          },
+          {
+            "type": "line",
+            "from": [
+              142.0,
+              166.0
+            ],
+            "to": [
+              166.0,
+              166.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2728,12 +2728,12 @@
           {
             "type": "line",
             "from": [
-              214.0,
-              166.0
+              220.6,
+              176.7
             ],
             "to": [
-              238.0,
-              166.0
+              231.4,
+              155.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2741,12 +2741,12 @@
           {
             "type": "line",
             "from": [
-              253.5,
-              157.5
+              258.2,
+              177.4
             ],
             "to": [
-              270.5,
-              174.5
+              265.8,
+              154.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2754,12 +2754,12 @@
           {
             "type": "line",
             "from": [
-              44.0,
-              213.8
+              40.6,
+              191.3
             ],
             "to": [
-              48.0,
-              190.2
+              51.4,
+              212.7
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2767,12 +2767,12 @@
           {
             "type": "line",
             "from": [
-              79.6,
-              213.8
+              73.5,
+              193.5
             ],
             "to": [
-              84.4,
-              190.2
+              90.5,
+              210.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2780,12 +2780,12 @@
           {
             "type": "line",
             "from": [
-              115.1,
-              213.6
+              106.0,
+              202.0
             ],
             "to": [
-              120.9,
-              190.4
+              130.0,
+              202.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2793,12 +2793,12 @@
           {
             "type": "line",
             "from": [
-              150.2,
-              213.4
+              145.5,
+              210.5
             ],
             "to": [
-              157.8,
-              190.6
+              162.5,
+              193.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2819,12 +2819,12 @@
           {
             "type": "line",
             "from": [
-              217.5,
-              210.5
+              222.2,
+              213.4
             ],
             "to": [
-              234.5,
-              193.5
+              229.8,
+              190.6
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2832,12 +2832,12 @@
           {
             "type": "line",
             "from": [
-              250.0,
-              202.0
+              259.1,
+              213.6
             ],
             "to": [
-              274.0,
-              202.0
+              264.9,
+              190.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2845,12 +2845,12 @@
           {
             "type": "line",
             "from": [
-              44.3,
-              249.9
+              37.5,
+              229.5
             ],
             "to": [
-              47.7,
-              226.1
+              54.5,
+              246.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2858,12 +2858,12 @@
           {
             "type": "line",
             "from": [
-              80.0,
-              249.8
+              70.0,
+              238.0
             ],
             "to": [
-              84.0,
-              226.2
+              94.0,
+              238.0
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2871,12 +2871,12 @@
           {
             "type": "line",
             "from": [
-              115.6,
-              249.8
+              109.5,
+              246.5
             ],
             "to": [
-              120.4,
-              226.2
+              126.5,
+              229.5
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2884,12 +2884,12 @@
           {
             "type": "line",
             "from": [
-              151.1,
-              249.6
+              148.6,
+              248.7
             ],
             "to": [
-              156.9,
-              226.4
+              159.4,
+              227.3
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2910,12 +2910,12 @@
           {
             "type": "line",
             "from": [
-              220.6,
-              248.7
+              223.1,
+              249.6
             ],
             "to": [
-              231.4,
-              227.3
+              228.9,
+              226.4
             ],
             "stroke": "accent",
             "line_width": 1.8
@@ -2923,20 +2923,20 @@
           {
             "type": "line",
             "from": [
-              253.5,
-              246.5
+              259.6,
+              249.8
             ],
             "to": [
-              270.5,
-              229.5
+              264.4,
+              226.2
             ],
             "stroke": "accent",
             "line_width": 1.8
           }
         ],
-        "alt": "y = 3: 1, 0, −1, −2, −3, −4, −5; y = 2: 2, 1, 0, −1, −2, −3, −4; y = 1: 3, 2, 1, 0, −1, −2, −3; y = 0: 4, 3, 2, 1, 0, −1, −2; y = −1: 5, 4, 3, 2, 1, 0, −1; y = −2: 6, 5, 4, 3, 2, 1, 0; y = −3: 7, 6, 5, 4, 3, 2, 1. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
+        "alt": "y = 3: −7, −6, −5, −4, −3, −2, −1; y = 2: −6, −5, −4, −3, −2, −1, 0; y = 1: −5, −4, −3, −2, −1, 0, 1; y = 0: −4, −3, −2, −1, 0, 1, 2; y = −1: −3, −2, −1, 0, 1, 2, 3; y = −2: −2, −1, 0, 1, 2, 3, 4; y = −3: −1, 0, 1, 2, 3, 4, 5. These are the slopes of the short segments of a slope field, row by row, each row listed for x = −3, −2, −1, 0, 1, 2, 3."
       }
     },
-    "answer_verification": "dy/dx = 1 − x − y"
+    "answer_verification": "dy/dx = x − y − 1"
   }
 ]

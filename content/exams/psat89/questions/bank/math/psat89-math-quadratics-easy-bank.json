@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = −(x + 6)² + 6. What is the maximum value of f?",
+    "prompt": "The function f is defined by f(x) = −(x + 8)² − 7. At what value of x does f reach its maximum?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
+        "text": "−8",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
+        "text": "8",
+        "rationale": "x + 8 is 0 when x = −8, so the sign is the opposite of what is written."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Don't add the two coordinates."
+        "text": "−7",
+        "rationale": "That is the extreme value, not where it occurs."
       },
       {
         "id": "D",
-        "text": "−4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "7",
+        "rationale": "That is the opposite of the extreme value."
       }
     ],
     "correct_choice": "A",
-    "explanation": "In vertex form the vertex is (−6, 6); the maximum value is 6.",
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = −8.",
     "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
       "vertex",
       "family:q_vertex"
     ],
-    "answer_verification": "vertex (-6,6)"
+    "answer_verification": "vertex (-8,-7)"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0002",
@@ -55,24 +55,43 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "If x² − 1521 = 0 and x > 0, what is the value of x?",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x + 6)² − 1. At what value of x does f reach its maximum?",
     "answer": {
       "type": "numeric",
-      "value": 39,
+      "value": -6,
       "accepted": [
-        "39"
+        "-6"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -1,
+          "note": "That is the extreme value, not where it occurs."
+        },
+        {
+          "value": 6,
+          "note": "x + 6 is 0 when x = −6, so the sign is the opposite of what is written."
+        },
+        {
+          "value": 36,
+          "note": "Don't square the shift."
+        },
+        {
+          "value": 1,
+          "note": "That is the opposite of the extreme value."
+        }
+      ]
     },
-    "explanation": "x² = 1521, so x = 39.",
-    "estimated_time_seconds": 85,
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = −6.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
+      "vertex",
       "grid-in",
-      "family:q_gridin"
+      "family:ty_q_vertex"
     ],
-    "answer_verification": "x=39"
+    "answer_verification": "vertex (-6,-1)"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0003",
@@ -86,38 +105,279 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "roots",
-    "prompt": "If x² = 2401 and x > 0, what is the value of x?",
+    "prompt": "The graphs of a linear equation and a quadratic equation are shown in the xy-plane. Which ordered pair (x, y) is a solution to the system of the two equations?",
     "choices": [
       {
         "id": "A",
-        "text": "49",
-        "rationale": "Correct."
+        "text": "(2, 0)",
+        "rationale": "The x-coordinate has the wrong sign."
       },
       {
         "id": "B",
-        "text": "−49",
-        "rationale": "The question asks for the positive solution."
+        "text": "(−2, 0)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "98",
-        "rationale": "Recheck: (98)² = 9604, not 2401."
+        "text": "(0, −2)",
+        "rationale": "The coordinates are reversed; the x-coordinate comes first."
       },
       {
         "id": "D",
-        "text": "1200",
-        "rationale": "Halving is not the inverse of squaring."
+        "text": "(0, −4)",
+        "rationale": "Only the line passes through this point."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = √2401 = 49 (taking the positive root).",
+    "correct_choice": "B",
+    "explanation": "A solution is a point that lies on both graphs. They meet at (−2, 0) and at (2, −8).",
     "estimated_time_seconds": 75,
     "tags": [
       "quadratics",
-      "square-root",
-      "family:q_square_root"
+      "systems",
+      "graph",
+      "family:sg_line_parabola"
     ],
-    "answer_verification": "val=49"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -3.36,
+                10
+              ],
+              [
+                -3.2,
+                8.64
+              ],
+              [
+                -3,
+                7
+              ],
+              [
+                -2.8,
+                5.44
+              ],
+              [
+                -2.6,
+                3.96
+              ],
+              [
+                -2.4,
+                2.56
+              ],
+              [
+                -2.2,
+                1.24
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1.8,
+                -1.16
+              ],
+              [
+                -1.6,
+                -2.24
+              ],
+              [
+                -1.4,
+                -3.24
+              ],
+              [
+                -1.2,
+                -4.16
+              ],
+              [
+                -1,
+                -5
+              ],
+              [
+                -0.8,
+                -5.76
+              ],
+              [
+                -0.6,
+                -6.44
+              ],
+              [
+                -0.4,
+                -7.04
+              ],
+              [
+                -0.2,
+                -7.56
+              ],
+              [
+                0,
+                -8
+              ],
+              [
+                0.2,
+                -8.36
+              ],
+              [
+                0.4,
+                -8.64
+              ],
+              [
+                0.6,
+                -8.84
+              ],
+              [
+                0.8,
+                -8.96
+              ],
+              [
+                1,
+                -9
+              ],
+              [
+                1.2,
+                -8.96
+              ],
+              [
+                1.4,
+                -8.84
+              ],
+              [
+                1.6,
+                -8.64
+              ],
+              [
+                1.8,
+                -8.36
+              ],
+              [
+                2,
+                -8
+              ],
+              [
+                2.2,
+                -7.56
+              ],
+              [
+                2.4,
+                -7.04
+              ],
+              [
+                2.6,
+                -6.44
+              ],
+              [
+                2.8,
+                -5.76
+              ],
+              [
+                3,
+                -5
+              ],
+              [
+                3.2,
+                -4.16
+              ],
+              [
+                3.4,
+                -3.24
+              ],
+              [
+                3.6,
+                -2.24
+              ],
+              [
+                3.8,
+                -1.16
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.2,
+                1.24
+              ],
+              [
+                4.4,
+                2.56
+              ],
+              [
+                4.6,
+                3.96
+              ],
+              [
+                4.8,
+                5.44
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                5.2,
+                8.64
+              ],
+              [
+                5.36,
+                10
+              ]
+            ],
+            "curve": true
+          },
+          {
+            "points": [
+              [
+                -7.0,
+                10.0
+              ],
+              [
+                3.0,
+                -10.0
+              ]
+            ],
+            "arrows": "both"
+          }
+        ],
+        "alt": "The curve runs from (−3.36, 10), down to a low point at (1, −9), then up to (5.36, 10). The line runs from (−7, 10) to (3, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "(−2, 0)"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0004",
@@ -131,38 +391,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² + 12x + 31?",
+    "prompt": "The function f is defined by f(x) = −(x + 7)² − 8. At what value of x does f reach its maximum?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 6)² + 31",
-        "rationale": "Subtract h² = 36 from the constant."
+        "text": "−8",
+        "rationale": "That is the extreme value, not where it occurs."
       },
       {
         "id": "B",
-        "text": "(x + 6)² − 5",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "That is the opposite of the extreme value."
       },
       {
         "id": "C",
-        "text": "(x + 6)² + 5",
-        "rationale": "Check the sign of the constant after completing the square."
+        "text": "7",
+        "rationale": "x + 7 is 0 when x = −7, so the sign is the opposite of what is written."
       },
       {
         "id": "D",
-        "text": "(x − 6)² − 5",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
+        "text": "−7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² + 12x = (x + 6)² − 36; so the expression is (x + 6)² + 31 − 36 = (x + 6)² − 5.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = −7.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
+      "vertex",
+      "family:q_vertex"
     ],
-    "answer_verification": "(x + 6)² − 5"
+    "answer_verification": "vertex (-7,-8)"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0005",
@@ -176,38 +436,243 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "roots",
-    "prompt": "The graph of y = (x + 6)(x + 5) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "prompt": "The graphs of a linear equation and a quadratic equation are shown in the xy-plane. Which ordered pair (x, y) is a solution to the system of the two equations?",
     "choices": [
       {
         "id": "A",
-        "text": "−11",
+        "text": "(−1, 1)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "30",
-        "rationale": "That is the product of the intercepts (the y-intercept)."
+        "text": "(1, −1)",
+        "rationale": "The coordinates are reversed; the x-coordinate comes first."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "Add the intercepts; don't subtract."
+        "text": "(−1, −1)",
+        "rationale": "The y-coordinate has the wrong sign."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "Each factor x − r is 0 at x = r, not −r."
+        "text": "(0, −1)",
+        "rationale": "Only the line passes through this point."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The x-intercepts are where each factor is 0: x = −6 and x = −5; their sum is −11.",
-    "estimated_time_seconds": 80,
+    "explanation": "A solution is a point that lies on both graphs. They meet at (−1, 1) and at (2, −5).",
+    "estimated_time_seconds": 75,
     "tags": [
       "quadratics",
-      "intercepts",
-      "family:q_intercepts"
+      "systems",
+      "graph",
+      "family:sg_line_parabola"
     ],
-    "answer_verification": "roots -6,-5"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -3.85,
+                -10
+              ],
+              [
+                -3.8,
+                -9.64
+              ],
+              [
+                -3.6,
+                -8.36
+              ],
+              [
+                -3.4,
+                -7.16
+              ],
+              [
+                -3.2,
+                -6.04
+              ],
+              [
+                -3,
+                -5
+              ],
+              [
+                -2.8,
+                -4.04
+              ],
+              [
+                -2.6,
+                -3.16
+              ],
+              [
+                -2.4,
+                -2.36
+              ],
+              [
+                -2.2,
+                -1.64
+              ],
+              [
+                -2,
+                -1
+              ],
+              [
+                -1.8,
+                -0.44
+              ],
+              [
+                -1.6,
+                0.04
+              ],
+              [
+                -1.4,
+                0.44
+              ],
+              [
+                -1.2,
+                0.76
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                -0.8,
+                1.16
+              ],
+              [
+                -0.5,
+                1.25
+              ],
+              [
+                -0.4,
+                1.24
+              ],
+              [
+                -0.2,
+                1.16
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.2,
+                0.76
+              ],
+              [
+                0.4,
+                0.44
+              ],
+              [
+                0.6,
+                0.04
+              ],
+              [
+                0.8,
+                -0.44
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                1.2,
+                -1.64
+              ],
+              [
+                1.4,
+                -2.36
+              ],
+              [
+                1.6,
+                -3.16
+              ],
+              [
+                1.8,
+                -4.04
+              ],
+              [
+                2,
+                -5
+              ],
+              [
+                2.2,
+                -6.04
+              ],
+              [
+                2.4,
+                -7.16
+              ],
+              [
+                2.6,
+                -8.36
+              ],
+              [
+                2.8,
+                -9.64
+              ],
+              [
+                2.85,
+                -10
+              ]
+            ],
+            "curve": true
+          },
+          {
+            "points": [
+              [
+                -5.5,
+                10.0
+              ],
+              [
+                4.5,
+                -10.0
+              ]
+            ],
+            "arrows": "both"
+          }
+        ],
+        "alt": "The curve runs from (−3.85, −10), up to a high point at (−0.5, 1.25), then down to (2.85, −10). The line runs from (−5.5, 10) to (4.5, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "(−1, 1)"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0006",
@@ -220,39 +685,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the positive solution to x² − 1089 = 0?",
+    "subskill": "vertex",
+    "prompt": "Which of the following is equivalent to x² − 4x + 6?",
     "choices": [
       {
         "id": "A",
-        "text": "66",
-        "rationale": "Recheck: (66)² = 4356, not 1089."
+        "text": "(x + 2)² + 2",
+        "rationale": "Expanding (x + 2)² gives 4x, but the expression has −4x."
       },
       {
         "id": "B",
-        "text": "33",
-        "rationale": "Correct."
+        "text": "(x − 2)² − 2",
+        "rationale": "The constant left over is 6 − 4 = 2."
       },
       {
         "id": "C",
-        "text": "544",
-        "rationale": "Halving is not the inverse of squaring."
+        "text": "(x − 2)² + 2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−33",
-        "rationale": "The question asks for the positive solution."
+        "text": "(x − 2)² + 6",
+        "rationale": "The square already contains 4, so take it away from the constant."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x = √1089 = 33 (taking the positive root).",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "x² − 4x = (x − 2)² − 4; so the expression is (x − 2)² + 6 − 4 = (x − 2)² + 2.",
+    "estimated_time_seconds": 85,
     "tags": [
       "quadratics",
-      "square-root",
-      "family:q_square_root"
+      "vertex-form",
+      "family:q_complete_square"
     ],
-    "answer_verification": "val=33"
+    "answer_verification": "(x − 2)² + 2"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0007",
@@ -266,23 +731,36 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "What is the positive solution to the equation x² = 1521?",
+    "prompt": "What is one solution to the equation (x + 6)(x − 12) = 0?",
     "answer": {
       "type": "numeric",
-      "value": 39,
+      "value": -6,
       "accepted": [
-        "39"
+        "-6",
+        "12"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 6,
+          "note": "Set the factor x + 6 equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": -12,
+          "note": "Set the factor x − 12 equal to 0 and solve: the sign changes."
+        }
+      ]
     },
-    "explanation": "x² = 1521, so x = 39.",
-    "estimated_time_seconds": 85,
+    "explanation": "A product is 0 when one of its factors is 0. So x = −6 or x = 12. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
     "tags": [
       "quadratics",
+      "factoring",
       "grid-in",
-      "family:q_gridin"
+      "several-answers",
+      "family:ty_one_root"
     ],
-    "answer_verification": "x=39"
+    "answer_verification": "answer=-6 or 12"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0008",
@@ -294,40 +772,40 @@
     "lesson_id": "psat89-math-quadratics-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "roots",
-    "prompt": "The graph of y = (x − 2)(x − 8) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "prompt": "The length of a rectangle is 6 more than its width, and its area is 247. What is the width of the rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "That is the product of the intercepts (the y-intercept)."
+        "text": "12",
+        "rationale": "A width of 12 gives an area of 12·18 = 216, not 247."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "Add the intercepts; don't subtract."
+        "text": "13",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−10",
-        "rationale": "Each factor x − r is 0 at x = r, not −r."
+        "text": "19",
+        "rationale": "That is the length."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "A width of 14 gives an area of 14·20 = 280, not 247."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The x-intercepts are where each factor is 0: x = 2 and x = 8; their sum is 10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "w(w + 6) = 247 → w² + 6w − 247 = 0 → (w − 13)(w + 19) = 0 → w = 13.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "intercepts",
-      "family:q_intercepts"
+      "word-problem",
+      "family:q_word"
     ],
-    "answer_verification": "roots 2,8"
+    "answer_verification": "val=13"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0009",
@@ -340,39 +818,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "If x² = 529, what is the greater of the two solutions?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The graphs of y = x² − 7x + 19 and y = 2x + 1 intersect at two points. What are the x-coordinates of those points?",
     "choices": [
       {
         "id": "A",
-        "text": "264",
-        "rationale": "Halving is not the inverse of squaring."
+        "text": "9 and 18",
+        "rationale": "These are the sum and the product of the two x-coordinates."
       },
       {
         "id": "B",
-        "text": "23",
+        "text": "3 and 6",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "46",
-        "rationale": "Recheck: (46)² = 2116, not 529."
+        "text": "7 and 13",
+        "rationale": "These are the y-coordinates of the two points."
       },
       {
         "id": "D",
-        "text": "−23",
-        "rationale": "The question asks for the positive solution."
+        "text": "−6 and −3",
+        "rationale": "The factors are (x − 3) and (x − 6). The first is zero at 3, not at −3."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x = √529 = 23 (taking the positive root).",
-    "estimated_time_seconds": 75,
+    "explanation": "Setting them equal gives x² − 9x + 18 = 0, or (x − 3)(x − 6) = 0, so x = 3 or x = 6.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "quadratics",
-      "square-root",
-      "family:q_square_root"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "val=23"
+    "answer_verification": "3 and 6"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0010",
@@ -385,46 +863,1226 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "The graph of y = (x + 5)(x − 6) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x + 1)² − 3. At what value of x does f reach its maximum?",
     "answer": {
       "type": "numeric",
-      "value": 1,
+      "value": -1,
       "accepted": [
-        "1"
+        "-1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": -1,
-          "note": "Each factor x − r is 0 at x = r, not −r."
+          "value": -3,
+          "note": "That is the extreme value, not where it occurs."
         },
         {
-          "value": -30,
-          "note": "That is the product of the intercepts (the y-intercept)."
+          "value": 1,
+          "note": "x + 1 is 0 when x = −1, so the sign is the opposite of what is written."
         },
         {
-          "value": -11,
-          "note": "Add the intercepts; don't subtract."
-        },
-        {
-          "value": 11,
-          "note": "Keep the signs of the intercepts."
+          "value": 3,
+          "note": "That is the opposite of the extreme value."
         }
       ]
     },
-    "explanation": "The x-intercepts are where each factor is 0: x = −5 and x = 6; their sum is 1.",
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "grid-in",
+      "family:ty_q_vertex"
+    ],
+    "answer_verification": "vertex (-1,-3)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0011",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = (x + 7)² − 8. What is the minimum value of f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−15",
+        "rationale": "Don't add the two coordinates."
+      },
+      {
+        "id": "B",
+        "text": "−8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "The number added after the square keeps its sign."
+      },
+      {
+        "id": "D",
+        "text": "−7",
+        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "In vertex form the vertex is (−7, −8); the minimum value is −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "family:q_vertex"
+    ],
+    "answer_verification": "vertex (-7,-8)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0012",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "Which of the following is equivalent to x² + 4x + 10?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x − 2)² + 6",
+        "rationale": "Expanding (x − 2)² gives −4x, but the expression has 4x."
+      },
+      {
+        "id": "B",
+        "text": "(x + 2)² − 6",
+        "rationale": "The constant left over is 10 − 4 = 6."
+      },
+      {
+        "id": "C",
+        "text": "(x + 2)² + 10",
+        "rationale": "The square already contains 4, so take it away from the constant."
+      },
+      {
+        "id": "D",
+        "text": "(x + 2)² + 6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x² + 4x = (x + 2)² − 4; so the expression is (x + 2)² + 10 − 4 = (x + 2)² + 6.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "vertex-form",
+      "family:q_complete_square"
+    ],
+    "answer_verification": "(x + 2)² + 6"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0013",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph of y = f(x) is shown. What is the maximum value of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "That is the x-coordinate of the vertex, not the value there."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "The size is right, but the sign is wrong."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is where the graph meets the x-axis."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The vertex is (3, 1). So the maximum value is 1, and it occurs at x = 3.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "quadratics",
+      "graph",
+      "vertex",
+      "family:sg_parabola"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -0.32,
+                -10
+              ],
+              [
+                -0.25,
+                -9.56
+              ],
+              [
+                0,
+                -8
+              ],
+              [
+                0.25,
+                -6.56
+              ],
+              [
+                0.5,
+                -5.25
+              ],
+              [
+                0.75,
+                -4.06
+              ],
+              [
+                1,
+                -3
+              ],
+              [
+                1.25,
+                -2.06
+              ],
+              [
+                1.5,
+                -1.25
+              ],
+              [
+                1.75,
+                -0.56
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.25,
+                0.44
+              ],
+              [
+                2.5,
+                0.75
+              ],
+              [
+                2.75,
+                0.94
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3.25,
+                0.94
+              ],
+              [
+                3.5,
+                0.75
+              ],
+              [
+                3.75,
+                0.44
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4.25,
+                -0.56
+              ],
+              [
+                4.5,
+                -1.25
+              ],
+              [
+                4.75,
+                -2.06
+              ],
+              [
+                5,
+                -3
+              ],
+              [
+                5.25,
+                -4.06
+              ],
+              [
+                5.5,
+                -5.25
+              ],
+              [
+                5.75,
+                -6.56
+              ],
+              [
+                6,
+                -8
+              ],
+              [
+                6.25,
+                -9.56
+              ],
+              [
+                6.32,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−0.32, −10), up to a high point at (3, 1), then down to (6.32, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "val=1"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "What is the greater of the two solutions to the equation (x + 7)(x − 9) = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−7",
+        "rationale": "That is the lesser solution."
+      },
+      {
+        "id": "C",
+        "text": "−9",
+        "rationale": "The sign is wrong: the factor x − 9 is 0 at x = 9."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is the sum of the solutions."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A product is 0 when a factor is 0: x = −7 or x = 9. The greater is 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "family:q_roots"
+    ],
+    "answer_verification": "val=9"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is the positive solution to x² − 2,500 = 0?",
+    "answer": {
+      "type": "numeric",
+      "value": 50,
+      "accepted": [
+        "50"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1250,
+          "note": "Halving is not the inverse of squaring."
+        },
+        {
+          "value": 100,
+          "note": "100² is 10,000, not 2,500."
+        },
+        {
+          "value": -50,
+          "note": "The question asks for the positive solution."
+        },
+        {
+          "value": 51,
+          "note": "51² is 2,601, not 2,500."
+        }
+      ]
+    },
+    "explanation": "x = √2,500 = 50 (taking the positive root).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "grid-in",
+      "family:ty_q_square_root"
+    ],
+    "answer_verification": "val=50"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0016",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph shows the height of a stone, in meters, x seconds after it is thrown upward from the top of a cliff. What is the best interpretation of the point (5, 0)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It falls by 5 meters each second.",
+        "rationale": "5 is a time, not a speed."
+      },
+      {
+        "id": "B",
+        "text": "It starts 5 seconds after the clock does.",
+        "rationale": "It starts at x = 0."
+      },
+      {
+        "id": "C",
+        "text": "It is highest after 5 seconds.",
+        "rationale": "The height at x = 5 is 0, the least."
+      },
+      {
+        "id": "D",
+        "text": "It reaches the ground after 5 seconds.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The first coordinate is the time and the second is the height: after 5 seconds the height is 0 meters.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "quadratics",
+      "graph",
+      "interpret",
+      "family:sg_height"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (seconds)",
+        "y_label": "Height (meters)",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 50,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                25
+              ],
+              [
+                0.125,
+                27.42
+              ],
+              [
+                0.25,
+                29.69
+              ],
+              [
+                0.375,
+                31.8
+              ],
+              [
+                0.5,
+                33.75
+              ],
+              [
+                0.625,
+                35.55
+              ],
+              [
+                0.75,
+                37.19
+              ],
+              [
+                0.875,
+                38.67
+              ],
+              [
+                1,
+                40
+              ],
+              [
+                1.125,
+                41.17
+              ],
+              [
+                1.25,
+                42.19
+              ],
+              [
+                1.375,
+                43.05
+              ],
+              [
+                1.5,
+                43.75
+              ],
+              [
+                1.625,
+                44.3
+              ],
+              [
+                1.75,
+                44.69
+              ],
+              [
+                1.875,
+                44.92
+              ],
+              [
+                2,
+                45
+              ],
+              [
+                2.125,
+                44.92
+              ],
+              [
+                2.25,
+                44.69
+              ],
+              [
+                2.375,
+                44.3
+              ],
+              [
+                2.5,
+                43.75
+              ],
+              [
+                2.625,
+                43.05
+              ],
+              [
+                2.75,
+                42.19
+              ],
+              [
+                2.875,
+                41.17
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                3.125,
+                38.67
+              ],
+              [
+                3.25,
+                37.19
+              ],
+              [
+                3.375,
+                35.55
+              ],
+              [
+                3.5,
+                33.75
+              ],
+              [
+                3.625,
+                31.8
+              ],
+              [
+                3.75,
+                29.69
+              ],
+              [
+                3.875,
+                27.42
+              ],
+              [
+                4,
+                25
+              ],
+              [
+                4.125,
+                22.42
+              ],
+              [
+                4.25,
+                19.69
+              ],
+              [
+                4.375,
+                16.8
+              ],
+              [
+                4.5,
+                13.75
+              ],
+              [
+                4.625,
+                10.55
+              ],
+              [
+                4.75,
+                7.19
+              ],
+              [
+                4.875,
+                3.67
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": 45,
+            "label": "(2, 45)"
+          },
+          {
+            "x": 0,
+            "y": 25,
+            "label": "(0, 25)"
+          },
+          {
+            "x": 5,
+            "y": 0,
+            "label": "(5, 0)"
+          }
+        ],
+        "alt": "The curve runs from (0, 25), up to a high point at (2, 45), then down to (5, 0). Point (2, 45) is at (2, 45). Point (0, 25) is at (0, 25). Point (5, 0) is at (5, 0). Horizontal axis: Time (seconds), 0 to 6. Vertical axis: Height (meters), 0 to 50."
+      }
+    },
+    "answer_verification": "It reaches the ground after 5 seconds."
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0017",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The graphs of y = x² + 3x − 11 and y = 4x + 1 intersect at two points. What are the x-coordinates of those points?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−12 and 1",
+        "rationale": "These are the sum and the product of the two x-coordinates."
+      },
+      {
+        "id": "B",
+        "text": "−3 and 4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−4 and 3",
+        "rationale": "The factors are (x + 3) and (x − 4). The first is zero at −3, not at 3."
+      },
+      {
+        "id": "D",
+        "text": "−11 and 17",
+        "rationale": "These are the y-coordinates of the two points."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Setting them equal gives x² − x − 12 = 0, or (x + 3)(x − 4) = 0, so x = −3 or x = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "−3 and 4"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0018",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is the positive solution to x² − 3,249 = 0?",
+    "answer": {
+      "type": "numeric",
+      "value": 57,
+      "accepted": [
+        "57"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 58,
+          "note": "58² is 3,364, not 3,249."
+        },
+        {
+          "value": 114,
+          "note": "114² is 12,996, not 3,249."
+        },
+        {
+          "value": 1624,
+          "note": "Halving is not the inverse of squaring."
+        },
+        {
+          "value": -57,
+          "note": "The question asks for the positive solution."
+        }
+      ]
+    },
+    "explanation": "x = √3,249 = 57 (taking the positive root).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "grid-in",
+      "family:ty_q_square_root"
+    ],
+    "answer_verification": "val=57"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0019",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "The graph of y = (x − 6)(x − 2) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "Add the intercepts; don't subtract."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−8",
+        "rationale": "The graph crosses the x-axis where a factor is 0, at 6 and 2, not at the opposite numbers."
+      },
+      {
+        "id": "D",
+        "text": "−4",
+        "rationale": "Add the intercepts; don't subtract."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The x-intercepts are where each factor is 0: x = 6 and x = 2; their sum is 8.",
     "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
       "intercepts",
-      "grid-in",
-      "family:ty_q_intercepts"
+      "family:q_intercepts"
     ],
-    "answer_verification": "roots -5,6"
+    "answer_verification": "roots 6,2"
   },
   {
-    "question_id": "psat89-math-quadratics-easy-b0011",
+    "question_id": "psat89-math-quadratics-easy-b0020",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "roots",
+    "prompt": "If x² = 36, what is the greater of the two solutions?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "12² is 144, not 36."
+      },
+      {
+        "id": "B",
+        "text": "−6",
+        "rationale": "The question asks for the positive solution."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "Halving is not the inverse of squaring."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "x = √36 = 6 (taking the positive root).",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "quadratics",
+      "square-root",
+      "family:q_square_root"
+    ],
+    "answer_verification": "val=6"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0021",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The function f is defined by f(x) = −(x − 6)² − 6. What is the maximum value of f?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
+      },
+      {
+        "id": "C",
+        "text": "0",
+        "rationale": "Don't add the two coordinates."
+      },
+      {
+        "id": "D",
+        "text": "−16",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In vertex form the vertex is (6, −6); the maximum value is −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "quadratics",
+      "vertex",
+      "family:q_vertex"
+    ],
+    "answer_verification": "vertex (6,-6)"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0022",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "The graphs of y = x² + 8x − 3 and y = 4x − 6 intersect at two points. What are the x-coordinates of those points?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 and 3",
+        "rationale": "The factors are (x + 3) and (x + 1). The first is zero at −3, not at 3."
+      },
+      {
+        "id": "B",
+        "text": "−4 and 3",
+        "rationale": "These are the sum and the product of the two x-coordinates."
+      },
+      {
+        "id": "C",
+        "text": "−18 and −10",
+        "rationale": "These are the y-coordinates of the two points."
+      },
+      {
+        "id": "D",
+        "text": "−3 and −1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Setting them equal gives x² + 4x + 3 = 0, or (x + 3)(x + 1) = 0, so x = −3 or x = −1.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "quadratic",
+      "family:ne_system"
+    ],
+    "answer_verification": "−3 and −1"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0023",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is one solution to the equation (x + 3)(x + 12) = 0?",
+    "answer": {
+      "type": "numeric",
+      "value": -3,
+      "accepted": [
+        "-3",
+        "-12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3,
+          "note": "Set the factor x + 3 equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": 12,
+          "note": "Set the factor x + 12 equal to 0 and solve: the sign changes."
+        }
+      ]
+    },
+    "explanation": "A product is 0 when one of its factors is 0. So x = −3 or x = −12. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "grid-in",
+      "several-answers",
+      "family:ty_one_root"
+    ],
+    "answer_verification": "answer=-3 or -12"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0024",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph of y = f(x) is shown. What is the minimum value of f(x)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−3",
+        "rationale": "That is where the graph meets the x-axis."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "That is the x-coordinate of the vertex, not the value there."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "That is where the graph meets the x-axis."
+      },
+      {
+        "id": "D",
+        "text": "−1",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The vertex is (−4, −1). So the minimum value is −1, and it occurs at x = −4.",
+    "estimated_time_seconds": 65,
+    "tags": [
+      "quadratics",
+      "graph",
+      "vertex",
+      "family:sg_parabola"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -7.32,
+                10
+              ],
+              [
+                -7.25,
+                9.56
+              ],
+              [
+                -7,
+                8
+              ],
+              [
+                -6.75,
+                6.56
+              ],
+              [
+                -6.5,
+                5.25
+              ],
+              [
+                -6.25,
+                4.06
+              ],
+              [
+                -6,
+                3
+              ],
+              [
+                -5.75,
+                2.06
+              ],
+              [
+                -5.5,
+                1.25
+              ],
+              [
+                -5.25,
+                0.56
+              ],
+              [
+                -5,
+                0
+              ],
+              [
+                -4.75,
+                -0.44
+              ],
+              [
+                -4.5,
+                -0.75
+              ],
+              [
+                -4.25,
+                -0.94
+              ],
+              [
+                -4,
+                -1
+              ],
+              [
+                -3.75,
+                -0.94
+              ],
+              [
+                -3.5,
+                -0.75
+              ],
+              [
+                -3.25,
+                -0.44
+              ],
+              [
+                -3,
+                0
+              ],
+              [
+                -2.75,
+                0.56
+              ],
+              [
+                -2.5,
+                1.25
+              ],
+              [
+                -2.25,
+                2.06
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                -1.75,
+                4.06
+              ],
+              [
+                -1.5,
+                5.25
+              ],
+              [
+                -1.25,
+                6.56
+              ],
+              [
+                -1,
+                8
+              ],
+              [
+                -0.75,
+                9.56
+              ],
+              [
+                -0.68,
+                10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−7.32, 10), down to a low point at (−4, −1), then up to (−0.68, 10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "val=-1"
+  },
+  {
+    "question_id": "psat89-math-quadratics-easy-b0025",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -439,26 +2097,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "12",
+        "rationale": "A width of 12 gives an area of 12·17 = 204, not 176."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "Correct."
+        "text": "16",
+        "rationale": "That is the length."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "10",
+        "rationale": "A width of 10 gives an area of 10·15 = 150, not 176."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "11",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "D",
     "explanation": "w(w + 5) = 176 → w² + 5w − 176 = 0 → (w − 11)(w + 16) = 0 → w = 11.",
     "estimated_time_seconds": 95,
     "tags": [
@@ -467,613 +2125,6 @@
       "family:q_word"
     ],
     "answer_verification": "val=11"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0012",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "If x² = 1444 and x > 0, what is the value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "76",
-        "rationale": "Recheck: (76)² = 5776, not 1444."
-      },
-      {
-        "id": "B",
-        "text": "38",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "722",
-        "rationale": "Halving is not the inverse of squaring."
-      },
-      {
-        "id": "D",
-        "text": "−38",
-        "rationale": "The question asks for the positive solution."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x = √1444 = 38 (taking the positive root).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "quadratics",
-      "square-root",
-      "family:q_square_root"
-    ],
-    "answer_verification": "val=38"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0013",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = −(x + 8)² + 14. What is the maximum value of f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−8",
-        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "That is the opposite of the vertex's x-coordinate."
-      },
-      {
-        "id": "D",
-        "text": "−14",
-        "rationale": "The vertical shift k keeps its sign in the output."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "In vertex form the vertex is (−8, 14); the maximum value is 14.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "quadratics",
-      "vertex",
-      "family:q_vertex"
-    ],
-    "answer_verification": "vertex (-8,14)"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0014",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "The length of a rectangle is 1 more than its width, and its area is 42. What is the width of the rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "That is the length."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "42",
-        "rationale": "Set up w(w + k) = A; don't divide the area by 1."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "Area, not perimeter, is given."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "w(w + 1) = 42 → w² + w − 42 = 0 → (w − 6)(w + 7) = 0 → w = 6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "val=6"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "If x² = 1089 and x > 0, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 33,
-      "accepted": [
-        "33"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -33,
-          "note": "The question asks for the positive solution."
-        },
-        {
-          "value": 544,
-          "note": "Halving is not the inverse of squaring."
-        }
-      ]
-    },
-    "explanation": "x = √1089 = 33 (taking the positive root).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "quadratics",
-      "square-root",
-      "grid-in",
-      "family:ty_q_square_root"
-    ],
-    "answer_verification": "val=33"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = (x − 9)² − 12. What is the minimum value of f?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "The vertical shift k keeps its sign in the output."
-      },
-      {
-        "id": "B",
-        "text": "−12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−9",
-        "rationale": "That is the opposite of the vertex's x-coordinate."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "That is the x-coordinate of the vertex, not the extreme value."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In vertex form the vertex is (9, −12); the minimum value is −12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "quadratics",
-      "vertex",
-      "family:q_vertex"
-    ],
-    "answer_verification": "vertex (9,-12)"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the greater of the two solutions to the equation (x − 7)(x + 2) = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "That is the sum of the solutions."
-      },
-      {
-        "id": "B",
-        "text": "−7",
-        "rationale": "Each factor x − r is 0 when x = r, not −r."
-      },
-      {
-        "id": "C",
-        "text": "−2",
-        "rationale": "That is the lesser solution."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A product is 0 when a factor is 0: x = 7 or x = −2. The greater is 7.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "factoring",
-      "family:q_roots"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0018",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "What is the positive solution to the equation x² = 625?",
-    "answer": {
-      "type": "numeric",
-      "value": 25,
-      "accepted": [
-        "25"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "x² = 625, so x = 25.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "grid-in",
-      "family:q_gridin"
-    ],
-    "answer_verification": "x=25"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0019",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the positive solution to x² − 484 = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "242",
-        "rationale": "Halving is not the inverse of squaring."
-      },
-      {
-        "id": "C",
-        "text": "44",
-        "rationale": "Recheck: (44)² = 1936, not 484."
-      },
-      {
-        "id": "D",
-        "text": "−22",
-        "rationale": "The question asks for the positive solution."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x = √484 = 22 (taking the positive root).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "quadratics",
-      "square-root",
-      "family:q_square_root"
-    ],
-    "answer_verification": "val=22"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0020",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² − 8x + 30?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x − 4)² + 30",
-        "rationale": "Subtract h² = 16 from the constant."
-      },
-      {
-        "id": "B",
-        "text": "(x − 4)² + 14",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "(x − 4)² − 14",
-        "rationale": "Check the sign of the constant after completing the square."
-      },
-      {
-        "id": "D",
-        "text": "(x + 4)² + 14",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − 8x = (x − 4)² − 16; so the expression is (x − 4)² + 30 − 16 = (x − 4)² + 14.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
-    ],
-    "answer_verification": "(x − 4)² + 14"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0021",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the lesser of the two solutions to the equation (x + 1)(x − 2) = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−2",
-        "rationale": "That is the product of the solutions."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A product is 0 when a factor is 0: x = −1 or x = 2. The lesser is −1.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "factoring",
-      "family:q_roots"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0022",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The graphs of y = x² − 8x + 3 and y = −4x + 3 intersect at two points. What are the x-coordinates of those points?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0 and 4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0 only",
-        "rationale": "The quadratic has two roots."
-      },
-      {
-        "id": "C",
-        "text": "−4 and 0",
-        "rationale": "Solve each factor for x; mind the signs."
-      },
-      {
-        "id": "D",
-        "text": "4 and 0",
-        "rationale": "Those are the sum and product of the roots."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Setting them equal gives x² − 4x = 0, so x = 0 or x = 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
-    ],
-    "answer_verification": "0 and 4"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0023",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "If x² = 225 and x > 0, what is the value of x?",
-    "answer": {
-      "type": "numeric",
-      "value": 15,
-      "accepted": [
-        "15"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": -15,
-          "note": "The question asks for the positive solution."
-        },
-        {
-          "value": 112,
-          "note": "Halving is not the inverse of squaring."
-        }
-      ]
-    },
-    "explanation": "x = √225 = 15 (taking the positive root).",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "quadratics",
-      "square-root",
-      "grid-in",
-      "family:ty_q_square_root"
-    ],
-    "answer_verification": "val=15"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0024",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "The length of a rectangle is 5 more than its width, and its area is 36. What is the width of the rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "w(w + 5) = 36 → w² + 5w − 36 = 0 → (w − 4)(w + 9) = 0 → w = 4.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "psat89-math-quadratics-easy-b0025",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The graphs of y = x² − 18 and y = x − 6 intersect at two points. What are the x-coordinates of those points?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−3 and 4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1 and −12",
-        "rationale": "Those are the sum and product of the roots."
-      },
-      {
-        "id": "C",
-        "text": "−3 only",
-        "rationale": "The quadratic has two roots."
-      },
-      {
-        "id": "D",
-        "text": "−4 and 3",
-        "rationale": "Solve each factor for x; mind the signs."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Setting them equal gives x² − x − 12 = 0, so x = −3 or x = 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
-    ],
-    "answer_verification": "−3 and 4"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0026",
@@ -1086,43 +2137,35 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = (x + 5)² + 9. At what value of x does f reach its minimum?",
+    "subskill": "roots",
+    "prompt": "The graph of y = x(x + 1) in the xy-plane has x-intercepts at x = p and x = q. What is the value of p + q?",
     "answer": {
       "type": "numeric",
-      "value": -5,
+      "value": -1,
       "accepted": [
-        "-5"
+        "-1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 25,
-          "note": "Don't square the shift."
+          "value": 0,
+          "note": "That is the product of the intercepts (the y-intercept)."
         },
         {
-          "value": 5,
-          "note": "x − h = 0 when x = h, so the sign flips from what's written."
-        },
-        {
-          "value": -9,
-          "note": "That is the opposite of the extreme value."
-        },
-        {
-          "value": 9,
-          "note": "That is the extreme value, not where it occurs."
+          "value": 1,
+          "note": "The graph crosses the x-axis where a factor is 0, at 0 and −1, not at the opposite numbers."
         }
       ]
     },
-    "explanation": "The vertex of (x − h)² + k is at x = h; here h = −5.",
+    "explanation": "The x-intercepts are where each factor is 0: x = 0 and x = −1; their sum is −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "vertex",
+      "intercepts",
       "grid-in",
-      "family:ty_q_vertex"
+      "family:ty_q_intercepts"
     ],
-    "answer_verification": "vertex (-5,9)"
+    "answer_verification": "roots 0,-1"
   },
   {
     "question_id": "psat89-math-quadratics-easy-b0027",
@@ -1136,37 +2179,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vertex",
-    "prompt": "Which of the following is equivalent to x² + 14x + 58?",
+    "prompt": "The function f is defined by f(x) = −(x − 6)² + 9. At what value of x does f reach its maximum?",
     "choices": [
       {
         "id": "A",
-        "text": "(x − 7)² + 9",
-        "rationale": "The sign inside the parentheses is wrong: (x − h)² expands to x² − 2hx + h²."
+        "text": "−6",
+        "rationale": "x − 6 is 0 when x = 6, so the sign is the opposite of what is written."
       },
       {
         "id": "B",
-        "text": "(x + 7)² + 58",
-        "rationale": "Subtract h² = 49 from the constant."
+        "text": "9",
+        "rationale": "That is the extreme value, not where it occurs."
       },
       {
         "id": "C",
-        "text": "(x + 7)² + 9",
-        "rationale": "Correct."
+        "text": "−9",
+        "rationale": "That is the opposite of the extreme value."
       },
       {
         "id": "D",
-        "text": "(x + 7)² − 9",
-        "rationale": "Check the sign of the constant after completing the square."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² + 14x = (x + 7)² − 49; so the expression is (x + 7)² + 58 − 49 = (x + 7)² + 9.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The vertex of (x − h)² + k is at x = h; here h = 6.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
+      "vertex",
+      "family:q_vertex"
     ],
-    "answer_verification": "(x + 7)² + 9"
+    "answer_verification": "vertex (6,9)"
   }
 ]

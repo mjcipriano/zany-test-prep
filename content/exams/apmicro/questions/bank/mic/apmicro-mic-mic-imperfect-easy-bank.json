@@ -10,62 +10,45 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "game_theory",
-    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two streaming services, Lumen and Kite. Each decides whether to raise its price (“Raise”) or to hold its price (“Hold”) without knowing what the other will choose. Each cell gives Lumen's profit first, then Kite's. If Lumen chooses “Hold” and Kite chooses “Raise”, what is Kite's profit?",
+    "subskill": "definitions",
+    "prompt": "The study of how people or firms choose strategies when the outcome depends on what others choose. Which term does this describe?",
     "choices": [
       {
         "id": "A",
-        "text": "$20,000",
-        "rationale": "Read the row for Lumen's choice and the column for Kite's."
+        "text": "Monopoly",
+        "rationale": "Monopoly: a market with a single seller of a product that has no close substitutes."
       },
       {
         "id": "B",
-        "text": "$90,000",
-        "rationale": "That is the profit of Lumen in the same cell."
+        "text": "Monopolistic competition",
+        "rationale": "Monopolistic competition: a market with many sellers of differentiated products and easy entry."
       },
       {
         "id": "C",
-        "text": "$40,000",
+        "text": "Game theory",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "$70,000",
-        "rationale": "That is the cell in which Lumen chooses “Raise”."
+        "text": "Price discrimination",
+        "rationale": "Price discrimination: the practice of charging different customers different prices for the same good when costs do not differ."
+      },
+      {
+        "id": "E",
+        "text": "Natural monopoly",
+        "rationale": "Natural monopoly: an industry in which one firm can supply the whole market at a lower average cost than two or more firms could."
       }
     ],
     "correct_choice": "C",
-    "explanation": "In the row “Lumen: Hold” and the column “Kite: Raise”, the cell reads $90, $40, Lumen's profit first: Kite earns $40,000.",
-    "estimated_time_seconds": 90,
+    "explanation": "Game theory: the study of how people or firms choose strategies when the outcome depends on what others choose.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "game_theory",
-      "table",
-      "family:mg_payoff"
+      "mi_imperf",
+      "microeconomics",
+      "definition",
+      "family:mi_imperf_define"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily profit in thousands of dollars: Lumen's, then Kite's",
-        "headers": [
-          "",
-          "Kite: Raise",
-          "Kite: Hold"
-        ],
-        "rows": [
-          [
-            "Lumen: Raise",
-            "$10, $70",
-            "$80, $20"
-          ],
-          [
-            "Lumen: Hold",
-            "$90, $40",
-            "$30, $60"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$40,000"
+    "answer_verification": "Game theory"
   },
   {
     "question_id": "apmicro-mic-mic-imperfect-easy-b0002",
@@ -78,32 +61,200 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "game_theory",
-    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two phone makers, Vega and Orion. Each decides whether to launch a new model (“New”) or to keep its old model (“Old”) without knowing what the other will choose. Each cell gives Vega's profit first, then Orion's. If Vega chooses “New” and Orion chooses “New”, what is Orion's profit?",
+    "subskill": "monopolistic_competition",
+    "prompt": "This firm is in long-run equilibrium. What price does it charge, and how much does it sell?",
     "choices": [
       {
         "id": "A",
-        "text": "$20,000",
-        "rationale": "That is the profit of Vega in the same cell."
+        "text": "$9 and 300 units",
+        "rationale": "The price is right. Read the quantity where MR crosses MC."
       },
       {
         "id": "B",
-        "text": "$70,000",
-        "rationale": "That is the cell in which Vega chooses “Old”."
+        "text": "$8 and 300 units",
+        "rationale": "That is the lowest point of ATC, which a perfectly competitive firm would reach; this firm stops where MR = MC."
       },
       {
         "id": "C",
-        "text": "$40,000",
-        "rationale": "Read the row for the first firm's choice and the column for the second's."
+        "text": "$8 and 150 units",
+        "rationale": "$8 is the lowest ATC, reached only at 300 units. At 150 units D stands at $9."
       },
       {
         "id": "D",
-        "text": "$80,000",
+        "text": "$9 and 150 units",
         "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "$6 and 150 units",
+        "rationale": "That price is marginal cost. The firm charges the price on D at the quantity where MR = MC."
       }
     ],
     "correct_choice": "D",
-    "explanation": "In the row “Vega: New” and the column “Orion: New”, the cell reads $20, $80, Vega's profit first: Orion earns $80,000.",
+    "explanation": "MR = MC at 150 units, and D shows a price of $9 there. D just touches ATC at that point, so economic profit is zero.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "graph",
+      "family:mg_moncomp"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "A firm in monopolistic competition, in the long run",
+        "x_label": "Quantity (units)",
+        "y_label": "Price and cost ($)",
+        "x_min": 0,
+        "x_max": 300,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lines": [
+          {
+            "label": "D",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                300.0,
+                6.0
+              ]
+            ]
+          },
+          {
+            "label": "MR",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                300.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "MC",
+            "points": [
+              [
+                0.0,
+                4.0
+              ],
+              [
+                300.0,
+                8.0
+              ]
+            ]
+          },
+          {
+            "label": "ATC",
+            "points": [
+              [
+                100.0,
+                10.67
+              ],
+              [
+                125.0,
+                9.63
+              ],
+              [
+                150.0,
+                9.0
+              ],
+              [
+                175.0,
+                8.6
+              ],
+              [
+                200.0,
+                8.33
+              ],
+              [
+                250.0,
+                8.07
+              ],
+              [
+                300.0,
+                8.0
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "legend": true,
+        "alt": "D passes through (0, 12), (300, 6). MR passes through (0, 12), (300, 0). MC passes through (0, 4), (300, 8). ATC passes through (100, 10.67), (125, 9.63), (150, 9), (175, 8.6), (200, 8.33), (250, 8.07), (300, 8). Horizontal axis: Quantity (units), 0 to 300. Vertical axis: Price and cost ($), 0 to 12."
+      }
+    },
+    "answer_verification": "$9 and 150 units"
+  },
+  {
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0003",
+    "exam_id": "apmicro",
+    "exam_name": "AP Micro",
+    "domain": "microeconomics",
+    "section": "mic_u4",
+    "skill": "mic_imperfect",
+    "lesson_id": "apmicro-mic-mic-imperfect-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "game_theory",
+    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two rival supermarkets, Mira and Dale. Each decides whether to stay open late (“Late”) or to close early (“Early”) without knowing what the other will choose. Each cell gives Mira's profit first, then Dale's. If Mira chooses “Early” and Dale chooses “Early”, what is Mira's profit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$60,000",
+        "rationale": "That is the cell in which Mira chooses “Late”."
+      },
+      {
+        "id": "B",
+        "text": "$30,000",
+        "rationale": "That is the profit of Dale in the same cell."
+      },
+      {
+        "id": "C",
+        "text": "$20,000",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "$70,000",
+        "rationale": "Read the row for the first firm's choice and the column for the second's."
+      },
+      {
+        "id": "E",
+        "text": "$10,000",
+        "rationale": "That is the cell in which Dale chooses “Late”."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In the row “Mira: Early” and the column “Dale: Early”, the cell reads $20, $30, Mira's profit first: Mira earns $20,000.",
     "estimated_time_seconds": 90,
     "tags": [
       "game_theory",
@@ -113,22 +264,250 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Daily profit in thousands of dollars: Vega's, then Orion's",
+        "caption": "Daily profit in thousands of dollars: Mira's, then Dale's",
         "headers": [
           "",
-          "Orion: New",
-          "Orion: Old"
+          "Dale: Late",
+          "Dale: Early"
         ],
         "rows": [
           [
-            "Vega: New",
-            "$20, $80",
-            "$10, $90"
+            "Mira: Late",
+            "$70, $80",
+            "$60, $90"
           ],
           [
-            "Vega: Old",
-            "$50, $70",
-            "$30, $40"
+            "Mira: Early",
+            "$10, $40",
+            "$20, $30"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$20,000"
+  },
+  {
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0004",
+    "exam_id": "apmicro",
+    "exam_name": "AP Micro",
+    "domain": "microeconomics",
+    "section": "mic_u4",
+    "skill": "mic_imperfect",
+    "lesson_id": "apmicro-mic-mic-imperfect-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "monopoly",
+    "prompt": "At its profit-maximizing output, what price does this monopolist charge, and what is its average total cost?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "It charges $4, and its average total cost is $7",
+        "rationale": "Those are the price and ATC at 400 units, where D meets MC: the efficient output, not the monopolist's."
+      },
+      {
+        "id": "B",
+        "text": "It charges $8, and its average total cost is $4",
+        "rationale": "That is marginal cost. Read ATC at the quantity where MR = MC."
+      },
+      {
+        "id": "C",
+        "text": "It charges $4, and its average total cost is $10",
+        "rationale": "That price is marginal cost. The monopolist charges the price on D at the quantity where MR = MC."
+      },
+      {
+        "id": "D",
+        "text": "It charges $8, and its average total cost is $7",
+        "rationale": "That is ATC at 400 units, where D meets MC, not at the monopolist's 200 units."
+      },
+      {
+        "id": "E",
+        "text": "It charges $8, and its average total cost is $10",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "MR = MC at 200 units. Above that quantity D is at $8 and ATC at $10.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "graph",
+      "family:mg_monopoly_cost"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "A monopolist with a fixed cost",
+        "x_label": "Quantity (units)",
+        "y_label": "Price and cost ($)",
+        "x_min": 0,
+        "x_max": 600,
+        "y_min": 0,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "lines": [
+          {
+            "label": "D",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                600.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "MR",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                300.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "MC",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                600,
+                4
+              ]
+            ]
+          },
+          {
+            "label": "ATC",
+            "points": [
+              [
+                200,
+                10.0
+              ],
+              [
+                300,
+                8.0
+              ],
+              [
+                400,
+                7.0
+              ],
+              [
+                500,
+                6.4
+              ],
+              [
+                600,
+                6.0
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "legend": true,
+        "alt": "D passes through (0, 12), (600, 0). MR passes through (0, 12), (300, 0). MC passes through (0, 4), (600, 4). ATC passes through (200, 10), (300, 8), (400, 7), (500, 6.4), (600, 6). Horizontal axis: Quantity (units), 0 to 600. Vertical axis: Price and cost ($), 0 to 12."
+      }
+    },
+    "answer_verification": "It charges $8, and its average total cost is $10"
+  },
+  {
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0005",
+    "exam_id": "apmicro",
+    "exam_name": "AP Micro",
+    "domain": "microeconomics",
+    "section": "mic_u4",
+    "skill": "mic_imperfect",
+    "lesson_id": "apmicro-mic-mic-imperfect-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "game_theory",
+    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two rival airlines, Aero and Skye. Each decides whether to charge a high fare (“High”) or to charge a low fare (“Low”) without knowing what the other will choose. Each cell gives Aero's profit first, then Skye's. If Aero chooses “High” and Skye chooses “High”, what is Aero's profit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$90,000",
+        "rationale": "That is the cell in which Aero chooses “Low”."
+      },
+      {
+        "id": "B",
+        "text": "$20,000",
+        "rationale": "Read the row for the first firm's choice and the column for the second's."
+      },
+      {
+        "id": "C",
+        "text": "$10,000",
+        "rationale": "That is the cell in which Skye chooses “Low”."
+      },
+      {
+        "id": "D",
+        "text": "$70,000",
+        "rationale": "That is the profit of Skye in the same cell."
+      },
+      {
+        "id": "E",
+        "text": "$80,000",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "In the row “Aero: High” and the column “Skye: High”, the cell reads $80, $70, Aero's profit first: Aero earns $80,000.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "game_theory",
+      "table",
+      "family:mg_payoff"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily profit in thousands of dollars: Aero's, then Skye's",
+        "headers": [
+          "",
+          "Skye: High",
+          "Skye: Low"
+        ],
+        "rows": [
+          [
+            "Aero: High",
+            "$80, $70",
+            "$10, $30"
+          ],
+          [
+            "Aero: Low",
+            "$90, $40",
+            "$20, $50"
           ]
         ]
       }
@@ -136,7 +515,7 @@
     "answer_verification": "$80,000"
   },
   {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0003",
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0006",
     "exam_id": "apmicro",
     "exam_name": "AP Micro",
     "domain": "microeconomics",
@@ -151,27 +530,225 @@
     "choices": [
       {
         "id": "A",
-        "text": "40 units",
-        "rationale": "Find where the MR and MC lines cross."
+        "text": "10 units",
+        "rationale": "Correct."
       },
       {
         "id": "B",
+        "text": "20 units",
+        "rationale": "That is where demand meets marginal cost, the competitive quantity."
+      },
+      {
+        "id": "C",
+        "text": "5 units",
+        "rationale": "At 5 units MR is still above MC: one more unit would add to profit."
+      },
+      {
+        "id": "D",
+        "text": "30 units",
+        "rationale": "That is where marginal revenue reaches zero, which maximizes revenue, not profit."
+      },
+      {
+        "id": "E",
+        "text": "7.5 units",
+        "rationale": "At 7.5 units MR is still above MC: one more unit would add to profit."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Profit is greatest where MR = MC. The two lines cross at 10 units.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "graph",
+      "family:mg_monopoly"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "A monopolist's demand, marginal revenue and marginal cost",
+        "x_label": "Quantity (units)",
+        "y_label": "Price and cost ($)",
+        "x_max": 60,
+        "y_max": 12,
+        "x_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        "y_ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "lines": [
+          {
+            "label": "D",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                60.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "MR",
+            "points": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                30.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "label": "MC",
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                60,
+                8
+              ]
+            ]
+          }
+        ],
+        "alt": "D runs from (0, 12) to (60, 0). MR runs from (0, 12) to (30, 0). MC runs from (0, 8) to (60, 8). Horizontal axis: Quantity (units), 0 to 60. Vertical axis: Price and cost ($), 0 to 12."
+      }
+    },
+    "answer_verification": "10 units"
+  },
+  {
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0007",
+    "exam_id": "apmicro",
+    "exam_name": "AP Micro",
+    "domain": "microeconomics",
+    "section": "mic_u4",
+    "skill": "mic_imperfect",
+    "lesson_id": "apmicro-mic-mic-imperfect-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "game_theory",
+    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two rival airlines, Aero and Skye. Each decides whether to charge a high fare (“High”) or to charge a low fare (“Low”) without knowing what the other will choose. Each cell gives Aero's profit first, then Skye's. If Aero chooses “Low” and Skye chooses “High”, what is Skye's profit?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$150,000",
+        "rationale": "That is the two firms' profit together."
+      },
+      {
+        "id": "B",
+        "text": "$10,000",
+        "rationale": "Read the row for Aero's choice and the column for Skye's."
+      },
+      {
+        "id": "C",
+        "text": "$90,000",
+        "rationale": "That is the cell in which Aero chooses “High”."
+      },
+      {
+        "id": "D",
+        "text": "$80,000",
+        "rationale": "That is the profit of Aero in the same cell."
+      },
+      {
+        "id": "E",
+        "text": "$70,000",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "In the row “Aero: Low” and the column “Skye: High”, the cell reads $80, $70, Aero's profit first: Skye earns $70,000.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "game_theory",
+      "table",
+      "family:mg_payoff"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Daily profit in thousands of dollars: Aero's, then Skye's",
+        "headers": [
+          "",
+          "Skye: High",
+          "Skye: Low"
+        ],
+        "rows": [
+          [
+            "Aero: High",
+            "$20, $90",
+            "$40, $10"
+          ],
+          [
+            "Aero: Low",
+            "$80, $70",
+            "$50, $60"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$70,000"
+  },
+  {
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0008",
+    "exam_id": "apmicro",
+    "exam_name": "AP Micro",
+    "domain": "microeconomics",
+    "section": "mic_u4",
+    "skill": "mic_imperfect",
+    "lesson_id": "apmicro-mic-mic-imperfect-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "monopoly",
+    "prompt": "What quantity does the profit-maximizing monopolist produce?",
+    "choices": [
+      {
+        "id": "A",
         "text": "80 units",
+        "rationale": "At 80 units MR is still above MC: one more unit would add to profit."
+      },
+      {
+        "id": "B",
+        "text": "160 units",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "240 units",
-        "rationale": "That is where marginal revenue reaches zero, which maximizes revenue, not profit."
+        "text": "16 units",
+        "rationale": "That is ten times too small. Profit is greatest where MR = MC. The two lines cross at 160 units."
       },
       {
         "id": "D",
-        "text": "160 units",
-        "rationale": "That is where demand meets marginal cost, the competitive quantity."
+        "text": "40 units",
+        "rationale": "At 40 units MR is still above MC: one more unit would add to profit."
+      },
+      {
+        "id": "E",
+        "text": "120 units",
+        "rationale": "At 120 units MR is still above MC: one more unit would add to profit."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Profit is greatest where MR = MC. The two lines cross at 80 units.",
+    "explanation": "Profit is greatest where MR = MC. The two lines cross at 160 units.",
     "estimated_time_seconds": 95,
     "tags": [
       "graph",
@@ -236,68 +813,22 @@
             "points": [
               [
                 0,
-                8
+                4
               ],
               [
                 480,
-                8
+                4
               ]
             ]
           }
         ],
-        "alt": "D runs from (0, 12) to (480, 0). MR runs from (0, 12) to (240, 0). MC runs from (0, 8) to (480, 8). Horizontal axis: Quantity (units), 0 to 480. Vertical axis: Price and cost ($), 0 to 12."
+        "alt": "D runs from (0, 12) to (480, 0). MR runs from (0, 12) to (240, 0). MC runs from (0, 4) to (480, 4). Horizontal axis: Quantity (units), 0 to 480. Vertical axis: Price and cost ($), 0 to 12."
       }
     },
-    "answer_verification": "80 units"
+    "answer_verification": "160 units"
   },
   {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0004",
-    "exam_id": "apmicro",
-    "exam_name": "AP Micro",
-    "domain": "microeconomics",
-    "section": "mic_u4",
-    "skill": "mic_imperfect",
-    "lesson_id": "apmicro-mic-mic-imperfect-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A cereal maker advertises a new shape and mascot to stand out on the shelf. Which of the following does this best illustrate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Game theory",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "B",
-        "text": "Dominant strategy",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Product differentiation",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Cartel",
-        "rationale": "The situation does not show that."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The situation shows product differentiation: the effort to make a product seem different from competitors' through features, quality or branding.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "mi_imperf",
-      "microeconomics",
-      "application",
-      "family:mi_imperf_apply"
-    ],
-    "answer_verification": "Product differentiation"
-  },
-  {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0005",
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0009",
     "exam_id": "apmicro",
     "exam_name": "AP Micro",
     "domain": "microeconomics",
@@ -312,13 +843,13 @@
     "choices": [
       {
         "id": "A",
-        "text": "Monopolistic competition",
-        "rationale": "The situation does not show that."
+        "text": "Natural monopoly",
+        "rationale": "Natural monopoly: an industry in which one firm can supply the whole market at a lower average cost than two or more firms could."
       },
       {
         "id": "B",
-        "text": "Barrier to entry",
-        "rationale": "The situation does not show that."
+        "text": "Perfect price discrimination",
+        "rationale": "Perfect price discrimination: the practice of charging each buyer the highest price that buyer is willing to pay."
       },
       {
         "id": "C",
@@ -327,12 +858,17 @@
       },
       {
         "id": "D",
-        "text": "Natural monopoly",
-        "rationale": "The situation does not show that."
+        "text": "Excess capacity",
+        "rationale": "Excess capacity: the production of less output than the quantity that would minimize average total cost."
+      },
+      {
+        "id": "E",
+        "text": "Price discrimination",
+        "rationale": "Price discrimination: the practice of charging different customers different prices for the same good when costs do not differ."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The situation shows cartel: a group of producers that agree to restrict output and raise prices.",
+    "explanation": "The situation illustrates “cartel”: a group of producers that agree to restrict output and raise prices.",
     "estimated_time_seconds": 80,
     "tags": [
       "mi_imperf",
@@ -343,161 +879,7 @@
     "answer_verification": "Cartel"
   },
   {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0006",
-    "exam_id": "apmicro",
-    "exam_name": "AP Micro",
-    "domain": "microeconomics",
-    "section": "mic_u4",
-    "skill": "mic_imperfect",
-    "lesson_id": "apmicro-mic-mic-imperfect-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "monopoly",
-    "prompt": "At its profit-maximizing output, what price does this monopolist charge, and what is its average total cost?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It charges $6, and its average total cost is $2",
-        "rationale": "That is marginal cost. Read ATC at the quantity where MR = MC."
-      },
-      {
-        "id": "B",
-        "text": "It charges $2, and its average total cost is $6",
-        "rationale": "That price is marginal cost. The monopolist charges the price on D at the quantity where MR = MC."
-      },
-      {
-        "id": "C",
-        "text": "It charges $6, and its average total cost is $6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "It charges $6, and its average total cost is $4",
-        "rationale": "That is ATC at 200 units, where D meets MC, not at the monopolist's 100 units."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "MR = MC at 100 units. Above that quantity D is at $6 and ATC at $6.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "graph",
-      "family:mg_monopoly_cost"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "A monopolist with a fixed cost",
-        "x_label": "Quantity (units)",
-        "y_label": "Price and cost ($)",
-        "x_min": 0,
-        "x_max": 300,
-        "y_min": 0,
-        "y_max": 12,
-        "x_ticks": [
-          0,
-          50,
-          100,
-          150,
-          200,
-          250,
-          300
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
-        "lines": [
-          {
-            "label": "D",
-            "points": [
-              [
-                0.0,
-                10.0
-              ],
-              [
-                250.0,
-                0.0
-              ]
-            ]
-          },
-          {
-            "label": "MR",
-            "points": [
-              [
-                0.0,
-                10.0
-              ],
-              [
-                125.0,
-                0.0
-              ]
-            ]
-          },
-          {
-            "label": "MC",
-            "points": [
-              [
-                0,
-                2
-              ],
-              [
-                300,
-                2
-              ]
-            ]
-          },
-          {
-            "label": "ATC",
-            "points": [
-              [
-                50,
-                10.0
-              ],
-              [
-                100,
-                6.0
-              ],
-              [
-                150,
-                4.67
-              ],
-              [
-                200,
-                4.0
-              ],
-              [
-                250,
-                3.6
-              ],
-              [
-                300,
-                3.33
-              ]
-            ],
-            "curve": true
-          }
-        ],
-        "legend": true,
-        "alt": "D passes through (0, 10), (250, 0). MR passes through (0, 10), (125, 0). MC passes through (0, 2), (300, 2). ATC passes through (50, 10), (100, 6), (150, 4.67), (200, 4), (250, 3.6), (300, 3.33). Horizontal axis: Quantity (units), 0 to 300. Vertical axis: Price and cost ($), 0 to 12."
-      }
-    },
-    "answer_verification": "It charges $6, and its average total cost is $6"
-  },
-  {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0007",
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0010",
     "exam_id": "apmicro",
     "exam_name": "AP Micro",
     "domain": "microeconomics",
@@ -512,27 +894,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "$8 and 120 units",
-        "rationale": "That is the lowest point of ATC, which a perfectly competitive firm would reach; this firm stops where MR = MC."
+        "text": "$4 and 30 units",
+        "rationale": "That price is marginal cost. The firm charges the price on D at the quantity where MR = MC."
       },
       {
         "id": "B",
-        "text": "$9 and 120 units",
-        "rationale": "Read the quantity where MR crosses MC."
+        "text": "$7 and 60 units",
+        "rationale": "The price is right. Read the quantity where MR crosses MC."
       },
       {
         "id": "C",
-        "text": "$9 and 60 units",
-        "rationale": "Correct."
+        "text": "$6 and 30 units",
+        "rationale": "$6 is the lowest ATC, reached only at 60 units. At 30 units D stands at $7."
       },
       {
         "id": "D",
         "text": "$6 and 60 units",
-        "rationale": "That price is marginal cost. The firm charges the price on D at the quantity where MR = MC."
+        "rationale": "That is the lowest point of ATC, which a perfectly competitive firm would reach; this firm stops where MR = MC."
+      },
+      {
+        "id": "E",
+        "text": "$7 and 30 units",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "MR = MC at 60 units, and D shows a price of $9 there. D just touches ATC at that point, so economic profit is zero.",
+    "correct_choice": "E",
+    "explanation": "MR = MC at 30 units, and D shows a price of $7 there. D just touches ATC at that point, so economic profit is zero.",
     "estimated_time_seconds": 95,
     "tags": [
       "graph",
@@ -546,17 +933,17 @@
         "x_label": "Quantity (units)",
         "y_label": "Price and cost ($)",
         "x_min": 0,
-        "x_max": 120,
+        "x_max": 60,
         "y_min": 0,
         "y_max": 12,
         "x_ticks": [
           0,
+          10,
           20,
+          30,
           40,
-          60,
-          80,
-          100,
-          120
+          50,
+          60
         ],
         "y_ticks": [
           0,
@@ -579,11 +966,11 @@
             "points": [
               [
                 0.0,
-                12.0
+                10.0
               ],
               [
-                120.0,
-                6.0
+                60.0,
+                4.0
               ]
             ]
           },
@@ -592,10 +979,10 @@
             "points": [
               [
                 0.0,
-                12.0
+                10.0
               ],
               [
-                120.0,
+                50.0,
                 0.0
               ]
             ]
@@ -605,11 +992,11 @@
             "points": [
               [
                 0.0,
-                4.0
+                2.0
               ],
               [
-                120.0,
-                8.0
+                60.0,
+                6.0
               ]
             ]
           },
@@ -617,45 +1004,45 @@
             "label": "ATC",
             "points": [
               [
+                20.0,
+                8.67
+              ],
+              [
+                25.0,
+                7.63
+              ],
+              [
+                30.0,
+                7.0
+              ],
+              [
+                35.0,
+                6.6
+              ],
+              [
                 40.0,
-                10.67
+                6.33
               ],
               [
                 50.0,
-                9.63
+                6.07
               ],
               [
                 60.0,
-                9.0
-              ],
-              [
-                70.0,
-                8.6
-              ],
-              [
-                80.0,
-                8.33
-              ],
-              [
-                100.0,
-                8.07
-              ],
-              [
-                120.0,
-                8.0
+                6.0
               ]
             ],
             "curve": true
           }
         ],
         "legend": true,
-        "alt": "D passes through (0, 12), (120, 6). MR passes through (0, 12), (120, 0). MC passes through (0, 4), (120, 8). ATC passes through (40, 10.67), (50, 9.63), (60, 9), (70, 8.6), (80, 8.33), (100, 8.07), (120, 8). Horizontal axis: Quantity (units), 0 to 120. Vertical axis: Price and cost ($), 0 to 12."
+        "alt": "D passes through (0, 10), (60, 4). MR passes through (0, 10), (50, 0). MC passes through (0, 2), (60, 6). ATC passes through (20, 8.67), (25, 7.63), (30, 7), (35, 6.6), (40, 6.33), (50, 6.07), (60, 6). Horizontal axis: Quantity (units), 0 to 60. Vertical axis: Price and cost ($), 0 to 12."
       }
     },
-    "answer_verification": "$9 and 60 units"
+    "answer_verification": "$7 and 30 units"
   },
   {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0008",
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0011",
     "exam_id": "apmicro",
     "exam_name": "AP Micro",
     "domain": "microeconomics",
@@ -665,111 +1052,48 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "game_theory",
-    "prompt": "The payoff matrix shows the daily profit, in thousands of dollars, of two phone makers, Vega and Orion. Each decides whether to launch a new model (“New”) or to keep its old model (“Old”) without knowing what the other will choose. Each cell gives Vega's profit first, then Orion's. If Vega chooses “New” and Orion chooses “New”, what is Vega's profit?",
+    "subskill": "applications",
+    "prompt": "A café could serve more customers at a lower cost per cup but lacks the demand to do so. Which of the following does this best illustrate?",
     "choices": [
       {
         "id": "A",
-        "text": "$10,000",
+        "text": "Excess capacity",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "$90,000",
-        "rationale": "That is the profit of Orion in the same cell."
+        "text": "Game theory",
+        "rationale": "Game theory: the study of how people or firms choose strategies when the outcome depends on what others choose."
       },
       {
         "id": "C",
-        "text": "$40,000",
-        "rationale": "That is the cell in which Orion chooses “Old”."
+        "text": "Nash equilibrium",
+        "rationale": "Nash equilibrium: an outcome in which no player can do better by changing strategy alone, given what the others are doing."
       },
       {
         "id": "D",
-        "text": "$70,000",
-        "rationale": "That is the cell in which Vega chooses “Old”."
+        "text": "Oligopoly",
+        "rationale": "Oligopoly: a market dominated by a few large, interdependent sellers."
+      },
+      {
+        "id": "E",
+        "text": "Cartel",
+        "rationale": "Cartel: a group of producers that agree to restrict output and raise prices."
       }
     ],
     "correct_choice": "A",
-    "explanation": "In the row “Vega: New” and the column “Orion: New”, the cell reads $10, $90, Vega's profit first: Vega earns $10,000.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "game_theory",
-      "table",
-      "family:mg_payoff"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Daily profit in thousands of dollars: Vega's, then Orion's",
-        "headers": [
-          "",
-          "Orion: New",
-          "Orion: Old"
-        ],
-        "rows": [
-          [
-            "Vega: New",
-            "$10, $90",
-            "$40, $30"
-          ],
-          [
-            "Vega: Old",
-            "$70, $20",
-            "$50, $60"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "$10,000"
-  },
-  {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0009",
-    "exam_id": "apmicro",
-    "exam_name": "AP Micro",
-    "domain": "microeconomics",
-    "section": "mic_u4",
-    "skill": "mic_imperfect",
-    "lesson_id": "apmicro-mic-mic-imperfect-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "definitions",
-    "prompt": "Which statement best defines “barrier to entry”?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "An obstacle that keeps new firms from joining a market",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "A cost that a firm must pay in order to leave a market",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "C",
-        "text": "A tax on goods brought in from another country",
-        "rationale": "That changes a key part of the definition."
-      },
-      {
-        "id": "D",
-        "text": "An obstacle that keeps customers from switching sellers",
-        "rationale": "That changes a key part of the definition."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Barrier to entry: an obstacle that keeps new firms from joining a market.",
+    "explanation": "The situation illustrates “excess capacity”: the production of less output than the quantity that would minimize average total cost.",
     "estimated_time_seconds": 80,
     "tags": [
       "mi_imperf",
       "microeconomics",
-      "meaning",
-      "family:mi_imperf_meaning"
+      "application",
+      "family:mi_imperf_apply"
     ],
-    "answer_verification": "An obstacle that keeps new firms from joining a market"
+    "answer_verification": "Excess capacity"
   },
   {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0010",
+    "question_id": "apmicro-mic-mic-imperfect-easy-b0012",
     "exam_id": "apmicro",
     "exam_name": "AP Micro",
     "domain": "microeconomics",
@@ -784,27 +1108,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "10 units",
-        "rationale": "Correct."
+        "text": "120 units",
+        "rationale": "That is where the demand curve reaches a price of zero."
       },
       {
         "id": "B",
-        "text": "9 units",
-        "rationale": "Close, but not what the numbers give: work the last step again."
+        "text": "60 units",
+        "rationale": "That is where marginal revenue reaches zero, which maximizes revenue, not profit."
       },
       {
         "id": "C",
-        "text": "8 units",
-        "rationale": "Close, but not what the numbers give: work the last step again."
+        "text": "40 units",
+        "rationale": "That is where demand meets marginal cost, the competitive quantity."
       },
       {
         "id": "D",
-        "text": "5 units",
-        "rationale": "Find where the MR and MC lines cross."
+        "text": "10 units",
+        "rationale": "At 10 units MR is still above MC: one more unit would add to profit."
+      },
+      {
+        "id": "E",
+        "text": "20 units",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Profit is greatest where MR = MC. The two lines cross at 10 units.",
+    "correct_choice": "E",
+    "explanation": "Profit is greatest where MR = MC. The two lines cross at 20 units.",
     "estimated_time_seconds": 95,
     "tags": [
       "graph",
@@ -817,16 +1146,16 @@
         "caption": "A monopolist's demand, marginal revenue and marginal cost",
         "x_label": "Quantity (units)",
         "y_label": "Price and cost ($)",
-        "x_max": 60,
+        "x_max": 120,
         "y_max": 12,
         "x_ticks": [
           0,
-          10,
           20,
-          30,
           40,
-          50,
-          60
+          60,
+          80,
+          100,
+          120
         ],
         "y_ticks": [
           0,
@@ -843,10 +1172,10 @@
             "points": [
               [
                 0.0,
-                6.0
+                12.0
               ],
               [
-                30.0,
+                120.0,
                 0.0
               ]
             ]
@@ -856,10 +1185,10 @@
             "points": [
               [
                 0.0,
-                6.0
+                12.0
               ],
               [
-                15.0,
+                60.0,
                 0.0
               ]
             ]
@@ -869,222 +1198,18 @@
             "points": [
               [
                 0,
-                2
+                8
               ],
               [
-                60,
-                2
+                120,
+                8
               ]
             ]
           }
         ],
-        "alt": "D runs from (0, 6) to (30, 0). MR runs from (0, 6) to (15, 0). MC runs from (0, 2) to (60, 2). Horizontal axis: Quantity (units), 0 to 60. Vertical axis: Price and cost ($), 0 to 12."
+        "alt": "D runs from (0, 12) to (120, 0). MR runs from (0, 12) to (60, 0). MC runs from (0, 8) to (120, 8). Horizontal axis: Quantity (units), 0 to 120. Vertical axis: Price and cost ($), 0 to 12."
       }
     },
-    "answer_verification": "10 units"
-  },
-  {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0011",
-    "exam_id": "apmicro",
-    "exam_name": "AP Micro",
-    "domain": "microeconomics",
-    "section": "mic_u4",
-    "skill": "mic_imperfect",
-    "lesson_id": "apmicro-mic-mic-imperfect-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "applications",
-    "prompt": "A seller who knows every customer's limit charges each one exactly that amount, leaving buyers no surplus at all. Which of the following does this best illustrate?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Oligopoly",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "B",
-        "text": "Cartel",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "C",
-        "text": "Game theory",
-        "rationale": "The situation does not show that."
-      },
-      {
-        "id": "D",
-        "text": "Perfect price discrimination",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The situation shows perfect price discrimination: the practice of charging each buyer the highest price that buyer is willing to pay.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "mi_imperf",
-      "microeconomics",
-      "application",
-      "family:mi_imperf_apply"
-    ],
-    "answer_verification": "Perfect price discrimination"
-  },
-  {
-    "question_id": "apmicro-mic-mic-imperfect-easy-b0012",
-    "exam_id": "apmicro",
-    "exam_name": "AP Micro",
-    "domain": "microeconomics",
-    "section": "mic_u4",
-    "skill": "mic_imperfect",
-    "lesson_id": "apmicro-mic-mic-imperfect-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "monopolistic_competition",
-    "prompt": "This firm is in long-run equilibrium. What price does it charge, and how much does it sell?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "$7 and 400 units",
-        "rationale": "Read the quantity where MR crosses MC."
-      },
-      {
-        "id": "B",
-        "text": "$6 and 400 units",
-        "rationale": "That is the lowest point of ATC, which a perfectly competitive firm would reach; this firm stops where MR = MC."
-      },
-      {
-        "id": "C",
-        "text": "$7 and 200 units",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "$4 and 200 units",
-        "rationale": "That price is marginal cost. The firm charges the price on D at the quantity where MR = MC."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "MR = MC at 200 units, and D shows a price of $7 there. D just touches ATC at that point, so economic profit is zero.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "graph",
-      "family:mg_moncomp"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "A firm in monopolistic competition, in the long run",
-        "x_label": "Quantity (units)",
-        "y_label": "Price and cost ($)",
-        "x_min": 0,
-        "x_max": 600,
-        "y_min": 0,
-        "y_max": 12,
-        "x_ticks": [
-          0,
-          100,
-          200,
-          300,
-          400,
-          500,
-          600
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
-        "lines": [
-          {
-            "label": "D",
-            "points": [
-              [
-                0.0,
-                10.0
-              ],
-              [
-                600.0,
-                1.0
-              ]
-            ]
-          },
-          {
-            "label": "MR",
-            "points": [
-              [
-                0.0,
-                10.0
-              ],
-              [
-                333.33,
-                0.0
-              ]
-            ]
-          },
-          {
-            "label": "MC",
-            "points": [
-              [
-                0.0,
-                2.0
-              ],
-              [
-                600.0,
-                8.0
-              ]
-            ]
-          },
-          {
-            "label": "ATC",
-            "points": [
-              [
-                100.0,
-                10.5
-              ],
-              [
-                150.0,
-                8.08
-              ],
-              [
-                200.0,
-                7.0
-              ],
-              [
-                250.0,
-                6.45
-              ],
-              [
-                300.0,
-                6.17
-              ],
-              [
-                400.0,
-                6.0
-              ],
-              [
-                600.0,
-                6.33
-              ]
-            ],
-            "curve": true
-          }
-        ],
-        "legend": true,
-        "alt": "D passes through (0, 10), (600, 1). MR passes through (0, 10), (333.33, 0). MC passes through (0, 2), (600, 8). ATC passes through (100, 10.5), (150, 8.08), (200, 7), (250, 6.45), (300, 6.17), (400, 6), (600, 6.33). Horizontal axis: Quantity (units), 0 to 600. Vertical axis: Price and cost ($), 0 to 12."
-      }
-    },
-    "answer_verification": "$7 and 200 units"
+    "answer_verification": "20 units"
   }
 ]

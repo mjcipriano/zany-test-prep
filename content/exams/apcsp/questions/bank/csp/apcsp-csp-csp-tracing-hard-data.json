@@ -11,67 +11,22 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "open and full are Boolean variables. Which condition always has the same value as open AND (NOT full)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(NOT open) AND (NOT full)",
-        "rationale": "They differ when open is true and full is false."
-      },
-      {
-        "id": "B",
-        "text": "open OR full",
-        "rationale": "They differ when open is true and full is true."
-      },
-      {
-        "id": "C",
-        "text": "open AND full",
-        "rationale": "They differ when open is true and full is true."
-      },
-      {
-        "id": "D",
-        "text": "NOT((NOT open) OR full)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Check all four combinations of true and false: the two conditions agree in every one. Taking NOT inside a pair of parentheses turns AND into OR and OR into AND.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "reasoning",
-      "computer_science",
-      "family:same_condition"
-    ],
-    "answer_verification": "NOT((NOT open) OR full)"
-  },
-  {
-    "question_id": "apcsp-csp-csp-tracing-hard-d0002",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_tracing",
-    "lesson_id": "apcsp-csp-csp-tracing-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "reasoning",
     "prompt": "x and y are Boolean variables. Which condition always has the same value as NOT((NOT x) OR y)?",
     "choices": [
       {
         "id": "A",
-        "text": "(NOT x) OR y",
+        "text": "x AND y",
         "rationale": "They differ when x is true and y is true."
       },
       {
         "id": "B",
-        "text": "NOT(x AND y)",
-        "rationale": "They differ when x is false and y is true."
+        "text": "NOT(x OR y)",
+        "rationale": "They differ when x is true and y is false."
       },
       {
         "id": "C",
-        "text": "(NOT x) AND (NOT y)",
-        "rationale": "They differ when x is true and y is false."
+        "text": "x OR y",
+        "rationale": "They differ when x is true and y is true."
       },
       {
         "id": "D",
@@ -90,6 +45,51 @@
     "answer_verification": "x AND (NOT y)"
   },
   {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0002",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "rain and cold are Boolean variables. Which condition always has the same value as (NOT rain) OR cold?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(NOT rain) AND (NOT cold)",
+        "rationale": "They differ when rain is true and cold is true."
+      },
+      {
+        "id": "B",
+        "text": "rain AND cold",
+        "rationale": "They differ when rain is false and cold is true."
+      },
+      {
+        "id": "C",
+        "text": "rain OR cold",
+        "rationale": "They differ when rain is true and cold is false."
+      },
+      {
+        "id": "D",
+        "text": "NOT(rain AND (NOT cold))",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Check all four combinations of true and false: the two conditions agree in every one. Taking NOT inside a pair of parentheses turns AND into OR and OR into AND.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "family:same_condition"
+    ],
+    "answer_verification": "NOT(rain AND (NOT cold))"
+  },
+  {
     "question_id": "apcsp-csp-csp-tracing-hard-d0003",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
@@ -101,30 +101,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "a and b are Boolean variables. Which condition always has the same value as NOT(a AND (NOT b))?",
+    "prompt": "a and b are Boolean variables. Which condition always has the same value as NOT((NOT a) OR b)?",
     "choices": [
       {
         "id": "A",
-        "text": "a AND (NOT b)",
+        "text": "a OR b",
         "rationale": "They differ when a is true and b is true."
       },
       {
         "id": "B",
-        "text": "(NOT a) OR b",
-        "rationale": "Correct."
+        "text": "a AND b",
+        "rationale": "They differ when a is true and b is true."
       },
       {
         "id": "C",
-        "text": "a AND b",
-        "rationale": "They differ when a is false and b is true."
+        "text": "a AND (NOT b)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(NOT a) AND (NOT b)",
-        "rationale": "They differ when a is true and b is true."
+        "text": "NOT(a AND b)",
+        "rationale": "They differ when a is false and b is true."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "Check all four combinations of true and false: the two conditions agree in every one. Taking NOT inside a pair of parentheses turns AND into OR and OR into AND.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -132,7 +132,7 @@
       "computer_science",
       "family:same_condition"
     ],
-    "answer_verification": "(NOT a) OR b"
+    "answer_verification": "a AND (NOT b)"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-hard-d0004",
@@ -150,8 +150,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "NOT((NOT x) OR y)",
-        "rationale": "Correct."
+        "text": "NOT(x AND (NOT y))",
+        "rationale": "They differ when x is true and y is true."
       },
       {
         "id": "B",
@@ -160,16 +160,16 @@
       },
       {
         "id": "C",
-        "text": "NOT(x AND (NOT y))",
-        "rationale": "They differ when x is true and y is true."
+        "text": "NOT((NOT x) OR y)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(NOT x) AND (NOT y)",
-        "rationale": "They differ when x is true and y is false."
+        "text": "x OR y",
+        "rationale": "They differ when x is true and y is true."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "Check all four combinations of true and false: the two conditions agree in every one. Taking NOT inside a pair of parentheses turns AND into OR and OR into AND.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -178,5 +178,358 @@
       "family:same_condition"
     ],
     "answer_verification": "NOT((NOT x) OR y)"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The user types 17, 11, 5, 12, 7 in that order. What is displayed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22",
+        "rationale": "The program subtracts."
+      },
+      {
+        "id": "B",
+        "text": "17",
+        "rationale": "The smallest number is taken away from the largest."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "low and high are the smallest and largest numbers, not the first and the last."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "low ends as the smallest number, 5, and high as the largest, 17. 17 − 5 = 12.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:input_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "low ← INPUT()\nhigh ← low\nREPEAT 4 TIMES\n{\n   x ← INPUT()\n   IF(x < low)\n   {\n      low ← x\n   }\n   ELSE\n   {\n      IF(x > high)\n      {\n         high ← x\n      }\n   }\n}\nDISPLAY(high − low)"
+    },
+    "answer_verification": "12"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0006",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The user types 17, 8, 14, 19, 13 in that order. What is displayed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "low and high are the smallest and largest numbers, not the first and the last."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "The smallest number counts, even when it comes late."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "That is low; the program displays high − low."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "low ends as the smallest number, 8, and high as the largest, 19. 19 − 8 = 11.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:input_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "low ← INPUT()\nhigh ← low\nREPEAT 4 TIMES\n{\n   x ← INPUT()\n   IF(x < low)\n   {\n      low ← x\n   }\n   ELSE\n   {\n      IF(x > high)\n      {\n         high ← x\n      }\n   }\n}\nDISPLAY(high − low)"
+    },
+    "answer_verification": "11"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The user types 9, 6, 10, 12, 7 in that order. What is displayed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "The smallest number counts, even when it comes late."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "The largest number counts, even when it comes late."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "low and high are the smallest and largest numbers, not the first and the last."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "low ends as the smallest number, 6, and high as the largest, 12. 12 − 6 = 6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:input_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "low ← INPUT()\nhigh ← low\nREPEAT 4 TIMES\n{\n   x ← INPUT()\n   IF(x < low)\n   {\n      low ← x\n   }\n   ELSE\n   {\n      IF(x > high)\n      {\n         high ← x\n      }\n   }\n}\nDISPLAY(high − low)"
+    },
+    "answer_verification": "6"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "x is 11 and y is 19. Which two conditions are true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "I and IV",
+        "rationale": "IV is not correct. III is."
+      },
+      {
+        "id": "B",
+        "text": "II and III",
+        "rationale": "II is not correct. I is."
+      },
+      {
+        "id": "C",
+        "text": "II and IV",
+        "rationale": "Neither II nor IV is correct."
+      },
+      {
+        "id": "D",
+        "text": "I and III",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "I and III are correct. II: y MOD 2 = 1 is true, which NOT reverses, and x = y is false. IV: x < 10 is false, which NOT reverses, and y MOD 2 = 0 is false.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:two_conditions"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. (NOT(x = 13)) AND (x ≤ y)\nII. (NOT(y MOD 2 = 1)) AND (x = y)\nIII. NOT((x > 8) AND (y MOD 2 = 0))\nIV. (NOT(x < 10)) AND (y MOD 2 = 0)",
+      "title": "Conditions"
+    },
+    "answer_verification": "I and III"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "x is 18 and y is 7. Which two conditions are true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "III and IV",
+        "rationale": "III is not correct. II is."
+      },
+      {
+        "id": "B",
+        "text": "II and III",
+        "rationale": "III is not correct. IV is."
+      },
+      {
+        "id": "C",
+        "text": "I and II",
+        "rationale": "I is not correct. IV is."
+      },
+      {
+        "id": "D",
+        "text": "II and IV",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "II and IV are correct. I: x ≤ 20 is true, which NOT reverses, and x = y is false. III: x = 20 is false and y MOD 3 = 1 is true, and NOT reverses the whole.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:two_conditions"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. (NOT(x ≤ 20)) OR (x = y)\nII. (NOT(y MOD 5 = 1)) OR (x = 20)\nIII. NOT((x = 20) OR (y MOD 3 = 1))\nIV. (NOT(y MOD 2 = 1)) OR (x ≥ y)",
+      "title": "Conditions"
+    },
+    "answer_verification": "II and IV"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "x is 4 and y is 20. Which two conditions are true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "I and IV",
+        "rationale": "Neither I nor IV is correct."
+      },
+      {
+        "id": "B",
+        "text": "II and III",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "II and IV",
+        "rationale": "IV is not correct. III is."
+      },
+      {
+        "id": "D",
+        "text": "I and III",
+        "rationale": "I is not correct. II is."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "II and III are correct. I: x < 4 is false and y MOD 2 = 0 is true, and NOT reverses the whole. IV: x < y is true and y MOD 5 = 3 is false, and NOT reverses the whole.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:two_conditions"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. NOT((x < 4) OR (y MOD 2 = 0))\nII. NOT((y MOD 3 = 0) OR (x = 3))\nIII. (NOT(x ≥ 4)) OR (x < y)\nIV. NOT((x < y) OR (y MOD 5 = 3))",
+      "title": "Conditions"
+    },
+    "answer_verification": "II and III"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-hard-d0011",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_answers",
+    "prompt": "x is 22 and y is 19. Which two conditions are true?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "I and II",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "I and III",
+        "rationale": "III is not correct. II is."
+      },
+      {
+        "id": "C",
+        "text": "II and III",
+        "rationale": "III is not correct. I is."
+      },
+      {
+        "id": "D",
+        "text": "III and IV",
+        "rationale": "Neither III nor IV is correct."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "I and II are correct. III: x ≥ 22 is true, which NOT reverses, and y MOD 3 = 2 is false. IV: x ≠ y is true, which NOT reverses, and y MOD 5 = 4 is true.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "computer_science",
+      "select-two",
+      "family:two_conditions"
+    ],
+    "stimulus": {
+      "type": "passage",
+      "text": "I. NOT((y MOD 5 = 2) OR (x < 22))\nII. NOT((x > 24) AND (x > y))\nIII. (NOT(x ≥ 22)) OR (y MOD 3 = 2)\nIV. (NOT(x ≠ y)) AND (y MOD 5 = 4)",
+      "title": "Conditions"
+    },
+    "answer_verification": "I and II"
   }
 ]

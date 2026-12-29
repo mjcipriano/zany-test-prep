@@ -31,23 +31,23 @@
         "worked_example": "A numbered set of steps finds the largest of a group of numbers. This illustrates “algorithm”: a finite set of instructions that accomplishes a specific task."
       },
       {
-        "title": "Plan: what must wait, what can be skipped?",
-        "body": "For a search, ask whether the list is sorted. A linear search may look at every item, while a binary search throws away half of what is left at each look and needs sorted data. For steps shared among processors, put the step that must come first at the front, and run the rest side by side.",
+        "title": "Plan: count the work, then let it grow",
+        "body": "To compare two methods, count how often their steps run, not the seconds on one computer. Then ask what happens to that count when the input doubles. For a search, ask first whether the list is sorted.",
         "key_points": [
           "Binary search, worst case: 1,000 sorted items take at most 10 looks, because 2^10 is 1,024.",
-          "Parallel time = steps that cannot be shared + the longest load on any processor.",
-          "Speedup = sequential time ÷ parallel time.",
-          "Trap: twice as many processors do not halve the time if some steps have to wait."
+          "One loop over n items runs n times. A loop inside it, over the same items, makes n × n.",
+          "Twice the input: n steps double, and n × n steps become 4 times as many. With 2^n steps, one more item is enough to double them.",
+          "Trap: a binary search of a list that is not sorted can miss an item that is there."
         ]
       },
       {
-        "title": "Worked example: two processors and a wait",
-        "body": "Step A takes 30 seconds and must finish before anything else can start. Steps B, C, D and E take 50, 40, 30 and 20 seconds and do not depend on one another. There are two identical processors. What is the least time for all five steps, and what is the speedup?",
+        "title": "Worked example: the list grows",
+        "body": "A store keeps a sorted list of 2,000 product codes. In the worst case, how many codes does a linear search check, and how many does a binary search? The list grows to 8,000 codes. What happens to each number?",
         "key_points": [
-          "A cannot be shared, so it goes in front.",
-          "For the rest, look for the most even split into two loads."
+          "“Worst case” for a linear search: the code is last, or it is not there.",
+          "For the binary search, find the power of 2 that is just above the length of the list."
         ],
-        "worked_example": "1. One processor: 30 + 50 + 40 + 30 + 20 = 170 seconds.\n2. After A there are 140 seconds of work. The best split would be 70 and 70.\n3. It can be done: B and E take 50 + 20 = 70, and C and D take 40 + 30 = 70.\n4. Least time: 30 + 70 = 100 seconds. Speedup: 170 ÷ 100 = 1.7.\nCheck: even with four processors after A, B alone takes 50, so the time is at least 30 + 50 = 80."
+        "worked_example": "1. Linear search: all 2,000 codes.\n2. Binary search: 2^10 = 1,024 is below 2,000, and 2^11 = 2,048 is above it. At most 11 codes.\n3. The new list is 4 times as long. Linear search: 4 × 2,000 = 8,000 codes.\n4. Two doublings add only 2 checks to the binary search: 11 + 2 = 13 codes.\nCheck: 2^13 = 8,192 is above 8,000, and 2^12 = 4,096 is not."
       },
       {
         "title": "What kind of problem is it?",
@@ -60,12 +60,13 @@
         ]
       },
       {
-        "title": "Steps at the same time",
-        "body": "Independent steps can run at the same time on several processors.",
+        "title": "Simulations",
+        "body": "A simulation is a simplified model of something real. It is made for one purpose and leaves out the rest.",
         "key_points": [
-          "One processor: add up the steps.",
-          "Two processors: the time is the longer of the two loads.",
-          "A step that must come first cannot be shared; it is added to the rest."
+          "Useful when the real thing is too slow, too rare, too costly or too dangerous to try.",
+          "RANDOM stands for the variety of real life, so two runs may differ. Many runs give a steadier average.",
+          "What is left out can bias the result.",
+          "The result is an idea to check, not a proof."
         ]
       }
     ]

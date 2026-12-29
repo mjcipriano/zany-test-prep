@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 1, what is the integral of f(x)g′(x) from 0 to 1?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is 7, what is the integral of f(x)g′(x) from 0 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−17",
-        "rationale": "Evaluate fg at both limits."
+        "text": "−12",
+        "rationale": "The given integral is subtracted, not added."
       },
       {
         "id": "B",
-        "text": "−11",
-        "rationale": "Subtract the other integral as well."
+        "text": "−26",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−10",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "−11",
+        "rationale": "Subtract f(0)g(0) = 15 as well."
       },
       {
         "id": "D",
-        "text": "−12",
-        "rationale": "Correct."
+        "text": "−19",
+        "rationale": "That is the change in f(x)g(x). The given integral has to be subtracted."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (4)(−4) − (−1)(5) − (1) = −12.",
+    "correct_choice": "B",
+    "explanation": "The two integrals add up to the change in f(x)g(x): (2)(−2) − (−5)(−3) = −19. Subtract 7: −26.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -54,18 +54,18 @@
         "rows": [
           [
             "0",
-            "−1",
-            "5"
+            "−5",
+            "−3"
           ],
           [
             "1",
-            "4",
-            "−4"
+            "2",
+            "−2"
           ]
         ]
       }
     },
-    "answer_verification": "val=-12"
+    "answer_verification": "-26"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q02",
@@ -79,37 +79,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 4/((x − 6)(x − 2)) with respect to x?",
+    "prompt": "Which is the indefinite integral of 4/((x − 2)(x + 1)) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "4·ln|(x − 6)(x − 2)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
+        "text": "(4/3) ln |(x − 2)(x + 1)| + C",
+        "rationale": "The two coefficients have opposite signs, so the logarithms are subtracted. That gives a quotient."
       },
       {
         "id": "B",
-        "text": "−ln|(x − 6)/(x − 2)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
+        "text": "4 ln |(x − 2)(x + 1)| + C",
+        "rationale": "The logarithm of the whole denominator does not work. Split the fraction first."
       },
       {
         "id": "C",
-        "text": "ln|(x − 6)/(x − 2)| + C",
-        "rationale": "Correct."
+        "text": "−(4/3) ln |(x − 2)/(x + 1)| + C",
+        "rationale": "The coefficient of 1/(x − 2) is 4/(2 + 1) = 4/3. Check its sign."
       },
       {
         "id": "D",
-        "text": "ln|(x − 6)(x − 2)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
+        "text": "(4/3) ln |(x − 2)/(x + 1)| + C",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The integrand is (1/(x − 6) − 1/(x − 2)); integrating gives a difference of logarithms.",
+    "correct_choice": "D",
+    "explanation": "The coefficient of 1/(x − 2) is 4/(2 + 1) = 4/3, and that of 1/(x + 1) is −4/3. The difference of the two logarithms is the logarithm of a quotient.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln|(x − 6)/(x − 2)| + C"
+    "answer_verification": "(4/3) ln |(x − 2)/(x + 1)| + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q03",
@@ -123,31 +123,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/(x + 1) from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 1/x^(1/3) from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "The integrand tending to 0 is not enough for convergence."
+        "text": "2",
+        "rationale": "The antiderivative (3/2)x^(2/3) does not approach a number as x approaches ∞."
       },
       {
         "id": "B",
-        "text": "The integral diverges.",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "The function tends to 0, but not quickly enough: the area keeps growing."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Check the antiderivative's behavior at infinity."
+        "text": "1",
+        "rationale": "The antiderivative (3/2)x^(2/3) does not level off for large x. It grows without bound."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Check the antiderivative's behavior at infinity."
+        "text": "The integral diverges.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The antiderivative ln(x + 1) grows without bound. The integral diverges.",
+    "correct_choice": "D",
+    "explanation": "An antiderivative is (3/2)x^(2/3). It grows without bound as x approaches ∞, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
@@ -167,31 +167,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 1 is −7, what is the integral of f(x)g′(x) from 0 to 1?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is 6, what is the integral of f(x)g′(x) from 0 to 4?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "−9",
+        "rationale": "Subtract f(0)g(0) = 5 as well."
       },
       {
         "id": "B",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "The given integral is subtracted, not added."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "Subtract the other integral as well."
+        "text": "−8",
+        "rationale": "That is the change in f(x)g(x). The given integral has to be subtracted."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Evaluate fg at both limits."
+        "text": "−14",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (6)(4) − (4)(3) − (−7) = 19.",
+    "correct_choice": "D",
+    "explanation": "The two integrals add up to the change in f(x)g(x): (−3)(1) − (1)(5) = −8. Subtract 6: −14.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -210,18 +210,18 @@
         "rows": [
           [
             "0",
-            "4",
-            "3"
+            "1",
+            "5"
           ],
           [
-            "1",
-            "6",
-            "4"
+            "4",
+            "−3",
+            "1"
           ]
         ]
       }
     },
-    "answer_verification": "val=19"
+    "answer_verification": "-14"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q05",
@@ -235,37 +235,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 6/((x − 2)(x − 1)) with respect to x?",
+    "prompt": "Which is the indefinite integral of 2/((x + 5)(x − 1)) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "6·ln|(x − 2)(x − 1)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
+        "text": "−(1/3) ln |(x + 5)(x − 1)| + C",
+        "rationale": "The two coefficients have opposite signs, so the logarithms are subtracted. That gives a quotient."
       },
       {
         "id": "B",
-        "text": "−6/((x − 2)(x − 1))² + C",
-        "rationale": "This is not a power-rule integral."
+        "text": "(1/3) ln |(x + 5)/(x − 1)| + C",
+        "rationale": "The coefficient of 1/(x + 5) is 2/(−5 − 1) = −1/3. Check its sign."
       },
       {
         "id": "C",
-        "text": "6·ln|(x − 2)/(x − 1)| + C",
-        "rationale": "Correct."
+        "text": "2 ln |(x + 5)(x − 1)| + C",
+        "rationale": "The logarithm of the whole denominator does not work. Split the fraction first."
       },
       {
         "id": "D",
-        "text": "−6·ln|(x − 2)/(x − 1)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
+        "text": "−(1/3) ln |(x + 5)/(x − 1)| + C",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The integrand is (6)(1/(x − 2) − 1/(x − 1)); integrating gives a difference of logarithms.",
+    "correct_choice": "D",
+    "explanation": "The coefficient of 1/(x + 5) is 2/(−5 − 1) = −1/3, and that of 1/(x − 1) is 1/3. The difference of the two logarithms is the logarithm of a quotient.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "6·ln|(x − 2)/(x − 1)| + C"
+    "answer_verification": "−(1/3) ln |(x + 5)/(x − 1)| + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q06",
@@ -283,27 +283,27 @@
     "choices": [
       {
         "id": "A",
+        "text": "The integral diverges.",
+        "rationale": "e^(−7x) tends to 0 so quickly that the area is finite."
+      },
+      {
+        "id": "B",
+        "text": "−1/7",
+        "rationale": "The function is positive, so the value is positive."
+      },
+      {
+        "id": "C",
         "text": "1/7",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "7",
-        "rationale": "Divide by the constant; do not multiply."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
-      },
-      {
         "id": "D",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
+        "text": "7",
+        "rationale": "The antiderivative divides by 7. It does not multiply."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The antiderivative −(1/7)e^(−7x) tends to 0 at ∞ and equals −1/7 at 0.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative is −(1/7)e^(−7x). It tends to 0 as x approaches ∞, and at 0 it is −1/7, so the value is 1/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
@@ -323,31 +323,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is −5, what is the integral of f(x)g′(x) from 0 to 4?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is 8, what is the integral of f(x)g′(x) from 0 to 2?",
     "choices": [
       {
         "id": "A",
-        "text": "−12",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "Subtract f(0)g(0) = 10 as well."
       },
       {
         "id": "B",
-        "text": "−17",
-        "rationale": "Subtract the other integral as well."
+        "text": "8",
+        "rationale": "That is the change in f(x)g(x). The given integral has to be subtracted."
       },
       {
         "id": "C",
-        "text": "−20",
-        "rationale": "Evaluate fg at both limits."
+        "text": "16",
+        "rationale": "The given integral is subtracted, not added."
       },
       {
         "id": "D",
-        "text": "−22",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (−5)(5) − (−4)(2) − (−5) = −12.",
+    "correct_choice": "D",
+    "explanation": "The two integrals add up to the change in f(x)g(x): (6)(3) − (2)(5) = 8. Subtract 8: 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -366,18 +366,18 @@
         "rows": [
           [
             "0",
-            "−4",
-            "2"
+            "2",
+            "5"
           ],
           [
-            "4",
-            "−5",
-            "5"
+            "2",
+            "6",
+            "3"
           ]
         ]
       }
     },
-    "answer_verification": "val=-12"
+    "answer_verification": "0"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q08",
@@ -391,37 +391,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 6/((x + 2)(x − 3)) with respect to x?",
+    "prompt": "Which is the indefinite integral of 4/((x + 5)(x + 4)) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "(−6/5)·ln|(x + 2)(x − 3)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
+        "text": "−4 ln |(x + 5)(x + 4)| + C",
+        "rationale": "The two coefficients have opposite signs, so the logarithms are subtracted. That gives a quotient."
       },
       {
         "id": "B",
-        "text": "6·ln|(x + 2)(x − 3)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
-      },
-      {
-        "id": "C",
-        "text": "(−6/5)·ln|(x + 2)/(x − 3)| + C",
+        "text": "−4 ln |(x + 5)/(x + 4)| + C",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "4 ln |(x + 5)/(x + 4)| + C",
+        "rationale": "The coefficient of 1/(x + 5) is 4/(−5 + 4) = −4. Check its sign."
+      },
+      {
         "id": "D",
-        "text": "(6/5)·ln|(x + 2)/(x − 3)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
+        "text": "4 ln |(x + 5)(x + 4)| + C",
+        "rationale": "The logarithm of the whole denominator does not work. Split the fraction first."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The integrand is (−6/5)(1/(x + 2) − 1/(x − 3)); integrating gives a difference of logarithms.",
+    "correct_choice": "B",
+    "explanation": "The coefficient of 1/(x + 5) is 4/(−5 + 4) = −4, and that of 1/(x + 4) is 4. The difference of the two logarithms is the logarithm of a quotient.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "(−6/5)·ln|(x + 2)/(x − 3)| + C"
+    "answer_verification": "−4 ln |(x + 5)/(x + 4)| + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q09",
@@ -435,37 +435,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−4x) from x = 0 to ∞?",
+    "prompt": "What is the value of the integral of 1/(2x + 2) from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
+        "text": "2",
+        "rationale": "The antiderivative (1/2) ln(2x + 2) does not approach a number as x approaches ∞."
       },
       {
         "id": "B",
-        "text": "1/4",
+        "text": "The integral diverges.",
         "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
+        "rationale": "The antiderivative (1/2) ln(2x + 2) does not level off for large x. It grows without bound."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Divide by the constant; do not multiply."
+        "text": "0",
+        "rationale": "The function tends to 0, but not quickly enough: the area keeps growing."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The antiderivative −(1/4)e^(−4x) tends to 0 at ∞ and equals −1/4 at 0.",
+    "explanation": "An antiderivative is (1/2) ln(2x + 2). It grows without bound as x approaches ∞, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1/4"
+    "answer_verification": "The integral diverges."
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q10",
@@ -479,31 +479,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 4 is −2, what is the integral of f(x)g′(x) from 0 to 4?",
+    "prompt": "Functions f and g have continuous derivatives, with the values shown. If the integral of f′(x)g(x) from 0 to 2 is −5, what is the integral of f(x)g′(x) from 0 to 2?",
     "choices": [
       {
         "id": "A",
-        "text": "−12",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "0",
+        "rationale": "The value of f(x)g(x) at 0 is subtracted, not added."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "Subtract the other integral as well."
+        "text": "10",
+        "rationale": "The given integral is subtracted, not added."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "The parts formula subtracts the integral of f′g."
+        "text": "20",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−4",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "That is the change in f(x)g(x). The given integral has to be subtracted."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "∫f g′ = [fg] − ∫f′g = (2)(2) − (−2)(−5) − (−2) = −4.",
+    "correct_choice": "C",
+    "explanation": "The two integrals add up to the change in f(x)g(x): (1)(5) − (5)(−2) = 15. Subtract (−5): 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
@@ -522,18 +522,18 @@
         "rows": [
           [
             "0",
-            "−2",
-            "−5"
+            "5",
+            "−2"
           ],
           [
-            "4",
             "2",
-            "2"
+            "1",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "val=-4"
+    "answer_verification": "20"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q11",
@@ -547,37 +547,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "Which is the indefinite integral of 4/((x + 5)(x − 5)) with respect to x?",
+    "prompt": "Which is the indefinite integral of 2/((x − 2)(x + 1)) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "(−2/5)·ln|(x + 5)/(x − 5)| + C",
+        "text": "(2/3) ln |(x − 2)/(x + 1)| + C",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(2/5)·ln|(x + 5)/(x − 5)| + C",
-        "rationale": "Check which factor carries the positive coefficient."
+        "text": "−(2/3) ln |(x − 2)/(x + 1)| + C",
+        "rationale": "The coefficient of 1/(x − 2) is 2/(2 + 1) = 2/3. Check its sign."
       },
       {
         "id": "C",
-        "text": "(−2/5)·ln|(x + 5)(x − 5)| + C",
-        "rationale": "The two logarithms have opposite signs, giving a quotient."
+        "text": "2 ln |(x − 2)(x + 1)| + C",
+        "rationale": "The logarithm of the whole denominator does not work. Split the fraction first."
       },
       {
         "id": "D",
-        "text": "4·ln|(x + 5)(x − 5)| + C",
-        "rationale": "Decompose into partial fractions before integrating."
+        "text": "(2/3) ln |(x − 2)(x + 1)| + C",
+        "rationale": "The two coefficients have opposite signs, so the logarithms are subtracted. That gives a quotient."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The integrand is (−2/5)(1/(x + 5) − 1/(x − 5)); integrating gives a difference of logarithms.",
+    "explanation": "The coefficient of 1/(x − 2) is 2/(2 + 1) = 2/3, and that of 1/(x + 1) is −2/3. The difference of the two logarithms is the logarithm of a quotient.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "(−2/5)·ln|(x + 5)/(x − 5)| + C"
+    "answer_verification": "(2/3) ln |(x − 2)/(x + 1)| + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-medium-q12",
@@ -591,36 +591,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of e^(−9x) from x = 0 to ∞?",
+    "prompt": "What is the value of the integral of 1/√x from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral diverges.",
-        "rationale": "A decaying exponential has finite area."
+        "text": "1",
+        "rationale": "The antiderivative 2√x does not level off for large x. It grows without bound."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "The chain rule contributes a factor of 1/k."
+        "text": "0",
+        "rationale": "The function tends to 0, but not quickly enough: the area keeps growing."
       },
       {
         "id": "C",
-        "text": "1/9",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "The antiderivative 2√x does not approach a number as x approaches ∞."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "Divide by the constant; do not multiply."
+        "text": "The integral diverges.",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The antiderivative −(1/9)e^(−9x) tends to 0 at ∞ and equals −1/9 at 0.",
+    "correct_choice": "D",
+    "explanation": "An antiderivative is 2√x. It grows without bound as x approaches ∞, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1/9"
+    "answer_verification": "The integral diverges."
   }
 ]

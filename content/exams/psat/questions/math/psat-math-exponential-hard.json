@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of fruit flies in a jar is 2500 and decreases by 10% each week. How many fruit flies will there be after 2 weeks? (Round to the nearest whole number if necessary.)",
+    "prompt": "The number of bacteria in a treated culture is 400 and decreases by 25% each hour. How many bacteria will there be after 3 hours? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "1823",
-        "rationale": "That is one week too many."
+        "text": "300",
+        "rationale": "That is after only one hour."
       },
       {
         "id": "B",
-        "text": "2000",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
+        "text": "127",
+        "rationale": "That is after 4 hours."
       },
       {
         "id": "C",
-        "text": "2025",
+        "text": "169",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2250",
-        "rationale": "That is after only one week."
+        "text": "100",
+        "rationale": "This takes 25% of the first 400 every time. Each hour, the 25% is of the new number."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Each week multiplies by 9/10: 2500 × (9/10)^2 ≈ 2025.",
+    "explanation": "A decrease of 25% multiplies the number by 0.75 each hour: 400 × 0.75^3 ≈ 169.",
     "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
@@ -43,7 +43,7 @@
       "percent",
       "family:ex_value"
     ],
-    "answer_verification": "2500*(9/10)^2=2025.00"
+    "answer_verification": "400*(3/4)^3=168.75"
   },
   {
     "question_id": "psat-math-exponential-hard-q02",
@@ -57,31 +57,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A population of 3000 subscribers to a newsletter doubles every 12 weeks. Which function gives the population P after t weeks?",
+    "prompt": "The number of fruit flies in a jar is 500 and quadruples every 10 weeks. Which function gives the number P after t weeks?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 3000·12^(t/2)",
-        "rationale": "The growth factor is 2; the period is 12."
+        "text": "P(t) = 500·10^(t/4)",
+        "rationale": "The growth factor is 4; the period is 10."
       },
       {
         "id": "B",
-        "text": "P(t) = 3000·2^(t/12)",
-        "rationale": "Correct."
+        "text": "P(t) = 500·4^t",
+        "rationale": "In this function the number quadruples every week, not every 10 weeks."
       },
       {
         "id": "C",
-        "text": "P(t) = 3000·2^(12t)",
-        "rationale": "The population multiplies once every 12 weeks, so the exponent is t/12."
+        "text": "P(t) = 500·4^(10t)",
+        "rationale": "The number is multiplied once every 10 weeks, so the exponent is t/10."
       },
       {
         "id": "D",
-        "text": "P(t) = 3000·2^t",
-        "rationale": "That would be doubles every week, not every 12 weeks."
+        "text": "P(t) = 500·4^(t/10)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "In t weeks there are t/12 periods, each multiplying by 2: P(t) = 3000·2^(t/12).",
+    "correct_choice": "D",
+    "explanation": "In t weeks there are t/10 periods, each multiplying by 4: P(t) = 500·4^(t/10).",
     "estimated_time_seconds": 90,
     "tags": [
       "advanced-math",
@@ -89,7 +89,7 @@
       "model",
       "family:ex_model"
     ],
-    "answer_verification": "model P(t) = 3000·2^(t/12)"
+    "answer_verification": "model P(t) = 500·4^(t/10)"
   },
   {
     "question_id": "psat-math-exponential-hard-q03",
@@ -103,38 +103,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function P(t) = 2400(1.25)^(4t) gives the number of fish in a lake t years after it was first measured. According to the function, the value increases by 25% every m months, where m is a constant. What is the value of m?",
+    "prompt": "An account balance of $600 grows by 10% each year. What is the balance, in dollars, after 2 years?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 726,
       "accepted": [
-        "3"
+        "726"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 4,
-          "note": "The value increases 4 times a year, so each period is 1/4 of a year."
-        },
-        {
-          "value": 48,
-          "note": "Divide 12 by 4; do not multiply."
-        },
-        {
-          "value": 12,
-          "note": "The exponent is 4t, not t, so the period is shorter than a year."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "The value increases by 25% each time 4t grows by 1, which is every 1/4 of a year. That is 12/4 = 3 months, so m = 3.",
-    "estimated_time_seconds": 110,
+    "explanation": "Growth of 10% multiplies the balance by 1.1 each year: 600 × 1.1² = 726.",
+    "estimated_time_seconds": 85,
     "tags": [
+      "advanced-math",
       "exponential",
-      "period",
       "grid-in",
-      "family:ty_growth_exponent"
+      "family:exp_gridin"
     ],
-    "answer_verification": "answer=3"
+    "answer_verification": "val=726"
   },
   {
     "question_id": "psat-math-exponential-hard-q04",
@@ -148,31 +134,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 800(1.02)^t models the number of fish in a lake t years after it was first measured. Which statement best interprets the number 1.02 in this model?",
+    "prompt": "The function f(t) = 1,200(1.1)^t models the value, in dollars, of a collectible t years after it was first measured. Which statement best interprets the number 1.1 in this model?",
     "choices": [
       {
         "id": "A",
-        "text": "After 1.02 years have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base 1.02 is a factor. It is not a number of years."
-      },
-      {
-        "id": "B",
-        "text": "Each year, the quantity is 1.02 times what it was the previous year.",
+        "text": "Each year, the quantity is 1.1 times what it was the previous year.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Each year, the quantity increases by 110% of what it was the previous year.",
+        "rationale": "The change is 10%, the difference between 1.1 and 1."
+      },
+      {
         "id": "C",
-        "text": "The quantity was 1.02 fish at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 800, the coefficient."
+        "text": "After 1.1 years have passed, the quantity is twice what it was at the start.",
+        "rationale": "The base 1.1 is a factor. It is not a number of years."
       },
       {
         "id": "D",
-        "text": "Each year, the quantity increases by 1.02 fish compared with the previous year.",
+        "text": "Each year, the quantity rises by 1.1.",
         "rationale": "The base is a multiplier, not an amount added or removed."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "In f(t) = a·b^t, the base b = 1.02 is the factor applied each year: a 2% increase.",
+    "correct_choice": "A",
+    "explanation": "In f(t) = a·b^t, the base b = 1.1 is the factor applied each year: a 10% increase.",
     "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
@@ -180,10 +166,673 @@
       "interpret",
       "family:ex_interpret"
     ],
-    "answer_verification": "base=1.02"
+    "answer_verification": "base=1.1"
   },
   {
     "question_id": "psat-math-exponential-hard-q05",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "growth_decay",
+    "prompt": "The table gives values of a function f with f(0) = 2 and f(3) = 20. Which statement about f is supported by the table?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "f is linear, because each output is 6 times the previous output.",
+        "rationale": "Linear growth is a constant difference, not a constant ratio."
+      },
+      {
+        "id": "B",
+        "text": "f is exponential, because the outputs increase as x increases.",
+        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
+      },
+      {
+        "id": "C",
+        "text": "f is exponential, because each output is 4 times the previous output.",
+        "rationale": "The ratios 4 and 7/4 differ, so the ratio isn't constant."
+      },
+      {
+        "id": "D",
+        "text": "f is linear, because each output is 6 more than the previous output.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Differences of consecutive outputs: 6, 6, 6, a constant 6, so f is linear.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "table",
+      "family:ex_periods"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "1",
+            "8"
+          ],
+          [
+            "2",
+            "14"
+          ],
+          [
+            "3",
+            "20"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "lin [2, 8, 14, 20]"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q06",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "$2,000 is invested at an annual rate of 4%, compounded semiannually. Which expression gives the value, in dollars, after 2 years?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2,000(1 + 0.04/2)^(2·2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2,000(1 + 0.04)^2",
+        "rationale": "That compounds once a year; divide the rate by 2 and multiply the exponent by 2."
+      },
+      {
+        "id": "C",
+        "text": "2,000(1 + 0.04·2)^(2·2)",
+        "rationale": "Divide the annual rate by the number of periods; don't multiply."
+      },
+      {
+        "id": "D",
+        "text": "2,000(1 + 0.04/2)^2",
+        "rationale": "The exponent counts compounding periods: 2·2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A = P(1 + r/n)^(nt) with r = 0.04, n = 2, t = 2: 2,000(1 + 0.04/2)^(2·2).",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "compound",
+      "family:ex_compound"
+    ],
+    "answer_verification": "2000(1 + 0.04/2)^(2·2)"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q07",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 80, 240, 720, 2,160. Which function best models the quantity Q(t)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Q(t) = 80 + 160t",
+        "rationale": "The differences are not constant, so the model is not linear."
+      },
+      {
+        "id": "B",
+        "text": "Q(t) = 80(3)t",
+        "rationale": "t belongs in the exponent."
+      },
+      {
+        "id": "C",
+        "text": "Q(t) = 240(3)^t",
+        "rationale": "Q(0) = 80, so the coefficient is 80."
+      },
+      {
+        "id": "D",
+        "text": "Q(t) = 80(3)^t",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Consecutive values have constant ratio 3, so Q(t) = 80·(3)^t.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "identify",
+      "family:ex_identify_type"
+    ],
+    "answer_verification": "Q(t) = 80(3)^t"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q08",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "growth_decay",
+    "prompt": "The function P(t) = 1,200(1.05)^(t/12) gives the value, in dollars, of an investment t years after it was first measured. According to the function, the value increases by 5% every n years, where n is a constant. What is the value of n?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1,
+          "note": "The exponent is t/12, not t, so one year is not a full period."
+        },
+        {
+          "value": 0.08333333333333333,
+          "note": "The exponent t/12 grows by 1 when t grows by 12."
+        },
+        {
+          "value": 5,
+          "note": "This is the percent, not the number of years."
+        }
+      ]
+    },
+    "explanation": "The value is multiplied by 1.05, an increase of 5%, each time t/12 grows by 1. That takes 12 years, so n = 12.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "exponential",
+      "period",
+      "grid-in",
+      "family:ty_growth_exponent"
+    ],
+    "answer_verification": "answer=12"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q09",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "growth_decay",
+    "prompt": "The graph shows the number of views of a video x days after it was first measured. Three points are marked. The value keeps changing in the same way. What is the value at x = 6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "640",
+        "rationale": "That is the value at x = 7."
+      },
+      {
+        "id": "B",
+        "text": "320",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "160",
+        "rationale": "That is the value at x = 5, where the graph ends."
+      },
+      {
+        "id": "D",
+        "text": "240",
+        "rationale": "This adds the change of the last day once more. The value is multiplied by 2, not changed by a fixed amount."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each day the value becomes twice as great, so f(x) = 5·2^x. At x = 6 it is 5 × 2^6 = 320.",
+    "estimated_time_seconds": 105,
+    "tags": [
+      "exponential",
+      "graph",
+      "predict",
+      "family:sg_exponential"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (days)",
+        "y_label": "Views",
+        "x_min": 0,
+        "x_max": 6,
+        "y_min": 0,
+        "y_max": 180,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "y_ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                5
+              ],
+              [
+                0.125,
+                5.5
+              ],
+              [
+                0.25,
+                5.9
+              ],
+              [
+                0.375,
+                6.5
+              ],
+              [
+                0.5,
+                7.1
+              ],
+              [
+                0.625,
+                7.7
+              ],
+              [
+                0.75,
+                8.4
+              ],
+              [
+                0.875,
+                9.2
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1.125,
+                10.9
+              ],
+              [
+                1.25,
+                11.9
+              ],
+              [
+                1.375,
+                13
+              ],
+              [
+                1.5,
+                14.1
+              ],
+              [
+                1.625,
+                15.4
+              ],
+              [
+                1.75,
+                16.8
+              ],
+              [
+                1.875,
+                18.3
+              ],
+              [
+                2,
+                20
+              ],
+              [
+                2.125,
+                21.8
+              ],
+              [
+                2.25,
+                23.8
+              ],
+              [
+                2.375,
+                25.9
+              ],
+              [
+                2.5,
+                28.3
+              ],
+              [
+                2.625,
+                30.8
+              ],
+              [
+                2.75,
+                33.6
+              ],
+              [
+                2.875,
+                36.7
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                3.125,
+                43.6
+              ],
+              [
+                3.25,
+                47.6
+              ],
+              [
+                3.375,
+                51.9
+              ],
+              [
+                3.5,
+                56.6
+              ],
+              [
+                3.625,
+                61.7
+              ],
+              [
+                3.75,
+                67.3
+              ],
+              [
+                3.875,
+                73.4
+              ],
+              [
+                4,
+                80
+              ],
+              [
+                4.125,
+                87.2
+              ],
+              [
+                4.25,
+                95.1
+              ],
+              [
+                4.375,
+                103.7
+              ],
+              [
+                4.5,
+                113.1
+              ],
+              [
+                4.625,
+                123.4
+              ],
+              [
+                4.75,
+                134.5
+              ],
+              [
+                4.875,
+                146.7
+              ],
+              [
+                5,
+                160
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 5.0,
+            "label": "(0, 5)"
+          },
+          {
+            "x": 1,
+            "y": 10.0,
+            "label": "(1, 10)"
+          },
+          {
+            "x": 2,
+            "y": 20.0,
+            "label": "(2, 20)"
+          }
+        ],
+        "alt": "The curve runs from (0, 5), up to (5, 160), passing through (1.25, 11.9), (2.5, 28.3), (3.75, 67.3). Point (0, 5) is at (0, 5). Point (1, 10) is at (1, 10). Point (2, 20) is at (2, 20). Horizontal axis: Time (days), 0 to 6. Vertical axis: Views, 0 to 180."
+      }
+    },
+    "answer_verification": "val=320"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q10",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The number of users of an old app is 2,000 and decreases by 5% each month. How many users will there be after 2 months? (Round to the nearest whole number if necessary.)",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1,805",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1,800",
+        "rationale": "This takes 5% of the first 2,000 every time. Each month, the 5% is of the new number."
+      },
+      {
+        "id": "C",
+        "text": "1,900",
+        "rationale": "That is after only one month."
+      },
+      {
+        "id": "D",
+        "text": "1,715",
+        "rationale": "That is after 3 months."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A decrease of 5% multiplies the number by 0.95 each month: 2,000 × 0.95^2 = 1,805.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "percent",
+      "family:ex_value"
+    ],
+    "answer_verification": "2000*(19/20)^2=1805.00"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q11",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "growth_decay",
+    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(1) = 75 and f(3) = 675. What is the value of a?",
+    "answer": {
+      "type": "numeric",
+      "value": 25,
+      "accepted": [
+        "25"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 3,
+          "note": "This is the value of b."
+        },
+        {
+          "value": 75,
+          "note": "This is f(1). The value of a is f(0)."
+        },
+        {
+          "value": 8.333333333333334,
+          "note": "The value is multiplied by b each time x grows by 1, and b is 3, not 9."
+        }
+      ]
+    },
+    "explanation": "From x = 1 to x = 3 the value is multiplied by b², and 675/75 = 9, so b = 3. Then a·3 = 75, and a = 75/3 = 25.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "exponential",
+      "function",
+      "grid-in",
+      "family:ty_growth_constant"
+    ],
+    "answer_verification": "answer=25"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q12",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The number of users of an app is 1,000 and doubles every 10 months. Which function gives the number P after t months?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "P(t) = 1,000·2^(t/10)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "P(t) = 1,000·2^t",
+        "rationale": "In this function the number doubles every month, not every 10 months."
+      },
+      {
+        "id": "C",
+        "text": "P(t) = 1,000·10^(t/2)",
+        "rationale": "The growth factor is 2; the period is 10."
+      },
+      {
+        "id": "D",
+        "text": "P(t) = 1,000·2^(10t)",
+        "rationale": "The number is multiplied once every 10 months, so the exponent is t/10."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "In t months there are t/10 periods, each multiplying by 2: P(t) = 1,000·2^(t/10).",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "model",
+      "family:ex_model"
+    ],
+    "answer_verification": "model P(t) = 1000·2^(t/10)"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q13",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "exponential",
+    "lesson_id": "psat-math-exponential-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "growth_decay",
+    "prompt": "The function f(t) = 50(0.97)^t models the mass, in grams, of a yeast culture t hours after it was first measured. Which statement best interprets the number 0.97 in this model?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "After 0.97 hours have passed, the quantity is half what it was at the start.",
+        "rationale": "The base 0.97 is a factor. It is not a number of hours."
+      },
+      {
+        "id": "B",
+        "text": "Each hour, the quantity is 0.97 times what it was the previous hour.",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Each hour, the quantity decreases by 97% of what it was the previous hour.",
+        "rationale": "The change is 3%, the difference between 0.97 and 1."
+      },
+      {
+        "id": "D",
+        "text": "The quantity was 0.97 grams at the moment it was first measured, when t = 0.",
+        "rationale": "The initial value is 50, the coefficient."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "In f(t) = a·b^t, the base b = 0.97 is the factor applied each hour: a 3% decrease.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "advanced-math",
+      "exponential",
+      "interpret",
+      "family:ex_interpret"
+    ],
+    "answer_verification": "base=0.97"
+  },
+  {
+    "question_id": "psat-math-exponential-hard-q14",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -198,8 +847,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "f is exponential, because each output is 6 more than the previous output.",
-        "rationale": "Exponential growth is a constant ratio, not a constant difference."
+        "text": "f is linear, because the outputs increase as x increases.",
+        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
       },
       {
         "id": "B",
@@ -208,8 +857,8 @@
       },
       {
         "id": "C",
-        "text": "f is linear, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function linear; check the differences."
+        "text": "f is exponential, because each output is 6 more than the previous output.",
+        "rationale": "Exponential growth is a constant ratio, not a constant difference."
       },
       {
         "id": "D",
@@ -257,442 +906,6 @@
     "answer_verification": "exp [2, 8, 32, 128]"
   },
   {
-    "question_id": "psat-math-exponential-hard-q06",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "$5000 is invested at an annual rate of 12%, compounded quarterly. Which expression gives the value, in dollars, after 1 year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5000(1 + 0.12)^1",
-        "rationale": "That compounds once a year; divide the rate by 4 and multiply the exponent by 4."
-      },
-      {
-        "id": "B",
-        "text": "5000(1 + 0.12/4)^4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5000(1 + 0.12·4)^4",
-        "rationale": "Divide the annual rate by the number of periods; don't multiply."
-      },
-      {
-        "id": "D",
-        "text": "5000(1 + 0.12/4)^1",
-        "rationale": "The exponent counts compounding periods: 4·1."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.12, n = 4, t = 1: 5000(1 + 0.12/4)^4.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "compound",
-      "family:ex_compound"
-    ],
-    "answer_verification": "5000(1 + 0.12/4)^4"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q07",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 5, 10, 20, 40. Which function best models the quantity Q(t)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Q(t) = 10(2)^t",
-        "rationale": "Q(0) = 5, so the coefficient is 5."
-      },
-      {
-        "id": "B",
-        "text": "Q(t) = 5(2)^t",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "Q(t) = 5(2)t",
-        "rationale": "t belongs in the exponent."
-      },
-      {
-        "id": "D",
-        "text": "Q(t) = 5 + 5t",
-        "rationale": "The differences are not constant, so the model is not linear."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Consecutive values have constant ratio 2, so Q(t) = 5·(2)^t.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "identify",
-      "family:ex_identify_type"
-    ],
-    "answer_verification": "Q(t) = 5(2)^t"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q08",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "growth_decay",
-    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(1) = 75 and f(3) = 675. What is the value of a?",
-    "answer": {
-      "type": "numeric",
-      "value": 25,
-      "accepted": [
-        "25"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 3,
-          "note": "This is the value of b."
-        },
-        {
-          "value": 75,
-          "note": "This is f(1). The value of a is f(0)."
-        },
-        {
-          "value": 8.333333333333334,
-          "note": "The value is multiplied by b each time x grows by 1, and b is 3, not 9."
-        }
-      ]
-    },
-    "explanation": "From x = 1 to x = 3 the value is multiplied by b², and 675/75 = 9, so b = 3. Then a·3 = 75, and a = 75/3 = 25.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "exponential",
-      "function",
-      "grid-in",
-      "family:ty_growth_constant"
-    ],
-    "answer_verification": "answer=25"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q09",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of users of an app is 200 and increases by 10% each month. How many users will there be after 3 months? (Round to the nearest whole number if necessary.)",
-    "choices": [
-      {
-        "id": "A",
-        "text": "220",
-        "rationale": "That is after only one month."
-      },
-      {
-        "id": "B",
-        "text": "266",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "293",
-        "rationale": "That is one month too many."
-      },
-      {
-        "id": "D",
-        "text": "260",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Each month multiplies by 11/10: 200 × (11/10)^3 ≈ 266.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "percent",
-      "family:ex_value"
-    ],
-    "answer_verification": "200*(11/10)^3=266.20"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q10",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 3000 cells in a sample quadruples every 12 days. Which function gives the population P after t days?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "P(t) = 3000·4^(12t)",
-        "rationale": "The population multiplies once every 12 days, so the exponent is t/12."
-      },
-      {
-        "id": "B",
-        "text": "P(t) = 3000·4^(t/12)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "P(t) = 3000·4^t",
-        "rationale": "That would be quadruples every day, not every 12 days."
-      },
-      {
-        "id": "D",
-        "text": "P(t) = 3000·12^(t/4)",
-        "rationale": "The growth factor is 4; the period is 12."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In t days there are t/12 periods, each multiplying by 4: P(t) = 3000·4^(t/12).",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "model",
-      "family:ex_model"
-    ],
-    "answer_verification": "model P(t) = 3000·4^(t/12)"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q11",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "growth_decay",
-    "prompt": "The function P(t) = 750(1.3)^(12t) gives the number of fish in a lake t years after it was first measured. According to the function, the value increases by 30% every m months, where m is a constant. What is the value of m?",
-    "answer": {
-      "type": "numeric",
-      "value": 1,
-      "accepted": [
-        "1"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 12,
-          "note": "The value increases 12 times a year, so each period is 1/12 of a year."
-        },
-        {
-          "value": 144,
-          "note": "Divide 12 by 12; do not multiply."
-        }
-      ]
-    },
-    "explanation": "The value increases by 30% each time 12t grows by 1, which is every 1/12 of a year. That is 12/12 = 1 month, so m = 1.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "exponential",
-      "period",
-      "grid-in",
-      "family:ty_growth_exponent"
-    ],
-    "answer_verification": "answer=1"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q12",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 800(1.12)^t models the number of members of a club t months after it was first measured. Which statement best interprets the number 1.12 in this model?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The quantity was 1.12 members at the moment it was first measured, when t = 0.",
-        "rationale": "The initial value is 800, the coefficient."
-      },
-      {
-        "id": "B",
-        "text": "Each month, the quantity is 1.12 times what it was the previous month.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "After 1.12 months have passed, the quantity is twice what it was at the start.",
-        "rationale": "The base 1.12 is a factor. It is not a number of months."
-      },
-      {
-        "id": "D",
-        "text": "Each month, the quantity increases by 1.12 members compared with the previous month.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "In f(t) = a·b^t, the base b = 1.12 is the factor applied each month: a 12% increase.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "interpret",
-      "family:ex_interpret"
-    ],
-    "answer_verification": "base=1.12"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q13",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "growth_decay",
-    "prompt": "The table gives values of a function f with f(0) = 4 and f(3) = 73. Which statement about f is supported by the table?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "f is exponential, because each output is 27/4 times the previous output.",
-        "rationale": "The ratios 27/4 and 50/27 differ, so the ratio isn't constant."
-      },
-      {
-        "id": "B",
-        "text": "f is linear, because each output is 23 more than the previous output.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "f is exponential, because the outputs increase as x increases.",
-        "rationale": "Increasing outputs alone don't make a function exponential; check the ratios."
-      },
-      {
-        "id": "D",
-        "text": "f is linear, because each output is 23 times the previous output.",
-        "rationale": "Linear growth is a constant difference, not a constant ratio."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Differences of consecutive outputs: 23, 23, 23, a constant 23, so f is linear.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "table",
-      "family:ex_periods"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Values of f",
-        "headers": [
-          "x",
-          "f(x)"
-        ],
-        "rows": [
-          [
-            "0",
-            "4"
-          ],
-          [
-            "1",
-            "27"
-          ],
-          [
-            "2",
-            "50"
-          ],
-          [
-            "3",
-            "73"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "lin [4, 27, 50, 73]"
-  },
-  {
-    "question_id": "psat-math-exponential-hard-q14",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "exponential",
-    "lesson_id": "psat-math-exponential-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "$1200 is invested at an annual rate of 12%, compounded semiannually. Which expression gives the value, in dollars, after 1 year?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1200(1 + 0.12/2)^2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1200(1 + 0.12/2)^1",
-        "rationale": "The exponent counts compounding periods: 2·1."
-      },
-      {
-        "id": "C",
-        "text": "1200(1 + 0.12·2)^2",
-        "rationale": "Divide the annual rate by the number of periods; don't multiply."
-      },
-      {
-        "id": "D",
-        "text": "1200(1 + 0.12)^1",
-        "rationale": "That compounds once a year; divide the rate by 2 and multiply the exponent by 2."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A = P(1 + r/n)^(nt) with r = 0.12, n = 2, t = 1: 1200(1 + 0.12/2)^2.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "advanced-math",
-      "exponential",
-      "compound",
-      "family:ex_compound"
-    ],
-    "answer_verification": "1200(1 + 0.12/2)^2"
-  },
-  {
     "question_id": "psat-math-exponential-hard-q15",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -704,39 +917,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 80, 40, 20, 10. Which function best models the quantity Q(t)?",
+    "prompt": "$3,000 is invested at an annual rate of 6%, compounded quarterly. Which expression gives the value, in dollars, after 3 years?",
     "choices": [
       {
         "id": "A",
-        "text": "Q(t) = 40(1/2)^t",
-        "rationale": "Q(0) = 80, so the coefficient is 80."
+        "text": "3,000(1 + 0.06·4)^(4·3)",
+        "rationale": "Divide the annual rate by the number of periods; don't multiply."
       },
       {
         "id": "B",
-        "text": "Q(t) = 80 − 40t",
-        "rationale": "The differences are not constant, so the model is not linear."
+        "text": "3,000(1 + 0.06)^3",
+        "rationale": "That compounds once a year; divide the rate by 4 and multiply the exponent by 4."
       },
       {
         "id": "C",
-        "text": "Q(t) = 80(1/2)^t",
+        "text": "3,000(1 + 0.06/4)^(4·3)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "Q(t) = 80(1/2)t",
-        "rationale": "t belongs in the exponent."
+        "text": "3,000(1 + 0.06/4)^3",
+        "rationale": "The exponent counts compounding periods: 4·3."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Consecutive values have constant ratio 1/2, so Q(t) = 80·(1/2)^t.",
-    "estimated_time_seconds": 85,
+    "explanation": "A = P(1 + r/n)^(nt) with r = 0.06, n = 4, t = 3: 3,000(1 + 0.06/4)^(4·3).",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "compound",
+      "family:ex_compound"
     ],
-    "answer_verification": "Q(t) = 80(1/2)^t"
+    "answer_verification": "3000(1 + 0.06/4)^(4·3)"
   },
   {
     "question_id": "psat-math-exponential-hard-q16",
@@ -750,38 +963,24 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "For the function f(x) = a·b^x, where a and b are positive constants, f(2) = 375 and f(4) = 9375. What is the value of a?",
+    "prompt": "An account balance of $2,000 grows by 50% each year. What is the balance, in dollars, after 2 years?",
     "answer": {
       "type": "numeric",
-      "value": 15,
+      "value": 4500,
       "accepted": [
-        "15"
+        "4500"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 5,
-          "note": "This is the value of b."
-        },
-        {
-          "value": 375,
-          "note": "This is f(2). The value of a is f(0)."
-        },
-        {
-          "value": 0.6,
-          "note": "The value is multiplied by b each time x grows by 1, and b is 5, not 25."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "From x = 2 to x = 4 the value is multiplied by b², and 9375/375 = 25, so b = 5. Then a·5² = 375, and a = 375/25 = 15.",
-    "estimated_time_seconds": 110,
+    "explanation": "Growth of 50% multiplies the balance by 1.5 each year: 2,000 × 1.5² = 4,500.",
+    "estimated_time_seconds": 85,
     "tags": [
+      "advanced-math",
       "exponential",
-      "function",
       "grid-in",
-      "family:ty_growth_constant"
+      "family:exp_gridin"
     ],
-    "answer_verification": "answer=15"
+    "answer_verification": "val=4500"
   },
   {
     "question_id": "psat-math-exponential-hard-q17",
@@ -795,39 +994,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The number of views of a video is 5000 and decreases by 25% each day. How many views will there be after 2 days? (Round to the nearest whole number if necessary.)",
+    "prompt": "A quantity is measured at times t = 0, 1, 2, 3 and takes the values 5, 15, 25, 35. Which function best models the quantity Q(t)?",
     "choices": [
       {
         "id": "A",
-        "text": "3750",
-        "rationale": "That is after only one day."
+        "text": "Q(t) = 5 − 10t",
+        "rationale": "The values increase."
       },
       {
         "id": "B",
-        "text": "2500",
-        "rationale": "Percent change compounds; it doesn't add up linearly."
-      },
-      {
-        "id": "C",
-        "text": "2812",
+        "text": "Q(t) = 5 + 10t",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Q(t) = 5(3)^t",
+        "rationale": "The ratios are not constant, so the model is not exponential."
+      },
+      {
         "id": "D",
-        "text": "2109",
-        "rationale": "That is one day too many."
+        "text": "Q(t) = 10 + 5t",
+        "rationale": "The starting value is 5 and the rate is 10."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each day multiplies by 3/4: 5000 × (3/4)^2 ≈ 2812.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Consecutive values differ by a constant 10, so Q(t) = 5 + 10t.",
+    "estimated_time_seconds": 85,
     "tags": [
       "advanced-math",
       "exponential",
-      "percent",
-      "family:ex_value"
+      "identify",
+      "family:ex_identify_type"
     ],
-    "answer_verification": "5000*(3/4)^2=2812.50"
+    "answer_verification": "Q(t) = 5 + 10t"
   },
   {
     "question_id": "psat-math-exponential-hard-q18",
@@ -839,41 +1038,263 @@
     "lesson_id": "psat-math-exponential-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "growth_decay",
-    "prompt": "A population of 2000 views of a video quadruples every 3 hours. Which function gives the population P after t hours?",
+    "prompt": "The graph shows the number of users of an app x months after it was first measured. Three points are marked. The value keeps changing in the same way. What is the value at x = 5?",
     "choices": [
       {
         "id": "A",
-        "text": "P(t) = 2000·3^(t/4)",
-        "rationale": "The growth factor is 4; the period is 3."
+        "text": "50",
+        "rationale": "This multiplies by 5 instead of using it as an exponent."
       },
       {
         "id": "B",
-        "text": "P(t) = 2000·4^(3t)",
-        "rationale": "The population multiplies once every 3 hours, so the exponent is t/3."
+        "text": "120",
+        "rationale": "This adds the change of the last month once more. The value is multiplied by 2, not changed by a fixed amount."
       },
       {
         "id": "C",
-        "text": "P(t) = 2000·4^(t/3)",
-        "rationale": "Correct."
+        "text": "80",
+        "rationale": "That is the value at x = 4, where the graph ends."
       },
       {
         "id": "D",
-        "text": "P(t) = 2000·4^t",
-        "rationale": "That would be quadruples every hour, not every 3 hours."
+        "text": "160",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In t hours there are t/3 periods, each multiplying by 4: P(t) = 2000·4^(t/3).",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Each month the value becomes twice as great, so f(x) = 5·2^x. At x = 5 it is 5 × 2^5 = 160.",
+    "estimated_time_seconds": 105,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "graph",
+      "predict",
+      "family:sg_exponential"
     ],
-    "answer_verification": "model P(t) = 2000·4^(t/3)"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "Time (months)",
+        "y_label": "Users",
+        "x_min": 0,
+        "x_max": 5,
+        "y_min": 0,
+        "y_max": 90,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                0,
+                5
+              ],
+              [
+                0.1,
+                5.36
+              ],
+              [
+                0.2,
+                5.74
+              ],
+              [
+                0.3,
+                6.16
+              ],
+              [
+                0.4,
+                6.6
+              ],
+              [
+                0.5,
+                7.07
+              ],
+              [
+                0.6,
+                7.58
+              ],
+              [
+                0.7,
+                8.12
+              ],
+              [
+                0.8,
+                8.71
+              ],
+              [
+                0.9,
+                9.33
+              ],
+              [
+                1,
+                10
+              ],
+              [
+                1.1,
+                10.72
+              ],
+              [
+                1.2,
+                11.49
+              ],
+              [
+                1.3,
+                12.31
+              ],
+              [
+                1.4,
+                13.2
+              ],
+              [
+                1.5,
+                14.14
+              ],
+              [
+                1.6,
+                15.16
+              ],
+              [
+                1.7,
+                16.25
+              ],
+              [
+                1.8,
+                17.41
+              ],
+              [
+                1.9,
+                18.66
+              ],
+              [
+                2,
+                20
+              ],
+              [
+                2.1,
+                21.44
+              ],
+              [
+                2.2,
+                22.97
+              ],
+              [
+                2.3,
+                24.62
+              ],
+              [
+                2.4,
+                26.39
+              ],
+              [
+                2.5,
+                28.28
+              ],
+              [
+                2.6,
+                30.31
+              ],
+              [
+                2.7,
+                32.49
+              ],
+              [
+                2.8,
+                34.82
+              ],
+              [
+                2.9,
+                37.32
+              ],
+              [
+                3,
+                40
+              ],
+              [
+                3.1,
+                42.87
+              ],
+              [
+                3.2,
+                45.95
+              ],
+              [
+                3.3,
+                49.25
+              ],
+              [
+                3.4,
+                52.78
+              ],
+              [
+                3.5,
+                56.57
+              ],
+              [
+                3.6,
+                60.63
+              ],
+              [
+                3.7,
+                64.98
+              ],
+              [
+                3.8,
+                69.64
+              ],
+              [
+                3.9,
+                74.64
+              ],
+              [
+                4,
+                80
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 5.0,
+            "label": "(0, 5)"
+          },
+          {
+            "x": 1,
+            "y": 10.0,
+            "label": "(1, 10)"
+          },
+          {
+            "x": 2,
+            "y": 20.0,
+            "label": "(2, 20)"
+          }
+        ],
+        "alt": "The curve runs from (0, 5), up to (4, 80), passing through (1, 10), (2, 20), (3, 40). Point (0, 5) is at (0, 5). Point (1, 10) is at (1, 10). Point (2, 20) is at (2, 20). Horizontal axis: Time (months), 0 to 5. Vertical axis: Users, 0 to 90."
+      }
+    },
+    "answer_verification": "val=160"
   },
   {
     "question_id": "psat-math-exponential-hard-q19",
@@ -887,30 +1308,30 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "growth_decay",
-    "prompt": "The function P(t) = 120(1.4)^(4t) gives the number of fish in a lake t years after it was first measured. According to the function, the value increases by 40% every m months, where m is a constant. What is the value of m?",
+    "prompt": "The function P(t) = 400(1.05)^(6t) gives the number of fish in a lake t years after it was first measured. According to the function, the value increases by 5% every m months, where m is a constant. What is the value of m?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 2,
       "accepted": [
-        "3"
+        "2"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 4,
-          "note": "The value increases 4 times a year, so each period is 1/4 of a year."
+          "value": 6,
+          "note": "The value increases 6 times a year, so each period is 1/6 of a year."
         },
         {
-          "value": 48,
-          "note": "Divide 12 by 4; do not multiply."
+          "value": 72,
+          "note": "Divide 12 by 6; do not multiply."
         },
         {
           "value": 12,
-          "note": "The exponent is 4t, not t, so the period is shorter than a year."
+          "note": "The exponent is 6t, not t, so the period is shorter than a year."
         }
       ]
     },
-    "explanation": "The value increases by 40% each time 4t grows by 1, which is every 1/4 of a year. That is 12/4 = 3 months, so m = 3.",
+    "explanation": "The value increases by 5% each time 6t grows by 1, which is every 1/6 of a year. That is 12/6 = 2 months, so m = 2.",
     "estimated_time_seconds": 110,
     "tags": [
       "exponential",
@@ -918,7 +1339,7 @@
       "grid-in",
       "family:ty_growth_exponent"
     ],
-    "answer_verification": "answer=3"
+    "answer_verification": "answer=2"
   },
   {
     "question_id": "psat-math-exponential-hard-q20",
@@ -932,38 +1353,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "growth_decay",
-    "prompt": "The function f(t) = 150(0.95)^t models the mass, in grams, of a yeast culture t hours after it was first measured. Which statement best interprets the number 0.95 in this model?",
+    "prompt": "The number of users of an old app is 500 and decreases by 25% each month. How many users will there be after 3 months? (Round to the nearest whole number if necessary.)",
     "choices": [
       {
         "id": "A",
-        "text": "Each hour, the quantity decreases by 95% of what it was the previous hour.",
-        "rationale": "The change is 5%, the difference between 0.95 and 1."
+        "text": "375",
+        "rationale": "That is after only one month."
       },
       {
         "id": "B",
-        "text": "Each hour, the quantity decreases by 0.95 grams compared with the previous hour.",
-        "rationale": "The base is a multiplier, not an amount added or removed."
+        "text": "158",
+        "rationale": "That is after 4 months."
       },
       {
         "id": "C",
-        "text": "Each hour, the quantity is 0.95 times what it was the previous hour.",
-        "rationale": "Correct."
+        "text": "125",
+        "rationale": "This takes 25% of the first 500 every time. Each month, the 25% is of the new number."
       },
       {
         "id": "D",
-        "text": "When t = 0, the quantity is 0.95.",
-        "rationale": "The initial value is 150, the coefficient."
+        "text": "211",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "In f(t) = a·b^t, the base b = 0.95 is the factor applied each hour: a 5% decrease.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "A decrease of 25% multiplies the number by 0.75 each month: 500 × 0.75^3 ≈ 211.",
+    "estimated_time_seconds": 95,
     "tags": [
       "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "percent",
+      "family:ex_value"
     ],
-    "answer_verification": "base=0.95"
+    "answer_verification": "500*(3/4)^3=210.94"
   }
 ]

@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 5)(x + 6)) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 3/((x + 3)(x + 6)) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "ln(36/35)",
+        "text": "ln(8/7)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "ln(35/36)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(14/9)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "C",
-        "text": "ln(7/5)",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "ln(7/8)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "D",
-        "text": "ln(6/5)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "ln(4/3)",
+        "rationale": "That is only the part with 1/(x + 3). Subtract the part with 1/(x + 6)."
       }
     ],
     "correct_choice": "A",
-    "explanation": "1/((x + 5)(x + 6)) = 1/(x + 5) − 1/(x + 6). Integrating from 0 to 1 gives ln(6/5) − ln(7/6) = ln(36/35).",
+    "explanation": "3/((x + 3)(x + 6)) = 1/(x + 3) − 1/(x + 6). An antiderivative is ln[(x + 3)/(x + 6)]. From 0 to 1 this gives ln(4/7) − ln(1/2) = ln(8/7).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln(36/35)"
+    "answer_verification": "ln(8/7)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0002",
@@ -54,38 +54,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(2) = 5, and the integral of f from 0 to 2 is −6. What is the integral of x·f′(x) from 0 to 2?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 2/x^(3/2) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "0",
+        "rationale": "The function is positive, so the value cannot be 0."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "4",
+        "rationale": "The antiderivative does not approach a finite value as x approaches 0."
       },
       {
         "id": "C",
-        "text": "10",
-        "rationale": "Subtract the integral of f."
+        "text": "The integral diverges.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "−4",
+        "rationale": "That puts in the two limits as if the function were defined at 0. The antiderivative has no finite value there."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 2 − ∫f = 2(5) − (−6) = 16.",
+    "correct_choice": "C",
+    "explanation": "The exponent 3/2 is not less than 1. The antiderivative is unbounded as x approaches 0 from the right, so the integral diverges.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "The integral diverges."
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0003",
@@ -98,38 +98,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = 1, and the integral of f from 0 to 1 is 4. What is the integral of x·f′(x) from 0 to 1?",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 1/((x + 2)(x + 3)) from x = 0 to x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "Correct."
+        "text": "ln(5/2)",
+        "rationale": "That is only the part with 1/(x + 2). Subtract the part with 1/(x + 3)."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Subtract the integral of f."
+        "text": "ln 5",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "ln(5/4)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "ln(4/5)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(1) − (4) = −3.",
+    "correct_choice": "C",
+    "explanation": "1/((x + 2)(x + 3)) = 1/(x + 2) − 1/(x + 3). An antiderivative is ln[(x + 2)/(x + 3)]. From 0 to 3 this gives ln(5/6) − ln(2/3) = ln(5/4).",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "partial-fractions",
+      "family:bi_partial"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "ln(5/4)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0004",
@@ -143,37 +143,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 8)(x + 9)) from x = 0 to x = 1?",
+    "prompt": "What is the value of the integral of 1/((x + 2)(x + 3)) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "ln(80/81)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(3/2)",
+        "rationale": "That is only the part with 1/(x + 2). Subtract the part with 1/(x + 3)."
       },
       {
         "id": "B",
-        "text": "ln(5/4)",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "ln(9/8)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "ln(9/8)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "ln 2",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "D",
-        "text": "ln(81/80)",
-        "rationale": "Correct."
+        "text": "ln(8/9)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1/((x + 8)(x + 9)) = 1/(x + 8) − 1/(x + 9). Integrating from 0 to 1 gives ln(9/8) − ln(10/9) = ln(81/80).",
+    "correct_choice": "B",
+    "explanation": "1/((x + 2)(x + 3)) = 1/(x + 2) − 1/(x + 3). An antiderivative is ln[(x + 2)/(x + 3)]. From 0 to 1 this gives ln(3/4) − ln(2/3) = ln(9/8).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "ln(81/80)"
+    "answer_verification": "ln(9/8)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0005",
@@ -186,38 +186,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = −2, and the integral of f from 0 to 3 is −3. What is the integral of x·f′(x) from 0 to 3?",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 3/((x + 2)(x + 5)) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Subtract the integral of f."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
-      },
-      {
-        "id": "C",
-        "text": "−3",
+        "text": "ln(5/4)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "ln(4/5)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
+      },
+      {
+        "id": "C",
+        "text": "ln(9/5)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
+      },
+      {
         "id": "D",
-        "text": "−9",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "ln(3/2)",
+        "rationale": "That is only the part with 1/(x + 2). Subtract the part with 1/(x + 5)."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(−2) − (−3) = −3.",
+    "correct_choice": "A",
+    "explanation": "3/((x + 2)(x + 5)) = 1/(x + 2) − 1/(x + 5). An antiderivative is ln[(x + 2)/(x + 5)]. From 0 to 1 this gives ln(1/2) − ln(2/5) = ln(5/4).",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "partial-fractions",
+      "family:bi_partial"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "ln(5/4)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0006",
@@ -230,38 +230,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = −4, and the integral of f from 0 to 1 is 9. What is the integral of x·f′(x) from 0 to 1?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 2/x^(3/4) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−7",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "−13",
+        "text": "8",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 3/4 is less than 1, so the area is finite."
+      },
+      {
         "id": "C",
-        "text": "5",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "1/2",
+        "rationale": "Divide by the new exponent, 1/4. Do not multiply by it."
       },
       {
         "id": "D",
-        "text": "−4",
-        "rationale": "Subtract the integral of f."
+        "text": "2",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 1/4."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(−4) − (9) = −13.",
+    "correct_choice": "A",
+    "explanation": "An antiderivative is 8x^(1/4). At x = 0 it is 0, and at x = 1 it is 8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "val=-13"
+    "answer_verification": "8"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0007",
@@ -274,38 +274,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(4) = −2, and the integral of f from 0 to 4 is 0. What is the integral of x·f′(x) from 0 to 4?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 2/√x from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−8",
-        "rationale": "Correct."
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 1/2 is less than 1, so the area is finite."
       },
       {
         "id": "B",
-        "text": "−2",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "2",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 1/2."
       },
       {
         "id": "C",
-        "text": "−6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "1",
+        "rationale": "Divide by the new exponent, 1/2. Do not multiply by it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 4 − ∫f = 4(−2) − (0) = −8.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative is 4x^(1/2). At x = 0 it is 0, and at x = 1 it is 4.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "val=-8"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0008",
@@ -318,38 +318,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = −4, and the integral of f from 0 to 3 is 7. What is the integral of x·f′(x) from 0 to 3?",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 2/((x + 3)(x + 5)) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−19",
+        "text": "ln(10/9)",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−12",
-        "rationale": "Subtract the integral of f."
+        "text": "ln(8/5)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "C",
-        "text": "−5",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "ln(9/10)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "D",
-        "text": "−11",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "ln(4/3)",
+        "rationale": "That is only the part with 1/(x + 3). Subtract the part with 1/(x + 5)."
       }
     ],
     "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(−4) − (7) = −19.",
+    "explanation": "2/((x + 3)(x + 5)) = 1/(x + 3) − 1/(x + 5). An antiderivative is ln[(x + 3)/(x + 5)]. From 0 to 1 this gives ln(2/3) − ln(3/5) = ln(10/9).",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "partial-fractions",
+      "family:bi_partial"
     ],
-    "answer_verification": "val=-19"
+    "answer_verification": "ln(10/9)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0009",
@@ -362,38 +362,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 9)(x + 10)) from x = 0 to x = 1?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 1/x^(2/3) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "ln(10/9)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "text": "1/3",
+        "rationale": "Divide by the new exponent, 1/3. Do not multiply by it."
       },
       {
         "id": "B",
-        "text": "ln(11/9)",
-        "rationale": "Evaluate both logarithms at both limits."
+        "text": "1",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 1/3."
       },
       {
         "id": "C",
-        "text": "ln(99/100)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 2/3 is less than 1, so the area is finite."
       },
       {
         "id": "D",
-        "text": "ln(100/99)",
+        "text": "3",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "1/((x + 9)(x + 10)) = 1/(x + 9) − 1/(x + 10). Integrating from 0 to 1 gives ln(10/9) − ln(11/10) = ln(100/99).",
+    "explanation": "An antiderivative is 3x^(1/3). At x = 0 it is 0, and at x = 1 it is 3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "partial-fractions",
-      "family:bi_partial"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "ln(100/99)"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0010",
@@ -407,37 +407,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(2) = −5, and the integral of f from 0 to 2 is 3. What is the integral of x·f′(x) from 0 to 2?",
+    "prompt": "A function f has a continuous derivative, f(1) = −3, and the integral of f from 0 to 1 is −1. What is the integral of x·f′(x) from 0 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "−19",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−4",
+        "rationale": "The integral of f is subtracted, not added."
       },
       {
         "id": "B",
-        "text": "−37",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−3/2",
+        "rationale": "x and f′ cannot be integrated separately and multiplied."
       },
       {
         "id": "C",
-        "text": "−25",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "2",
+        "rationale": "The two parts have changed places."
       },
       {
         "id": "D",
-        "text": "−13",
+        "text": "−2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 2 − ∫f = 2(−5) − (3) = −13.",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 1, minus the integral of f: 1·(−3) − (−1) = −2.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "val=-13"
+    "answer_verification": "-2"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0011",
@@ -450,38 +450,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 5, and the integral of f from 0 to 3 is −8. What is the integral of x·f′(x) from 0 to 3?",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 1/((x + 2)(x + 3)) from x = 0 to x = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "ln(5/6)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "Subtract the integral of f."
+        "text": "ln(6/5)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "ln(10/3)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "ln 2",
+        "rationale": "That is only the part with 1/(x + 2). Subtract the part with 1/(x + 3)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(5) − (−8) = 23.",
+    "correct_choice": "B",
+    "explanation": "1/((x + 2)(x + 3)) = 1/(x + 2) − 1/(x + 3). An antiderivative is ln[(x + 2)/(x + 3)]. From 0 to 2 this gives ln(4/5) − ln(2/3) = ln(6/5).",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "partial-fractions",
+      "family:bi_partial"
     ],
-    "answer_verification": "val=23"
+    "answer_verification": "ln(6/5)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0012",
@@ -495,37 +495,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = −4, and the integral of f from 0 to 3 is −3. What is the integral of x·f′(x) from 0 to 3?",
+    "prompt": "A function f has a continuous derivative, f(2) = 5, and the integral of f from 0 to 2 is 4. What is the integral of x·f′(x) from 0 to 2?",
     "choices": [
       {
         "id": "A",
-        "text": "−9",
-        "rationale": "Correct."
+        "text": "14",
+        "rationale": "The integral of f is subtracted, not added."
       },
       {
         "id": "B",
-        "text": "−15",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "1",
+        "rationale": "The first part is x·f(x) at x = 2, which is 2·5."
       },
       {
         "id": "C",
-        "text": "−12",
-        "rationale": "Subtract the integral of f."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−21",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "10",
+        "rationale": "The integral of f has to be subtracted."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(−4) − (−3) = −9.",
+    "correct_choice": "C",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 2, minus the integral of f: 2·5 − 4 = 6.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "val=-9"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0013",
@@ -538,38 +538,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 1, and the integral of f from 0 to 3 is 8. What is the integral of x·f′(x) from 0 to 3?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 3/x^(1/3) from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
         "text": "3",
-        "rationale": "Subtract the integral of f."
+        "rationale": "That is the function at x = 1. The antiderivative divides by 2/3."
       },
       {
         "id": "B",
-        "text": "−7",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 1/3 is less than 1, so the area is finite."
       },
       {
         "id": "C",
-        "text": "−5",
+        "text": "9/2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "11",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "2",
+        "rationale": "Divide by the new exponent, 2/3. Do not multiply by it."
       }
     ],
     "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(1) − (8) = −5.",
+    "explanation": "An antiderivative is (9/2)x^(2/3). At x = 0 it is 0, and at x = 1 it is 9/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "9/2"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0014",
@@ -583,172 +583,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 4, and the integral of f from 0 to 3 is 2. What is the integral of x·f′(x) from 0 to 3?",
+    "prompt": "A function f has a continuous derivative, f(1) = 2, and the integral of f from 0 to 1 is 6. What is the integral of x·f′(x) from 0 to 1?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Subtract the integral of f."
+        "text": "2",
+        "rationale": "The integral of f has to be subtracted."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "The parts formula subtracts the integral of f."
-      },
-      {
-        "id": "C",
-        "text": "10",
+        "text": "−4",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "4",
+        "rationale": "The two parts have changed places."
+      },
+      {
         "id": "D",
-        "text": "2",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "8",
+        "rationale": "The integral of f is subtracted, not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(4) − (2) = 10.",
+    "correct_choice": "B",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 1, minus the integral of f: 1·2 − 6 = −4.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "-4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 2, and the integral of f from 0 to 3 is 6. What is the integral of x·f′(x) from 0 to 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−4",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Subtract the integral of f."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "12",
-        "rationale": "The parts formula subtracts the integral of f."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(2) − (6) = 0.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "family:bi_parts"
-    ],
-    "answer_verification": "val=0"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-hard-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(1) = −4, and the integral of f from 0 to 1 is −3. What is the integral of x·f′(x) from 0 to 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−7",
-        "rationale": "The parts formula subtracts the integral of f."
-      },
-      {
-        "id": "B",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Subtract the integral of f."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 1 − ∫f = 1(−4) − (−3) = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "by-parts",
-      "family:bi_parts"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-hard-b0017",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "integration_techniques",
-    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "partial_fractions",
-    "prompt": "What is the value of the integral of 1/((x + 3)(x + 4)) from x = 0 to x = 1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "ln(15/16)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
-      },
-      {
-        "id": "B",
-        "text": "ln(16/15)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "ln(4/3)",
-        "rationale": "Subtract the second partial fraction's contribution."
-      },
-      {
-        "id": "D",
-        "text": "ln(5/3)",
-        "rationale": "Evaluate both logarithms at both limits."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "1/((x + 3)(x + 4)) = 1/(x + 3) − 1/(x + 4). Integrating from 0 to 1 gives ln(4/3) − ln(5/4) = ln(16/15).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "partial-fractions",
-      "family:bi_partial"
-    ],
-    "answer_verification": "ln(16/15)"
-  },
-  {
-    "question_id": "apcalcbc-calc-integration-techniques-hard-b0018",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -763,33 +631,165 @@
     "choices": [
       {
         "id": "A",
+        "text": "ln(48/49)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
+      },
+      {
+        "id": "B",
         "text": "ln(49/48)",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "ln(4/3)",
-        "rationale": "Evaluate both logarithms at both limits."
-      },
-      {
         "id": "C",
-        "text": "ln(48/49)",
-        "rationale": "The value is positive: the integrand is positive on the interval."
+        "text": "ln(4/3)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
       },
       {
         "id": "D",
         "text": "ln(7/6)",
-        "rationale": "Subtract the second partial fraction's contribution."
+        "rationale": "That is only the part with 1/(x + 6). Subtract the part with 1/(x + 7)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1/((x + 6)(x + 7)) = 1/(x + 6) − 1/(x + 7). Integrating from 0 to 1 gives ln(7/6) − ln(8/7) = ln(49/48).",
+    "correct_choice": "B",
+    "explanation": "1/((x + 6)(x + 7)) = 1/(x + 6) − 1/(x + 7). An antiderivative is ln[(x + 6)/(x + 7)]. From 0 to 1 this gives ln(7/8) − ln(6/7) = ln(49/48).",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
     "answer_verification": "ln(49/48)"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-hard-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 3/((x + 5)(x + 8)) from x = 0 to x = 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "ln(7/5)",
+        "rationale": "That is only the part with 1/(x + 5). Subtract the part with 1/(x + 8)."
+      },
+      {
+        "id": "B",
+        "text": "ln(28/25)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "ln(7/4)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
+      },
+      {
+        "id": "D",
+        "text": "ln(25/28)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "3/((x + 5)(x + 8)) = 1/(x + 5) − 1/(x + 8). An antiderivative is ln[(x + 5)/(x + 8)]. From 0 to 2 this gives ln(7/10) − ln(5/8) = ln(28/25).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "partial-fractions",
+      "family:bi_partial"
+    ],
+    "answer_verification": "ln(28/25)"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-hard-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integration_by_parts",
+    "prompt": "A function f has a continuous derivative, f(2) = −5, and the integral of f from 0 to 2 is −8. What is the integral of x·f′(x) from 0 to 2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−18",
+        "rationale": "The integral of f is subtracted, not added."
+      },
+      {
+        "id": "B",
+        "text": "3",
+        "rationale": "The first part is x·f(x) at x = 2, which is 2·(−5)."
+      },
+      {
+        "id": "C",
+        "text": "−10",
+        "rationale": "The integral of f has to be subtracted."
+      },
+      {
+        "id": "D",
+        "text": "−2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Take u = x and dv = f′(x) dx. The integral is [x·f(x)] from 0 to 2, minus the integral of f: 2·(−5) − (−8) = −2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "by-parts",
+      "family:bi_parts"
+    ],
+    "answer_verification": "-2"
+  },
+  {
+    "question_id": "apcalcbc-calc-integration-techniques-hard-b0018",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "integration_techniques",
+    "lesson_id": "apcalcbc-calc-integration-techniques-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "partial_fractions",
+    "prompt": "What is the value of the integral of 1/((x + 3)(x + 4)) from x = 0 to x = 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "ln 2",
+        "rationale": "That is only the part with 1/(x + 3). Subtract the part with 1/(x + 4)."
+      },
+      {
+        "id": "B",
+        "text": "ln(8/7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "ln(7/2)",
+        "rationale": "The second logarithm is subtracted, because its coefficient is −1."
+      },
+      {
+        "id": "D",
+        "text": "ln(7/8)",
+        "rationale": "The function is positive on the interval, so the value is positive. This one is negative."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "1/((x + 3)(x + 4)) = 1/(x + 3) − 1/(x + 4). An antiderivative is ln[(x + 3)/(x + 4)]. From 0 to 3 this gives ln(6/7) − ln(3/4) = ln(8/7).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "partial-fractions",
+      "family:bi_partial"
+    ],
+    "answer_verification": "ln(8/7)"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0019",
@@ -802,38 +802,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = 3, and the integral of f from 0 to 3 is 1. What is the integral of x·f′(x) from 0 to 3?",
+    "subskill": "improper_integrals",
+    "prompt": "What is the value of the integral of 3/√x from x = 0 to x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "3/2",
+        "rationale": "Divide by the new exponent, 1/2. Do not multiply by it."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "Subtract the integral of f."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
+        "text": "3",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 1/2."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "The integral diverges.",
+        "rationale": "The function is unbounded near 0, but the exponent 1/2 is less than 1, so the area is finite."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(3) − (1) = 8.",
+    "correct_choice": "B",
+    "explanation": "An antiderivative is 6x^(1/2). At x = 0 it is 0, and at x = 1 it is 6.",
     "estimated_time_seconds": 80,
     "tags": [
-      "by-parts",
-      "family:bi_parts"
+      "improper",
+      "family:bi_improper"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-hard-b0020",
@@ -847,36 +847,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "A function f has a continuous derivative, f(3) = −2, and the integral of f from 0 to 3 is 4. What is the integral of x·f′(x) from 0 to 3?",
+    "prompt": "What is the value of the integral of x⁴ ln x from x = 1 to x = e?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "The parts formula subtracts the integral of f."
+        "text": "(4e⁵ − 1)/25",
+        "rationale": "At x = 1 the second part is −1/25, and it is subtracted: that gives a plus."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "The boundary term is x·f(x) at the upper limit."
-      },
-      {
-        "id": "C",
-        "text": "−10",
+        "text": "(4e⁵ + 1)/25",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "e⁵/5",
+        "rationale": "That is only uv. The integral of v du has to be subtracted."
+      },
+      {
         "id": "D",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(6e⁵ − 1)/25",
+        "rationale": "The integral of v du is subtracted, not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "With u = x, dv = f′ dx: [x·f(x)] from 0 to 3 − ∫f = 3(−2) − (4) = −10.",
+    "correct_choice": "B",
+    "explanation": "Take u = ln x and dv = x⁴ dx. An antiderivative is (x⁵/5) ln x − x⁵/25. At e it is 4e⁵/25, and at 1 it is −1/25.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
+      "logarithm",
       "family:bi_parts"
     ],
-    "answer_verification": "val=-10"
+    "answer_verification": "(4e⁵ + 1)/25"
   }
 ]

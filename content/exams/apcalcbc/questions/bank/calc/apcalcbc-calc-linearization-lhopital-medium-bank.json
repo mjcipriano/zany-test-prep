@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(5x) − 1 − 5x) / (2x²) as x approaches 0?",
+    "prompt": "What is the limit of (e^(4x) − 1 − 4x) / (6x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "5/2",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "B",
-        "text": "25/2",
-        "rationale": "The second derivative of 2x² is 4."
+        "text": "2/3",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "C",
-        "text": "25/4",
+        "text": "4/3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "1/3",
+        "rationale": "Each derivative of e^(4x) brings out a factor of 4, so 4·4."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Two applications of L'Hôpital's rule give 25e^(5x) / 4, which tends to 25/4.",
+    "explanation": "Using L'Hôpital's rule twice gives 16e^(4x) / 12, which tends to 16/12 = 4/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "lhopital",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=25/4"
+    "answer_verification": "4/3"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0002",
@@ -56,38 +56,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(6x) − 1 − 6x) / (2x²) as x approaches 0?",
+    "prompt": "What is the limit of ln(1 + 5x) / sin(2x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "The second derivative of 2x² is 4."
+        "text": "2/5",
+        "rationale": "The 5 comes from the numerator, so it goes on top."
       },
       {
         "id": "B",
         "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
       },
       {
         "id": "C",
-        "text": "9",
+        "text": "5/2",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
+        "text": "1/2",
+        "rationale": "The chain rule brings out a factor of 5 on top."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Two applications of L'Hôpital's rule give 36e^(6x) / 4, which tends to 9.",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [5/(1 + 5x)]/[2 cos(2x)], which tends to 5/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
       "lhopital",
-      "family:ca_lhopital_forms"
+      "family:ca_lhopital"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "5/2"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0003",
@@ -100,41 +99,86 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 5x) / sin(4x) as x approaches 0?",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(4x) − 1 − 4x) / (3x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "5/4",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "B",
-        "text": "4/5",
-        "rationale": "Check the constants produced by the chain rule."
+        "text": "2/3",
+        "rationale": "Each derivative of e^(4x) brings out a factor of 4, so 4·4."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
+        "text": "16/3",
+        "rationale": "The second derivative of 3x² is 6, not 3."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
+        "text": "8/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives (5/(1 + 5x)) / (4cos(4x)), which tends to 5/4.",
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule twice gives 16e^(4x) / 6, which tends to 16/6 = 8/3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "lhospital",
-      "family:ca_lhopital"
+      "limits",
+      "lhopital",
+      "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=5/4"
+    "answer_verification": "8/3"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0004",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 9, what is the approximation for √7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1/3",
+        "rationale": "That is the change along the line. Add it to √9 = 3."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Multiply the change in x by the slope, 1/6."
+      },
+      {
+        "id": "C",
+        "text": "7/3",
+        "rationale": "The slope of √x is 1/(2√x), not 1/√x."
+      },
+      {
+        "id": "D",
+        "text": "8/3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "L(x) = 3 + (1/6)(x − 9). At x = 7 that is 8/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "8/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0005",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -149,258 +193,36 @@
     "choices": [
       {
         "id": "A",
-        "text": "10/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8/3",
-        "rationale": "Add slope × change with the correct sign."
-      },
-      {
-        "id": "C",
-        "text": "11/3",
-        "rationale": "The slope of √x is 1/(2√x)."
-      },
-      {
-        "id": "D",
-        "text": "5",
-        "rationale": "Multiply the change by the slope."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "L(x) = 3 + (1/6)(x − 9); at x = 11 that is 10/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "linearization",
-      "family:ca_linearization"
-    ],
-    "answer_verification": "val=10/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0005",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 3x) / sin(2x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "C",
-        "text": "2/3",
-        "rationale": "Check the constants produced by the chain rule."
-      },
-      {
-        "id": "D",
-        "text": "3/2",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The form is 0/0. Differentiating gives (3/(1 + 3x)) / (2cos(2x)), which tends to 3/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=3/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0006",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(7x) − 1 − 7x) / (4x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "49/8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      },
-      {
-        "id": "C",
-        "text": "49/4",
-        "rationale": "The second derivative of 4x² is 8."
-      },
-      {
-        "id": "D",
-        "text": "7/4",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Two applications of L'Hôpital's rule give 49e^(7x) / 8, which tends to 49/8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=49/8"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0007",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(5x) − 1 − 5x) / (3x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25/6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "25/3",
-        "rationale": "The second derivative of 3x² is 6."
-      },
-      {
-        "id": "C",
-        "text": "5/3",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Two applications of L'Hôpital's rule give 25e^(5x) / 6, which tends to 25/6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=25/6"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0008",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 2x) / sin(8x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "C",
-        "text": "1/4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Check the constants produced by the chain rule."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The form is 0/0. Differentiating gives (2/(1 + 2x)) / (8cos(8x)), which tends to 1/4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=1/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0009",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "Using the line tangent to y = √x at x = 4, what is the approximation for √6?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/2",
-        "rationale": "Correct."
+        "text": "28/9",
+        "rationale": "The slope is 1/(2√9) = 1/6, not 1/(2·9)."
       },
       {
         "id": "B",
         "text": "3",
-        "rationale": "The slope of √x is 1/(2√x)."
+        "rationale": "That is √9. The tangent line rises from there."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Multiply the change by the slope."
+        "text": "10/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Add slope × change with the correct sign."
+        "text": "8/3",
+        "rationale": "The change in x is 2. Check the sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "L(x) = 2 + (1/4)(x − 4); at x = 6 that is 5/2.",
+    "correct_choice": "C",
+    "explanation": "L(x) = 3 + (1/6)(x − 9). At x = 11 that is 10/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "linearization",
       "family:ca_linearization"
     ],
-    "answer_verification": "val=5/2"
+    "answer_verification": "10/3"
   },
   {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0010",
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0006",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -415,8 +237,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "49/3",
-        "rationale": "The second derivative of 3x² is 6."
+        "text": "0",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "B",
@@ -426,26 +248,26 @@
       {
         "id": "C",
         "text": "7/3",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "7/6",
+        "rationale": "Each derivative of e^(7x) brings out a factor of 7, so 7·7."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Two applications of L'Hôpital's rule give 49e^(7x) / 6, which tends to 49/6.",
+    "explanation": "Using L'Hôpital's rule twice gives 49e^(7x) / 6, which tends to 49/6.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "lhopital",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=49/6"
+    "answer_verification": "49/6"
   },
   {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0011",
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0007",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -455,263 +277,41 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 7x) / sin(4x) as x approaches 0?",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 9, what is the approximation for √12?",
     "choices": [
       {
         "id": "A",
-        "text": "7/4",
-        "rationale": "Correct."
+        "text": "5/2",
+        "rationale": "The change in x is 3. Check the sign."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
+        "text": "3",
+        "rationale": "That is √9. The tangent line rises from there."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
+        "text": "19/6",
+        "rationale": "The slope is 1/(2√9) = 1/6, not 1/(2·9)."
       },
       {
         "id": "D",
-        "text": "4/7",
-        "rationale": "Check the constants produced by the chain rule."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives (7/(1 + 7x)) / (4cos(4x)), which tends to 7/4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=7/4"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0012",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(5x) − 1 − 5x) / (6x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      },
-      {
-        "id": "B",
-        "text": "25/6",
-        "rationale": "The second derivative of 6x² is 12."
-      },
-      {
-        "id": "C",
-        "text": "5/6",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
-      },
-      {
-        "id": "D",
-        "text": "25/12",
+        "text": "7/2",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Two applications of L'Hôpital's rule give 25e^(5x) / 12, which tends to 25/12.",
+    "explanation": "L(x) = 3 + (1/6)(x − 9). At x = 12 that is 7/2.",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
-      "lhopital",
-      "family:ca_lhopital_forms"
+      "linearization",
+      "family:ca_linearization"
     ],
-    "answer_verification": "val=25/12"
+    "answer_verification": "7/2"
   },
   {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0013",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 5x) / sin(2x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2/5",
-        "rationale": "Check the constants produced by the chain rule."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "C",
-        "text": "5/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "The form is 0/0. Differentiating gives (5/(1 + 5x)) / (2cos(2x)), which tends to 5/2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=5/2"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0014",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 7x) / sin(6x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7/6",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "D",
-        "text": "6/7",
-        "rationale": "Check the constants produced by the chain rule."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives (7/(1 + 7x)) / (6cos(6x)), which tends to 7/6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=7/6"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0015",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(4x) − 1 − 4x) / (5x²) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4/5",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
-      },
-      {
-        "id": "B",
-        "text": "16/5",
-        "rationale": "The second derivative of 5x² is 10."
-      },
-      {
-        "id": "C",
-        "text": "8/5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Two applications of L'Hôpital's rule give 16e^(4x) / 10, which tends to 8/5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "lhopital",
-      "family:ca_lhopital_forms"
-    ],
-    "answer_verification": "val=8/5"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0016",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "differentiation_context",
-    "skill": "linearization_lhopital",
-    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 2x) / sin(6x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3",
-        "rationale": "Check the constants produced by the chain rule."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The form is 0/0. Differentiating gives (2/(1 + 2x)) / (6cos(6x)), which tends to 1/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "lhospital",
-      "family:ca_lhopital"
-    ],
-    "answer_verification": "val=1/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0017",
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0008",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -726,34 +326,431 @@
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "1/6",
+        "rationale": "Each derivative of e^(3x) brings out a factor of 3."
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "The second derivative of 3x² is 6."
+        "text": "3/2",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "The form is still 0/0 after one step; apply the rule again."
+        "text": "2/3",
+        "rationale": "The derivatives of the numerator go on top."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "Each derivative of e^(3x) brings out a factor of 3, so 3·3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Two applications of L'Hôpital's rule give 9e^(3x) / 6, which tends to 3/2.",
+    "correct_choice": "B",
+    "explanation": "Using L'Hôpital's rule twice gives 9e^(3x) / 6, which tends to 9/6 = 3/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
       "lhopital",
       "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=3/2"
+    "answer_verification": "3/2"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0009",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of ln(1 + 4x) / sin(5x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "The chain rule brings out a factor of 5 below."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Top and bottom tend to 0 at different rates."
+      },
+      {
+        "id": "C",
+        "text": "4/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5/4",
+        "rationale": "The 4 comes from the numerator, so it goes on top."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [4/(1 + 4x)]/[5 cos(5x)], which tends to 4/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "4/5"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0010",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 49, what is the approximation for √52?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "689/98",
+        "rationale": "The slope is 1/(2√49) = 1/14, not 1/(2·49)."
+      },
+      {
+        "id": "B",
+        "text": "52/7",
+        "rationale": "The slope of √x is 1/(2√x), not 1/√x."
+      },
+      {
+        "id": "C",
+        "text": "101/14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "95/14",
+        "rationale": "The change in x is 3. Check the sign."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "L(x) = 7 + (1/14)(x − 49). At x = 52 that is 101/14.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "101/14"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0011",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of ln(1 + 5x) / sin(7x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      },
+      {
+        "id": "B",
+        "text": "1/7",
+        "rationale": "The chain rule brings out a factor of 5 on top."
+      },
+      {
+        "id": "C",
+        "text": "5/42",
+        "rationale": "Substitute x = 0 after differentiating: 1 + 0 = 1."
+      },
+      {
+        "id": "D",
+        "text": "5/7",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [5/(1 + 5x)]/[7 cos(7x)], which tends to 5/7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "5/7"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0012",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 4, what is the approximation for √7?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "Multiply the change in x by the slope, 1/4."
+      },
+      {
+        "id": "B",
+        "text": "11/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "7/2",
+        "rationale": "The slope of √x is 1/(2√x), not 1/√x."
+      },
+      {
+        "id": "D",
+        "text": "5/4",
+        "rationale": "The change in x is 3. Check the sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "L(x) = 2 + (1/4)(x − 4). At x = 7 that is 11/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "11/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0013",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 36, what is the approximation for √38?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "37/6",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "35/6",
+        "rationale": "The change in x is 2. Check the sign."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Multiply the change in x by the slope, 1/12."
+      },
+      {
+        "id": "D",
+        "text": "19/3",
+        "rationale": "The slope of √x is 1/(2√x), not 1/√x."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "L(x) = 6 + (1/12)(x − 36). At x = 38 that is 37/6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "37/6"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0014",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 36, what is the approximation for √37?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "433/72",
+        "rationale": "The slope is 1/(2√36) = 1/12, not 1/(2·36)."
+      },
+      {
+        "id": "B",
+        "text": "73/12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "71/12",
+        "rationale": "The change in x is 1. Check the sign."
+      },
+      {
+        "id": "D",
+        "text": "1/12",
+        "rationale": "That is the change along the line. Add it to √36 = 6."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "L(x) = 6 + (1/12)(x − 36). At x = 37 that is 73/12.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "73/12"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0015",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(3x) − 1 − 3x) / (6x²) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/4",
+        "rationale": "Each derivative of e^(3x) brings out a factor of 3, so 3·3."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4/3",
+        "rationale": "The derivatives of the numerator go on top."
+      },
+      {
+        "id": "D",
+        "text": "3/2",
+        "rationale": "The second derivative of 6x² is 12, not 6."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Using L'Hôpital's rule twice gives 9e^(3x) / 12, which tends to 9/12 = 3/4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "lhopital",
+      "family:ca_lhopital_forms"
+    ],
+    "answer_verification": "3/4"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0016",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = x^(1/3) at x = 64, what is the approximation for 63^(1/3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "That is 64^(1/3). The tangent line changes from there."
+      },
+      {
+        "id": "B",
+        "text": "191/48",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "63/16",
+        "rationale": "The derivative of x^(1/3) is (1/3)x^(−2/3): the 1/3 is missing."
+      },
+      {
+        "id": "D",
+        "text": "193/48",
+        "rationale": "The change in x is −1. Check the sign."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The slope at x = 64 is (1/3)·64^(−2/3) = 1/48. So L(63) = 4 − 1/48 = 191/48.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "linearization",
+      "family:ca_linearization"
+    ],
+    "answer_verification": "191/48"
+  },
+  {
+    "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0017",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "differentiation_context",
+    "skill": "linearization_lhopital",
+    "lesson_id": "apcalcbc-calc-linearization-lhopital-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of ln(1 + 4x) / sin(5x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/5",
+        "rationale": "The chain rule brings out a factor of 4 on top."
+      },
+      {
+        "id": "B",
+        "text": "4/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "5/4",
+        "rationale": "The 4 comes from the numerator, so it goes on top."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [4/(1 + 4x)]/[5 cos(5x)], which tends to 4/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "lhopital",
+      "family:ca_lhopital"
+    ],
+    "answer_verification": "4/5"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0018",
@@ -766,39 +763,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhopital",
-    "prompt": "What is the limit of (e^(2x) − 1 − 2x) / (4x²) as x approaches 0?",
+    "subskill": "linearization",
+    "prompt": "Using the line tangent to y = √x at x = 64, what is the approximation for √62?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "The second derivative of 4x² is 8."
+        "text": "8",
+        "rationale": "That is √64. The tangent line rises from there."
       },
       {
         "id": "B",
-        "text": "21/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "63/8",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "Apply L'Hôpital's rule twice."
+        "text": "511/64",
+        "rationale": "The slope is 1/(2√64) = 1/16, not 1/(2·64)."
       },
       {
         "id": "D",
-        "text": "1/2",
-        "rationale": "Correct."
+        "text": "65/8",
+        "rationale": "The change in x is −2. Check the sign."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Two applications of L'Hôpital's rule give 4e^(2x) / 8, which tends to 1/2.",
+    "correct_choice": "B",
+    "explanation": "L(x) = 8 + (1/16)(x − 64). At x = 62 that is 63/8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "limits",
-      "lhopital",
-      "family:ca_lhopital_forms"
+      "linearization",
+      "family:ca_linearization"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "63/8"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0019",
@@ -811,38 +807,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "linearization",
-    "prompt": "Using the line tangent to y = √x at x = 9, what is the approximation for √8?",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of ln(1 + 2x) / sin(3x) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "19/6",
-        "rationale": "Add slope × change with the correct sign."
+        "text": "0",
+        "rationale": "0/0 does not mean 0. Use L'Hôpital's rule."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Multiply the change by the slope."
+        "text": "1/3",
+        "rationale": "The chain rule brings out a factor of 2 on top."
       },
       {
         "id": "C",
-        "text": "8/3",
-        "rationale": "The slope of √x is 1/(2√x)."
+        "text": "2/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "17/6",
-        "rationale": "Correct."
+        "text": "3/2",
+        "rationale": "The 2 comes from the numerator, so it goes on top."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "L(x) = 3 + (1/6)(x − 9); at x = 8 that is 17/6.",
+    "correct_choice": "C",
+    "explanation": "The form is 0/0. Differentiating top and bottom gives [2/(1 + 2x)]/[3 cos(3x)], which tends to 2/3.",
     "estimated_time_seconds": 80,
     "tags": [
-      "linearization",
-      "family:ca_linearization"
+      "lhopital",
+      "family:ca_lhopital"
     ],
-    "answer_verification": "val=17/6"
+    "answer_verification": "2/3"
   },
   {
     "question_id": "apcalcbc-calc-linearization-lhopital-medium-b0020",
@@ -855,37 +851,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "lhospital",
-    "prompt": "What is the limit of ln(1 + 5x) / sin(3x) as x approaches 0?",
+    "subskill": "lhopital",
+    "prompt": "What is the limit of (e^(5x) − 1 − 5x) / (4x²) as x approaches 0?",
     "choices": [
       {
         "id": "A",
-        "text": "5/3",
-        "rationale": "Correct."
+        "text": "5/4",
+        "rationale": "After one step the form is still 0/0. Use the rule a second time."
       },
       {
         "id": "B",
-        "text": "3/5",
-        "rationale": "Check the constants produced by the chain rule."
+        "text": "5/8",
+        "rationale": "Each derivative of e^(5x) brings out a factor of 5, so 5·5."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "0/0 is indeterminate; apply L'Hospital's rule."
+        "text": "1/8",
+        "rationale": "Each derivative of e^(5x) brings out a factor of 5."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Differentiate top and bottom separately."
+        "text": "25/8",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The form is 0/0. Differentiating gives (5/(1 + 5x)) / (3cos(3x)), which tends to 5/3.",
+    "correct_choice": "D",
+    "explanation": "Using L'Hôpital's rule twice gives 25e^(5x) / 8, which tends to 25/8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "lhospital",
-      "family:ca_lhopital"
+      "limits",
+      "lhopital",
+      "family:ca_lhopital_forms"
     ],
-    "answer_verification": "val=5/3"
+    "answer_verification": "25/8"
   }
 ]

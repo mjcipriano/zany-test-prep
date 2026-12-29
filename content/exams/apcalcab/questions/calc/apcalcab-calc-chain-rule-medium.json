@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(1)?",
+    "prompt": "Using the table, if h(x) = x + f(g(x)), what is h′(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "−16",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "That is h(4), not h′(4)."
       },
       {
         "id": "B",
-        "text": "−4",
-        "rationale": "Multiply by the derivative of the inside function."
+        "text": "2",
+        "rationale": "The derivative of x is 1. Add it."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "Evaluate f′ at g(a), not at a."
+        "text": "6",
+        "rationale": "The derivative of x is 1, not x."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "That is h at the point, not h′."
+        "text": "3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "h′(1) = f′(g(1))·g′(1) = f′(2)·(4) = (−4)(4) = −16.",
+    "correct_choice": "D",
+    "explanation": "h′(x) = 1 + f′(g(x))·g′(x). At x = 4, g(4) = 2: 1 + (−2)(−1) = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -56,36 +56,36 @@
         "rows": [
           [
             "1",
+            "−1",
+            "6",
+            "3",
+            "−3"
+          ],
+          [
             "2",
+            "6",
             "−2",
-            "2",
-            "4"
-          ],
-          [
-            "2",
-            "1",
-            "−4",
             "4",
-            "1"
+            "2"
           ],
           [
             "3",
-            "3",
-            "2",
-            "3",
-            "3"
+            "−5",
+            "5",
+            "1",
+            "5"
           ],
           [
             "4",
-            "3",
-            "−4",
+            "−1",
             "1",
-            "3"
+            "2",
+            "−1"
           ]
         ]
       }
     },
-    "answer_verification": "val=-16"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q02",
@@ -99,37 +99,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (3x + 4)³, what is f′(0)?",
+    "prompt": "If f(x) = (2x − 1)², what is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "Multiply by the derivative of the inside, 3."
+        "text": "9",
+        "rationale": "That is f(2)."
       },
       {
         "id": "B",
-        "text": "576",
-        "rationale": "Lower the exponent by 1."
+        "text": "6",
+        "rationale": "Multiply by the derivative of the inside, 2."
       },
       {
         "id": "C",
-        "text": "64",
-        "rationale": "That is f at the point."
+        "text": "4",
+        "rationale": "The inside stays as it is. Its derivative is a separate factor."
       },
       {
         "id": "D",
-        "text": "144",
+        "text": "12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "f′(x) = 3(3x + 4)²·3; at x = 0 that is 144.",
+    "explanation": "f′(x) = 2(2x − 1)·2. At x = 2 the inside is 3, so f′(2) = 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "family:ch_power"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "12"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q03",
@@ -143,38 +143,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(5x + 6), what is f′(1)?",
+    "prompt": "If f(x) = ln(5x + 5), what is f′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "5/11",
+        "text": "1/3",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1/11",
-        "rationale": "Multiply by the derivative of the inside, 5."
+        "text": "5/2",
+        "rationale": "The whole inside, 5x + 5, goes in the denominator."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Keep the whole inside expression in the denominator."
+        "text": "1/75",
+        "rationale": "The derivative of the inside, 5, is a factor on top."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "The derivative of ln(u) is u′/u."
+        "text": "1/15",
+        "rationale": "Multiply by the derivative of the inside, 5."
       }
     ],
     "correct_choice": "A",
-    "explanation": "f′(x) = 5/(5x + 6), so f′(1) = 5/11.",
+    "explanation": "f′(x) = 5/(5x + 5), so f′(2) = 5/15 = 1/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "ln",
       "family:ch_exp_log"
     ],
-    "answer_verification": "val=5/11"
+    "answer_verification": "1/3"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q04",
@@ -192,27 +192,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "4.5",
+        "text": "−2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "5.5",
-        "rationale": "Read each slope as rise over run, from two points of its segment."
-      },
-      {
-        "id": "C",
-        "text": "9",
+        "text": "−4",
         "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
       },
       {
+        "id": "C",
+        "text": "−1",
+        "rationale": "That is g′(2). Multiply it by f′(1)."
+      },
+      {
         "id": "D",
-        "text": "6.5",
+        "text": "−3",
         "rationale": "Read each slope as rise over run, from two points of its segment."
       }
     ],
     "correct_choice": "A",
-    "explanation": "h′(1) = g′(f(1))·f′(1). From the graphs, f(1) = 3 and f′(1) = −3; at x = 3 the graph of g has slope −1.5. So h′(1) = (−1.5)(−3) = 4.5.",
+    "explanation": "h′(1) = g′(f(1))·f′(1). From the graphs, f(1) = 2 and f′(1) = 2; at x = 2 the graph of g has slope −1. So h′(1) = (−1)(2) = −2.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -256,19 +256,19 @@
             "points": [
               [
                 0,
-                6
-              ],
-              [
-                2,
                 0
               ],
               [
-                4,
-                3
+                3,
+                6
+              ],
+              [
+                5,
+                2
               ],
               [
                 6,
-                4
+                3
               ]
             ],
             "color": "accent"
@@ -278,19 +278,19 @@
             "points": [
               [
                 0,
-                0
+                5
               ],
               [
-                2,
+                3,
+                2
+              ],
+              [
+                5,
                 3
               ],
               [
-                4,
-                0
-              ],
-              [
                 6,
-                1
+                0
               ]
             ],
             "dashed": true,
@@ -298,10 +298,10 @@
           }
         ],
         "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 6), (2, 0), (4, 3), (6, 4). The graph of g is made of straight segments through (0, 0), (2, 3), (4, 0), (6, 1). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+        "alt": "The graph of f is made of straight segments through (0, 0), (3, 6), (5, 2), (6, 3). The graph of g is made of straight segments through (0, 5), (3, 2), (5, 3), (6, 0). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "4.5"
+    "answer_verification": "−2"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q05",
@@ -315,31 +315,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(2)?",
+    "prompt": "Using the table, if h(x) = x + f(g(x)), what is h′(2)?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
-        "rationale": "That is h at the point, not h′."
+        "text": "16",
+        "rationale": "Take f′ at g(2) = 4, not at 2."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "Multiply f′(4) by g′(2) = 5."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Multiply by the derivative of the inside function."
+        "text": "30",
+        "rationale": "The derivative of x is 1. Add it."
       },
       {
         "id": "D",
-        "text": "−52",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "31",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h′(2) = f′(g(2))·g′(2) = f′(2)·(3) = (4)(3) = 12.",
+    "correct_choice": "D",
+    "explanation": "h′(x) = 1 + f′(g(x))·g′(x). At x = 2, g(2) = 4: 1 + (6)(5) = 31.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -360,36 +360,36 @@
         "rows": [
           [
             "1",
-            "3",
+            "1",
+            "6",
+            "2",
+            "4"
+          ],
+          [
+            "2",
             "1",
             "3",
+            "4",
             "5"
           ],
           [
-            "2",
-            "−3",
-            "4",
-            "2",
-            "3"
-          ],
-          [
             "3",
-            "−4",
-            "3",
+            "1",
             "4",
-            "6"
-          ],
-          [
-            "4",
-            "6",
-            "−1",
             "1",
             "6"
+          ],
+          [
+            "4",
+            "1",
+            "6",
+            "3",
+            "3"
           ]
         ]
       }
     },
-    "answer_verification": "val=12"
+    "answer_verification": "31"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q06",
@@ -403,37 +403,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (4x + 3)⁴, what is f′(0)?",
+    "prompt": "If f(x) = (−3x − 3)², what is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "1296",
-        "rationale": "Lower the exponent by 1."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "108",
-        "rationale": "Multiply by the derivative of the inside, 4."
+        "text": "18",
+        "rationale": "The exponent 2 comes down as a factor."
       },
       {
         "id": "C",
-        "text": "81",
-        "rationale": "That is f at the point."
+        "text": "−216",
+        "rationale": "The exponent goes down by 1."
       },
       {
         "id": "D",
-        "text": "432",
-        "rationale": "Correct."
+        "text": "−12",
+        "rationale": "Multiply by the derivative of the inside, −3."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 4(4x + 3)³·4; at x = 0 that is 432.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 2(−3x − 3)·(−3). At x = 1 the inside is −6, so f′(1) = 36.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "family:ch_power"
     ],
-    "answer_verification": "val=432"
+    "answer_verification": "36"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q07",
@@ -447,38 +447,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(3x + 6), what is f′(1)?",
+    "prompt": "If f(x) = ln(5x + 3), what is f′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "The derivative of ln(u) is u′/u."
+        "text": "1/40",
+        "rationale": "The derivative of the inside, 5, is a factor on top."
       },
       {
         "id": "B",
-        "text": "1/3",
-        "rationale": "Correct."
+        "text": "8/5",
+        "rationale": "The fraction is upside down."
       },
       {
         "id": "C",
-        "text": "1/9",
-        "rationale": "Multiply by the derivative of the inside, 3."
+        "text": "5/8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Keep the whole inside expression in the denominator."
+        "text": "1/8",
+        "rationale": "Multiply by the derivative of the inside, 5."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "f′(x) = 3/(3x + 6), so f′(1) = 1/3.",
+    "correct_choice": "C",
+    "explanation": "f′(x) = 5/(5x + 3), so f′(1) = 5/8.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "ln",
       "family:ch_exp_log"
     ],
-    "answer_verification": "val=1/3"
+    "answer_verification": "5/8"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q08",
@@ -492,31 +492,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = g(f(x)). What is h′(1)?",
+    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = g(f(x)). What is h′(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
+        "text": "−4",
         "rationale": "Read each slope as rise over run, from two points of its segment."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
+        "text": "−2",
         "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
       },
       {
         "id": "D",
-        "text": "4",
+        "text": "−3",
         "rationale": "Read each slope as rise over run, from two points of its segment."
       }
     ],
     "correct_choice": "B",
-    "explanation": "h′(1) = g′(f(1))·f′(1). From the graphs, f(1) = 3 and f′(1) = −1; at x = 3 the graph of g has slope −1. So h′(1) = (−1)(−1) = 1.",
+    "explanation": "h′(5) = g′(f(5))·f′(5). From the graphs, f(5) = 4 and f′(5) = −1; at x = 4 the graph of g has slope 1. So h′(5) = (1)(−1) = −1.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -560,19 +560,19 @@
             "points": [
               [
                 0,
-                4
+                0
               ],
               [
-                2,
-                2
+                1,
+                1
               ],
               [
-                4,
-                5
+                3,
+                6
               ],
               [
                 6,
-                4
+                3
               ]
             ],
             "color": "accent"
@@ -582,19 +582,19 @@
             "points": [
               [
                 0,
-                6
-              ],
-              [
-                1,
-                3
-              ],
-              [
-                4,
                 0
               ],
               [
+                1,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
                 6,
-                4
+                6
               ]
             ],
             "dashed": true,
@@ -602,10 +602,10 @@
           }
         ],
         "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 4), (2, 2), (4, 5), (6, 4). The graph of g is made of straight segments through (0, 6), (1, 3), (4, 0), (6, 4). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+        "alt": "The graph of f is made of straight segments through (0, 0), (1, 1), (3, 6), (6, 3). The graph of g is made of straight segments through (0, 0), (1, 2), (3, 3), (6, 6). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "1"
+    "answer_verification": "−1"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q09",
@@ -619,31 +619,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "Using the table, if h(x) = f(g(x)), what is h′(4)?",
+    "prompt": "Using the table, if h(x) = f(3x), what is h′(1)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Multiply by the derivative of the inside function."
-      },
-      {
-        "id": "B",
-        "text": "5",
+        "text": "3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1",
+        "rationale": "Multiply by 3, the derivative of 3x."
+      },
+      {
         "id": "C",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−2",
+        "rationale": "Take f′ at 3·1 = 3, and multiply by 3."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "−6",
+        "rationale": "Take f′ at 3·1 = 3, not at 1."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h′(4) = f′(g(4))·g′(4) = f′(4)·(5) = (1)(5) = 5.",
+    "correct_choice": "A",
+    "explanation": "h′(x) = 3f′(3x), so h′(1) = 3·f′(3) = 3(1) = 3.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
@@ -664,36 +664,36 @@
         "rows": [
           [
             "1",
+            "6",
+            "−2",
             "2",
-            "−4",
-            "3",
-            "−2"
+            "6"
           ],
           [
             "2",
-            "−4",
-            "−5",
-            "2",
+            "−3",
+            "1",
+            "4",
+            "2"
+          ],
+          [
+            "3",
+            "−1",
+            "1",
+            "1",
             "3"
           ],
           [
+            "4",
+            "−4",
+            "−1",
             "3",
-            "2",
-            "1",
-            "1",
-            "−2"
-          ],
-          [
-            "4",
-            "6",
-            "1",
-            "4",
-            "5"
+            "2"
           ]
         ]
       }
     },
-    "answer_verification": "val=5"
+    "answer_verification": "3"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q10",
@@ -707,37 +707,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = (3x − 1)³, what is f′(−1)?",
+    "prompt": "If f(x) = (2x − 2)³, what is f′(0)?",
     "choices": [
       {
         "id": "A",
-        "text": "144",
-        "rationale": "Correct."
+        "text": "−8",
+        "rationale": "That is f(0)."
       },
       {
         "id": "B",
-        "text": "−64",
-        "rationale": "That is f at the point."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "48",
-        "rationale": "Multiply by the derivative of the inside, 3."
+        "text": "12",
+        "rationale": "Multiply by the derivative of the inside, 2."
       },
       {
         "id": "D",
-        "text": "−576",
-        "rationale": "Lower the exponent by 1."
+        "text": "−48",
+        "rationale": "The exponent goes down by 1."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "f′(x) = 3(3x − 1)²·3; at x = −1 that is 144.",
+    "correct_choice": "B",
+    "explanation": "f′(x) = 3(2x − 2)²·2. At x = 0 the inside is −2, so f′(0) = 24.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "family:ch_power"
     ],
-    "answer_verification": "val=144"
+    "answer_verification": "24"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q11",
@@ -751,38 +751,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "If f(x) = ln(5x + 2), what is f′(1)?",
+    "prompt": "If f(x) = ln(2x + 4), what is f′(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "1/7",
-        "rationale": "Multiply by the derivative of the inside, 5."
+        "text": "1/6",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "The derivative of ln(u) is u′/u."
+        "text": "1/24",
+        "rationale": "The derivative of the inside, 2, is a factor on top."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Keep the whole inside expression in the denominator."
+        "text": "1/12",
+        "rationale": "Multiply by the derivative of the inside, 2."
       },
       {
         "id": "D",
-        "text": "5/7",
-        "rationale": "Correct."
+        "text": "1/2",
+        "rationale": "The whole inside, 2x + 4, goes in the denominator."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "f′(x) = 5/(5x + 2), so f′(1) = 5/7.",
+    "correct_choice": "A",
+    "explanation": "f′(x) = 2/(2x + 4), so f′(4) = 2/12 = 1/6.",
     "estimated_time_seconds": 80,
     "tags": [
       "chain-rule",
       "ln",
       "family:ch_exp_log"
     ],
-    "answer_verification": "val=5/7"
+    "answer_verification": "1/6"
   },
   {
     "question_id": "apcalcab-calc-chain-rule-medium-q12",
@@ -796,31 +796,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "chain_rule",
-    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = f(g(x)). What is h′(2)?",
+    "prompt": "The graphs of the functions f and g, each made of straight segments, are shown. Let h(x) = f(g(x)). What is h′(5)?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is f(g(2)), the value of h, not its derivative."
+        "text": "0.5",
+        "rationale": "That is f′(4). Multiply it by g′(5)."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
+        "text": "−1.5",
+        "rationale": "Read each slope as rise over run, from two points of its segment."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Use the chain rule: the derivative of the outer function at the inner value, times the derivative of the inner function."
+        "text": "−0.5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "−1",
+        "rationale": "That is g′(5). Multiply it by f′(4)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "h′(2) = f′(g(2))·g′(2). From the graphs, g(2) = 4 and g′(2) = 1; at x = 4 the graph of f has slope 2. So h′(2) = (2)(1) = 2.",
+    "correct_choice": "C",
+    "explanation": "h′(5) = f′(g(5))·g′(5). From the graphs, g(5) = 4 and g′(5) = −1; at x = 4 the graph of f has slope 0.5. So h′(5) = (0.5)(−1) = −0.5.",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -864,19 +864,19 @@
             "points": [
               [
                 0,
-                4
+                3
               ],
               [
                 3,
-                1
+                0
               ],
               [
                 5,
-                5
+                1
               ],
               [
                 6,
-                0
+                4
               ]
             ],
             "color": "accent"
@@ -886,19 +886,19 @@
             "points": [
               [
                 0,
+                4
+              ],
+              [
+                1,
                 2
               ],
               [
                 3,
-                5
-              ],
-              [
-                5,
-                1
+                6
               ],
               [
                 6,
-                5
+                3
               ]
             ],
             "dashed": true,
@@ -906,9 +906,9 @@
           }
         ],
         "legend": true,
-        "alt": "The graph of f is made of straight segments through (0, 4), (3, 1), (5, 5), (6, 0). The graph of g is made of straight segments through (0, 2), (3, 5), (5, 1), (6, 5). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
+        "alt": "The graph of f is made of straight segments through (0, 3), (3, 0), (5, 1), (6, 4). The graph of g is made of straight segments through (0, 4), (1, 2), (3, 6), (6, 3). Horizontal axis: x, 0 to 6. Vertical axis: y, 0 to 6. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "2"
+    "answer_verification": "−0.5"
   }
 ]

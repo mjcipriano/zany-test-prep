@@ -44,8 +44,9 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
   PSAT 8/9 80, ACT Math 246, Calculus AB 71, BC 81, Precalculus 70, Statistics 74,
   Chemistry 64, Biology 58, Physics 1 60, Environmental Science 50. Practice tests set 4 to
   8 places aside for them. Since v3.20.0 the hard lessons of every AP course teach how to plan
-  such a problem (`hard_lessons_*.py`); the SAT, PSAT and ACT lessons are still the same at
-  every tier. The rest of each hard tier is unchanged, and Psychology, Government, Human Geography, the
+  such a problem (`hard_lessons_*.py`), and since v3.21.0 so do all hard math lessons of the SAT and the PSATs
+  (`teaching_suite.py`) and 7 of the 30 in ACT Math. Reading, writing, English and science lessons, and the other 23 in
+  ACT Math, are still the same at every tier. The rest of each hard tier is unchanged, and Psychology, Government, Human Geography, the
   histories, both English courses and economics have none.
 - **AP English Language is still one of the smaller courses.** Since v3.20.0 it has 21 reading
   passages, 12 of them of the exam's length (603 to 827 words, ten in the public domain and two
@@ -99,17 +100,16 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
 - **Checked against sources:** every course, with the limits in `docs/fact-checks.md` and
   `docs/release-readiness.md` line 3. For v3.20.0 the exam formats, scopes and reference sheets
   were read on College Board's and ACT's own pages (`docs/fact-checks/v320-*.md`).
-- **Four choices where the exam may have five.** College Board's samples for Human Geography,
-  Macroeconomics and Microeconomics show five choices and its list of changes records no cut to
-  four; the app has four, and the practice tests say so. A fifth choice for about 2,800
-  questions is open work.
-- **Topics with no question yet** (a word count, so some may be missed): the Extreme Value
-  Theorem; the integral test; inflection points of polynomials, regression, frequency and phase
-  shift; escape speed; physical and chemical change; the origin of life; adaptation and pathogens
-  in Environmental Science; categorical graphs and mosaic plots; bias in the CPI; economic
-  systems. The table is in `docs/fact-checks/v320-verify-ap.md`. The other way round, the SAT
-  still asks about quartiles, counting, polygon diagonals and absolute value inequalities, which
-  are on no College Board list.
+- **Topics.** Since v3.21.0 every official topic that multiple choice can test has at least four questions
+  (`content/coverage/`, checked in CI). Four is few: `review_log.py coverage --exam X --all` shows where more would help most.
+- **Some grammar answers can still be guessed.** From the form of the four options alone a trained guesser gets up to .72 in some computed
+  grammar types and .82 in a few punctuation types (chance is .25); most of the others are near .5, because only two marks or verb forms
+  are possible. `tools/tests/test_rw_tells.py` holds the caps. In math, 54 SAT types still favor one rank of the right number.
+- **Date-order questions** are still a large part of the history courses: 432 of 1,369 in World History, 264 of 1,035 in European History.
+- **Facts known only from a search.** `docs/reviews.md` counts the pieces with a claim that rests on a search summary, because the
+  page could not be opened; `review_log.py todo --exam X --basis search` lists them. Most pages read are Wikipedia articles.
+- **Reading passages of the SAT suite are often longer than the real ones.** The official limit is 150 words; since v3.21.0 the pairs keep
+  to it, but many of the older single passages have up to 190.
 - **The PSAT 8/9 is pitched lower by construction, not by calibration.** Its medium and
   hard tiers draw partly on the tier below, and the densest third of the reading
   passages is left out. It has not been compared with difficulty data from the real
@@ -159,7 +159,7 @@ lists errors to fix first, gaps that run across exams, and a suggested order of 
 - Group the AP data questions into sets of several on one study; pictures and text sources for
   Government and Human Geography (the picture stimulus and its tools exist since v3.20.0).
 - Hard-tier lessons for the SAT, PSAT and ACT.
-- The topics with no question listed above; a fifth choice where the exam has five.
+- More questions for the topics with only four to six; the single reading passages cut to 150 words.
 - AP Literature: the works of 1931 from 1 January 2027 (`docs/aplit-1931.md`).
 
 **Learning**

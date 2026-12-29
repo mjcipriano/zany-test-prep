@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "constant_acceleration",
-    "prompt": "A car traveling at 4 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
+    "prompt": "A cart traveling at 3 m/s brakes with a constant deceleration of 1 m/s². How far does it travel before stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "8 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+        "text": "2.25 m",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
       },
       {
         "id": "B",
-        "text": "2 m",
-        "rationale": "That is the stopping time, not the distance."
+        "text": "4.5 m",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16 m",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "9 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
       },
       {
         "id": "D",
-        "text": "4 m",
-        "rationale": "Correct."
+        "text": "3 m",
+        "rationale": "That is the stopping time, not the distance."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 4²/(2·2) = 4 m.",
+    "correct_choice": "B",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 3²/(2·1) = 4.5 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "braking",
       "family:kn_accel"
     ],
-    "answer_verification": "val=4 m"
+    "answer_verification": "val=4.5 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q02",
@@ -56,7 +56,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 20 m/s from the edge of a cliff 25 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "prompt": "A ball is thrown straight up at 10 m/s from the edge of a cliff 40 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
@@ -66,28 +66,28 @@
       {
         "id": "B",
         "text": "5 s",
-        "rationale": "Correct."
+        "rationale": "Solve −h = v₀t − ½gt² for t."
       },
       {
         "id": "C",
         "text": "4 s",
-        "rationale": "That is when it passes the launch height on the way down."
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
+        "text": "2 s",
+        "rationale": "That is when it passes the launch height on the way down."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Taking up as positive, −25 = 20t − 5t². Then 5t² − 20t − 25 = 0, whose positive root is t = 5 s.",
+    "correct_choice": "C",
+    "explanation": "Taking up as positive, −40 = 10t − 5t². Then 5t² − 10t − 40 = 0, whose positive root is t = 4 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "free_fall",
       "family:kn_freefall"
     ],
-    "answer_verification": "val=5 s"
+    "answer_verification": "val=4 s"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q03",
@@ -99,40 +99,72 @@
     "lesson_id": "apphysics1-phys-motion-1d-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "motion_graphs",
-    "prompt": "What does the area between a velocity–time graph and the time axis represent?",
+    "prompt": "The table shows a cart's velocity. Between one reading and the next the velocity changes at a constant rate. What is the cart's displacement from t = 0 to t = 16 s?",
     "choices": [
       {
         "id": "A",
-        "text": "The object's change in velocity",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "−96 m",
+        "rationale": "That uses the last velocity for the whole time."
       },
       {
         "id": "B",
-        "text": "The object's acceleration",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "−32 m",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The object's velocity",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "40 m",
+        "rationale": "That is the distance traveled. Where the velocity is negative the cart comes back, and that part is subtracted."
       },
       {
         "id": "D",
-        "text": "The object's displacement",
-        "rationale": "Correct."
+        "text": "4 m",
+        "rationale": "That stops where the cart turns round. Include the part with negative velocity."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Slope gives the rate of change of the plotted quantity; area gives that quantity multiplied by time. The object's displacement is the result here.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "In each interval the displacement is the average of the two velocities times the time: 4, −4, −12, −20 m. With their signs they add up to −32 m.",
+    "estimated_time_seconds": 110,
     "tags": [
       "kinematics",
-      "graphs",
+      "data",
       "family:kn_graphs"
     ],
-    "answer_verification": "The object's displacement"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Velocity of a cart along a straight track",
+        "headers": [
+          "Time (s)",
+          "Velocity (m/s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "8",
+            "−2"
+          ],
+          [
+            "12",
+            "−4"
+          ],
+          [
+            "16",
+            "−6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−32 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q04",
@@ -146,250 +178,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "motion_graphs",
-    "prompt": "The graph shows the position of a robot that moves along a straight track. What total distance does the robot travel from t = 0 to t = 7 s?",
+    "prompt": "The graph shows the acceleration of a glider that moves along a straight track. The glider has a velocity of 2 m/s at t = 0. What is the greatest speed it reaches during the 6 s shown?",
     "choices": [
       {
         "id": "A",
-        "text": "4 m",
-        "rationale": "That is the size of the displacement. The distance counts the path in both directions."
-      },
-      {
-        "id": "B",
-        "text": "14 m",
-        "rationale": "Count only the changes in position, not the starting position itself."
-      },
-      {
-        "id": "C",
-        "text": "6 m",
-        "rationale": "That is the final position, not the distance covered."
-      },
-      {
-        "id": "D",
-        "text": "12 m",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Add the sizes of the changes in position on each straight part: 8 + 4 = 12 m.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "kinematics",
-      "position_time",
-      "distance",
-      "figure",
-      "graph",
-      "fig:pf_position_time",
-      "family:pf_motion_graphs"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Position of a robot",
-        "x_label": "Time (s)",
-        "y_label": "Position (m)",
-        "x_min": 0,
-        "x_max": 7,
-        "y_min": 0,
-        "y_max": 10,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "y_ticks": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                2
-              ],
-              [
-                2,
-                10
-              ],
-              [
-                4,
-                6
-              ],
-              [
-                7,
-                6
-              ]
-            ]
-          }
-        ],
-        "alt": "The line runs from (0, 2) through (2, 10), (4, 6) to (7, 6). Horizontal axis: Time (s), 0 to 7. Vertical axis: Position (m), 0 to 10."
-      }
-    },
-    "answer_verification": "12 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-q05",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "constant_acceleration",
-    "prompt": "A cyclist traveling at 12 m/s brakes with a constant deceleration of 4 m/s². How far does it travel before stopping?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18 m",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "9 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "C",
-        "text": "36 m",
-        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
-      },
-      {
-        "id": "D",
-        "text": "3 m",
-        "rationale": "That is the stopping time, not the distance."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 12²/(2·4) = 18 m.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "braking",
-      "family:kn_accel"
-    ],
-    "answer_verification": "val=18 m"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-q06",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 30 m/s from the edge of a cliff 135 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9 s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6 s",
-        "rationale": "That is when it passes the launch height on the way down."
-      },
-      {
-        "id": "C",
-        "text": "18 s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "D",
-        "text": "12 s",
-        "rationale": "Solve −h = v₀t − ½gt² for t."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Taking up as positive, −135 = 30t − 5t². Then 5t² − 30t − 135 = 0, whose positive root is t = 9 s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "free_fall",
-      "family:kn_freefall"
-    ],
-    "answer_verification": "val=9 s"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-q07",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion_graphs",
-    "prompt": "On a velocity–time graph, what does the slope of the line at a given instant represent?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The object's velocity",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
-      },
-      {
-        "id": "B",
-        "text": "The object's change in velocity",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
-      },
-      {
-        "id": "C",
-        "text": "The object's displacement",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
-      },
-      {
-        "id": "D",
-        "text": "The object's acceleration",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Slope gives the rate of change of the plotted quantity; area gives that quantity multiplied by time. The object's acceleration is the result here.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinematics",
-      "graphs",
-      "family:kn_graphs"
-    ],
-    "answer_verification": "The object's acceleration"
-  },
-  {
-    "question_id": "apphysics1-phys-motion-1d-hard-q08",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "kinematics",
-    "skill": "motion_1d",
-    "lesson_id": "apphysics1-phys-motion-1d-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "motion_graphs",
-    "prompt": "The graph shows the acceleration of a robot that moves along a straight track. The robot has a velocity of 2 m/s at t = 0. What is the greatest speed it reaches during the 7 s shown?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "12 m/s",
+        "rationale": "That is its speed at the end. Follow the velocity through each interval."
       },
       {
         "id": "B",
@@ -398,17 +192,17 @@
       },
       {
         "id": "C",
-        "text": "8 m/s",
-        "rationale": "Areas above and below the time axis change the velocity in opposite directions."
+        "text": "16 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4 m/s",
-        "rationale": "Correct."
+        "text": "8 m/s",
+        "rationale": "That is the largest change in velocity; it is added to the velocity the glider already has."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Adding each rectangle's area in turn gives velocities of 2, 2, 4, 0 m/s at t = 0, 3, 5, 7 s. The largest in size is 4 m/s.",
+    "correct_choice": "C",
+    "explanation": "Adding each rectangle's area in turn gives velocities of 2, 8, 16, 12 m/s at t = 0, 2, 4, 6 s. The largest in size is 16 m/s.",
     "estimated_time_seconds": 90,
     "tags": [
       "kinematics",
@@ -424,11 +218,11 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Acceleration of a robot",
+        "caption": "Acceleration of a glider",
         "x_label": "Time (s)",
         "y_label": "Acceleration (m/s²)",
         "x_min": 0,
-        "x_max": 7,
+        "x_max": 6,
         "y_min": -4,
         "y_max": 4,
         "x_ticks": [
@@ -438,8 +232,7 @@
           3,
           4,
           5,
-          6,
-          7
+          6
         ],
         "y_ticks": [
           -4,
@@ -457,35 +250,318 @@
             "points": [
               [
                 0,
-                0
+                3
               ],
               [
-                3,
-                0
+                2,
+                3
               ],
               [
-                3,
-                1
+                2,
+                4
               ],
               [
-                5,
-                1
+                4,
+                4
               ],
               [
-                5,
+                4,
                 -2
               ],
               [
-                7,
+                6,
                 -2
               ]
             ]
           }
         ],
-        "alt": "The line runs from (0, 0) through (3, 0), (3, 1), (5, 1), (5, −2) to (7, −2). Horizontal axis: Time (s), 0 to 7. Vertical axis: Acceleration (m/s²), −4 to 4."
+        "alt": "The line runs from (0, 3) through (2, 3), (2, 4), (4, 4), (4, −2) to (6, −2). Horizontal axis: Time (s), 0 to 6. Vertical axis: Acceleration (m/s²), −4 to 4."
       }
     },
-    "answer_verification": "4 m/s"
+    "answer_verification": "16 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-q05",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "constant_acceleration",
+    "prompt": "A cyclist traveling at 8 m/s brakes with a constant deceleration of 2 m/s². How far does it travel before stopping?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4 m",
+        "rationale": "That is the stopping time, not the distance."
+      },
+      {
+        "id": "B",
+        "text": "8 m",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
+      },
+      {
+        "id": "C",
+        "text": "16 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "32 m",
+        "rationale": "That is speed × time; the average speed while braking is half the initial speed."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 8²/(2·2) = 16 m.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "braking",
+      "family:kn_accel"
+    ],
+    "answer_verification": "val=16 m"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-q06",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "free_fall",
+    "prompt": "A ball is thrown straight up at 40 m/s from the edge of a cliff 100 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14 s",
+        "rationale": "Solve −h = v₀t − ½gt² for t."
+      },
+      {
+        "id": "B",
+        "text": "6 s",
+        "rationale": "That leaves out the time spent rising."
+      },
+      {
+        "id": "C",
+        "text": "8 s",
+        "rationale": "That is when it passes the launch height on the way down."
+      },
+      {
+        "id": "D",
+        "text": "10 s",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Taking up as positive, −100 = 40t − 5t². Then 5t² − 40t − 100 = 0, whose positive root is t = 10 s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinematics",
+      "free_fall",
+      "family:kn_freefall"
+    ],
+    "answer_verification": "val=10 s"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-q07",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "motion_graphs",
+    "prompt": "The table shows a cart's velocity. Between one reading and the next the velocity changes at a constant rate. What is the cart's displacement from t = 0 to t = 4 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1 m",
+        "rationale": "The terms cancel exactly here: nothing is left over."
+      },
+      {
+        "id": "B",
+        "text": "8 m",
+        "rationale": "That is the distance traveled. Where the velocity is negative the cart comes back, and that part is subtracted."
+      },
+      {
+        "id": "C",
+        "text": "0 m",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4 m",
+        "rationale": "That stops where the cart turns round. Include the part with negative velocity."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "In each interval the displacement is the average of the two velocities times the time: 2, 2, −2, −2 m. With their signs they add up to 0 m.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "kinematics",
+      "data",
+      "family:kn_graphs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Velocity of a cart along a straight track",
+        "headers": [
+          "Time (s)",
+          "Velocity (m/s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "3",
+            "−4"
+          ],
+          [
+            "4",
+            "0"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=0 m"
+  },
+  {
+    "question_id": "apphysics1-phys-motion-1d-hard-q08",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "kinematics",
+    "skill": "motion_1d",
+    "lesson_id": "apphysics1-phys-motion-1d-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "motion_graphs",
+    "prompt": "The graph shows the acceleration of a cart that moves along a straight track. The cart has a velocity of 8 m/s at t = 0. What is the greatest speed it reaches during the 8 s shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "25 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "19 m/s",
+        "rationale": "That is its speed at the end. Follow the velocity through each interval."
+      },
+      {
+        "id": "C",
+        "text": "31 m/s",
+        "rationale": "Areas above and below the time axis change the velocity in opposite directions."
+      },
+      {
+        "id": "D",
+        "text": "9 m/s",
+        "rationale": "That is the largest change in velocity; it is added to the velocity the cart already has."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Adding each rectangle's area in turn gives velocities of 8, 16, 25, 19 m/s at t = 0, 2, 5, 8 s. The largest in size is 25 m/s.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "kinematics",
+      "acceleration_time",
+      "area",
+      "speed",
+      "figure",
+      "graph",
+      "fig:pf_accel_time",
+      "family:pf_motion_graphs"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Acceleration of a cart",
+        "x_label": "Time (s)",
+        "y_label": "Acceleration (m/s²)",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                5,
+                -2
+              ],
+              [
+                8,
+                -2
+              ]
+            ]
+          }
+        ],
+        "alt": "The line runs from (0, 4) through (2, 4), (2, 3), (5, 3), (5, −2) to (8, −2). Horizontal axis: Time (s), 0 to 8. Vertical axis: Acceleration (m/s²), −4 to 4."
+      }
+    },
+    "answer_verification": "25 m/s"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q09",
@@ -499,38 +575,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "constant_acceleration",
-    "prompt": "A train traveling at 25 m/s brakes with a constant deceleration of 5 m/s². How far does it travel before stopping?",
+    "prompt": "A train traveling at 16 m/s brakes with a constant deceleration of 1 m/s². How far does it travel before stopping?",
     "choices": [
       {
         "id": "A",
-        "text": "31.25 m",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "125 m",
+        "text": "256 m",
         "rationale": "That is speed × time; the average speed while braking is half the initial speed."
       },
       {
+        "id": "B",
+        "text": "64 m",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
+      },
+      {
         "id": "C",
-        "text": "62.5 m",
+        "text": "128 m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5 m",
+        "text": "16 m",
         "rationale": "That is the stopping time, not the distance."
       }
     ],
     "correct_choice": "C",
-    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 25²/(2·5) = 62.5 m.",
+    "explanation": "0 = v₀² − 2aΔx, so Δx = v₀²/(2a) = 16²/(2·1) = 128 m.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "braking",
       "family:kn_accel"
     ],
-    "answer_verification": "val=62.5 m"
+    "answer_verification": "val=128 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q10",
@@ -544,38 +620,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "free_fall",
-    "prompt": "A ball is thrown straight up at 10 m/s from the edge of a cliff 75 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
+    "prompt": "A ball is thrown straight up at 30 m/s from the edge of a cliff 35 m above the ground. Ignoring air resistance, how long after the throw does it hit the ground? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "2 s",
-        "rationale": "That is when it passes the launch height on the way down."
+        "text": "7 s",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4 s",
-        "rationale": "That leaves out the time spent rising."
+        "text": "6 s",
+        "rationale": "That is when it passes the launch height on the way down."
       },
       {
         "id": "C",
-        "text": "6 s",
+        "text": "10 s",
         "rationale": "Solve −h = v₀t − ½gt² for t."
       },
       {
         "id": "D",
-        "text": "5 s",
-        "rationale": "Correct."
+        "text": "4 s",
+        "rationale": "That leaves out the time spent rising."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Taking up as positive, −75 = 10t − 5t². Then 5t² − 10t − 75 = 0, whose positive root is t = 5 s.",
+    "correct_choice": "A",
+    "explanation": "Taking up as positive, −35 = 30t − 5t². Then 5t² − 30t − 35 = 0, whose positive root is t = 7 s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinematics",
       "free_fall",
       "family:kn_freefall"
     ],
-    "answer_verification": "val=5 s"
+    "answer_verification": "val=7 s"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q11",
@@ -587,40 +663,72 @@
     "lesson_id": "apphysics1-phys-motion-1d-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "data_interpretation",
     "subskill": "motion_graphs",
-    "prompt": "What does the area between an acceleration–time graph and the time axis represent?",
+    "prompt": "The table shows a cart's velocity. Between one reading and the next the velocity changes at a constant rate. What is the cart's displacement from t = 0 to t = 16 s?",
     "choices": [
       {
         "id": "A",
-        "text": "The object's displacement",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "8 m",
+        "rationale": "That stops where the cart turns round. Include the part with negative velocity."
       },
       {
         "id": "B",
-        "text": "The object's velocity",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "64 m",
+        "rationale": "That is the distance traveled. Where the velocity is negative the cart comes back, and that part is subtracted."
       },
       {
         "id": "C",
-        "text": "The object's change in velocity",
+        "text": "−48 m",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The object's acceleration",
-        "rationale": "Slope means 'rate of change of the vertical quantity'; area means 'vertical quantity × time'."
+        "text": "−128 m",
+        "rationale": "That uses the last velocity for the whole time."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Slope gives the rate of change of the plotted quantity; area gives that quantity multiplied by time. The object's change in velocity is the result here.",
-    "estimated_time_seconds": 80,
+    "explanation": "In each interval the displacement is the average of the two velocities times the time: 8, −8, −20, −28 m. With their signs they add up to −48 m.",
+    "estimated_time_seconds": 110,
     "tags": [
       "kinematics",
-      "graphs",
+      "data",
       "family:kn_graphs"
     ],
-    "answer_verification": "The object's change in velocity"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Velocity of a cart along a straight track",
+        "headers": [
+          "Time (s)",
+          "Velocity (m/s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "4"
+          ],
+          [
+            "4",
+            "0"
+          ],
+          [
+            "8",
+            "−4"
+          ],
+          [
+            "12",
+            "−6"
+          ],
+          [
+            "16",
+            "−8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "val=−48 m"
   },
   {
     "question_id": "apphysics1-phys-motion-1d-hard-q12",

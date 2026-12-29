@@ -10,39 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 16, mean 75, SD 6; group 2 has n = 16, mean 70, SD 8. The standard error of the difference is 2.5. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "subskill": "t_tests",
+    "prompt": "For 16 matched pairs, the differences (after − before) have mean 2.0 and standard deviation 3.0. What is the t statistic for testing a mean difference of 0?",
     "choices": [
       {
         "id": "A",
-        "text": "0.36",
-        "rationale": "Use the standard error of the difference."
+        "text": "0.27",
+        "rationale": "That is ten times too small: check the decimal point."
       },
       {
         "id": "B",
-        "text": "12.5",
-        "rationale": "Divide, do not multiply."
+        "text": "1.33",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Correct."
+        "text": "0.67",
+        "rationale": "Divide by the standard error, s/√n."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Divide by the standard error."
+        "text": "2.67",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "t = (75 − 70)/2.5 = 2.",
+    "correct_choice": "D",
+    "explanation": "t = 2.0/(3.0/√16) = 2.67, with 15 degrees of freedom.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_two"
+      "paired",
+      "family:tt_stat"
     ],
-    "answer_verification": "2"
+    "answer_verification": "2.67"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0002",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "t_tests",
-    "prompt": "For 49 matched pairs, the differences (after − before) have mean 2.0 and standard deviation 3.0. What is the t statistic for testing a mean difference of 0?",
+    "prompt": "For 49 matched pairs, the differences (after − before) have mean 4.0 and standard deviation 6.0. What is the t statistic for testing a mean difference of 0?",
     "choices": [
       {
         "id": "A",
+        "text": "28",
+        "rationale": "Divide by the standard deviation of the differences."
+      },
+      {
+        "id": "B",
+        "text": "0.67",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
+        "id": "C",
         "text": "32.67",
         "rationale": "Use √n."
       },
       {
-        "id": "B",
+        "id": "D",
         "text": "4.67",
         "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "14",
-        "rationale": "Divide by the standard deviation of the differences."
-      },
-      {
-        "id": "D",
-        "text": "0.67",
-        "rationale": "Divide by the standard error, s/√n."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "t = 2.0/(3.0/√49) = 4.67, with 48 degrees of freedom.",
+    "correct_choice": "D",
+    "explanation": "t = 4.0/(6.0/√49) = 4.67, with 48 degrees of freedom.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 36, mean 130, SD 3; group 2 has n = 64, mean 124, SD 4. The standard error of the difference is 0.707. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "prompt": "In independent random samples, 64 batteries of brand A have a mean lifetime of 46 hours (s₁ = 6), and 36 batteries of brand B have a mean of 43 hours (s₂ = 8). What is the t statistic for testing H₀: μ₁ = μ₂?",
     "choices": [
       {
         "id": "A",
-        "text": "0.86",
-        "rationale": "Use the standard error of the difference."
+        "text": "1.28",
+        "rationale": "Take the square root of the sum before you divide."
       },
       {
         "id": "B",
-        "text": "4.24",
-        "rationale": "Divide, do not multiply."
+        "text": "1.44",
+        "rationale": "Add the variances of the two means and then take the square root. Standard errors do not add."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Divide by the standard error."
+        "text": "1.96",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8.49",
-        "rationale": "Correct."
+        "text": "0.3",
+        "rationale": "Divide each variance by its sample size first."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "t = (130 − 124)/0.707 = 8.49.",
+    "correct_choice": "C",
+    "explanation": "The standard error is √(6²/64 + 8²/36) = 1.53, so t = (46 − 43)/1.53 = 1.96.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_two"
     ],
-    "answer_verification": "8.49"
+    "answer_verification": "1.96"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0004",
@@ -145,39 +145,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 36, mean 75, SD 5; group 2 has n = 64, mean 70, SD 5. The standard error of the difference is 1.042. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "subskill": "t_tests",
+    "prompt": "Random samples of the residents of two towns were compared, and the difference in means was statistically significant. What can be concluded?",
     "choices": [
       {
         "id": "A",
-        "text": "5.21",
-        "rationale": "Divide, do not multiply."
+        "text": "The groups differ, but the cause is not shown, and the result applies only to people like those in the study",
+        "rationale": "The people studied were a random sample, so the result extends to the population."
       },
       {
         "id": "B",
-        "text": "0.5",
-        "rationale": "Use the standard error of the difference."
+        "text": "The treatments caused the difference, and the result applies to the population that was sampled",
+        "rationale": "Nothing was assigned at random, so other differences between the groups could be the cause."
       },
       {
         "id": "C",
-        "text": "5",
-        "rationale": "Divide by the standard error."
+        "text": "The treatments caused the difference, and the result applies only to people like those in the study",
+        "rationale": "Nothing was assigned at random, so other differences between the groups could be the cause. The people studied were a random sample, so the result extends to the population."
       },
       {
         "id": "D",
-        "text": "4.8",
+        "text": "The groups differ, but the cause is not shown, and the result applies to the population that was sampled",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "t = (75 − 70)/1.042 = 4.8.",
+    "explanation": "Nothing was assigned at random, so other differences between the groups could be the cause. The people studied were a random sample, so the result extends to the population.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_two"
+      "scope_of_inference",
+      "family:tt_conclude"
     ],
-    "answer_verification": "4.8"
+    "answer_verification": "The groups differ, but the cause is not shown, and the result applies to the population that was sampled"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0005",
@@ -190,39 +190,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 36, mean 75, SD 6; group 2 has n = 64, mean 70, SD 8. The standard error of the difference is 1.414. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "subskill": "t_tests",
+    "prompt": "A random sample of a company's employees was split at random between two schedules, and the difference in means was statistically significant. What can be concluded?",
     "choices": [
       {
         "id": "A",
-        "text": "7.07",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "B",
-        "text": "3.54",
+        "text": "The treatments caused the difference, and the result applies to the population that was sampled",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "The treatments caused the difference, and the result applies only to people like those in the study",
+        "rationale": "The people studied were a random sample, so the result extends to the population."
+      },
+      {
         "id": "C",
-        "text": "0.36",
-        "rationale": "Use the standard error of the difference."
+        "text": "The groups differ, but the cause is not shown, and the result applies to the population that was sampled",
+        "rationale": "The treatments were assigned at random, so cause can be claimed."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Divide by the standard error."
+        "text": "The groups differ, but the cause is not shown, and the result applies only to people like those in the study",
+        "rationale": "The treatments were assigned at random, so cause can be claimed. The people studied were a random sample, so the result extends to the population."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "t = (75 − 70)/1.414 = 3.54.",
+    "correct_choice": "A",
+    "explanation": "The treatments were assigned at random, so cause can be claimed. The people studied were a random sample, so the result extends to the population.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_two"
+      "scope_of_inference",
+      "family:tt_conclude"
     ],
-    "answer_verification": "3.54"
+    "answer_verification": "The treatments caused the difference, and the result applies to the population that was sampled"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0006",
@@ -235,42 +235,177 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 49, mean 75, SD 6; group 2 has n = 49, mean 70, SD 8. The standard error of the difference is 1.429. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "subskill": "t_tests",
+    "prompt": "For 100 matched pairs, the differences (after − before) have mean 4.0 and standard deviation 6.0. What is the t statistic for testing a mean difference of 0?",
     "choices": [
       {
         "id": "A",
-        "text": "0.36",
-        "rationale": "Use the standard error of the difference."
+        "text": "6.67",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3.5",
+        "text": "0.67",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
+        "id": "C",
+        "text": "40",
+        "rationale": "Divide by the standard deviation of the differences."
+      },
+      {
+        "id": "D",
+        "text": "66.67",
+        "rationale": "Use √n."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "t = 4.0/(6.0/√100) = 6.67, with 99 degrees of freedom.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "paired",
+      "family:tt_stat"
+    ],
+    "answer_verification": "6.67"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-hard-b0007",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 25 twelfth graders have a mean time spent on homework in a day of 80 minutes (s₁ = 20), and 25 ninth graders have a mean of 84 minutes (s₂ = 24). What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1.92",
+        "rationale": "That is three times the answer: check each step."
+      },
+      {
+        "id": "B",
+        "text": "−0.64",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7.14",
-        "rationale": "Divide, do not multiply."
+        "text": "−1.28",
+        "rationale": "That is twice the answer: check each step."
       },
       {
         "id": "D",
-        "text": "5",
-        "rationale": "Divide by the standard error."
+        "text": "−0.96",
+        "rationale": "That is too large: check each step."
       }
     ],
     "correct_choice": "B",
-    "explanation": "t = (75 − 70)/1.429 = 3.5.",
+    "explanation": "The standard error is √(20²/25 + 24²/25) = 6.248, so t = (80 − 84)/6.248 = −0.64.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "test_statistic",
       "family:tt_two"
     ],
-    "answer_verification": "3.5"
+    "answer_verification": "−0.64"
   },
   {
-    "question_id": "apstats-stat-stat-t-tests-hard-b0007",
+    "question_id": "apstats-stat-stat-t-tests-hard-b0008",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "t_tests",
+    "prompt": "For 16 matched pairs, the differences (after − before) have mean 4.0 and standard deviation 6.0. What is the t statistic for testing a mean difference of 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1.33",
+        "rationale": "That is half the answer: check each step."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Divide by the standard deviation of the differences."
+      },
+      {
+        "id": "C",
+        "text": "0.67",
+        "rationale": "Divide by the standard error, s/√n."
+      },
+      {
+        "id": "D",
+        "text": "2.67",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "t = 4.0/(6.0/√16) = 2.67, with 15 degrees of freedom.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "paired",
+      "family:tt_stat"
+    ],
+    "answer_verification": "2.67"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-hard-b0009",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u4",
+    "skill": "stat_t_tests",
+    "lesson_id": "apstats-stat-stat-t-tests-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 16 batteries of brand A have a mean lifetime of 52 hours (s₁ = 6), and 16 batteries of brand B have a mean of 48 hours (s₂ = 8). What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.64",
+        "rationale": "Take the square root of the sum before you divide."
+      },
+      {
+        "id": "B",
+        "text": "−1.6",
+        "rationale": "Subtract in the order of the hypotheses: group 1 minus group 2."
+      },
+      {
+        "id": "C",
+        "text": "0.4",
+        "rationale": "Divide each variance by its sample size first."
+      },
+      {
+        "id": "D",
+        "text": "1.6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The standard error is √(6²/16 + 8²/16) = 2.5, so t = (52 − 48)/2.5 = 1.6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "test_statistic",
+      "family:tt_two"
+    ],
+    "answer_verification": "1.6"
+  },
+  {
+    "question_id": "apstats-stat-stat-t-tests-hard-b0010",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -285,26 +420,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "Use √n."
-      },
-      {
-        "id": "B",
         "text": "0.75",
         "rationale": "Divide by the standard error, s/√n."
       },
       {
+        "id": "B",
+        "text": "4.5",
+        "rationale": "Correct."
+      },
+      {
         "id": "C",
-        "text": "5.4",
-        "rationale": "Divide by the standard deviation of the differences."
+        "text": "27",
+        "rationale": "Use √n."
       },
       {
         "id": "D",
-        "text": "4.5",
-        "rationale": "Correct."
+        "text": "5.4",
+        "rationale": "Divide by the standard deviation of the differences."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "t = 0.9/(1.2/√36) = 4.5, with 35 degrees of freedom.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -313,141 +448,6 @@
       "family:tt_stat"
     ],
     "answer_verification": "4.5"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-hard-b0008",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "t_tests",
-    "prompt": "For 49 matched pairs, the differences (after − before) have mean 0.9 and standard deviation 1.2. What is the t statistic for testing a mean difference of 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5.25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2.62",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "3.94",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "D",
-        "text": "0.75",
-        "rationale": "Divide by the standard error, s/√n."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "t = 0.9/(1.2/√49) = 5.25, with 48 degrees of freedom.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "paired",
-      "family:tt_stat"
-    ],
-    "answer_verification": "5.25"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-hard-b0009",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 36, mean 75, SD 10; group 2 has n = 64, mean 70, SD 12. The standard error of the difference is 2.242. What is the t statistic for testing H₀: μ₁ = μ₂?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.23",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Divide by the standard error."
-      },
-      {
-        "id": "C",
-        "text": "11.21",
-        "rationale": "Divide, do not multiply."
-      },
-      {
-        "id": "D",
-        "text": "0.23",
-        "rationale": "Use the standard error of the difference."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "t = (75 − 70)/2.242 = 2.23.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:tt_two"
-    ],
-    "answer_verification": "2.23"
-  },
-  {
-    "question_id": "apstats-stat-stat-t-tests-hard-b0010",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u4",
-    "skill": "stat_t_tests",
-    "lesson_id": "apstats-stat-stat-t-tests-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 100, mean 52, SD 5; group 2 has n = 100, mean 48, SD 5. The standard error of the difference is 0.707. What is the t statistic for testing H₀: μ₁ = μ₂?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5.66",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.4",
-        "rationale": "Use the standard error of the difference."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Divide by the standard error."
-      },
-      {
-        "id": "D",
-        "text": "2.83",
-        "rationale": "Divide, do not multiply."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "t = (52 − 48)/0.707 = 5.66.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "test_statistic",
-      "family:tt_two"
-    ],
-    "answer_verification": "5.66"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0011",
@@ -460,39 +460,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "two_means",
-    "prompt": "Two independent random samples: group 1 has n = 49, mean 52, SD 10; group 2 has n = 49, mean 48, SD 12. The standard error of the difference is 2.231. What is the t statistic for testing H₀: μ₁ = μ₂?",
+    "subskill": "t_tests",
+    "prompt": "For 9 matched pairs, the differences (after − before) have mean 1.5 and standard deviation 2.0. What is the t statistic for testing a mean difference of 0?",
     "choices": [
       {
         "id": "A",
-        "text": "8.93",
-        "rationale": "Divide, do not multiply."
+        "text": "4.5",
+        "rationale": "Divide by the standard deviation of the differences."
       },
       {
         "id": "B",
-        "text": "0.18",
-        "rationale": "Use the standard error of the difference."
+        "text": "2.25",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Divide by the standard error."
+        "text": "6.75",
+        "rationale": "Use √n."
       },
       {
         "id": "D",
-        "text": "1.79",
-        "rationale": "Correct."
+        "text": "0.75",
+        "rationale": "Divide by the standard error, s/√n."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "t = (52 − 48)/2.231 = 1.79.",
+    "correct_choice": "B",
+    "explanation": "t = 1.5/(2.0/√9) = 2.25, with 8 degrees of freedom.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "test_statistic",
-      "family:tt_two"
+      "paired",
+      "family:tt_stat"
     ],
-    "answer_verification": "1.79"
+    "answer_verification": "2.25"
   },
   {
     "question_id": "apstats-stat-stat-t-tests-hard-b0012",
@@ -505,38 +505,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "t_tests",
-    "prompt": "For 25 matched pairs, the differences (after − before) have mean 0.9 and standard deviation 1.2. What is the t statistic for testing a mean difference of 0?",
+    "subskill": "two_means",
+    "prompt": "In independent random samples, 100 commuters who take the train have a mean commute time of 37 minutes (s₁ = 9), and 100 commuters who drive have a mean of 42 minutes (s₂ = 12). What is the t statistic for testing H₀: μ₁ = μ₂?",
     "choices": [
       {
         "id": "A",
-        "text": "18.75",
-        "rationale": "Use √n."
+        "text": "−0.33",
+        "rationale": "Divide each variance by its sample size first."
       },
       {
         "id": "B",
-        "text": "0.75",
-        "rationale": "Divide by the standard error, s/√n."
+        "text": "−3.33",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "4.5",
-        "rationale": "Divide by the standard deviation of the differences."
+        "text": "3.33",
+        "rationale": "Subtract in the order of the hypotheses: group 1 minus group 2."
       },
       {
         "id": "D",
-        "text": "3.75",
-        "rationale": "Correct."
+        "text": "−2.22",
+        "rationale": "Take the square root of the sum before you divide."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "t = 0.9/(1.2/√25) = 3.75, with 24 degrees of freedom.",
+    "correct_choice": "B",
+    "explanation": "The standard error is √(9²/100 + 12²/100) = 1.5, so t = (37 − 42)/1.5 = −3.33.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "paired",
-      "family:tt_stat"
+      "test_statistic",
+      "family:tt_two"
     ],
-    "answer_verification": "3.75"
+    "answer_verification": "−3.33"
   }
 ]

@@ -10,39 +10,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.2, P(B) = 0.45 and P(A and B) = 0.05. What is P(A or B)?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 169 patients in the table is chosen at random. Given that the patient was given the drug, what is the probability that the patient improved?",
     "choices": [
       {
         "id": "A",
-        "text": "0.09",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.493",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.65",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.207",
+        "rationale": "The condition limits the group to the row “Drug”: divide by 71."
       },
       {
         "id": "C",
-        "text": "0.7",
-        "rationale": "Subtract the overlap."
+        "text": "0.422",
+        "rationale": "That turns the condition around: it starts from the column “Improved”."
       },
       {
         "id": "D",
-        "text": "0.6",
-        "rationale": "Correct."
+        "text": "0.491",
+        "rationale": "That is the probability for all patients, with no condition."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A or B) = 0.2 + 0.45 − 0.05 = 0.6.",
+    "correct_choice": "A",
+    "explanation": "Of the 71 in the row “Drug”, 35 are in the column “Improved”: 35/71 = 0.493.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "two_way_table",
+      "conditional",
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.6"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "169 patients",
+        "headers": [
+          "Group",
+          "Improved",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Drug",
+            "35",
+            "36",
+            "71"
+          ],
+          [
+            "Placebo",
+            "48",
+            "50",
+            "98"
+          ],
+          [
+            "Total",
+            "83",
+            "86",
+            "169"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.493"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0002",
@@ -55,39 +88,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.3, P(B) = 0.45 and P(A and B) = 0.15. What is P(A or B)?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 153 patients in the table is chosen at random. Given that the patient was given the drug, what is the probability that the patient did not improve?",
     "choices": [
       {
         "id": "A",
-        "text": "0.14",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.366",
+        "rationale": "That turns the condition around: it starts from the column “Did not”."
       },
       {
         "id": "B",
-        "text": "0.6",
-        "rationale": "Correct."
+        "text": "0.17",
+        "rationale": "The condition limits the group to the row “Drug”: divide by 50."
       },
       {
         "id": "C",
-        "text": "0.9",
-        "rationale": "Subtract the overlap."
+        "text": "0.52",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.75",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.464",
+        "rationale": "That is the probability for all patients, with no condition."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "P(A or B) = 0.3 + 0.45 − 0.15 = 0.6.",
+    "correct_choice": "C",
+    "explanation": "Of the 50 in the row “Drug”, 26 are in the column “Did not”: 26/50 = 0.52.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "two_way_table",
+      "conditional",
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.6"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "153 patients",
+        "headers": [
+          "Group",
+          "Improved",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Drug",
+            "24",
+            "26",
+            "50"
+          ],
+          [
+            "Placebo",
+            "58",
+            "45",
+            "103"
+          ],
+          [
+            "Total",
+            "82",
+            "71",
+            "153"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.52"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0003",
@@ -100,39 +166,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.2, P(B) = 0.25 and P(A and B) = 0.15. What is P(A or B)?",
+    "subskill": "multiplication_rule",
+    "prompt": "A bag holds 4 red and 6 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
     "choices": [
       {
         "id": "A",
-        "text": "0.45",
-        "rationale": "Subtract the overlap, which was counted twice."
-      },
-      {
-        "id": "B",
-        "text": "0.6",
-        "rationale": "Subtract the overlap."
-      },
-      {
-        "id": "C",
-        "text": "0.3",
+        "text": "0.133",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.067",
+        "rationale": "That is half the answer: check each step."
+      },
+      {
+        "id": "C",
+        "text": "0.013",
+        "rationale": "That is ten times too small: check the decimal point."
+      },
+      {
         "id": "D",
-        "text": "0.05",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.267",
+        "rationale": "That is the probability of a red one and then a blue one."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P(A or B) = 0.2 + 0.25 − 0.15 = 0.3.",
+    "correct_choice": "A",
+    "explanation": "(4/10)(3/9) = 0.133.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "conditional",
+      "family:pr_multiply"
     ],
-    "answer_verification": "0.3"
+    "answer_verification": "0.133"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0004",
@@ -145,39 +211,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "multiplication_rule",
-    "prompt": "A bag holds 6 red and 4 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 177 patients in the table is chosen at random. Given that the patient improved, what is the probability that the patient was given the drug?",
     "choices": [
       {
         "id": "A",
-        "text": "0.333",
+        "text": "0.239",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.36",
-        "rationale": "Without replacement, the second draw has one fewer red and one fewer marble."
+        "text": "0.233",
+        "rationale": "That turns the condition around: it starts from the row “Drug”."
       },
       {
         "id": "C",
-        "text": "0.6",
-        "rationale": "Both draws must be red."
+        "text": "0.412",
+        "rationale": "That is the probability for all patients, with no condition."
       },
       {
         "id": "D",
-        "text": "1.2",
-        "rationale": "Multiply, do not add."
+        "text": "0.096",
+        "rationale": "The condition limits the group to the column “Improved”: divide by 71."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(6/10)(5/9) = 0.333.",
+    "explanation": "Of the 71 in the column “Improved”, 17 are in the row “Drug”: 17/71 = 0.239.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
+      "two_way_table",
       "conditional",
-      "family:pr_multiply"
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.333"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "177 patients",
+        "headers": [
+          "Group",
+          "Improved",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Drug",
+            "17",
+            "56",
+            "73"
+          ],
+          [
+            "Placebo",
+            "54",
+            "50",
+            "104"
+          ],
+          [
+            "Total",
+            "71",
+            "106",
+            "177"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.239"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0005",
@@ -190,39 +289,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "multiplication_rule",
-    "prompt": "A bag holds 5 red and 3 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 93 patients in the table is chosen at random. Given that the patient was given the drug, what is the probability that the patient improved?",
     "choices": [
       {
         "id": "A",
-        "text": "0.625",
-        "rationale": "Both draws must be red."
+        "text": "0.591",
+        "rationale": "That is the probability for all patients, with no condition."
       },
       {
         "id": "B",
-        "text": "0.357",
-        "rationale": "Correct."
+        "text": "0.625",
+        "rationale": "That is a little too large: check the last step."
       },
       {
         "id": "C",
-        "text": "0.391",
-        "rationale": "Without replacement, the second draw has one fewer red and one fewer marble."
+        "text": "0.75",
+        "rationale": "That is too large: check each step."
       },
       {
         "id": "D",
-        "text": "0.714",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "(5/8)(4/7) = 0.357.",
+    "correct_choice": "D",
+    "explanation": "Of the 48 in the row “Drug”, 24 are in the column “Improved”: 24/48 = 0.5.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
+      "two_way_table",
       "conditional",
-      "family:pr_multiply"
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.357"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "93 patients",
+        "headers": [
+          "Group",
+          "Improved",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Drug",
+            "24",
+            "24",
+            "48"
+          ],
+          [
+            "Placebo",
+            "31",
+            "14",
+            "45"
+          ],
+          [
+            "Total",
+            "55",
+            "38",
+            "93"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.5"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0006",
@@ -235,39 +367,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.4, P(B) = 0.6 and P(A and B) = 0.15. What is P(A or B)?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 147 members in the table is chosen at random. Given that the member renewed, what is the probability that the member has a monthly plan?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.486",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1.15",
-        "rationale": "Subtract the overlap."
+        "text": "0.576",
+        "rationale": "That turns the condition around: it starts from the row “Monthly”."
       },
       {
         "id": "C",
-        "text": "0.24",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.401",
+        "rationale": "That is the probability for all members, with no condition."
       },
       {
         "id": "D",
-        "text": "0.85",
-        "rationale": "Correct."
+        "text": "0.231",
+        "rationale": "The condition limits the group to the column “Renewed”: divide by 70."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A or B) = 0.4 + 0.6 − 0.15 = 0.85.",
+    "correct_choice": "A",
+    "explanation": "Of the 70 in the column “Renewed”, 34 are in the row “Monthly”: 34/70 = 0.486.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "two_way_table",
+      "conditional",
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.85"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "147 members",
+        "headers": [
+          "Plan",
+          "Renewed",
+          "Left",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Monthly",
+            "34",
+            "25",
+            "59"
+          ],
+          [
+            "Yearly",
+            "36",
+            "52",
+            "88"
+          ],
+          [
+            "Total",
+            "70",
+            "77",
+            "147"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.486"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0007",
@@ -280,39 +445,72 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.5, P(B) = 0.45 and P(A and B) = 0.15. What is P(A or B)?",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 119 shops in the table is chosen at random. Given that the shop is open on Sundays, what is the probability that the shop is downtown?",
     "choices": [
       {
         "id": "A",
-        "text": "0.23",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.176",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.95",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.101",
+        "rationale": "The condition limits the group to the column “Open”: divide by 68."
       },
       {
         "id": "C",
-        "text": "1.1",
-        "rationale": "Subtract the overlap."
+        "text": "0.193",
+        "rationale": "That is the probability for all shops, with no condition."
       },
       {
         "id": "D",
-        "text": "0.8",
-        "rationale": "Correct."
+        "text": "0.522",
+        "rationale": "That turns the condition around: it starts from the row “Downtown”."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(A or B) = 0.5 + 0.45 − 0.15 = 0.8.",
+    "correct_choice": "A",
+    "explanation": "Of the 68 in the column “Open”, 12 are in the row “Downtown”: 12/68 = 0.176.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "two_way_table",
+      "conditional",
+      "family:pr_conditional"
     ],
-    "answer_verification": "0.8"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "119 shops",
+        "headers": [
+          "Place",
+          "Open",
+          "Closed",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Downtown",
+            "12",
+            "11",
+            "23"
+          ],
+          [
+            "Mall",
+            "56",
+            "40",
+            "96"
+          ],
+          [
+            "Total",
+            "68",
+            "51",
+            "119"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.176"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0008",
@@ -325,39 +523,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.5, P(B) = 0.25 and P(A and B) = 0.1. What is P(A or B)?",
+    "subskill": "multiplication_rule",
+    "prompt": "A bag holds 4 red and 4 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
     "choices": [
       {
         "id": "A",
-        "text": "0.85",
-        "rationale": "Subtract the overlap."
+        "text": "0.286",
+        "rationale": "That is the probability of a red one and then a blue one."
       },
       {
         "id": "B",
-        "text": "0.12",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.25",
+        "rationale": "Without replacement, the second draw has one fewer red and one fewer marble."
       },
       {
         "id": "C",
-        "text": "0.65",
-        "rationale": "Correct."
+        "text": "0.5",
+        "rationale": "That is the probability for the first draw only."
       },
       {
         "id": "D",
-        "text": "0.75",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.214",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "P(A or B) = 0.5 + 0.25 − 0.1 = 0.65.",
+    "correct_choice": "D",
+    "explanation": "(4/8)(3/7) = 0.214.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "conditional",
+      "family:pr_multiply"
     ],
-    "answer_verification": "0.65"
+    "answer_verification": "0.214"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0009",
@@ -370,39 +568,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.5, P(B) = 0.35 and P(A and B) = 0.05. What is P(A or B)?",
+    "subskill": "multiplication_rule",
+    "prompt": "A bag holds 4 red and 5 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
     "choices": [
       {
         "id": "A",
-        "text": "0.6",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.083",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "B",
-        "text": "0.8",
+        "text": "0.167",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.4",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.278",
+        "rationale": "That is the probability of a red one and then a blue one."
       },
       {
         "id": "D",
-        "text": "0.17",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.017",
+        "rationale": "That is ten times too small: check the decimal point."
       }
     ],
     "correct_choice": "B",
-    "explanation": "P(A or B) = 0.5 + 0.35 − 0.05 = 0.8.",
+    "explanation": "(4/9)(3/8) = 0.167.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "conditional",
+      "family:pr_multiply"
     ],
-    "answer_verification": "0.8"
+    "answer_verification": "0.167"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0010",
@@ -415,71 +613,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "conditional_probability",
-    "prompt": "Given that a randomly chosen entry is in the 'Morning shift' row, what is the probability it is in the 'Defective' column?",
+    "subskill": "multiplication_rule",
+    "prompt": "A bag holds 6 red and 6 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
     "choices": [
       {
         "id": "A",
-        "text": "0.535",
+        "text": "0.227",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.639",
-        "rationale": "That is the probability of the row."
+        "text": "0.5",
+        "rationale": "That is the probability for the first draw only."
       },
       {
         "id": "C",
-        "text": "0.589",
-        "rationale": "That conditions on the column."
+        "text": "0.25",
+        "rationale": "Without replacement, the second draw has one fewer red and one fewer marble."
       },
       {
         "id": "D",
-        "text": "0.342",
-        "rationale": "Condition on the row: divide by the row total."
+        "text": "0.273",
+        "rationale": "That is the probability of a red one and then a blue one."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P(Defective | Morning shift) = 53/99 = 0.535.",
+    "explanation": "(6/12)(5/11) = 0.227.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "two_way_table",
-      "family:pr_conditional"
+      "conditional",
+      "family:pr_multiply"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Counts",
-        "headers": [
-          "",
-          "Defective",
-          "Not defective",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Morning shift",
-            "53",
-            "46",
-            "99"
-          ],
-          [
-            "Night shift",
-            "37",
-            "19",
-            "56"
-          ],
-          [
-            "Total",
-            "90",
-            "65",
-            "155"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.535"
+    "answer_verification": "0.227"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0011",
@@ -492,39 +658,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "P(A) = 0.4, P(B) = 0.45 and P(A and B) = 0.1. What is P(A or B)?",
+    "subskill": "multiplication_rule",
+    "prompt": "A bag holds 3 red and 5 blue marbles. Two are drawn without replacement. What is the probability that both are red?",
     "choices": [
       {
         "id": "A",
-        "text": "0.75",
-        "rationale": "Correct."
+        "text": "0.011",
+        "rationale": "That is ten times too small: check the decimal point."
       },
       {
         "id": "B",
-        "text": "0.18",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.054",
+        "rationale": "That is half the answer: check each step."
       },
       {
         "id": "C",
-        "text": "0.95",
-        "rationale": "Subtract the overlap."
+        "text": "0.141",
+        "rationale": "Without replacement, the second draw has one fewer red and one fewer marble."
       },
       {
         "id": "D",
-        "text": "0.85",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.107",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P(A or B) = 0.4 + 0.45 − 0.1 = 0.75.",
+    "correct_choice": "D",
+    "explanation": "(3/8)(2/7) = 0.107.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "addition_rule",
-      "family:pr_rules"
+      "conditional",
+      "family:pr_multiply"
     ],
-    "answer_verification": "0.75"
+    "answer_verification": "0.107"
   },
   {
     "question_id": "apstats-stat-stat-probability-medium-b0012",
@@ -538,31 +704,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "P(A) = 0.4, P(B) = 0.25 and P(A and B) = 0.05. What is P(A or B)?",
+    "prompt": "One of the students at a school is chosen at random. The probability that the student plays a sport is 0.3, the probability that the student is in the band is 0.35, and the probability of both is 0.05. What is the probability that the student plays a sport or is in the band (or both)?",
     "choices": [
       {
         "id": "A",
-        "text": "0.6",
-        "rationale": "Correct."
+        "text": "0.4",
+        "rationale": "That is the probability of neither."
       },
       {
         "id": "B",
-        "text": "0.65",
-        "rationale": "Subtract the overlap, which was counted twice."
+        "text": "0.11",
+        "rationale": "Multiplying gives the probability of both, and only for independent events."
       },
       {
         "id": "C",
-        "text": "0.7",
-        "rationale": "Subtract the overlap."
+        "text": "0.55",
+        "rationale": "That leaves out those for whom both are true."
       },
       {
         "id": "D",
-        "text": "0.1",
-        "rationale": "That would be P(A and B) for independent events."
+        "text": "0.6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "P(A or B) = 0.4 + 0.25 − 0.05 = 0.6.",
+    "correct_choice": "D",
+    "explanation": "P(A or B) = P(A) + P(B) − P(A and B) = 0.3 + 0.35 − 0.05 = 0.6.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",

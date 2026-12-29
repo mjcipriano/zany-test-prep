@@ -10,40 +10,50 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A pentagon-shaped sign is made from a rectangle 7 wide and 3 tall topped by a triangle with the same base 7 and height 8. What is the area of the sign?",
+    "subskill": "volume",
+    "prompt": "A cylindrical tank has a radius of 9 meters and a height of 7 meters. What is its volume, in cubic meters, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "49",
-        "rationale": "Correct."
+        "text": "81π",
+        "rationale": "This is the base area; multiply by the height too."
       },
       {
         "id": "B",
-        "text": "77",
-        "rationale": "The triangle's area needs the factor ½."
+        "text": "126π",
+        "rationale": "This is the area of the curved side, 2πrh, not the volume."
       },
       {
         "id": "C",
-        "text": "56",
-        "rationale": "Arithmetic slip."
+        "text": "567π",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "Include the triangle."
+        "text": "63π",
+        "rationale": "The radius must be squared: the volume is πr²h."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Rectangle 7·3 = 21; triangle ½·7·8 = 28; total 49.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Volume = πr²h = π·9²·7 = 567π.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "area",
-      "composite",
-      "family:av_composite_shapes"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "val=49"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "cylinder",
+        "caption": "Cylinder",
+        "labels": {
+          "r": "9",
+          "h": "7"
+        }
+      }
+    },
+    "answer_verification": "567π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0002",
@@ -56,43 +66,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A square has an area of 729 square inches. What is its perimeter, in inches?",
+    "subskill": "volume",
+    "prompt": "A cone has a radius of 5 and a height of 15. Its volume can be written as kπ, where k is a constant. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 108,
+      "value": 125,
       "accepted": [
-        "108"
+        "125"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 27,
-          "note": "That is the side length, not the perimeter."
+          "value": 375,
+          "note": "A cone's volume is ⅓πr²h."
         },
         {
-          "value": 54,
-          "note": "A square has four equal sides."
+          "value": 500,
+          "note": "This uses the diameter, 10, in place of the radius."
         },
         {
-          "value": 729,
-          "note": "That is the area again."
-        },
-        {
-          "value": 2916,
-          "note": "Take the square root first."
+          "value": 25,
+          "note": "The radius must be squared: 5² = 25."
         }
       ]
     },
-    "explanation": "Side = √729 = 27; perimeter = 4 × 27 = 108.",
-    "estimated_time_seconds": 90,
+    "explanation": "V = ⅓πr²h = ⅓·π·5²·15 = 125π. So k = 125.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "perimeter",
+      "volume",
+      "solids",
       "grid-in",
-      "family:ty_av_perimeter"
+      "family:ty_av_solids"
     ],
-    "answer_verification": "val=108"
+    "answer_verification": "125π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0003",
@@ -106,38 +113,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A square has a perimeter of 56 centimeters. What is its area, in square centimeters?",
+    "prompt": "The right triangle shown has legs of length 16 and 14. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "196",
-        "rationale": "Correct."
+        "text": "56",
+        "rationale": "This multiplies by ½ twice."
       },
       {
         "id": "B",
-        "text": "392",
-        "rationale": "Area of a square is side², not 2·side²."
+        "text": "30",
+        "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "That is the side length, not the area."
+        "text": "112",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3136",
-        "rationale": "Divide the perimeter by 4 before squaring."
+        "text": "15",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Side = 56 ÷ 4 = 14; area = 14² = 196.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 16 × 14 = 112.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "area",
+      "family:av_rect_tri"
     ],
-    "answer_verification": "val=196"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Triangle",
+        "labels": {
+          "a": "16",
+          "b": "14",
+          "c": ""
+        }
+      }
+    },
+    "answer_verification": "area=112"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0004",
@@ -150,50 +169,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cylindrical tank has a radius of 4 meters and a height of 9 meters. What is its volume, in cubic meters, in terms of π?",
+    "subskill": "area",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 5 wide and 4 tall topped by a triangle with the same base 5 and height 8. What is the area of the sign?",
     "choices": [
       {
         "id": "A",
-        "text": "16π",
-        "rationale": "This is the base area; multiply by the height too."
+        "text": "60",
+        "rationale": "The triangle's area needs the factor ½."
       },
       {
         "id": "B",
-        "text": "36π",
-        "rationale": "Volume is πr²h, not πrh."
+        "text": "50",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "C",
-        "text": "72π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
+        "text": "40",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "144π",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "That is only the rectangle."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume = πr²h = π·4²·9 = 144π.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Rectangle 5·4 = 20; triangle ½·5·8 = 20; total 40.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "composite",
+      "family:av_composite_shapes"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "cylinder",
-        "caption": "Cylinder",
-        "labels": {
-          "r": "4",
-          "h": "9"
-        }
-      }
-    },
-    "answer_verification": "144π"
+    "answer_verification": "val=40"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0005",
@@ -207,31 +216,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangular picture frame has outer dimensions 24 by 9 and a uniform border 1 unit wide. What is the area of the border?",
+    "prompt": "A rectangular picture frame has outer dimensions 30 by 13 and a uniform border 1 unit wide. What is the area of the border?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "The border is on both sides, so subtract 2t from each dimension."
-      },
-      {
-        "id": "B",
-        "text": "62",
+        "text": "82",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "308",
+        "rationale": "That is the inner opening, not the border."
+      },
+      {
         "id": "C",
-        "text": "66",
-        "rationale": "This double-counts the corners."
+        "text": "86",
+        "rationale": "This counts the four corners twice."
       },
       {
         "id": "D",
-        "text": "154",
-        "rationale": "That is the inner opening, not the border."
+        "text": "42",
+        "rationale": "The border is on both sides, so each inner side is 2 shorter, not 1."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Outer area 216; inner opening (24 − 2)(9 − 2) = 154; border = 62.",
+    "correct_choice": "A",
+    "explanation": "Outer area 390; inner opening (30 − 2)(13 − 2) = 308; border = 82.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -239,7 +248,7 @@
       "composite",
       "family:av_composite_shapes"
     ],
-    "answer_verification": "val=62"
+    "answer_verification": "val=82"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0006",
@@ -252,39 +261,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 5 by 2 by 6. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "The vertices of a square lie on a circle of radius 30. What is the total area of the four regions between the square and the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "80",
-        "rationale": "Include the 2×6 faces too."
+        "text": "900π − 900",
+        "rationale": "The area of the square is 60²/2 = 1,800, not 900."
       },
       {
         "id": "B",
-        "text": "52",
-        "rationale": "Each pair of faces appears twice."
+        "text": "1,800 − 900π",
+        "rationale": "Subtract the square from the circle."
       },
       {
         "id": "C",
-        "text": "104",
-        "rationale": "Correct."
+        "text": "900π − 3,600",
+        "rationale": "60 is the diagonal of the square, not its side. The area is 60²/2 = 1,800."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "That is the volume."
+        "text": "900π − 1,800",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(10 + 30 + 12) = 104.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The square's diagonal equals the diameter 60; its area is d²/2 = 1,800. Circle area = 900π. Shaded = 900π − 1,800.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "val=104"
+    "answer_verification": "900π − 1800"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0007",
@@ -298,39 +308,49 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "volume",
-    "prompt": "A cone with radius 4 and height 15 is carved out of a cylinder with the same radius and height. The volume of the remaining solid can be written as kπ, where k is a constant. What is the value of k?",
+    "prompt": "A cylindrical tank has a radius of 2 meters and a height of 4 meters. Its volume, in cubic meters, can be written as kπ, where k is a constant. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 160,
+      "value": 16,
       "accepted": [
-        "160"
+        "16"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 80,
-          "note": "That is the cone's volume, not what remains."
+          "value": 8,
+          "note": "The radius must be squared: the volume is πr²h."
         },
         {
-          "value": 120,
-          "note": "The cone is ⅓ of the cylinder, so ⅔ remains."
+          "value": 64,
+          "note": "This uses the diameter, 4, in place of the radius."
         },
         {
-          "value": 240,
-          "note": "Subtract the cone's volume."
+          "value": 4,
+          "note": "This is the base area; multiply by the height too."
         }
       ]
     },
-    "explanation": "Cylinder 240π minus cone ⅓·240π = 80π leaves 160π (two thirds of the cylinder). So k = 160.",
-    "estimated_time_seconds": 95,
+    "explanation": "Volume = πr²h = π·2²·4 = 16π. So k = 16.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
+      "volume",
       "grid-in",
-      "family:ty_av_solids"
+      "family:ty_av_volume"
     ],
-    "answer_verification": "160π"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "cylinder",
+        "caption": "Cylinder",
+        "labels": {
+          "r": "2",
+          "h": "4"
+        }
+      }
+    },
+    "answer_verification": "16π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0008",
@@ -344,39 +364,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangular picture frame has outer dimensions 25 by 9 and a uniform border 1 unit wide. What is the area of the border?",
+    "prompt": "The vertices of a square lie on a circle of radius 31. What is the total area of the four regions between the square and the circle, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "161",
-        "rationale": "That is the inner opening, not the border."
+        "text": "961π − 3,844",
+        "rationale": "62 is the diagonal of the square, not its side. The area is 62²/2 = 1,922."
       },
       {
         "id": "B",
-        "text": "64",
-        "rationale": "Correct."
+        "text": "961π − 961",
+        "rationale": "The area of the square is 62²/2 = 1,922, not 961."
       },
       {
         "id": "C",
-        "text": "33",
-        "rationale": "The border is on both sides, so subtract 2t from each dimension."
+        "text": "1,922 − 961π",
+        "rationale": "Subtract the square from the circle."
       },
       {
         "id": "D",
-        "text": "68",
-        "rationale": "This double-counts the corners."
+        "text": "961π − 1,922",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Outer area 225; inner opening (25 − 2)(9 − 2) = 161; border = 64.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "The square's diagonal equals the diameter 62; its area is d²/2 = 1,922. Circle area = 961π. Shaded = 961π − 1,922.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "area",
-      "composite",
-      "family:av_composite_shapes"
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "val=64"
+    "answer_verification": "961π − 1922"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0009",
@@ -390,50 +410,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The right triangle shown has legs of length 14 and 10. What is its area?",
+    "prompt": "A square has an area of 3,364 square inches. What is its perimeter, in inches?",
     "choices": [
       {
         "id": "A",
-        "text": "35",
-        "rationale": "Only one factor of ½ is used."
+        "text": "3,364",
+        "rationale": "That is the area again."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Average of the sides is not the area."
+        "text": "232",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "This adds the dimensions instead of using the area formula."
+        "text": "13,456",
+        "rationale": "Take the square root first."
       },
       {
         "id": "D",
-        "text": "70",
-        "rationale": "Correct."
+        "text": "58",
+        "rationale": "That is the side length, not the perimeter."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Area of a triangle = ½ × base × height = ½ × 14 × 10 = 70.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "Side = √3,364 = 58; perimeter = 4 × 58 = 232.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "area",
-      "family:av_rect_tri"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Triangle",
-        "labels": {
-          "a": "14",
-          "b": "10",
-          "c": ""
-        }
-      }
-    },
-    "answer_verification": "area=70"
+    "answer_verification": "val=232"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0010",
@@ -446,44 +454,24 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 8 and height 3. Its total surface area can be written as kπ, where k is a constant. What is the value of k?",
+    "subskill": "area",
+    "prompt": "A rectangular box has a volume of 90 cubic inches. Its length is 5 inches and its width is 9 inches. What is its height, in inches?",
     "answer": {
       "type": "numeric",
-      "value": 176,
+      "value": 2,
       "accepted": [
-        "176"
+        "2"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 112,
-          "note": "There are two ends."
-        },
-        {
-          "value": 48,
-          "note": "Add the two circular ends (2πr²)."
-        },
-        {
-          "value": 192,
-          "note": "That is the volume coefficient."
-        },
-        {
-          "value": 152,
-          "note": "The side is 2πrh."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "SA = 2πr² + 2πrh = 2π·8² + 2π·8·3 = 176π. So k = 176.",
-    "estimated_time_seconds": 95,
+    "explanation": "The volume is length × width × height, so the height is 90 ÷ (5 × 9) = 90 ÷ 45 = 2.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
       "grid-in",
-      "family:ty_av_solids"
+      "family:av_gridin"
     ],
-    "answer_verification": "176π"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0011",
@@ -496,51 +484,51 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 3, width 7, and height 9. What is its volume?",
+    "subskill": "area",
+    "prompt": "A triangular sail has a base of 17 feet and a height of 14 feet. What is its area, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "189",
+        "text": "119",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "19",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "31/2",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       },
       {
         "id": "C",
-        "text": "21",
-        "rationale": "This is only the area of the base."
+        "text": "31",
+        "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
         "id": "D",
-        "text": "222",
-        "rationale": "This is the surface area, not the volume."
+        "text": "238",
+        "rationale": "You forgot the factor of ½."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 3 × 7 × 9 = 189.",
-    "estimated_time_seconds": 75,
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 17 × 14 = 119.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "family:av_rect_tri"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
+        "kind": "right_triangle",
+        "caption": "Triangle",
         "labels": {
-          "l": "3",
-          "w": "7",
-          "h": "9"
+          "a": "17",
+          "b": "14",
+          "c": ""
         }
       }
     },
-    "answer_verification": "V=189"
+    "answer_verification": "area=119"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0012",
@@ -553,40 +541,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A rectangular picture frame has outer dimensions 29 by 15 and a uniform border 4 units wide. What is the area of the border?",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 4 by 7 by 6. What is its total surface area?",
     "choices": [
       {
         "id": "A",
-        "text": "160",
-        "rationale": "The border is on both sides, so subtract 2t from each dimension."
+        "text": "168",
+        "rationale": "That is the volume."
       },
       {
         "id": "B",
-        "text": "147",
-        "rationale": "That is the inner opening, not the border."
+        "text": "94",
+        "rationale": "Each pair of faces appears twice."
       },
       {
         "id": "C",
-        "text": "352",
-        "rationale": "This double-counts the corners."
+        "text": "188",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "288",
-        "rationale": "Correct."
+        "text": "68",
+        "rationale": "That is the total edge length."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Outer area 435; inner opening (29 − 8)(15 − 8) = 147; border = 288.",
+    "correct_choice": "C",
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(28 + 24 + 42) = 188.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "area",
       "composite",
-      "family:av_composite_shapes"
+      "family:av_composite"
     ],
-    "answer_verification": "val=288"
+    "answer_verification": "val=188"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0013",
@@ -600,38 +587,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 3 more than 4 times its width. If the perimeter of the rectangle is 136, what is its width?",
+    "prompt": "A figure consists of a rectangle 8 by 7 with a semicircle attached along one of its sides of length 8. What is the total area of the figure, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "56 + 8π",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "56 + 16π",
+        "rationale": "A semicircle has half the area of a full circle."
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "56 + 32π",
+        "rationale": "The radius is half of 8, i.e. 4."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "Correct."
+        "text": "56 + 2π",
+        "rationale": "The semicircle's area is ½πr², not ½πr."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Let width = w, length = 4w + 3. 2(w + 4w + 3) = 136 → 10w = 130 → w = 13.",
+    "correct_choice": "A",
+    "explanation": "Rectangle area 8·7 = 56; semicircle radius 4, area ½π·4² = 8π; total 56 + 8π.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "val=13"
+    "answer_verification": "56 + 8π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0014",
@@ -645,38 +633,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 5 by 9 by 8. What is its total surface area?",
+    "prompt": "The rectangular box shown has length 2, width 3, and height 2. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "360",
-        "rationale": "That is the volume."
+        "text": "32",
+        "rationale": "This is the surface area, not the volume."
       },
       {
         "id": "B",
-        "text": "157",
-        "rationale": "Each pair of faces appears twice."
+        "text": "6",
+        "rationale": "This is only the area of the base."
       },
       {
         "id": "C",
-        "text": "88",
-        "rationale": "That is the total edge length."
+        "text": "7",
+        "rationale": "This adds the dimensions instead of multiplying."
       },
       {
         "id": "D",
-        "text": "314",
+        "text": "12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(45 + 40 + 72) = 314.",
-    "estimated_time_seconds": 85,
+    "explanation": "Volume = length × width × height = 2 × 3 × 2 = 12.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "val=314"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Rectangular box",
+        "labels": {
+          "l": "2",
+          "w": "3",
+          "h": "2"
+        }
+      }
+    },
+    "answer_verification": "V=12"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0015",
@@ -690,42 +690,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "A square has a perimeter of 208 centimeters. What is its area, in square centimeters?",
+    "prompt": "A rectangular picture frame has outer dimensions 25 by 24 and a uniform border 1 unit wide. What is the area of the border?",
     "answer": {
       "type": "numeric",
-      "value": 2704,
+      "value": 94,
       "accepted": [
-        "2704"
+        "94"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5408,
-          "note": "Area of a square is side², not 2·side²."
+          "value": 98,
+          "note": "This counts the four corners twice."
         },
         {
-          "value": 208,
-          "note": "That is the perimeter again."
+          "value": 506,
+          "note": "That is the inner opening, not the border."
         },
         {
-          "value": 52,
-          "note": "That is the side length, not the area."
-        },
-        {
-          "value": 43264,
-          "note": "Divide the perimeter by 4 before squaring."
+          "value": 48,
+          "note": "The border is on both sides, so each inner side is 2 shorter, not 1."
         }
       ]
     },
-    "explanation": "Side = 208 ÷ 4 = 52; area = 52² = 2704.",
-    "estimated_time_seconds": 90,
+    "explanation": "Outer area 600; inner opening (25 − 2)(24 − 2) = 506; border = 94.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "perimeter",
+      "area",
+      "composite",
       "grid-in",
-      "family:ty_av_perimeter"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=2704"
+    "answer_verification": "val=94"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0016",
@@ -738,40 +735,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 8 and height 7. What is its total surface area, in terms of π?",
+    "subskill": "area",
+    "prompt": "Every dimension of a cylinder is multiplied by 8. The volume of the new cylinder is how many times the volume of the original?",
     "choices": [
       {
         "id": "A",
-        "text": "240π",
-        "rationale": "Correct."
+        "text": "24",
+        "rationale": "This triples 8. The factor for the volume is 8 cubed."
       },
       {
         "id": "B",
-        "text": "112π",
-        "rationale": "Add the two circular ends (2πr²)."
+        "text": "512",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "448π",
-        "rationale": "That is the volume coefficient."
+        "text": "8",
+        "rationale": "Lengths grow 8 times. A volume has three dimensions, so it grows 8·8·8 times."
       },
       {
         "id": "D",
-        "text": "176π",
-        "rationale": "There are two ends."
+        "text": "64",
+        "rationale": "The square applies to an area; a volume has three dimensions."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "SA = 2πr² + 2πrh = 2π·8² + 2π·8·7 = 240π.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Volume depends on the cube of the lengths, so it scales by 8³ = 512.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
+      "composite",
+      "family:av_composite"
     ],
-    "answer_verification": "240π"
+    "answer_verification": "val=512"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0017",
@@ -784,51 +780,51 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 12, width 9, and height 11. What is its volume?",
+    "subskill": "area",
+    "prompt": "The right triangle shown has legs of length 14 and 15. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "1188",
-        "rationale": "Correct."
+        "text": "29",
+        "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
         "id": "B",
-        "text": "32",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "105/2",
+        "rationale": "This multiplies by ½ twice."
       },
       {
         "id": "C",
-        "text": "678",
-        "rationale": "This is the surface area, not the volume."
+        "text": "105",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "108",
-        "rationale": "This is only the area of the base."
+        "text": "29/2",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 12 × 9 × 11 = 1188.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 14 × 15 = 105.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "family:av_rect_tri"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
+        "kind": "right_triangle",
+        "caption": "Triangle",
         "labels": {
-          "l": "12",
-          "w": "9",
-          "h": "11"
+          "a": "14",
+          "b": "15",
+          "c": ""
         }
       }
     },
-    "answer_verification": "V=1188"
+    "answer_verification": "area=105"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0018",
@@ -841,43 +837,24 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 4 by 10 by 4. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A triangle has a base of 13 and a height of 22. What is its area?",
     "answer": {
       "type": "numeric",
-      "value": 192,
+      "value": 143,
       "accepted": [
-        "192"
+        "143"
       ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 112,
-          "note": "Include the 10×4 faces too."
-        },
-        {
-          "value": 160,
-          "note": "That is the volume."
-        },
-        {
-          "value": 96,
-          "note": "Each pair of faces appears twice."
-        },
-        {
-          "value": 72,
-          "note": "That is the total edge length."
-        }
-      ]
+      "tolerance": 0.0
     },
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(40 + 16 + 40) = 192.",
-    "estimated_time_seconds": 85,
+    "explanation": "½ × 13 × 22 = 143.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "composite",
       "grid-in",
-      "family:ty_av_composite"
+      "family:av_gridin"
     ],
-    "answer_verification": "val=192"
+    "answer_verification": "val=143"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0019",
@@ -890,50 +867,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The cylinder shown has radius 7 and height 7. What is its volume, in terms of π?",
+    "subskill": "area",
+    "prompt": "A figure consists of a rectangle 14 by 14 with a semicircle attached along one of its sides of length 14. What is the total area of the figure, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "98π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
+        "text": "196 + 98π",
+        "rationale": "The radius is half of 14, i.e. 7."
       },
       {
         "id": "B",
-        "text": "1372π",
-        "rationale": "Use the radius, not the diameter."
+        "text": "196 + 7π/2",
+        "rationale": "The semicircle's area is ½πr², not ½πr."
       },
       {
         "id": "C",
-        "text": "49π",
-        "rationale": "This is the base area; multiply by the height too."
+        "text": "196 + 49π/2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "343π",
-        "rationale": "Correct."
+        "text": "196 + 49π",
+        "rationale": "A semicircle has half the area of a full circle."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume = πr²h = π·7²·7 = 343π.",
+    "correct_choice": "C",
+    "explanation": "Rectangle area 14·14 = 196; semicircle radius 7, area ½π·7² = 49π/2; total 196 + 49π/2.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "cylinder",
-        "caption": "Cylinder",
-        "labels": {
-          "r": "7",
-          "h": "7"
-        }
-      }
-    },
-    "answer_verification": "343π"
+    "answer_verification": "196 + 49π/2"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0020",
@@ -946,51 +913,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 10, width 4, and height 4. What is its volume?",
+    "subskill": "area",
+    "prompt": "A square is inscribed in a circle of radius 22. What is the area of the region inside the circle but outside the square, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "160",
-        "rationale": "Correct."
+        "text": "968 − 484π",
+        "rationale": "Subtract the square from the circle."
       },
       {
         "id": "B",
-        "text": "40",
-        "rationale": "This is only the area of the base."
+        "text": "484π − 484",
+        "rationale": "The area of the square is 44²/2 = 968, not 484."
       },
       {
         "id": "C",
-        "text": "192",
-        "rationale": "This is the surface area, not the volume."
+        "text": "484π − 968",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "484π − 1,936",
+        "rationale": "44 is the diagonal of the square, not its side. The area is 44²/2 = 968."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 10 × 4 × 4 = 160.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "The square's diagonal equals the diameter 44; its area is d²/2 = 968. Circle area = 484π. Shaded = 484π − 968.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "10",
-          "w": "4",
-          "h": "4"
-        }
-      }
-    },
-    "answer_verification": "V=160"
+    "answer_verification": "484π − 968"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0021",
@@ -1004,31 +960,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The right triangle shown has legs of length 20 and 5. What is its area?",
+    "prompt": "A triangular sail has a base of 17 feet and a height of 20 feet. What is its area, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Average of the sides is not the area."
+        "text": "85",
+        "rationale": "This multiplies by ½ twice."
       },
       {
         "id": "B",
-        "text": "100",
-        "rationale": "You forgot the factor of ½."
+        "text": "37/2",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       },
       {
         "id": "C",
-        "text": "25",
+        "text": "37",
         "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
         "id": "D",
-        "text": "50",
+        "text": "170",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Area of a triangle = ½ × base × height = ½ × 20 × 5 = 50.",
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 17 × 20 = 170.",
     "estimated_time_seconds": 70,
     "tags": [
       "geometry",
@@ -1041,13 +997,13 @@
         "kind": "right_triangle",
         "caption": "Triangle",
         "labels": {
-          "a": "20",
-          "b": "5",
+          "a": "17",
+          "b": "20",
           "c": ""
         }
       }
     },
-    "answer_verification": "area=50"
+    "answer_verification": "area=170"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0022",
@@ -1066,25 +1022,25 @@
       {
         "id": "A",
         "text": "5",
-        "rationale": "Volume scales by the cube of the length factor."
+        "rationale": "Lengths grow 5 times. A volume has three dimensions, so it grows 5·5·5 times."
       },
       {
         "id": "B",
+        "text": "15",
+        "rationale": "This triples 5. The factor for the volume is 5 cubed."
+      },
+      {
+        "id": "C",
         "text": "125",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "25",
-        "rationale": "The square applies to area; volume uses the cube."
-      },
-      {
         "id": "D",
-        "text": "130",
-        "rationale": "Arithmetic slip."
+        "text": "25",
+        "rationale": "The square applies to an area; a volume has three dimensions."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "Volume depends on the cube of the lengths, so it scales by 5³ = 125.",
     "estimated_time_seconds": 85,
     "tags": [
@@ -1105,43 +1061,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 5 by 7 by 7. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 14 by 25 and a uniform border 3 units wide. What is the area of the border?",
     "answer": {
       "type": "numeric",
-      "value": 238,
+      "value": 198,
       "accepted": [
-        "238"
+        "198"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 140,
-          "note": "Include the 7×7 faces too."
+          "value": 234,
+          "note": "This counts the four corners twice."
         },
         {
-          "value": 76,
-          "note": "That is the total edge length."
+          "value": 108,
+          "note": "The border is on both sides, so each inner side is 6 shorter, not 3."
         },
         {
-          "value": 119,
-          "note": "Each pair of faces appears twice."
-        },
-        {
-          "value": 245,
-          "note": "That is the volume."
+          "value": 152,
+          "note": "That is the inner opening, not the border."
         }
       ]
     },
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(35 + 35 + 49) = 238.",
+    "explanation": "Outer area 350; inner opening (14 − 6)(25 − 6) = 152; border = 198.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
       "composite",
       "grid-in",
-      "family:ty_av_composite"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=238"
+    "answer_verification": "val=198"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0024",
@@ -1154,39 +1107,51 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A square has a perimeter of 36 centimeters. What is its area, in square centimeters?",
+    "subskill": "volume",
+    "prompt": "A shipping crate is 4 feet long, 5 feet wide, and 12 feet tall. What is its volume, in cubic feet?",
     "choices": [
       {
         "id": "A",
-        "text": "1296",
-        "rationale": "Divide the perimeter by 4 before squaring."
-      },
-      {
-        "id": "B",
-        "text": "81",
+        "text": "240",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "21",
+        "rationale": "This adds the dimensions instead of multiplying."
+      },
+      {
         "id": "C",
-        "text": "9",
-        "rationale": "That is the side length, not the area."
+        "text": "68",
+        "rationale": "Multiply all three dimensions; this adds the width and the height."
       },
       {
         "id": "D",
-        "text": "162",
-        "rationale": "Area of a square is side², not 2·side²."
+        "text": "20",
+        "rationale": "This is only the area of the base."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Side = 36 ÷ 4 = 9; area = 9² = 81.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Volume = length × width × height = 4 × 5 × 12 = 240.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "val=81"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Rectangular box",
+        "labels": {
+          "l": "4",
+          "w": "5",
+          "h": "12"
+        }
+      }
+    },
+    "answer_verification": "V=240"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0025",
@@ -1199,40 +1164,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A figure consists of a rectangle 10 by 12 with a semicircle attached along one of its sides of length 10. What is the total area of the figure, in terms of π?",
+    "subskill": "volume",
+    "prompt": "The surface area of a sphere with radius r is 4πr². If a sphere has a surface area of 100π, what is its volume, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "120 + 50π",
-        "rationale": "The radius is half of 10, i.e. 5."
+        "text": "500π",
+        "rationale": "This leaves out the division by 3 in (4/3)πr³."
       },
       {
         "id": "B",
-        "text": "120 + 5π/2",
-        "rationale": "The semicircle's area is ½πr², not ½πr."
+        "text": "4,000π/3",
+        "rationale": "This uses 10 for the radius. From r² = 25, the radius is 5."
       },
       {
         "id": "C",
-        "text": "120 + 25π",
-        "rationale": "A semicircle has half the area of a full circle."
+        "text": "125π",
+        "rationale": "This leaves out the factor 4/3."
       },
       {
         "id": "D",
-        "text": "120 + 25π/2",
+        "text": "500π/3",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Rectangle area 10·12 = 120; semicircle radius 5, area ½π·5² = 25π/2; total 120 + 25π/2.",
-    "estimated_time_seconds": 90,
+    "explanation": "4πr² = 100π gives r² = 25, so r = 5. The volume is (4/3)π·5³ = 500π/3.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
+      "surface-area",
+      "solids",
+      "family:av_solids"
     ],
-    "answer_verification": "120 + 25π/2"
+    "answer_verification": "500π/3"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0026",
@@ -1246,23 +1211,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "A triangle has a base of 17 and a height of 10. What is its area?",
+    "prompt": "A rectangular picture frame has outer dimensions 16 by 9 and a uniform border 3 units wide. What is the area of the border?",
     "answer": {
       "type": "numeric",
-      "value": 85,
+      "value": 114,
       "accepted": [
-        "85"
+        "114"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 30,
+          "note": "That is the inner opening, not the border."
+        },
+        {
+          "value": 66,
+          "note": "The border is on both sides, so each inner side is 6 shorter, not 3."
+        },
+        {
+          "value": 150,
+          "note": "This counts the four corners twice."
+        }
+      ]
     },
-    "explanation": "½ × 17 × 10 = 85.",
-    "estimated_time_seconds": 70,
+    "explanation": "Outer area 144; inner opening (16 − 6)(9 − 6) = 30; border = 114.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
+      "composite",
       "grid-in",
-      "family:av_gridin"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=85"
+    "answer_verification": "val=114"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0027",
@@ -1275,39 +1256,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 8 by 8 by 4. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A square has an area of 3,600 square inches. What is its perimeter, in inches?",
     "choices": [
       {
         "id": "A",
-        "text": "256",
-        "rationale": "Correct."
+        "text": "60",
+        "rationale": "That is the side length, not the perimeter."
       },
       {
         "id": "B",
-        "text": "128",
-        "rationale": "Each pair of faces appears twice."
+        "text": "14,400",
+        "rationale": "Take the square root first."
       },
       {
         "id": "C",
-        "text": "192",
-        "rationale": "Include the 8×4 faces too."
+        "text": "3,600",
+        "rationale": "That is the area again."
       },
       {
         "id": "D",
-        "text": "80",
-        "rationale": "That is the total edge length."
+        "text": "240",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(64 + 32 + 32) = 256.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Side = √3,600 = 60; perimeter = 4 × 60 = 240.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "answer_verification": "val=256"
+    "answer_verification": "val=240"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0028",
@@ -1320,40 +1301,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cone with radius 10 and height 6 is carved out of a cylinder with the same radius and height. What is the volume of the remaining solid, in terms of π?",
+    "subskill": "area",
+    "prompt": "Every dimension of a cylinder is multiplied by 12. The volume of the new cylinder is how many times the volume of the original?",
     "choices": [
       {
         "id": "A",
-        "text": "600π",
-        "rationale": "Subtract the cone's volume."
+        "text": "12",
+        "rationale": "Lengths grow 12 times. A volume has three dimensions, so it grows 12·12·12 times."
       },
       {
         "id": "B",
-        "text": "300π",
-        "rationale": "The cone is ⅓ of the cylinder, so ⅔ remains."
+        "text": "144",
+        "rationale": "The square applies to an area; a volume has three dimensions."
       },
       {
         "id": "C",
-        "text": "400π",
+        "text": "1,728",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "200π",
-        "rationale": "That is the cone's volume, not what remains."
+        "text": "36",
+        "rationale": "This triples 12. The factor for the volume is 12 cubed."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Cylinder 600π minus cone ⅓·600π = 200π leaves 400π (two thirds of the cylinder).",
-    "estimated_time_seconds": 95,
+    "explanation": "Volume depends on the cube of the lengths, so it scales by 12³ = 1,728.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
+      "composite",
+      "family:av_composite"
     ],
-    "answer_verification": "400π"
+    "answer_verification": "val=1728"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0029",
@@ -1366,51 +1346,51 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A shipping crate is 6 feet long, 7 feet wide, and 2 feet tall. What is its volume, in cubic feet?",
+    "subskill": "area",
+    "prompt": "A triangular sail has a base of 9 feet and a height of 16 feet. What is its area, in square feet?",
     "choices": [
       {
         "id": "A",
-        "text": "84",
-        "rationale": "Correct."
+        "text": "25/2",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "This adds the dimensions instead of multiplying."
+        "text": "25",
+        "rationale": "This adds the dimensions instead of using the area formula."
       },
       {
         "id": "C",
-        "text": "42",
-        "rationale": "This is only the area of the base."
+        "text": "36",
+        "rationale": "This multiplies by ½ twice."
       },
       {
         "id": "D",
-        "text": "136",
-        "rationale": "This is the surface area, not the volume."
+        "text": "72",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Volume = length × width × height = 6 × 7 × 2 = 84.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "D",
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 9 × 16 = 72.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "family:av_rect_tri"
     ],
     "stimulus": {
       "type": "figure",
       "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
+        "kind": "right_triangle",
+        "caption": "Triangle",
         "labels": {
-          "l": "6",
-          "w": "7",
-          "h": "2"
+          "a": "9",
+          "b": "16",
+          "c": ""
         }
       }
     },
-    "answer_verification": "V=84"
+    "answer_verification": "area=72"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0030",
@@ -1423,39 +1403,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "A square has a perimeter of 132 centimeters. What is its area, in square centimeters?",
+    "subskill": "volume",
+    "prompt": "A closed rectangular box has dimensions 3 by 7 by 6. What is its total surface area?",
     "choices": [
       {
         "id": "A",
-        "text": "2178",
-        "rationale": "Area of a square is side², not 2·side²."
+        "text": "126",
+        "rationale": "That is the volume."
       },
       {
         "id": "B",
-        "text": "17424",
-        "rationale": "Divide the perimeter by 4 before squaring."
+        "text": "64",
+        "rationale": "That is the total edge length."
       },
       {
         "id": "C",
-        "text": "1089",
+        "text": "162",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "That is the side length, not the area."
+        "text": "81",
+        "rationale": "Each pair of faces appears twice."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Side = 132 ÷ 4 = 33; area = 33² = 1089.",
-    "estimated_time_seconds": 90,
+    "explanation": "Surface area = 2(lw + lh + wh) = 2(21 + 18 + 42) = 162.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "composite",
+      "family:av_composite"
     ],
-    "answer_verification": "val=1089"
+    "answer_verification": "val=162"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0031",
@@ -1468,40 +1448,43 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "The surface area of a sphere with radius 4 can be written as kπ, where k is a constant. What is the value of k?",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 2 more than 2 times its width. If the perimeter of the rectangle is 76, what is its width?",
     "answer": {
       "type": "numeric",
-      "value": 64,
+      "value": 12,
       "accepted": [
-        "64"
+        "12"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 256,
-          "note": "That is the volume, (4/3)πr³."
+          "value": 26,
+          "note": "That is the length, not the width."
         },
         {
-          "value": 32,
-          "note": "The factor is 4, not 2."
+          "value": 312,
+          "note": "That is the area."
         },
         {
-          "value": 16,
-          "note": "The surface area of a sphere is 4πr²."
+          "value": 12.666666666666666,
+          "note": "Subtract 2·2 from the perimeter before dividing by 6."
+        },
+        {
+          "value": 19,
+          "note": "That would be the side of a square; the sides here are not equal."
         }
       ]
     },
-    "explanation": "SA = 4πr² = 4π·4² = 64π. So k = 64.",
-    "estimated_time_seconds": 95,
+    "explanation": "Let width = w, length = 2w + 2. 2(w + 2w + 2) = 76 → 6w = 72 → w = 12.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
+      "perimeter",
       "grid-in",
-      "family:ty_av_solids"
+      "family:ty_av_perimeter"
     ],
-    "answer_verification": "64π"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0032",
@@ -1514,39 +1497,51 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 8 by 9 by 6. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "The right triangle shown has legs of length 4 and 12. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "432",
-        "rationale": "That is the volume."
-      },
-      {
-        "id": "B",
-        "text": "348",
+        "text": "24",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "16",
+        "rationale": "This adds the dimensions instead of using the area formula."
+      },
+      {
         "id": "C",
-        "text": "174",
-        "rationale": "Each pair of faces appears twice."
+        "text": "8",
+        "rationale": "This is half the sum of the two lengths; take half their product."
       },
       {
         "id": "D",
-        "text": "92",
-        "rationale": "That is the total edge length."
+        "text": "12",
+        "rationale": "This multiplies by ½ twice."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(72 + 48 + 54) = 348.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "Area of a triangle = ½ × base × height = ½ × 4 × 12 = 24.",
+    "estimated_time_seconds": 70,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "area",
+      "family:av_rect_tri"
     ],
-    "answer_verification": "val=348"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Triangle",
+        "labels": {
+          "a": "4",
+          "b": "12",
+          "c": ""
+        }
+      }
+    },
+    "answer_verification": "area=24"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0033",
@@ -1560,38 +1555,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 9 by 2 by 6. What is its total surface area?",
+    "prompt": "A shipping crate is 12 feet long, 7 feet wide, and 8 feet tall. What is its volume, in cubic feet?",
     "choices": [
       {
         "id": "A",
         "text": "84",
-        "rationale": "Each pair of faces appears twice."
+        "rationale": "This is only the area of the base."
       },
       {
         "id": "B",
-        "text": "108",
-        "rationale": "That is the volume."
+        "text": "472",
+        "rationale": "This is the surface area, not the volume."
       },
       {
         "id": "C",
-        "text": "168",
-        "rationale": "Correct."
+        "text": "27",
+        "rationale": "This adds the dimensions instead of multiplying."
       },
       {
         "id": "D",
-        "text": "68",
-        "rationale": "That is the total edge length."
+        "text": "672",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(18 + 54 + 12) = 168.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Volume = length × width × height = 12 × 7 × 8 = 672.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "val=168"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Rectangular box",
+        "labels": {
+          "l": "12",
+          "w": "7",
+          "h": "8"
+        }
+      }
+    },
+    "answer_verification": "V=672"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0034",
@@ -1605,38 +1612,39 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 3 more than 2 times its width. If the perimeter of the rectangle is 24, what is its width?",
+    "prompt": "A pentagon-shaped sign is made from a rectangle 14 wide and 5 tall topped by a triangle with the same base 14 and height 6. What is the area of the sign?",
     "answer": {
       "type": "numeric",
-      "value": 3,
+      "value": 112,
       "accepted": [
-        "3"
+        "112"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 27,
-          "note": "That is the area."
+          "value": 42,
+          "note": "That is only the triangle."
         },
         {
-          "value": 9,
-          "note": "That is the length, not the width."
+          "value": 70,
+          "note": "That is only the rectangle."
         },
         {
-          "value": 6,
-          "note": "The sides are not equal; set up the equation."
+          "value": 154,
+          "note": "The triangle's area needs the factor ½."
         }
       ]
     },
-    "explanation": "Let width = w, length = 2w + 3. 2(w + 2w + 3) = 24 → 6w = 18 → w = 3.",
-    "estimated_time_seconds": 90,
+    "explanation": "Rectangle 14·5 = 70; triangle ½·14·6 = 42; total 112.",
+    "estimated_time_seconds": 95,
     "tags": [
       "geometry",
-      "perimeter",
+      "area",
+      "composite",
       "grid-in",
-      "family:ty_av_perimeter"
+      "family:ty_av_composite_shapes"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "val=112"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0035",
@@ -1650,39 +1658,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The vertices of a square lie on a circle of radius 3. What is the total area of the four regions between the square and the circle, in terms of π?",
+    "prompt": "A square has a perimeter of 128 centimeters. What is its area, in square centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "9π − 18",
-        "rationale": "Correct."
+        "text": "16,384",
+        "rationale": "Divide the perimeter by 4 before squaring."
       },
       {
         "id": "B",
-        "text": "9π − 9",
-        "rationale": "The square's area is 2r², not r²."
+        "text": "32",
+        "rationale": "That is the side length, not the area."
       },
       {
         "id": "C",
-        "text": "18 − 9π",
-        "rationale": "Subtract the square from the circle."
+        "text": "1,024",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9π − 36",
-        "rationale": "The square's diagonal is 2r, so its area is (2r)²/2 = 2r², not (2r)²."
+        "text": "2,048",
+        "rationale": "Area of a square is side², not 2·side²."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The square's diagonal equals the diameter 6; its area is d²/2 = 18. Circle area = 9π. Shaded = 9π − 18.",
+    "correct_choice": "C",
+    "explanation": "Side = 128 ÷ 4 = 32; area = 32² = 1,024.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "area",
-      "inscribed",
-      "family:av_inscribed"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "answer_verification": "9π − 18"
+    "answer_verification": "val=1024"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0036",
@@ -1696,38 +1703,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 3 by 9 by 4. What is its total surface area?",
+    "prompt": "The rectangular box shown has length 4, width 7, and height 7. What is its volume?",
     "choices": [
       {
         "id": "A",
-        "text": "108",
-        "rationale": "That is the volume."
+        "text": "56",
+        "rationale": "Multiply all three dimensions; this adds the width and the height."
       },
       {
         "id": "B",
-        "text": "75",
-        "rationale": "Each pair of faces appears twice."
+        "text": "18",
+        "rationale": "This adds the dimensions instead of multiplying."
       },
       {
         "id": "C",
-        "text": "64",
-        "rationale": "That is the total edge length."
+        "text": "28",
+        "rationale": "This is only the area of the base."
       },
       {
         "id": "D",
-        "text": "150",
+        "text": "196",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(27 + 12 + 36) = 150.",
-    "estimated_time_seconds": 85,
+    "explanation": "Volume = length × width × height = 4 × 7 × 7 = 196.",
+    "estimated_time_seconds": 75,
     "tags": [
       "geometry",
-      "composite",
-      "family:av_composite"
+      "volume",
+      "family:av_volume"
     ],
-    "answer_verification": "val=150"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "box",
+        "caption": "Rectangular box",
+        "labels": {
+          "l": "4",
+          "w": "7",
+          "h": "7"
+        }
+      }
+    },
+    "answer_verification": "V=196"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0037",
@@ -1740,40 +1759,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed cylinder has radius 8 and height 6. What is its total surface area, in terms of π?",
+    "subskill": "area",
+    "prompt": "The length of a rectangle is 2 more than 4 times its width. If the perimeter of the rectangle is 124, what is its width?",
     "choices": [
       {
         "id": "A",
-        "text": "160π",
-        "rationale": "There are two ends."
+        "text": "600",
+        "rationale": "That is the area."
       },
       {
         "id": "B",
-        "text": "96π",
-        "rationale": "Add the two circular ends (2πr²)."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "384π",
-        "rationale": "That is the volume coefficient."
+        "text": "50",
+        "rationale": "That is the length, not the width."
       },
       {
         "id": "D",
-        "text": "224π",
-        "rationale": "Correct."
+        "text": "62/5",
+        "rationale": "Subtract 2·2 from the perimeter before dividing by 10."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "SA = 2πr² + 2πrh = 2π·8² + 2π·8·6 = 224π.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Let width = w, length = 4w + 2. 2(w + 4w + 2) = 124 → 10w = 120 → w = 12.",
+    "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "surface-area",
-      "solids",
-      "family:av_solids"
+      "perimeter",
+      "family:av_perimeter"
     ],
-    "answer_verification": "224π"
+    "answer_verification": "val=12"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0038",
@@ -1787,38 +1805,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A square has an area of 1521 square inches. What is its perimeter, in inches?",
+    "prompt": "A square has an area of 1,600 square inches. What is its perimeter, in inches?",
     "choices": [
       {
         "id": "A",
-        "text": "39",
-        "rationale": "That is the side length, not the perimeter."
+        "text": "6,400",
+        "rationale": "Take the square root first."
       },
       {
         "id": "B",
-        "text": "78",
-        "rationale": "A square has four equal sides."
+        "text": "1,600",
+        "rationale": "That is the area again."
       },
       {
         "id": "C",
-        "text": "156",
-        "rationale": "Correct."
+        "text": "40",
+        "rationale": "That is the side length, not the perimeter."
       },
       {
         "id": "D",
-        "text": "1521",
-        "rationale": "That is the area again."
+        "text": "160",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Side = √1521 = 39; perimeter = 4 × 39 = 156.",
+    "correct_choice": "D",
+    "explanation": "Side = √1,600 = 40; perimeter = 4 × 40 = 160.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
       "perimeter",
       "family:av_perimeter"
     ],
-    "answer_verification": "val=156"
+    "answer_verification": "val=160"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0039",
@@ -1831,24 +1849,44 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "area",
-    "prompt": "A triangle has a base of 18 and a height of 11. What is its area?",
+    "subskill": "volume",
+    "prompt": "The volume of a sphere with radius 12 can be written as kπ, where k is a constant. What is the value of k?",
     "answer": {
       "type": "numeric",
-      "value": 99,
+      "value": 2304,
       "accepted": [
-        "99"
+        "2304"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 576,
+          "note": "That is the surface area, 4πr²."
+        },
+        {
+          "value": 6912,
+          "note": "This leaves out the division by 3."
+        },
+        {
+          "value": 1728,
+          "note": "This leaves out the factor 4/3."
+        },
+        {
+          "value": 192,
+          "note": "The radius must be cubed: 12³ = 1,728."
+        }
+      ]
     },
-    "explanation": "½ × 18 × 11 = 99.",
-    "estimated_time_seconds": 70,
+    "explanation": "V = (4/3)πr³ = (4/3)·π·12³ = 2,304π. So k = 2,304.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "volume",
+      "solids",
       "grid-in",
-      "family:av_gridin"
+      "family:ty_av_solids"
     ],
-    "answer_verification": "val=99"
+    "answer_verification": "2304π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0040",
@@ -1861,50 +1899,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A cylindrical tank has a radius of 4 meters and a height of 15 meters. What is its volume, in cubic meters, in terms of π?",
+    "subskill": "area",
+    "prompt": "A trapezoid has parallel sides of length 17 and 19 and a height of 8. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "60π",
-        "rationale": "Volume is πr²h, not πrh."
+        "text": "152",
+        "rationale": "That uses only the longer parallel side, 19."
       },
       {
         "id": "B",
-        "text": "240π",
+        "text": "144",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "120π",
-        "rationale": "This uses r instead of r²; volume is πr²h."
+        "text": "136",
+        "rationale": "That uses only the shorter parallel side, 17."
       },
       {
         "id": "D",
-        "text": "16π",
-        "rationale": "This is the base area; multiply by the height too."
+        "text": "288",
+        "rationale": "Average the two bases (multiply by ½)."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Volume = πr²h = π·4²·15 = 240π.",
-    "estimated_time_seconds": 90,
+    "explanation": "Area = ½(b₁ + b₂)h = ½(17 + 19)·8 = 144.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "volume",
-      "family:av_volume"
+      "area",
+      "family:av_rect_tri"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "cylinder",
-        "caption": "Cylinder",
-        "labels": {
-          "r": "4",
-          "h": "15"
-        }
-      }
-    },
-    "answer_verification": "240π"
+    "answer_verification": "area=144"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0041",
@@ -1917,39 +1944,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "A closed rectangular box has dimensions 7 by 5 by 9. What is its total surface area?",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 28 by 14 and a uniform border 2 units wide. What is the area of the border?",
     "choices": [
       {
         "id": "A",
-        "text": "315",
-        "rationale": "That is the volume."
+        "text": "240",
+        "rationale": "That is the inner opening, not the border."
       },
       {
         "id": "B",
-        "text": "84",
-        "rationale": "That is the total edge length."
+        "text": "168",
+        "rationale": "This counts the four corners twice."
       },
       {
         "id": "C",
-        "text": "286",
-        "rationale": "Correct."
+        "text": "80",
+        "rationale": "The border is on both sides, so each inner side is 4 shorter, not 2."
       },
       {
         "id": "D",
-        "text": "143",
-        "rationale": "Each pair of faces appears twice."
+        "text": "152",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Surface area = 2(lw + lh + wh) = 2(35 + 63 + 45) = 286.",
+    "correct_choice": "D",
+    "explanation": "Outer area 392; inner opening (28 − 4)(14 − 4) = 240; border = 152.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
+      "area",
       "composite",
-      "family:av_composite"
+      "family:av_composite_shapes"
     ],
-    "answer_verification": "val=286"
+    "answer_verification": "val=152"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0042",
@@ -1962,51 +1990,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "volume",
-    "prompt": "The rectangular box shown has length 10, width 8, and height 5. What is its volume?",
+    "subskill": "area",
+    "prompt": "A rectangular picture frame has outer dimensions 29 by 23 and a uniform border 4 units wide. What is the area of the border?",
     "answer": {
       "type": "numeric",
-      "value": 400,
+      "value": 352,
       "accepted": [
-        "400"
+        "352"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 340,
-          "note": "This is the surface area, not the volume."
+          "value": 416,
+          "note": "This counts the four corners twice."
         },
         {
-          "value": 23,
-          "note": "This adds the dimensions instead of multiplying."
+          "value": 315,
+          "note": "That is the inner opening, not the border."
         },
         {
-          "value": 80,
-          "note": "This is only the area of the base."
+          "value": 192,
+          "note": "The border is on both sides, so each inner side is 8 shorter, not 4."
         }
       ]
     },
-    "explanation": "Volume = length × width × height = 10 × 8 × 5 = 400.",
-    "estimated_time_seconds": 75,
+    "explanation": "Outer area 667; inner opening (29 − 8)(23 − 8) = 315; border = 352.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
-      "volume",
+      "area",
+      "composite",
       "grid-in",
-      "family:ty_av_volume"
+      "family:ty_av_composite_shapes"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "box",
-        "caption": "Rectangular box",
-        "labels": {
-          "l": "10",
-          "w": "8",
-          "h": "5"
-        }
-      }
-    },
-    "answer_verification": "V=400"
+    "answer_verification": "val=352"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0043",
@@ -2020,38 +2037,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The length of a rectangle is 2 more than 3 times its width. If the perimeter of the rectangle is 76, what is its width?",
+    "prompt": "A figure consists of a rectangle 8 by 10 with a semicircle attached along one of its sides of length 8. What is the total area of the figure, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "80 + 16π",
+        "rationale": "A semicircle has half the area of a full circle."
       },
       {
         "id": "B",
-        "text": "29",
-        "rationale": "That is the length, not the width."
+        "text": "80 + 2π",
+        "rationale": "The semicircle's area is ½πr², not ½πr."
       },
       {
         "id": "C",
-        "text": "19",
-        "rationale": "The sides are not equal; set up the equation."
+        "text": "80 + 8π",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "261",
-        "rationale": "That is the area."
+        "text": "80 + 32π",
+        "rationale": "The radius is half of 8, i.e. 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Let width = w, length = 3w + 2. 2(w + 3w + 2) = 76 → 8w = 72 → w = 9.",
+    "correct_choice": "C",
+    "explanation": "Rectangle area 8·10 = 80; semicircle radius 4, area ½π·4² = 8π; total 80 + 8π.",
     "estimated_time_seconds": 90,
     "tags": [
       "geometry",
-      "perimeter",
-      "family:av_perimeter"
+      "area",
+      "inscribed",
+      "family:av_inscribed"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "80 + 8π"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0044",
@@ -2065,31 +2083,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "A rectangular picture frame has outer dimensions 13 by 19 and a uniform border 2 units wide. What is the area of the border?",
+    "prompt": "A rectangular picture frame has outer dimensions 28 by 12 and a uniform border 1 unit wide. What is the area of the border?",
     "choices": [
       {
         "id": "A",
-        "text": "135",
-        "rationale": "That is the inner opening, not the border."
-      },
-      {
-        "id": "B",
-        "text": "112",
+        "text": "76",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "80",
+        "rationale": "This counts the four corners twice."
+      },
+      {
         "id": "C",
-        "text": "128",
-        "rationale": "This double-counts the corners."
+        "text": "260",
+        "rationale": "That is the inner opening, not the border."
       },
       {
         "id": "D",
-        "text": "60",
-        "rationale": "The border is on both sides, so subtract 2t from each dimension."
+        "text": "39",
+        "rationale": "The border is on both sides, so each inner side is 2 shorter, not 1."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Outer area 247; inner opening (13 − 4)(19 − 4) = 135; border = 112.",
+    "correct_choice": "A",
+    "explanation": "Outer area 336; inner opening (28 − 2)(12 − 2) = 260; border = 76.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -2097,7 +2115,7 @@
       "composite",
       "family:av_composite_shapes"
     ],
-    "answer_verification": "val=112"
+    "answer_verification": "val=76"
   },
   {
     "question_id": "psat89-math-area-volume-hard-b0045",
@@ -2111,31 +2129,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "A cone has a radius of 8 and a height of 18. What is its volume, in terms of π?",
+    "prompt": "A cone has a radius of 9 and a height of 6. What is its volume, in terms of π?",
     "choices": [
       {
         "id": "A",
-        "text": "384π",
+        "text": "162π",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "288π",
-        "rationale": "That is from a wrong formula; use ⅓πr²h."
+        "text": "18π",
+        "rationale": "The radius must be squared: 9² = 81."
       },
       {
         "id": "C",
-        "text": "1152π",
-        "rationale": "A cone's volume is ⅓πr²h."
+        "text": "648π",
+        "rationale": "This uses the diameter, 18, in place of the radius."
       },
       {
         "id": "D",
-        "text": "48π",
-        "rationale": "Use r², not r."
+        "text": "486π",
+        "rationale": "A cone's volume is ⅓πr²h."
       }
     ],
     "correct_choice": "A",
-    "explanation": "V = ⅓πr²h = ⅓·π·8²·18 = 384π.",
+    "explanation": "V = ⅓πr²h = ⅓·π·9²·6 = 162π.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -2143,6 +2161,6 @@
       "solids",
       "family:av_solids"
     ],
-    "answer_verification": "384π"
+    "answer_verification": "162π"
   }
 ]

@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "41",
-        "rationale": "n MOD 2 = 0 is true for even numbers."
+        "text": "2",
+        "rationale": "The loop does not stop at the first match; later matches replace it."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "The program adds the elements themselves, not a count of them."
+        "text": "0",
+        "rationale": "found is replaced as soon as an element below 8 is reached."
       },
       {
         "id": "C",
-        "text": "18",
-        "rationale": "total gains every even element, not only the largest."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "1",
+        "rationale": "Follow the program one line at a time: this is off by three."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The even elements are 4, 18; their sum is 22.",
+    "correct_choice": "C",
+    "explanation": "found is replaced by every element below 8; the last such element in the list is 4.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,9 +46,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [13, 4, 3, 18, 25]\ntotal ← 0\nFOR EACH n IN nums\n{\n   IF(n MOD 2 = 0)\n   {\n      total ← total + n\n   }\n}\nDISPLAY(total)"
+      "text": "nums ← [2, 9, 4, 8, 35]\nfound ← 0\nFOR EACH n IN nums\n{\n   IF(n < 8)\n   {\n      found ← n\n   }\n}\nDISPLAY(found)"
     },
-    "answer_verification": "22"
+    "answer_verification": "4"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q02",
@@ -66,27 +66,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "-2",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "That is only the part that is taken away from a."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "Match the arguments to the parameters in order."
+        "text": "33",
+        "rationale": "Multiplication is done before subtraction."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "b is multiplied by 3 first."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "Multiplication is done before subtraction."
+        "text": "11",
+        "rationale": "b is multiplied by 3 first."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "a receives 10 and b receives 4. 10 − 4 × 3 = -2.",
+    "correct_choice": "C",
+    "explanation": "a receives 14 and b receives 3. 14 − 3 × 3 = 5.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,9 +97,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 3)\n}\nx ← 4\ny ← 10\nDISPLAY(gap(y, x))"
+      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 3)\n}\nx ← 3\ny ← 14\nDISPLAY(gap(y, x))"
     },
-    "answer_verification": "-2"
+    "answer_verification": "5"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q03",
@@ -117,27 +117,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "An odd value never replaces best, however large it is."
+        "text": "23",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "An odd value never replaces best, however large it is."
+        "text": "20",
+        "rationale": "best starts as the first element, but a larger even value replaces it."
       },
       {
         "id": "C",
-        "text": "27",
-        "rationale": "An odd value never replaces best, however large it is."
+        "text": "14",
+        "rationale": "That is the second call alone; the first one is added."
       },
       {
         "id": "D",
-        "text": "23",
-        "rationale": "Correct."
+        "text": "9",
+        "rationale": "That is the first call alone; the second one is added."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "pick returns the first element unless a larger even value follows it: 13 for the first list and 10 for the second. 13 + 10 = 23.",
+    "correct_choice": "A",
+    "explanation": "pick returns the first element unless a larger even value follows it: 9 for the first list and 14 for the second. 9 + 14 = 23.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -149,7 +149,7 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([13, 17, 5, 7, 9]) + pick([4, 10, 2, 13]))"
+      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([9, 5, 13, 3, 17]) + pick([11, 14, 7, 10]))"
     },
     "answer_verification": "23"
   },
@@ -169,27 +169,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "Follow the program one line at a time."
+        "text": "124",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
       },
       {
         "id": "B",
-        "text": "24",
-        "rationale": "Correct."
+        "text": "72",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
       },
       {
         "id": "C",
-        "text": "26",
+        "text": "38",
         "rationale": "Follow the program one line at a time: this is off by two."
       },
       {
         "id": "D",
-        "text": "21",
-        "rationale": "The loop does not stop at the first match; later matches replace it."
+        "text": "36",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "found is replaced by every element below 28; the last such element in the list is 24.",
+    "correct_choice": "D",
+    "explanation": "best always holds the largest element seen so far, so it ends as 36.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -200,9 +200,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [35, 21, 33, 28, 24]\nfound ← 0\nFOR EACH n IN nums\n{\n   IF(n < 28)\n   {\n      found ← n\n   }\n}\nDISPLAY(found)"
+      "text": "nums ← [36, 28, 21, 13, 26]\nbest ← nums[1]\nFOR EACH n IN nums\n{\n   IF(n > best)\n   {\n      best ← n\n   }\n}\nDISPLAY(best)"
     },
-    "answer_verification": "24"
+    "answer_verification": "36"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q05",
@@ -220,27 +220,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Multiplication is done before subtraction."
+        "text": "14",
+        "rationale": "That is only the part that is taken away from a."
       },
       {
         "id": "B",
-        "text": "-2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
+        "text": "4",
         "rationale": "b is multiplied by 2 first."
       },
       {
+        "id": "C",
+        "text": "−3",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "20",
-        "rationale": "Match the arguments to the parameters in order."
+        "text": "8",
+        "rationale": "Multiplication is done before subtraction."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "a receives 14 and b receives 8. 14 − 8 × 2 = -2.",
+    "correct_choice": "C",
+    "explanation": "a receives 11 and b receives 7. 11 − 7 × 2 = −3.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -251,9 +251,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 2)\n}\nx ← 8\ny ← 14\nDISPLAY(gap(y, x))"
+      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 2)\n}\nx ← 7\ny ← 11\nDISPLAY(gap(y, x))"
     },
-    "answer_verification": "-2"
+    "answer_verification": "−3"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q06",
@@ -271,8 +271,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "That is the first call alone; the second one is added."
       },
       {
         "id": "B",
@@ -281,17 +281,17 @@
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "The two calls are added together."
+        "text": "24",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "18",
-        "rationale": "The two calls are added together."
+        "text": "28",
+        "rationale": "An odd value never replaces best, however large it is."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "pick returns the first element unless a larger even value follows it: 18 for the first list and 14 for the second. 18 + 14 = 32.",
+    "correct_choice": "C",
+    "explanation": "pick returns the first element unless a larger even value follows it: 12 for the first list and 12 for the second. 12 + 12 = 24.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -303,9 +303,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([5, 13, 4, 16, 18]) + pick([11, 14, 7, 10]))"
+      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([12, 10, 15, 8, 5]) + pick([4, 13, 2, 12]))"
     },
-    "answer_verification": "32"
+    "answer_verification": "24"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q07",
@@ -323,27 +323,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The program adds the elements themselves, not a count of them."
+        "text": "13",
+        "rationale": "Each match replaces found; nothing is added to it."
       },
       {
         "id": "B",
-        "text": "124",
-        "rationale": "Only elements that pass the IF are added."
+        "text": "7",
+        "rationale": "The loop does not stop at the first match; later matches replace it."
       },
       {
         "id": "C",
-        "text": "34",
-        "rationale": "n MOD 2 = 0 is true for even numbers."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "90",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "found stores an element, not a count."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The even elements are 36, 28, 26; their sum is 90.",
+    "correct_choice": "C",
+    "explanation": "found is replaced by every element below 17; the last such element in the list is 6.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -354,9 +354,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [36, 28, 21, 13, 26]\ntotal ← 0\nFOR EACH n IN nums\n{\n   IF(n MOD 2 = 0)\n   {\n      total ← total + n\n   }\n}\nDISPLAY(total)"
+      "text": "nums ← [21, 17, 7, 6, 35]\nfound ← 0\nFOR EACH n IN nums\n{\n   IF(n < 17)\n   {\n      found ← n\n   }\n}\nDISPLAY(found)"
     },
-    "answer_verification": "90"
+    "answer_verification": "6"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q08",
@@ -374,40 +374,40 @@
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Multiplication is done before subtraction."
+        "text": "16",
+        "rationale": "The subtraction happens inside each call, before the next multiplication."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "b is multiplied by 2 first."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "Match the arguments to the parameters in order."
+        "text": "18",
+        "rationale": "Each call also subtracts 2."
       },
       {
         "id": "D",
-        "text": "-3",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Subtract inside both calls."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "a receives 11 and b receives 7. 11 − 7 × 2 = -3.",
+    "correct_choice": "B",
+    "explanation": "step(2) = 2 × 3 − 2 = 4. step(4) = 4 × 3 − 2 = 10.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "parameters",
+      "composition",
       "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 2)\n}\nx ← 7\ny ← 11\nDISPLAY(gap(y, x))"
+      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 3 − 2)\n}\nx ← 2\nDISPLAY(step(step(x)))"
     },
-    "answer_verification": "-3"
+    "answer_verification": "10"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q09",
@@ -425,27 +425,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "34",
-        "rationale": "best starts as the first element, but a larger even value replaces it."
-      },
-      {
-        "id": "B",
-        "text": "35",
+        "text": "18",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "32",
+        "rationale": "An odd value never replaces best, however large it is."
+      },
+      {
         "id": "C",
-        "text": "37",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "22",
+        "rationale": "best is replaced by the larger value; the first element is not added to it."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "text": "16",
+        "rationale": "best starts as the first element, but a larger even value replaces it."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "pick returns the first element unless a larger even value follows it: 19 for the first list and 16 for the second. 19 + 16 = 35.",
+    "correct_choice": "A",
+    "explanation": "pick returns the first element unless a larger even value follows it: 4 for the first list and 14 for the second. 4 + 14 = 18.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -457,9 +457,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([19, 6, 12, 14, 18]) + pick([15, 14, 9, 16]))"
+      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([4, 17, 9, 2, 15]) + pick([12, 15, 13, 14]))"
     },
-    "answer_verification": "35"
+    "answer_verification": "18"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q10",
@@ -477,27 +477,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "2 itself is not greater than 2."
+        "text": "70",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "20",
+        "rationale": "best changes only when a larger element is found."
       },
       {
         "id": "C",
-        "text": "96",
-        "rationale": "count rises by 1 for each such element; the elements are not added."
+        "text": "35",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "Follow the program one line at a time: this is off by two."
+        "text": "113",
+        "rationale": "best is replaced by a larger element; nothing is added to it."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The elements greater than 2 are 22, 30, 23, 21: 4 of them.",
+    "correct_choice": "C",
+    "explanation": "best always holds the largest element seen so far, so it ends as 35.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -508,9 +508,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "nums ← [22, 30, 2, 23, 21]\ncount ← 0\nFOR EACH n IN nums\n{\n   IF(n > 2)\n   {\n      count ← count + 1\n   }\n}\nDISPLAY(count)"
+      "text": "nums ← [35, 25, 10, 23, 20]\nbest ← nums[1]\nFOR EACH n IN nums\n{\n   IF(n > best)\n   {\n      best ← n\n   }\n}\nDISPLAY(best)"
     },
-    "answer_verification": "4"
+    "answer_verification": "35"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q11",
@@ -528,40 +528,40 @@
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The second call applies the rule to the first result; it does not double it."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "C",
-        "text": "7",
+        "text": "−16",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−19",
+        "rationale": "Follow the program one line at a time: this is off by three."
+      },
+      {
+        "id": "C",
+        "text": "44",
+        "rationale": "Multiplication is done before subtraction."
+      },
+      {
         "id": "D",
-        "text": "5",
-        "rationale": "The result of the inner call is passed to step a second time."
+        "text": "−71",
+        "rationale": "Arguments are matched to parameters by position: a receives y and b receives x."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "step(4) = 4 × 2 − 3 = 5. step(5) = 5 × 2 − 3 = 7.",
+    "correct_choice": "A",
+    "explanation": "a receives 20 and b receives 9. 20 − 9 × 4 = −16.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "composition",
+      "parameters",
       "family:cp_proc"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE step(n)\n{\n   RETURN(n * 2 − 3)\n}\nx ← 4\nDISPLAY(step(step(x)))"
+      "text": "PROCEDURE gap(a, b)\n{\n   RETURN(a − b * 4)\n}\nx ← 9\ny ← 20\nDISPLAY(gap(y, x))"
     },
-    "answer_verification": "7"
+    "answer_verification": "−16"
   },
   {
     "question_id": "apcsp-csp-csp-procedures-hard-q12",
@@ -579,27 +579,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "22",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "An odd value never replaces best, however large it is."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "An odd value never replaces best, however large it is."
+        "text": "14",
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "23",
-        "rationale": "Follow the program one line at a time: this is off by one."
+        "rationale": "best is replaced by the larger value; the first element is not added to it."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "best starts as the first element, but a larger even value replaces it."
+        "text": "20",
+        "rationale": "An odd value never replaces best, however large it is."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "pick returns the first element unless a larger even value follows it: 10 for the first list and 12 for the second. 10 + 12 = 22.",
+    "correct_choice": "B",
+    "explanation": "pick returns the first element unless a larger even value follows it: 9 for the first list and 5 for the second. 9 + 5 = 14.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -611,8 +611,8 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([10, 6, 4, 9, 5]) + pick([3, 12, 15, 7]))"
+      "text": "PROCEDURE pick(list)\n{\n   best ← list[1]\n   FOR EACH n IN list\n   {\n      IF((n MOD 2 = 0) AND (n > best))\n      {\n         best ← n\n      }\n   }\n   RETURN(best)\n}\nDISPLAY(pick([9, 5, 13, 15, 6]) + pick([5, 17, 4, 11]))"
     },
-    "answer_verification": "22"
+    "answer_verification": "14"
   }
 ]

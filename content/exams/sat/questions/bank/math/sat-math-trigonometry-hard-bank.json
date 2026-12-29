@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In right triangle ABC with right angle at C, sin A = 12/15. What is the value of cos B?",
+    "prompt": "What is the value of (tan 30°)² · (sin 60°)²?",
     "choices": [
       {
         "id": "A",
-        "text": "12/15",
-        "rationale": "Correct."
+        "text": "13/12",
+        "rationale": "This adds the two squares."
       },
       {
         "id": "B",
-        "text": "12/9",
-        "rationale": "That is tan A."
+        "text": "1/3",
+        "rationale": "That is only (tan 30°)²."
       },
       {
         "id": "C",
-        "text": "9/15",
-        "rationale": "That is cos A, not cos B."
+        "text": "1/12",
+        "rationale": "This takes cos 60° in place of sin 60°."
       },
       {
         "id": "D",
-        "text": "15/12",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "1/4",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 12/15.",
+    "correct_choice": "D",
+    "explanation": "tan 30° = √3/3 and sin 60° = √3/2. Their squares are 1/3 and 3/4, and 1/3 · 3/4 = 1/4.",
     "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "special-angles",
+      "family:tr_special_values"
     ],
-    "answer_verification": "cosB=12/15"
+    "answer_verification": "1/4"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0002",
@@ -56,35 +56,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 15/39 and θ is acute, what is the value of tan θ?",
+    "prompt": "If cos θ = 35/37 and θ is acute, what is the value of tan θ?",
     "answer": {
       "type": "numeric",
-      "value": 2.4,
+      "value": 0.34285714285714286,
       "accepted": [
-        "12/5",
-        "2.4"
+        "12/35"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.4166666666666667,
-          "note": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+          "value": 0.8948137326515705,
+          "note": "That is cos²θ."
         },
         {
-          "value": 2.6,
-          "note": "That is sec θ, the reciprocal of cos θ."
+          "value": 1.0571428571428572,
+          "note": "That is cos θ upside down."
         },
         {
-          "value": 0.9230769230769231,
+          "value": 0.32432432432432434,
           "note": "That is sin θ."
         },
         {
-          "value": 0.14792899408284024,
-          "note": "That is cos²θ."
+          "value": 2.9166666666666665,
+          "note": "This is tan θ upside down."
         }
       ]
     },
-    "explanation": "sin θ = √(1 − (15/39)²) = 36/39; tan θ = sin θ/cos θ = (36/39)/(15/39) = 36/15 = 12/5.",
+    "explanation": "sin²θ = 1 − 1,225/1,369 = 144/1,369, so sin θ = 12/37. Then tan θ = sin θ ÷ cos θ = (12/37) ÷ (35/37) = 12/35.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
@@ -92,20 +91,7 @@
       "grid-in",
       "family:ty_tr_identity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "36",
-          "c": "39"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "12/5"
+    "answer_verification": "12/35"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0003",
@@ -119,38 +105,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 24/40, what is cos B?",
+    "prompt": "If 0 < x < 360 and x ≠ 40, for what value of x is sin x° = sin 40°?",
     "choices": [
       {
         "id": "A",
-        "text": "40/24",
-        "rationale": "That is the reciprocal of sin A."
-      },
-      {
-        "id": "B",
-        "text": "24/40",
+        "text": "140",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "220",
+        "rationale": "The point lies opposite, so its sine has the opposite sign."
+      },
+      {
         "id": "C",
-        "text": "24/32",
-        "rationale": "That is tan A."
+        "text": "320",
+        "rationale": "The sine of this angle has the same size and the opposite sign."
       },
       {
         "id": "D",
-        "text": "32/40",
-        "rationale": "That is cos A, not cos B."
+        "text": "50",
+        "rationale": "The cosine of this angle equals sin 40°."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A and B are complementary, so cos B = sin A = 24/40.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The sine is the y-coordinate of the point on the unit circle. The other point with the same height lies at 180° − 40° = 140°.",
+    "estimated_time_seconds": 100,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "unit-circle",
+      "symmetry",
+      "family:tr_unit_circle"
     ],
-    "answer_verification": "cosB=24/40"
+    "answer_verification": "val=140"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0004",
@@ -164,38 +151,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In right triangle ABC with right angle at C, sin A = 28/35. What is the value of cos B?",
+    "prompt": "If cos θ = 15/17 and θ is acute, what is the value of tan θ?",
     "choices": [
       {
         "id": "A",
-        "text": "21/35",
-        "rationale": "That is cos A, not cos B."
+        "text": "8/15",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "35/28",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "17/15",
+        "rationale": "That is cos θ upside down."
       },
       {
         "id": "C",
-        "text": "28/21",
-        "rationale": "That is tan A."
+        "text": "8/17",
+        "rationale": "That is sin θ."
       },
       {
         "id": "D",
-        "text": "28/35",
-        "rationale": "Correct."
+        "text": "15/8",
+        "rationale": "This is tan θ upside down."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A and B are complementary, so cos B = sin A = 28/35.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "sin²θ = 1 − 225/289 = 64/289, so sin θ = 8/17. Then tan θ = sin θ ÷ cos θ = (8/17) ÷ (15/17) = 8/15.",
+    "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "identity",
+      "family:tr_identity"
     ],
-    "answer_verification": "cosB=28/35"
+    "answer_verification": "8/15"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0005",
@@ -209,38 +196,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "What is the value of 2sin²θ + 2cos²θ?",
+    "prompt": "In right triangle ABC with right angle at C, sin A = 5/13. What is the value of cos B?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The identity gives 1, not 2."
+        "text": "12/13",
+        "rationale": "That is cos A, not cos B."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "sin²θ + cos²θ = 1, then multiply by 2."
-      },
-      {
-        "id": "C",
-        "text": "2",
+        "text": "5/13",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "13/5",
+        "rationale": "That is the reciprocal of sin A."
+      },
+      {
         "id": "D",
-        "text": "2sin 2θ",
-        "rationale": "This is not a double-angle expression."
+        "text": "5/12",
+        "rationale": "That is tan A."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Factor: 2(sin²θ + cos²θ) = 2·1 = 2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "A and B are complementary, so cos B = sin A = 5/13.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "special-angles",
-      "family:tr_special_values"
+      "complementary",
+      "family:tr_complementary"
     ],
-    "answer_verification": "2"
+    "answer_verification": "cosB=5/13"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0006",
@@ -254,38 +241,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 16/20, what is cos B?",
+    "prompt": "What is 2π/3 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "16/12",
-        "rationale": "That is tan A."
+        "text": "135",
+        "rationale": "135° is 3π/4 radians."
       },
       {
         "id": "B",
-        "text": "20/16",
-        "rationale": "That is the reciprocal of sin A."
-      },
-      {
-        "id": "C",
-        "text": "16/20",
+        "text": "120",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "60",
+        "rationale": "This uses 90° for π; π radians are 180°."
+      },
+      {
         "id": "D",
-        "text": "12/20",
-        "rationale": "That is cos A, not cos B."
+        "text": "90",
+        "rationale": "90° is π/2 radians."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A and B are complementary, so cos B = sin A = 16/20.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Multiply by 180/π: 2π/3·180/π = 120°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "radians",
+      "family:tr_radians"
     ],
-    "answer_verification": "cosB=16/20"
+    "answer_verification": "2π/3=120°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0007",
@@ -299,7 +286,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "A cable 26 feet long runs from the ground to the top of a 24-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
+    "prompt": "If cos θ = 5/13 and θ is acute, what is the value of tan θ?",
     "answer": {
       "type": "numeric",
       "value": 2.4,
@@ -311,31 +298,31 @@
       "mistakes": [
         {
           "value": 0.4166666666666667,
-          "note": "This inverts tan θ."
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 2.6,
+          "note": "That is cos θ upside down."
+        },
+        {
+          "value": 0.14792899408284024,
+          "note": "That is cos²θ."
         },
         {
           "value": 0.9230769230769231,
-          "note": "That is sin θ; tangent needs the horizontal distance, which must be found first."
-        },
-        {
-          "value": 1.0833333333333333,
-          "note": "That is the reciprocal of sin θ."
-        },
-        {
-          "value": 0.38461538461538464,
-          "note": "That is cos θ."
+          "note": "That is sin θ."
         }
       ]
     },
-    "explanation": "The horizontal distance is √(26² − 24²) = 10. Then tan θ = opposite/adjacent = 24/10.",
-    "estimated_time_seconds": 110,
+    "explanation": "sin²θ = 1 − 25/169 = 144/169, so sin θ = 12/13. Then tan θ = sin θ ÷ cos θ = (12/13) ÷ (5/13) = 12/5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "word-problem",
+      "identity",
       "grid-in",
-      "family:ty_tr_inverse_word"
+      "family:ty_tr_identity"
     ],
-    "answer_verification": "tan θ=24/10"
+    "answer_verification": "12/5"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0008",
@@ -349,51 +336,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 35/37 and θ is acute, what is the value of tan θ?",
+    "prompt": "What is π/6 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "12/37",
-        "rationale": "That is sin θ."
+        "text": "60",
+        "rationale": "60° is π/3 radians."
       },
       {
         "id": "B",
-        "text": "35/12",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "30",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "37/35",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "text": "15",
+        "rationale": "This uses 90° for π; π radians are 180°."
       },
       {
         "id": "D",
-        "text": "12/35",
-        "rationale": "Correct."
+        "text": "90",
+        "rationale": "90° is π/2 radians."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "sin θ = √(1 − (35/37)²) = 12/37; tan θ = sin θ/cos θ = (12/37)/(35/37) = 12/35.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Multiply by 180/π: π/6·180/π = 30°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "radians",
+      "family:tr_radians"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "35",
-          "b": "12",
-          "c": "37"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "12/35"
+    "answer_verification": "π/6=30°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0009",
@@ -407,38 +381,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "A cable 25 feet long runs from the ground to the top of a 20-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
+    "prompt": "What is 3π/2 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "20/15",
+        "text": "270",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "15/25",
-        "rationale": "That is cos θ."
+        "text": "240",
+        "rationale": "240° is 4π/3 radians."
       },
       {
         "id": "C",
-        "text": "20/25",
-        "rationale": "That is sin θ; tangent needs the horizontal distance, which must be found first."
+        "text": "135",
+        "rationale": "This uses 90° for π; π radians are 180°."
       },
       {
         "id": "D",
-        "text": "15/20",
-        "rationale": "This inverts tan θ."
+        "text": "225",
+        "rationale": "225° is 5π/4 radians."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The horizontal distance is √(25² − 20²) = 15. Then tan θ = opposite/adjacent = 20/15.",
-    "estimated_time_seconds": 110,
+    "explanation": "Multiply by 180/π: 3π/2·180/π = 270°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "word-problem",
-      "family:tr_inverse_word"
+      "radians",
+      "family:tr_radians"
     ],
-    "answer_verification": "tan θ=20/15"
+    "answer_verification": "3π/2=270°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0010",
@@ -452,34 +426,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 12/37 and θ is acute, what is the value of tan θ?",
+    "prompt": "If cos θ = 3/5 and θ is acute, what is the value of tan θ?",
     "answer": {
       "type": "numeric",
-      "value": 2.9166666666666665,
+      "value": 1.3333333333333333,
       "accepted": [
-        "35/12"
+        "4/3"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.9459459459459459,
-          "note": "That is sin θ."
+          "value": 1.6666666666666667,
+          "note": "That is cos θ upside down."
         },
         {
-          "value": 0.34285714285714286,
-          "note": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-        },
-        {
-          "value": 0.10518626734842951,
+          "value": 0.36,
           "note": "That is cos²θ."
         },
         {
-          "value": 3.0833333333333335,
-          "note": "That is sec θ, the reciprocal of cos θ."
+          "value": 0.75,
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 0.8,
+          "note": "That is sin θ."
         }
       ]
     },
-    "explanation": "sin θ = √(1 − (12/37)²) = 35/37; tan θ = sin θ/cos θ = (35/37)/(12/37) = 35/12.",
+    "explanation": "sin²θ = 1 − 9/25 = 16/25, so sin θ = 4/5. Then tan θ = sin θ ÷ cos θ = (4/5) ÷ (3/5) = 4/3.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
@@ -487,20 +461,7 @@
       "grid-in",
       "family:ty_tr_identity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "12",
-          "b": "35",
-          "c": "37"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "35/12"
+    "answer_verification": "4/3"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0011",
@@ -514,1277 +475,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, cos θ = 9/15. What is the value of tan θ?",
+    "prompt": "What is the value of (tan 30°)² · (cos 60°)²?",
     "choices": [
       {
         "id": "A",
-        "text": "9/15",
-        "rationale": "That is cos θ again."
+        "text": "7/12",
+        "rationale": "This adds the two squares."
       },
       {
         "id": "B",
-        "text": "12/15",
-        "rationale": "That is sin θ."
+        "text": "1/3",
+        "rationale": "That is only (tan 30°)²."
       },
       {
         "id": "C",
-        "text": "12/9",
+        "text": "1/12",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "9/12",
-        "rationale": "This inverts tan θ."
+        "text": "1/4",
+        "rationale": "This takes sin 60° in place of cos 60°."
       }
     ],
     "correct_choice": "C",
-    "explanation": "From cos θ = 9/15 the sides are opposite 12, adjacent 9, hypotenuse 15 (since 12² + 9² = 15²). So tan θ = 12/9.",
-    "estimated_time_seconds": 95,
+    "explanation": "tan 30° = √3/3 and cos 60° = 1/2. Their squares are 1/3 and 1/4, and 1/3 · 1/4 = 1/12.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "special-angles",
+      "family:tr_special_values"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "12",
-          "c": "15"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=12/9"
+    "answer_verification": "1/12"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0012",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "What is the value of 4sin²θ + 4cos²θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4sin 2θ",
-        "rationale": "This is not a double-angle expression."
-      },
-      {
-        "id": "B",
-        "text": "1",
-        "rationale": "sin²θ + cos²θ = 1, then multiply by 4."
-      },
-      {
-        "id": "C",
-        "text": "8",
-        "rationale": "The identity gives 1, not 2."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Factor: 4(sin²θ + cos²θ) = 4·1 = 4.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "trigonometry",
-      "special-angles",
-      "family:tr_special_values"
-    ],
-    "answer_verification": "4"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0013",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "What is 5π/6 radians expressed in degrees?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "150",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "75",
-        "rationale": "Check the fraction of π."
-      },
-      {
-        "id": "C",
-        "text": "210",
-        "rationale": "Recompute: radians × 180/π."
-      },
-      {
-        "id": "D",
-        "text": "300",
-        "rationale": "Check the fraction of π."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Multiply by 180/π: 5π/6·180/π = 150°.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "trigonometry",
-      "radians",
-      "family:tr_radians"
-    ],
-    "answer_verification": "5π/6=150°"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0014",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "A 17-foot wire is stretched from a wall to a point on the ground 15 feet from the wall. If β is the angle the wire makes with the wall, what is sin β?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17/15",
-        "rationale": "This inverts sin β."
-      },
-      {
-        "id": "B",
-        "text": "15/17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "8/17",
-        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
-      },
-      {
-        "id": "D",
-        "text": "15/8",
-        "rationale": "That is tan β."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The wall, the ground and the wire form a right triangle. Opposite β is the ground distance 15, and the hypotenuse is 17, so sin β = 15/17.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "family:tr_inverse_word"
-    ],
-    "answer_verification": "sin β=15/17"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0015",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 8/10 and θ is acute, what is the value of tan θ?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.75,
-      "accepted": [
-        "3/4",
-        "0.75"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1.3333333333333333,
-          "note": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-        },
-        {
-          "value": 0.64,
-          "note": "That is cos²θ."
-        },
-        {
-          "value": 0.6,
-          "note": "That is sin θ."
-        },
-        {
-          "value": 1.25,
-          "note": "That is sec θ, the reciprocal of cos θ."
-        }
-      ]
-    },
-    "explanation": "sin θ = √(1 − (8/10)²) = 6/10; tan θ = sin θ/cos θ = (6/10)/(8/10) = 6/8 = 3/4.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "grid-in",
-      "family:ty_tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "8",
-          "b": "6",
-          "c": "10"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "3/4"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0016",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "A 34-foot ladder leans against a wall with its base 16 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30/34",
-        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
-      },
-      {
-        "id": "B",
-        "text": "16/30",
-        "rationale": "That is tan β."
-      },
-      {
-        "id": "C",
-        "text": "34/16",
-        "rationale": "This inverts sin β."
-      },
-      {
-        "id": "D",
-        "text": "16/34",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 16, and the hypotenuse is 34, so sin β = 16/34.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "family:tr_inverse_word"
-    ],
-    "answer_verification": "sin β=16/34"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0017",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "What is the value of 7sin²θ + 7cos²θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "The identity gives 1, not 2."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "sin²θ + cos²θ = 1, then multiply by 7."
-      },
-      {
-        "id": "D",
-        "text": "7sin 2θ",
-        "rationale": "This is not a double-angle expression."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Factor: 7(sin²θ + cos²θ) = 7·1 = 7.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "trigonometry",
-      "special-angles",
-      "family:tr_special_values"
-    ],
-    "answer_verification": "7"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0018",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "A cable 34 feet long runs from the ground to the top of a 30-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
-    "answer": {
-      "type": "numeric",
-      "value": 1.875,
-      "accepted": [
-        "15/8",
-        "1.875"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1.1333333333333333,
-          "note": "That is the reciprocal of sin θ."
-        },
-        {
-          "value": 0.8823529411764706,
-          "note": "That is sin θ; tangent needs the horizontal distance, which must be found first."
-        },
-        {
-          "value": 0.47058823529411764,
-          "note": "That is cos θ."
-        },
-        {
-          "value": 0.5333333333333333,
-          "note": "This inverts tan θ."
-        }
-      ]
-    },
-    "explanation": "The horizontal distance is √(34² − 30²) = 16. Then tan θ = opposite/adjacent = 30/16.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "grid-in",
-      "family:ty_tr_inverse_word"
-    ],
-    "answer_verification": "tan θ=30/16"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0019",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "What is the value of 3sin²θ + 3cos²θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3sin 2θ",
-        "rationale": "This is not a double-angle expression."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1",
-        "rationale": "sin²θ + cos²θ = 1, then multiply by 3."
-      },
-      {
-        "id": "D",
-        "text": "6",
-        "rationale": "The identity gives 1, not 2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Factor: 3(sin²θ + cos²θ) = 3·1 = 3.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "trigonometry",
-      "special-angles",
-      "family:tr_special_values"
-    ],
-    "answer_verification": "3"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0020",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "In right triangle ABC with right angle at C, sin A = 12/20. What is the value of cos B?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12/20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "16/20",
-        "rationale": "That is cos A, not cos B."
-      },
-      {
-        "id": "C",
-        "text": "20/12",
-        "rationale": "That is the reciprocal of sin A."
-      },
-      {
-        "id": "D",
-        "text": "12/16",
-        "rationale": "That is tan A."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 12/20.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "trigonometry",
-      "complementary",
-      "family:tr_complementary"
-    ],
-    "answer_verification": "cosB=12/20"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0021",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "A 37-foot ladder leans against a wall with its base 12 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "37/12",
-        "rationale": "This inverts sin β."
-      },
-      {
-        "id": "B",
-        "text": "12/35",
-        "rationale": "That is tan β."
-      },
-      {
-        "id": "C",
-        "text": "35/37",
-        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
-      },
-      {
-        "id": "D",
-        "text": "12/37",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 12, and the hypotenuse is 37, so sin β = 12/37.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "family:tr_inverse_word"
-    ],
-    "answer_verification": "sin β=12/37"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0022",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "In a right triangle with acute angles A and B, sin A = 28/35. What is the value of cos B?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21/35",
-        "rationale": "That is cos A, not cos B."
-      },
-      {
-        "id": "B",
-        "text": "35/28",
-        "rationale": "That is the reciprocal of sin A."
-      },
-      {
-        "id": "C",
-        "text": "28/35",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "28/21",
-        "rationale": "That is tan A."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "A and B are complementary, so cos B = sin A = 28/35.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "trigonometry",
-      "complementary",
-      "family:tr_complementary"
-    ],
-    "answer_verification": "cosB=28/35"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0023",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "A 20-foot ladder leans against a wall with its base 12 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.6,
-      "accepted": [
-        "3/5",
-        "0.6"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1.6666666666666667,
-          "note": "This inverts sin β."
-        },
-        {
-          "value": 0.8,
-          "note": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
-        },
-        {
-          "value": 0.75,
-          "note": "That is tan β."
-        },
-        {
-          "value": 1.3333333333333333,
-          "note": "That is the tangent of the angle with the ground."
-        }
-      ]
-    },
-    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 12, and the hypotenuse is 20, so sin β = 12/20.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "grid-in",
-      "family:ty_tr_inverse_word"
-    ],
-    "answer_verification": "sin β=12/20"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0024",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, tan θ = 28/21. What is the value of sin θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "28/21",
-        "rationale": "That is tan θ again."
-      },
-      {
-        "id": "B",
-        "text": "21/35",
-        "rationale": "That is cos θ."
-      },
-      {
-        "id": "C",
-        "text": "28/35",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "35/28",
-        "rationale": "This inverts sin θ."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From tan θ = 28/21 the sides are opposite 28, adjacent 21, hypotenuse 35 (since 28² + 21² = 35²). So sin θ = 28/35.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "family:tr_find_side"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "21",
-          "b": "28",
-          "c": "35"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "sin=28/35"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0025",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "A cable 29 feet long runs from the ground to the top of a 21-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20/21",
-        "rationale": "This inverts tan θ."
-      },
-      {
-        "id": "B",
-        "text": "21/20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "21/29",
-        "rationale": "That is sin θ; tangent needs the horizontal distance, which must be found first."
-      },
-      {
-        "id": "D",
-        "text": "20/29",
-        "rationale": "That is cos θ."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The horizontal distance is √(29² − 21²) = 20. Then tan θ = opposite/adjacent = 21/20.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "family:tr_inverse_word"
-    ],
-    "answer_verification": "tan θ=21/20"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0026",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "A 5-foot ladder leans against a wall with its base 3 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.6,
-      "accepted": [
-        "3/5",
-        "0.6"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 1.6666666666666667,
-          "note": "This inverts sin β."
-        },
-        {
-          "value": 0.8,
-          "note": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
-        },
-        {
-          "value": 0.75,
-          "note": "That is tan β."
-        },
-        {
-          "value": 1.3333333333333333,
-          "note": "That is the tangent of the angle with the ground."
-        }
-      ]
-    },
-    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 3, and the hypotenuse is 5, so sin β = 3/5.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "grid-in",
-      "family:ty_tr_inverse_word"
-    ],
-    "answer_verification": "sin β=3/5"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0027",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 24/26 and θ is acute, what is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10/26",
-        "rationale": "That is sin θ."
-      },
-      {
-        "id": "B",
-        "text": "26/24",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
-      },
-      {
-        "id": "C",
-        "text": "24/10",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-      },
-      {
-        "id": "D",
-        "text": "5/12",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "sin θ = √(1 − (24/26)²) = 10/26; tan θ = sin θ/cos θ = (10/26)/(24/26) = 10/24 = 5/12.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "24",
-          "b": "10",
-          "c": "26"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "5/12"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0028",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 9/15 and θ is acute, what is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12/15",
-        "rationale": "That is sin θ."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15/9",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
-      },
-      {
-        "id": "D",
-        "text": "9/12",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "sin θ = √(1 − (9/15)²) = 12/15; tan θ = sin θ/cos θ = (12/15)/(9/15) = 12/9 = 4/3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "12",
-          "c": "15"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0029",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 15/25 and θ is acute, what is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25/15",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
-      },
-      {
-        "id": "B",
-        "text": "20/25",
-        "rationale": "That is sin θ."
-      },
-      {
-        "id": "C",
-        "text": "4/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "15/20",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "sin θ = √(1 − (15/25)²) = 20/25; tan θ = sin θ/cos θ = (20/25)/(15/25) = 20/15 = 4/3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "20",
-          "c": "25"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0030",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 20/29 and θ is acute, what is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "20/21",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-      },
-      {
-        "id": "B",
-        "text": "29/20",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
-      },
-      {
-        "id": "C",
-        "text": "21/20",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "21/29",
-        "rationale": "That is sin θ."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "sin θ = √(1 − (20/29)²) = 21/29; tan θ = sin θ/cos θ = (21/29)/(20/29) = 21/20.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "20",
-          "b": "21",
-          "c": "29"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "21/20"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0031",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 15/17. What is the value of tan θ?",
-    "answer": {
-      "type": "numeric",
-      "value": 1.875,
-      "accepted": [
-        "15/8",
-        "1.875"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.8823529411764706,
-          "note": "That is sin θ again."
-        },
-        {
-          "value": 2.125,
-          "note": "That is a reciprocal ratio (sec or csc), not tan θ."
-        },
-        {
-          "value": 0.47058823529411764,
-          "note": "That is cos θ."
-        },
-        {
-          "value": 0.5333333333333333,
-          "note": "This inverts tan θ."
-        }
-      ]
-    },
-    "explanation": "From sin θ = 15/17 the sides are opposite 15, adjacent 8, hypotenuse 17 (since 15² + 8² = 17²). So tan θ = 15/8.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "grid-in",
-      "family:ty_tr_find_side"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "8",
-          "b": "15",
-          "c": "17"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=15/8"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0032",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 6/10, what is cos B?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6/8",
-        "rationale": "That is tan A."
-      },
-      {
-        "id": "B",
-        "text": "8/10",
-        "rationale": "That is cos A, not cos B."
-      },
-      {
-        "id": "C",
-        "text": "10/6",
-        "rationale": "That is the reciprocal of sin A."
-      },
-      {
-        "id": "D",
-        "text": "6/10",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A and B are complementary, so cos B = sin A = 6/10.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "trigonometry",
-      "complementary",
-      "family:tr_complementary"
-    ],
-    "answer_verification": "cosB=6/10"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0033",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 12/20 and θ is acute, what is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16/20",
-        "rationale": "That is sin θ."
-      },
-      {
-        "id": "B",
-        "text": "20/12",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
-      },
-      {
-        "id": "C",
-        "text": "12/16",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-      },
-      {
-        "id": "D",
-        "text": "4/3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "sin θ = √(1 − (12/20)²) = 16/20; tan θ = sin θ/cos θ = (16/20)/(12/20) = 16/12 = 4/3.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "identity",
-      "family:tr_identity"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "12",
-          "b": "16",
-          "c": "20"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0034",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "sohcahtoa",
-    "prompt": "A cable 17 feet long runs from the ground to the top of a 15-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
-    "answer": {
-      "type": "numeric",
-      "value": 1.875,
-      "accepted": [
-        "15/8",
-        "1.875"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.47058823529411764,
-          "note": "That is cos θ."
-        },
-        {
-          "value": 0.5333333333333333,
-          "note": "This inverts tan θ."
-        },
-        {
-          "value": 0.8823529411764706,
-          "note": "That is sin θ; tangent needs the horizontal distance, which must be found first."
-        },
-        {
-          "value": 1.1333333333333333,
-          "note": "That is the reciprocal of sin θ."
-        }
-      ]
-    },
-    "explanation": "The horizontal distance is √(17² − 15²) = 8. Then tan θ = opposite/adjacent = 15/8.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "trigonometry",
-      "word-problem",
-      "grid-in",
-      "family:ty_tr_inverse_word"
-    ],
-    "answer_verification": "tan θ=15/8"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0035",
-    "exam_id": "sat",
-    "exam_name": "SAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "trigonometry",
-    "lesson_id": "sat-math-trigonometry-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 24/26. What is the value of tan θ?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10/24",
-        "rationale": "This inverts tan θ."
-      },
-      {
-        "id": "B",
-        "text": "24/26",
-        "rationale": "That is sin θ again."
-      },
-      {
-        "id": "C",
-        "text": "24/10",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "10/26",
-        "rationale": "That is cos θ."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From sin θ = 24/26 the sides are opposite 24, adjacent 10, hypotenuse 26 (since 24² + 10² = 26²). So tan θ = 24/10.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "trigonometry",
-      "family:tr_find_side"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "10",
-          "b": "24",
-          "c": "26"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=24/10"
-  },
-  {
-    "question_id": "sat-math-trigonometry-hard-b0036",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1799,26 +524,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "60",
-        "rationale": "Check the fraction of π."
+        "text": "45/2",
+        "rationale": "This uses 90° for π; π radians are 180°."
       },
       {
         "id": "B",
+        "text": "60",
+        "rationale": "60° is π/3 radians."
+      },
+      {
+        "id": "C",
         "text": "45",
         "rationale": "Correct."
       },
       {
-        "id": "C",
-        "text": "90",
-        "rationale": "Check the fraction of π."
-      },
-      {
         "id": "D",
-        "text": "315",
-        "rationale": "Recompute: radians × 180/π."
+        "text": "30",
+        "rationale": "30° is π/6 radians."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "Multiply by 180/π: π/4·180/π = 45°.",
     "estimated_time_seconds": 70,
     "tags": [
@@ -1829,7 +554,7 @@
     "answer_verification": "π/4=45°"
   },
   {
-    "question_id": "sat-math-trigonometry-hard-b0037",
+    "question_id": "sat-math-trigonometry-hard-b0013",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1840,41 +565,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 5/13, what is cos B?",
+    "prompt": "Angles A and B are the acute angles of a right triangle. If cos A = 8/17, what is sin B?",
     "choices": [
       {
         "id": "A",
-        "text": "5/13",
-        "rationale": "Correct."
+        "text": "15/17",
+        "rationale": "That is sin A, not sin B."
       },
       {
         "id": "B",
-        "text": "5/12",
-        "rationale": "That is tan A."
+        "text": "17/8",
+        "rationale": "That is the reciprocal of cos A."
       },
       {
         "id": "C",
-        "text": "12/13",
-        "rationale": "That is cos A, not cos B."
+        "text": "8/15",
+        "rationale": "That is tan B."
       },
       {
         "id": "D",
-        "text": "13/5",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "8/17",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 5/13.",
+    "correct_choice": "D",
+    "explanation": "A and B are complementary, so sin B = cos A = 8/17.",
     "estimated_time_seconds": 90,
     "tags": [
       "trigonometry",
       "complementary",
       "family:tr_complementary"
     ],
-    "answer_verification": "cosB=5/13"
+    "answer_verification": "cosB=8/17"
   },
   {
-    "question_id": "sat-math-trigonometry-hard-b0038",
+    "question_id": "sat-math-trigonometry-hard-b0014",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1885,54 +610,916 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 12/13 and θ is acute, what is the value of tan θ?",
+    "prompt": "In a right triangle, tan θ = 5/12. What is the value of cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "12/5",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "5/13",
+        "rationale": "That is sin θ."
+      },
+      {
+        "id": "B",
+        "text": "5/12",
+        "rationale": "That is tan θ again."
+      },
+      {
+        "id": "C",
+        "text": "12/13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "13/12",
+        "rationale": "This is cos θ upside down."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Take a triangle whose opposite side is 5 and whose adjacent side is 12. The hypotenuse is then √(5² + 12²) = 13, so cos θ = 12/13.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "family:tr_find_side"
+    ],
+    "answer_verification": "cos=12/13"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0015",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, sin θ = 12/13. What is the value of tan θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 2.4,
+      "accepted": [
+        "12/5",
+        "2.4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.0833333333333333,
+          "note": "This is sin θ upside down."
+        },
+        {
+          "value": 0.9230769230769231,
+          "note": "That is sin θ again."
+        },
+        {
+          "value": 0.4166666666666667,
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 0.38461538461538464,
+          "note": "That is cos θ."
+        }
+      ]
+    },
+    "explanation": "Take a triangle whose opposite side is 12 and whose hypotenuse is 13. The adjacent side is then √(13² − 12²) = 5, so tan θ = 12/5.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "grid-in",
+      "family:ty_tr_find_side"
+    ],
+    "answer_verification": "tan=12/5"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0016",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle with acute angles A and B, cos A = 3/5. What is the value of sin B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/4",
+        "rationale": "That is tan B."
+      },
+      {
+        "id": "B",
+        "text": "5/3",
+        "rationale": "That is the reciprocal of cos A."
+      },
+      {
+        "id": "C",
+        "text": "4/5",
+        "rationale": "That is sin A, not sin B."
+      },
+      {
+        "id": "D",
+        "text": "3/5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A and B are complementary, so sin B = cos A = 3/5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "complementary",
+      "family:tr_complementary"
+    ],
+    "answer_verification": "cosB=3/5"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0017",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "What is π/6 radians expressed in degrees?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "120",
+        "rationale": "120° is 2π/3 radians."
+      },
+      {
+        "id": "C",
+        "text": "45",
+        "rationale": "45° is π/4 radians."
+      },
+      {
+        "id": "D",
+        "text": "15",
+        "rationale": "This uses 90° for π; π radians are 180°."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Multiply by 180/π: π/6·180/π = 30°.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "trigonometry",
+      "radians",
+      "family:tr_radians"
+    ],
+    "answer_verification": "π/6=30°"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0018",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "If cos θ = 40/41 and θ is acute, what is the value of tan θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.225,
+      "accepted": [
+        "9/40",
+        "0.225"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.9518143961927424,
+          "note": "That is cos²θ."
+        },
+        {
+          "value": 0.21951219512195122,
+          "note": "That is sin θ."
+        },
+        {
+          "value": 4.444444444444445,
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 1.025,
+          "note": "That is cos θ upside down."
+        }
+      ]
+    },
+    "explanation": "sin²θ = 1 − 1,600/1,681 = 81/1,681, so sin θ = 9/41. Then tan θ = sin θ ÷ cos θ = (9/41) ÷ (40/41) = 9/40.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "identity",
+      "grid-in",
+      "family:ty_tr_identity"
+    ],
+    "answer_verification": "9/40"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0019",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "What is the value of (cos 45°)² · (tan 60°)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/2",
+        "rationale": "That is only (cos 45°)²."
+      },
+      {
+        "id": "B",
+        "text": "7/2",
+        "rationale": "This adds the two squares."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "That is only (tan 60°)²."
+      },
+      {
+        "id": "D",
+        "text": "3/2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "cos 45° = √2/2 and tan 60° = √3. Their squares are 1/2 and 3, and 1/2 · 3 = 3/2.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "special-angles",
+      "family:tr_special_values"
+    ],
+    "answer_verification": "3/2"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0020",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "A 20-foot ladder leans against a wall with its base 12 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "That is tan β."
+      },
+      {
+        "id": "C",
+        "text": "5/3",
+        "rationale": "This is sin β upside down."
+      },
+      {
+        "id": "D",
+        "text": "4/5",
+        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 12, and the hypotenuse is 20, so sin β = 12/20 = 3/5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "word-problem",
+      "family:tr_inverse_word"
+    ],
+    "answer_verification": "sin β=3/5"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0021",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In right triangle ABC with right angle at C, sin A = 9/41. What is the value of cos B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9/41",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "41/9",
+        "rationale": "That is the reciprocal of sin A."
+      },
+      {
+        "id": "C",
+        "text": "9/40",
+        "rationale": "That is tan A."
+      },
+      {
+        "id": "D",
+        "text": "40/41",
+        "rationale": "That is cos A, not cos B."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A and B are complementary, so cos B = sin A = 9/41.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "complementary",
+      "family:tr_complementary"
+    ],
+    "answer_verification": "cosB=9/41"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0022",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "A 13-foot wire is stretched from a wall to a point on the ground 12 feet from the wall. If β is the angle the wire makes with the wall, what is sin β?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5/13",
+        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
       },
       {
         "id": "B",
         "text": "13/12",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "rationale": "This is sin β upside down."
       },
       {
         "id": "C",
-        "text": "5/12",
+        "text": "12/13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "12/5",
+        "rationale": "That is tan β."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The wall, the ground and the wire form a right triangle. Opposite β is the ground distance 12, and the hypotenuse is 13, so sin β = 12/13.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "word-problem",
+      "family:tr_inverse_word"
+    ],
+    "answer_verification": "sin β=12/13"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0023",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "A 25-foot ladder leans against a wall with its base 15 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.6,
+      "accepted": [
+        "3/5",
+        "0.6"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.3333333333333333,
+          "note": "That is the tangent of the angle with the ground."
+        },
+        {
+          "value": 1.6666666666666667,
+          "note": "This is sin β upside down."
+        },
+        {
+          "value": 0.75,
+          "note": "That is tan β."
+        },
+        {
+          "value": 0.8,
+          "note": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
+        }
+      ]
+    },
+    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 15, and the hypotenuse is 25, so sin β = 15/25 = 3/5.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "word-problem",
+      "grid-in",
+      "family:ty_tr_inverse_word"
+    ],
+    "answer_verification": "sin β=3/5"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0024",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In right triangle ABC with right angle at C, cos A = 8/17. What is the value of sin B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8/17",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "15/17",
+        "rationale": "That is sin A, not sin B."
+      },
+      {
+        "id": "C",
+        "text": "8/15",
+        "rationale": "That is tan B."
+      },
+      {
+        "id": "D",
+        "text": "17/8",
+        "rationale": "That is the reciprocal of cos A."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A and B are complementary, so sin B = cos A = 8/17.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "complementary",
+      "family:tr_complementary"
+    ],
+    "answer_verification": "cosB=8/17"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0025",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "What is the value of (cos 30°)² + (tan 30°)²?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "13/12",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "That is only (cos 30°)²."
+      },
+      {
+        "id": "C",
+        "text": "1/4",
+        "rationale": "This multiplies the two squares."
+      },
+      {
+        "id": "D",
+        "text": "7/12",
+        "rationale": "This takes sin 30° in place of cos 30°."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "cos 30° = √3/2 and tan 30° = √3/3. Their squares are 3/4 and 1/3, and 3/4 + 1/3 = 13/12.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "special-angles",
+      "family:tr_special_values"
+    ],
+    "answer_verification": "13/12"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0026",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "A 34-foot ladder leans against a wall with its base 16 feet from the wall. If β is the angle the ladder makes with the wall, what is sin β?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.47058823529411764,
+      "accepted": [
+        "8/17"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.8823529411764706,
+          "note": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
+        },
+        {
+          "value": 2.125,
+          "note": "This is sin β upside down."
+        },
+        {
+          "value": 0.5333333333333333,
+          "note": "That is tan β."
+        },
+        {
+          "value": 1.875,
+          "note": "That is the tangent of the angle with the ground."
+        }
+      ]
+    },
+    "explanation": "The wall, the ground and the ladder form a right triangle. Opposite β is the ground distance 16, and the hypotenuse is 34, so sin β = 16/34 = 8/17.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "word-problem",
+      "grid-in",
+      "family:ty_tr_inverse_word"
+    ],
+    "answer_verification": "sin β=8/17"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0027",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "What is 3π/2 radians expressed in degrees?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "270",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "540",
+        "rationale": "This uses 360° for π; π radians are 180°."
+      },
+      {
+        "id": "C",
+        "text": "240",
+        "rationale": "240° is 4π/3 radians."
+      },
+      {
+        "id": "D",
+        "text": "300",
+        "rationale": "300° is 5π/3 radians."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Multiply by 180/π: 3π/2·180/π = 270°.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "trigonometry",
+      "radians",
+      "family:tr_radians"
+    ],
+    "answer_verification": "3π/2=270°"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0028",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In right triangle ABC with right angle at C, cos A = 12/13. What is the value of sin B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12/5",
+        "rationale": "That is tan B."
+      },
+      {
+        "id": "B",
+        "text": "13/12",
+        "rationale": "That is the reciprocal of cos A."
+      },
+      {
+        "id": "C",
+        "text": "12/13",
         "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "5/13",
-        "rationale": "That is sin θ."
+        "rationale": "That is sin A, not sin B."
       }
     ],
     "correct_choice": "C",
-    "explanation": "sin θ = √(1 − (12/13)²) = 5/13; tan θ = sin θ/cos θ = (5/13)/(12/13) = 5/12.",
+    "explanation": "A and B are complementary, so sin B = cos A = 12/13.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "complementary",
+      "family:tr_complementary"
+    ],
+    "answer_verification": "cosB=12/13"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0029",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle with acute angles A and B, sin A = 12/37. What is the value of cos B?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "35/37",
+        "rationale": "That is cos A, not cos B."
+      },
+      {
+        "id": "B",
+        "text": "12/35",
+        "rationale": "That is tan A."
+      },
+      {
+        "id": "C",
+        "text": "37/12",
+        "rationale": "That is the reciprocal of sin A."
+      },
+      {
+        "id": "D",
+        "text": "12/37",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A and B are complementary, so cos B = sin A = 12/37.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "trigonometry",
+      "complementary",
+      "family:tr_complementary"
+    ],
+    "answer_verification": "cosB=12/37"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0030",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "sohcahtoa",
+    "prompt": "Triangle ABC is similar to triangle DEF, where A, B, and C correspond to D, E, and F. Angles C and F are right angles. In triangle ABC, sin A = 20/29. In triangle DEF, DF = 63. What is the length of EF?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1,323/20",
+        "rationale": "The ratio is used upside down here."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "87",
+        "rationale": "That is the length of DE."
+      },
+      {
+        "id": "D",
+        "text": "63",
+        "rationale": "That is DF itself."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Angle D equals angle A, so sin D = 20/29. A right triangle with this ratio has sides 20, 21, and 29 times some number. DF = 63 = 3·21, so EF = 3·20 = 60.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "similarity",
+      "multi-step",
+      "family:tr_similar"
+    ],
+    "answer_verification": "val=60"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0031",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, tan θ = 12/5. What is the value of sin θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.9230769230769231,
+      "accepted": [
+        "12/13"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.38461538461538464,
+          "note": "That is cos θ."
+        },
+        {
+          "value": 1.0833333333333333,
+          "note": "This is sin θ upside down."
+        },
+        {
+          "value": 0.4166666666666667,
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 2.4,
+          "note": "That is tan θ again."
+        }
+      ]
+    },
+    "explanation": "Take a triangle whose opposite side is 12 and whose adjacent side is 5. The hypotenuse is then √(12² + 5²) = 13, so sin θ = 12/13.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "grid-in",
+      "family:ty_tr_find_side"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "12",
-          "b": "5",
-          "c": "13"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "5/12"
+    "answer_verification": "sin=12/13"
   },
   {
-    "question_id": "sat-math-trigonometry-hard-b0039",
+    "question_id": "sat-math-trigonometry-hard-b0032",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, tan θ = 12/5. What is the value of cos θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12/13",
+        "rationale": "That is sin θ."
+      },
+      {
+        "id": "B",
+        "text": "13/5",
+        "rationale": "This is cos θ upside down."
+      },
+      {
+        "id": "C",
+        "text": "12/5",
+        "rationale": "That is tan θ again."
+      },
+      {
+        "id": "D",
+        "text": "5/13",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Take a triangle whose opposite side is 12 and whose adjacent side is 5. The hypotenuse is then √(12² + 5²) = 13, so cos θ = 5/13.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "family:tr_find_side"
+    ],
+    "answer_verification": "cos=5/13"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0033",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "What is the value of 9sin²θ + 9cos²θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The two squares are never negative and add to 1, so they do not cancel."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "18",
+        "rationale": "This adds 9 and 9, as if sin²θ and cos²θ were both 1."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "sin²θ + cos²θ is 1. Here it is multiplied by 9."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Factor out 9: 9(sin²θ + cos²θ) = 9·1 = 9.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "trigonometry",
+      "special-angles",
+      "family:tr_special_values"
+    ],
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0034",
     "exam_id": "sat",
     "exam_name": "SAT",
     "domain": "math",
@@ -1954,24 +1541,24 @@
       "tolerance": 0.0,
       "mistakes": [
         {
+          "value": 0.22145328719723184,
+          "note": "That is cos²θ."
+        },
+        {
           "value": 2.125,
-          "note": "That is sec θ, the reciprocal of cos θ."
+          "note": "That is cos θ upside down."
+        },
+        {
+          "value": 0.5333333333333333,
+          "note": "This is tan θ upside down."
         },
         {
           "value": 0.8823529411764706,
           "note": "That is sin θ."
-        },
-        {
-          "value": 0.5333333333333333,
-          "note": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
-        },
-        {
-          "value": 0.22145328719723184,
-          "note": "That is cos²θ."
         }
       ]
     },
-    "explanation": "sin θ = √(1 − (8/17)²) = 15/17; tan θ = sin θ/cos θ = (15/17)/(8/17) = 15/8.",
+    "explanation": "sin²θ = 1 − 64/289 = 225/289, so sin θ = 15/17. Then tan θ = sin θ ÷ cos θ = (15/17) ÷ (8/17) = 15/8.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
@@ -1979,20 +1566,236 @@
       "grid-in",
       "family:ty_tr_identity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "8",
-          "b": "15",
-          "c": "17"
-        },
-        "angle": "θ"
-      }
-    },
     "answer_verification": "15/8"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0035",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, sin θ = 3/5. What is the value of tan θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/5",
+        "rationale": "That is sin θ again."
+      },
+      {
+        "id": "B",
+        "text": "3/4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4/5",
+        "rationale": "That is cos θ."
+      },
+      {
+        "id": "D",
+        "text": "4/3",
+        "rationale": "This is tan θ upside down."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Take a triangle whose opposite side is 3 and whose hypotenuse is 5. The adjacent side is then √(5² − 3²) = 4, so tan θ = 3/4.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "family:tr_find_side"
+    ],
+    "answer_verification": "tan=3/4"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0036",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "sohcahtoa",
+    "prompt": "Triangle JKL is similar to triangle RST, where J, K, and L correspond to R, S, and T. Angles L and T are right angles. In triangle JKL, sin J = 8/17. In triangle RST, ST = 16. What is the length of RT?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15",
+        "rationale": "That length goes with ST = 8. Here it is 2 times as long."
+      },
+      {
+        "id": "B",
+        "text": "128/15",
+        "rationale": "The ratio is used upside down here."
+      },
+      {
+        "id": "C",
+        "text": "30",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "That is ST itself."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Angle R equals angle J, so sin R = 8/17. A right triangle with this ratio has sides 8, 15, and 17 times some number. ST = 16 = 2·8, so RT = 2·15 = 30.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "similarity",
+      "multi-step",
+      "family:tr_similar"
+    ],
+    "answer_verification": "val=30"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0037",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "sohcahtoa",
+    "prompt": "Triangle JKL is similar to triangle RST, where J, K, and L correspond to R, S, and T. Angles L and T are right angles. In triangle JKL, tan J = 7/24. In triangle RST, RS = 125. What is the length of ST?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3,125/7",
+        "rationale": "The ratio is used upside down here."
+      },
+      {
+        "id": "B",
+        "text": "125",
+        "rationale": "That is RS itself."
+      },
+      {
+        "id": "C",
+        "text": "35",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "That is the length of RT."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Angle R equals angle J, so tan R = 7/24. A right triangle with this ratio has sides 7, 24, and 25 times some number. RS = 125 = 5·25, so ST = 5·7 = 35.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "trigonometry",
+      "similarity",
+      "multi-step",
+      "family:tr_similar"
+    ],
+    "answer_verification": "val=35"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0038",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, sin θ = 20/29. What is the value of cos θ?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "29/21",
+        "rationale": "This is cos θ upside down."
+      },
+      {
+        "id": "B",
+        "text": "20/21",
+        "rationale": "That is tan θ."
+      },
+      {
+        "id": "C",
+        "text": "21/29",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "20/29",
+        "rationale": "That is sin θ again."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Take a triangle whose opposite side is 20 and whose hypotenuse is 29. The adjacent side is then √(29² − 20²) = 21, so cos θ = 21/29.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "family:tr_find_side"
+    ],
+    "answer_verification": "cos=21/29"
+  },
+  {
+    "question_id": "sat-math-trigonometry-hard-b0039",
+    "exam_id": "sat",
+    "exam_name": "SAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "trigonometry",
+    "lesson_id": "sat-math-trigonometry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "sohcahtoa",
+    "prompt": "In a right triangle, sin θ = 3/5. What is the value of cos θ?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.8,
+      "accepted": [
+        "4/5",
+        "0.8"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1.25,
+          "note": "This is cos θ upside down."
+        },
+        {
+          "value": 0.75,
+          "note": "That is tan θ."
+        },
+        {
+          "value": 0.6,
+          "note": "That is sin θ again."
+        },
+        {
+          "value": 1.6666666666666667,
+          "note": "This is sin θ upside down."
+        }
+      ]
+    },
+    "explanation": "Take a triangle whose opposite side is 3 and whose hypotenuse is 5. The adjacent side is then √(5² − 3²) = 4, so cos θ = 4/5.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "trigonometry",
+      "grid-in",
+      "family:ty_tr_find_side"
+    ],
+    "answer_verification": "cos=4/5"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0040",
@@ -2006,51 +1809,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 9/41 and θ is acute, what is the value of tan θ?",
+    "prompt": "What is 5π/6 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "40/9",
-        "rationale": "Correct."
+        "text": "135",
+        "rationale": "135° is 3π/4 radians."
       },
       {
         "id": "B",
-        "text": "41/9",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "text": "75",
+        "rationale": "This uses 90° for π; π radians are 180°."
       },
       {
         "id": "C",
-        "text": "9/40",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "150",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "40/41",
-        "rationale": "That is sin θ."
+        "text": "120",
+        "rationale": "120° is 2π/3 radians."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "sin θ = √(1 − (9/41)²) = 40/41; tan θ = sin θ/cos θ = (40/41)/(9/41) = 40/9.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "C",
+    "explanation": "Multiply by 180/π: 5π/6·180/π = 150°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "radians",
+      "family:tr_radians"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "40",
-          "c": "41"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "40/9"
+    "answer_verification": "5π/6=150°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0041",
@@ -2062,40 +1852,41 @@
     "lesson_id": "sat-math-trigonometry-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle with acute angles A and B, sin A = 9/15. What is the value of cos B?",
+    "prompt": "Triangle ABC is similar to triangle DEF, where A, B, and C correspond to D, E, and F. Angles C and F are right angles. In triangle ABC, sin A = 12/13. In triangle DEF, EF = 24. What is the length of DF?",
     "choices": [
       {
         "id": "A",
-        "text": "9/12",
-        "rationale": "That is tan A."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12/15",
-        "rationale": "That is cos A, not cos B."
+        "text": "288/5",
+        "rationale": "The ratio is used upside down here."
       },
       {
         "id": "C",
-        "text": "15/9",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "24",
+        "rationale": "That is EF itself."
       },
       {
         "id": "D",
-        "text": "9/15",
-        "rationale": "Correct."
+        "text": "26",
+        "rationale": "That is the length of DE."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A and B are complementary, so cos B = sin A = 9/15.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Angle D equals angle A, so sin D = 12/13. A right triangle with this ratio has sides 12, 5, and 13 times some number. EF = 24 = 2·12, so DF = 2·5 = 10.",
+    "estimated_time_seconds": 110,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "similarity",
+      "multi-step",
+      "family:tr_similar"
     ],
-    "answer_verification": "cosB=9/15"
+    "answer_verification": "val=10"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0042",
@@ -2109,55 +1900,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 6/10 and θ is acute, what is the value of tan θ?",
+    "prompt": "In a right triangle, cos θ = 20/29. What is the value of sin θ?",
     "answer": {
       "type": "numeric",
-      "value": 1.3333333333333333,
+      "value": 0.7241379310344828,
       "accepted": [
-        "4/3"
+        "21/29"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.8,
-          "note": "That is sin θ."
+          "value": 1.45,
+          "note": "This is cos θ upside down."
         },
         {
-          "value": 1.6666666666666667,
-          "note": "That is sec θ, the reciprocal of cos θ."
+          "value": 1.05,
+          "note": "That is tan θ."
         },
         {
-          "value": 0.36,
-          "note": "That is cos²θ."
+          "value": 0.6896551724137931,
+          "note": "That is cos θ again."
         },
         {
-          "value": 0.75,
-          "note": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+          "value": 1.380952380952381,
+          "note": "This is sin θ upside down."
         }
       ]
     },
-    "explanation": "sin θ = √(1 − (6/10)²) = 8/10; tan θ = sin θ/cos θ = (8/10)/(6/10) = 8/6 = 4/3.",
+    "explanation": "Take a triangle whose adjacent side is 20 and whose hypotenuse is 29. The opposite side is then √(29² − 20²) = 21, so sin θ = 21/29.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "identity",
       "grid-in",
-      "family:ty_tr_identity"
+      "family:ty_tr_find_side"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "6",
-          "b": "8",
-          "c": "10"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
+    "answer_verification": "sin=21/29"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0043",
@@ -2171,38 +1948,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 16/34, what is cos B?",
+    "prompt": "In a right triangle, cos θ = 3/5. What is the value of tan θ?",
     "choices": [
       {
         "id": "A",
-        "text": "16/34",
-        "rationale": "Correct."
+        "text": "3/4",
+        "rationale": "This is tan θ upside down."
       },
       {
         "id": "B",
-        "text": "16/30",
-        "rationale": "That is tan A."
+        "text": "4/5",
+        "rationale": "That is sin θ."
       },
       {
         "id": "C",
-        "text": "34/16",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "3/5",
+        "rationale": "That is cos θ again."
       },
       {
         "id": "D",
-        "text": "30/34",
-        "rationale": "That is cos A, not cos B."
+        "text": "4/3",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 16/34.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "Take a triangle whose adjacent side is 3 and whose hypotenuse is 5. The opposite side is then √(5² − 3²) = 4, so tan θ = 4/3.",
+    "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "family:tr_find_side"
     ],
-    "answer_verification": "cosB=16/34"
+    "answer_verification": "tan=4/3"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0044",
@@ -2216,38 +1992,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In right triangle ABC with right angle at C, sin A = 3/5. What is the value of cos B?",
+    "prompt": "If 0 < x < 360 and x ≠ 35, for what value of x is cos x° = cos 35°?",
     "choices": [
       {
         "id": "A",
-        "text": "3/4",
-        "rationale": "That is tan A."
-      },
-      {
-        "id": "B",
-        "text": "4/5",
-        "rationale": "That is cos A, not cos B."
-      },
-      {
-        "id": "C",
-        "text": "3/5",
+        "text": "325",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "215",
+        "rationale": "The point lies opposite, so its cosine has the opposite sign."
+      },
+      {
+        "id": "C",
+        "text": "55",
+        "rationale": "The sine of this angle equals cos 35°."
+      },
+      {
         "id": "D",
-        "text": "5/3",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "145",
+        "rationale": "The cosine of this angle has the same size and the opposite sign."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A and B are complementary, so cos B = sin A = 3/5.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "The cosine is the x-coordinate of the point on the unit circle. The other point with the same x-coordinate lies at 360° − 35° = 325°.",
+    "estimated_time_seconds": 100,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "unit-circle",
+      "symmetry",
+      "family:tr_unit_circle"
     ],
-    "answer_verification": "cosB=3/5"
+    "answer_verification": "val=325"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0045",
@@ -2261,51 +2038,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 3/5 and θ is acute, what is the value of tan θ?",
+    "prompt": "In a right triangle, sin θ = 5/13. What is the value of cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "4/5",
-        "rationale": "That is sin θ."
+        "text": "13/12",
+        "rationale": "This is cos θ upside down."
       },
       {
         "id": "B",
-        "text": "5/3",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "text": "5/12",
+        "rationale": "That is tan θ."
       },
       {
         "id": "C",
-        "text": "3/4",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "5/13",
+        "rationale": "That is sin θ again."
       },
       {
         "id": "D",
-        "text": "4/3",
+        "text": "12/13",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "sin θ = √(1 − (3/5)²) = 4/5; tan θ = sin θ/cos θ = (4/5)/(3/5) = 4/3.",
+    "explanation": "Take a triangle whose opposite side is 5 and whose hypotenuse is 13. The adjacent side is then √(13² − 5²) = 12, so cos θ = 12/13.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "family:tr_find_side"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "3",
-          "b": "4",
-          "c": "5"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
+    "answer_verification": "cos=12/13"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0046",
@@ -2319,50 +2082,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 40/41. What is the value of cos θ?",
+    "prompt": "If 0 < x < 360 and x ≠ 30, for what value of x is cos x° = cos 30°?",
     "choices": [
       {
         "id": "A",
-        "text": "41/9",
-        "rationale": "This inverts cos θ."
+        "text": "150",
+        "rationale": "The cosine of this angle has the same size and the opposite sign."
       },
       {
         "id": "B",
-        "text": "40/41",
-        "rationale": "That is sin θ again."
+        "text": "210",
+        "rationale": "The point lies opposite, so its cosine has the opposite sign."
       },
       {
         "id": "C",
-        "text": "40/9",
-        "rationale": "That is tan θ."
+        "text": "60",
+        "rationale": "The sine of this angle equals cos 30°."
       },
       {
         "id": "D",
-        "text": "9/41",
+        "text": "330",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "From sin θ = 40/41 the sides are opposite 40, adjacent 9, hypotenuse 41 (since 40² + 9² = 41²). So cos θ = 9/41.",
-    "estimated_time_seconds": 95,
+    "explanation": "The cosine is the x-coordinate of the point on the unit circle. The other point with the same x-coordinate lies at 360° − 30° = 330°.",
+    "estimated_time_seconds": 100,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "unit-circle",
+      "symmetry",
+      "family:tr_unit_circle"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "9",
-          "b": "40",
-          "c": "41"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "cos=9/41"
+    "answer_verification": "val=330"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0047",
@@ -2376,55 +2128,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 24/25. What is the value of cos θ?",
+    "prompt": "If cos θ = 7/25 and θ is acute, what is the value of tan θ?",
     "answer": {
       "type": "numeric",
-      "value": 0.28,
+      "value": 3.4285714285714284,
       "accepted": [
-        "7/25",
-        "0.28"
+        "24/7"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 3.5714285714285716,
-          "note": "This inverts cos θ."
-        },
-        {
-          "value": 1.0416666666666667,
-          "note": "That is a reciprocal ratio (sec or csc), not cos θ."
+          "value": 0.0784,
+          "note": "That is cos²θ."
         },
         {
           "value": 0.96,
-          "note": "That is sin θ again."
+          "note": "That is sin θ."
         },
         {
-          "value": 3.4285714285714284,
-          "note": "That is tan θ."
+          "value": 3.5714285714285716,
+          "note": "That is cos θ upside down."
+        },
+        {
+          "value": 0.2916666666666667,
+          "note": "This is tan θ upside down."
         }
       ]
     },
-    "explanation": "From sin θ = 24/25 the sides are opposite 24, adjacent 7, hypotenuse 25 (since 24² + 7² = 25²). So cos θ = 7/25.",
+    "explanation": "sin²θ = 1 − 49/625 = 576/625, so sin θ = 24/25. Then tan θ = sin θ ÷ cos θ = (24/25) ÷ (7/25) = 24/7.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
+      "identity",
       "grid-in",
-      "family:ty_tr_find_side"
+      "family:ty_tr_identity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "7",
-          "b": "24",
-          "c": "25"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "cos=7/25"
+    "answer_verification": "24/7"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0048",
@@ -2438,38 +2177,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "Angles A and B are the acute angles of a right triangle. If sin A = 7/25, what is cos B?",
+    "prompt": "What is 2π/3 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "25/7",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "105",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "B",
-        "text": "24/25",
-        "rationale": "That is cos A, not cos B."
+        "text": "120",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7/24",
-        "rationale": "That is tan A."
+        "text": "90",
+        "rationale": "90° is π/2 radians."
       },
       {
         "id": "D",
-        "text": "7/25",
-        "rationale": "Correct."
+        "text": "60",
+        "rationale": "This uses 90° for π; π radians are 180°."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A and B are complementary, so cos B = sin A = 7/25.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Multiply by 180/π: 2π/3·180/π = 120°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "radians",
+      "family:tr_radians"
     ],
-    "answer_verification": "cosB=7/25"
+    "answer_verification": "2π/3=120°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0049",
@@ -2483,50 +2222,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 35/37. What is the value of tan θ?",
+    "prompt": "What is 5π/4 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "12/35",
-        "rationale": "This inverts tan θ."
+        "text": "210",
+        "rationale": "210° is 7π/6 radians."
       },
       {
         "id": "B",
-        "text": "12/37",
-        "rationale": "That is cos θ."
+        "text": "225/2",
+        "rationale": "This uses 90° for π; π radians are 180°."
       },
       {
         "id": "C",
-        "text": "35/37",
-        "rationale": "That is sin θ again."
+        "text": "180",
+        "rationale": "180° is π radians."
       },
       {
         "id": "D",
-        "text": "35/12",
+        "text": "225",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "From sin θ = 35/37 the sides are opposite 35, adjacent 12, hypotenuse 37 (since 35² + 12² = 37²). So tan θ = 35/12.",
-    "estimated_time_seconds": 95,
+    "explanation": "Multiply by 180/π: 5π/4·180/π = 225°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "radians",
+      "family:tr_radians"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "12",
-          "b": "35",
-          "c": "37"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=35/12"
+    "answer_verification": "5π/4=225°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0050",
@@ -2540,55 +2267,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, cos θ = 4/5. What is the value of tan θ?",
+    "prompt": "If cos θ = 9/41 and θ is acute, what is the value of tan θ?",
     "answer": {
       "type": "numeric",
-      "value": 0.75,
+      "value": 4.444444444444445,
       "accepted": [
-        "3/4",
-        "0.75"
+        "40/9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.6,
+          "value": 4.555555555555555,
+          "note": "That is cos θ upside down."
+        },
+        {
+          "value": 0.225,
+          "note": "This is tan θ upside down."
+        },
+        {
+          "value": 0.975609756097561,
           "note": "That is sin θ."
         },
         {
-          "value": 0.8,
-          "note": "That is cos θ again."
-        },
-        {
-          "value": 1.3333333333333333,
-          "note": "This inverts tan θ."
-        },
-        {
-          "value": 1.25,
-          "note": "That is a reciprocal ratio (sec or csc), not tan θ."
+          "value": 0.04818560380725759,
+          "note": "That is cos²θ."
         }
       ]
     },
-    "explanation": "From cos θ = 4/5 the sides are opposite 3, adjacent 4, hypotenuse 5 (since 3² + 4² = 5²). So tan θ = 3/4.",
+    "explanation": "sin²θ = 1 − 81/1,681 = 1,600/1,681, so sin θ = 40/41. Then tan θ = sin θ ÷ cos θ = (40/41) ÷ (9/41) = 40/9.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
+      "identity",
       "grid-in",
-      "family:ty_tr_find_side"
+      "family:ty_tr_identity"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "4",
-          "b": "3",
-          "c": "5"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=3/4"
+    "answer_verification": "40/9"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0051",
@@ -2602,50 +2316,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 24/25. What is the value of tan θ?",
+    "prompt": "What is π/6 radians expressed in degrees?",
     "choices": [
       {
         "id": "A",
-        "text": "7/24",
-        "rationale": "This inverts tan θ."
-      },
-      {
-        "id": "B",
-        "text": "24/25",
-        "rationale": "That is sin θ again."
-      },
-      {
-        "id": "C",
-        "text": "24/7",
+        "text": "30",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "60",
+        "rationale": "60° is π/3 radians."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "This uses 90° for π; π radians are 180°."
+      },
+      {
         "id": "D",
-        "text": "7/25",
-        "rationale": "That is cos θ."
+        "text": "120",
+        "rationale": "120° is 2π/3 radians."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "From sin θ = 24/25 the sides are opposite 24, adjacent 7, hypotenuse 25 (since 24² + 7² = 25²). So tan θ = 24/7.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Multiply by 180/π: π/6·180/π = 30°.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "radians",
+      "family:tr_radians"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "7",
-          "b": "24",
-          "c": "25"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "tan=24/7"
+    "answer_verification": "π/6=30°"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0052",
@@ -2657,53 +2359,41 @@
     "lesson_id": "sat-math-trigonometry-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 24/40 and θ is acute, what is the value of tan θ?",
+    "prompt": "Triangle JKL is similar to triangle RST, where J, K, and L correspond to R, S, and T. Angles L and T are right angles. In triangle JKL, sin J = 20/29. In triangle RST, RS = 116. What is the length of RT?",
     "choices": [
       {
         "id": "A",
-        "text": "32/40",
-        "rationale": "That is sin θ."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
+        "text": "84",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "80",
+        "rationale": "That is the length of ST."
+      },
+      {
         "id": "C",
-        "text": "40/24",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "text": "116",
+        "rationale": "That is RS itself."
       },
       {
         "id": "D",
-        "text": "24/32",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "3,364/21",
+        "rationale": "The ratio is used upside down here."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "sin θ = √(1 − (24/40)²) = 32/40; tan θ = sin θ/cos θ = (32/40)/(24/40) = 32/24 = 4/3.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "A",
+    "explanation": "Angle R equals angle J, so sin R = 20/29. A right triangle with this ratio has sides 20, 21, and 29 times some number. RS = 116 = 4·29, so RT = 4·21 = 84.",
+    "estimated_time_seconds": 110,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "similarity",
+      "multi-step",
+      "family:tr_similar"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "24",
-          "b": "32",
-          "c": "40"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "4/3"
+    "answer_verification": "val=84"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0053",
@@ -2717,38 +2407,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle with acute angles A and B, sin A = 8/10. What is the value of cos B?",
+    "prompt": "If 0 < x < 360 and x ≠ 80, for what value of x is cos x° = cos 80°?",
     "choices": [
       {
         "id": "A",
-        "text": "8/6",
-        "rationale": "That is tan A."
+        "text": "100",
+        "rationale": "The cosine of this angle has the same size and the opposite sign."
       },
       {
         "id": "B",
-        "text": "8/10",
-        "rationale": "Correct."
+        "text": "10",
+        "rationale": "The sine of this angle equals cos 80°."
       },
       {
         "id": "C",
-        "text": "6/10",
-        "rationale": "That is cos A, not cos B."
+        "text": "260",
+        "rationale": "The point lies opposite, so its cosine has the opposite sign."
       },
       {
         "id": "D",
-        "text": "10/8",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "280",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "A and B are complementary, so cos B = sin A = 8/10.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "The cosine is the x-coordinate of the point on the unit circle. The other point with the same x-coordinate lies at 360° − 80° = 280°.",
+    "estimated_time_seconds": 100,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "unit-circle",
+      "symmetry",
+      "family:tr_unit_circle"
     ],
-    "answer_verification": "cosB=8/10"
+    "answer_verification": "val=280"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0054",
@@ -2762,51 +2453,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "If cos θ = 20/25 and θ is acute, what is the value of tan θ?",
+    "prompt": "In a right triangle, cos θ = 3/5. What is the value of sin θ?",
     "choices": [
       {
         "id": "A",
-        "text": "25/20",
-        "rationale": "That is sec θ, the reciprocal of cos θ."
+        "text": "3/5",
+        "rationale": "That is cos θ again."
       },
       {
         "id": "B",
-        "text": "20/15",
-        "rationale": "tan θ = sin θ/cos θ = opposite/adjacent, not the reciprocal."
+        "text": "4/3",
+        "rationale": "That is tan θ."
       },
       {
         "id": "C",
-        "text": "15/25",
-        "rationale": "That is sin θ."
+        "text": "5/4",
+        "rationale": "This is sin θ upside down."
       },
       {
         "id": "D",
-        "text": "3/4",
+        "text": "4/5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "sin θ = √(1 − (20/25)²) = 15/25; tan θ = sin θ/cos θ = (15/25)/(20/25) = 15/20 = 3/4.",
+    "explanation": "Take a triangle whose adjacent side is 3 and whose hypotenuse is 5. The opposite side is then √(5² − 3²) = 4, so sin θ = 4/5.",
     "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "identity",
-      "family:tr_identity"
+      "family:tr_find_side"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "20",
-          "b": "15",
-          "c": "25"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "3/4"
+    "answer_verification": "sin=4/5"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0055",
@@ -2820,34 +2497,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "A ramp 39 feet long reaches a platform 15 feet above the ground. If θ is the angle the ramp makes with the ground, what is tan θ?",
+    "prompt": "A cable 17 feet long runs from the ground to the top of a 15-foot pole. If θ is the angle the cable makes with the ground, what is tan θ?",
     "answer": {
       "type": "numeric",
-      "value": 0.4166666666666667,
+      "value": 1.875,
       "accepted": [
-        "5/12"
+        "15/8",
+        "1.875"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.9230769230769231,
-          "note": "That is cos θ."
-        },
-        {
-          "value": 0.38461538461538464,
-          "note": "That is sin θ; tangent needs the horizontal distance, which must be found first."
-        },
-        {
-          "value": 2.6,
+          "value": 1.1333333333333333,
           "note": "That is the reciprocal of sin θ."
         },
         {
-          "value": 2.4,
-          "note": "This inverts tan θ."
+          "value": 0.8823529411764706,
+          "note": "That is sin θ; tangent needs the horizontal distance, which must be found first."
+        },
+        {
+          "value": 0.47058823529411764,
+          "note": "That is cos θ."
+        },
+        {
+          "value": 0.5333333333333333,
+          "note": "This is tan θ upside down."
         }
       ]
     },
-    "explanation": "The horizontal distance is √(39² − 15²) = 36. Then tan θ = opposite/adjacent = 15/36.",
+    "explanation": "The horizontal distance is √(17² − 15²) = 8. Then tan θ = opposite/adjacent = 15/8.",
     "estimated_time_seconds": 110,
     "tags": [
       "trigonometry",
@@ -2855,7 +2533,7 @@
       "grid-in",
       "family:ty_tr_inverse_word"
     ],
-    "answer_verification": "tan θ=15/36"
+    "answer_verification": "tan θ=15/8"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0056",
@@ -2869,38 +2547,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "What is 3π/2 radians expressed in degrees?",
+    "prompt": "In a right triangle, cos θ = 4/5. What is the value of sin θ?",
     "choices": [
       {
         "id": "A",
-        "text": "3/2",
-        "rationale": "Multiply by 180/π to get degrees."
+        "text": "5/3",
+        "rationale": "This is sin θ upside down."
       },
       {
         "id": "B",
-        "text": "270",
-        "rationale": "Correct."
+        "text": "4/5",
+        "rationale": "That is cos θ again."
       },
       {
         "id": "C",
-        "text": "135",
-        "rationale": "Check the fraction of π."
+        "text": "3/4",
+        "rationale": "That is tan θ."
       },
       {
         "id": "D",
-        "text": "90",
-        "rationale": "Recompute: radians × 180/π."
+        "text": "3/5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Multiply by 180/π: 3π/2·180/π = 270°.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "Take a triangle whose adjacent side is 4 and whose hypotenuse is 5. The opposite side is then √(5² − 4²) = 3, so sin θ = 3/5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "radians",
-      "family:tr_radians"
+      "family:tr_find_side"
     ],
-    "answer_verification": "3π/2=270°"
+    "answer_verification": "sin=3/5"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0057",
@@ -2914,38 +2591,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle with acute angles A and B, sin A = 12/20. What is the value of cos B?",
+    "prompt": "If 0 < x < 360 and x ≠ 55, for what value of x is sin x° = sin 55°?",
     "choices": [
       {
         "id": "A",
-        "text": "12/20",
-        "rationale": "Correct."
+        "text": "35",
+        "rationale": "The cosine of this angle equals sin 55°."
       },
       {
         "id": "B",
-        "text": "16/20",
-        "rationale": "That is cos A, not cos B."
+        "text": "235",
+        "rationale": "The point lies opposite, so its sine has the opposite sign."
       },
       {
         "id": "C",
-        "text": "20/12",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "125",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12/16",
-        "rationale": "That is tan A."
+        "text": "305",
+        "rationale": "The sine of this angle has the same size and the opposite sign."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 12/20.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "The sine is the y-coordinate of the point on the unit circle. The other point with the same height lies at 180° − 55° = 125°.",
+    "estimated_time_seconds": 100,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "unit-circle",
+      "symmetry",
+      "family:tr_unit_circle"
     ],
-    "answer_verification": "cosB=12/20"
+    "answer_verification": "val=125"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0058",
@@ -2959,54 +2637,42 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, tan θ = 36/15. What is the value of sin θ?",
+    "prompt": "A 37-foot wire is stretched from a wall to a point on the ground 35 feet from the wall. If β is the angle the wire makes with the wall, what is sin β?",
     "answer": {
       "type": "numeric",
-      "value": 0.9230769230769231,
+      "value": 0.9459459459459459,
       "accepted": [
-        "12/13"
+        "35/37"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 2.4,
-          "note": "That is tan θ again."
+          "value": 2.9166666666666665,
+          "note": "That is tan β."
         },
         {
-          "value": 0.38461538461538464,
-          "note": "That is cos θ."
+          "value": 1.0571428571428572,
+          "note": "This is sin β upside down."
         },
         {
-          "value": 1.0833333333333333,
-          "note": "This inverts sin θ."
+          "value": 0.32432432432432434,
+          "note": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
         },
         {
-          "value": 2.6,
-          "note": "That is a reciprocal ratio (sec or csc), not sin θ."
+          "value": 0.34285714285714286,
+          "note": "That is the tangent of the angle with the ground."
         }
       ]
     },
-    "explanation": "From tan θ = 36/15 the sides are opposite 36, adjacent 15, hypotenuse 39 (since 36² + 15² = 39²). So sin θ = 36/39.",
-    "estimated_time_seconds": 95,
+    "explanation": "The wall, the ground and the wire form a right triangle. Opposite β is the ground distance 35, and the hypotenuse is 37, so sin β = 35/37.",
+    "estimated_time_seconds": 110,
     "tags": [
       "trigonometry",
+      "word-problem",
       "grid-in",
-      "family:ty_tr_find_side"
+      "family:ty_tr_inverse_word"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "15",
-          "b": "36",
-          "c": "39"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "sin=36/39"
+    "answer_verification": "sin β=35/37"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0059",
@@ -3020,50 +2686,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In a right triangle, sin θ = 15/39. What is the value of cos θ?",
+    "prompt": "A 10-foot wire is stretched from a wall to a point on the ground 8 feet from the wall. If β is the angle the wire makes with the wall, what is sin β?",
     "choices": [
       {
         "id": "A",
-        "text": "36/39",
-        "rationale": "Correct."
+        "text": "4/3",
+        "rationale": "That is tan β."
       },
       {
         "id": "B",
-        "text": "15/39",
-        "rationale": "That is sin θ again."
+        "text": "3/5",
+        "rationale": "That is the sine of the angle with the ground; for β the opposite side is the ground distance."
       },
       {
         "id": "C",
-        "text": "15/36",
-        "rationale": "That is tan θ."
+        "text": "5/4",
+        "rationale": "This is sin β upside down."
       },
       {
         "id": "D",
-        "text": "39/36",
-        "rationale": "This inverts cos θ."
+        "text": "4/5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From sin θ = 15/39 the sides are opposite 15, adjacent 36, hypotenuse 39 (since 15² + 36² = 39²). So cos θ = 36/39.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "D",
+    "explanation": "The wall, the ground and the wire form a right triangle. Opposite β is the ground distance 8, and the hypotenuse is 10, so sin β = 8/10 = 4/5.",
+    "estimated_time_seconds": 110,
     "tags": [
       "trigonometry",
-      "family:tr_find_side"
+      "word-problem",
+      "family:tr_inverse_word"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "36",
-          "b": "15",
-          "c": "39"
-        },
-        "angle": "θ"
-      }
-    },
-    "answer_verification": "cos=36/39"
+    "answer_verification": "sin β=4/5"
   },
   {
     "question_id": "sat-math-trigonometry-hard-b0060",
@@ -3077,37 +2731,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sohcahtoa",
-    "prompt": "In right triangle ABC with right angle at C, sin A = 21/29. What is the value of cos B?",
+    "prompt": "In a right triangle, tan θ = 4/3. What is the value of cos θ?",
     "choices": [
       {
         "id": "A",
-        "text": "21/29",
+        "text": "3/5",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "20/29",
-        "rationale": "That is cos A, not cos B."
+        "text": "5/3",
+        "rationale": "This is cos θ upside down."
       },
       {
         "id": "C",
-        "text": "29/21",
-        "rationale": "That is the reciprocal of sin A."
+        "text": "4/3",
+        "rationale": "That is tan θ again."
       },
       {
         "id": "D",
-        "text": "21/20",
-        "rationale": "That is tan A."
+        "text": "4/5",
+        "rationale": "That is sin θ."
       }
     ],
     "correct_choice": "A",
-    "explanation": "A and B are complementary, so cos B = sin A = 21/29.",
-    "estimated_time_seconds": 90,
+    "explanation": "Take a triangle whose opposite side is 4 and whose adjacent side is 3. The hypotenuse is then √(4² + 3²) = 5, so cos θ = 3/5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "trigonometry",
-      "complementary",
-      "family:tr_complementary"
+      "family:tr_find_side"
     ],
-    "answer_verification": "cosB=21/29"
+    "answer_verification": "cos=3/5"
   }
 ]

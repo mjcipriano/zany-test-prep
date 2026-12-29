@@ -10,40 +10,49 @@
   "difficulty": "medium",
   "teaching_card": {
     "title": "Matrices & Vectors (Medium)",
-    "body": "A matrix is a rectangular array of numbers; a vector has a magnitude and a direction and is written by its components.",
+    "body": "A matrix is a table of numbers in rows and columns. We write [1 2; 3 4] for the matrix with the rows 1 2 and 3 4. A vector has a length and a direction. ⟨3, −2⟩ goes 3 units to the right and 2 units down.",
     "key_points": [
-      "Add matrices entry by entry; a scalar multiplies every entry.",
-      "AB needs A's columns to equal B's rows; each entry is a row of A times a column of B.",
-      "det [a b; c d] = ad − bc.",
-      "⟨a, b⟩ + ⟨c, d⟩ = ⟨a + c, b + d⟩; |⟨a, b⟩| = √(a² + b²)."
+      "Add matrices, and add vectors, entry by entry. A number in front multiplies every entry.",
+      "An entry of AB is a row of A times a column of B.",
+      "The determinant of [a b; c d] is ad − bc.",
+      "The magnitude (length) of ⟨a, b⟩ is √(a² + b²)."
     ],
-    "worked_example": "[1 2; 3 4]·[5 6; 7 8]: the row 1, column 1 entry is 1·5 + 2·7 = 19.",
+    "worked_example": "For A = [1 2; 3 4] and B = [5 6; 7 8], the entry of AB in row 1, column 1 is 1 · 5 + 2 · 7 = 19.",
     "screens": [
       {
-        "title": "Matrices & Vectors",
-        "body": "A matrix is a rectangular array of numbers; a vector has a magnitude and a direction and is written by its components.",
+        "title": "Reading, adding, and scaling",
+        "body": "The size of a matrix is rows × columns, so [1 2 3; 4 5 6] is 2 × 3. Two matrices can be added only if they have the same size. They are equal only if every entry is equal, which often gives one small equation for each unknown.",
         "key_points": [
-          "Add matrices entry by entry; a scalar multiplies every entry.",
-          "AB needs A's columns to equal B's rows; each entry is a row of A times a column of B.",
-          "det [a b; c d] = ad − bc.",
-          "⟨a, b⟩ + ⟨c, d⟩ = ⟨a + c, b + d⟩; |⟨a, b⟩| = √(a² + b²)."
-        ],
-        "worked_example": "[1 2; 3 4]·[5 6; 7 8]: the row 1, column 1 entry is 1·5 + 2·7 = 19."
+          "2 · [1 2; 3 4] = [2 4; 6 8].",
+          "[1 2; 3 4] + [5 6; 7 8] = [6 8; 10 12].",
+          "If [x 4; 1 2] = [7 4; 1 2], then x = 7."
+        ]
       },
       {
-        "title": "Matrix dimensions",
-        "body": "An m × n matrix times an n × p matrix is m × p. If the inner numbers do not match, the product is undefined, and AB usually differs from BA.",
+        "title": "The product of two matrices",
+        "body": "To get the entry in row 2, column 1 of AB, take row 2 of A and column 1 of B, multiply the numbers in pairs, and add. This works only if A has as many columns as B has rows. AB and BA are usually different.",
         "key_points": [
-          "Inner dimensions must match.",
-          "The outer dimensions give the result's size."
+          "(2 × 3)(3 × 4): the inner numbers match, and the outer ones give the size, 2 × 4.",
+          "[1 2; 3 4] times the column [5; 6] is the column [17; 39].",
+          "Prices in a row times amounts in a column give the total cost."
+        ]
+      },
+      {
+        "title": "Determinants",
+        "body": "The determinant of [a b; c d] is ad − bc: down to the right, minus down to the left. If it is 0, the matrix has no inverse. For two equations in x and y, a determinant of 0 means that the lines are parallel or the same.",
+        "key_points": [
+          "[3 2; 5 4]: 3 · 4 − 2 · 5 = 2.",
+          "[k 6; 2 3] has no inverse when 3k − 12 = 0, so k = 4.",
+          "Doubling every entry of a 2 × 2 matrix multiplies its determinant by 4."
         ]
       },
       {
         "title": "Vectors",
-        "body": "Parallel vectors are scalar multiples of each other. A position after t seconds is the starting point plus t times the velocity vector.",
+        "body": "Add vectors part by part. The magnitude comes from the Pythagorean theorem. An object that starts at a point and moves with a constant velocity is, after t seconds, at the starting point plus t times the velocity.",
         "key_points": [
-          "Scalar multiples are parallel.",
-          "Magnitude uses the Pythagorean theorem."
+          "For u = ⟨1, 5⟩ and v = ⟨3, −1⟩, 2u − v = ⟨2 − 3, 10 + 1⟩ = ⟨−1, 11⟩.",
+          "The magnitude of ⟨6, −8⟩ is √(36 + 64) = 10.",
+          "From (2, 1) with velocity ⟨3, −2⟩, after 4 seconds: (2 + 12, 1 − 8) = (14, −7)."
         ]
       }
     ]

@@ -75,6 +75,29 @@ Read in the same way, each set by a session that had not written it, before its 
 | AP World History source sets | 90 | 90 | listed in `docs/fact-checks/v320-hist-world.md` |
 | The three histories, questions changed after that | 82 | 82 | none |
 
+### v3.21.0 (29 December 2026)
+
+Everything new or rewritten, by sessions that had not written it. Each log line in `content/reviews/log/blind-*.jsonl` says what was read.
+
+| Set | Questions | Agree |
+|---|---|---|
+| AP Government, Computer Science Principles | 681 | 681 |
+| AP Environmental Science, Biology | 508 | 508 |
+| AP Macroeconomics, Microeconomics | 518 | 518 |
+| AP Psychology, Statistics | 787 | 786 |
+| AP World and European History sets | 312 | 312 |
+| AP Physics 1, ACT English and Reading, PSAT 8/9 | 700 | 699 |
+| AP Chemistry, Human Geography | 529 | 529 |
+| AP U.S. History sets, ACT Science | 693 | 691 |
+| AP Calculus, Precalculus | 1,631 | 1,631 |
+| AP English Literature | 630 | 630 |
+| AP English Language, SAT and PSAT texts | 441 | 441 |
+| SAT and ACT grammar and evidence types | 1,336 | 1,333 |
+| ACT Math, SAT-suite math | 2,640 | 2,639 |
+
+The readers' doubts mattered more than their answers: second options that could be defended, false statements in notes, and options that
+nobody would choose were found in several hundred pieces whose key was right.
+
 Samples of generated questions were also worked without the key: 42 of 42 grammar items and 30 of
 30 typed math items agree.
 

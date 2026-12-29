@@ -10,71 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "rate_law",
-    "prompt": "Based on the data in the table, what is the order of the reaction with respect to B?",
+    "subskill": "relative_rates",
+    "prompt": "For the reaction 2NO + O₂ → 2NO₂, NO₂ is formed at a rate of 0.1 M/s. At what rate is NO consumed?",
     "choices": [
       {
         "id": "A",
-        "text": "Third order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "1 M/s",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "B",
-        "text": "Second order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "0.05 M/s",
+        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
       },
       {
         "id": "C",
-        "text": "First order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "0.2 M/s",
+        "rationale": "Equal coefficients mean equal rates."
       },
       {
         "id": "D",
-        "text": "Zero order",
+        "text": "0.1 M/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Between experiments 1 and 3, [B] doubles and the rate is multiplied by 1, so the reaction is zero order in B.",
+    "explanation": "Rates are in the ratio of the coefficients: 0.1 × 2/2 = 0.1 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
-      "rate_law",
-      "family:ki_order"
+      "rates",
+      "family:ki_rates"
     ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Initial rates for the reaction A + B → products",
-        "headers": [
-          "Experiment",
-          "[A] (M)",
-          "[B] (M)",
-          "Initial rate (M/s)"
-        ],
-        "rows": [
-          [
-            "1",
-            "0.10",
-            "0.10",
-            "0.004"
-          ],
-          [
-            "2",
-            "0.20",
-            "0.10",
-            "0.016"
-          ],
-          [
-            "3",
-            "0.10",
-            "0.20",
-            "0.004"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Zero order"
+    "answer_verification": "val=0.1 M/s"
   },
   {
     "question_id": "apchem-chem-rate-laws-easy-b0002",
@@ -88,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 5 days. If 80 g is present initially, how much remains after 20 days?",
+    "prompt": "A first-order reactant has a half-life of 10 days. If 64 g is present initially, how much remains after 20 days?",
     "choices": [
       {
         "id": "A",
-        "text": "5 g",
+        "text": "16 g",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "20 g",
-        "rationale": "Halve the amount once for each half-life."
+        "text": "160 g",
+        "rationale": "That is ten times too large: check the decimal point."
       },
       {
         "id": "C",
-        "text": "2.5 g",
-        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+        "text": "32 g",
+        "rationale": "Halve the amount once for each half-life."
       },
       {
         "id": "D",
-        "text": "40 g",
-        "rationale": "More than one half-life has passed."
+        "text": "8 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
       }
     ],
     "correct_choice": "A",
-    "explanation": "20 days is 4 half-lives, so 80 × (½)⁴ = 5 g remains.",
+    "explanation": "20 days is 2 half-lives, so 64 × (½)² = 16 g remains.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=5 g"
+    "answer_verification": "val=16 g"
   },
   {
     "question_id": "apchem-chem-rate-laws-easy-b0003",
@@ -133,253 +101,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "relative_rates",
-    "prompt": "For the reaction 2NO + O₂ → 2NO₂, O₂ is consumed at a rate of 0.004 M/s. At what rate is NO₂ formed?",
+    "prompt": "For the reaction N₂ + 3H₂ → 2NH₃, H₂ is consumed at a rate of 0.3 M/s. At what rate is N₂ consumed?",
     "choices": [
       {
         "id": "A",
-        "text": "0.016 M/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "0.2 M/s",
+        "rationale": "That is twice the answer: check each step."
       },
       {
         "id": "B",
-        "text": "0.004 M/s",
+        "text": "0.3 M/s",
         "rationale": "The rates differ when the coefficients differ."
       },
       {
         "id": "C",
-        "text": "0.002 M/s",
+        "text": "0.9 M/s",
         "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
       },
       {
         "id": "D",
-        "text": "0.008 M/s",
+        "text": "0.1 M/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Rates are in the ratio of the coefficients: 0.004 × 2/1 = 0.008 M/s.",
+    "explanation": "Rates are in the ratio of the coefficients: 0.3 × 1/3 = 0.1 M/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "rates",
       "family:ki_rates"
     ],
-    "answer_verification": "val=0.008 M/s"
+    "answer_verification": "val=0.1 M/s"
   },
   {
     "question_id": "apchem-chem-rate-laws-easy-b0004",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 30 min. If 240 g is present initially, how much remains after 120 min?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "120 g",
-        "rationale": "More than one half-life has passed."
-      },
-      {
-        "id": "B",
-        "text": "60 g",
-        "rationale": "Halve the amount once for each half-life."
-      },
-      {
-        "id": "C",
-        "text": "7.5 g",
-        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
-      },
-      {
-        "id": "D",
-        "text": "15 g",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "120 min is 4 half-lives, so 240 × (½)⁴ = 15 g remains.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "half_life",
-      "family:ki_half_life"
-    ],
-    "answer_verification": "val=15 g"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0005",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 10 h. If 400 g is present initially, how much remains after 30 h?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "200 g",
-        "rationale": "More than one half-life has passed."
-      },
-      {
-        "id": "B",
-        "text": "133.3 g",
-        "rationale": "Halve the amount once for each half-life."
-      },
-      {
-        "id": "C",
-        "text": "25 g",
-        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
-      },
-      {
-        "id": "D",
-        "text": "50 g",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "30 h is 3 half-lives, so 400 × (½)³ = 50 g remains.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "half_life",
-      "family:ki_half_life"
-    ],
-    "answer_verification": "val=50 g"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0006",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 5 days. If 160 g is present initially, how much remains after 20 days?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40 g",
-        "rationale": "Halve the amount once for each half-life."
-      },
-      {
-        "id": "B",
-        "text": "10 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "5 g",
-        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
-      },
-      {
-        "id": "D",
-        "text": "80 g",
-        "rationale": "More than one half-life has passed."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "20 days is 4 half-lives, so 160 × (½)⁴ = 10 g remains.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "half_life",
-      "family:ki_half_life"
-    ],
-    "answer_verification": "val=10 g"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0007",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rate_law",
-    "prompt": "Based on the data in the table, what is the order of the reaction with respect to B?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "First order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
-      },
-      {
-        "id": "B",
-        "text": "Third order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
-      },
-      {
-        "id": "C",
-        "text": "Second order",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Zero order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Between experiments 1 and 3, [B] doubles and the rate is multiplied by 4, so the reaction is second order in B.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "rate_law",
-      "family:ki_order"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Initial rates for the reaction A + B → products",
-        "headers": [
-          "Experiment",
-          "[A] (M)",
-          "[B] (M)",
-          "Initial rate (M/s)"
-        ],
-        "rows": [
-          [
-            "1",
-            "0.10",
-            "0.10",
-            "0.03"
-          ],
-          [
-            "2",
-            "0.20",
-            "0.10",
-            "0.03"
-          ],
-          [
-            "3",
-            "0.10",
-            "0.20",
-            "0.12"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "Second order"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0008",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -395,26 +151,26 @@
       {
         "id": "A",
         "text": "First order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "Second order",
-        "rationale": "Correct."
+        "text": "Zero order",
+        "rationale": "Then the rate would be multiplied by 1 between experiments 1 and 2."
       },
       {
         "id": "C",
         "text": "Third order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "rationale": "Then the rate would be multiplied by 8 between experiments 1 and 2."
       },
       {
         "id": "D",
-        "text": "Zero order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "Second order",
+        "rationale": "Then the rate would be multiplied by 4 between experiments 1 and 2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Between experiments 1 and 2, [A] doubles and the rate is multiplied by 4, so the reaction is second order in A.",
+    "correct_choice": "A",
+    "explanation": "Between experiments 1 and 2, [A] doubles and the rate is multiplied by 2, so the reaction is first order in A.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -436,27 +192,27 @@
             "1",
             "0.10",
             "0.10",
-            "0.03"
+            "0.002"
           ],
           [
             "2",
             "0.20",
             "0.10",
-            "0.12"
+            "0.004"
           ],
           [
             "3",
             "0.10",
             "0.20",
-            "0.06"
+            "0.002"
           ]
         ]
       }
     },
-    "answer_verification": "Second order"
+    "answer_verification": "First order"
   },
   {
-    "question_id": "apchem-chem-rate-laws-easy-b0009",
+    "question_id": "apchem-chem-rate-laws-easy-b0005",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -467,176 +223,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 12 s. If 160 g is present initially, how much remains after 24 s?",
+    "prompt": "A first-order reactant has a half-life of 20 s. If 160 g is present initially, how much remains after 80 s?",
     "choices": [
       {
         "id": "A",
-        "text": "40 g",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "20 g",
+        "text": "5 g",
         "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "80 g",
+        "rationale": "More than one half-life has passed."
+      },
+      {
+        "id": "C",
+        "text": "40 g",
         "rationale": "Halve the amount once for each half-life."
       },
       {
         "id": "D",
-        "text": "160 g",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "10 g",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "24 s is 2 half-lives, so 160 × (½)² = 40 g remains.",
+    "correct_choice": "D",
+    "explanation": "80 s is 4 half-lives, so 160 × (½)⁴ = 10 g remains.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=40 g"
+    "answer_verification": "val=10 g"
   },
   {
-    "question_id": "apchem-chem-rate-laws-easy-b0010",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "relative_rates",
-    "prompt": "For the reaction 2NO + O₂ → 2NO₂, NO is consumed at a rate of 0.1 M/s. At what rate is NO₂ formed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.2 M/s",
-        "rationale": "Equal coefficients mean equal rates."
-      },
-      {
-        "id": "B",
-        "text": "0.05 M/s",
-        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "0.1 M/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.4 M/s",
-        "rationale": "Recheck each factor in the calculation."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Rates are in the ratio of the coefficients: 0.1 × 2/2 = 0.1 M/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "rates",
-      "family:ki_rates"
-    ],
-    "answer_verification": "val=0.1 M/s"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0011",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "relative_rates",
-    "prompt": "For the reaction 2H₂O₂ → 2H₂O + O₂, O₂ is formed at a rate of 0.004 M/s. At what rate is H₂O₂ consumed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.016 M/s",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "0.002 M/s",
-        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
-      },
-      {
-        "id": "C",
-        "text": "0.004 M/s",
-        "rationale": "The rates differ when the coefficients differ."
-      },
-      {
-        "id": "D",
-        "text": "0.008 M/s",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Rates are in the ratio of the coefficients: 0.004 × 2/1 = 0.008 M/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "rates",
-      "family:ki_rates"
-    ],
-    "answer_verification": "val=0.008 M/s"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0012",
-    "exam_id": "apchem",
-    "exam_name": "AP Chem",
-    "domain": "chemistry",
-    "section": "kinetics",
-    "skill": "rate_laws",
-    "lesson_id": "apchem-chem-rate-laws-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "relative_rates",
-    "prompt": "For the reaction 2SO₂ + O₂ → 2SO₃, SO₃ is formed at a rate of 0.04 M/s. At what rate is SO₂ consumed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.04 M/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0.08 M/s",
-        "rationale": "Equal coefficients mean equal rates."
-      },
-      {
-        "id": "C",
-        "text": "0.02 M/s",
-        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
-      },
-      {
-        "id": "D",
-        "text": "0.16 M/s",
-        "rationale": "Recheck each factor in the calculation."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Rates are in the ratio of the coefficients: 0.04 × 2/2 = 0.04 M/s.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "kinetics",
-      "rates",
-      "family:ki_rates"
-    ],
-    "answer_verification": "val=0.04 M/s"
-  },
-  {
-    "question_id": "apchem-chem-rate-laws-easy-b0013",
+    "question_id": "apchem-chem-rate-laws-easy-b0006",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -647,31 +268,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 10 min. If 64 g is present initially, how much remains after 20 min?",
+    "prompt": "A first-order reactant has a half-life of 8 min. If 64 g is present initially, how much remains after 16 min?",
     "choices": [
       {
         "id": "A",
-        "text": "64 g",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
         "text": "32 g",
         "rationale": "Halve the amount once for each half-life."
       },
       {
-        "id": "C",
+        "id": "B",
         "text": "8 g",
         "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "16 g",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "160 g",
+        "rationale": "That is ten times too large: check the decimal point."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "20 min is 2 half-lives, so 64 × (½)² = 16 g remains.",
+    "correct_choice": "C",
+    "explanation": "16 min is 2 half-lives, so 64 × (½)² = 16 g remains.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -681,7 +302,52 @@
     "answer_verification": "val=16 g"
   },
   {
-    "question_id": "apchem-chem-rate-laws-easy-b0014",
+    "question_id": "apchem-chem-rate-laws-easy-b0007",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "relative_rates",
+    "prompt": "For the reaction 2H₂O₂ → 2H₂O + O₂, O₂ is formed at a rate of 0.1 M/s. At what rate is H₂O₂ consumed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2 M/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.4 M/s",
+        "rationale": "That is twice the answer: check each step."
+      },
+      {
+        "id": "C",
+        "text": "0.1 M/s",
+        "rationale": "The rates differ when the coefficients differ."
+      },
+      {
+        "id": "D",
+        "text": "0.05 M/s",
+        "rationale": "Multiply by the coefficient of the species asked for, over the coefficient of the one given."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Rates are in the ratio of the coefficients: 0.1 × 2/1 = 0.2 M/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "rates",
+      "family:ki_rates"
+    ],
+    "answer_verification": "val=0.2 M/s"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0008",
     "exam_id": "apchem",
     "exam_name": "AP Chem",
     "domain": "chemistry",
@@ -696,27 +362,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "Zero order",
-        "rationale": "Correct."
+        "text": "Second order",
+        "rationale": "Then the rate would be multiplied by 4 between experiments 1 and 3."
       },
       {
         "id": "B",
         "text": "First order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "Second order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "Third order",
+        "rationale": "Then the rate would be multiplied by 8 between experiments 1 and 3."
       },
       {
         "id": "D",
-        "text": "Third order",
-        "rationale": "See how the rate changes when only this reactant's concentration doubles."
+        "text": "Zero order",
+        "rationale": "Then the rate would be multiplied by 1 between experiments 1 and 3."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Between experiments 1 and 3, [B] doubles and the rate is multiplied by 1, so the reaction is zero order in B.",
+    "correct_choice": "B",
+    "explanation": "Between experiments 1 and 3, [B] doubles and the rate is multiplied by 2, so the reaction is first order in B.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
@@ -738,24 +404,294 @@
             "1",
             "0.10",
             "0.10",
-            "0.004"
+            "0.01"
           ],
           [
             "2",
             "0.20",
             "0.10",
-            "0.008"
+            "0.01"
           ],
           [
             "3",
             "0.10",
             "0.20",
-            "0.004"
+            "0.02"
           ]
         ]
       }
     },
-    "answer_verification": "Zero order"
+    "answer_verification": "First order"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0009",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "half_life",
+    "prompt": "A first-order reactant has a half-life of 20 min. If 160 g is present initially, how much remains after 80 min?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80 g",
+        "rationale": "More than one half-life has passed."
+      },
+      {
+        "id": "B",
+        "text": "5 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+      },
+      {
+        "id": "C",
+        "text": "40 g",
+        "rationale": "Halve the amount once for each half-life."
+      },
+      {
+        "id": "D",
+        "text": "10 g",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "80 min is 4 half-lives, so 160 × (½)⁴ = 10 g remains.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "half_life",
+      "family:ki_half_life"
+    ],
+    "answer_verification": "val=10 g"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0010",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "half_life",
+    "prompt": "A first-order reactant has a half-life of 30 h. If 240 g is present initially, how much remains after 90 h?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+      },
+      {
+        "id": "B",
+        "text": "120 g",
+        "rationale": "More than one half-life has passed."
+      },
+      {
+        "id": "C",
+        "text": "30 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "80 g",
+        "rationale": "Halve the amount once for each half-life."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "90 h is 3 half-lives, so 240 × (½)³ = 30 g remains.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "half_life",
+      "family:ki_half_life"
+    ],
+    "answer_verification": "val=30 g"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0011",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "relative_rates",
+    "prompt": "For the reaction 2SO₂ + O₂ → 2SO₃, SO₃ is formed at a rate of 0.02 M/s. At what rate is SO₂ consumed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.2 M/s",
+        "rationale": "That is ten times too large: check the decimal point."
+      },
+      {
+        "id": "B",
+        "text": "0.02 M/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.04 M/s",
+        "rationale": "Equal coefficients mean equal rates."
+      },
+      {
+        "id": "D",
+        "text": "0.01 M/s",
+        "rationale": "That is the rate per unit coefficient; multiply by the coefficient."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Rates are in the ratio of the coefficients: 0.02 × 2/2 = 0.02 M/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "rates",
+      "family:ki_rates"
+    ],
+    "answer_verification": "val=0.02 M/s"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0012",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "half_life",
+    "prompt": "A first-order reactant has a half-life of 5 s. If 240 g is present initially, how much remains after 20 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "120 g",
+        "rationale": "More than one half-life has passed."
+      },
+      {
+        "id": "C",
+        "text": "7.5 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+      },
+      {
+        "id": "D",
+        "text": "60 g",
+        "rationale": "Halve the amount once for each half-life."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "20 s is 4 half-lives, so 240 × (½)⁴ = 15 g remains.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "half_life",
+      "family:ki_half_life"
+    ],
+    "answer_verification": "val=15 g"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0013",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "half_life",
+    "prompt": "A first-order reactant has a half-life of 30 days. If 240 g is present initially, how much remains after 90 days?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "80 g",
+        "rationale": "Halve the amount once for each half-life."
+      },
+      {
+        "id": "B",
+        "text": "30 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "15 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+      },
+      {
+        "id": "D",
+        "text": "120 g",
+        "rationale": "More than one half-life has passed."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "90 days is 3 half-lives, so 240 × (½)³ = 30 g remains.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "half_life",
+      "family:ki_half_life"
+    ],
+    "answer_verification": "val=30 g"
+  },
+  {
+    "question_id": "apchem-chem-rate-laws-easy-b0014",
+    "exam_id": "apchem",
+    "exam_name": "AP Chem",
+    "domain": "chemistry",
+    "section": "kinetics",
+    "skill": "rate_laws",
+    "lesson_id": "apchem-chem-rate-laws-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "half_life",
+    "prompt": "A first-order reactant has a half-life of 5 s. If 400 g is present initially, how much remains after 20 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "200 g",
+        "rationale": "More than one half-life has passed."
+      },
+      {
+        "id": "B",
+        "text": "100 g",
+        "rationale": "Halve the amount once for each half-life."
+      },
+      {
+        "id": "C",
+        "text": "25 g",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "12.5 g",
+        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "20 s is 4 half-lives, so 400 × (½)⁴ = 25 g remains.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "kinetics",
+      "half_life",
+      "family:ki_half_life"
+    ],
+    "answer_verification": "val=25 g"
   },
   {
     "question_id": "apchem-chem-rate-laws-easy-b0015",
@@ -769,38 +705,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 5 h. If 80 g is present initially, how much remains after 15 h?",
+    "prompt": "A first-order reactant has a half-life of 30 s. If 160 g is present initially, how much remains after 90 s?",
     "choices": [
       {
         "id": "A",
-        "text": "26.7 g",
-        "rationale": "Halve the amount once for each half-life."
+        "text": "20 g",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "40 g",
-        "rationale": "More than one half-life has passed."
+        "text": "53.3 g",
+        "rationale": "Halve the amount once for each half-life."
       },
       {
         "id": "C",
-        "text": "5 g",
+        "text": "10 g",
         "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
       },
       {
         "id": "D",
-        "text": "10 g",
-        "rationale": "Correct."
+        "text": "80 g",
+        "rationale": "More than one half-life has passed."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "15 h is 3 half-lives, so 80 × (½)³ = 10 g remains.",
+    "correct_choice": "A",
+    "explanation": "90 s is 3 half-lives, so 160 × (½)³ = 20 g remains.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
       "half_life",
       "family:ki_half_life"
     ],
-    "answer_verification": "val=10 g"
+    "answer_verification": "val=20 g"
   },
   {
     "question_id": "apchem-chem-rate-laws-easy-b0016",
@@ -813,38 +749,70 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "half_life",
-    "prompt": "A first-order reactant has a half-life of 8 min. If 64 g is present initially, how much remains after 24 min?",
+    "subskill": "rate_law",
+    "prompt": "Based on the data in the table, what is the order of the reaction with respect to A?",
     "choices": [
       {
         "id": "A",
-        "text": "8 g",
-        "rationale": "Correct."
+        "text": "First order",
+        "rationale": "Then the rate would be multiplied by 2 between experiments 1 and 2."
       },
       {
         "id": "B",
-        "text": "21.3 g",
-        "rationale": "Halve the amount once for each half-life."
+        "text": "Third order",
+        "rationale": "Then the rate would be multiplied by 8 between experiments 1 and 2."
       },
       {
         "id": "C",
-        "text": "4 g",
-        "rationale": "Count the number of half-lives: elapsed time ÷ half-life."
+        "text": "Second order",
+        "rationale": "Then the rate would be multiplied by 4 between experiments 1 and 2."
       },
       {
         "id": "D",
-        "text": "32 g",
-        "rationale": "More than one half-life has passed."
+        "text": "Zero order",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "24 min is 3 half-lives, so 64 × (½)³ = 8 g remains.",
+    "correct_choice": "D",
+    "explanation": "Between experiments 1 and 2, [A] doubles and the rate does not change, so the reaction is zero order in A.",
     "estimated_time_seconds": 80,
     "tags": [
       "kinetics",
-      "half_life",
-      "family:ki_half_life"
+      "rate_law",
+      "family:ki_order"
     ],
-    "answer_verification": "val=8 g"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Initial rates for the reaction A + B → products",
+        "headers": [
+          "Experiment",
+          "[A] (M)",
+          "[B] (M)",
+          "Initial rate (M/s)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0.10",
+            "0.10",
+            "0.005"
+          ],
+          [
+            "2",
+            "0.20",
+            "0.10",
+            "0.005"
+          ],
+          [
+            "3",
+            "0.10",
+            "0.20",
+            "0.02"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Zero order"
   }
 ]

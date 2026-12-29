@@ -194,7 +194,25 @@
       "accepted": [
         "12"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 13,
+          "note": "With this value the median is no longer 2."
+        },
+        {
+          "value": 11,
+          "note": "One more still leaves the median at 2."
+        },
+        {
+          "value": 4,
+          "note": "This keeps the median at 2, but greater values do too."
+        },
+        {
+          "value": 15,
+          "note": "This leaves out the 5 students with exactly 2 siblings."
+        }
+      ]
     },
     "explanation": "There are 15 students on one side of 2, 5 at 2, and 7 + n on the other side. The median stays at 2 while 7 + n is less than 15 + 5 = 20. The greatest whole number that allows this is n = 12.",
     "estimated_time_seconds": 120,
@@ -323,31 +341,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows quiz scores for two groups of 12. Which statement correctly compares the two groups?",
+    "prompt": "The table shows how many hours each musician in two groups of 12 practiced in a week. Which statement correctly compares the two groups?",
     "choices": [
       {
         "id": "A",
-        "text": "The means are equal, and the standard deviation of group B is greater.",
-        "rationale": "Correct."
+        "text": "The means are equal, and the standard deviation of group A is greater.",
+        "rationale": "The mean is 4 for group A and 2.42 for group B. The values of group B lie farther from their mean, so its standard deviation is greater."
       },
       {
         "id": "B",
-        "text": "The mean of group B is greater, and the standard deviation of group B is greater.",
-        "rationale": "The mean is 8 for group A and 8 for group B."
-      },
-      {
-        "id": "C",
-        "text": "The means are equal, and the standard deviation of group A is greater.",
+        "text": "The mean of group A is greater, and the standard deviation of group A is greater.",
         "rationale": "The values of group B lie farther from their mean, so its standard deviation is greater."
       },
       {
+        "id": "C",
+        "text": "The mean of group A is greater, and the standard deviation of group B is greater.",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "The mean of group B is greater, and the standard deviation of group A is greater.",
-        "rationale": "The mean is 8 for group A and 8 for group B. The values of group B lie farther from their mean, so its standard deviation is greater."
+        "text": "The means are equal, and the standard deviation of group B is greater.",
+        "rationale": "The mean is 4 for group A and 2.42 for group B."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The mean is 8 for group A and 8 for group B. The values of group B lie farther from their mean, so its standard deviation is greater.",
+    "correct_choice": "C",
+    "explanation": "The mean is 4 for group A and 2.42 for group B. The values of group B lie farther from their mean, so its standard deviation is greater.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -356,7 +374,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Quiz scores in two groups of 12: how many had each value",
+        "caption": "Hours of practice in two groups of 12: how many had each value",
         "headers": [
           "Value",
           "Group A",
@@ -364,34 +382,34 @@
         ],
         "rows": [
           [
-            "6",
             "1",
-            "2"
+            "0",
+            "3"
           ],
           [
-            "7",
+            "2",
+            "0",
+            "4"
+          ],
+          [
+            "3",
             "2",
             "3"
           ],
           [
+            "4",
             "8",
-            "6",
-            "2"
+            "1"
           ],
           [
-            "9",
+            "5",
             "2",
-            "3"
-          ],
-          [
-            "10",
-            "1",
-            "2"
+            "1"
           ]
         ]
       }
     },
-    "answer_verification": "The means are equal, and the standard deviation of group B is greater."
+    "answer_verification": "The mean of group A is greater, and the standard deviation of group B is greater."
   },
   {
     "question_id": "sat-math-statistics-hard-d0008",
@@ -405,31 +423,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows laps run for two groups of 12. Which statement correctly compares the two groups?",
+    "prompt": "The table shows how many pets each child in two groups of 12 has had. Which statement correctly compares the two groups?",
     "choices": [
       {
         "id": "A",
-        "text": "The means are equal, and the standard deviation of group A is greater.",
-        "rationale": "The mean is 5.42 for group A and 6 for group B."
+        "text": "The mean of group A is greater, and the standard deviation of group A is greater.",
+        "rationale": "The values of group B lie farther from their mean, so its standard deviation is greater."
       },
       {
         "id": "B",
-        "text": "The means are equal, and the standard deviation of group B is greater.",
-        "rationale": "The mean is 5.42 for group A and 6 for group B. The values of group A lie farther from their mean, so its standard deviation is greater."
-      },
-      {
-        "id": "C",
-        "text": "The mean of group B is greater, and the standard deviation of group A is greater.",
+        "text": "The mean of group A is greater, and the standard deviation of group B is greater.",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "The means are equal, and the standard deviation of group B is greater.",
+        "rationale": "The mean is 6 for group A and 5 for group B."
+      },
+      {
         "id": "D",
-        "text": "The mean of group B is greater, and the standard deviation of group B is greater.",
-        "rationale": "The values of group A lie farther from their mean, so its standard deviation is greater."
+        "text": "The means are equal, and the standard deviation of group A is greater.",
+        "rationale": "The mean is 6 for group A and 5 for group B. The values of group B lie farther from their mean, so its standard deviation is greater."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The mean is 5.42 for group A and 6 for group B. The values of group A lie farther from their mean, so its standard deviation is greater.",
+    "correct_choice": "B",
+    "explanation": "The mean is 6 for group A and 5 for group B. The values of group B lie farther from their mean, so its standard deviation is greater.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -438,7 +456,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Laps run in two groups of 12: how many had each value",
+        "caption": "Pets in two groups of 12: how many had each value",
         "headers": [
           "Value",
           "Group A",
@@ -446,33 +464,33 @@
         ],
         "rows": [
           [
-            "4",
             "3",
-            "0"
+            "0",
+            "3"
+          ],
+          [
+            "4",
+            "0",
+            "2"
           ],
           [
             "5",
-            "4",
-            "3"
+            "2",
+            "2"
           ],
           [
             "6",
-            "3",
-            "6"
+            "8",
+            "2"
           ],
           [
             "7",
-            "1",
+            "2",
             "3"
-          ],
-          [
-            "8",
-            "1",
-            "0"
           ]
         ]
       }
     },
-    "answer_verification": "The mean of group B is greater, and the standard deviation of group A is greater."
+    "answer_verification": "The mean of group A is greater, and the standard deviation of group B is greater."
   }
 ]

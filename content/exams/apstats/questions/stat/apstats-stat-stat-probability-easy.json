@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "The probability that it rains tomorrow is 0.4. What is the probability that it does not rain?",
+    "prompt": "A parking lot holds 9 red, 4 white and 8 silver cars. One car is chosen at random. What is the probability that it is white?",
     "choices": [
       {
         "id": "A",
-        "text": "0.4",
-        "rationale": "Use the complement."
+        "text": "0.81",
+        "rationale": "That is the probability that it is not white."
       },
       {
         "id": "B",
-        "text": "0.3",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.333",
+        "rationale": "The three kinds are not equally likely: count each kind."
       },
       {
         "id": "C",
-        "text": "0.45",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.19",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.6",
-        "rationale": "Correct."
+        "text": "0.235",
+        "rationale": "Divide by all 21, not by the 17 others."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(not A) = 1 − P(A) = 0.6.",
+    "correct_choice": "C",
+    "explanation": "All 21 are equally likely to be chosen, and 4 of them are white: 4/21 = 0.19.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
-      "complement",
+      "equally_likely",
       "family:pr_rules"
     ],
-    "answer_verification": "0.6"
+    "answer_verification": "0.19"
   },
   {
     "question_id": "apstats-stat-stat-probability-easy-q02",
@@ -56,73 +56,242 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "One person or item is chosen at random from the table. What is the probability it is in the 'Bus' column?",
+    "prompt": "One of the 169 shops in the table is chosen at random. What is the probability that the shop is open on Sundays?",
     "choices": [
       {
         "id": "A",
-        "text": "0.315",
-        "rationale": "Correct."
+        "text": "0.337",
+        "rationale": "That leaves out the 39 in the other row."
       },
       {
         "id": "B",
-        "text": "0.225",
-        "rationale": "Use the column total."
+        "text": "0.231",
+        "rationale": "That leaves out the 57 in the other row."
       },
       {
         "id": "C",
-        "text": "0.158",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.568",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.236",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.594",
+        "rationale": "Divide by all 169 shops, not by the total of the column."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "35/111 = 0.315.",
+    "correct_choice": "C",
+    "explanation": "The column total is 96, so the probability is 96/169 = 0.568.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "two_way_table",
+      "marginal",
       "family:pr_conditional"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Counts",
+        "caption": "169 shops",
         "headers": [
-          "",
-          "Bus",
-          "Car",
+          "Place",
+          "Open",
+          "Closed",
           "Total"
         ],
         "rows": [
           [
-            "Juniors",
-            "25",
-            "60",
-            "85"
+            "Downtown",
+            "57",
+            "51",
+            "108"
           ],
           [
-            "Seniors",
-            "10",
-            "16",
-            "26"
+            "Mall",
+            "39",
+            "22",
+            "61"
           ],
           [
             "Total",
-            "35",
-            "76",
-            "111"
+            "96",
+            "73",
+            "169"
           ]
         ]
       }
     },
-    "answer_verification": "0.315"
+    "answer_verification": "0.568"
   },
   {
     "question_id": "apstats-stat-stat-probability-easy-q03",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multiplication_rule",
+    "prompt": "A machine works on any given day with probability 0.5, independently from day to day. What is the probability it works on each of the next 3 days?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.125",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.013",
+        "rationale": "That is ten times too small: check the decimal point."
+      },
+      {
+        "id": "C",
+        "text": "0.094",
+        "rationale": "That is too small: check each step."
+      },
+      {
+        "id": "D",
+        "text": "0.063",
+        "rationale": "That is half the answer: check each step."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "(0.5)³ = 0.125.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "independence",
+      "family:pr_multiply"
+    ],
+    "answer_verification": "0.125"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q04",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_rules",
+    "prompt": "A bag holds 4 red, 6 blue and 8 green marbles. One marble is chosen at random. What is the probability that it is red?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.778",
+        "rationale": "That is the probability that it is not red."
+      },
+      {
+        "id": "B",
+        "text": "0.286",
+        "rationale": "Divide by all 18, not by the 14 others."
+      },
+      {
+        "id": "C",
+        "text": "0.222",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.333",
+        "rationale": "The three kinds are not equally likely: count each kind."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "All 18 are equally likely to be chosen, and 4 of them are red: 4/18 = 0.222.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "equally_likely",
+      "family:pr_rules"
+    ],
+    "answer_verification": "0.222"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q05",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 141 shops in the table is chosen at random. What is the probability that the shop is open on Sundays?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.518",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.348",
+        "rationale": "That leaves out the 24 in the other row."
+      },
+      {
+        "id": "C",
+        "text": "0.329",
+        "rationale": "Divide by all 141 shops, not by the total of the column."
+      },
+      {
+        "id": "D",
+        "text": "0.17",
+        "rationale": "That leaves out the 49 in the other row."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The column total is 73, so the probability is 73/141 = 0.518.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "two_way_table",
+      "marginal",
+      "family:pr_conditional"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "141 shops",
+        "headers": [
+          "Place",
+          "Open",
+          "Closed",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Downtown",
+            "24",
+            "39",
+            "63"
+          ],
+          [
+            "Mall",
+            "49",
+            "29",
+            "78"
+          ],
+          [
+            "Total",
+            "73",
+            "68",
+            "141"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.518"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -142,22 +311,22 @@
       },
       {
         "id": "B",
-        "text": "1.2",
-        "rationale": "Multiply the probabilities; do not add them."
+        "text": "0.6",
+        "rationale": "That is the probability for one day only."
       },
       {
         "id": "C",
-        "text": "0.64",
-        "rationale": "That is the complement."
+        "text": "0.16",
+        "rationale": "That is the probability that it fails every day."
       },
       {
         "id": "D",
-        "text": "0.6",
-        "rationale": "All the days must be included."
+        "text": "0.64",
+        "rationale": "That is the probability that it fails on at least one day."
       }
     ],
     "correct_choice": "A",
-    "explanation": "(0.6)^2 = 0.36.",
+    "explanation": "(0.6)² = 0.36.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -165,173 +334,6 @@
       "family:pr_multiply"
     ],
     "answer_verification": "0.36"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q04",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "The probability that it rains tomorrow is 0.3. What is the probability that it does not rain?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1.4",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "0.3",
-        "rationale": "Use the complement."
-      },
-      {
-        "id": "D",
-        "text": "1.3",
-        "rationale": "A probability cannot exceed 1."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(not A) = 1 − P(A) = 0.7.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "complement",
-      "family:pr_rules"
-    ],
-    "answer_verification": "0.7"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditional_probability",
-    "prompt": "One person or item is chosen at random from the table. What is the probability it is in the 'Bus' column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.409",
-        "rationale": "Use the column total."
-      },
-      {
-        "id": "B",
-        "text": "0.767",
-        "rationale": "Divide by the grand total."
-      },
-      {
-        "id": "C",
-        "text": "0.591",
-        "rationale": "That is a row total."
-      },
-      {
-        "id": "D",
-        "text": "0.533",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "73/137 = 0.533.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "two_way_table",
-      "family:pr_conditional"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Counts",
-        "headers": [
-          "",
-          "Bus",
-          "Car",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Juniors",
-            "56",
-            "25",
-            "81"
-          ],
-          [
-            "Seniors",
-            "17",
-            "39",
-            "56"
-          ],
-          [
-            "Total",
-            "73",
-            "64",
-            "137"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.533"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "multiplication_rule",
-    "prompt": "A machine works on any given day with probability 0.9, independently from day to day. What is the probability it works on each of the next 2 days?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.81",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1.8",
-        "rationale": "Multiply the probabilities; do not add them."
-      },
-      {
-        "id": "C",
-        "text": "0.9",
-        "rationale": "All the days must be included."
-      },
-      {
-        "id": "D",
-        "text": "0.19",
-        "rationale": "That is the complement."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(0.9)^2 = 0.81.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "independence",
-      "family:pr_multiply"
-    ],
-    "answer_verification": "0.81"
   },
   {
     "question_id": "apstats-stat-stat-probability-easy-q07",
@@ -345,38 +347,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "probability_rules",
-    "prompt": "The probability that it rains tomorrow is 0.5. What is the probability that it does not rain?",
+    "prompt": "A bag holds 7 red, 8 blue and 4 green marbles. One marble is chosen at random. What is the probability that it is not blue?",
     "choices": [
       {
         "id": "A",
-        "text": "0.25",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.667",
+        "rationale": "The three kinds are not equally likely: count each kind."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "0.211",
+        "rationale": "That counts only the green ones. The red ones are not blue either."
       },
       {
         "id": "C",
-        "text": "1.5",
-        "rationale": "A probability cannot exceed 1."
+        "text": "0.579",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.5",
-        "rationale": "Correct."
+        "text": "0.421",
+        "rationale": "That is the probability that it is blue. Subtract it from 1."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "P(not A) = 1 − P(A) = 0.5.",
+    "correct_choice": "C",
+    "explanation": "11 of the 19 are not blue: 1 − 8/19 = 11/19 = 0.579.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "complement",
       "family:pr_rules"
     ],
-    "answer_verification": "0.5"
+    "answer_verification": "0.579"
   },
   {
     "question_id": "apstats-stat-stat-probability-easy-q08",
@@ -390,73 +392,242 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "conditional_probability",
-    "prompt": "One person or item is chosen at random from the table. What is the probability it is in the 'Defective' column?",
+    "prompt": "One of the 132 parts in the table is chosen at random. What is the probability that the part is not faulty?",
     "choices": [
       {
         "id": "A",
-        "text": "0.572",
-        "rationale": "Correct."
+        "text": "0.197",
+        "rationale": "That leaves out the 15 in the other row."
       },
       {
         "id": "B",
-        "text": "0.433",
-        "rationale": "That is a row total."
+        "text": "0.366",
+        "rationale": "Divide by all 132 parts, not by the total of the column."
       },
       {
         "id": "C",
-        "text": "0.523",
-        "rationale": "Divide by the grand total."
+        "text": "0.311",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.299",
-        "rationale": "Use the column total."
+        "text": "0.621",
+        "rationale": "That is twice the answer: check each step."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "111/194 = 0.572.",
+    "correct_choice": "C",
+    "explanation": "The column total is 41, so the probability is 41/132 = 0.311.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "two_way_table",
+      "marginal",
       "family:pr_conditional"
     ],
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Counts",
+        "caption": "132 parts",
         "headers": [
-          "",
-          "Defective",
-          "Not defective",
+          "Shift",
+          "Faulty",
+          "Sound",
           "Total"
         ],
         "rows": [
           [
-            "Morning shift",
-            "58",
-            "26",
-            "84"
+            "Morning",
+            "38",
+            "15",
+            "53"
           ],
           [
-            "Night shift",
+            "Night",
             "53",
-            "57",
-            "110"
+            "26",
+            "79"
           ],
           [
             "Total",
-            "111",
-            "83",
-            "194"
+            "91",
+            "41",
+            "132"
           ]
         ]
       }
     },
-    "answer_verification": "0.572"
+    "answer_verification": "0.311"
   },
   {
     "question_id": "apstats-stat-stat-probability-easy-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "multiplication_rule",
+    "prompt": "A machine works on any given day with probability 0.6, independently from day to day. What is the probability it works on each of the next 3 days?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.6",
+        "rationale": "That is the probability for one day only."
+      },
+      {
+        "id": "B",
+        "text": "0.064",
+        "rationale": "That is the probability that it fails every day."
+      },
+      {
+        "id": "C",
+        "text": "0.216",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "0.784",
+        "rationale": "That is the probability that it fails on at least one day."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "(0.6)³ = 0.216.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "independence",
+      "family:pr_multiply"
+    ],
+    "answer_verification": "0.216"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "probability_rules",
+    "prompt": "A bag holds 11 red, 8 blue and 12 green marbles. One marble is chosen at random. What is the probability that it is not blue?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.258",
+        "rationale": "That is the probability that it is blue. Subtract it from 1."
+      },
+      {
+        "id": "B",
+        "text": "0.667",
+        "rationale": "The three kinds are not equally likely: count each kind."
+      },
+      {
+        "id": "C",
+        "text": "0.355",
+        "rationale": "That counts only the red ones. The green ones are not blue either."
+      },
+      {
+        "id": "D",
+        "text": "0.742",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "23 of the 31 are not blue: 1 − 8/31 = 23/31 = 0.742.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "complement",
+      "family:pr_rules"
+    ],
+    "answer_verification": "0.742"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u2",
+    "skill": "stat_probability",
+    "lesson_id": "apstats-stat-stat-probability-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "conditional_probability",
+    "prompt": "One of the 101 students in the table is chosen at random. What is the probability that the student comes to school by bus?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0.426",
+        "rationale": "That leaves out the 25 in the other row."
+      },
+      {
+        "id": "B",
+        "text": "0.673",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.632",
+        "rationale": "Divide by all 101 students, not by the total of the column."
+      },
+      {
+        "id": "D",
+        "text": "0.248",
+        "rationale": "That leaves out the 43 in the other row."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The column total is 68, so the probability is 68/101 = 0.673.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "two_way_table",
+      "marginal",
+      "family:pr_conditional"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "101 students",
+        "headers": [
+          "Year",
+          "Bus",
+          "Car",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Junior",
+            "43",
+            "10",
+            "53"
+          ],
+          [
+            "Senior",
+            "25",
+            "23",
+            "48"
+          ],
+          [
+            "Total",
+            "68",
+            "33",
+            "101"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "0.673"
+  },
+  {
+    "question_id": "apstats-stat-stat-probability-easy-q12",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -471,27 +642,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0.729",
-        "rationale": "Correct."
+        "text": "0.271",
+        "rationale": "That is the probability that it fails on at least one day."
       },
       {
         "id": "B",
-        "text": "2.7",
-        "rationale": "Multiply the probabilities; do not add them."
+        "text": "0.001",
+        "rationale": "That is the probability that it fails every day."
       },
       {
         "id": "C",
         "text": "0.9",
-        "rationale": "All the days must be included."
+        "rationale": "That is the probability for one day only."
       },
       {
         "id": "D",
-        "text": "0.271",
-        "rationale": "That is the complement."
+        "text": "0.729",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "(0.9)^3 = 0.729.",
+    "correct_choice": "D",
+    "explanation": "(0.9)³ = 0.729.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -499,172 +670,5 @@
       "family:pr_multiply"
     ],
     "answer_verification": "0.729"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q10",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "probability_rules",
-    "prompt": "The probability that it rains tomorrow is 0.2. What is the probability that it does not rain?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "1.6",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "1.2",
-        "rationale": "A probability cannot exceed 1."
-      },
-      {
-        "id": "D",
-        "text": "0.2",
-        "rationale": "Use the complement."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "P(not A) = 1 − P(A) = 0.8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "complement",
-      "family:pr_rules"
-    ],
-    "answer_verification": "0.8"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q11",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditional_probability",
-    "prompt": "One person or item is chosen at random from the table. What is the probability it is in the 'Improved' column?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.179",
-        "rationale": "Divide by the grand total."
-      },
-      {
-        "id": "B",
-        "text": "0.075",
-        "rationale": "Use the column total."
-      },
-      {
-        "id": "C",
-        "text": "0.377",
-        "rationale": "That is a row total."
-      },
-      {
-        "id": "D",
-        "text": "0.421",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "67/159 = 0.421.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "two_way_table",
-      "family:pr_conditional"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Counts",
-        "headers": [
-          "",
-          "Improved",
-          "Did not improve",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Treatment",
-            "12",
-            "48",
-            "60"
-          ],
-          [
-            "Placebo",
-            "55",
-            "44",
-            "99"
-          ],
-          [
-            "Total",
-            "67",
-            "92",
-            "159"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "0.421"
-  },
-  {
-    "question_id": "apstats-stat-stat-probability-easy-q12",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u2",
-    "skill": "stat_probability",
-    "lesson_id": "apstats-stat-stat-probability-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "multiplication_rule",
-    "prompt": "A machine works on any given day with probability 0.5, independently from day to day. What is the probability it works on each of the next 2 days?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Multiply the probabilities; do not add them."
-      },
-      {
-        "id": "B",
-        "text": "0.75",
-        "rationale": "That is the complement."
-      },
-      {
-        "id": "C",
-        "text": "0.25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0.5",
-        "rationale": "All the days must be included."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "(0.5)^2 = 0.25.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "independence",
-      "family:pr_multiply"
-    ],
-    "answer_verification": "0.25"
   }
 ]

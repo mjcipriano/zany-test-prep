@@ -29,7 +29,37 @@ docs/release.md). If a check fails, nothing is published. Never push tags by han
 sessions cannot, and the workflow does it for you. The avatar pack repo works the same
 way (`pubspec.yaml` version there → `vX.Y.Z` tag + release on merge).
 
-## Latest state (v3.20.1)
+## Latest state (v3.21.0)
+
+Branch `integrate/v3.21`, 28 and 29 December 2026. Three things the owner asked for: questions for the AP topics that had
+none, a review of every test with everything wrong fixed, and a log of what was checked against sources and what from
+memory. Done by 27 writers and reviewers, one to a course or part, and 13 fresh readers (`docs/rounds/v3.21/`).
+
+- **The review log.** The 101,060 questions come from 6,532 pieces: rows of facts, texts with their questions, computed
+  question types, lessons, free-response tasks. Each has a review tied to its exact text. Facts: 4,188 read on a page,
+  2,074 state none, 270 rest on a search summary, and nothing on memory. `docs/review-guide.md` explains it;
+  `docs/reviews.md` is the summary; `tools/tests/test_review_log.py` keeps it true.
+- **Topics.** `content/coverage/` lists every official topic and what tests it. All 1,186 topics of the AP courses that multiple choice can
+  test have at least four questions; before, about 215 had fewer, at least 50 of them none at all. 3,536 questions written by
+  hand and dozens of computed types are new.
+- **Wrong keys found in released questions:** percentiles in Statistics (the course counts values at or below), shoe size and
+  income "not related", ethanol "insoluble" in hexane, a line with a hole called a slant asymptote, a monarch finding in ACT
+  Science, "subsequent boundary" defined as a consequent one.
+- **Two right options:** 57 questions of the SAT suite and ACT Math ("0 and 6" beside "6 and 0"), and single types in most courses.
+  `tools/audit/twins.py` looks for them in every exam.
+- **Good English marked wrong** in the grammar types ("two miles further", "insure") is gone, and the grammar and evidence types are much
+  harder to answer from the options alone: a trained guesser gets at most .45 in the evidence types, but still up to .72 in some grammar
+  types and .82 in a few punctuation types, where chance is .25 (`tools/tests/test_rw_tells.py`).
+- **Five answer choices** in Human Geography, Macroeconomics and Microeconomics, as in their course descriptions.
+- **Notes on wrong answers** say what the wrong term means or which slip leads there; several thousand stock notes are gone.
+- **Hard math lessons of their own** in every skill of the SAT and the PSATs, and in 7 of 30 in ACT Math; 28 new SAT-suite math types,
+  most of them asking the student to read a graph.
+- **Paired texts** of the SAT suite keep to the official 150 words.
+- **Read blind** by sessions that had not written them: about 11,400 questions of what is new or rewritten. The readers disagreed with the key
+  eight times: one was a real flaw (fixed), in the others the key was right. More usefully, they doubted several hundred pieces, which
+  were then improved.
+
+## Earlier: v3.20.1
 
 Branch `fix/table-questions`, 28 December 2026. One fault, found while old branches were being
 looked through. The SAT and PSAT questions that ask which fact in a table goes against a claim

@@ -62,7 +62,25 @@
       "accepted": [
         "33"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 44,
+          "note": "The mean 80 is not midway between 92 and 64, so the groups are not the same size."
+        },
+        {
+          "value": 77,
+          "note": "This is the number of people in both groups."
+        },
+        {
+          "value": 31,
+          "note": "The sizes are not in the ratio of the means."
+        },
+        {
+          "value": 11,
+          "note": "This is the difference between the sizes."
+        }
+      ]
     },
     "explanation": "If the evening class had x people, then 44 × 92 + 64x = 80(44 + x). Collecting terms, −16x = −528, so x = 33.",
     "estimated_time_seconds": 120,
@@ -134,7 +152,25 @@
       "accepted": [
         "21"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 22,
+          "note": "With this value the median is no longer 2."
+        },
+        {
+          "value": 20,
+          "note": "One more still leaves the median at 2."
+        },
+        {
+          "value": 13,
+          "note": "This keeps the median at 2, but greater values do too."
+        },
+        {
+          "value": 17,
+          "note": "This leaves out the 5 students with exactly 2 siblings."
+        }
+      ]
     },
     "explanation": "There are 17 students on one side of 2, 5 at 2, and n on the other side. The median stays at 2 while n is less than 17 + 5 = 22. The greatest whole number that allows this is n = 21.",
     "estimated_time_seconds": 120,
@@ -263,31 +299,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows quiz scores for two groups of 12. Which statement correctly compares the two groups?",
+    "prompt": "The table shows how many hours each musician in two groups of 12 practiced in a week. Which statement correctly compares the two groups?",
     "choices": [
       {
         "id": "A",
-        "text": "The mean of group A is greater, and the standard deviation of group B is greater.",
-        "rationale": "The mean is 9 for group A and 9 for group B."
+        "text": "The means are equal, and the standard deviation of group B is greater.",
+        "rationale": "The mean is 7.5 for group A and 7 for group B."
       },
       {
         "id": "B",
-        "text": "The means are equal, and the standard deviation of group B is greater.",
+        "text": "The mean of group A is greater, and the standard deviation of group B is greater.",
         "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "The means are equal, and the standard deviation of group A is greater.",
-        "rationale": "The values of group B lie farther from their mean, so its standard deviation is greater."
+        "rationale": "The mean is 7.5 for group A and 7 for group B. The values of group B lie farther from their mean, so its standard deviation is greater."
       },
       {
         "id": "D",
         "text": "The mean of group A is greater, and the standard deviation of group A is greater.",
-        "rationale": "The mean is 9 for group A and 9 for group B. The values of group B lie farther from their mean, so its standard deviation is greater."
+        "rationale": "The values of group B lie farther from their mean, so its standard deviation is greater."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The mean is 9 for group A and 9 for group B. The values of group B lie farther from their mean, so its standard deviation is greater.",
+    "explanation": "The mean is 7.5 for group A and 7 for group B. The values of group B lie farther from their mean, so its standard deviation is greater.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -296,7 +332,7 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Quiz scores in two groups of 12: how many had each value",
+        "caption": "Hours of practice in two groups of 12: how many had each value",
         "headers": [
           "Value",
           "Group A",
@@ -304,34 +340,34 @@
         ],
         "rows": [
           [
-            "7",
+            "5",
             "0",
-            "5"
+            "2"
+          ],
+          [
+            "6",
+            "2",
+            "3"
+          ],
+          [
+            "7",
+            "3",
+            "2"
           ],
           [
             "8",
-            "3",
-            "1"
+            "6",
+            "3"
           ],
           [
             "9",
-            "6",
-            "0"
-          ],
-          [
-            "10",
-            "3",
-            "1"
-          ],
-          [
-            "11",
-            "0",
-            "5"
+            "1",
+            "2"
           ]
         ]
       }
     },
-    "answer_verification": "The means are equal, and the standard deviation of group B is greater."
+    "answer_verification": "The mean of group A is greater, and the standard deviation of group B is greater."
   },
   {
     "question_id": "psat-math-statistics-hard-d0007",
@@ -369,7 +405,7 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "The sample has 80/40 = 2 for each of the crates. For 6000 of them that is 2 × 6000 = 12000.",
+    "explanation": "The sample has 80/40 = 2 for each of the crates. For 6,000 of them that is 2 × 6,000 = 12,000.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -396,9 +432,27 @@
       "accepted": [
         "588"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 682,
+          "note": "The two groups were sampled at different rates, so the samples cannot simply be pooled."
+        },
+        {
+          "value": 420,
+          "note": "This is the estimate for the freshmen only."
+        },
+        {
+          "value": 168,
+          "note": "This is the estimate for the seniors only."
+        },
+        {
+          "value": 35,
+          "note": "This is the number in the samples, not in the whole groups."
+        }
+      ]
     },
-    "explanation": "For the freshmen: 28/60 × 900 = 420. For the seniors: 7/60 × 1440 = 168. Together that is 420 + 168 = 588.",
+    "explanation": "For the freshmen: 28/60 × 900 = 420. For the seniors: 7/60 × 1,440 = 168. Together that is 420 + 168 = 588.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -441,7 +495,7 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "For the apple trees: 31/60 × 780 = 403. For the pear trees: 47/60 × 1740 = 1363. Together that is 403 + 1363 = 1766.",
+    "explanation": "For the apple trees: 31/60 × 780 = 403. For the pear trees: 47/60 × 1,740 = 1,363. Together that is 403 + 1,363 = 1,766.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -468,9 +522,27 @@
       "accepted": [
         "466"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 356,
+          "note": "The two groups were sampled at different rates, so the samples cannot simply be pooled."
+        },
+        {
+          "value": 418,
+          "note": "This is the estimate for the houses only."
+        },
+        {
+          "value": 48,
+          "note": "This is the estimate for the apartments only."
+        },
+        {
+          "value": 28,
+          "note": "This is the number in the samples, not in the whole groups."
+        }
+      ]
     },
-    "explanation": "For the houses: 22/60 × 1140 = 418. For the apartments: 6/80 × 640 = 48. Together that is 418 + 48 = 466.",
+    "explanation": "For the houses: 22/60 × 1,140 = 418. For the apartments: 6/80 × 640 = 48. Together that is 418 + 48 = 466.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -513,7 +585,7 @@
       }
     ],
     "correct_choice": "D",
-    "explanation": "The sample has 236/80 = 2.95 for each of the cartons. For 6500 of them that is 2.95 × 6500 = 19175.",
+    "explanation": "The sample has 236/80 = 2.95 for each of the cartons. For 6,500 of them that is 2.95 × 6,500 = 19,175.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -557,7 +629,7 @@
       }
     ],
     "correct_choice": "B",
-    "explanation": "For the houses: 37/80 × 1280 = 592. For the apartments: 61/80 × 1600 = 1220. Together that is 592 + 1220 = 1812.",
+    "explanation": "For the houses: 37/80 × 1,280 = 592. For the apartments: 61/80 × 1,600 = 1,220. Together that is 592 + 1,220 = 1,812.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",

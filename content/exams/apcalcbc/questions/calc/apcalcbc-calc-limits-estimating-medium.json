@@ -11,12 +11,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 3. Based on the table, what is the limit of f(x) as x approaches 3?",
+    "prompt": "The table gives values of a function f near x = 5. Based on the table, what is the limit of f(x) as x approaches 5?",
     "choices": [
       {
         "id": "A",
-        "text": "21/2",
-        "rationale": "Averaging the one-sided limits does not give a limit."
+        "text": "0",
+        "rationale": "That is only the limit from the right."
       },
       {
         "id": "B",
@@ -25,17 +25,17 @@
       },
       {
         "id": "C",
-        "text": "12",
-        "rationale": "That is only the limit from the right."
+        "text": "−2",
+        "rationale": "That is only the limit from the left."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "That is only the limit from the left."
+        "text": "−1",
+        "rationale": "Averaging the one-sided limits does not give a limit."
       }
     ],
     "correct_choice": "B",
-    "explanation": "From the left the values approach 9; from the right they approach 12. The one-sided limits differ, so the limit does not exist.",
+    "explanation": "From the left the values approach −2; from the right they approach 0. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -48,22 +48,22 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "2.9",
-          "2.99",
-          "2.999",
-          "3.001",
-          "3.01",
-          "3.1"
+          "4.9",
+          "4.99",
+          "4.999",
+          "5.001",
+          "5.01",
+          "5.1"
         ],
         "rows": [
           [
             "f(x)",
-            "9.2",
-            "9.02",
-            "9.002",
-            "11.998",
-            "11.98",
-            "11.8"
+            "−1.8",
+            "−1.98",
+            "−1.998",
+            "−0.002",
+            "−0.02",
+            "−0.2"
           ]
         ]
       }
@@ -82,38 +82,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < −1 and f(x) = −x − 4 for x ≥ −1. For what value of k is f continuous at x = −1?",
+    "prompt": "Let f(x) = x² + k for x < 1 and f(x) = x − 1 for x ≥ 1. For what value of k is f continuous at x = 1?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Check the sign when solving for k."
+        "text": "−2",
+        "rationale": "Continuity compares values. That uses the derivative of x²."
       },
       {
         "id": "B",
-        "text": "−3",
-        "rationale": "That is the value both pieces must share, not k itself."
-      },
-      {
-        "id": "C",
-        "text": "−4",
+        "text": "−1",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "1",
+        "rationale": "Subtract 1, the value of x² at the boundary."
+      },
+      {
         "id": "D",
-        "text": "−2",
-        "rationale": "Subtract a², the value of x² at the boundary."
+        "text": "0",
+        "rationale": "That is the value both pieces must share, not k itself."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Continuity needs the pieces to agree at x = −1: 1 + k = −3, so k = −4.",
+    "correct_choice": "B",
+    "explanation": "Continuity needs the pieces to agree at x = 1: 1 + k = 0, so k = −1.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "piecewise",
       "family:lim_piecewise"
     ],
-    "answer_verification": "val=-4"
+    "answer_verification": "-1"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q03",
@@ -127,7 +127,7 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "What is the limit of −3|x − 6| / (x − 6) as x approaches 6?",
+    "prompt": "What is the limit of 5|x − 6| / (x − 6) as x approaches 6?",
     "choices": [
       {
         "id": "A",
@@ -136,22 +136,22 @@
       },
       {
         "id": "B",
-        "text": "3",
-        "rationale": "That is only the left-hand limit."
+        "text": "−5",
+        "rationale": "That is only the limit from the left."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "The quotient equals ±3 near the point, never 0."
+        "text": "5",
+        "rationale": "That is only the limit from the right."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "That is only the right-hand limit."
+        "text": "0",
+        "rationale": "Near x = 6 the quotient is 5 on one side and −5 on the other. It is never near 0."
       }
     ],
     "correct_choice": "A",
-    "explanation": "For x > 6 the quotient is −3; for x < 6 it is 3. The one-sided limits differ, so the limit does not exist.",
+    "explanation": "For x > 6 the quotient is 5; for x < 6 it is −5. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -173,31 +173,457 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the limit of f(x) as x approaches 3?",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the limit of f(x) as x approaches −3?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "That is only the limit from the left."
+        "text": "−3",
+        "rationale": "That is the x-value, not the height of the graph."
       },
       {
         "id": "B",
         "text": "The limit does not exist",
-        "rationale": "Correct."
+        "rationale": "Both sides head for the same height, so the limit exists."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Averaging the two one-sided limits does not make a limit."
+        "text": "−2",
+        "rationale": "Correct."
       },
       {
         "id": "D",
         "text": "3",
-        "rationale": "That is only the limit from the right."
+        "rationale": "That is f(−3), the filled dot. The limit follows the curve, which heads for −2."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From the left the graph heads for 1; from the right it heads for 3. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "C",
+    "explanation": "From both sides the curve heads for the open circle at (−3, −2), so the limit is −2. The filled dot shows f(−3) = 3, which does not change the limit.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "limits",
+      "removable",
+      "family:gl_limits"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -5,
+        "x_max": 5,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -5,
+                -3
+              ],
+              [
+                -3,
+                -2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -3.0,
+                -2.0
+              ],
+              [
+                -2.75,
+                -1.775
+              ],
+              [
+                -2.5,
+                -1.391
+              ],
+              [
+                -2.25,
+                -0.904
+              ],
+              [
+                -2.0,
+                -0.375
+              ],
+              [
+                -1.75,
+                0.139
+              ],
+              [
+                -1.5,
+                0.578
+              ],
+              [
+                -1.25,
+                0.885
+              ],
+              [
+                -1.0,
+                1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                1.0
+              ],
+              [
+                -0.5,
+                0.953
+              ],
+              [
+                0.0,
+                0.812
+              ],
+              [
+                0.5,
+                0.578
+              ],
+              [
+                1.0,
+                0.25
+              ],
+              [
+                1.5,
+                -0.172
+              ],
+              [
+                2.0,
+                -0.688
+              ],
+              [
+                2.5,
+                -1.297
+              ],
+              [
+                3.0,
+                -2.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                3.25,
+                0.619
+              ],
+              [
+                3.5,
+                0.275
+              ],
+              [
+                3.75,
+                -0.031
+              ],
+              [
+                4.0,
+                -0.3
+              ],
+              [
+                4.25,
+                -0.531
+              ],
+              [
+                4.5,
+                -0.725
+              ],
+              [
+                4.75,
+                -0.881
+              ],
+              [
+                5.0,
+                -1.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": -2,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -3,
+            "y": 3,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "open": true,
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph of f, ends at heights −3 and −1; x = −3: open circle at height −2, dot at 3; x = −1: open circle at height 1, dot at −2; x = 3: break from height −2 to 1 (dot at −2). Its pieces run (−5, −3) to (−3, −2); (−3, −2) to (−1, 1); (−1, 1) to (3, −2); (3, 1) to (5, −1). At x = −3 the curve passes through an open circle at (−3, −2), and a separate filled dot is at (−3, 3). At x = −1 the curve passes through an open circle at (−1, 1), and a separate filled dot is at (−1, −2). At x = 3 the graph breaks: the part on the left ends at (3, −2) with a filled dot and the part on the right starts at (3, 1) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−2"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q05",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The table gives values of a function f near x = 0. Based on the table, what is the limit of f(x) as x approaches 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−6",
+        "rationale": "That is only the limit from the left."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "That is only the limit from the right."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "Averaging the one-sided limits does not give a limit."
+      },
+      {
+        "id": "D",
+        "text": "The limit does not exist.",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "From the left the values approach −6; from the right they approach −4. The one-sided limits differ, so the limit does not exist.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "table",
+      "family:lim_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "−0.1",
+          "−0.01",
+          "−0.001",
+          "0.001",
+          "0.01",
+          "0.1"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "−5.8",
+            "−5.98",
+            "−5.998",
+            "−4.002",
+            "−4.02",
+            "−4.2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "The limit does not exist."
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q06",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "continuity",
+    "prompt": "Let f(x) = x² + k for x < −2 and f(x) = −4x + 6 for x ≥ −2. For what value of k is f continuous at x = −2?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "14",
+        "rationale": "That is the value both pieces must share, not k itself."
+      },
+      {
+        "id": "B",
+        "text": "−10",
+        "rationale": "Check the sign when solving for k."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "18",
+        "rationale": "Subtract 4, the value of x² at the boundary."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Continuity needs the pieces to agree at x = −2: 4 + k = 14, so k = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "continuity",
+      "piecewise",
+      "family:lim_piecewise"
+    ],
+    "answer_verification": "10"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q07",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "one_sided_limits",
+    "prompt": "What is the limit of 6|x − 3| / (x − 3) as x approaches 3 from the left?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "The quotient is not near 0. It is −6 everywhere on the left of 3."
+      },
+      {
+        "id": "B",
+        "text": "6",
+        "rationale": "On the left of 3, x − 3 is negative, so |x − 3|/(x − 3) is −1."
+      },
+      {
+        "id": "C",
+        "text": "The limit does not exist",
+        "rationale": "The limits from the two sides differ, but this question asks for one side only."
+      },
+      {
+        "id": "D",
+        "text": "−6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "On the left of 3, x − 3 is negative, so |x − 3|/(x − 3) = −1 and the limit is −6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "limits",
+      "one-sided",
+      "absolute-value",
+      "family:lim_one_sided"
+    ],
+    "answer_verification": "−6"
+  },
+  {
+    "question_id": "apcalcbc-calc-limits-estimating-medium-q08",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "limits",
+    "skill": "limits_estimating",
+    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "estimate_limits",
+    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the limit of f(x) as x approaches 3?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0",
+        "rationale": "That is only the limit from the right."
+      },
+      {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is only the limit from the left."
+      },
+      {
+        "id": "C",
+        "text": "The limit does not exist",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "Averaging the two one-sided limits does not make a limit."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "From the left the graph heads for 2; from the right it heads for 0. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -245,124 +671,81 @@
             "points": [
               [
                 -5.0,
-                3.0
+                -2.0
               ],
               [
                 -4.5,
-                2.297
+                -1.881
               ],
               [
                 -4.0,
-                1.688
+                -1.725
               ],
               [
                 -3.5,
-                1.172
+                -1.531
               ],
               [
                 -3.0,
-                0.75
+                -1.3
               ],
               [
                 -2.5,
-                0.422
+                -1.031
               ],
               [
                 -2.0,
-                0.188
-              ],
-              [
-                -1.5,
-                0.047
-              ],
-              [
-                -1.0,
-                0.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                -1.0,
-                0.0
-              ],
-              [
-                -0.75,
-                0.047
-              ],
-              [
-                -0.5,
-                0.188
-              ],
-              [
-                -0.25,
-                0.422
-              ],
-              [
-                0.0,
-                0.75
-              ],
-              [
-                0.25,
-                1.172
-              ],
-              [
-                0.5,
-                1.688
-              ],
-              [
-                0.75,
-                2.297
-              ],
-              [
-                1.0,
-                3.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                1.0,
-                -1.0
-              ],
-              [
-                1.25,
-                -0.881
-              ],
-              [
-                1.5,
                 -0.725
               ],
               [
-                1.75,
-                -0.531
+                -1.5,
+                -0.381
               ],
               [
-                2.0,
-                -0.3
+                -1.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                -2.0
               ],
               [
-                2.25,
-                -0.031
+                -0.75,
+                -1.406
               ],
               [
-                2.5,
-                0.275
+                -0.5,
+                -0.875
               ],
               [
-                2.75,
-                0.619
+                -0.25,
+                -0.406
               ],
               [
-                3.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                0.344
+              ],
+              [
+                0.5,
+                0.625
+              ],
+              [
+                0.75,
+                0.844
+              ],
+              [
+                1.0,
                 1.0
               ]
             ],
@@ -373,40 +756,54 @@
           {
             "points": [
               [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
                 3.0,
-                3.0
+                0.0
               ],
               [
                 3.25,
-                2.428
+                0.381
               ],
               [
                 3.5,
-                1.912
+                0.725
               ],
               [
                 3.75,
-                1.453
+                1.031
               ],
               [
                 4.0,
-                1.05
+                1.3
               ],
               [
                 4.25,
-                0.703
+                1.531
               ],
               [
                 4.5,
-                0.412
+                1.725
               ],
               [
                 4.75,
-                0.178
+                1.881
               ],
               [
                 5.0,
-                0.0
+                2.0
               ]
             ],
             "curve": true,
@@ -418,496 +815,41 @@
           {
             "x": -1,
             "y": 0,
-            "open": true,
             "color": "accent"
           },
           {
             "x": -1,
             "y": -2,
+            "open": true,
             "color": "accent"
           },
           {
             "x": 1,
-            "y": 3,
+            "y": 1,
+            "open": true,
             "color": "accent"
           },
           {
             "x": 1,
             "y": -1,
-            "open": true,
             "color": "accent"
           },
           {
             "x": 3,
-            "y": 1,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 3,
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph of f, ends at heights 3 and 0; x = −1: open circle at height 0, dot at −2; x = 1: break from height 3 to −1 (dot at 3); x = 3: break from height 1 to 3 (dot at 3). Its pieces run (−5, 3) to (−1, 0); (−1, 0) to (1, 3); (1, −1) to (3, 1); (3, 3) to (5, 0). At x = −1 the curve passes through an open circle at (−1, 0), and a separate filled dot is at (−1, −2). At x = 1 the graph breaks: the part on the left ends at (1, 3) with a filled dot and the part on the right starts at (1, −1) with an open circle. At x = 3 the graph breaks: the part on the left ends at (3, 1) with an open circle and the part on the right starts at (3, 3) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "The limit does not exist"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 2. Based on the table, what is the limit of f(x) as x approaches 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "That is only the limit from the left."
-      },
-      {
-        "id": "B",
-        "text": "11",
-        "rationale": "That is only the limit from the right."
-      },
-      {
-        "id": "C",
-        "text": "The limit does not exist.",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "17/2",
-        "rationale": "Averaging the one-sided limits does not give a limit."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "From the left the values approach 6; from the right they approach 11. The one-sided limits differ, so the limit does not exist.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "table",
-      "family:lim_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "1.9",
-          "1.99",
-          "1.999",
-          "2.001",
-          "2.01",
-          "2.1"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "6.1",
-            "6.01",
-            "6.001",
-            "10.999",
-            "10.99",
-            "10.9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "The limit does not exist."
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < 3 and f(x) = −3x − 5 for x ≥ 3. For what value of k is f continuous at x = 3?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "23",
-        "rationale": "Check the sign when solving for k."
-      },
-      {
-        "id": "B",
-        "text": "−5",
-        "rationale": "Subtract a², the value of x² at the boundary."
-      },
-      {
-        "id": "C",
-        "text": "−14",
-        "rationale": "That is the value both pieces must share, not k itself."
-      },
-      {
-        "id": "D",
-        "text": "−23",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Continuity needs the pieces to agree at x = 3: 9 + k = −14, so k = −23.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "continuity",
-      "piecewise",
-      "family:lim_piecewise"
-    ],
-    "answer_verification": "val=-23"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "one_sided_limits",
-    "prompt": "What is the limit of −6|x − 5| / (x − 5) as x approaches 5?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The limit does not exist",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "That is only the left-hand limit."
-      },
-      {
-        "id": "C",
-        "text": "−6",
-        "rationale": "That is only the right-hand limit."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "The quotient equals ±6 near the point, never 0."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "For x > 5 the quotient is −6; for x < 5 it is 6. The one-sided limits differ, so the limit does not exist.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "limits",
-      "one-sided",
-      "absolute-value",
-      "family:lim_one_sided"
-    ],
-    "answer_verification": "The limit does not exist"
-  },
-  {
-    "question_id": "apcalcbc-calc-limits-estimating-medium-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "limits",
-    "skill": "limits_estimating",
-    "lesson_id": "apcalcbc-calc-limits-estimating-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "estimate_limits",
-    "prompt": "The graph of the function f is shown for −5 ≤ x ≤ 5. What is the limit of f(x) as x approaches 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "That is the x-value, not the height of the graph."
-      },
-      {
-        "id": "B",
-        "text": "The limit does not exist",
-        "rationale": "Both sides head for the same height, so the limit exists."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "That is f(0), the filled dot. The limit follows the curve, which heads for −3."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "From both sides the curve heads for the open circle at (0, −3), so the limit is −3. The filled dot shows f(0) = 2, which does not change the limit.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "limits",
-      "removable",
-      "family:gl_limits"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -5,
-        "x_max": 5,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -5.0,
-                -3.0
-              ],
-              [
-                -4.75,
-                -2.941
-              ],
-              [
-                -4.5,
-                -2.863
-              ],
-              [
-                -4.25,
-                -2.766
-              ],
-              [
-                -4.0,
-                -2.65
-              ],
-              [
-                -3.75,
-                -2.516
-              ],
-              [
-                -3.5,
-                -2.363
-              ],
-              [
-                -3.25,
-                -2.191
-              ],
-              [
-                -3.0,
-                -2.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                -3.0,
-                1.0
-              ],
-              [
-                -2.625,
-                0.062
-              ],
-              [
-                -2.25,
-                -0.75
-              ],
-              [
-                -1.875,
-                -1.438
-              ],
-              [
-                -1.5,
-                -2.0
-              ],
-              [
-                -1.125,
-                -2.438
-              ],
-              [
-                -0.75,
-                -2.75
-              ],
-              [
-                -0.375,
-                -2.938
-              ],
-              [
-                0.0,
-                -3.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                0.0,
-                -3.0
-              ],
-              [
-                0.25,
-                -2.969
-              ],
-              [
-                0.5,
-                -2.875
-              ],
-              [
-                0.75,
-                -2.719
-              ],
-              [
-                1.0,
-                -2.5
-              ],
-              [
-                1.25,
-                -2.219
-              ],
-              [
-                1.5,
-                -1.875
-              ],
-              [
-                1.75,
-                -1.469
-              ],
-              [
-                2.0,
-                -1.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                2.0,
-                -3.0
-              ],
-              [
-                2.375,
-                -1.856
-              ],
-              [
-                2.75,
-                -0.825
-              ],
-              [
-                3.125,
-                0.094
-              ],
-              [
-                3.5,
-                0.9
-              ],
-              [
-                3.875,
-                1.594
-              ],
-              [
-                4.25,
-                2.175
-              ],
-              [
-                4.625,
-                2.644
-              ],
-              [
-                5.0,
-                3.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "points": [
-          {
-            "x": -3,
-            "y": -2,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": -3,
-            "y": 1,
-            "color": "accent"
-          },
-          {
-            "x": 0,
-            "y": -3,
-            "open": true,
-            "color": "accent"
-          },
-          {
-            "x": 0,
             "y": 2,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": -1,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": -3,
             "open": true,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": 0,
             "color": "accent"
           }
         ],
-        "alt": "Graph of f, ends at heights −3 and 3; x = −3: break from height −2 to 1 (dot at 1); x = 0: open circle at height −3, dot at 2; x = 2: break from height −1 to −3 (dot at −1). Its pieces run (−5, −3) to (−3, −2); (−3, 1) to (0, −3); (0, −3) to (2, −1); (2, −3) to (5, 3). At x = −3 the graph breaks: the part on the left ends at (−3, −2) with an open circle and the part on the right starts at (−3, 1) with a filled dot. At x = 0 the curve passes through an open circle at (0, −3), and a separate filled dot is at (0, 2). At x = 2 the graph breaks: the part on the left ends at (2, −1) with a filled dot and the part on the right starts at (2, −3) with an open circle. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph of f, ends at heights −2 and 2; x = −1: break from height 0 to −2 (dot at 0); x = 1: open circle at height 1, dot at −1; x = 3: break from height 2 to 0 (dot at 0). Its pieces run (−5, −2) to (−1, 0); (−1, −2) to (1, 1); (1, 1) to (3, 2); (3, 0) to (5, 2). At x = −1 the graph breaks: the part on the left ends at (−1, 0) with a filled dot and the part on the right starts at (−1, −2) with an open circle. At x = 1 the curve passes through an open circle at (1, 1), and a separate filled dot is at (1, −1). At x = 3 the graph breaks: the part on the left ends at (3, 2) with an open circle and the part on the right starts at (3, 0) with a filled dot. Between these x-values the graph is a smooth curve. Horizontal axis: x, −5 to 5. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "−3"
+    "answer_verification": "The limit does not exist"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q09",
@@ -921,31 +863,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "estimate_limits",
-    "prompt": "The table gives values of a function f near x = 5. Based on the table, what is the limit of f(x) as x approaches 5?",
+    "prompt": "The table gives values of a function f near x = −1. Based on the table, what is the limit of f(x) as x approaches −1?",
     "choices": [
       {
         "id": "A",
-        "text": "−3/2",
-        "rationale": "Averaging the one-sided limits does not give a limit."
-      },
-      {
-        "id": "B",
         "text": "The limit does not exist.",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10",
+        "rationale": "That is only the limit from the right."
+      },
+      {
         "id": "C",
-        "text": "−3",
-        "rationale": "That is only the limit from the left."
+        "text": "8",
+        "rationale": "Averaging the one-sided limits does not give a limit."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "That is only the limit from the right."
+        "text": "6",
+        "rationale": "That is only the limit from the left."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "From the left the values approach −3; from the right they approach 0. The one-sided limits differ, so the limit does not exist.",
+    "correct_choice": "A",
+    "explanation": "From the left the values approach 6; from the right they approach 10. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -958,22 +900,22 @@
         "caption": "Selected values of f",
         "headers": [
           "x",
-          "4.9",
-          "4.99",
-          "4.999",
-          "5.001",
-          "5.01",
-          "5.1"
+          "−1.1",
+          "−1.01",
+          "−1.001",
+          "−0.999",
+          "−0.99",
+          "−0.9"
         ],
         "rows": [
           [
             "f(x)",
-            "−3.1",
-            "−3.01",
-            "−3.001",
-            "0.001",
-            "0.01",
-            "0.1"
+            "5.7",
+            "5.97",
+            "5.997",
+            "10.003",
+            "10.03",
+            "10.3"
           ]
         ]
       }
@@ -992,38 +934,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "continuity",
-    "prompt": "Let f(x) = x² + k for x < 0 and f(x) = −2x + 5 for x ≥ 0. For what value of k is f continuous at x = 0?",
+    "prompt": "Let f(x) = x² + k for x < 3 and f(x) = −2x − 5 for x ≥ 3. For what value of k is f continuous at x = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "−5",
+        "text": "20",
         "rationale": "Check the sign when solving for k."
       },
       {
+        "id": "B",
+        "text": "−2",
+        "rationale": "Subtract 9, the value of x² at the boundary."
+      },
+      {
+        "id": "C",
+        "text": "−11",
+        "rationale": "That is the value both pieces must share, not k itself."
+      },
+      {
         "id": "D",
-        "text": "5",
+        "text": "−20",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Continuity needs the pieces to agree at x = 0: 0 + k = 5, so k = 5.",
+    "explanation": "Continuity needs the pieces to agree at x = 3: 9 + k = −11, so k = −20.",
     "estimated_time_seconds": 80,
     "tags": [
       "continuity",
       "piecewise",
       "family:lim_piecewise"
     ],
-    "answer_verification": "val=5"
+    "answer_verification": "-20"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q11",
@@ -1037,31 +979,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "one_sided_limits",
-    "prompt": "What is the limit of |x − 2| / (x − 2) as x approaches 2 from the right?",
+    "prompt": "What is the limit of 5|x − 1| / (x − 1) as x approaches 1?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "That is only the limit from the left."
       },
       {
         "id": "B",
-        "text": "−1",
-        "rationale": "Check the sign of x − 2 on that side."
+        "text": "0",
+        "rationale": "Near x = 1 the quotient is 5 on one side and −5 on the other. It is never near 0."
       },
       {
         "id": "C",
-        "text": "0",
-        "rationale": "The quotient is constant on each side of the point."
+        "text": "The limit does not exist",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−6",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "5",
+        "rationale": "That is only the limit from the right."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "From the right, x − 2 is positive, so |x − 2|/(x − 2) = 1 and the limit is 1.",
+    "correct_choice": "C",
+    "explanation": "For x > 1 the quotient is 5; for x < 1 it is −5. The one-sided limits differ, so the limit does not exist.",
     "estimated_time_seconds": 80,
     "tags": [
       "limits",
@@ -1069,7 +1011,7 @@
       "absolute-value",
       "family:lim_one_sided"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "The limit does not exist"
   },
   {
     "question_id": "apcalcbc-calc-limits-estimating-medium-q12",

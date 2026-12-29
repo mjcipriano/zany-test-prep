@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A boat travels 21 km due east and then 20 km due north. How far, in km, is the boat from its starting point?",
+    "prompt": "A boat sails 9 miles due east, then 12 miles due north, and then straight back to its starting point. How many miles does it sail in all?",
     "choices": [
       {
         "id": "A",
-        "text": "420",
-        "rationale": "Don't multiply the sides."
+        "text": "30",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "B",
-        "text": "41",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+        "text": "15",
+        "rationale": "That is only the way back."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "Off by one; recheck the squares."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "29",
-        "rationale": "Correct."
+        "text": "21",
+        "rationale": "This leaves out the way back."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The situation forms a right triangle with legs 21 and 20 and hypotenuse 29: 21² + 20² = 29². The answer is 29.",
+    "correct_choice": "C",
+    "explanation": "The way back is the hypotenuse: √(81 + 144) = √225 = 15 miles. In all the boat sails 9 + 12 + 15 = 36 miles.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 21,20,29"
+    "answer_verification": "sides 9,12,15"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q02",
@@ -56,31 +56,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "special_triangles",
-    "prompt": "The right triangle shown is a 30°−60°−90° triangle. The shorter leg has length 10. What is the length of the longer leg?",
+    "prompt": "A 45°−45°−90° triangle has a hypotenuse of length 5√2. What is the length of each leg?",
     "choices": [
       {
         "id": "A",
-        "text": "30",
-        "rationale": "The factor is √3, not 3."
+        "text": "10",
+        "rationale": "Divide by √2, not multiply."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "That is the hypotenuse (2·short leg), not the longer leg."
+        "text": "5√2",
+        "rationale": "That is the hypotenuse; divide by √2."
       },
       {
         "id": "C",
-        "text": "10√2",
-        "rationale": "√2 is for a 45-45-90 triangle, not 30-60-90."
+        "text": "5/2",
+        "rationale": "Divide by √2, not by 2."
       },
       {
         "id": "D",
-        "text": "10√3",
+        "text": "5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "In a 30-60-90 triangle the longer leg is (short leg)·√3, so it is 10√3.",
+    "explanation": "Hypotenuse = leg·√2, so leg = 5√2/√2 = 5.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -92,16 +92,16 @@
       "type": "figure",
       "figure": {
         "kind": "right_triangle",
-        "caption": "30°−60°−90° triangle",
+        "caption": "45°−45°−90° triangle",
         "labels": {
           "a": "?",
-          "b": "10",
-          "c": "20"
+          "b": "?",
+          "c": "5√2"
         },
-        "angle": "30°"
+        "angle": "45°"
       }
     },
-    "answer_verification": "10√3"
+    "answer_verification": "5"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q03",
@@ -115,30 +115,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A 37-foot wire is stretched from a hook on a wall to a point on the ground 35 feet from the wall. How high up the wall, in feet, is the hook?",
+    "prompt": "A rectangular field is 16 meters long and 12 meters wide. How many meters shorter is it to walk straight from one corner to the opposite corner than to walk along two sides?",
     "answer": {
       "type": "numeric",
-      "value": 12,
+      "value": 8,
       "accepted": [
-        "12"
+        "8"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 37,
-          "note": "That is a different side of the triangle."
+          "value": 20,
+          "note": "That is the length of the diagonal, not the difference."
         },
         {
-          "value": 2,
-          "note": "Use a² + b² = c², not addition/subtraction of lengths."
+          "value": 36,
+          "note": "This uses all four sides instead of two."
         },
         {
-          "value": 1295,
-          "note": "Don't multiply the sides."
+          "value": 28,
+          "note": "That is the walk along two sides."
+        },
+        {
+          "value": 4,
+          "note": "That is how much longer one side is than the other."
         }
       ]
     },
-    "explanation": "The situation forms a right triangle with legs 35 and 12 and hypotenuse 37: 35² + 12² = 37². The answer is 12.",
+    "explanation": "Along two sides the walk is 16 + 12 = 28 meters. The diagonal is √(144 + 256) = √400 = 20 meters, so it is 28 − 20 = 8 meters shorter.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
@@ -146,7 +150,7 @@
       "grid-in",
       "family:ty_rt_pythagorean"
     ],
-    "answer_verification": "sides 35,12,37"
+    "answer_verification": "sides 12,16,20"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q04",
@@ -164,27 +168,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "16, 31, 34",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "11, 60, 61",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "16, 30, 35",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "18, 80, 81",
+        "rationale": "18² + 80² = 6,724, but 81² = 6,561."
       },
       {
         "id": "C",
-        "text": "17, 30, 34",
-        "rationale": "Check: the squares of the two smaller numbers do not add to the square of the largest."
+        "text": "14, 47, 50",
+        "rationale": "14² + 47² = 2,405, but 50² = 2,500."
       },
       {
         "id": "D",
-        "text": "16, 30, 34",
-        "rationale": "Correct."
+        "text": "24, 70, 75",
+        "rationale": "24² + 70² = 5,476, but 75² = 5,625."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "16² + 30² = 256 + 900 = 1156 = 34², so 16, 30, 34 satisfies the Pythagorean theorem.",
+    "correct_choice": "A",
+    "explanation": "11² + 60² = 121 + 3,600 = 3,721 = 61², so 11, 60, 61 satisfies the Pythagorean theorem.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -192,7 +196,7 @@
       "converse",
       "family:rt_is_right"
     ],
-    "answer_verification": "16,30,34"
+    "answer_verification": "11,60,61"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q05",
@@ -206,31 +210,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 180 and 135. What is the distance from the right-angle vertex to the hypotenuse?",
+    "prompt": "The legs of a right triangle are 5 and 12, and its hypotenuse is 13. What is the height of the triangle when the hypotenuse is taken as the base?",
     "choices": [
       {
         "id": "A",
-        "text": "225/2",
-        "rationale": "The altitude is not half the hypotenuse in general."
+        "text": "5",
+        "rationale": "That is the shorter leg. The altitude is shorter still."
       },
       {
         "id": "B",
-        "text": "135",
-        "rationale": "The altitude to the hypotenuse is shorter than either leg."
+        "text": "25/13",
+        "rationale": "That is the part of the hypotenuse next to the leg of length 5, not the altitude."
       },
       {
         "id": "C",
-        "text": "108",
+        "text": "60/13",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "144",
-        "rationale": "That is the segment of the hypotenuse adjacent to leg 180, not the altitude."
+        "text": "13/2",
+        "rationale": "The altitude is half the hypotenuse only when the two legs are equal."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Area two ways: ½·180·135 = ½·225·h, so h = 180·135/225 = 108.",
+    "explanation": "The hypotenuse is 13. Write the area in two ways: ½·5·12 = ½·13·h. So h = 60/13.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -238,7 +242,7 @@
       "altitude",
       "family:rt_similar"
     ],
-    "answer_verification": "h=108"
+    "answer_verification": "h=60/13"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q06",
@@ -252,31 +256,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "pythagorean",
-    "prompt": "What is the length of the diagonal connecting opposite corners of a 20 by 48 by 39 rectangular box?",
+    "prompt": "A rectangular box has length 7, width 24, and height 60. What is the length of the longest straight rod that fits inside the box (its space diagonal)?",
     "choices": [
       {
         "id": "A",
+        "text": "25",
+        "rationale": "That is only the diagonal of the base; include the height."
+      },
+      {
+        "id": "B",
         "text": "65",
         "rationale": "Correct."
       },
       {
-        "id": "B",
-        "text": "66",
-        "rationale": "Arithmetic slip."
-      },
-      {
         "id": "C",
-        "text": "107",
-        "rationale": "Use the three-dimensional Pythagorean theorem."
+        "text": "40",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "That is only the diagonal of the base; include the height."
+        "text": "60",
+        "rationale": "That is the longest edge. The diagonal is longer."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Space diagonal = √(20² + 48² + 39²) = √(400 + 2304 + 1521) = 65.",
+    "correct_choice": "B",
+    "explanation": "Space diagonal = √(7² + 24² + 60²) = √(49 + 576 + 3,600) = 65.",
     "estimated_time_seconds": 100,
     "tags": [
       "geometry",
@@ -285,7 +289,7 @@
       "3d",
       "family:rt_diagonal"
     ],
-    "answer_verification": "20,48,39->65"
+    "answer_verification": "7,24,60->65"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q07",
@@ -299,38 +303,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A boat travels 7 km due east and then 24 km due north. How far, in km, is the boat from its starting point?",
+    "prompt": "A boat sails 9 miles due east, then 12 miles due north, and then straight back to its starting point. How many miles does it sail in all?",
     "choices": [
       {
         "id": "A",
-        "text": "26",
-        "rationale": "Off by one; recheck the squares."
+        "text": "42",
+        "rationale": "The straight way back is shorter than the way out."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Correct."
+        "text": "54",
+        "rationale": "That is the area of the triangle, in square miles."
       },
       {
         "id": "C",
-        "text": "168",
-        "rationale": "Don't multiply the sides."
+        "text": "36",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "31",
-        "rationale": "Use a² + b² = c², not addition/subtraction of lengths."
+        "text": "15",
+        "rationale": "That is only the way back."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The situation forms a right triangle with legs 7 and 24 and hypotenuse 25: 7² + 24² = 25². The answer is 25.",
+    "correct_choice": "C",
+    "explanation": "The way back is the hypotenuse: √(81 + 144) = √225 = 15 miles. In all the boat sails 9 + 12 + 15 = 36 miles.",
     "estimated_time_seconds": 95,
     "tags": [
       "geometry",
       "right-triangle",
       "family:rt_pythagorean"
     ],
-    "answer_verification": "sides 7,24,25"
+    "answer_verification": "sides 9,12,15"
   },
   {
     "question_id": "psat-math-right-triangles-hard-q08",
@@ -344,30 +348,35 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 175 and 600. What is the distance from the right-angle vertex to the hypotenuse?",
+    "prompt": "In a right triangle with legs 27 and 36 and hypotenuse 45, an altitude is drawn to the hypotenuse. What is the length of the altitude?",
     "answer": {
       "type": "numeric",
-      "value": 168,
+      "value": 21.6,
       "accepted": [
-        "168"
+        "108/5",
+        "21.6"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 49,
-          "note": "That is the segment of the hypotenuse adjacent to leg 175, not the altitude."
+          "value": 22.5,
+          "note": "The altitude is half the hypotenuse only when the two legs are equal."
         },
         {
-          "value": 312.5,
-          "note": "The altitude is not half the hypotenuse in general."
+          "value": 16.2,
+          "note": "That is the part of the hypotenuse next to the leg of length 27, not the altitude."
         },
         {
-          "value": 175,
-          "note": "The altitude to the hypotenuse is shorter than either leg."
+          "value": 486,
+          "note": "That is the area of the triangle."
+        },
+        {
+          "value": 27,
+          "note": "That is the shorter leg. The altitude is shorter still."
         }
       ]
     },
-    "explanation": "Area two ways: ½·175·600 = ½·625·h, so h = 175·600/625 = 168.",
+    "explanation": "The hypotenuse is 45. Write the area in two ways: ½·27·36 = ½·45·h. So h = 972/45 = 108/5.",
     "estimated_time_seconds": 105,
     "tags": [
       "geometry",
@@ -376,6 +385,6 @@
       "grid-in",
       "family:ty_rt_similar"
     ],
-    "answer_verification": "h=168"
+    "answer_verification": "h=108/5"
   }
 ]

@@ -11,12 +11,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "The program should display “adult” for anyone aged 18 or older and “child” for everyone else. Which value of age shows that it has an error?",
+    "prompt": "The program should display “adult” for anyone aged 18 or older and “minor” for everyone else. Which value of age shows that it has an error?",
     "choices": [
       {
         "id": "A",
         "text": "19",
-        "rationale": "The program gives the right word for 19."
+        "rationale": "For 19 the program displays “adult,” which is right."
       },
       {
         "id": "B",
@@ -26,16 +26,16 @@
       {
         "id": "C",
         "text": "33",
-        "rationale": "The program gives the right word for 33."
+        "rationale": "For 33 the program displays “adult,” which is right."
       },
       {
         "id": "D",
         "text": "13",
-        "rationale": "The program gives the right word for 13."
+        "rationale": "For 13 the program displays “minor,” which is right."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At 18 the test age ≤ 18 is true, so the program displays “child.” The two programs differ only at the boundary.",
+    "explanation": "At 18 the test age ≤ 18 is true, so the program displays “minor.” It is wrong only at the boundary.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
@@ -46,7 +46,7 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "IF(age ≤ 18)\n{\n   DISPLAY(\"child\")\n}\nELSE\n{\n   DISPLAY(\"adult\")\n}"
+      "text": "IF(age ≤ 18)\n{\n   DISPLAY(\"minor\")\n}\nELSE\n{\n   DISPLAY(\"adult\")\n}"
     },
     "answer_verification": "18"
   },
@@ -62,31 +62,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "The program should display “teen” for anyone aged 12 or older and “child” for everyone else. Which value of age shows that it has an error?",
+    "prompt": "The program should display “yes” for anyone aged 13 or older and “no” for everyone else. Which value of age shows that it has an error?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
+        "text": "13",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "11",
-        "rationale": "The program gives the right word for 11."
+        "text": "12",
+        "rationale": "For 12 the program displays “no,” which is right."
       },
       {
         "id": "C",
-        "text": "13",
-        "rationale": "The program gives the right word for 13."
+        "text": "14",
+        "rationale": "For 14 the program displays “yes,” which is right."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "The program gives the right word for 7."
+        "text": "8",
+        "rationale": "For 8 the program displays “no,” which is right."
       }
     ],
     "correct_choice": "A",
-    "explanation": "At 12 the test age ≤ 12 is true, so the program displays “child.” The two programs differ only at the boundary.",
+    "explanation": "At 13 the test age ≤ 13 is true, so the program displays “no.” It is wrong only at the boundary.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
@@ -97,9 +97,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "IF(age ≤ 12)\n{\n   DISPLAY(\"child\")\n}\nELSE\n{\n   DISPLAY(\"teen\")\n}"
+      "text": "IF(age ≤ 13)\n{\n   DISPLAY(\"no\")\n}\nELSE\n{\n   DISPLAY(\"yes\")\n}"
     },
-    "answer_verification": "12"
+    "answer_verification": "13"
   },
   {
     "question_id": "apcsp-csp-csp-development-easy-d0003",
@@ -118,7 +118,7 @@
       {
         "id": "A",
         "text": "66",
-        "rationale": "The program gives the right word for 66."
+        "rationale": "For 66 the program displays “senior,” which is right."
       },
       {
         "id": "B",
@@ -128,16 +128,16 @@
       {
         "id": "C",
         "text": "83",
-        "rationale": "The program gives the right word for 83."
+        "rationale": "For 83 the program displays “senior,” which is right."
       },
       {
         "id": "D",
         "text": "64",
-        "rationale": "The program gives the right word for 64."
+        "rationale": "For 64 the program displays “adult,” which is right."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At 65 the test age ≤ 65 is true, so the program displays “adult.” The two programs differ only at the boundary.",
+    "explanation": "At 65 the test age ≤ 65 is true, so the program displays “adult.” It is wrong only at the boundary.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
@@ -164,12 +164,63 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
+    "prompt": "The program should display “drive” for anyone aged 16 or older and “wait” for everyone else. Which value of age shows that it has an error?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "For 17 the program displays “drive,” which is right."
+      },
+      {
+        "id": "B",
+        "text": "16",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "15",
+        "rationale": "For 15 the program displays “wait,” which is right."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "For 11 the program displays “wait,” which is right."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "At 16 the test age ≤ 16 is true, so the program displays “wait.” It is wrong only at the boundary.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:failing_test"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "IF(age ≤ 16)\n{\n   DISPLAY(\"wait\")\n}\nELSE\n{\n   DISPLAY(\"drive\")\n}"
+    },
+    "answer_verification": "16"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0005",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
     "prompt": "The program should display “adult” for anyone aged 21 or older and “youth” for everyone else. Which value of age shows that it has an error?",
     "choices": [
       {
         "id": "A",
         "text": "22",
-        "rationale": "The program gives the right word for 22."
+        "rationale": "For 22 the program displays “adult,” which is right."
       },
       {
         "id": "B",
@@ -178,17 +229,17 @@
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "The program gives the right word for 20."
+        "text": "12",
+        "rationale": "For 12 the program displays “youth,” which is right."
       },
       {
         "id": "D",
-        "text": "16",
-        "rationale": "The program gives the right word for 16."
+        "text": "20",
+        "rationale": "For 20 the program displays “youth,” which is right."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At 21 the test age ≤ 21 is true, so the program displays “youth.” The two programs differ only at the boundary.",
+    "explanation": "At 21 the test age ≤ 21 is true, so the program displays “youth.” It is wrong only at the boundary.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
@@ -204,57 +255,6 @@
     "answer_verification": "21"
   },
   {
-    "question_id": "apcsp-csp-csp-development-easy-d0005",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u1",
-    "skill": "csp_development",
-    "lesson_id": "apcsp-csp-csp-development-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "reasoning",
-    "prompt": "The program should display “adult” for anyone aged 18 or older and “child” for everyone else. Which value of age shows that it has an error?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "The program gives the right word for 10."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "The program gives the right word for 19."
-      },
-      {
-        "id": "C",
-        "text": "34",
-        "rationale": "The program gives the right word for 34."
-      },
-      {
-        "id": "D",
-        "text": "18",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "At 18 the test age > 18 is false, so the program displays “child.” The two programs differ only at the boundary.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "reasoning",
-      "computer_science",
-      "code",
-      "family:failing_test"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "IF(age > 18)\n{\n   DISPLAY(\"adult\")\n}\nELSE\n{\n   DISPLAY(\"child\")\n}"
-    },
-    "answer_verification": "18"
-  },
-  {
     "question_id": "apcsp-csp-csp-development-easy-d0006",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
@@ -266,31 +266,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "reasoning",
-    "prompt": "The program should display “teen” for anyone aged 12 or older and “child” for everyone else. Which value of age shows that it has an error?",
+    "prompt": "The program should display “yes” for anyone aged 13 or older and “no” for everyone else. Which value of age shows that it has an error?",
     "choices": [
       {
         "id": "A",
-        "text": "11",
-        "rationale": "The program gives the right word for 11."
+        "text": "19",
+        "rationale": "For 19 the program displays “yes,” which is right."
       },
       {
         "id": "B",
-        "text": "12",
+        "text": "13",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "23",
-        "rationale": "The program gives the right word for 23."
+        "text": "14",
+        "rationale": "For 14 the program displays “yes,” which is right."
       },
       {
         "id": "D",
-        "text": "13",
-        "rationale": "The program gives the right word for 13."
+        "text": "12",
+        "rationale": "For 12 the program displays “no,” which is right."
       }
     ],
     "correct_choice": "B",
-    "explanation": "At 12 the test age > 12 is false, so the program displays “child.” The two programs differ only at the boundary.",
+    "explanation": "At 13 the test age > 13 is false, so the program displays “no.” It is wrong only at the boundary.",
     "estimated_time_seconds": 90,
     "tags": [
       "reasoning",
@@ -301,8 +301,263 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "IF(age > 12)\n{\n   DISPLAY(\"teen\")\n}\nELSE\n{\n   DISPLAY(\"child\")\n}"
+      "text": "IF(age > 13)\n{\n   DISPLAY(\"yes\")\n}\nELSE\n{\n   DISPLAY(\"no\")\n}"
     },
-    "answer_verification": "12"
+    "answer_verification": "13"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The program should display the average of two numbers that the user types, but one line is wrong. Which change corrects it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change DISPLAY(a + b / 2) to DISPLAY((a + b) / 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Change DISPLAY(a + b / 2) to DISPLAY((a + b) * 2)",
+        "rationale": "That is twice the sum."
+      },
+      {
+        "id": "C",
+        "text": "Change DISPLAY(a + b / 2) to DISPLAY(a − b / 2)",
+        "rationale": "The two numbers have to be added."
+      },
+      {
+        "id": "D",
+        "text": "Change DISPLAY(a + b / 2) to DISPLAY(a / 2 + b)",
+        "rationale": "Now only the first number is divided by 2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Division comes before addition, so as written only b is divided by 2. The parentheses make the addition happen first.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:repair"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "a ← INPUT()\nb ← INPUT()\nDISPLAY(a + b / 2)"
+    },
+    "answer_verification": "Change DISPLAY(a + b / 2) to DISPLAY((a + b) / 2)"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The program should display the whole numbers from n down to 1, where n is typed by the user, but one line is wrong. Which change corrects it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change n ← n + 1 to n ← n − 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Change REPEAT UNTIL(n = 0) to REPEAT UNTIL(n = 1)",
+        "rationale": "n still grows, so the loop does not end in the right place."
+      },
+      {
+        "id": "C",
+        "text": "Change n ← n + 1 to n ← 1 − n",
+        "rationale": "From 5 that goes to −4, and then back to 5."
+      },
+      {
+        "id": "D",
+        "text": "Change REPEAT UNTIL(n = 0) to REPEAT n TIMES",
+        "rationale": "That displays n numbers that go up, not down."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "n has to come closer to 0 on each pass. As written it grows, so the loop never ends.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:repair"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "n ← INPUT()\nREPEAT UNTIL(n = 0)\n{\n   DISPLAY(n)\n   n ← n + 1\n}"
+    },
+    "answer_verification": "Change n ← n + 1 to n ← n − 1"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0009",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The program should display the sum of the numbers in the list scores, but one line is wrong. Which change corrects it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change total ← item to total ← item + scores[1]",
+        "rationale": "Each pass still replaces total; the numbers in between are forgotten."
+      },
+      {
+        "id": "B",
+        "text": "Change total ← item to total ← total + 1",
+        "rationale": "That counts the numbers; it does not add them."
+      },
+      {
+        "id": "C",
+        "text": "Change total ← item to total ← total + item",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Change total ← 0 to total ← scores[1]",
+        "rationale": "Each pass still replaces total, so it ends as the last number."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Each pass must add item to what total already holds. As written, total ends as the last number in the list.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:repair"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "total ← 0\nFOR EACH item IN scores\n{\n   total ← item\n}\nDISPLAY(total)"
+    },
+    "answer_verification": "Change total ← item to total ← total + item"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The program should display the sum of the numbers in the list ages, but one line is wrong. Which change corrects it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change total ← 0 to total ← ages[1]",
+        "rationale": "Each pass still replaces total, so it ends as the last number."
+      },
+      {
+        "id": "B",
+        "text": "Change total ← item to total ← total + 1",
+        "rationale": "That counts the numbers; it does not add them."
+      },
+      {
+        "id": "C",
+        "text": "Change total ← item to total ← item + ages[1]",
+        "rationale": "Each pass still replaces total; the numbers in between are forgotten."
+      },
+      {
+        "id": "D",
+        "text": "Change total ← item to total ← total + item",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Each pass must add item to what total already holds. As written, total ends as the last number in the list.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:repair"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "total ← 0\nFOR EACH item IN ages\n{\n   total ← item\n}\nDISPLAY(total)"
+    },
+    "answer_verification": "Change total ← item to total ← total + item"
+  },
+  {
+    "question_id": "apcsp-csp-csp-development-easy-d0011",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u1",
+    "skill": "csp_development",
+    "lesson_id": "apcsp-csp-csp-development-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "reasoning",
+    "prompt": "The program should display how many numbers in the list temps are greater than 11, but one line is wrong. Which change corrects it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Change IF(item > 11) to IF(item < 11)",
+        "rationale": "That picks the numbers on the other side, and still adds them up."
+      },
+      {
+        "id": "B",
+        "text": "Change count ← 0 to count ← 1",
+        "rationale": "The items themselves are still added, now to a start that is 1 too large."
+      },
+      {
+        "id": "C",
+        "text": "Change count ← count + item to count ← count + 1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Change count ← count + item to count ← LENGTH(temps)",
+        "rationale": "Then count is the length of the list, however many numbers pass."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "count must rise by 1 for each number that passes the IF. As written, the numbers themselves are added.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "reasoning",
+      "computer_science",
+      "code",
+      "family:repair"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "count ← 0\nFOR EACH item IN temps\n{\n   IF(item > 11)\n   {\n      count ← count + item\n   }\n}\nDISPLAY(count)"
+    },
+    "answer_verification": "Change count ← count + item to count ← count + 1"
   }
 ]

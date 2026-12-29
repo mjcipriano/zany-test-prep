@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 10 green, 4 black, and 4 white balls. If one of the balls is chosen at random, what is the probability that it is green?",
+    "prompt": "A bag contains 9 yellow, 13 white, and 4 purple chips. If one of the chips is chosen at random, what is the probability that it is purple?",
     "choices": [
       {
         "id": "A",
-        "text": "5/4",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "4/9",
-        "rationale": "This is the probability of NOT drawing that color."
-      },
-      {
-        "id": "C",
-        "text": "5/9",
+        "text": "2/13",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "1/3",
+        "rationale": "The colors are not equally likely; use the counts."
+      },
+      {
+        "id": "C",
+        "text": "11/13",
+        "rationale": "This is the probability that it is not purple."
+      },
+      {
         "id": "D",
-        "text": "11/18",
-        "rationale": "Recount the favorable outcomes."
+        "text": "2/11",
+        "rationale": "This divides by the chips that are not purple. Divide by all 26."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "10 of the 18 balls are green: 10/18 = 5/9.",
+    "correct_choice": "A",
+    "explanation": "4 of the 26 chips are purple: 4/26 = 2/13.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=5/9"
+    "answer_verification": "P=2/13"
   },
   {
     "question_id": "psat89-math-probability-medium-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "The probability that a randomly chosen part from a production line is defective is 1/4. If 48 parts are produced, how many are expected to be defective?",
+    "prompt": "The probability that a randomly chosen part from a production line is defective is 3/25. If 325 parts are produced, how many are expected to be defective?",
     "choices": [
       {
         "id": "A",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "33",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "Multiply by the probability, not by its reciprocal."
+        "text": "13",
+        "rationale": "That is 1/25 of the parts; the probability is 3/25."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "That is the expected number of good parts."
+        "text": "24",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "Arithmetic slip; recompute 1/4 of 48."
+        "text": "39",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1/4 × 48 = 12.",
+    "correct_choice": "D",
+    "explanation": "3/25 × 325 = 39.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "expected",
       "family:pb_expected"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "val=39"
   },
   {
     "question_id": "psat89-math-probability-medium-q03",
@@ -100,23 +100,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 8 red, 7 blue, and 9 purple balls. If one of the balls is chosen at random, what is the probability that it is red?",
+    "prompt": "A bag contains 8 red, 10 blue, and 5 black marbles. If one of the marbles is chosen at random, what is the probability that it is red?",
     "answer": {
       "type": "numeric",
-      "value": 0.3333333333333333,
+      "value": 0.34782608695652173,
       "accepted": [
-        "1/3"
+        "8/23"
       ],
       "tolerance": 0.0
     },
-    "explanation": "8/24 = 1/3.",
+    "explanation": "8/23 = 8/23.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "grid-in",
       "family:pb_gridin"
     ],
-    "answer_verification": "val=1/3"
+    "answer_verification": "val=8/23"
   },
   {
     "question_id": "psat89-math-probability-medium-q04",
@@ -130,539 +130,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 79 responses. If one response is selected at random, what is the probability that it is from the Adults group and in the Passed category?",
+    "prompt": "The table summarizes 110 responses. If one response is selected at random, what is the probability that it is from the Freshmen group and in the Member category?",
     "choices": [
       {
         "id": "A",
-        "text": "2/9",
-        "rationale": "This conditions on the column instead of the grand total."
-      },
-      {
-        "id": "B",
-        "text": "8/79",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1/3",
-        "rationale": "This conditions on the row instead of using the grand total."
-      },
-      {
-        "id": "D",
-        "text": "24/79",
-        "rationale": "That is the whole row, not the single cell."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The single cell holds 8 of the 79 responses: 8/79.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "family:pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Passed",
-          "Failed",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Adults",
-            "8",
-            "16",
-            "24"
-          ],
-          [
-            "Children",
-            "28",
-            "27",
-            "55"
-          ],
-          [
-            "Total",
-            "36",
-            "43",
-            "79"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=8/79"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q05",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 92 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15/23",
-        "rationale": "That is the probability of the Sophomores row."
-      },
-      {
-        "id": "B",
-        "text": "8/23",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2/23",
-        "rationale": "That uses only one cell (8), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "8/15",
-        "rationale": "Divide by the grand total, not the other row."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The Freshmen row totals 32 of 92: 8/23.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "family:pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Yes",
-          "No",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Freshmen",
-            "8",
-            "24",
-            "32"
-          ],
-          [
-            "Sophomores",
-            "41",
-            "19",
-            "60"
-          ],
-          [
-            "Total",
-            "49",
-            "43",
-            "92"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=8/23"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q06",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 20 by 20. A smaller rectangle 17 by 7 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17/20",
-        "rationale": "Use both dimensions (areas)."
-      },
-      {
-        "id": "B",
-        "text": "119/400",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "3/5",
-        "rationale": "Use areas, not perimeters."
-      },
-      {
-        "id": "D",
-        "text": "281/400",
-        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Probability = area of small/area of large = 119/400 = 119/400.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "geometric",
-      "family:pb_geometric"
-    ],
-    "answer_verification": "P=119/400"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q07",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 8 equal sections, 2 of which are shaded. What is the probability that the spinner lands on a shaded section?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1/3",
-        "rationale": "Divide by the total number of sections."
-      },
-      {
-        "id": "B",
-        "text": "2/9",
-        "rationale": "There are 8 sections in all."
-      },
-      {
-        "id": "C",
-        "text": "3/4",
-        "rationale": "That is the probability of an unshaded section."
-      },
-      {
-        "id": "D",
-        "text": "1/4",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "2 of 8 equal sections: 1/4.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "geometric",
-      "family:pb_geometric"
-    ],
-    "answer_verification": "P=1/4"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q08",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 9 yellow, 14 purple, and 10 black tokens. If one of the tokens is selected at random, what is the probability that it is not black?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.696969696969697,
-      "accepted": [
-        "23/33"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.6666666666666666,
-          "note": "The colors are not equally likely."
-        },
-        {
-          "value": 0.43478260869565216,
-          "note": "Compare favorable to total, not to the rest."
-        },
-        {
-          "value": 2.3,
-          "note": "Keep the total in the denominator."
-        },
-        {
-          "value": 0.30303030303030304,
-          "note": "This is the probability of drawing black."
-        }
-      ]
-    },
-    "explanation": "P(not black) = 1 − 10/33 = 23/33.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:ty_pb_single"
-    ],
-    "answer_verification": "P=23/33"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q09",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "simple_probability",
-    "prompt": "A bag contains 12 white, 10 green, and 12 black chips. If one of the chips is chosen at random, what is the probability that it is green?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5/17",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5/12",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "C",
-        "text": "12/17",
-        "rationale": "This is the probability of NOT drawing that color."
-      },
-      {
-        "id": "D",
-        "text": "11/34",
-        "rationale": "Recount the favorable outcomes."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "10 of the 34 chips are green: 10/34 = 5/17.",
-    "estimated_time_seconds": 75,
-    "tags": [
-      "probability",
-      "family:pb_single"
-    ],
-    "answer_verification": "P=5/17"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q10",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 97 responses. If one response is selected at random, what is the probability that it is from the Online group and in the Yes category?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "40/97",
-        "rationale": "That is the whole row, not the single cell."
-      },
-      {
-        "id": "B",
         "text": "1/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "11/32",
         "rationale": "This conditions on the column instead of the grand total."
       },
       {
         "id": "C",
-        "text": "11/40",
+        "text": "22/29",
         "rationale": "This conditions on the row instead of using the grand total."
       },
       {
         "id": "D",
-        "text": "11/97",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The single cell holds 11 of the 97 responses: 11/97.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "probability",
-      "table",
-      "family:pb_table"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Survey results",
-        "headers": [
-          "",
-          "Yes",
-          "No",
-          "Total"
-        ],
-        "rows": [
-          [
-            "Online",
-            "11",
-            "29",
-            "40"
-          ],
-          [
-            "In store",
-            "44",
-            "13",
-            "57"
-          ],
-          [
-            "Total",
-            "55",
-            "42",
-            "97"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "P=11/97"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q11",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "simple_probability",
-    "prompt": "A spinner has 8 equal sections numbered 1 through 8. What is the probability that the spinner lands on a number less than or equal to 2?",
-    "answer": {
-      "type": "numeric",
-      "value": 0.25,
-      "accepted": [
-        "1/4",
-        "0.25"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 0.2857142857142857,
-          "note": "The spinner has 8 sections."
-        },
-        {
-          "value": 0.375,
-          "note": "Recount the sections from 1 to 2."
-        },
-        {
-          "value": 0.75,
-          "note": "That is the probability of a number greater than 2."
-        },
-        {
-          "value": 0.125,
-          "note": "'Less than or equal to' includes 2 itself."
-        }
-      ]
-    },
-    "explanation": "2 of the 8 equal sections qualify: 2/8 = 1/4.",
-    "estimated_time_seconds": 70,
-    "tags": [
-      "probability",
-      "grid-in",
-      "family:ty_pb_compound"
-    ],
-    "answer_verification": "P=1/4"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q12",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "simple_probability",
-    "prompt": "In a group of 40 customers, 23 bought coffee, 23 bought a pastry, and 17 do both. If one of the customers is chosen at random, what is the probability that this person does neither?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "17/40",
-        "rationale": "That is the probability of doing both."
-      },
-      {
-        "id": "B",
-        "text": "29/40",
-        "rationale": "That is the probability of doing at least one."
-      },
-      {
-        "id": "C",
-        "text": "7/10",
-        "rationale": "Those who do both were subtracted twice; add 17 back."
-      },
-      {
-        "id": "D",
-        "text": "11/40",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Either or both: 23 + 23 − 17 = 29; neither: 40 − 29 = 11; probability 11/40.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "probability",
-      "conditional",
-      "word-problem",
-      "family:pb_conditional_words"
-    ],
-    "answer_verification": "total=40,a=23,b=23,both=17"
-  },
-  {
-    "question_id": "psat89-math-probability-medium-q13",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "problem_solving_data",
-    "skill": "probability",
-    "lesson_id": "psat89-math-probability-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "data_interpretation",
-    "subskill": "two_way_tables",
-    "prompt": "The table summarizes 107 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "61/107",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "61/46",
-        "rationale": "Divide by the grand total, not the other row."
-      },
-      {
-        "id": "C",
-        "text": "35/107",
-        "rationale": "That uses only one cell (35), not the whole row."
-      },
-      {
-        "id": "D",
-        "text": "46/107",
-        "rationale": "That is the probability of the Sophomores row."
+        "text": "29/110",
+        "rationale": "That is the whole row, not the single cell."
       }
     ],
     "correct_choice": "A",
-    "explanation": "The Freshmen row totals 61 of 107: 61/107.",
+    "explanation": "The single cell holds 22 of the 110 responses: 1/5.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -682,26 +174,533 @@
         "rows": [
           [
             "Freshmen",
-            "35",
-            "26",
-            "61"
+            "22",
+            "7",
+            "29"
           ],
           [
             "Sophomores",
-            "35",
-            "11",
-            "46"
+            "42",
+            "39",
+            "81"
           ],
           [
             "Total",
-            "70",
-            "37",
-            "107"
+            "64",
+            "46",
+            "110"
           ]
         ]
       }
     },
-    "answer_verification": "P=61/107"
+    "answer_verification": "P=1/5"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q05",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 135 responses. If one response is chosen at random, what is the probability that it is from the Adults group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "22/45",
+        "rationale": "That is the probability of the Member column."
+      },
+      {
+        "id": "B",
+        "text": "7/8",
+        "rationale": "Divide by the grand total, not by the other row."
+      },
+      {
+        "id": "C",
+        "text": "7/15",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8/15",
+        "rationale": "That is the probability of the Children row."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The Adults row totals 63 of 135: 7/15.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "family:pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Member",
+          "Non-member",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Adults",
+            "23",
+            "40",
+            "63"
+          ],
+          [
+            "Children",
+            "43",
+            "29",
+            "72"
+          ],
+          [
+            "Total",
+            "66",
+            "69",
+            "135"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=7/15"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q06",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A point is chosen at random inside a rectangle that is 8 by 18. A smaller rectangle 5 by 8 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1/2",
+        "rationale": "Use areas, not perimeters."
+      },
+      {
+        "id": "B",
+        "text": "5/8",
+        "rationale": "Use both dimensions (areas)."
+      },
+      {
+        "id": "C",
+        "text": "5/18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "13/18",
+        "rationale": "That is the probability of a point outside the small rectangle."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Probability = area of small/area of large = 40/144 = 5/18.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=5/18"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q07",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A spinner is divided into 7 equal sections, 3 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3/8",
+        "rationale": "There are 7 sections in all."
+      },
+      {
+        "id": "B",
+        "text": "1/7",
+        "rationale": "That is the probability of one particular section; 3 are shaded."
+      },
+      {
+        "id": "C",
+        "text": "3/7",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "1/3",
+        "rationale": "There are 7 sections, and 3 of them are shaded."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "3 of 7 equal sections: 3/7.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "geometric",
+      "family:pb_geometric"
+    ],
+    "answer_verification": "P=3/7"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q08",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 4 black, 9 yellow, and 6 orange beads. If one of the beads is selected at random, what is the probability that it is not black?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.7894736842105263,
+      "accepted": [
+        "15/19"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.3157894736842105,
+          "note": "This counts only the orange beads."
+        },
+        {
+          "value": 0.47368421052631576,
+          "note": "This counts only the yellow beads."
+        },
+        {
+          "value": 0.21052631578947367,
+          "note": "This is the probability of drawing black."
+        },
+        {
+          "value": 0.6666666666666666,
+          "note": "The colors are not equally likely; use the counts."
+        }
+      ]
+    },
+    "explanation": "P(not black) = 1 − 4/19 = 15/19.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:ty_pb_single"
+    ],
+    "answer_verification": "P=15/19"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q09",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "simple_probability",
+    "prompt": "A bag contains 2 blue, 3 orange, and 10 purple marbles. If one of the marbles is chosen at random, what is the probability that it is purple?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1/15",
+        "rationale": "This is the probability of one particular marble; 10 of them are purple."
+      },
+      {
+        "id": "C",
+        "text": "1/3",
+        "rationale": "This is the probability that it is not purple."
+      },
+      {
+        "id": "D",
+        "text": "1/10",
+        "rationale": "There are 10 purple marbles among 15, not 1 among 10."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "10 of the 15 marbles are purple: 10/15 = 2/3.",
+    "estimated_time_seconds": 75,
+    "tags": [
+      "probability",
+      "family:pb_single"
+    ],
+    "answer_verification": "P=2/3"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q10",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 90 responses. If one response is selected at random, what is the probability that it is from the Freshmen group and in the Member category?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15/47",
+        "rationale": "This conditions on the column instead of the grand total."
+      },
+      {
+        "id": "B",
+        "text": "2/9",
+        "rationale": "That is the whole row, not the single cell."
+      },
+      {
+        "id": "C",
+        "text": "3/4",
+        "rationale": "This conditions on the row instead of using the grand total."
+      },
+      {
+        "id": "D",
+        "text": "1/6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The single cell holds 15 of the 90 responses: 1/6.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "family:pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Member",
+          "Non-member",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Freshmen",
+            "15",
+            "5",
+            "20"
+          ],
+          [
+            "Sophomores",
+            "32",
+            "38",
+            "70"
+          ],
+          [
+            "Total",
+            "47",
+            "43",
+            "90"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=1/6"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q11",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "simple_probability",
+    "prompt": "A jar holds 30 tickets numbered 1 through 30. If one ticket is drawn at random, what is the probability its number is at most 22?",
+    "answer": {
+      "type": "numeric",
+      "value": 0.7333333333333333,
+      "accepted": [
+        "11/15"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 0.26666666666666666,
+          "note": "That is the probability of a number greater than 22."
+        },
+        {
+          "value": 0.7586206896551724,
+          "note": "There are 30 tickets in all."
+        },
+        {
+          "value": 0.7666666666666667,
+          "note": "There are 22 numbers from 1 to 22, not 23."
+        },
+        {
+          "value": 0.7,
+          "note": "'At most 22' includes 22."
+        }
+      ]
+    },
+    "explanation": "22 of the 30 tickets have numbers from 1 to 22: 22/30 = 11/15.",
+    "estimated_time_seconds": 70,
+    "tags": [
+      "probability",
+      "grid-in",
+      "family:ty_pb_compound"
+    ],
+    "answer_verification": "P=11/15"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q12",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multi_step_math",
+    "subskill": "simple_probability",
+    "prompt": "In a group of 120 customers, 55 bought coffee, 31 bought a pastry, and 11 bought both. If one of the customers is chosen at random, what is the probability that this person did neither?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17/60",
+        "rationale": "The 11 who are in both groups were subtracted twice; add them back once."
+      },
+      {
+        "id": "B",
+        "text": "11/120",
+        "rationale": "That is the probability of both."
+      },
+      {
+        "id": "C",
+        "text": "3/8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5/8",
+        "rationale": "That is the probability of at least one of the two."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Either or both: 55 + 31 − 11 = 75; neither: 120 − 75 = 45; probability 3/8.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "probability",
+      "conditional",
+      "word-problem",
+      "family:pb_conditional_words"
+    ],
+    "answer_verification": "total=120,a=55,b=31,both=11"
+  },
+  {
+    "question_id": "psat89-math-probability-medium-q13",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "problem_solving_data",
+    "skill": "probability",
+    "lesson_id": "psat89-math-probability-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "two_way_tables",
+    "prompt": "The table summarizes 120 responses. If one response is chosen at random, what is the probability that it is from the Freshmen group?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7/40",
+        "rationale": "That uses only one cell (21), not the whole row."
+      },
+      {
+        "id": "B",
+        "text": "2/3",
+        "rationale": "Divide by the grand total, not by the other row."
+      },
+      {
+        "id": "C",
+        "text": "3/5",
+        "rationale": "That is the probability of the Sophomores row."
+      },
+      {
+        "id": "D",
+        "text": "2/5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The Freshmen row totals 48 of 120: 2/5.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "probability",
+      "table",
+      "family:pb_table"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Survey results",
+        "headers": [
+          "",
+          "Yes",
+          "No",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Freshmen",
+            "21",
+            "27",
+            "48"
+          ],
+          [
+            "Sophomores",
+            "38",
+            "34",
+            "72"
+          ],
+          [
+            "Total",
+            "59",
+            "61",
+            "120"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "P=2/5"
   },
   {
     "question_id": "psat89-math-probability-medium-q14",
@@ -715,37 +714,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 12 red, 12 orange, and 7 purple balls. If one of the balls is selected at random, what is the probability that it is not red?",
+    "prompt": "A bag contains 2 white, 14 yellow, and 11 black marbles. If one of the marbles is selected at random, what is the probability that it is white or black?",
     "choices": [
       {
         "id": "A",
-        "text": "19/31",
+        "text": "13/27",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "12/19",
-        "rationale": "Compare favorable to total, not to the rest."
+        "text": "11/27",
+        "rationale": "This counts only the black marbles."
       },
       {
         "id": "C",
-        "text": "12/31",
-        "rationale": "This is the probability of drawing red."
+        "text": "14/27",
+        "rationale": "This is the probability of the third color."
       },
       {
         "id": "D",
-        "text": "19/12",
-        "rationale": "Keep the total in the denominator."
+        "text": "2/27",
+        "rationale": "This counts only the white marbles."
       }
     ],
     "correct_choice": "A",
-    "explanation": "P(not red) = 1 − 12/31 = 19/31.",
+    "explanation": "P(white or black) = (2 + 11)/27 = 13/27.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=19/31"
+    "answer_verification": "P=13/27"
   },
   {
     "question_id": "psat89-math-probability-medium-q15",
@@ -759,38 +758,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A spinner is divided into 5 equal sections, 2 of which are shaded. What is the probability that the spinner lands on a shaded section?",
+    "prompt": "A spinner is divided into 14 equal sections, 6 of which are shaded. What is the probability that the spinner lands on a shaded section?",
     "choices": [
       {
         "id": "A",
-        "text": "3/5",
-        "rationale": "That is the probability of an unshaded section."
+        "text": "1/14",
+        "rationale": "That is the probability of one particular section; 6 are shaded."
       },
       {
         "id": "B",
-        "text": "1/3",
-        "rationale": "There are 5 sections in all."
+        "text": "3/4",
+        "rationale": "This divides by the unshaded sections. Divide by all 14."
       },
       {
         "id": "C",
-        "text": "2/3",
-        "rationale": "Divide by the total number of sections."
+        "text": "3/7",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "2/5",
-        "rationale": "Correct."
+        "text": "4/7",
+        "rationale": "That is the probability of an unshaded section."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "2 of 5 equal sections: 2/5.",
+    "correct_choice": "C",
+    "explanation": "6 of 14 equal sections: 3/7.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "P=2/5"
+    "answer_verification": "P=3/7"
   },
   {
     "question_id": "psat89-math-probability-medium-q16",
@@ -804,34 +803,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "two_way_tables",
-    "prompt": "The table summarizes 85 responses. If one response is selected at random, what is the probability that it is from the Morning group and in the Prefers tea category?",
+    "prompt": "The table summarizes 110 responses. If one response is selected at random, what is the probability that it is from the Adults group and in the Member category?",
     "answer": {
       "type": "numeric",
-      "value": 0.3764705882352941,
+      "value": 0.2545454545454545,
       "accepted": [
-        "32/85"
+        "14/55"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 0.49411764705882355,
-          "note": "That is the whole row, not the single cell."
+          "value": 0.4117647058823529,
+          "note": "This conditions on the column instead of the grand total."
         },
         {
-          "value": 0.8470588235294118,
-          "note": "'And' means the single cell, not the union."
-        },
-        {
-          "value": 0.7619047619047619,
+          "value": 0.4375,
           "note": "This conditions on the row instead of using the grand total."
         },
         {
-          "value": 0.5161290322580645,
-          "note": "This conditions on the column instead of the grand total."
+          "value": 0.9454545454545454,
+          "note": "'And' means the single cell, not the union."
+        },
+        {
+          "value": 0.5818181818181818,
+          "note": "That is the whole row, not the single cell."
         }
       ]
     },
-    "explanation": "The single cell holds 32 of the 85 responses: 32/85.",
+    "explanation": "The single cell holds 28 of the 110 responses: 14/55.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
@@ -845,33 +844,33 @@
         "caption": "Survey results",
         "headers": [
           "",
-          "Prefers tea",
-          "Prefers coffee",
+          "Member",
+          "Non-member",
           "Total"
         ],
         "rows": [
           [
-            "Morning",
-            "32",
-            "10",
-            "42"
+            "Adults",
+            "28",
+            "36",
+            "64"
           ],
           [
-            "Afternoon",
-            "30",
-            "13",
-            "43"
+            "Children",
+            "40",
+            "6",
+            "46"
           ],
           [
             "Total",
-            "62",
-            "23",
-            "85"
+            "68",
+            "42",
+            "110"
           ]
         ]
       }
     },
-    "answer_verification": "P=32/85"
+    "answer_verification": "P=14/55"
   },
   {
     "question_id": "psat89-math-probability-medium-q17",
@@ -885,37 +884,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 8 blue, 2 white, and 4 green marbles. If one of the marbles is chosen at random, what is the probability that it is white?",
+    "prompt": "A bag contains 6 orange, 10 white, and 6 green chips. If one of the chips is chosen at random, what is the probability that it is green?",
     "choices": [
       {
         "id": "A",
-        "text": "1/6",
-        "rationale": "Use the total count in the denominator, not the rest."
-      },
-      {
-        "id": "B",
-        "text": "6/7",
-        "rationale": "This is the probability of NOT drawing that color."
-      },
-      {
-        "id": "C",
-        "text": "1/7",
+        "text": "3/11",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "3/8",
+        "rationale": "This divides by the chips that are not green. Divide by all 22."
+      },
+      {
+        "id": "C",
+        "text": "1/22",
+        "rationale": "This is the probability of one particular chip; 6 of them are green."
+      },
+      {
         "id": "D",
-        "text": "3/14",
-        "rationale": "Recount the favorable outcomes."
+        "text": "8/11",
+        "rationale": "This is the probability that it is not green."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "2 of the 14 marbles are white: 2/14 = 1/7.",
+    "correct_choice": "A",
+    "explanation": "6 of the 22 chips are green: 6/22 = 3/11.",
     "estimated_time_seconds": 75,
     "tags": [
       "probability",
       "family:pb_single"
     ],
-    "answer_verification": "P=1/7"
+    "answer_verification": "P=3/11"
   },
   {
     "question_id": "psat89-math-probability-medium-q18",
@@ -929,31 +928,31 @@
     "version": "1.0.0",
     "question_type": "multi_step_math",
     "subskill": "simple_probability",
-    "prompt": "In a group of 120 visitors, 55 saw the exhibit, 68 bought a ticket online, and 50 do both. If one of the visitors is chosen at random, what is the probability that this person does neither?",
+    "prompt": "In a group of 120 visitors, 40 took the tour, 95 watched the film, and 25 did both. If one of the visitors is chosen at random, what is the probability that this person did neither?",
     "choices": [
       {
         "id": "A",
-        "text": "73/120",
-        "rationale": "That is the probability of doing at least one."
+        "text": "5/24",
+        "rationale": "That is the probability of both."
       },
       {
         "id": "B",
-        "text": "47/120",
-        "rationale": "Correct."
+        "text": "11/12",
+        "rationale": "That is the probability of at least one of the two."
       },
       {
         "id": "C",
-        "text": "97/120",
-        "rationale": "Those who do both were subtracted twice; add 50 back."
+        "text": "2/19",
+        "rationale": "Divide by all 120."
       },
       {
         "id": "D",
-        "text": "5/12",
-        "rationale": "That is the probability of doing both."
+        "text": "1/12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Either or both: 55 + 68 − 50 = 73; neither: 120 − 73 = 47; probability 47/120.",
+    "correct_choice": "D",
+    "explanation": "Either or both: 40 + 95 − 25 = 110; neither: 120 − 110 = 10; probability 1/12.",
     "estimated_time_seconds": 95,
     "tags": [
       "probability",
@@ -961,7 +960,7 @@
       "word-problem",
       "family:pb_conditional_words"
     ],
-    "answer_verification": "total=120,a=55,b=68,both=50"
+    "answer_verification": "total=120,a=40,b=95,both=25"
   },
   {
     "question_id": "psat89-math-probability-medium-q19",
@@ -975,24 +974,23 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "simple_probability",
-    "prompt": "A bag contains 5 orange, 12 black, and 13 purple chips. If one of the chips is chosen at random, what is the probability that it is black?",
+    "prompt": "A bag contains 8 black, 13 red, and 11 blue beads. If one of the beads is chosen at random, what is the probability that it is red?",
     "answer": {
       "type": "numeric",
-      "value": 0.4,
+      "value": 0.40625,
       "accepted": [
-        "2/5",
-        "0.4"
+        "13/32"
       ],
       "tolerance": 0.0
     },
-    "explanation": "12/30 = 2/5.",
+    "explanation": "13/32 = 13/32.",
     "estimated_time_seconds": 80,
     "tags": [
       "probability",
       "grid-in",
       "family:pb_gridin"
     ],
-    "answer_verification": "val=2/5"
+    "answer_verification": "val=13/32"
   },
   {
     "question_id": "psat89-math-probability-medium-q20",
@@ -1006,37 +1004,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "simple_probability",
-    "prompt": "A point is chosen at random inside a rectangle that is 13 by 18. A smaller rectangle 11 by 13 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
+    "prompt": "A point is chosen at random inside a rectangle that is 9 by 19. A smaller rectangle 6 by 18 lies inside it. What is the probability that the point lies inside the smaller rectangle?",
     "choices": [
       {
         "id": "A",
-        "text": "11/13",
-        "rationale": "Use both dimensions (areas)."
+        "text": "7/19",
+        "rationale": "That is the probability of a point outside the small rectangle."
       },
       {
         "id": "B",
-        "text": "7/18",
-        "rationale": "That is the probability of landing OUTSIDE the small rectangle."
+        "text": "6/7",
+        "rationale": "Use areas, not perimeters."
       },
       {
         "id": "C",
-        "text": "11/18",
+        "text": "12/19",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "24/31",
-        "rationale": "Use areas, not perimeters."
+        "text": "2/3",
+        "rationale": "Use both dimensions (areas)."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Probability = area of small/area of large = 143/234 = 11/18.",
+    "explanation": "Probability = area of small/area of large = 108/171 = 12/19.",
     "estimated_time_seconds": 90,
     "tags": [
       "probability",
       "geometric",
       "family:pb_geometric"
     ],
-    "answer_verification": "P=11/18"
+    "answer_verification": "P=12/19"
   }
 ]

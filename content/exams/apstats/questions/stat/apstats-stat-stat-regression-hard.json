@@ -11,27 +11,27 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted fuel used per 100 km = 4 + 2(engine size). An observation with engine size = 5 has a residual of 5. What does this mean?",
+    "prompt": "A least-squares line is predicted number of ice cream cones sold = 12 + 2(temperature). An observation with temperature = 85 has a residual of −9. What does this mean?",
     "choices": [
       {
         "id": "A",
-        "text": "The actual fuel used per 100 km was 5 liters less than the line predicted",
-        "rationale": "Residual = actual − predicted."
+        "text": "The predicted number of ice cream cones sold changes by −9 for each extra degree",
+        "rationale": "That would describe a slope. A residual belongs to one observation."
       },
       {
         "id": "B",
-        "text": "The predicted fuel used per 100 km was 5 liters",
-        "rationale": "The residual is the prediction error."
+        "text": "The actual number of ice cream cones sold was 9 cones more than the line predicted",
+        "rationale": "Residual = actual − predicted."
       },
       {
         "id": "C",
-        "text": "The actual fuel used per 100 km was 5 liters more than the line predicted",
+        "text": "The actual number of ice cream cones sold was 9 cones less than the line predicted",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The slope of the line is 5",
-        "rationale": "A residual belongs to one point."
+        "text": "The number of ice cream cones sold predicted by the line was 9 cones",
+        "rationale": "The residual is the distance from the prediction, not the prediction."
       }
     ],
     "correct_choice": "C",
@@ -43,7 +43,7 @@
       "interpretation",
       "family:rg_predict"
     ],
-    "answer_verification": "The actual fuel used per 100 km was 5 liters more than the line predicted"
+    "answer_verification": "The actual number of ice cream cones sold was 9 cones less than the line predicted"
   },
   {
     "question_id": "apstats-stat-stat-regression-hard-q02",
@@ -57,30 +57,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line, predicted ice cream cones sold = 20 + 8(temperature), was fitted to data with temperature between 15 and 35. Why should it not be used to predict ice cream cones sold when temperature is 175?",
+    "prompt": "A least-squares line, predicted exam score = 40 + 5(hours studied), was fitted to data with hours studied between 2 and 9. Why should it not be used to predict exam score when hours studied is 25?",
     "choices": [
       {
         "id": "A",
-        "text": "The correlation is not exactly 1",
-        "rationale": "That alone does not prevent predictions within the data range."
+        "text": "The slope of the line changes sign outside the range of the data, so the answer is wrong",
+        "rationale": "The equation has one slope everywhere. The trouble is that the pattern may not hold there."
       },
       {
         "id": "B",
-        "text": "The residual at that value is too large",
-        "rationale": "No observation exists there, so there is no residual."
+        "text": "The correlation is not exactly 1, so the line predicts nothing",
+        "rationale": "Predictions inside the range of the data are reasonable without r = 1."
       },
       {
         "id": "C",
-        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
-        "rationale": "Correct."
+        "text": "The residual at that value is known to be too large for the line to be of any use",
+        "rationale": "There is no observation there, so there is no residual."
       },
       {
         "id": "D",
-        "text": "The slope would become negative",
-        "rationale": "The equation's slope does not change."
+        "text": "It is far outside the range of the data, where the linear pattern may not continue",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -88,7 +88,7 @@
       "extrapolation",
       "family:rg_slope"
     ],
-    "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
+    "answer_verification": "It is far outside the range of the data, where the linear pattern may not continue"
   },
   {
     "question_id": "apstats-stat-stat-regression-hard-q03",
@@ -102,38 +102,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A residual plot shows a clear curved (U-shaped) pattern. What does this indicate?",
+    "prompt": "The residual plot for a least-squares line shows points scattered above and below zero with no pattern. What does this show?",
     "choices": [
       {
         "id": "A",
-        "text": "A linear model is not appropriate for the data",
+        "text": "A linear model is appropriate for the data",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The linear model fits well",
-        "rationale": "Review what residuals show about a model."
+        "text": "A curved model is needed, because the points do not line up",
+        "rationale": "Residuals should not line up. A curved pattern in them would call for a curved model."
       },
       {
         "id": "C",
-        "text": "The slope is negative",
-        "rationale": "Review what residuals show about a model."
+        "text": "There is no association between the two variables",
+        "rationale": "It is the residuals that have no pattern, not the original data."
       },
       {
         "id": "D",
-        "text": "The correlation is exactly 0",
-        "rationale": "Review what residuals show about a model."
+        "text": "The correlation is close to 0",
+        "rationale": "The residual plot of a strong linear association also shows no pattern."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Residuals from a good linear fit show no pattern.",
+    "explanation": "Scatter with no pattern means that the line has captured the form of the relationship.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "residual_plot",
       "family:rg_line"
     ],
-    "answer_verification": "A linear model is not appropriate for the data"
+    "answer_verification": "A linear model is appropriate for the data"
   },
   {
     "question_id": "apstats-stat-stat-regression-hard-q04",
@@ -147,300 +147,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A student draws a line by eye through a scatterplot of weekly sales against advertising and then plots the residuals, each observed value minus the value on the line. Which conclusion does the residual plot support?",
+    "prompt": "A least-squares line for predicting energy used (kilojoules) from time on a treadmill is predicted energy used = 100 + 40(time on a treadmill). The graph is the residual plot for the eight workouts in the data. What was the observed energy used for the point with time (minutes) equal to 35?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope of the line is too small: the residuals climb steadily from negative to positive",
-        "rationale": "If the slope were too small, the points would fall below the line at the left and above it at the right."
-      },
-      {
-        "id": "B",
-        "text": "The line fits well: the residuals are scattered above and below zero with no pattern",
-        "rationale": "Residuals from a line that fits are a mix of positive and negative values with no pattern from left to right."
-      },
-      {
-        "id": "C",
-        "text": "The slope of the line is too large: the residuals drop steadily from positive to negative",
-        "rationale": "If the slope were too large, the points would lie above the line at the left and below it at the right."
-      },
-      {
-        "id": "D",
-        "text": "The line is too low: nearly all the residuals are positive",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A line that is too low leaves the points above it, so the residuals (observed minus predicted) are positive. That is what this plot shows.",
-    "estimated_time_seconds": 100,
-    "tags": [
-      "regression",
-      "residual_plot",
-      "statistics",
-      "figure",
-      "graph",
-      "fig:sf_regression",
-      "family:sf_regression"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Residuals: weekly sales and advertising",
-        "x_label": "Advertising (hundreds of dollars)",
-        "y_label": "Residual (units)",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -8.0,
-        "y_max": 8.0,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -8,
-          -6,
-          -4,
-          -2,
-          0,
-          2,
-          4,
-          6,
-          8
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 4.0,
-            "color": "accent"
-          },
-          {
-            "x": 2,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 3,
-            "y": 4.0,
-            "color": "accent"
-          },
-          {
-            "x": 4,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 5,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 6,
-            "y": 4.0,
-            "color": "accent"
-          },
-          {
-            "x": 7,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 8,
-            "y": 4.0,
-            "color": "accent"
-          }
-        ],
-        "hlines": [
-          {
-            "y": 0,
-            "label": ""
-          }
-        ],
-        "alt": "Residual plot of 8 points: (1, 4), (2, 6), (3, 4), (4, 6), (5, 6), (6, 4), (7, 6), (8, 4). A horizontal line marks a residual of 0. Horizontal axis: Advertising (hundreds of dollars). Vertical axis: Residual, −8 to 8."
-      }
-    },
-    "answer_verification": "The line is too low: nearly all the residuals are positive"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-q05",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line is predicted taxi fare = 3 + 2.5(distance). An observation with distance = 7 has a residual of −6. What does this mean?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The predicted taxi fare was 6 dollars",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "B",
-        "text": "The actual taxi fare was 6 dollars less than the line predicted",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The slope of the line is −6",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "D",
-        "text": "The actual taxi fare was 6 dollars more than the line predicted",
-        "rationale": "Residual = actual − predicted."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual",
-      "interpretation",
-      "family:rg_predict"
-    ],
-    "answer_verification": "The actual taxi fare was 6 dollars less than the line predicted"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-q06",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line, predicted weekly sales = 120 + 15(advertising), was fitted to data with advertising between 2 and 10. Why should it not be used to predict weekly sales when advertising is 50?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The correlation is not exactly 1",
-        "rationale": "That alone does not prevent predictions within the data range."
-      },
-      {
-        "id": "B",
-        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "The slope would become negative",
-        "rationale": "The equation's slope does not change."
-      },
-      {
-        "id": "D",
-        "text": "The residual at that value is too large",
-        "rationale": "No observation exists there, so there is no residual."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "extrapolation",
-      "family:rg_slope"
-    ],
-    "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-q07",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "What does the least-squares regression line minimize?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "The number of points off the line",
-        "rationale": "Review what residuals show about a model."
-      },
-      {
-        "id": "B",
-        "text": "The correlation",
-        "rationale": "Review what residuals show about a model."
-      },
-      {
-        "id": "C",
-        "text": "The sum of the squared residuals",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "The sum of the residuals",
-        "rationale": "Review what residuals show about a model."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "That is the definition of least squares.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "statistics",
-      "residual_plot",
-      "family:rg_line"
-    ],
-    "answer_verification": "The sum of the squared residuals"
-  },
-  {
-    "question_id": "apstats-stat-stat-regression-hard-q08",
-    "exam_id": "apstats",
-    "exam_name": "AP Stats",
-    "domain": "statistics_ap",
-    "section": "stat_u5",
-    "skill": "stat_regression",
-    "lesson_id": "apstats-stat-stat-regression-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "regression",
-    "prompt": "A least-squares line for predicting energy used (kilojoules) from time on a treadmill is predicted energy used = 50 + 30(time on a treadmill). The graph is the residual plot for the eight workouts in the data. What was the observed energy used for the point with time (minutes) equal to 30?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "952 kilojoules",
-        "rationale": "A residual is observed minus predicted, so observed = predicted + residual."
-      },
-      {
-        "id": "B",
-        "text": "948 kilojoules",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "48 kilojoules",
-        "rationale": "Put time on a treadmill = 30 into the equation before adding the residual."
-      },
-      {
-        "id": "D",
-        "text": "950 kilojoules",
+        "text": "1,500 kilojoules",
         "rationale": "That is the predicted value. The observed value is the prediction plus the residual."
+      },
+      {
+        "id": "B",
+        "text": "1,498 kilojoules",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "98 kilojoules",
+        "rationale": "Put time on a treadmill = 35 into the equation before adding the residual."
+      },
+      {
+        "id": "D",
+        "text": "1,496 kilojoules",
+        "rationale": "Add the residual once."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The predicted value is 50 + 30(30) = 950 and the residual at 30 is −2. Observed = predicted + residual = 948 kilojoules.",
+    "explanation": "The predicted value is 100 + 40(35) = 1,500 and the residual at 35 is −2. Observed = predicted + residual = 1,498 kilojoules.",
     "estimated_time_seconds": 120,
     "tags": [
       "regression",
@@ -486,42 +217,42 @@
         "points": [
           {
             "x": 5,
-            "y": -1.0,
+            "y": 1.0,
             "color": "accent"
           },
           {
             "x": 10,
-            "y": 2.0,
+            "y": -2.0,
             "color": "accent"
           },
           {
             "x": 15,
-            "y": -2.0,
+            "y": -1.0,
             "color": "accent"
           },
           {
             "x": 20,
-            "y": 1.0,
-            "color": "accent"
-          },
-          {
-            "x": 25,
-            "y": 1.0,
-            "color": "accent"
-          },
-          {
-            "x": 30,
-            "y": -2.0,
-            "color": "accent"
-          },
-          {
-            "x": 35,
             "y": 2.0,
             "color": "accent"
           },
           {
-            "x": 40,
+            "x": 25,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 30,
             "y": -1.0,
+            "color": "accent"
+          },
+          {
+            "x": 35,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 40,
+            "y": 1.0,
             "color": "accent"
           }
         ],
@@ -531,13 +262,13 @@
             "label": ""
           }
         ],
-        "alt": "Residual plot of 8 points: (5, −1), (10, 2), (15, −2), (20, 1), (25, 1), (30, −2), (35, 2), (40, −1). A horizontal line marks a residual of 0. Horizontal axis: Time (minutes). Vertical axis: Residual, −3 to 3."
+        "alt": "Residual plot of 8 points: (5, 1), (10, −2), (15, −1), (20, 2), (25, 2), (30, −1), (35, −2), (40, 1). A horizontal line marks a residual of 0. Horizontal axis: Time (minutes). Vertical axis: Residual, −3 to 3."
       }
     },
-    "answer_verification": "948 kilojoules"
+    "answer_verification": "1,498 kilojoules"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-q09",
+    "question_id": "apstats-stat-stat-regression-hard-q05",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -548,30 +279,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line is predicted ice cream cones sold = 20 + 8(temperature). An observation with temperature = 27 has a residual of 5. What does this mean?",
+    "prompt": "A least-squares line is predicted monthly rent = 300 + 90(size). An observation with size = 19 has a residual of 35. What does this mean?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope of the line is 5",
-        "rationale": "A residual belongs to one point."
-      },
-      {
-        "id": "B",
-        "text": "The predicted ice cream cones sold was 5 cones",
-        "rationale": "The residual is the prediction error."
-      },
-      {
-        "id": "C",
-        "text": "The actual ice cream cones sold was 5 cones less than the line predicted",
+        "text": "The actual monthly rent was 35 dollars less than the line predicted",
         "rationale": "Residual = actual − predicted."
       },
       {
-        "id": "D",
-        "text": "The actual ice cream cones sold was 5 cones more than the line predicted",
+        "id": "B",
+        "text": "The actual monthly rent was 35 dollars more than the line predicted",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The monthly rent predicted by the line was 35 dollars",
+        "rationale": "The residual is the distance from the prediction, not the prediction."
+      },
+      {
+        "id": "D",
+        "text": "The predicted monthly rent changes by 35 for each extra hundred square feet",
+        "rationale": "That would describe a slope. A residual belongs to one observation."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "A negative residual means the point lies below the line; a positive one, above.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -580,10 +311,10 @@
       "interpretation",
       "family:rg_predict"
     ],
-    "answer_verification": "The actual ice cream cones sold was 5 cones more than the line predicted"
+    "answer_verification": "The actual monthly rent was 35 dollars more than the line predicted"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-q10",
+    "question_id": "apstats-stat-stat-regression-hard-q06",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -594,30 +325,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line, predicted exam score = 40 + 5(hours studied), was fitted to data with hours studied between 2 and 9. Why should it not be used to predict exam score when hours studied is 90?",
+    "prompt": "A least-squares line, predicted exam score = 40 + 5(hours studied), was fitted to data with hours studied between 2 and 9. Why should it not be used to predict exam score when hours studied is 40?",
     "choices": [
       {
         "id": "A",
-        "text": "The slope would become negative",
-        "rationale": "The equation's slope does not change."
+        "text": "It is far outside the range of the data, where the linear pattern may not continue",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The residual at that value is too large",
-        "rationale": "No observation exists there, so there is no residual."
+        "text": "The correlation is not exactly 1, so the line predicts nothing",
+        "rationale": "Predictions inside the range of the data are reasonable without r = 1."
       },
       {
         "id": "C",
-        "text": "The correlation is not exactly 1",
-        "rationale": "That alone does not prevent predictions within the data range."
+        "text": "The residual at that value is known to be too large for the line to be of any use",
+        "rationale": "There is no observation there, so there is no residual."
       },
       {
         "id": "D",
-        "text": "That value is far outside the data, and the linear pattern may not continue (extrapolation)",
-        "rationale": "Correct."
+        "text": "The slope of the line changes sign outside the range of the data, so the answer is wrong",
+        "rationale": "The equation has one slope everywhere. The trouble is that the pattern may not hold there."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "A",
     "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -625,10 +356,10 @@
       "extrapolation",
       "family:rg_slope"
     ],
-    "answer_verification": "That value is far outside the data, and the linear pattern may not continue (extrapolation)"
+    "answer_verification": "It is far outside the range of the data, where the linear pattern may not continue"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-q11",
+    "question_id": "apstats-stat-stat-regression-hard-q07",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -639,41 +370,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "What is the sum of the residuals from a least-squares regression line?",
+    "prompt": "In a residual plot, the points are close to zero on the left and spread farther from zero toward the right. What does this say about predictions from the line?",
     "choices": [
       {
         "id": "A",
-        "text": "It depends on the correlation",
-        "rationale": "Review what residuals show about a model."
+        "text": "They are always too high for large values of x",
+        "rationale": "The points lie on both sides of zero, so some predictions are too high and some too low."
       },
       {
         "id": "B",
-        "text": "One",
-        "rationale": "Review what residuals show about a model."
+        "text": "They tend to be less accurate for small values of x",
+        "rationale": "The residuals are smallest there, so the predictions are closest there."
       },
       {
         "id": "C",
-        "text": "Zero",
+        "text": "They tend to be less accurate for large values of x",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The slope",
-        "rationale": "Review what residuals show about a model."
+        "text": "They are equally accurate for all values of x",
+        "rationale": "The spread of the residuals grows from left to right."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Positive and negative residuals balance for the least-squares line.",
+    "explanation": "The size of the residuals shows how far the predictions miss.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "residual_plot",
       "family:rg_line"
     ],
-    "answer_verification": "Zero"
+    "answer_verification": "They tend to be less accurate for large values of x"
   },
   {
-    "question_id": "apstats-stat-stat-regression-hard-q12",
+    "question_id": "apstats-stat-stat-regression-hard-q08",
     "exam_id": "apstats",
     "exam_name": "AP Stats",
     "domain": "statistics_ap",
@@ -684,31 +415,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "regression",
-    "prompt": "A least-squares line for predicting energy used (kilojoules) from time on a treadmill is predicted energy used = 0 + 40(time on a treadmill). The graph is the residual plot for the eight workouts in the data. What was the observed energy used for the point with time (minutes) equal to 10?",
+    "prompt": "A least-squares line for predicting daily heating cost (dollars) from outdoor temperature is predicted daily heating cost = 32 − 0.75(outdoor temperature). The graph is the residual plot for the eight winter days in the data. What was the observed daily heating cost for the point with temperature (°C) equal to 20?",
     "choices": [
       {
         "id": "A",
-        "text": "606 kilojoules",
-        "rationale": "Read the residual and the prediction at 10, not at the next point."
+        "text": "15 dollars",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "412 kilojoules",
-        "rationale": "Add the residual once."
+        "text": "19 dollars",
+        "rationale": "A residual is observed minus predicted, so observed = predicted + residual."
       },
       {
         "id": "C",
-        "text": "812 kilojoules",
-        "rationale": "That is double the answer: check each step of the calculation."
+        "text": "30 dollars",
+        "rationale": "Put outdoor temperature = 20 into the equation before adding the residual."
       },
       {
         "id": "D",
-        "text": "406 kilojoules",
-        "rationale": "Correct."
+        "text": "17 dollars",
+        "rationale": "That is the predicted value. The observed value is the prediction plus the residual."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The predicted value is 0 + 40(10) = 400 and the residual at 10 is 6. Observed = predicted + residual = 406 kilojoules.",
+    "correct_choice": "A",
+    "explanation": "The predicted value is 32 − 0.75(20) = 17 and the residual at 20 is −2. Observed = predicted + residual = 15 dollars.",
     "estimated_time_seconds": 120,
     "tags": [
       "regression",
@@ -724,23 +455,291 @@
       "type": "figure",
       "figure": {
         "kind": "graph",
-        "caption": "Residuals: energy used and time on a treadmill",
-        "x_label": "Time (minutes)",
-        "y_label": "Residual (kilojoules)",
+        "caption": "Residuals: heating cost and outdoor temperature",
+        "x_label": "Temperature (°C)",
+        "y_label": "Residual (dollars)",
         "x_min": 0,
-        "x_max": 40,
+        "x_max": 32,
+        "y_min": -3.0,
+        "y_max": 3.0,
+        "x_ticks": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "points": [
+          {
+            "x": 4,
+            "y": -1.0,
+            "color": "accent"
+          },
+          {
+            "x": 8,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 12,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 16,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 20,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 24,
+            "y": 1.0,
+            "color": "accent"
+          },
+          {
+            "x": 28,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 32,
+            "y": -1.0,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": 0,
+            "label": ""
+          }
+        ],
+        "alt": "Residual plot of 8 points: (4, −1), (8, 2), (12, 1), (16, −2), (20, −2), (24, 1), (28, 2), (32, −1). A horizontal line marks a residual of 0. Horizontal axis: Temperature (°C). Vertical axis: Residual, −3 to 3."
+      }
+    },
+    "answer_verification": "15 dollars"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-q09",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line is predicted height of a tree = 3 + 1.5(age). An observation with age = 16 has a residual of 2.5. What does this mean?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The predicted height of a tree changes by 2.5 for each extra year",
+        "rationale": "That would describe a slope. A residual belongs to one observation."
+      },
+      {
+        "id": "B",
+        "text": "The height of a tree predicted by the line was 2.5 feet",
+        "rationale": "The residual is the distance from the prediction, not the prediction."
+      },
+      {
+        "id": "C",
+        "text": "The actual height of a tree was 2.5 feet more than the line predicted",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "The actual height of a tree was 2.5 feet less than the line predicted",
+        "rationale": "Residual = actual − predicted."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A negative residual means the point lies below the line; a positive one, above.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual",
+      "interpretation",
+      "family:rg_predict"
+    ],
+    "answer_verification": "The actual height of a tree was 2.5 feet more than the line predicted"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-q10",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line, predicted taxi fare = 3 + 2.5(distance), was fitted to data with distance between 1 and 12. Why should it not be used to predict taxi fare when distance is 100?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "The slope of the line changes sign outside the range of the data, so the answer is wrong",
+        "rationale": "The equation has one slope everywhere. The trouble is that the pattern may not hold there."
+      },
+      {
+        "id": "B",
+        "text": "It is far outside the range of the data, where the linear pattern may not continue",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "The correlation is not exactly 1, so the line predicts nothing",
+        "rationale": "Predictions inside the range of the data are reasonable without r = 1."
+      },
+      {
+        "id": "D",
+        "text": "The residual at that value is known to be too large for the line to be of any use",
+        "rationale": "There is no observation there, so there is no residual."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Predicting beyond the range of the explanatory variable is extrapolation and is unreliable.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "extrapolation",
+      "family:rg_slope"
+    ],
+    "answer_verification": "It is far outside the range of the data, where the linear pattern may not continue"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-q11",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "The least-squares line is found for 30 points, and the 30 residuals are added up. What is their sum?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "0, because positive and negative residuals balance",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Any number, because it depends on the correlation",
+        "rationale": "For a least-squares line the sum is 0 whatever the correlation."
+      },
+      {
+        "id": "C",
+        "text": "The slope of the line, because each residual depends on it",
+        "rationale": "The slope and the sum of the residuals are not connected."
+      },
+      {
+        "id": "D",
+        "text": "The smallest value possible, but not 0",
+        "rationale": "It is the sum of the squared residuals that is as small as possible."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The least-squares line passes through (x̄, ȳ), and its residuals always add to 0.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "statistics",
+      "residual_plot",
+      "family:rg_line"
+    ],
+    "answer_verification": "0, because positive and negative residuals balance"
+  },
+  {
+    "question_id": "apstats-stat-stat-regression-hard-q12",
+    "exam_id": "apstats",
+    "exam_name": "AP Stats",
+    "domain": "statistics_ap",
+    "section": "stat_u5",
+    "skill": "stat_regression",
+    "lesson_id": "apstats-stat-stat-regression-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "regression",
+    "prompt": "A least-squares line for predicting weekly sales (units) from advertising is predicted weekly sales = 20 + 15(advertising). The graph is the residual plot for the eight weeks in the data. What was the observed weekly sales for the point with advertising (hundreds of dollars) equal to 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84 units",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "80 units",
+        "rationale": "That is the predicted value. The observed value is the prediction plus the residual."
+      },
+      {
+        "id": "C",
+        "text": "88 units",
+        "rationale": "Add the residual once."
+      },
+      {
+        "id": "D",
+        "text": "76 units",
+        "rationale": "A residual is observed minus predicted, so observed = predicted + residual."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The predicted value is 20 + 15(4) = 80 and the residual at 4 is 4. Observed = predicted + residual = 84 units.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "regression",
+      "residual_plot",
+      "residual",
+      "statistics",
+      "figure",
+      "graph",
+      "fig:sf_regression",
+      "family:sf_regression"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Residuals: weekly sales and advertising",
+        "x_label": "Advertising (hundreds of dollars)",
+        "y_label": "Residual (units)",
+        "x_min": 0,
+        "x_max": 8,
         "y_min": -6.0,
         "y_max": 6.0,
         "x_ticks": [
           0,
+          1,
+          2,
+          3,
+          4,
           5,
-          10,
-          15,
-          20,
-          25,
-          30,
-          35,
-          40
+          6,
+          7,
+          8
         ],
         "y_ticks": [
           -6,
@@ -753,43 +752,43 @@
         ],
         "points": [
           {
+            "x": 1,
+            "y": 2.0,
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": -4.0,
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 4,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
             "x": 5,
+            "y": 4.0,
+            "color": "accent"
+          },
+          {
+            "x": 6,
+            "y": -2.0,
+            "color": "accent"
+          },
+          {
+            "x": 7,
             "y": -4.0,
             "color": "accent"
           },
           {
-            "x": 10,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 15,
-            "y": -4.0,
-            "color": "accent"
-          },
-          {
-            "x": 20,
+            "x": 8,
             "y": 2.0,
-            "color": "accent"
-          },
-          {
-            "x": 25,
-            "y": 2.0,
-            "color": "accent"
-          },
-          {
-            "x": 30,
-            "y": -4.0,
-            "color": "accent"
-          },
-          {
-            "x": 35,
-            "y": 6.0,
-            "color": "accent"
-          },
-          {
-            "x": 40,
-            "y": -4.0,
             "color": "accent"
           }
         ],
@@ -799,9 +798,9 @@
             "label": ""
           }
         ],
-        "alt": "Residual plot of 8 points: (5, −4), (10, 6), (15, −4), (20, 2), (25, 2), (30, −4), (35, 6), (40, −4). A horizontal line marks a residual of 0. Horizontal axis: Time (minutes). Vertical axis: Residual, −6 to 6."
+        "alt": "Residual plot of 8 points: (1, 2), (2, −4), (3, −2), (4, 4), (5, 4), (6, −2), (7, −4), (8, 2). A horizontal line marks a residual of 0. Horizontal axis: Advertising (hundreds of dollars). Vertical axis: Residual, −6 to 6."
       }
     },
-    "answer_verification": "406 kilojoules"
+    "answer_verification": "84 units"
   }
 ]

@@ -238,7 +238,25 @@
       "accepted": [
         "48"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 50,
+          "note": "This is the y-coordinate of the vertex."
+        },
+        {
+          "value": -2,
+          "note": "This leaves out the 50 from the vertex."
+        },
+        {
+          "value": 52,
+          "note": "Check which way the parabola opens."
+        },
+        {
+          "value": -4,
+          "note": "This is the other x-intercept."
+        }
+      ]
     },
     "explanation": "The equation is y = a(x − 1)² + 50. At x = 6, 25a + 50 = 0, so a = −2. At x = 0, y = −2 × 1 + 50 = 48.",
     "estimated_time_seconds": 120,
@@ -266,7 +284,25 @@
       "accepted": [
         "8"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 2,
+          "note": "This is the lesser x-coordinate."
+        },
+        {
+          "value": -2,
+          "note": "The factor x − 2 is 0 at x = 2, not at its opposite."
+        },
+        {
+          "value": -8,
+          "note": "The factor x − 8 is 0 at x = 8, not at its opposite."
+        },
+        {
+          "value": -9,
+          "note": "This is a y-coordinate."
+        }
+      ]
     },
     "explanation": "Setting the right sides equal gives x² − 10x + 16 = 0, which factors as (x − 2)(x − 8) = 0. The x-coordinates are 2 and 8, and the greater is 8.",
     "estimated_time_seconds": 120,
@@ -373,22 +409,38 @@
     "lesson_id": "psat89-math-quadratics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "student_produced",
+    "question_type": "multi_step_math",
     "subskill": "multistep",
-    "prompt": "A rectangular rug has an area of 1180 square feet. Its length is 1 foot less than three times its width. What is its perimeter, in feet?",
-    "answer": {
-      "type": "numeric",
-      "value": 158,
-      "accepted": [
-        "158"
-      ],
-      "tolerance": 0.0
-    },
-    "explanation": "If the width is w, then w(3w − 1) = 1180. The positive solution is w = 20, so the length is 59. The perimeter is 2 × (20 + 59) = 158.",
+    "prompt": "A rectangular patio has an area of 90 square meters. Its length is 3 meters more than three times its width. What is its perimeter, in meters?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "5",
+        "rationale": "This is the width."
+      },
+      {
+        "id": "B",
+        "text": "41",
+        "rationale": "The width is counted twice as well."
+      },
+      {
+        "id": "C",
+        "text": "46",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "23",
+        "rationale": "This adds one length and one width; a perimeter has two of each."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "If the width is w, then w(3w + 3) = 90. The positive solution is w = 5, so the length is 18. The perimeter is 2 × (5 + 18) = 46.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
       "family:ne_dimension"
-    ]
+    ],
+    "answer_verification": "46"
   }
 ]

@@ -11,39 +11,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A rectangle is 33 by 44. What is the length of its diagonal?",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
     "choices": [
       {
         "id": "A",
-        "text": "78",
-        "rationale": "The diagonal is not the average of the sides."
-      },
-      {
-        "id": "B",
-        "text": "54",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "55",
+        "text": "3, 4, 5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "9, 11, 15",
+        "rationale": "9² + 11² = 202, but 15² = 225."
+      },
+      {
+        "id": "C",
+        "text": "6, 12, 13",
+        "rationale": "6² + 12² = 180, but 13² = 169."
+      },
+      {
         "id": "D",
-        "text": "77",
-        "rationale": "Use the Pythagorean theorem."
+        "text": "8, 16, 17",
+        "rationale": "8² + 16² = 320, but 17² = 289."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 33 and 44: √(33² + 44²) = 55.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5², so 3, 4, 5 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
+      "converse",
+      "family:rt_is_right"
     ],
-    "answer_verification": "val=55"
+    "answer_verification": "3,4,5"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0002",
@@ -57,46 +57,43 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 6 and 8. What is its area?",
+    "prompt": "Two right triangles are similar. The smaller has legs 28 and 21. If the longer leg of the larger triangle is 84, what is the length of its hypotenuse?",
     "answer": {
       "type": "numeric",
-      "value": 24,
+      "value": 105,
       "accepted": [
-        "24"
+        "105"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 48,
-          "note": "You forgot the ½."
+          "value": 91,
+          "note": "Scale multiplicatively, not by adding the difference."
         },
         {
-          "value": 30,
-          "note": "The legs are the base and height, not the hypotenuse."
+          "value": 140,
+          "note": "This multiplies by 4. The scale factor is 84/28 = 3."
+        },
+        {
+          "value": 35,
+          "note": "That is the hypotenuse of the smaller triangle."
+        },
+        {
+          "value": 63,
+          "note": "That is the shorter leg of the larger triangle."
         }
       ]
     },
-    "explanation": "Area = ½ × 6 × 8 = 24.",
-    "estimated_time_seconds": 80,
+    "explanation": "Scale factor 84/28 = 3; the smaller triangle's hypotenuse is 35, so the larger's is 105.",
+    "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "right-triangle",
+      "similar",
       "grid-in",
-      "family:ty_rt_area_perimeter"
+      "family:ty_rt_similar"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "6",
-          "b": "8",
-          "c": "10"
-        }
-      }
-    },
-    "answer_verification": "sides 6,8,10"
+    "answer_verification": "val=105"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0003",
@@ -110,39 +107,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 12 and 16. If the longer leg of the larger triangle is 32, what is the length of its hypotenuse?",
+    "prompt": "A right triangle has legs of length 4 and 3. What is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "20",
-        "rationale": "The larger triangle is scaled up."
-      },
-      {
-        "id": "B",
-        "text": "36",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "C",
-        "text": "40",
+        "text": "5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "25",
+        "rationale": "That is the square of the hypotenuse; take the square root."
+      },
+      {
+        "id": "C",
+        "text": "7",
+        "rationale": "You added the legs instead of using a² + b² = c²."
+      },
+      {
         "id": "D",
-        "text": "24",
-        "rationale": "That is the shorter leg of the larger triangle."
+        "text": "12",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Scale factor 32/16 = 2; the smaller triangle's hypotenuse is 20, so the larger's is 40.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "c² = 4² + 3² = 16 + 9 = 25, so c = 5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "similar",
-      "family:rt_similar"
+      "family:rt_pythagorean"
     ],
-    "answer_verification": "val=40"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "4",
+          "b": "3",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 4,3,5"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0004",
@@ -156,39 +164,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A rectangle is 40 by 30. What is the length of its diagonal?",
+    "prompt": "A right triangle has legs of length 8 and 15. What is the length of its hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "49",
-        "rationale": "Arithmetic slip."
+        "text": "23",
+        "rationale": "You added the legs instead of using a² + b² = c²."
       },
       {
         "id": "B",
-        "text": "35",
-        "rationale": "The diagonal is not the average of the sides."
+        "text": "17",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "70",
-        "rationale": "Use the Pythagorean theorem."
+        "text": "289",
+        "rationale": "That is the square of the hypotenuse; take the square root."
       },
       {
         "id": "D",
-        "text": "50",
-        "rationale": "Correct."
+        "text": "120",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 40 and 30: √(40² + 30²) = 50.",
+    "correct_choice": "B",
+    "explanation": "c² = 8² + 15² = 64 + 225 = 289, so c = 17.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
+      "family:rt_pythagorean"
     ],
-    "answer_verification": "val=50"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "8",
+          "b": "15",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 8,15,17"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0005",
@@ -202,31 +221,88 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 6 and 8. If the longer leg of the larger triangle is 48, what is the length of its hypotenuse?",
+    "prompt": "The right triangle shown has legs of length 10 and 24. What is the length of the hypotenuse?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "The larger triangle is scaled up."
+        "text": "240",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
       },
       {
         "id": "B",
-        "text": "50",
-        "rationale": "Scale multiplicatively, not by adding the difference."
+        "text": "676",
+        "rationale": "That is the square of the hypotenuse; take the square root."
       },
       {
         "id": "C",
-        "text": "60",
+        "text": "26",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "36",
-        "rationale": "That is the shorter leg of the larger triangle."
+        "text": "34",
+        "rationale": "You added the legs instead of using a² + b² = c²."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Scale factor 48/8 = 6; the smaller triangle's hypotenuse is 10, so the larger's is 60.",
+    "explanation": "c² = 10² + 24² = 100 + 576 = 676, so c = 26.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "10",
+          "b": "24",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 10,24,26"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0006",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 48 and 14. If the longer leg of the larger triangle is 288, what is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84",
+        "rationale": "That is the shorter leg of the larger triangle."
+      },
+      {
+        "id": "B",
+        "text": "300",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "350",
+        "rationale": "This multiplies by 7. The scale factor is 288/48 = 6."
+      },
+      {
+        "id": "D",
+        "text": "290",
+        "rationale": "Scale multiplicatively, not by adding the difference."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Scale factor 288/48 = 6; the smaller triangle's hypotenuse is 50, so the larger's is 300.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -234,10 +310,362 @@
       "similar",
       "family:rt_similar"
     ],
-    "answer_verification": "val=60"
+    "answer_verification": "val=300"
   },
   {
-    "question_id": "psat-math-right-triangles-easy-b0006",
+    "question_id": "psat-math-right-triangles-easy-b0007",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangle is 5 by 12. What is the length of its diagonal?",
+    "answer": {
+      "type": "numeric",
+      "value": 13,
+      "accepted": [
+        "13"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 8.5,
+          "note": "The diagonal is longer than either side, not the average of the two."
+        },
+        {
+          "value": 169,
+          "note": "That is the square of the diagonal; take the square root."
+        },
+        {
+          "value": 60,
+          "note": "That is the area of the rectangle."
+        },
+        {
+          "value": 17,
+          "note": "That is the way along two sides. The diagonal is shorter."
+        }
+      ]
+    },
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 5 and 12: √(5² + 12²) = 13.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "val=13"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0008",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "9, 13, 15",
+        "rationale": "9² + 13² = 250, but 15² = 225."
+      },
+      {
+        "id": "B",
+        "text": "8, 16, 17",
+        "rationale": "8² + 16² = 320, but 17² = 289."
+      },
+      {
+        "id": "C",
+        "text": "6, 7, 10",
+        "rationale": "6² + 7² = 85, but 10² = 100."
+      },
+      {
+        "id": "D",
+        "text": "3, 4, 5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5², so 3, 4, 5 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "converse",
+      "family:rt_is_right"
+    ],
+    "answer_verification": "3,4,5"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0009",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs of length 5 and 12. What is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "169",
+        "rationale": "That is the square of the hypotenuse; take the square root."
+      },
+      {
+        "id": "B",
+        "text": "13",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "17",
+        "rationale": "You added the legs instead of using a² + b² = c²."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "This multiplies the legs; use the Pythagorean theorem."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "c² = 5² + 12² = 25 + 144 = 169, so c = 13.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_pythagorean"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "5",
+          "b": "12",
+          "c": "?"
+        }
+      }
+    },
+    "answer_verification": "sides 5,12,13"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0010",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field measures 16 meters by 30 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
+    "answer": {
+      "type": "numeric",
+      "value": 34,
+      "accepted": [
+        "34"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 1156,
+          "note": "That is the square of the diagonal; take the square root."
+        },
+        {
+          "value": 46,
+          "note": "That is the way along two sides. The diagonal is shorter."
+        },
+        {
+          "value": 23,
+          "note": "The diagonal is longer than either side, not the average of the two."
+        },
+        {
+          "value": 480,
+          "note": "That is the area of the rectangle."
+        }
+      ]
+    },
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 16 and 30: √(16² + 30²) = 34.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "grid-in",
+      "family:ty_rt_diagonal"
+    ],
+    "answer_verification": "val=34"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0011",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A right triangle has legs 24 and 32 and hypotenuse 40. What is its perimeter?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "384",
+        "rationale": "That is the area."
+      },
+      {
+        "id": "B",
+        "text": "96",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "56",
+        "rationale": "Include the hypotenuse."
+      },
+      {
+        "id": "D",
+        "text": "136",
+        "rationale": "Count each side once."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Perimeter = 24 + 32 + 40 = 96.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "family:rt_area_perimeter"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "24",
+          "b": "32",
+          "c": "40"
+        }
+      }
+    },
+    "answer_verification": "sides 24,32,40"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0012",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 48 and 14. If the longer leg of the larger triangle is 288, what is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "84",
+        "rationale": "That is the shorter leg of the larger triangle."
+      },
+      {
+        "id": "B",
+        "text": "290",
+        "rationale": "Scale multiplicatively, not by adding the difference."
+      },
+      {
+        "id": "C",
+        "text": "50",
+        "rationale": "That is the hypotenuse of the smaller triangle."
+      },
+      {
+        "id": "D",
+        "text": "300",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Scale factor 288/48 = 6; the smaller triangle's hypotenuse is 50, so the larger's is 300.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=300"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0013",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 60 and 11. If the longer leg of the larger triangle is 300, what is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "301",
+        "rationale": "Scale multiplicatively, not by adding the difference."
+      },
+      {
+        "id": "B",
+        "text": "61",
+        "rationale": "That is the hypotenuse of the smaller triangle."
+      },
+      {
+        "id": "C",
+        "text": "305",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "55",
+        "rationale": "That is the shorter leg of the larger triangle."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Scale factor 300/60 = 5; the smaller triangle's hypotenuse is 61, so the larger's is 305.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=305"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0014",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -294,7 +722,7 @@
     "answer_verification": "sides 3,4,5"
   },
   {
-    "question_id": "psat-math-right-triangles-easy-b0007",
+    "question_id": "psat-math-right-triangles-easy-b0015",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -315,16 +743,20 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 90,
-          "note": "That is the perimeter."
-        },
-        {
-          "value": 292,
+          "value": 292.5,
           "note": "The legs are the base and height, not the hypotenuse."
         },
         {
           "value": 540,
           "note": "You forgot the ½."
+        },
+        {
+          "value": 25.5,
+          "note": "Multiply the legs; don't add them."
+        },
+        {
+          "value": 90,
+          "note": "That is the perimeter."
         }
       ]
     },
@@ -351,422 +783,6 @@
     "answer_verification": "sides 15,36,39"
   },
   {
-    "question_id": "psat-math-right-triangles-easy-b0008",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 10 and 24. What is its area?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "130",
-        "rationale": "The legs are the base and height, not the hypotenuse."
-      },
-      {
-        "id": "B",
-        "text": "60",
-        "rationale": "That is the perimeter."
-      },
-      {
-        "id": "C",
-        "text": "240",
-        "rationale": "You forgot the ½."
-      },
-      {
-        "id": "D",
-        "text": "120",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Area = ½ × 10 × 24 = 120.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "10",
-          "b": "24",
-          "c": "26"
-        }
-      }
-    },
-    "answer_verification": "sides 10,24,26"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0009",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 60 and 11. If the longer leg of the larger triangle is 360, what is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "366",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "361",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "C",
-        "text": "66",
-        "rationale": "That is the shorter leg of the larger triangle."
-      },
-      {
-        "id": "D",
-        "text": "61",
-        "rationale": "The larger triangle is scaled up."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Scale factor 360/60 = 6; the smaller triangle's hypotenuse is 61, so the larger's is 366.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=366"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0010",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 12 and 5. What is the length of its hypotenuse?",
-    "answer": {
-      "type": "numeric",
-      "value": 13,
-      "accepted": [
-        "13"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 17,
-          "note": "You added the legs instead of using a² + b² = c²."
-        },
-        {
-          "value": 60,
-          "note": "This multiplies the legs; use the Pythagorean theorem."
-        },
-        {
-          "value": 12,
-          "note": "Off by one; recompute the square root."
-        },
-        {
-          "value": 169,
-          "note": "That is c²; take the square root."
-        }
-      ]
-    },
-    "explanation": "c² = 12² + 5² = 144 + 25 = 169, so c = 13.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "grid-in",
-      "family:ty_rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "12",
-          "b": "5",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 12,5,13"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0011",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs 3 and 4 and hypotenuse 5. What is its perimeter?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "That is the area."
-      },
-      {
-        "id": "C",
-        "text": "12",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Include the hypotenuse."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Perimeter = 3 + 4 + 5 = 12.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_area_perimeter"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "3",
-          "b": "4",
-          "c": "5"
-        }
-      }
-    },
-    "answer_verification": "sides 3,4,5"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0012",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangular field measures 18 meters by 24 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "29",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "21",
-        "rationale": "The diagonal is not the average of the sides."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "Use the Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 18 and 24: √(18² + 24²) = 30.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=30"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0013",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 40 and 9. If the longer leg of the larger triangle is 80, what is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "41",
-        "rationale": "The larger triangle is scaled up."
-      },
-      {
-        "id": "B",
-        "text": "81",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "C",
-        "text": "18",
-        "rationale": "That is the shorter leg of the larger triangle."
-      },
-      {
-        "id": "D",
-        "text": "82",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Scale factor 80/40 = 2; the smaller triangle's hypotenuse is 41, so the larger's is 82.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=82"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0014",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 4 and 3. What is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "12",
-        "rationale": "This multiplies the legs; use the Pythagorean theorem."
-      },
-      {
-        "id": "B",
-        "text": "7",
-        "rationale": "You added the legs instead of using a² + b² = c²."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "Off by one; recompute the square root."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "c² = 4² + 3² = 16 + 9 = 25, so c = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "4",
-          "b": "3",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 4,3,5"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0015",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "pythagorean",
-    "prompt": "A rectangle is 30 by 72. What is the length of its diagonal?",
-    "answer": {
-      "type": "numeric",
-      "value": 78,
-      "accepted": [
-        "78"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 102,
-          "note": "Use the Pythagorean theorem."
-        },
-        {
-          "value": 51,
-          "note": "The diagonal is not the average of the sides."
-        },
-        {
-          "value": 2160,
-          "note": "Don't multiply the sides."
-        }
-      ]
-    },
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 30 and 72: √(30² + 72²) = 78.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "grid-in",
-      "family:ty_rt_diagonal"
-    ],
-    "answer_verification": "val=78"
-  },
-  {
     "question_id": "psat-math-right-triangles-easy-b0016",
     "exam_id": "psat",
     "exam_name": "PSAT",
@@ -778,39 +794,50 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 40 and 9. If the longer leg of the larger triangle is 240, what is the length of its hypotenuse?",
+    "prompt": "A right triangle has legs of length 6 and 8. What is its area?",
     "choices": [
       {
         "id": "A",
-        "text": "41",
-        "rationale": "The larger triangle is scaled up."
+        "text": "30",
+        "rationale": "The legs are the base and height, not the hypotenuse."
       },
       {
         "id": "B",
-        "text": "246",
-        "rationale": "Correct."
+        "text": "48",
+        "rationale": "You forgot the ½."
       },
       {
         "id": "C",
-        "text": "241",
-        "rationale": "Scale multiplicatively, not by adding the difference."
+        "text": "7",
+        "rationale": "Multiply the legs; don't add them."
       },
       {
         "id": "D",
-        "text": "54",
-        "rationale": "That is the shorter leg of the larger triangle."
+        "text": "24",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Scale factor 240/40 = 6; the smaller triangle's hypotenuse is 41, so the larger's is 246.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Area = ½ × 6 × 8 = 24.",
+    "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "similar",
-      "family:rt_similar"
+      "family:rt_area_perimeter"
     ],
-    "answer_verification": "val=246"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "right_triangle",
+        "caption": "Right triangle",
+        "labels": {
+          "a": "6",
+          "b": "8",
+          "c": "10"
+        }
+      }
+    },
+    "answer_verification": "sides 6,8,10"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0017",
@@ -824,31 +851,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A rectangular field measures 10 meters by 24 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
+    "prompt": "A rectangle is 33 by 44. What is the length of its diagonal?",
     "choices": [
       {
         "id": "A",
-        "text": "34",
-        "rationale": "Use the Pythagorean theorem."
+        "text": "1,452",
+        "rationale": "That is the area of the rectangle."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "The diagonal is not the average of the sides."
+        "text": "3,025",
+        "rationale": "That is the square of the diagonal; take the square root."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Arithmetic slip."
+        "text": "55",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "Correct."
+        "text": "77",
+        "rationale": "That is the way along two sides. The diagonal is shorter."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 10 and 24: √(10² + 24²) = 26.",
+    "correct_choice": "C",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 33 and 44: √(33² + 44²) = 55.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
@@ -856,251 +883,10 @@
       "diagonal",
       "family:rt_diagonal"
     ],
-    "answer_verification": "val=26"
+    "answer_verification": "val=55"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0018",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "pythagorean",
-    "prompt": "A rectangle is 55 by 48. What is the length of its diagonal?",
-    "answer": {
-      "type": "numeric",
-      "value": 73,
-      "accepted": [
-        "73"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 103,
-          "note": "Use the Pythagorean theorem."
-        },
-        {
-          "value": 2640,
-          "note": "Don't multiply the sides."
-        },
-        {
-          "value": 104,
-          "note": "The diagonal is not the average of the sides."
-        }
-      ]
-    },
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 55 and 48: √(55² + 48²) = 73.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "grid-in",
-      "family:ty_rt_diagonal"
-    ],
-    "answer_verification": "val=73"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0019",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 4 and 3. If the longer leg of the larger triangle is 20, what is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "C",
-        "text": "5",
-        "rationale": "The larger triangle is scaled up."
-      },
-      {
-        "id": "D",
-        "text": "15",
-        "rationale": "That is the shorter leg of the larger triangle."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Scale factor 20/4 = 5; the smaller triangle's hypotenuse is 5, so the larger's is 25.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=25"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0020",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 5 and 12. What is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Off by one; recompute the square root."
-      },
-      {
-        "id": "C",
-        "text": "60",
-        "rationale": "This multiplies the legs; use the Pythagorean theorem."
-      },
-      {
-        "id": "D",
-        "text": "17",
-        "rationale": "You added the legs instead of using a² + b² = c²."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "c² = 5² + 12² = 25 + 144 = 169, so c = 13.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "family:rt_pythagorean"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "5",
-          "b": "12",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 5,12,13"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0021",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 24 and 18. If the longer leg of the larger triangle is 144, what is the length of its hypotenuse?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "150",
-        "rationale": "Scale multiplicatively, not by adding the difference."
-      },
-      {
-        "id": "B",
-        "text": "30",
-        "rationale": "The larger triangle is scaled up."
-      },
-      {
-        "id": "C",
-        "text": "108",
-        "rationale": "That is the shorter leg of the larger triangle."
-      },
-      {
-        "id": "D",
-        "text": "180",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Scale factor 144/24 = 6; the smaller triangle's hypotenuse is 30, so the larger's is 180.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "similar",
-      "family:rt_similar"
-    ],
-    "answer_verification": "val=180"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0022",
-    "exam_id": "psat",
-    "exam_name": "PSAT",
-    "domain": "math",
-    "section": "geometry_trigonometry",
-    "skill": "right_triangles",
-    "lesson_id": "psat-math-right-triangles-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "pythagorean",
-    "prompt": "A rectangle is 63 by 60. What is the length of its diagonal?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "87",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "86",
-        "rationale": "Arithmetic slip."
-      },
-      {
-        "id": "C",
-        "text": "124",
-        "rationale": "The diagonal is not the average of the sides."
-      },
-      {
-        "id": "D",
-        "text": "123",
-        "rationale": "Use the Pythagorean theorem."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 63 and 60: √(63² + 60²) = 87.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "geometry",
-      "right-triangle",
-      "diagonal",
-      "family:rt_diagonal"
-    ],
-    "answer_verification": "val=87"
-  },
-  {
-    "question_id": "psat-math-right-triangles-easy-b0023",
     "exam_id": "psat",
     "exam_name": "PSAT",
     "domain": "math",
@@ -1121,16 +907,20 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 64,
-          "note": "The diagonal is not the average of the sides."
+          "value": 972,
+          "note": "That is the area of the rectangle."
         },
         {
-          "value": 972,
-          "note": "Don't multiply the sides."
+          "value": 2025,
+          "note": "That is the square of the diagonal; take the square root."
+        },
+        {
+          "value": 31.5,
+          "note": "The diagonal is longer than either side, not the average of the two."
         },
         {
           "value": 63,
-          "note": "Use the Pythagorean theorem."
+          "note": "That is the way along two sides. The diagonal is shorter."
         }
       ]
     },
@@ -1144,6 +934,240 @@
       "family:ty_rt_diagonal"
     ],
     "answer_verification": "val=45"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0019",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field measures 6 meters by 8 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100",
+        "rationale": "That is the square of the diagonal; take the square root."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "That is the way along two sides. The diagonal is shorter."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "That is the area of the rectangle."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 6 and 8: √(6² + 8²) = 10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=10"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0020",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "A rectangular field measures 42 meters by 40 meters. How long, in meters, is a straight path from one corner to the opposite corner?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1,680",
+        "rationale": "That is the area of the rectangle."
+      },
+      {
+        "id": "B",
+        "text": "58",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "3,364",
+        "rationale": "That is the square of the diagonal; take the square root."
+      },
+      {
+        "id": "D",
+        "text": "82",
+        "rationale": "That is the way along two sides. The diagonal is shorter."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 42 and 40: √(42² + 40²) = 58.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "diagonal",
+      "family:rt_diagonal"
+    ],
+    "answer_verification": "val=58"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0021",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8, 15, 16",
+        "rationale": "8² + 15² = 289, but 16² = 256."
+      },
+      {
+        "id": "B",
+        "text": "7, 8, 10",
+        "rationale": "7² + 8² = 113, but 10² = 100."
+      },
+      {
+        "id": "C",
+        "text": "3, 4, 5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "4, 12, 13",
+        "rationale": "4² + 12² = 160, but 13² = 169."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5², so 3, 4, 5 satisfies the Pythagorean theorem.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "converse",
+      "family:rt_is_right"
+    ],
+    "answer_verification": "3,4,5"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0022",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 48 and 14. If the longer leg of the larger triangle is 96, what is the length of its hypotenuse?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "50",
+        "rationale": "That is the hypotenuse of the smaller triangle."
+      },
+      {
+        "id": "C",
+        "text": "98",
+        "rationale": "Scale multiplicatively, not by adding the difference."
+      },
+      {
+        "id": "D",
+        "text": "28",
+        "rationale": "That is the shorter leg of the larger triangle."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Scale factor 96/48 = 2; the smaller triangle's hypotenuse is 50, so the larger's is 100.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "family:rt_similar"
+    ],
+    "answer_verification": "val=100"
+  },
+  {
+    "question_id": "psat-math-right-triangles-easy-b0023",
+    "exam_id": "psat",
+    "exam_name": "PSAT",
+    "domain": "math",
+    "section": "geometry_trigonometry",
+    "skill": "right_triangles",
+    "lesson_id": "psat-math-right-triangles-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "pythagorean",
+    "prompt": "Two right triangles are similar. The smaller has legs 25 and 60. If the longer leg of the larger triangle is 240, what is the length of its hypotenuse?",
+    "answer": {
+      "type": "numeric",
+      "value": 260,
+      "accepted": [
+        "260"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 325,
+          "note": "This multiplies by 5. The scale factor is 240/60 = 4."
+        },
+        {
+          "value": 65,
+          "note": "That is the hypotenuse of the smaller triangle."
+        },
+        {
+          "value": 245,
+          "note": "Scale multiplicatively, not by adding the difference."
+        },
+        {
+          "value": 100,
+          "note": "That is the shorter leg of the larger triangle."
+        }
+      ]
+    },
+    "explanation": "Scale factor 240/60 = 4; the smaller triangle's hypotenuse is 65, so the larger's is 260.",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "geometry",
+      "right-triangle",
+      "similar",
+      "grid-in",
+      "family:ty_rt_similar"
+    ],
+    "answer_verification": "val=260"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0024",
@@ -1161,26 +1185,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "57",
-        "rationale": "Arithmetic slip."
+        "text": "82",
+        "rationale": "That is the way along two sides. The diagonal is shorter."
       },
       {
         "id": "B",
-        "text": "41",
-        "rationale": "The diagonal is not the average of the sides."
+        "text": "58",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "82",
-        "rationale": "Use the Pythagorean theorem."
+        "text": "41",
+        "rationale": "The diagonal is longer than either side, not the average of the two."
       },
       {
         "id": "D",
-        "text": "58",
-        "rationale": "Correct."
+        "text": "1,680",
+        "rationale": "That is the area of the rectangle."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "The diagonal is the hypotenuse of a right triangle with legs 40 and 42: √(40² + 42²) = 58.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -1203,39 +1227,39 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 60 and 11. If the longer leg of the larger triangle is 180, what is the length of its hypotenuse?",
+    "prompt": "Which of the following sets of side lengths could form a right triangle?",
     "choices": [
       {
         "id": "A",
-        "text": "181",
-        "rationale": "Scale multiplicatively, not by adding the difference."
+        "text": "9, 12, 16",
+        "rationale": "9² + 12² = 225, but 16² = 256."
       },
       {
         "id": "B",
-        "text": "183",
-        "rationale": "Correct."
+        "text": "4, 12, 13",
+        "rationale": "4² + 12² = 160, but 13² = 169."
       },
       {
         "id": "C",
-        "text": "61",
-        "rationale": "The larger triangle is scaled up."
+        "text": "7, 15, 17",
+        "rationale": "7² + 15² = 274, but 17² = 289."
       },
       {
         "id": "D",
-        "text": "33",
-        "rationale": "That is the shorter leg of the larger triangle."
+        "text": "3, 4, 5",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Scale factor 180/60 = 3; the smaller triangle's hypotenuse is 61, so the larger's is 183.",
+    "correct_choice": "D",
+    "explanation": "3² + 4² = 9 + 16 = 25 = 5², so 3, 4, 5 satisfies the Pythagorean theorem.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
       "right-triangle",
-      "similar",
-      "family:rt_similar"
+      "converse",
+      "family:rt_is_right"
     ],
-    "answer_verification": "val=183"
+    "answer_verification": "3,4,5"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0026",
@@ -1249,30 +1273,34 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "pythagorean",
-    "prompt": "Two right triangles are similar. The smaller has legs 30 and 40. If the longer leg of the larger triangle is 80, what is the length of its hypotenuse?",
+    "prompt": "Two right triangles are similar. The smaller has legs 33 and 56. If the longer leg of the larger triangle is 168, what is the length of its hypotenuse?",
     "answer": {
       "type": "numeric",
-      "value": 100,
+      "value": 195,
       "accepted": [
-        "100"
+        "195"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 50,
-          "note": "The larger triangle is scaled up."
+          "value": 65,
+          "note": "That is the hypotenuse of the smaller triangle."
         },
         {
-          "value": 90,
+          "value": 177,
           "note": "Scale multiplicatively, not by adding the difference."
         },
         {
-          "value": 60,
+          "value": 260,
+          "note": "This multiplies by 4. The scale factor is 168/56 = 3."
+        },
+        {
+          "value": 99,
           "note": "That is the shorter leg of the larger triangle."
         }
       ]
     },
-    "explanation": "Scale factor 80/40 = 2; the smaller triangle's hypotenuse is 50, so the larger's is 100.",
+    "explanation": "Scale factor 168/56 = 3; the smaller triangle's hypotenuse is 65, so the larger's is 195.",
     "estimated_time_seconds": 85,
     "tags": [
       "geometry",
@@ -1281,7 +1309,7 @@
       "grid-in",
       "family:ty_rt_similar"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "val=195"
   },
   {
     "question_id": "psat-math-right-triangles-easy-b0027",
@@ -1295,49 +1323,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "pythagorean",
-    "prompt": "A right triangle has legs of length 3 and 4. What is the length of its hypotenuse?",
+    "prompt": "A rectangle is 42 by 40. What is the length of its diagonal?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
+        "text": "58",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Off by one; recompute the square root."
+        "text": "41",
+        "rationale": "The diagonal is longer than either side, not the average of the two."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "1,680",
+        "rationale": "That is the area of the rectangle."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "82",
+        "rationale": "That is the way along two sides. The diagonal is shorter."
       }
     ],
     "correct_choice": "A",
-    "explanation": "c² = 3² + 4² = 9 + 16 = 25, so c = 5.",
+    "explanation": "The diagonal is the hypotenuse of a right triangle with legs 42 and 40: √(42² + 40²) = 58.",
     "estimated_time_seconds": 80,
     "tags": [
       "geometry",
       "right-triangle",
-      "family:rt_pythagorean"
+      "diagonal",
+      "family:rt_diagonal"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "right_triangle",
-        "caption": "Right triangle",
-        "labels": {
-          "a": "3",
-          "b": "4",
-          "c": "?"
-        }
-      }
-    },
-    "answer_verification": "sides 3,4,5"
+    "answer_verification": "val=58"
   }
 ]

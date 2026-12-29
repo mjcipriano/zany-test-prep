@@ -10,40 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "bernoulli",
-    "prompt": "A large open tank of water has a small hole in its side, 1.8 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
+    "subskill": "continuity",
+    "prompt": "Water flows through a pipe whose diameter narrows to 1/2 of its original value. What happens to the speed of the water?",
     "choices": [
       {
         "id": "A",
-        "text": "6 m/s",
+        "text": "It becomes four times as fast",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "18 m/s",
-        "rationale": "Take the square root: v² = 2gh."
+        "text": "It becomes twice as fast",
+        "rationale": "The cross-sectional area depends on the square of the diameter."
       },
       {
         "id": "C",
-        "text": "4.24 m/s",
-        "rationale": "v = √(2gh)."
+        "text": "It stays the same",
+        "rationale": "The same volume must pass each point every second."
       },
       {
         "id": "D",
-        "text": "36 m/s",
-        "rationale": "That is v²."
+        "text": "It becomes 1/4 as fast",
+        "rationale": "Narrower pipes carry faster flow; wider pipes carry slower flow."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·1.8) = 6 m/s.",
+    "explanation": "Area is proportional to diameter², so the area changes by a factor of 4, and by A₁v₁ = A₂v₂ the speed changes by the same factor in the opposite sense.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "bernoulli",
-      "torricelli",
-      "family:fl_bernoulli"
+      "continuity",
+      "family:fl_continuity"
     ],
-    "answer_verification": "val=6 m/s"
+    "answer_verification": "It becomes four times as fast"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0002",
@@ -56,39 +55,142 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 1 m/s through a pipe of cross-sectional area 0.01 m². What volume of water passes through the pipe in 100 s?",
+    "subskill": "continuity",
+    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the diameter of each part of the pipe and the speed of the water in the wide part. How fast does the water move through the narrow part?",
     "choices": [
       {
         "id": "A",
-        "text": "2 m³",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "3 m/s",
+        "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
       },
       {
         "id": "B",
-        "text": "10 m³",
-        "rationale": "Check the decimal places."
+        "text": "6 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "100 m³",
-        "rationale": "Include the cross-sectional area."
+        "text": "0.375 m/s",
+        "rationale": "The water speeds up where the pipe narrows."
       },
       {
         "id": "D",
-        "text": "1 m³",
-        "rationale": "Correct."
+        "text": "0.75 m/s",
+        "rationale": "The water speeds up where the pipe narrows."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Q = Av = 0.01 m³/s, so in 100 s the volume is 1 m³.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 2, so the area falls by a factor of 4 and the speed rises to (4)(1.5) = 6 m/s.",
+    "estimated_time_seconds": 90,
     "tags": [
       "fluids",
       "flow",
-      "family:fl_flow_rate"
+      "continuity",
+      "figure",
+      "diagram",
+      "fig:pf_pipe",
+      "family:pf_flow_figures"
     ],
-    "answer_verification": "val=1 m³"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "width": 300,
+        "height": 144,
+        "elements": [
+          {
+            "type": "polygon",
+            "points": [
+              [
+                20,
+                46
+              ],
+              [
+                120,
+                46
+              ],
+              [
+                170,
+                68
+              ],
+              [
+                280,
+                68
+              ],
+              [
+                280,
+                94
+              ],
+              [
+                170,
+                94
+              ],
+              [
+                120,
+                116
+              ],
+              [
+                20,
+                116
+              ]
+            ],
+            "fill": "accent"
+          },
+          {
+            "type": "arrow",
+            "from": [
+              40,
+              81
+            ],
+            "to": [
+              104,
+              81
+            ]
+          },
+          {
+            "type": "arrow",
+            "from": [
+              190,
+              81
+            ],
+            "to": [
+              262,
+              81
+            ]
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 32,
+            "text": "diameter 6 cm",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 70,
+            "y": 130,
+            "text": "v = 1.5 m/s",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 54,
+            "text": "diameter 3 cm",
+            "size": "s"
+          },
+          {
+            "type": "text",
+            "x": 225,
+            "y": 108,
+            "text": "v = ?",
+            "size": "s"
+          }
+        ],
+        "alt": "diameter 6 cm and v = 1.5 m/s in the wide part; diameter 3 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+      }
+    },
+    "answer_verification": "6 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0003",
@@ -102,31 +204,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "bernoulli",
-    "prompt": "A large open tank of water has a small hole in its side, 0.05 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
+    "prompt": "A large open tank of water has a small hole in its side, 0.2 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "0.71 m/s",
-        "rationale": "v = √(2gh)."
+        "text": "2 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.5 m/s",
-        "rationale": "Take the square root: v² = 2gh."
+        "text": "1 m/s",
+        "rationale": "That is half of the answer. Look for a factor of ½ too many."
       },
       {
         "id": "C",
-        "text": "2 m/s",
-        "rationale": "Recheck each factor in the calculation."
+        "text": "4 m/s",
+        "rationale": "That is v²."
       },
       {
         "id": "D",
-        "text": "1 m/s",
-        "rationale": "Correct."
+        "text": "1.41 m/s",
+        "rationale": "v = √(2gh)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·0.05) = 1 m/s.",
+    "correct_choice": "A",
+    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·0.2) = 2 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
@@ -134,7 +236,7 @@
       "torricelli",
       "family:fl_bernoulli"
     ],
-    "answer_verification": "val=1 m/s"
+    "answer_verification": "val=2 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0004",
@@ -147,39 +249,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows through a pipe whose diameter widens to 3 times its original value. What happens to the speed of the water?",
+    "subskill": "bernoulli",
+    "prompt": "A large open tank of water has a small hole in its side, 1.25 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "It becomes 1/3 as fast",
-        "rationale": "The cross-sectional area depends on the square of the diameter."
+        "text": "3.54 m/s",
+        "rationale": "v = √(2gh)."
       },
       {
         "id": "B",
-        "text": "It becomes nine times as fast",
-        "rationale": "Narrower pipes carry faster flow; wider pipes carry slower flow."
+        "text": "12.5 m/s",
+        "rationale": "Take the square root: v² = 2gh."
       },
       {
         "id": "C",
-        "text": "It stays the same",
-        "rationale": "The same volume must pass each point every second."
+        "text": "25 m/s",
+        "rationale": "That is v²."
       },
       {
         "id": "D",
-        "text": "It becomes 1/9 as fast",
+        "text": "5 m/s",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Area is proportional to diameter², so the area changes by a factor of 9, and by A₁v₁ = A₂v₂ the speed changes by the same factor in the opposite sense.",
+    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·1.25) = 5 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "continuity",
-      "family:fl_continuity"
+      "bernoulli",
+      "torricelli",
+      "family:fl_bernoulli"
     ],
-    "answer_verification": "It becomes 1/9 as fast"
+    "answer_verification": "val=5 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0005",
@@ -193,38 +296,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "flow_rate",
-    "prompt": "Water flows at 5 m/s through a pipe of cross-sectional area 0.02 m². What volume of water passes through the pipe in 60 s?",
+    "prompt": "Water flows at 6 m/s through a pipe of cross-sectional area 0.01 m². What volume of water passes through the pipe in 20 s?",
     "choices": [
       {
         "id": "A",
-        "text": "3 m³",
-        "rationale": "Recheck each factor in the calculation."
-      },
-      {
-        "id": "B",
-        "text": "6 m³",
+        "text": "1.2 m³",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "0.06 m³",
+        "rationale": "That is the volume per second; multiply by the time."
+      },
+      {
         "id": "C",
-        "text": "60 m³",
+        "text": "12 m³",
         "rationale": "Check the decimal places."
       },
       {
         "id": "D",
-        "text": "300 m³",
+        "text": "120 m³",
         "rationale": "Include the cross-sectional area."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Q = Av = 0.1 m³/s, so in 60 s the volume is 6 m³.",
+    "correct_choice": "A",
+    "explanation": "Q = Av = 0.06 m³/s, so in 20 s the volume is 1.2 m³.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "flow",
       "family:fl_flow_rate"
     ],
-    "answer_verification": "val=6 m³"
+    "answer_verification": "val=1.2 m³"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0006",
@@ -238,39 +341,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "flow_rate",
-    "prompt": "Water flows at 4 m/s through a pipe of cross-sectional area 0.05 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
+    "prompt": "Water flows at 5 m/s through a pipe of cross-sectional area 0.001 m². What volume of water passes through the pipe in 10 s?",
     "choices": [
       {
         "id": "A",
-        "text": "20 kg",
-        "rationale": "Multiply by 1,000 kg/m³."
+        "text": "0.5 m³",
+        "rationale": "Check the decimal places."
       },
       {
         "id": "B",
-        "text": "4000 kg",
-        "rationale": "Include the cross-sectional area."
+        "text": "0.05 m³",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "0.2 kg",
-        "rationale": "That is the volume in cubic meters; multiply by the density."
+        "text": "50 m³",
+        "rationale": "Include the cross-sectional area."
       },
       {
         "id": "D",
-        "text": "200 kg",
-        "rationale": "Correct."
+        "text": "0.005 m³",
+        "rationale": "That is the volume per second; multiply by the time."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume per second = Av = 0.2 m³; mass = ρ × volume = (1,000)(0.2) = 200 kg.",
+    "correct_choice": "B",
+    "explanation": "Q = Av = 0.005 m³/s, so in 10 s the volume is 0.05 m³.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "flow",
-      "mass",
       "family:fl_flow_rate"
     ],
-    "answer_verification": "val=200 kg"
+    "answer_verification": "val=0.05 m³"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0007",
@@ -288,392 +390,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "96 m/s",
-        "rationale": "The area depends on the square of the diameter, not on its cube."
-      },
-      {
-        "id": "B",
-        "text": "6 m/s",
-        "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
-      },
-      {
-        "id": "C",
-        "text": "48 m/s",
+        "text": "18 m/s",
         "rationale": "That is double the answer: check each step of the calculation."
       },
       {
-        "id": "D",
-        "text": "24 m/s",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 4, so the area falls by a factor of 16 and the speed rises to (16)(1.5) = 24 m/s.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "fluids",
-      "flow",
-      "continuity",
-      "figure",
-      "diagram",
-      "fig:pf_pipe",
-      "family:pf_flow_figures"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "diagram",
-        "width": 300,
-        "height": 144,
-        "elements": [
-          {
-            "type": "polygon",
-            "points": [
-              [
-                20,
-                46
-              ],
-              [
-                120,
-                46
-              ],
-              [
-                170,
-                68
-              ],
-              [
-                280,
-                68
-              ],
-              [
-                280,
-                94
-              ],
-              [
-                170,
-                94
-              ],
-              [
-                120,
-                116
-              ],
-              [
-                20,
-                116
-              ]
-            ],
-            "fill": "accent"
-          },
-          {
-            "type": "arrow",
-            "from": [
-              40,
-              81
-            ],
-            "to": [
-              104,
-              81
-            ]
-          },
-          {
-            "type": "arrow",
-            "from": [
-              190,
-              81
-            ],
-            "to": [
-              262,
-              81
-            ]
-          },
-          {
-            "type": "text",
-            "x": 70,
-            "y": 32,
-            "text": "diameter 20 cm",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 70,
-            "y": 130,
-            "text": "v = 1.5 m/s",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 225,
-            "y": 54,
-            "text": "diameter 5 cm",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 225,
-            "y": 108,
-            "text": "v = ?",
-            "size": "s"
-          }
-        ],
-        "alt": "diameter 20 cm and v = 1.5 m/s in the wide part; diameter 5 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
-      }
-    },
-    "answer_verification": "24 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0008",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 5 m/s through a pipe of cross-sectional area 0.05 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "25 kg",
-        "rationale": "Multiply by 1,000 kg/m³."
-      },
-      {
         "id": "B",
-        "text": "250 kg",
-        "rationale": "Correct."
+        "text": "27 m/s",
+        "rationale": "The area depends on the square of the diameter, not on its cube."
       },
       {
         "id": "C",
-        "text": "5000 kg",
-        "rationale": "Include the cross-sectional area."
-      },
-      {
-        "id": "D",
-        "text": "0.25 kg",
-        "rationale": "That is the volume in cubic meters; multiply by the density."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Volume per second = Av = 0.25 m³; mass = ρ × volume = (1,000)(0.25) = 250 kg.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "flow",
-      "mass",
-      "family:fl_flow_rate"
-    ],
-    "answer_verification": "val=250 kg"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0009",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "bernoulli",
-    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It equals 2g, so g = 15 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "It equals g, so g = 7.5 m/s²",
-        "rationale": "Bernoulli's equation gives v² = 2gh, so the slope of v² against h is 2g."
-      },
-      {
-        "id": "C",
-        "text": "It equals g/2, so g = 7.5 m/s²",
-        "rationale": "Bernoulli's equation gives v² = 2gh, so the slope is 2g."
-      },
-      {
-        "id": "D",
-        "text": "It equals 2g, so g = 7.5 m/s²",
-        "rationale": "If the slope is 2g, then g is half of the slope."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Between the surface and the hole, Bernoulli's equation gives ρgh = ½ρv², so v² = 2gh: a graph of v² against h has slope 2g. The slope is 18 m²/s² ÷ 0.6 m = 30 m/s², so g = 15 m/s².",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "fluids",
-      "experiment",
-      "best_fit",
-      "slope",
-      "figure",
-      "graph",
-      "fig:pf_lab_tank",
-      "family:pf_flow_figures"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Speed squared of water leaving a tank",
-        "x_label": "Height of surface above hole (m)",
-        "y_label": "Speed squared (m²/s²)",
-        "x_min": 0,
-        "x_max": 0.6,
-        "y_min": 0,
-        "y_max": 18.0,
-        "x_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4,
-          0.5,
-          0.6
-        ],
-        "y_ticks": [
-          0,
-          6,
-          12,
-          18
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                0.0
-              ],
-              [
-                0.6,
-                18.0
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 0.1,
-            "y": 1.8,
-            "color": "accent"
-          },
-          {
-            "x": 0.2,
-            "y": 7.2,
-            "color": "accent"
-          },
-          {
-            "x": 0.3,
-            "y": 10.2,
-            "color": "accent"
-          },
-          {
-            "x": 0.4,
-            "y": 10.8,
-            "color": "accent"
-          },
-          {
-            "x": 0.5,
-            "y": 15.0,
-            "color": "accent"
-          },
-          {
-            "x": 0.6,
-            "y": 18.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 6 points: (0.1, 1.8), (0.2, 7.2), (0.3, 10.2), (0.4, 10.8), (0.5, 15), (0.6, 18). The line runs from (0, 0) to (0.6, 18). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 18."
-      }
-    },
-    "answer_verification": "It equals 2g, so g = 15 m/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0010",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.005 m². What volume of water passes through the pipe in 10 s?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "30 m³",
-        "rationale": "Include the cross-sectional area."
-      },
-      {
-        "id": "B",
-        "text": "0.015 m³",
-        "rationale": "That is the volume per second; multiply by the time."
-      },
-      {
-        "id": "C",
-        "text": "0.15 m³",
+        "text": "9 m/s",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1.5 m³",
-        "rationale": "Check the decimal places."
+        "text": "3 m/s",
+        "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Q = Av = 0.015 m³/s, so in 10 s the volume is 0.15 m³.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "flow",
-      "family:fl_flow_rate"
-    ],
-    "answer_verification": "val=0.15 m³"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0011",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the diameter of each part of the pipe and the speed of the water in the wide part. How fast does the water move through the narrow part?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16 m/s",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "4 m/s",
-        "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
-      },
-      {
-        "id": "C",
-        "text": "0.25 m/s",
-        "rationale": "The water speeds up where the pipe narrows."
-      },
-      {
-        "id": "D",
-        "text": "0.062 m/s",
-        "rationale": "The water speeds up where the pipe narrows."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 4, so the area falls by a factor of 16 and the speed rises to (16)(1) = 16 m/s.",
+    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 3, so the area falls by a factor of 9 and the speed rises to (9)(1) = 9 m/s.",
     "estimated_time_seconds": 90,
     "tags": [
       "fluids",
@@ -755,7 +492,7 @@
             "type": "text",
             "x": 70,
             "y": 32,
-            "text": "diameter 16 cm",
+            "text": "diameter 12 cm",
             "size": "s"
           },
           {
@@ -780,13 +517,286 @@
             "size": "s"
           }
         ],
-        "alt": "diameter 16 cm and v = 1 m/s in the wide part; diameter 4 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+        "alt": "diameter 12 cm and v = 1 m/s in the wide part; diameter 4 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
       }
     },
-    "answer_verification": "16 m/s"
+    "answer_verification": "9 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0008",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 5 m/s through a pipe of cross-sectional area 0.005 m². What volume of water passes through the pipe in 60 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15 m³",
+        "rationale": "Check the decimal places."
+      },
+      {
+        "id": "B",
+        "text": "0.025 m³",
+        "rationale": "That is the volume per second; multiply by the time."
+      },
+      {
+        "id": "C",
+        "text": "1.5 m³",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "300 m³",
+        "rationale": "Include the cross-sectional area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Q = Av = 0.025 m³/s, so in 60 s the volume is 1.5 m³.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "flow",
+      "family:fl_flow_rate"
+    ],
+    "answer_verification": "val=1.5 m³"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0009",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 6 m/s through a pipe of cross-sectional area 0.002 m². What volume of water passes through the pipe in 20 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2.4 m³",
+        "rationale": "Check the decimal places."
+      },
+      {
+        "id": "B",
+        "text": "0.012 m³",
+        "rationale": "That is the volume per second; multiply by the time."
+      },
+      {
+        "id": "C",
+        "text": "0.24 m³",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "120 m³",
+        "rationale": "Include the cross-sectional area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Q = Av = 0.012 m³/s, so in 20 s the volume is 0.24 m³.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "flow",
+      "family:fl_flow_rate"
+    ],
+    "answer_verification": "val=0.24 m³"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0010",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "bernoulli",
+    "prompt": "A large open tank of water has a small hole in its side, 0.45 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3 m/s",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "4.5 m/s",
+        "rationale": "Take the square root: v² = 2gh."
+      },
+      {
+        "id": "C",
+        "text": "9 m/s",
+        "rationale": "That is v²."
+      },
+      {
+        "id": "D",
+        "text": "2.12 m/s",
+        "rationale": "v = √(2gh)."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·0.45) = 3 m/s.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "bernoulli",
+      "torricelli",
+      "family:fl_bernoulli"
+    ],
+    "answer_verification": "val=3 m/s"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0011",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 2 m/s through a pipe of cross-sectional area 0.02 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "40 kg",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "2000 kg",
+        "rationale": "Include the cross-sectional area."
+      },
+      {
+        "id": "C",
+        "text": "4 kg",
+        "rationale": "Multiply by 1,000 kg/m³."
+      },
+      {
+        "id": "D",
+        "text": "0.04 kg",
+        "rationale": "That is the volume in cubic meters; multiply by the density."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Volume per second = Av = 0.04 m³; mass = ρ × volume = (1,000)(0.04) = 40 kg.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "flow",
+      "mass",
+      "family:fl_flow_rate"
+    ],
+    "answer_verification": "val=40 kg"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0012",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 6 m/s through a pipe of cross-sectional area 0.002 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12 kg",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "0.012 kg",
+        "rationale": "That is the volume in cubic meters; multiply by the density."
+      },
+      {
+        "id": "C",
+        "text": "6000 kg",
+        "rationale": "Include the cross-sectional area."
+      },
+      {
+        "id": "D",
+        "text": "1.2 kg",
+        "rationale": "Multiply by 1,000 kg/m³."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Volume per second = Av = 0.012 m³; mass = ρ × volume = (1,000)(0.012) = 12 kg.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "flow",
+      "mass",
+      "family:fl_flow_rate"
+    ],
+    "answer_verification": "val=12 kg"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0013",
+    "exam_id": "apphysics1",
+    "exam_name": "AP Physics 1",
+    "domain": "physics",
+    "section": "fluids",
+    "skill": "fluid_flow",
+    "lesson_id": "apphysics1-phys-fluid-flow-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.002 m². What volume of water passes through the pipe in 10 s?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30 m³",
+        "rationale": "Include the cross-sectional area."
+      },
+      {
+        "id": "B",
+        "text": "0.06 m³",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "0.6 m³",
+        "rationale": "Check the decimal places."
+      },
+      {
+        "id": "D",
+        "text": "0.006 m³",
+        "rationale": "That is the volume per second; multiply by the time."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Q = Av = 0.006 m³/s, so in 10 s the volume is 0.06 m³.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "fluids",
+      "flow",
+      "family:fl_flow_rate"
+    ],
+    "answer_verification": "val=0.06 m³"
+  },
+  {
+    "question_id": "apphysics1-phys-fluid-flow-medium-b0014",
     "exam_id": "apphysics1",
     "exam_name": "AP Physics 1",
     "domain": "physics",
@@ -801,27 +811,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "24 m/s",
-        "rationale": "The area depends on the square of the diameter, not on its cube."
-      },
-      {
-        "id": "B",
-        "text": "6 m/s",
+        "text": "1.5 m/s",
         "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
       },
       {
+        "id": "B",
+        "text": "13.5 m/s",
+        "rationale": "The area depends on the square of the diameter, not on its cube."
+      },
+      {
         "id": "C",
-        "text": "12 m/s",
-        "rationale": "Correct."
+        "text": "9.0 m/s",
+        "rationale": "That is double the answer: check each step of the calculation."
       },
       {
         "id": "D",
-        "text": "120 m/s",
-        "rationale": "That is ten times too large: check the decimal point."
+        "text": "4.5 m/s",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 2, so the area falls by a factor of 4 and the speed rises to (4)(3) = 12 m/s.",
+    "correct_choice": "D",
+    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 3, so the area falls by a factor of 9 and the speed rises to (9)(0.5) = 4.5 m/s.",
     "estimated_time_seconds": 90,
     "tags": [
       "fluids",
@@ -903,14 +913,14 @@
             "type": "text",
             "x": 70,
             "y": 32,
-            "text": "diameter 4 cm",
+            "text": "diameter 6 cm",
             "size": "s"
           },
           {
             "type": "text",
             "x": 70,
             "y": 130,
-            "text": "v = 3 m/s",
+            "text": "v = 0.5 m/s",
             "size": "s"
           },
           {
@@ -928,182 +938,10 @@
             "size": "s"
           }
         ],
-        "alt": "diameter 4 cm and v = 3 m/s in the wide part; diameter 2 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
+        "alt": "diameter 6 cm and v = 0.5 m/s in the wide part; diameter 2 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
       }
     },
-    "answer_verification": "12 m/s"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0013",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "bernoulli",
-    "prompt": "In a laboratory on another planet, water runs out of a small hole in the side of a tall open tank. Students measure the speed of the water leaving the hole for six heights of the water's surface above the hole, and plot the square of the speed against that height. The graph shows their points and the best-fit line. What does the slope of the best-fit line equal, and what is the acceleration due to gravity g on this planet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "It equals g/2, so g = 60 m/s²",
-        "rationale": "Bernoulli's equation gives v² = 2gh, so the slope is 2g."
-      },
-      {
-        "id": "B",
-        "text": "It equals g, so g = 7.5 m/s²",
-        "rationale": "Bernoulli's equation gives v² = 2gh, so the slope of v² against h is 2g."
-      },
-      {
-        "id": "C",
-        "text": "It equals 2g, so g = 15 m/s²",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "It equals g, so g = 30 m/s²",
-        "rationale": "Bernoulli's equation gives v² = 2gh, so the slope of v² against h is 2g."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Between the surface and the hole, Bernoulli's equation gives ρgh = ½ρv², so v² = 2gh: a graph of v² against h has slope 2g. The slope is 18 m²/s² ÷ 0.6 m = 30 m/s², so g = 15 m/s².",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "fluids",
-      "experiment",
-      "best_fit",
-      "slope",
-      "figure",
-      "graph",
-      "fig:pf_lab_tank",
-      "family:pf_flow_figures"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Speed squared of water leaving a tank",
-        "x_label": "Height of surface above hole (m)",
-        "y_label": "Speed squared (m²/s²)",
-        "x_min": 0,
-        "x_max": 0.6,
-        "y_min": 0,
-        "y_max": 18.0,
-        "x_ticks": [
-          0,
-          0.1,
-          0.2,
-          0.3,
-          0.4,
-          0.5,
-          0.6
-        ],
-        "y_ticks": [
-          0,
-          6,
-          12,
-          18
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                0.0
-              ],
-              [
-                0.6,
-                18.0
-              ]
-            ],
-            "color": "ink"
-          }
-        ],
-        "points": [
-          {
-            "x": 0.1,
-            "y": 4.2,
-            "color": "accent"
-          },
-          {
-            "x": 0.2,
-            "y": 3.6,
-            "color": "accent"
-          },
-          {
-            "x": 0.3,
-            "y": 10.2,
-            "color": "accent"
-          },
-          {
-            "x": 0.4,
-            "y": 12.0,
-            "color": "accent"
-          },
-          {
-            "x": 0.5,
-            "y": 15.0,
-            "color": "accent"
-          },
-          {
-            "x": 0.6,
-            "y": 18.0,
-            "color": "accent"
-          }
-        ],
-        "alt": "Scatterplot of 6 points: (0.1, 4.2), (0.2, 3.6), (0.3, 10.2), (0.4, 12), (0.5, 15), (0.6, 18). The line runs from (0, 0) to (0.6, 18). Horizontal axis: Height of surface above hole (m), 0 to 0.6. Vertical axis: Speed squared (m²/s²), 0 to 18."
-      }
-    },
-    "answer_verification": "It equals 2g, so g = 15 m/s²"
-  },
-  {
-    "question_id": "apphysics1-phys-fluid-flow-medium-b0014",
-    "exam_id": "apphysics1",
-    "exam_name": "AP Physics 1",
-    "domain": "physics",
-    "section": "fluids",
-    "skill": "fluid_flow",
-    "lesson_id": "apphysics1-phys-fluid-flow-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.01 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0.03 kg",
-        "rationale": "That is the volume in cubic meters; multiply by the density."
-      },
-      {
-        "id": "B",
-        "text": "3 kg",
-        "rationale": "Multiply by 1,000 kg/m³."
-      },
-      {
-        "id": "C",
-        "text": "30 kg",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "3000 kg",
-        "rationale": "Include the cross-sectional area."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Volume per second = Av = 0.03 m³; mass = ρ × volume = (1,000)(0.03) = 30 kg.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "fluids",
-      "flow",
-      "mass",
-      "family:fl_flow_rate"
-    ],
-    "answer_verification": "val=30 kg"
+    "answer_verification": "4.5 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0015",
@@ -1116,40 +954,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "flow_rate",
-    "prompt": "Water flows at 5 m/s through a pipe of cross-sectional area 0.01 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
+    "subskill": "bernoulli",
+    "prompt": "A large open tank of water has a small hole in its side, 2.45 m below the water surface. With what speed does water leave the hole? Use g = 10 m/s².",
     "choices": [
       {
         "id": "A",
-        "text": "5 kg",
-        "rationale": "Multiply by 1,000 kg/m³."
+        "text": "7 m/s",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0.05 kg",
-        "rationale": "That is the volume in cubic meters; multiply by the density."
+        "text": "49 m/s",
+        "rationale": "That is v²."
       },
       {
         "id": "C",
-        "text": "5000 kg",
-        "rationale": "Include the cross-sectional area."
+        "text": "24.5 m/s",
+        "rationale": "Take the square root: v² = 2gh."
       },
       {
         "id": "D",
-        "text": "50 kg",
-        "rationale": "Correct."
+        "text": "4.95 m/s",
+        "rationale": "v = √(2gh)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Volume per second = Av = 0.05 m³; mass = ρ × volume = (1,000)(0.05) = 50 kg.",
+    "correct_choice": "A",
+    "explanation": "Bernoulli's equation between the surface and the hole gives v = √(2gh) = √(2·10·2.45) = 7 m/s.",
     "estimated_time_seconds": 80,
     "tags": [
       "fluids",
-      "flow",
-      "mass",
-      "family:fl_flow_rate"
+      "bernoulli",
+      "torricelli",
+      "family:fl_bernoulli"
     ],
-    "answer_verification": "val=50 kg"
+    "answer_verification": "val=7 m/s"
   },
   {
     "question_id": "apphysics1-phys-fluid-flow-medium-b0016",
@@ -1162,141 +1000,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "continuity",
-    "prompt": "Water flows steadily through a level pipe that narrows, filling it completely. The diagram, which is not drawn to scale, gives the diameter of each part of the pipe and the speed of the water in the wide part. How fast does the water move through the narrow part?",
+    "subskill": "flow_rate",
+    "prompt": "Water flows at 3 m/s through a pipe of cross-sectional area 0.02 m². What mass of water passes a point in the pipe each second? The density of water is 1,000 kg/m³.",
     "choices": [
       {
         "id": "A",
-        "text": "27 m/s",
-        "rationale": "Correct."
+        "text": "6 kg",
+        "rationale": "Multiply by 1,000 kg/m³."
       },
       {
         "id": "B",
-        "text": "9 m/s",
-        "rationale": "The area depends on the square of the diameter, so the speed rises by the square of the ratio."
+        "text": "0.06 kg",
+        "rationale": "That is the volume in cubic meters; multiply by the density."
       },
       {
         "id": "C",
-        "text": "1 m/s",
-        "rationale": "The water speeds up where the pipe narrows."
+        "text": "60 kg",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.333 m/s",
-        "rationale": "The water speeds up where the pipe narrows."
+        "text": "3000 kg",
+        "rationale": "Include the cross-sectional area."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A₁v₁ = A₂v₂, and area is proportional to diameter squared. The diameter falls by a factor of 3, so the area falls by a factor of 9 and the speed rises to (9)(3) = 27 m/s.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "Volume per second = Av = 0.06 m³; mass = ρ × volume = (1,000)(0.06) = 60 kg.",
+    "estimated_time_seconds": 80,
     "tags": [
       "fluids",
       "flow",
-      "continuity",
-      "figure",
-      "diagram",
-      "fig:pf_pipe",
-      "family:pf_flow_figures"
+      "mass",
+      "family:fl_flow_rate"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "diagram",
-        "width": 300,
-        "height": 144,
-        "elements": [
-          {
-            "type": "polygon",
-            "points": [
-              [
-                20,
-                46
-              ],
-              [
-                120,
-                46
-              ],
-              [
-                170,
-                68
-              ],
-              [
-                280,
-                68
-              ],
-              [
-                280,
-                94
-              ],
-              [
-                170,
-                94
-              ],
-              [
-                120,
-                116
-              ],
-              [
-                20,
-                116
-              ]
-            ],
-            "fill": "accent"
-          },
-          {
-            "type": "arrow",
-            "from": [
-              40,
-              81
-            ],
-            "to": [
-              104,
-              81
-            ]
-          },
-          {
-            "type": "arrow",
-            "from": [
-              190,
-              81
-            ],
-            "to": [
-              262,
-              81
-            ]
-          },
-          {
-            "type": "text",
-            "x": 70,
-            "y": 32,
-            "text": "diameter 3 cm",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 70,
-            "y": 130,
-            "text": "v = 3 m/s",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 225,
-            "y": 54,
-            "text": "diameter 1 cm",
-            "size": "s"
-          },
-          {
-            "type": "text",
-            "x": 225,
-            "y": 108,
-            "text": "v = ?",
-            "size": "s"
-          }
-        ],
-        "alt": "diameter 3 cm and v = 3 m/s in the wide part; diameter 1 cm and v = ? in the narrow part. A level pipe narrows from left to right, and arrows show the water flowing from the wide part into the narrow part."
-      }
-    },
-    "answer_verification": "27 m/s"
+    "answer_verification": "val=60 kg"
   }
 ]

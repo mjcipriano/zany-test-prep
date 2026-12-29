@@ -10,39 +10,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sinusoidal",
-    "prompt": "What is the period of f(x) = 2cos(πx/3) + 7?",
+    "subskill": "periodic",
+    "prompt": "A periodic function f has the period 9. It is decreasing for 4 < x < 10 and increasing for 10 < x < 13. On which of these intervals is f decreasing?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "The period is 2π divided by the coefficient of x."
+        "text": "17 < x < 23",
+        "rationale": "Half a period is not enough. The behavior repeats after 9."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Divide 2π by π/k."
+        "text": "10 < x < 16",
+        "rationale": "Move the interval by whole periods, multiples of 9."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "That is the amplitude."
+        "text": "19 < x < 22",
+        "rationale": "Going back by 9 leads to 10 < x < 13, where f is increasing."
       },
       {
         "id": "D",
-        "text": "6",
+        "text": "13 < x < 19",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Period = 2π ÷ (π/3) = 6.",
-    "estimated_time_seconds": 80,
+    "explanation": "Everything f does on 4 < x < 10 it does again 9 units later, and again after that. 4 + 1·9 = 13 and 10 + 1·9 = 19.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "trig",
-      "period",
-      "family:tf_sinusoid"
+      "periodic",
+      "family:pd_period"
     ],
-    "answer_verification": "val=6"
+    "answer_verification": "13 < x < 19"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q02",
@@ -56,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sinusoidal",
-    "prompt": "The depth of water at a dock varies sinusoidally between a minimum of 3 feet and a maximum of 29 feet, completing one cycle every 4 hours, and is at its midline and rising at t = 0. Which function models it?",
+    "prompt": "What is the period of f(x) = 2sin(πx/8) + 1?",
     "choices": [
       {
         "id": "A",
-        "text": "13sin(4t) + 16",
-        "rationale": "A period of 4 needs the coefficient 2π/4."
-      },
-      {
-        "id": "B",
-        "text": "13cos(πt/2) + 16",
-        "rationale": "Cosine starts at its maximum, not at the midline."
-      },
-      {
-        "id": "C",
-        "text": "13sin(πt/2) + 16",
+        "text": "16",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "8",
+        "rationale": "The period is 2π divided by the coefficient of x."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "That is the amplitude."
+      },
+      {
         "id": "D",
-        "text": "16sin(πt/2) + 13",
-        "rationale": "The amplitude multiplies the sine; the midline is added."
+        "text": "4",
+        "rationale": "Divide 2π by π/8. That divides 8 by 2."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Amplitude 13, midline 16, and coefficient 2π/4 = π/2; sine starts at the midline going up.",
+    "correct_choice": "A",
+    "explanation": "Period = 2π ÷ (π/8) = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "trig",
-      "model",
-      "family:tf_model"
+      "period",
+      "family:tf_sinusoid"
     ],
-    "answer_verification": "13sin(πt/2) + 16"
+    "answer_verification": "val=16"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q03",
@@ -100,40 +99,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_function",
-    "prompt": "What is the smallest positive value of x at which the graph of f(x) = tan(6x) has a vertical asymptote?",
+    "subskill": "sine_cosine_graphs",
+    "prompt": "Which describes the graph of f(θ) = cos θ for π/2 < θ < π?",
     "choices": [
       {
         "id": "A",
-        "text": "x = π/12",
-        "rationale": "Correct."
+        "text": "Increasing and concave up",
+        "rationale": "cos θ goes from 0 to −1."
       },
       {
         "id": "B",
-        "text": "x = 3π",
-        "rationale": "Divide π/2 by the coefficient of x."
+        "text": "Increasing and concave down",
+        "rationale": "cos θ goes from 0 to −1, and the graph lies below its midline there."
       },
       {
         "id": "C",
-        "text": "x = π/2",
-        "rationale": "The coefficient of x shifts the asymptotes."
+        "text": "Decreasing and concave up",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x = π/6",
-        "rationale": "That is a zero of the function, where the graph crosses the x-axis."
+        "text": "Decreasing and concave down",
+        "rationale": "cos θ is negative there, so the graph lies below its midline and bends upward, back toward it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "tan u is undefined when u = π/2. Setting 6x = π/2 gives x = π/12.",
+    "correct_choice": "C",
+    "explanation": "cos θ goes from 0 at π/2 to −1 at π. Where the graph lies above its midline it is concave down, and below it concave up.",
     "estimated_time_seconds": 80,
     "tags": [
       "trig",
-      "tangent",
-      "asymptotes",
-      "family:ts_tangent"
+      "sinusoid",
+      "concavity",
+      "family:sg_circle"
     ],
-    "answer_verification": "x = π/12"
+    "answer_verification": "Decreasing and concave up"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q04",
@@ -147,296 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sinusoidal",
-    "prompt": "The graph of the sinusoidal function f is shown. What is the period of f?",
+    "prompt": "The height of a seat on a Ferris wheel varies sinusoidally between a minimum of 1 meter and a maximum of 19 meters, completing one cycle every 4 minutes, and is at its midline and rising at t = 0. Which function models it?",
     "choices": [
       {
         "id": "A",
-        "text": "3π",
-        "rationale": "That is the width of the part of the graph shown."
-      },
-      {
-        "id": "B",
-        "text": "4π",
-        "rationale": "One period runs from a high point to the next high point."
-      },
-      {
-        "id": "C",
-        "text": "2π",
+        "text": "9sin(πt/2) + 10",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10sin(πt/2) + 9",
+        "rationale": "The amplitude multiplies the sine; the midline is added."
+      },
+      {
+        "id": "C",
+        "text": "9sin(4t) + 10",
+        "rationale": "A period of 4 needs the coefficient 2π/4."
+      },
+      {
         "id": "D",
-        "text": "π",
-        "rationale": "That is the distance from a high point to the next low point: half a period."
+        "text": "9cos(πt/2) + 10",
+        "rationale": "Cosine starts at its maximum, not at the midline."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "One full cycle, for example from one high point to the next, has width 2π.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "Amplitude 9, midline 10, and coefficient 2π/4 = π/2; sine starts at the midline going up.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
       "trig",
-      "sinusoid",
-      "period",
-      "family:pg_sinusoid"
+      "model",
+      "family:tf_model"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 9.425,
-        "y_min": -5,
-        "y_max": 1,
-        "x_ticks": [
-          0,
-          {
-            "value": 1.5707963267948966,
-            "label": "π/2"
-          },
-          {
-            "value": 3.141592653589793,
-            "label": "π"
-          },
-          {
-            "value": 4.71238898038469,
-            "label": "3π/2"
-          },
-          {
-            "value": 6.283185307179586,
-            "label": "2π"
-          },
-          {
-            "value": 7.853981633974483,
-            "label": "5π/2"
-          },
-          {
-            "value": 9.42477796076938,
-            "label": "3π"
-          }
-        ],
-        "y_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1
-        ],
-        "lines": [
-          {
-            "label": "",
-            "points": [
-              [
-                0,
-                -4
-              ],
-              [
-                0.196,
-                -3.962
-              ],
-              [
-                0.393,
-                -3.848
-              ],
-              [
-                0.589,
-                -3.663
-              ],
-              [
-                0.785,
-                -3.414
-              ],
-              [
-                0.982,
-                -3.111
-              ],
-              [
-                1.178,
-                -2.765
-              ],
-              [
-                1.374,
-                -2.39
-              ],
-              [
-                1.571,
-                -2
-              ],
-              [
-                1.767,
-                -1.61
-              ],
-              [
-                1.963,
-                -1.235
-              ],
-              [
-                2.16,
-                -0.889
-              ],
-              [
-                2.356,
-                -0.586
-              ],
-              [
-                2.553,
-                -0.337
-              ],
-              [
-                2.749,
-                -0.152
-              ],
-              [
-                2.945,
-                -0.038
-              ],
-              [
-                3.142,
-                0
-              ],
-              [
-                3.338,
-                -0.038
-              ],
-              [
-                3.534,
-                -0.152
-              ],
-              [
-                3.731,
-                -0.337
-              ],
-              [
-                3.927,
-                -0.586
-              ],
-              [
-                4.123,
-                -0.889
-              ],
-              [
-                4.32,
-                -1.235
-              ],
-              [
-                4.516,
-                -1.61
-              ],
-              [
-                4.712,
-                -2
-              ],
-              [
-                4.909,
-                -2.39
-              ],
-              [
-                5.105,
-                -2.765
-              ],
-              [
-                5.301,
-                -3.111
-              ],
-              [
-                5.498,
-                -3.414
-              ],
-              [
-                5.694,
-                -3.663
-              ],
-              [
-                5.89,
-                -3.848
-              ],
-              [
-                6.087,
-                -3.962
-              ],
-              [
-                6.283,
-                -4
-              ],
-              [
-                6.48,
-                -3.962
-              ],
-              [
-                6.676,
-                -3.848
-              ],
-              [
-                6.872,
-                -3.663
-              ],
-              [
-                7.069,
-                -3.414
-              ],
-              [
-                7.265,
-                -3.111
-              ],
-              [
-                7.461,
-                -2.765
-              ],
-              [
-                7.658,
-                -2.39
-              ],
-              [
-                7.854,
-                -2
-              ],
-              [
-                8.05,
-                -1.61
-              ],
-              [
-                8.247,
-                -1.235
-              ],
-              [
-                8.443,
-                -0.889
-              ],
-              [
-                8.639,
-                -0.586
-              ],
-              [
-                8.836,
-                -0.337
-              ],
-              [
-                9.032,
-                -0.152
-              ],
-              [
-                9.228,
-                -0.038
-              ],
-              [
-                9.425,
-                0
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "alt": "Wave with heights −4 at x = 0, −2 at x = π/2, 0 at x = π, −2 at x = 3π/2, −4 at x = 2π, −2 at x = 5π/2, 0 at x = 3π; it is a smooth sinusoid whose high and low points are among these. Horizontal axis: x, 0 to 3π, marked every π/2. Vertical axis: y, −5 to 1, grid lines every 1."
-      }
-    },
-    "answer_verification": "2π"
+    "answer_verification": "9sin(πt/2) + 10"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q05",
@@ -449,408 +190,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_function",
-    "prompt": "The graph of f, a transformation of the tangent function, is shown with its vertical asymptotes dashed. Which equation defines f?",
+    "subskill": "phase_shift",
+    "prompt": "What are the features of f(θ) = 9 cos((1/2)(θ + π/6)) − 5?",
     "choices": [
       {
         "id": "A",
-        "text": "f(x) = 2tan(x) + 1",
-        "rationale": "Correct."
+        "text": "Amplitude 9, period 4π, phase shift π/6, midline y = −5",
+        "rationale": "The inside is 0 at θ = −π/6, so the graph is shifted to the left."
       },
       {
         "id": "B",
-        "text": "f(x) = 2tan(x/2) + 1",
-        "rationale": "The period is π divided by the coefficient of x, and the graph's period is π."
+        "text": "Amplitude 9, period 1/2, phase shift −π/6, midline y = −5",
+        "rationale": "1/2 is the coefficient of θ. The period is 2π divided by it."
       },
       {
         "id": "C",
-        "text": "f(x) = 2tan(2x) + 1",
-        "rationale": "The period is π divided by the coefficient of x, and the graph's period is π."
+        "text": "Amplitude 9, period 4π, phase shift −π/6, midline y = −5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "f(x) = −2tan(x) + 1",
-        "rationale": "Check whether each branch rises or falls from left to right."
+        "text": "Amplitude 9, period π, phase shift −π/6, midline y = −5",
+        "rationale": "The period is 2π divided by 1/2, not multiplied by it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The period is π, so the coefficient of x is π ÷ π = 1. The center of the middle branch is (0, 1), and the marked point (π/4, 3) is 2 above it, which fits f(x) = 2tan(x) + 1.",
-    "estimated_time_seconds": 120,
+    "correct_choice": "C",
+    "explanation": "The amplitude is |9| = 9, the period 2π ÷ 1/2 = 4π, and the midline y = −5. The inside, θ + π/6, is 0 at θ = −π/6: a phase shift of −π/6.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "graph",
       "trig",
-      "tangent",
-      "equation",
-      "graph",
-      "family:pg_tangent"
+      "sinusoid",
+      "phase-shift",
+      "family:ss_shift"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -2.357,
-        "x_max": 2.357,
-        "y_min": -5,
-        "y_max": 5,
-        "x_ticks": [
-          {
-            "value": -2.356194490192345,
-            "label": "−3π/4"
-          },
-          {
-            "value": -1.5707963267948966,
-            "label": "−π/2"
-          },
-          {
-            "value": -0.7853981633974483,
-            "label": "−π/4"
-          },
-          {
-            "value": 0.0,
-            "label": "0"
-          },
-          {
-            "value": 0.7853981633974483,
-            "label": "π/4"
-          },
-          {
-            "value": 1.5707963267948966,
-            "label": "π/2"
-          },
-          {
-            "value": 2.356194490192345,
-            "label": "3π/4"
-          }
-        ],
-        "y_ticks": [
-          -5,
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lines": [
-          {
-            "label": "",
-            "segments": [
-              [
-                [
-                  -2.356,
-                  3
-                ],
-                [
-                  -2.307,
-                  3.21
-                ],
-                [
-                  -2.258,
-                  3.44
-                ],
-                [
-                  -2.209,
-                  3.7
-                ],
-                [
-                  -2.16,
-                  3.99
-                ],
-                [
-                  -2.111,
-                  4.34
-                ],
-                [
-                  -2.062,
-                  4.74
-                ],
-                [
-                  -2.034,
-                  5
-                ]
-              ],
-              [
-                [
-                  -1.249,
-                  -5
-                ],
-                [
-                  -1.227,
-                  -4.59
-                ],
-                [
-                  -1.178,
-                  -3.83
-                ],
-                [
-                  -1.129,
-                  -3.23
-                ],
-                [
-                  -1.08,
-                  -2.74
-                ],
-                [
-                  -1.031,
-                  -2.34
-                ],
-                [
-                  -0.982,
-                  -1.99
-                ],
-                [
-                  -0.933,
-                  -1.7
-                ],
-                [
-                  -0.884,
-                  -1.44
-                ],
-                [
-                  -0.834,
-                  -1.21
-                ],
-                [
-                  -0.785,
-                  -1
-                ],
-                [
-                  -0.736,
-                  -0.81
-                ],
-                [
-                  -0.687,
-                  -0.64
-                ],
-                [
-                  -0.638,
-                  -0.48
-                ],
-                [
-                  -0.589,
-                  -0.34
-                ],
-                [
-                  -0.54,
-                  -0.2
-                ],
-                [
-                  -0.491,
-                  -0.07
-                ],
-                [
-                  -0.442,
-                  0.05
-                ],
-                [
-                  -0.393,
-                  0.17
-                ],
-                [
-                  -0.344,
-                  0.28
-                ],
-                [
-                  -0.295,
-                  0.39
-                ],
-                [
-                  -0.245,
-                  0.5
-                ],
-                [
-                  -0.196,
-                  0.6
-                ],
-                [
-                  -0.147,
-                  0.7
-                ],
-                [
-                  -0.098,
-                  0.8
-                ],
-                [
-                  -0.049,
-                  0.9
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  0.049,
-                  1.1
-                ],
-                [
-                  0.098,
-                  1.2
-                ],
-                [
-                  0.147,
-                  1.3
-                ],
-                [
-                  0.196,
-                  1.4
-                ],
-                [
-                  0.245,
-                  1.5
-                ],
-                [
-                  0.295,
-                  1.61
-                ],
-                [
-                  0.344,
-                  1.72
-                ],
-                [
-                  0.393,
-                  1.83
-                ],
-                [
-                  0.442,
-                  1.95
-                ],
-                [
-                  0.491,
-                  2.07
-                ],
-                [
-                  0.54,
-                  2.2
-                ],
-                [
-                  0.589,
-                  2.34
-                ],
-                [
-                  0.638,
-                  2.48
-                ],
-                [
-                  0.687,
-                  2.64
-                ],
-                [
-                  0.736,
-                  2.81
-                ],
-                [
-                  0.785,
-                  3
-                ],
-                [
-                  0.834,
-                  3.21
-                ],
-                [
-                  0.884,
-                  3.44
-                ],
-                [
-                  0.933,
-                  3.7
-                ],
-                [
-                  0.982,
-                  3.99
-                ],
-                [
-                  1.031,
-                  4.34
-                ],
-                [
-                  1.08,
-                  4.74
-                ],
-                [
-                  1.107,
-                  5
-                ]
-              ],
-              [
-                [
-                  1.893,
-                  -5
-                ],
-                [
-                  1.914,
-                  -4.59
-                ],
-                [
-                  1.963,
-                  -3.83
-                ],
-                [
-                  2.013,
-                  -3.23
-                ],
-                [
-                  2.062,
-                  -2.74
-                ],
-                [
-                  2.111,
-                  -2.34
-                ],
-                [
-                  2.16,
-                  -1.99
-                ],
-                [
-                  2.209,
-                  -1.7
-                ],
-                [
-                  2.258,
-                  -1.44
-                ],
-                [
-                  2.307,
-                  -1.21
-                ],
-                [
-                  2.356,
-                  -1
-                ]
-              ]
-            ],
-            "curve": true,
-            "color": "accent",
-            "label_at": "none"
-          }
-        ],
-        "points": [
-          {
-            "x": 0.7853981633974483,
-            "y": 3,
-            "color": "ink"
-          }
-        ],
-        "vlines": [
-          {
-            "x": -1.5707963267948966,
-            "label": ""
-          },
-          {
-            "x": 1.5707963267948966,
-            "label": ""
-          }
-        ],
-        "alt": "Tangent-shaped curve through (0, 1) and (π/4, 3), rising from left to right in each branch, with dashed vertical asymptotes at x = −π/2 and x = π/2. The point (π/4, 3) is marked. Horizontal axis: x, −3π/4 to 3π/4, marked every π/4. Vertical axis: y, −5 to 5."
-      }
-    },
-    "answer_verification": "f(x) = 2tan(x) + 1"
+    "answer_verification": "Amplitude 9, period 4π, phase shift −π/6, midline y = −5"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q06",
@@ -863,39 +236,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sinusoidal",
-    "prompt": "What is the period of f(x) = 6sin(πx/6) + 8?",
+    "subskill": "frequency",
+    "prompt": "What is the frequency of f(x) = 7 cos(2πx) + 8?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "The period is 2π divided by the coefficient of x."
+        "text": "4",
+        "rationale": "Divide the coefficient of x by 2π. Do not multiply it by 2."
       },
       {
         "id": "B",
-        "text": "15",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "2",
+        "rationale": "Divide the coefficient of x by 2π. Do not leave out the 2."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Divide 2π by π/k."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "7",
+        "rationale": "That is the amplitude."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Period = 2π ÷ (π/6) = 12.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The period is 2π ÷ 2π = 1, and the frequency is its reciprocal, 1.",
+    "estimated_time_seconds": 70,
     "tags": [
       "trig",
-      "period",
-      "family:tf_sinusoid"
+      "frequency",
+      "family:sf_frequency"
     ],
-    "answer_verification": "val=12"
+    "answer_verification": "1"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q07",
@@ -908,39 +281,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sinusoidal",
-    "prompt": "The height of a seat on a Ferris wheel varies sinusoidally between a minimum of 20 meters and a maximum of 40 meters, completing one cycle every 12 hours, and is at its midline and rising at t = 0. Which function models it?",
+    "subskill": "tangent_function",
+    "prompt": "What is the smallest positive value of x at which the graph of f(x) = tan(2x) has a vertical asymptote?",
     "choices": [
       {
         "id": "A",
-        "text": "10sin(πt/6) + 30",
+        "text": "x = π/4",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "30sin(πt/6) + 10",
-        "rationale": "The amplitude multiplies the sine; the midline is added."
+        "text": "x = π",
+        "rationale": "Divide π/2 by the coefficient of x. Do not multiply."
       },
       {
         "id": "C",
-        "text": "10sin(12t) + 30",
-        "rationale": "A period of 12 needs the coefficient 2π/12."
+        "text": "x = π/2",
+        "rationale": "That is a zero of the function, where the graph crosses the x-axis."
       },
       {
         "id": "D",
-        "text": "10cos(πt/6) + 30",
-        "rationale": "Cosine starts at its maximum, not at the midline."
+        "text": "x = 3π/4",
+        "rationale": "There is an asymptote there too, but not the first one."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Amplitude 10, midline 30, and coefficient 2π/12 = π/6; sine starts at the midline going up.",
+    "explanation": "tan u is undefined when u = π/2. Setting 2x = π/2 gives x = π/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "trig",
-      "model",
-      "family:tf_model"
+      "tangent",
+      "asymptotes",
+      "family:ts_tangent"
     ],
-    "answer_verification": "10sin(πt/6) + 30"
+    "answer_verification": "x = π/4"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q08",
@@ -953,40 +327,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "tangent_function",
-    "prompt": "What is the smallest positive value of x at which the graph of f(x) = tan(x/2) has a vertical asymptote?",
+    "subskill": "reciprocal_functions",
+    "prompt": "Where are the vertical asymptotes of the graph of f(x) = cot(2x)?",
     "choices": [
       {
         "id": "A",
-        "text": "x = π",
-        "rationale": "Correct."
+        "text": "x = 2kπ, for every integer k",
+        "rationale": "Divide by 2. Do not multiply."
       },
       {
         "id": "B",
-        "text": "x = π/4",
-        "rationale": "Divide π/2 by the coefficient of x."
+        "text": "x = kπ/2, for every integer k",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x = π/2",
-        "rationale": "The coefficient of x shifts the asymptotes."
+        "text": "x = kπ, for every integer k",
+        "rationale": "sin(2x) is 0 twice in every period of its own, so these are only half of them."
       },
       {
         "id": "D",
-        "text": "x = 2π",
-        "rationale": "That is a zero of the function, where the graph crosses the x-axis."
+        "text": "x = π/4 + kπ/2, for every integer k",
+        "rationale": "There sin(2x) is not 0. cot(2x) has sin(2x) underneath."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "tan u is undefined when u = π/2. Setting x/2 = π/2 gives x = π.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "cot(2x) has sin(2x) in the denominator, and that is 0 where 2x is a multiple of π. Divide by 2.",
+    "estimated_time_seconds": 90,
     "tags": [
       "trig",
-      "tangent",
+      "reciprocal",
       "asymptotes",
-      "family:ts_tangent"
+      "family:rc_reciprocal"
     ],
-    "answer_verification": "x = π"
+    "answer_verification": "x = kπ/2, for every integer k"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q09",
@@ -1004,26 +378,26 @@
     "choices": [
       {
         "id": "A",
+        "text": "2π",
+        "rationale": "One period runs from a high point to the next high point."
+      },
+      {
+        "id": "B",
         "text": "π/4",
         "rationale": "That is one quarter of a period: the distance from the midline to the next high or low point."
       },
       {
-        "id": "B",
+        "id": "C",
         "text": "π",
         "rationale": "Correct."
       },
       {
-        "id": "C",
+        "id": "D",
         "text": "π/2",
         "rationale": "That is the distance from a high point to the next low point: half a period."
-      },
-      {
-        "id": "D",
-        "text": "2π",
-        "rationale": "One period runs from a high point to the next high point."
       }
     ],
-    "correct_choice": "B",
+    "correct_choice": "C",
     "explanation": "One full cycle, for example from one high point to the next, has width π.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -1042,8 +416,8 @@
         "y_label": "y",
         "x_min": 0,
         "x_max": 4.713,
-        "y_min": -1,
-        "y_max": 3,
+        "y_min": -2,
+        "y_max": 2,
         "x_ticks": [
           0,
           {
@@ -1072,11 +446,11 @@
           }
         ],
         "y_ticks": [
+          -2,
           -1,
           0,
           1,
-          2,
-          3
+          2
         ],
         "lines": [
           {
@@ -1084,199 +458,199 @@
             "points": [
               [
                 0,
-                1
-              ],
-              [
-                0.098,
-                1.195
-              ],
-              [
-                0.196,
-                1.383
-              ],
-              [
-                0.295,
-                1.556
-              ],
-              [
-                0.393,
-                1.707
-              ],
-              [
-                0.491,
-                1.831
-              ],
-              [
-                0.589,
-                1.924
-              ],
-              [
-                0.687,
-                1.981
-              ],
-              [
-                0.785,
-                2
-              ],
-              [
-                0.884,
-                1.981
-              ],
-              [
-                0.982,
-                1.924
-              ],
-              [
-                1.08,
-                1.831
-              ],
-              [
-                1.178,
-                1.707
-              ],
-              [
-                1.276,
-                1.556
-              ],
-              [
-                1.374,
-                1.383
-              ],
-              [
-                1.473,
-                1.195
-              ],
-              [
-                1.571,
-                1
-              ],
-              [
-                1.669,
-                0.805
-              ],
-              [
-                1.767,
-                0.617
-              ],
-              [
-                1.865,
-                0.444
-              ],
-              [
-                1.963,
-                0.293
-              ],
-              [
-                2.062,
-                0.169
-              ],
-              [
-                2.16,
-                0.076
-              ],
-              [
-                2.258,
-                0.019
-              ],
-              [
-                2.356,
                 0
               ],
               [
+                0.098,
+                0.195
+              ],
+              [
+                0.196,
+                0.383
+              ],
+              [
+                0.295,
+                0.556
+              ],
+              [
+                0.393,
+                0.707
+              ],
+              [
+                0.491,
+                0.831
+              ],
+              [
+                0.589,
+                0.924
+              ],
+              [
+                0.687,
+                0.981
+              ],
+              [
+                0.785,
+                1
+              ],
+              [
+                0.884,
+                0.981
+              ],
+              [
+                0.982,
+                0.924
+              ],
+              [
+                1.08,
+                0.831
+              ],
+              [
+                1.178,
+                0.707
+              ],
+              [
+                1.276,
+                0.556
+              ],
+              [
+                1.374,
+                0.383
+              ],
+              [
+                1.473,
+                0.195
+              ],
+              [
+                1.571,
+                0
+              ],
+              [
+                1.669,
+                -0.195
+              ],
+              [
+                1.767,
+                -0.383
+              ],
+              [
+                1.865,
+                -0.556
+              ],
+              [
+                1.963,
+                -0.707
+              ],
+              [
+                2.062,
+                -0.831
+              ],
+              [
+                2.16,
+                -0.924
+              ],
+              [
+                2.258,
+                -0.981
+              ],
+              [
+                2.356,
+                -1
+              ],
+              [
                 2.454,
-                0.019
+                -0.981
               ],
               [
                 2.553,
-                0.076
+                -0.924
               ],
               [
                 2.651,
-                0.169
+                -0.831
               ],
               [
                 2.749,
-                0.293
+                -0.707
               ],
               [
                 2.847,
-                0.444
+                -0.556
               ],
               [
                 2.945,
-                0.617
+                -0.383
               ],
               [
                 3.043,
-                0.805
+                -0.195
               ],
               [
                 3.142,
-                1
+                0
               ],
               [
                 3.24,
-                1.195
+                0.195
               ],
               [
                 3.338,
-                1.383
+                0.383
               ],
               [
                 3.436,
-                1.556
+                0.556
               ],
               [
                 3.534,
-                1.707
+                0.707
               ],
               [
                 3.632,
-                1.831
+                0.831
               ],
               [
                 3.731,
-                1.924
+                0.924
               ],
               [
                 3.829,
-                1.981
+                0.981
               ],
               [
                 3.927,
-                2
+                1
               ],
               [
                 4.025,
-                1.981
+                0.981
               ],
               [
                 4.123,
-                1.924
+                0.924
               ],
               [
                 4.222,
-                1.831
+                0.831
               ],
               [
                 4.32,
-                1.707
+                0.707
               ],
               [
                 4.418,
-                1.556
+                0.556
               ],
               [
                 4.516,
-                1.383
+                0.383
               ],
               [
                 4.614,
-                1.195
+                0.195
               ],
               [
                 4.712,
-                1
+                0
               ]
             ],
             "curve": true,
@@ -1284,7 +658,7 @@
             "label_at": "none"
           }
         ],
-        "alt": "Wave with heights 1 at x = 0, 2 at x = π/4, 1 at x = π/2, 0 at x = 3π/4, 1 at x = π, 2 at x = 5π/4, 1 at x = 3π/2; it is a smooth sinusoid whose high and low points are among these. Horizontal axis: x, 0 to 3π/2, marked every π/4. Vertical axis: y, −1 to 3, grid lines every 1."
+        "alt": "Wave with heights 0 at x = 0, 1 at x = π/4, 0 at x = π/2, −1 at x = 3π/4, 0 at x = π, 1 at x = 5π/4, 0 at x = 3π/2; it is a smooth sinusoid whose high and low points are among these. Horizontal axis: x, 0 to 3π/2, marked every π/4. Vertical axis: y, −2 to 2, grid lines every 1."
       }
     },
     "answer_verification": "π"
@@ -1306,26 +680,26 @@
       {
         "id": "A",
         "text": "f(x) = −2tan(x)",
-        "rationale": "The period is π divided by the coefficient of x, and the graph's period is π/2."
+        "rationale": "The period is π divided by the coefficient of x, and the graph's period is 2π."
       },
       {
         "id": "B",
-        "text": "f(x) = −2tan(2x)",
+        "text": "f(x) = −2tan(x/2)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "f(x) = 2tan(2x)",
+        "text": "f(x) = 2tan(x/2)",
         "rationale": "Check whether each branch rises or falls from left to right."
       },
       {
         "id": "D",
-        "text": "f(x) = −2tan(x/2)",
-        "rationale": "The period is π divided by the coefficient of x, and the graph's period is π/2."
+        "text": "f(x) = −2tan(2x)",
+        "rationale": "The period is π divided by the coefficient of x, and the graph's period is 2π."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The period is π/2, so the coefficient of x is π ÷ π/2 = 2. The center of the middle branch is (0, 0), and the marked point (π/8, −2) is 2 below it, which fits f(x) = −2tan(2x).",
+    "explanation": "The period is 2π, so the coefficient of x is π ÷ 2π = 0.5. The center of the middle branch is (0, 0), and the marked point (π/2, −2) is 2 below it, which fits f(x) = −2tan(x/2).",
     "estimated_time_seconds": 120,
     "tags": [
       "graph",
@@ -1342,38 +716,38 @@
         "caption": "Graph of f",
         "x_label": "x",
         "y_label": "y",
-        "x_min": -1.179,
-        "x_max": 1.179,
+        "x_min": -4.713,
+        "x_max": 4.713,
         "y_min": -5,
         "y_max": 5,
         "x_ticks": [
           {
-            "value": -1.1780972450961724,
-            "label": "−3π/8"
+            "value": -4.71238898038469,
+            "label": "−3π/2"
           },
           {
-            "value": -0.7853981633974483,
-            "label": "−π/4"
+            "value": -3.141592653589793,
+            "label": "−π"
           },
           {
-            "value": -0.39269908169872414,
-            "label": "−π/8"
+            "value": -1.5707963267948966,
+            "label": "−π/2"
           },
           {
             "value": 0.0,
             "label": "0"
           },
           {
-            "value": 0.39269908169872414,
-            "label": "π/8"
+            "value": 1.5707963267948966,
+            "label": "π/2"
           },
           {
-            "value": 0.7853981633974483,
-            "label": "π/4"
+            "value": 3.141592653589793,
+            "label": "π"
           },
           {
-            "value": 1.1780972450961724,
-            "label": "3π/8"
+            "value": 4.71238898038469,
+            "label": "3π/2"
           }
         ],
         "y_ticks": [
@@ -1395,145 +769,145 @@
             "segments": [
               [
                 [
-                  -1.178,
+                  -4.712,
                   -2
                 ],
                 [
-                  -1.154,
+                  -4.614,
                   -2.21
                 ],
                 [
-                  -1.129,
+                  -4.516,
                   -2.44
                 ],
                 [
-                  -1.104,
+                  -4.418,
                   -2.7
                 ],
                 [
-                  -1.08,
+                  -4.32,
                   -2.99
                 ],
                 [
-                  -1.055,
+                  -4.222,
                   -3.34
                 ],
                 [
-                  -1.031,
+                  -4.123,
                   -3.74
                 ],
                 [
-                  -1.006,
+                  -4.025,
                   -4.23
                 ],
                 [
-                  -0.982,
+                  -3.927,
                   -4.83
                 ],
                 [
-                  -0.976,
+                  -3.903,
                   -5
                 ]
               ],
               [
                 [
-                  -0.595,
+                  -2.381,
                   5
                 ],
                 [
-                  -0.589,
+                  -2.356,
                   4.83
                 ],
                 [
-                  -0.565,
+                  -2.258,
                   4.23
                 ],
                 [
-                  -0.54,
+                  -2.16,
                   3.74
                 ],
                 [
-                  -0.515,
+                  -2.062,
                   3.34
                 ],
                 [
-                  -0.491,
+                  -1.963,
                   2.99
                 ],
                 [
-                  -0.466,
+                  -1.865,
                   2.7
                 ],
                 [
-                  -0.442,
+                  -1.767,
                   2.44
                 ],
                 [
-                  -0.417,
+                  -1.669,
                   2.21
                 ],
                 [
-                  -0.393,
+                  -1.571,
                   2
                 ],
                 [
-                  -0.368,
+                  -1.473,
                   1.81
                 ],
                 [
-                  -0.344,
+                  -1.374,
                   1.64
                 ],
                 [
-                  -0.319,
+                  -1.276,
                   1.48
                 ],
                 [
-                  -0.295,
+                  -1.178,
                   1.34
                 ],
                 [
-                  -0.27,
+                  -1.08,
                   1.2
                 ],
                 [
-                  -0.245,
+                  -0.982,
                   1.07
                 ],
                 [
-                  -0.221,
+                  -0.884,
                   0.95
                 ],
                 [
-                  -0.196,
+                  -0.785,
                   0.83
                 ],
                 [
-                  -0.172,
+                  -0.687,
                   0.72
                 ],
                 [
-                  -0.147,
+                  -0.589,
                   0.61
                 ],
                 [
-                  -0.123,
+                  -0.491,
                   0.5
                 ],
                 [
-                  -0.098,
+                  -0.393,
                   0.4
                 ],
                 [
-                  -0.074,
+                  -0.295,
                   0.3
                 ],
                 [
-                  -0.049,
+                  -0.196,
                   0.2
                 ],
                 [
-                  -0.025,
+                  -0.098,
                   0.1
                 ],
                 [
@@ -1541,145 +915,145 @@
                   0
                 ],
                 [
-                  0.025,
+                  0.098,
                   -0.1
                 ],
                 [
-                  0.049,
+                  0.196,
                   -0.2
                 ],
                 [
-                  0.074,
+                  0.295,
                   -0.3
                 ],
                 [
-                  0.098,
+                  0.393,
                   -0.4
                 ],
                 [
-                  0.123,
+                  0.491,
                   -0.5
                 ],
                 [
-                  0.147,
+                  0.589,
                   -0.61
                 ],
                 [
-                  0.172,
+                  0.687,
                   -0.72
                 ],
                 [
-                  0.196,
+                  0.785,
                   -0.83
                 ],
                 [
-                  0.221,
+                  0.884,
                   -0.95
                 ],
                 [
-                  0.245,
+                  0.982,
                   -1.07
                 ],
                 [
-                  0.27,
+                  1.08,
                   -1.2
                 ],
                 [
-                  0.295,
+                  1.178,
                   -1.34
                 ],
                 [
-                  0.319,
+                  1.276,
                   -1.48
                 ],
                 [
-                  0.344,
+                  1.374,
                   -1.64
                 ],
                 [
-                  0.368,
+                  1.473,
                   -1.81
                 ],
                 [
-                  0.393,
+                  1.571,
                   -2
                 ],
                 [
-                  0.417,
+                  1.669,
                   -2.21
                 ],
                 [
-                  0.442,
+                  1.767,
                   -2.44
                 ],
                 [
-                  0.466,
+                  1.865,
                   -2.7
                 ],
                 [
-                  0.491,
+                  1.963,
                   -2.99
                 ],
                 [
-                  0.515,
+                  2.062,
                   -3.34
                 ],
                 [
-                  0.54,
+                  2.16,
                   -3.74
                 ],
                 [
-                  0.565,
+                  2.258,
                   -4.23
                 ],
                 [
-                  0.589,
+                  2.356,
                   -4.83
                 ],
                 [
-                  0.595,
+                  2.381,
                   -5
                 ]
               ],
               [
                 [
-                  0.976,
+                  3.903,
                   5
                 ],
                 [
-                  0.982,
+                  3.927,
                   4.83
                 ],
                 [
-                  1.006,
+                  4.025,
                   4.23
                 ],
                 [
-                  1.031,
+                  4.123,
                   3.74
                 ],
                 [
-                  1.055,
+                  4.222,
                   3.34
                 ],
                 [
-                  1.08,
+                  4.32,
                   2.99
                 ],
                 [
-                  1.104,
+                  4.418,
                   2.7
                 ],
                 [
-                  1.129,
+                  4.516,
                   2.44
                 ],
                 [
-                  1.154,
+                  4.614,
                   2.21
                 ],
                 [
-                  1.178,
+                  4.712,
                   2
                 ]
               ]
@@ -1691,25 +1065,25 @@
         ],
         "points": [
           {
-            "x": 0.39269908169872414,
+            "x": 1.5707963267948966,
             "y": -2,
             "color": "ink"
           }
         ],
         "vlines": [
           {
-            "x": -0.7853981633974483,
+            "x": -3.141592653589793,
             "label": ""
           },
           {
-            "x": 0.7853981633974483,
+            "x": 3.141592653589793,
             "label": ""
           }
         ],
-        "alt": "Tangent-shaped curve through (0, 0) and (π/8, −2), falling from left to right in each branch, with dashed vertical asymptotes at x = −π/4 and x = π/4. The point (π/8, −2) is marked. Horizontal axis: x, −3π/8 to 3π/8, marked every π/8. Vertical axis: y, −5 to 5."
+        "alt": "Tangent-shaped curve through (0, 0) and (π/2, −2), falling from left to right in each branch, with dashed vertical asymptotes at x = −π and x = π. The point (π/2, −2) is marked. Horizontal axis: x, −3π/2 to 3π/2, marked every π/2. Vertical axis: y, −5 to 5."
       }
     },
-    "answer_verification": "f(x) = −2tan(2x)"
+    "answer_verification": "f(x) = −2tan(x/2)"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q11",
@@ -1722,39 +1096,38 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "sinusoidal",
-    "prompt": "What is the period of f(x) = 9cos(πx/7) − 3?",
+    "subskill": "periodic",
+    "prompt": "A periodic function f has the period 6. It is increasing for 0 < x < 3 and decreasing for 3 < x < 6. On which of these intervals is f increasing?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "That is the amplitude."
+        "text": "21 < x < 24",
+        "rationale": "Going back by 18 leads to 3 < x < 6, where f is decreasing."
       },
       {
         "id": "B",
-        "text": "14",
-        "rationale": "Correct."
+        "text": "0 < x < 12",
+        "rationale": "The ends are shifted by whole periods. They are not multiplied."
       },
       {
         "id": "C",
-        "text": "7/2",
-        "rationale": "Divide 2π by π/k."
+        "text": "18 < x < 21",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "The period is 2π divided by the coefficient of x."
+        "text": "9 < x < 12",
+        "rationale": "Move the interval by whole periods, multiples of 6."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Period = 2π ÷ (π/7) = 14.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "Everything f does on 0 < x < 3 it does again 6 units later, and again after that. 0 + 3·6 = 18 and 3 + 3·6 = 21.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "trig",
-      "period",
-      "family:tf_sinusoid"
+      "periodic",
+      "family:pd_period"
     ],
-    "answer_verification": "val=14"
+    "answer_verification": "18 < x < 21"
   },
   {
     "question_id": "apprecalc-precalc-sinusoidal-functions-medium-q12",
@@ -1768,37 +1141,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "sinusoidal",
-    "prompt": "The depth of water at a dock varies sinusoidally between a minimum of 3 feet and a maximum of 33 feet, completing one cycle every 24 hours, and is at its midline and rising at t = 0. Which function models it?",
+    "prompt": "What is the period of f(x) = 6cos(πx/6) − 7?",
     "choices": [
       {
         "id": "A",
-        "text": "15sin(24t) + 18",
-        "rationale": "A period of 24 needs the coefficient 2π/24."
+        "text": "6",
+        "rationale": "The period is 2π divided by the coefficient of x."
       },
       {
         "id": "B",
-        "text": "15cos(πt/12) + 18",
-        "rationale": "Cosine starts at its maximum, not at the midline."
+        "text": "3",
+        "rationale": "Divide 2π by π/6. That divides 6 by 2."
       },
       {
         "id": "C",
-        "text": "18sin(πt/12) + 15",
-        "rationale": "The amplitude multiplies the sine; the midline is added."
+        "text": "12",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "15sin(πt/12) + 18",
-        "rationale": "Correct."
+        "text": "1/3",
+        "rationale": "That is upside down."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Amplitude 15, midline 18, and coefficient 2π/24 = π/12; sine starts at the midline going up.",
+    "correct_choice": "C",
+    "explanation": "Period = 2π ÷ (π/6) = 12.",
     "estimated_time_seconds": 80,
     "tags": [
       "trig",
-      "model",
-      "family:tf_model"
+      "period",
+      "family:tf_sinusoid"
     ],
-    "answer_verification": "15sin(πt/12) + 18"
+    "answer_verification": "val=12"
   }
 ]

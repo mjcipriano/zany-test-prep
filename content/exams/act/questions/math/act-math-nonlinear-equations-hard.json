@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rational_equations",
-    "prompt": "What is the solution of x²/(x − 4) = (x + 12)/(x − 4)?",
+    "prompt": "What is the solution of x²/(x − 4) = (6x − 8)/(x − 4)?",
     "choices": [
       {
         "id": "A",
-        "text": "−3",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "Solve x² = px + q by factoring."
+        "text": "4",
+        "rationale": "This solves the equation without its denominators, but it makes both denominators zero."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Check the signs of the factors."
+        "text": "6",
+        "rationale": "This is 4 + 2, the sum of the two candidates. Only one of them is a solution."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "That value makes the denominators zero, so it is extraneous."
+        "text": "−2",
+        "rationale": "The factor (x − 2) is zero at 2, not at −2."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Equating numerators: x² − x − 12 = 0 factors as (x − 4)(x + 3) = 0. x = 4 is excluded, leaving x = −3.",
+    "explanation": "The numerators must be equal: x² − 6x + 8 = 0, or (x − 4)(x − 2) = 0. But x = 4 makes the denominators zero, so the only solution is x = 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "rational-equation",
       "extraneous",
       "family:ne_rational"
     ],
-    "answer_verification": "val=-3"
+    "answer_verification": "val=2"
   },
   {
     "question_id": "act-math-nonlinear-equations-hard-q02",
@@ -56,716 +56,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "radical_equations",
-    "prompt": "How many real solutions does √(x + 1) = x − 5 have?",
+    "prompt": "How many real solutions does √(−3x − 5) = x + 1 have?",
     "choices": [
       {
         "id": "A",
-        "text": "Exactly three",
-        "rationale": "Squaring produces a quadratic, which has at most two roots."
-      },
-      {
-        "id": "B",
-        "text": "None",
-        "rationale": "One of the candidates from squaring does check."
-      },
-      {
-        "id": "C",
-        "text": "Exactly one",
+        "text": "Zero",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "B",
+        "text": "Infinitely many",
+        "rationale": "Squaring gives a quadratic equation, so at most two values of x can work."
+      },
+      {
+        "id": "C",
         "text": "Exactly two",
-        "rationale": "One candidate is extraneous: it makes x − c negative."
+        "rationale": "Squaring gives two candidates, −3 and −2, but both make the right side negative."
+      },
+      {
+        "id": "D",
+        "text": "Exactly one",
+        "rationale": "Both candidates, −3 and −2, make the right side negative."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Squaring gives candidates x = 3 and x = 8. Substituting, x = 3 makes the right side −2, which a square root cannot equal, so only x = 8 works.",
+    "correct_choice": "A",
+    "explanation": "Squaring gives x² + 5x + 6 = 0, with candidates −3 and −2. But x = −3 makes the right side −2 and x = −2 makes it −1, and a square root is never negative.",
     "estimated_time_seconds": 80,
     "tags": [
       "radical-equation",
       "extraneous",
       "family:ne_radical"
     ],
-    "answer_verification": "Exactly one"
+    "answer_verification": "Zero"
   },
   {
     "question_id": "act-math-nonlinear-equations-hard-q03",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "For what value of k does the line y = 6x + k intersect the parabola y = x² at exactly one point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "9",
-        "rationale": "The discriminant m² + 4k must be zero."
-      },
-      {
-        "id": "B",
-        "text": "−9",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−3",
-        "rationale": "Set the discriminant of x² − mx − k equal to zero."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "With k = 0 the line meets the parabola twice."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "x² − (6)x − k = 0 has one solution when 36 + 4k = 0, so k = −9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "discriminant",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=-9"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q04",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to (x² + 6x − 7) / (x² + 9x + 14)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1/2",
-        "rationale": "Only common factors cancel, not terms."
-      },
-      {
-        "id": "B",
-        "text": "(x + 7) / (x + 2)",
-        "rationale": "The common factor is (x + a); it cancels."
-      },
-      {
-        "id": "C",
-        "text": "(x + 6) / (x + 9)",
-        "rationale": "The numerator and denominator must be factored; x² does not cancel against part of a sum."
-      },
-      {
-        "id": "D",
-        "text": "(x − 1) / (x + 2)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Numerator = (x + 7)(x − 1); denominator = (x + 7)(x + 2). Cancel (x + 7).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-expression",
-      "factoring",
-      "family:ne_expressions"
-    ],
-    "answer_verification": "(x − 1) / (x + 2)"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q05",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "What is the sum of the positive solutions of x⁴ − 5x² + 4 = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Those are the values of x²; take square roots."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Add the positive roots."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "That is the sum of all four solutions."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "With u = x²: u = 1 or u = 4, so the positive solutions are 1 and 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
-    ],
-    "answer_verification": "val=3"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q06",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What is the solution of x²/(x − 5) = (25)/(x − 5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Solve x² = px + q by factoring."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "That value makes the denominators zero, so it is extraneous."
-      },
-      {
-        "id": "C",
-        "text": "−5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "11",
-        "rationale": "Factor x² − px − q."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Equating numerators: x² − 25 = 0 factors as (x − 5)(x + 5) = 0. x = 5 is excluded, leaving x = −5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-equation",
-      "extraneous",
-      "family:ne_rational"
-    ],
-    "answer_verification": "val=-5"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q07",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "How many real solutions does √(x + 1) = x − 1 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exactly two",
-        "rationale": "One candidate is extraneous: it makes x − c negative."
-      },
-      {
-        "id": "B",
-        "text": "None",
-        "rationale": "One of the candidates from squaring does check."
-      },
-      {
-        "id": "C",
-        "text": "Exactly one",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "Exactly three",
-        "rationale": "Squaring produces a quadratic, which has at most two roots."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Squaring gives candidates x = 0 and x = 3. Substituting, x = 0 makes the right side −1, which a square root cannot equal, so only x = 3 works.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
-    ],
-    "answer_verification": "Exactly one"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q08",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "For what value of k does the line y = 4x + k intersect the parabola y = x² at exactly one point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "0",
-        "rationale": "With k = 0 the line meets the parabola twice."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "The discriminant m² + 4k must be zero."
-      },
-      {
-        "id": "D",
-        "text": "−2",
-        "rationale": "Set the discriminant of x² − mx − k equal to zero."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "x² − (4)x − k = 0 has one solution when 16 + 4k = 0, so k = −4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "discriminant",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=-4"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q09",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to (x² + 9x + 18) / (x² + 4x − 12)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 9) / (x + 4)",
-        "rationale": "The numerator and denominator must be factored; x² does not cancel against part of a sum."
-      },
-      {
-        "id": "B",
-        "text": "(x + 3) / (x + 6)",
-        "rationale": "Factor the denominator fully."
-      },
-      {
-        "id": "C",
-        "text": "(x + 3) / (x − 2)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(x + 6) / (x − 2)",
-        "rationale": "The common factor is (x + a); it cancels."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Numerator = (x + 6)(x + 3); denominator = (x + 6)(x − 2). Cancel (x + 6).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-expression",
-      "factoring",
-      "family:ne_expressions"
-    ],
-    "answer_verification": "(x + 3) / (x − 2)"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q10",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "What is the sum of the positive solutions of x⁴ − 34x² + 225 = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "34",
-        "rationale": "Those are the values of x²; take square roots."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "15",
-        "rationale": "Add the positive roots."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "That is the sum of all four solutions."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "With u = x²: u = 9 or u = 25, so the positive solutions are 3 and 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q11",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What is the solution of x²/(x − 4) = (3x + 4)/(x − 4)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Solve x² = px + q by factoring."
-      },
-      {
-        "id": "B",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "That value makes the denominators zero, so it is extraneous."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "Check the signs of the factors."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Equating numerators: x² − 3x − 4 = 0 factors as (x − 4)(x + 1) = 0. x = 4 is excluded, leaving x = −1.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-equation",
-      "extraneous",
-      "family:ne_rational"
-    ],
-    "answer_verification": "val=-1"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q12",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "How many real solutions does √(x − 3) = x − 5 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exactly three",
-        "rationale": "Squaring produces a quadratic, which has at most two roots."
-      },
-      {
-        "id": "B",
-        "text": "Exactly two",
-        "rationale": "One candidate is extraneous: it makes x − c negative."
-      },
-      {
-        "id": "C",
-        "text": "Exactly one",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "None",
-        "rationale": "One of the candidates from squaring does check."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Squaring gives candidates x = 4 and x = 7. Substituting, x = 4 makes the right side −1, which a square root cannot equal, so only x = 7 works.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
-    ],
-    "answer_verification": "Exactly one"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q13",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "For what value of k does the line y = 8x + k intersect the parabola y = x² at exactly one point?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16",
-        "rationale": "The discriminant m² + 4k must be zero."
-      },
-      {
-        "id": "B",
-        "text": "−4",
-        "rationale": "Set the discriminant of x² − mx − k equal to zero."
-      },
-      {
-        "id": "C",
-        "text": "0",
-        "rationale": "With k = 0 the line meets the parabola twice."
-      },
-      {
-        "id": "D",
-        "text": "−16",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "x² − (8)x − k = 0 has one solution when 64 + 4k = 0, so k = −16.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "systems",
-      "discriminant",
-      "family:ne_system"
-    ],
-    "answer_verification": "val=-16"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q14",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to (x² + x − 20) / (x² + 2x − 15)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "(x + 5) / (x − 3)",
-        "rationale": "The common factor is (x + a); it cancels."
-      },
-      {
-        "id": "B",
-        "text": "(x + 1) / (x + 2)",
-        "rationale": "The numerator and denominator must be factored; x² does not cancel against part of a sum."
-      },
-      {
-        "id": "C",
-        "text": "(x − 4) / (x − 3)",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "(x + 4) / (x + 3)",
-        "rationale": "Check the signs in each factor."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Numerator = (x + 5)(x − 4); denominator = (x + 5)(x − 3). Cancel (x + 5).",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-expression",
-      "factoring",
-      "family:ne_expressions"
-    ],
-    "answer_verification": "(x − 4) / (x − 3)"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q15",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "quadratic_form",
-    "prompt": "What is the sum of the positive solutions of x⁴ − 37x² + 36 = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Add the positive roots."
-      },
-      {
-        "id": "B",
-        "text": "37",
-        "rationale": "Those are the values of x²; take square roots."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "0",
-        "rationale": "That is the sum of all four solutions."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "With u = x²: u = 1 or u = 36, so the positive solutions are 1 and 6.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "nonlinear",
-      "quadratic-form",
-      "family:ne_quartic"
-    ],
-    "answer_verification": "val=7"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q16",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "rational_equations",
-    "prompt": "What is the solution of x²/(x − 6) = (3x + 18)/(x − 6)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "10",
-        "rationale": "Factor x² − px − q."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Solve x² = px + q by factoring."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "That value makes the denominators zero, so it is extraneous."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Equating numerators: x² − 3x − 18 = 0 factors as (x − 6)(x + 3) = 0. x = 6 is excluded, leaving x = −3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "rational-equation",
-      "extraneous",
-      "family:ne_rational"
-    ],
-    "answer_verification": "val=-3"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q17",
-    "exam_id": "act",
-    "exam_name": "ACT",
-    "domain": "math",
-    "section": "algebra",
-    "skill": "nonlinear_equations",
-    "lesson_id": "act-math-nonlinear-equations-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "radical_equations",
-    "prompt": "How many real solutions does √(x + 7) = x − 5 have?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "Exactly one",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "None",
-        "rationale": "One of the candidates from squaring does check."
-      },
-      {
-        "id": "C",
-        "text": "Exactly two",
-        "rationale": "One candidate is extraneous: it makes x − c negative."
-      },
-      {
-        "id": "D",
-        "text": "Exactly three",
-        "rationale": "Squaring produces a quadratic, which has at most two roots."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Squaring gives candidates x = 2 and x = 9. Substituting, x = 2 makes the right side −3, which a square root cannot equal, so only x = 9 works.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "radical-equation",
-      "extraneous",
-      "family:ne_radical"
-    ],
-    "answer_verification": "Exactly one"
-  },
-  {
-    "question_id": "act-math-nonlinear-equations-hard-q18",
     "exam_id": "act",
     "exam_name": "ACT",
     "domain": "math",
@@ -780,27 +105,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "With k = 0 the line meets the parabola twice."
+        "text": "−64",
+        "rationale": "Divide 64 by 4 as well."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "Set the discriminant of x² − mx − k equal to zero."
-      },
-      {
-        "id": "C",
         "text": "−16",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−4",
+        "rationale": "This is the x-coordinate of the point where they meet, not k."
+      },
+      {
         "id": "D",
         "text": "16",
-        "rationale": "The discriminant m² + 4k must be zero."
+        "rationale": "The discriminant, 64 + 4k, is not zero for this k. Check the sign of k."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x² − (−8)x − k = 0 has one solution when 64 + 4k = 0, so k = −16.",
+    "correct_choice": "B",
+    "explanation": "Setting them equal gives x² + 8x − k = 0. It has one solution when the discriminant is zero: 64 + 4k = 0, so k = −16.",
     "estimated_time_seconds": 80,
     "tags": [
       "systems",
@@ -808,6 +133,681 @@
       "family:ne_system"
     ],
     "answer_verification": "val=-16"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q04",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to (x² + 3x − 28) / (x² + 12x + 35) for x > 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x − 4) / (x + 7)",
+        "rationale": "(x + 7) is in the numerator too, so it cancels. The denominator keeps (x + 5)."
+      },
+      {
+        "id": "B",
+        "text": "(x + 4) / (x − 5)",
+        "rationale": "The signs are turned around: the factors are (x − 4) and (x + 5)."
+      },
+      {
+        "id": "C",
+        "text": "(x + 3) / (x + 12)",
+        "rationale": "Factor first. The x² in a sum does not cancel."
+      },
+      {
+        "id": "D",
+        "text": "(x − 4) / (x + 5)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The numerator is (x + 7)(x − 4) and the denominator is (x + 7)(x + 5). Cancel (x + 7).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "factoring",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(x − 4) / (x + 5)"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q05",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "quadratic_form",
+    "prompt": "What is the sum of the positive solutions of x⁴ − 73x² + 576 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "73",
+        "rationale": "This adds the values of x², 9 and 64. Take their square roots first."
+      },
+      {
+        "id": "C",
+        "text": "24",
+        "rationale": "This is the product of the positive solutions, not their sum."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "This is the sum of all four solutions."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "With u = x²: u = 9 or u = 64, so the positive solutions are 3 and 8, and their sum is 11.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "nonlinear",
+      "quadratic-form",
+      "family:ne_quartic"
+    ],
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q06",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What is the solution of x²/(x − 7) = (3x + 28)/(x − 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "This is 7 + (−4), the sum of the two candidates. Only one of them is a solution."
+      },
+      {
+        "id": "B",
+        "text": "−4",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "The factor (x + 4) is zero at −4, not at 4."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "This solves the equation without its denominators, but it makes both denominators zero."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The numerators must be equal: x² − 3x − 28 = 0, or (x − 7)(x + 4) = 0. But x = 7 makes the denominators zero, so the only solution is x = −4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "extraneous",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=-4"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q07",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "radical_equations",
+    "prompt": "How many real solutions does √(−5x − 29) = x + 5 have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Exactly two",
+        "rationale": "Squaring gives two candidates, −9 and −6, but both make the right side negative."
+      },
+      {
+        "id": "B",
+        "text": "Exactly one",
+        "rationale": "Both candidates, −9 and −6, make the right side negative."
+      },
+      {
+        "id": "C",
+        "text": "Zero",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Infinitely many",
+        "rationale": "Squaring gives a quadratic equation, so at most two values of x can work."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Squaring gives x² + 15x + 54 = 0, with candidates −9 and −6. But x = −9 makes the right side −4 and x = −6 makes it −1, and a square root is never negative.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
+    ],
+    "answer_verification": "Zero"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q08",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "For what value of k does the line y = 8x + k intersect the parabola y = x² − 2x + 7 at exactly one point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "32",
+        "rationale": "The discriminant, 100 − 4(7 − k), is not zero for this k. Check the sign of k."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "This is the x-coordinate of the point where they meet, not k."
+      },
+      {
+        "id": "C",
+        "text": "−93",
+        "rationale": "Divide 100 by 4 as well."
+      },
+      {
+        "id": "D",
+        "text": "−18",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Setting them equal gives x² − 10x + (7 − k) = 0. It has one solution when the discriminant is zero: 100 − 4(7 − k) = 0, so k = −18.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "discriminant",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-18"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q09",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to (x² − 5x − 6) / (x² + 3x + 2) for x > 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x + 6) / (x − 2)",
+        "rationale": "The signs are turned around: the factors are (x − 6) and (x + 2)."
+      },
+      {
+        "id": "B",
+        "text": "(x − 6) / (x + 2)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x + 1) / (x + 2)",
+        "rationale": "(x + 1) is the factor that cancels, so it cannot be left in the answer."
+      },
+      {
+        "id": "D",
+        "text": "(x − 5) / (x + 3)",
+        "rationale": "Factor first. The x² in a sum does not cancel."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The numerator is (x + 1)(x − 6) and the denominator is (x + 1)(x + 2). Cancel (x + 1).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "factoring",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(x − 6) / (x + 2)"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q10",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "quadratic_form",
+    "prompt": "What is the sum of the positive solutions of x⁴ − 13x² + 36 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "1",
+        "rationale": "Both square roots are added, not one taken away from the other."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "4",
+        "rationale": "This is too small. Compare your steps with the explanation to see where the difference comes in."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "This is the sum of all four solutions."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "With u = x²: u = 4 or u = 9, so the positive solutions are 2 and 3, and their sum is 5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "nonlinear",
+      "quadratic-form",
+      "family:ne_quartic"
+    ],
+    "answer_verification": "val=5"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q11",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What is the solution of x²/(x − 4) = (−x + 20)/(x − 4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "4",
+        "rationale": "This solves the equation without its denominators, but it makes both denominators zero."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "This is 4 + (−5), the sum of the two candidates. Only one of them is a solution."
+      },
+      {
+        "id": "C",
+        "text": "−5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "5",
+        "rationale": "The factor (x + 5) is zero at −5, not at 5."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The numerators must be equal: x² + x − 20 = 0, or (x − 4)(x + 5) = 0. But x = 4 makes the denominators zero, so the only solution is x = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "extraneous",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=-5"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q12",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "radical_equations",
+    "prompt": "How many real solutions does √(6x − 32) = x − 4 have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Zero",
+        "rationale": "Both candidates, 6 and 8, check."
+      },
+      {
+        "id": "B",
+        "text": "Exactly one",
+        "rationale": "Both candidates, 6 and 8, make the right side positive, so neither is ruled out."
+      },
+      {
+        "id": "C",
+        "text": "Exactly two",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Infinitely many",
+        "rationale": "Squaring gives a quadratic equation, so at most two values of x can work."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Squaring gives x² − 14x + 48 = 0, with candidates 6 and 8. Both work: x = 6 gives √4 = 2, and x = 8 gives √16 = 4.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
+    ],
+    "answer_verification": "Exactly two"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q13",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "For what value of k does the line y = 4x + k intersect the parabola y = x² − 2x − 1 at exactly one point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−10",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "The discriminant, 36 − 4(−1 − k), is not zero for this k. Check the sign of k."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "This is the x-coordinate of the point where they meet, not k."
+      },
+      {
+        "id": "D",
+        "text": "−37",
+        "rationale": "Divide 36 by 4 as well."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Setting them equal gives x² − 6x + (−1 − k) = 0. It has one solution when the discriminant is zero: 36 − 4(−1 − k) = 0, so k = −10.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "discriminant",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-10"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q14",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_expressions",
+    "prompt": "Which expression is equivalent to (x² + 4x − 12) / (x² + 5x − 6) for x > 1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "2",
+        "rationale": "Only a common factor cancels. The x in a sum does not."
+      },
+      {
+        "id": "B",
+        "text": "(x + 2) / (x + 1)",
+        "rationale": "The signs are turned around: the factors are (x − 2) and (x − 1)."
+      },
+      {
+        "id": "C",
+        "text": "(x − 2) / (x − 1)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(x + 4) / (x + 5)",
+        "rationale": "Factor first. The x² in a sum does not cancel."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The numerator is (x + 6)(x − 2) and the denominator is (x + 6)(x − 1). Cancel (x + 6).",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-expression",
+      "factoring",
+      "family:ne_expressions"
+    ],
+    "answer_verification": "(x − 2) / (x − 1)"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q15",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "quadratic_form",
+    "prompt": "What is the sum of the positive solutions of x⁴ − 61x² + 900 = 0?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "30",
+        "rationale": "This is the product of the positive solutions, not their sum."
+      },
+      {
+        "id": "B",
+        "text": "0",
+        "rationale": "This is the sum of all four solutions."
+      },
+      {
+        "id": "C",
+        "text": "61",
+        "rationale": "This adds the values of x², 25 and 36. Take their square roots first."
+      },
+      {
+        "id": "D",
+        "text": "11",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "With u = x²: u = 25 or u = 36, so the positive solutions are 5 and 6, and their sum is 11.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "nonlinear",
+      "quadratic-form",
+      "family:ne_quartic"
+    ],
+    "answer_verification": "val=11"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q16",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "rational_equations",
+    "prompt": "What is the solution of x²/(x − 7) = (2x + 35)/(x − 7)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "The factor (x + 5) is zero at −5, not at 5."
+      },
+      {
+        "id": "C",
+        "text": "2",
+        "rationale": "This is 7 + (−5), the sum of the two candidates. Only one of them is a solution."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "This solves the equation without its denominators, but it makes both denominators zero."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The numerators must be equal: x² − 2x − 35 = 0, or (x − 7)(x + 5) = 0. But x = 7 makes the denominators zero, so the only solution is x = −5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "rational-equation",
+      "extraneous",
+      "family:ne_rational"
+    ],
+    "answer_verification": "val=-5"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q17",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "radical_equations",
+    "prompt": "How many real solutions does √(5x − 26) = x − 4 have?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Infinitely many",
+        "rationale": "Squaring gives a quadratic equation, so at most two values of x can work."
+      },
+      {
+        "id": "B",
+        "text": "Exactly two",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Zero",
+        "rationale": "Both candidates, 6 and 7, check."
+      },
+      {
+        "id": "D",
+        "text": "Exactly one",
+        "rationale": "Both candidates, 6 and 7, make the right side positive, so neither is ruled out."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Squaring gives x² − 13x + 42 = 0, with candidates 6 and 7. Both work: x = 6 gives √4 = 2, and x = 7 gives √9 = 3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "radical-equation",
+      "extraneous",
+      "family:ne_radical"
+    ],
+    "answer_verification": "Exactly two"
+  },
+  {
+    "question_id": "act-math-nonlinear-equations-hard-q18",
+    "exam_id": "act",
+    "exam_name": "ACT",
+    "domain": "math",
+    "section": "algebra",
+    "skill": "nonlinear_equations",
+    "lesson_id": "act-math-nonlinear-equations-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "nonlinear_systems",
+    "prompt": "For what value of k does the line y = 8x + k intersect the parabola y = x² + 8 at exactly one point?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−8",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "24",
+        "rationale": "The discriminant, 64 − 4(8 − k), is not zero for this k. Check the sign of k."
+      },
+      {
+        "id": "C",
+        "text": "−56",
+        "rationale": "Divide 64 by 4 as well."
+      },
+      {
+        "id": "D",
+        "text": "4",
+        "rationale": "This is the x-coordinate of the point where they meet, not k."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Setting them equal gives x² − 8x + (8 − k) = 0. It has one solution when the discriminant is zero: 64 − 4(8 − k) = 0, so k = −8.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "systems",
+      "discriminant",
+      "family:ne_system"
+    ],
+    "answer_verification": "val=-8"
   },
   {
     "question_id": "act-math-nonlinear-equations-hard-q19",
@@ -821,38 +821,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "rational_expressions",
-    "prompt": "Which expression is equivalent to (x² + 10x + 21) / (x² + x − 42)?",
+    "prompt": "Which expression is equivalent to (x² − 9x + 18) / (x² − x − 6) for x > 3?",
     "choices": [
       {
         "id": "A",
-        "text": "(x − 3) / (x + 6)",
-        "rationale": "Check the signs in each factor."
+        "text": "(x − 6) / (x + 2)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(x + 3) / (x + 7)",
-        "rationale": "Factor the denominator fully."
+        "text": "−3",
+        "rationale": "Only a common factor cancels. The x in a sum does not."
       },
       {
         "id": "C",
-        "text": "−1/2",
-        "rationale": "Only common factors cancel, not terms."
+        "text": "(x − 9) / (x − 1)",
+        "rationale": "Factor first. The x² in a sum does not cancel."
       },
       {
         "id": "D",
-        "text": "(x + 3) / (x − 6)",
-        "rationale": "Correct."
+        "text": "(x + 6) / (x − 2)",
+        "rationale": "The signs are turned around: the factors are (x − 6) and (x + 2)."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Numerator = (x + 7)(x + 3); denominator = (x + 7)(x − 6). Cancel (x + 7).",
+    "correct_choice": "A",
+    "explanation": "The numerator is (x − 3)(x − 6) and the denominator is (x − 3)(x + 2). Cancel (x − 3).",
     "estimated_time_seconds": 80,
     "tags": [
       "rational-expression",
       "factoring",
       "family:ne_expressions"
     ],
-    "answer_verification": "(x + 3) / (x − 6)"
+    "answer_verification": "(x − 6) / (x + 2)"
   },
   {
     "question_id": "act-math-nonlinear-equations-hard-q20",
@@ -866,37 +866,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "quadratic_form",
-    "prompt": "What is the sum of the positive solutions of x⁴ − 25x² + 144 = 0?",
+    "prompt": "What is the sum of the positive solutions of x⁴ − 65x² + 784 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "7",
+        "text": "11",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "That is the sum of all four solutions."
+        "text": "28",
+        "rationale": "This is the product of the positive solutions, not their sum."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Those are the values of x²; take square roots."
+        "text": "0",
+        "rationale": "This is the sum of all four solutions."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Add the positive roots."
+        "text": "65",
+        "rationale": "This adds the values of x², 16 and 49. Take their square roots first."
       }
     ],
     "correct_choice": "A",
-    "explanation": "With u = x²: u = 9 or u = 16, so the positive solutions are 3 and 4.",
+    "explanation": "With u = x²: u = 16 or u = 49, so the positive solutions are 4 and 7, and their sum is 11.",
     "estimated_time_seconds": 80,
     "tags": [
       "nonlinear",
       "quadratic-form",
       "family:ne_quartic"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "val=11"
   }
 ]

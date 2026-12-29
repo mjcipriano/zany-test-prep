@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "true false",
+        "text": "false true",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "false true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "false false",
+        "rationale": "The second value is wrong: q is true."
       },
       {
         "id": "C",
         "text": "true true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "rationale": "The first value is wrong: p is false."
       },
       {
         "id": "D",
-        "text": "false false",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "true false",
+        "rationale": "Both values are wrong: p is false and q is true."
       }
     ],
     "correct_choice": "A",
-    "explanation": "z ≥ x is true, y ≥ z is true and x = y is false. OR needs at least one side true, so p is true; AND needs both, so q is false.",
+    "explanation": "y > x is false, x ≤ z is false and z ≥ y is true. AND needs both sides true, so p is false; OR needs at least one, so q is true.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -46,12 +46,63 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 5\ny ← 7\nz ← 7\np ← (z ≥ x) OR (y ≥ z)\nq ← (y ≥ z) AND (x = y)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "x ← 12\ny ← 6\nz ← 6\np ← (y > x) AND (x ≤ z)\nq ← (x ≤ z) OR (z ≥ y)\nDISPLAY(p)\nDISPLAY(q)"
     },
-    "answer_verification": "true false"
+    "answer_verification": "false true"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0002",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "assignment",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "6 6",
+        "rationale": "temp keeps the old value of x, so y receives it."
+      },
+      {
+        "id": "B",
+        "text": "5 6",
+        "rationale": "The values are exchanged."
+      },
+      {
+        "id": "C",
+        "text": "5 5",
+        "rationale": "x takes y's value in the fourth line."
+      },
+      {
+        "id": "D",
+        "text": "6 5",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "temp holds 5. x becomes 6. y becomes temp, 5. The two values have been swapped.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "swap",
+      "family:cp_assign"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 5\ny ← 6\ntemp ← x\nx ← y\ny ← temp\nDISPLAY(x)\nDISPLAY(y)"
+    },
+    "answer_verification": "6 5"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-medium-b0003",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -66,27 +117,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "27",
-        "rationale": "27 is still below 30, so the loop runs once more."
+        "text": "21",
+        "rationale": "x starts at 4, not at 0."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "The block repeats until the condition is true, not once."
+        "text": "15",
+        "rationale": "x moves in steps and may pass the limit before the loop stops."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "Correct."
+        "text": "25",
+        "rationale": "The loop stops as soon as the condition is true."
       },
       {
         "id": "D",
-        "text": "9",
-        "rationale": "That is how many times the loop ran, not the value of x."
+        "text": "18",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x takes the values 3, 6, 9, 12, 15, 18, 21, 24, 27, 30. 30 is the first that is at least 30, so the loop stops.",
+    "correct_choice": "D",
+    "explanation": "x takes the values 4, 11, 18. 18 is the first that is at least 15, so the loop stops.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -97,60 +148,9 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 3\nREPEAT UNTIL(x ≥ 30)\n{\n   x ← x + 3\n}\nDISPLAY(x)"
+      "text": "x ← 4\nREPEAT UNTIL(x ≥ 15)\n{\n   x ← x + 7\n}\nDISPLAY(x)"
     },
-    "answer_verification": "30"
-  },
-  {
-    "question_id": "apcsp-csp-csp-tracing-medium-b0003",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_tracing",
-    "lesson_id": "apcsp-csp-csp-tracing-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "boolean_logic",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "true false",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "false false",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
-      },
-      {
-        "id": "C",
-        "text": "false true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
-      },
-      {
-        "id": "D",
-        "text": "true true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "z ≤ y is true, y > x is true and z ≠ y is false. OR needs at least one side true, so p is true; AND needs both, so q is false.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "boolean",
-      "family:cp_bool"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "x ← 4\ny ← 18\nz ← 18\np ← (z ≤ y) OR (y > x)\nq ← (y > x) AND (z ≠ y)\nDISPLAY(p)\nDISPLAY(q)"
-    },
-    "answer_verification": "true false"
+    "answer_verification": "18"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0004",
@@ -163,45 +163,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "boolean_logic",
+    "subskill": "conditionals",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "true true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "child",
+        "rationale": "The last block runs only if both conditions are false, and 19 ≥ 13 is true."
       },
       {
         "id": "B",
-        "text": "true false",
-        "rationale": "Correct."
+        "text": "adult",
+        "rationale": "19 ≥ 20 is false, so the first block does not run."
       },
       {
         "id": "C",
-        "text": "false true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "teen",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "false false",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "adult teen",
+        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x > y is true, y ≥ x is false and z ≠ x is true. OR needs at least one side true, so p is true; AND needs both, so q is false.",
+    "correct_choice": "C",
+    "explanation": "19 ≥ 20 is false; 19 ≥ 13 is true. The program displays teen.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "boolean",
-      "family:cp_bool"
+      "nested_if",
+      "family:cp_cond"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 10\ny ← 4\nz ← 7\np ← (x > y) OR (y ≥ x)\nq ← (y ≥ x) AND (z ≠ x)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "age ← 19\nIF(age ≥ 20)\n{\n   DISPLAY(\"adult\")\n}\nELSE\n{\n   IF(age ≥ 13)\n   {\n      DISPLAY(\"teen\")\n   }\n   ELSE\n   {\n      DISPLAY(\"child\")\n   }\n}"
     },
-    "answer_verification": "true false"
+    "answer_verification": "teen"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0005",
@@ -214,45 +214,45 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "boolean_logic",
+    "subskill": "loops",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "false false",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "48",
+        "rationale": "count has also been added."
       },
       {
         "id": "B",
-        "text": "false true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "28",
+        "rationale": "Each repetition doubles the newest x; it does not add another 6."
       },
       {
         "id": "C",
-        "text": "true false",
-        "rationale": "Correct."
+        "text": "101",
+        "rationale": "The block runs 4 times, not 5."
       },
       {
         "id": "D",
-        "text": "true true",
-        "rationale": "Work out each comparison first; then NOT reverses a value, AND needs both sides true, OR needs at least one."
+        "text": "52",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "y ≥ x is false, x > y is true and y ≥ z is false. OR needs at least one side true, so p is true; AND needs both, so q is false.",
+    "correct_choice": "D",
+    "explanation": "After 4 doublings x is 3 × 2^4 = 48, and count is 4. Their sum is 52.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "boolean",
-      "family:cp_bool"
+      "repeat_n",
+      "family:cp_loop"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 15\ny ← 6\nz ← 10\np ← (y ≥ x) OR (x > y)\nq ← (x > y) AND (y ≥ z)\nDISPLAY(p)\nDISPLAY(q)"
+      "text": "x ← 3\ncount ← 0\nREPEAT 4 TIMES\n{\n   x ← x * 2\n   count ← count + 1\n}\nDISPLAY(x + count)"
     },
-    "answer_verification": "true false"
+    "answer_verification": "52"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0006",
@@ -270,8 +270,110 @@
     "choices": [
       {
         "id": "A",
-        "text": "27",
+        "text": "25",
+        "rationale": "Each repetition doubles the newest x; it does not add another 4."
+      },
+      {
+        "id": "B",
+        "text": "36",
+        "rationale": "The block runs 5 times."
+      },
+      {
+        "id": "C",
+        "text": "69",
         "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "64",
+        "rationale": "count has also been added."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "After 5 doublings x is 2 × 2^5 = 64, and count is 5. Their sum is 69.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "repeat_n",
+      "family:cp_loop"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 2\ncount ← 0\nREPEAT 5 TIMES\n{\n   x ← x * 2\n   count ← count + 1\n}\nDISPLAY(x + count)"
+    },
+    "answer_verification": "69"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-medium-b0007",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "boolean_logic",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "true true",
+        "rationale": "The second value is wrong: q is false."
+      },
+      {
+        "id": "B",
+        "text": "false true",
+        "rationale": "Both values are wrong: p is true and q is false."
+      },
+      {
+        "id": "C",
+        "text": "false false",
+        "rationale": "The first value is wrong: p is true."
+      },
+      {
+        "id": "D",
+        "text": "true false",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "y > z is false, x ≥ z is true and z = x is false. OR needs at least one side true, so p is true; AND needs both, so q is false.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "boolean",
+      "family:cp_bool"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 18\ny ← 7\nz ← 9\np ← (y > z) OR (x ≥ z)\nq ← (x ≥ z) AND (z = x)\nDISPLAY(p)\nDISPLAY(q)"
+    },
+    "answer_verification": "true false"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-medium-b0008",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "loops",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "x moves in steps and may pass the limit before the loop stops."
       },
       {
         "id": "B",
@@ -280,16 +382,16 @@
       },
       {
         "id": "C",
-        "text": "24",
-        "rationale": "x moves in steps and may pass the limit before the loop stops."
+        "text": "27",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "The loop stops as soon as the condition is true."
+        "text": "5",
+        "rationale": "That is how many times the loop ran, not the value of x."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "C",
     "explanation": "x takes the values 2, 7, 12, 17, 22, 27. 27 is the first that is at least 24, so the loop stops.",
     "estimated_time_seconds": 90,
     "tags": [
@@ -304,108 +406,6 @@
       "text": "x ← 2\nREPEAT UNTIL(x ≥ 24)\n{\n   x ← x + 5\n}\nDISPLAY(x)"
     },
     "answer_verification": "27"
-  },
-  {
-    "question_id": "apcsp-csp-csp-tracing-medium-b0007",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_tracing",
-    "lesson_id": "apcsp-csp-csp-tracing-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "assignment",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "55",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "50",
-        "rationale": "b was increased before the multiplication."
-      },
-      {
-        "id": "C",
-        "text": "57",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      },
-      {
-        "id": "D",
-        "text": "56",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "b becomes 11. Then a becomes 5 × 11 = 55.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "sequence",
-      "family:cp_assign"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "a ← 5\nb ← 10\nb ← b + 1\na ← a * b\nDISPLAY(a)"
-    },
-    "answer_verification": "55"
-  },
-  {
-    "question_id": "apcsp-csp-csp-tracing-medium-b0008",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_tracing",
-    "lesson_id": "apcsp-csp-csp-tracing-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "assignment",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "54",
-        "rationale": "Follow the program one line at a time: this is off by two."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "b was increased before the multiplication."
-      },
-      {
-        "id": "C",
-        "text": "53",
-        "rationale": "Follow the program one line at a time: this is off by one."
-      },
-      {
-        "id": "D",
-        "text": "52",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "b becomes 13. Then a becomes 4 × 13 = 52.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "sequence",
-      "family:cp_assign"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "a ← 4\nb ← 12\nb ← b + 1\na ← a * b\nDISPLAY(a)"
-    },
-    "answer_verification": "52"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0009",
@@ -423,27 +423,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "20",
+        "text": "15",
         "rationale": "x moves in steps and may pass the limit before the loop stops."
       },
       {
+        "id": "B",
+        "text": "3",
+        "rationale": "That is how many times the loop ran, not the value of x."
+      },
+      {
         "id": "C",
-        "text": "25",
-        "rationale": "The loop stops as soon as the condition is true."
+        "text": "14",
+        "rationale": "14 is still below 15, so the loop runs once more."
       },
       {
         "id": "D",
-        "text": "17",
-        "rationale": "17 is still below 20, so the loop runs once more."
+        "text": "19",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x takes the values 5, 9, 13, 17, 21. 21 is the first that is at least 20, so the loop stops.",
+    "correct_choice": "D",
+    "explanation": "x takes the values 4, 9, 14, 19. 19 is the first that is at least 15, so the loop stops.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
@@ -454,12 +454,63 @@
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 5\nREPEAT UNTIL(x ≥ 20)\n{\n   x ← x + 4\n}\nDISPLAY(x)"
+      "text": "x ← 4\nREPEAT UNTIL(x ≥ 15)\n{\n   x ← x + 5\n}\nDISPLAY(x)"
     },
-    "answer_verification": "21"
+    "answer_verification": "19"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0010",
+    "exam_id": "apcsp",
+    "exam_name": "AP CSP",
+    "domain": "computer_science",
+    "section": "csp_u3",
+    "skill": "csp_tracing",
+    "lesson_id": "apcsp-csp-csp-tracing-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "boolean_logic",
+    "prompt": "What is displayed when the program runs?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "false true",
+        "rationale": "The first value is wrong: p is true."
+      },
+      {
+        "id": "B",
+        "text": "false false",
+        "rationale": "Both values are wrong: p is true and q is true."
+      },
+      {
+        "id": "C",
+        "text": "true true",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "true false",
+        "rationale": "The second value is wrong: q is true."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "y > x is false, y > z is true and x ≥ z is true. OR needs at least one side true, so p is true; AND needs both, so q is true.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "computer_science",
+      "code",
+      "boolean",
+      "family:cp_bool"
+    ],
+    "stimulus": {
+      "type": "code",
+      "title": "Program",
+      "text": "x ← 14\ny ← 10\nz ← 7\np ← (y > x) OR (y > z)\nq ← (y > z) AND (x ≥ z)\nDISPLAY(p)\nDISPLAY(q)"
+    },
+    "answer_verification": "true true"
+  },
+  {
+    "question_id": "apcsp-csp-csp-tracing-medium-b0011",
     "exam_id": "apcsp",
     "exam_name": "AP CSP",
     "domain": "computer_science",
@@ -474,91 +525,40 @@
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "The fourth line replaces b."
+        "text": "3 8",
+        "rationale": "The values are exchanged."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "The fourth line adds the new a to b, which is still its first value."
+        "text": "8 8",
+        "rationale": "temp keeps the old value of x, so y receives it."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "The fourth line uses the new value of a."
+        "text": "8 3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10",
-        "rationale": "Correct."
+        "text": "3 3",
+        "rationale": "x takes y's value in the fourth line."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "a becomes 2 + 4 = 6. Then b becomes 6 + 4 = 10.",
+    "correct_choice": "C",
+    "explanation": "temp holds 3. x becomes 8. y becomes temp, 3. The two values have been swapped.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "sequence",
+      "swap",
       "family:cp_assign"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "a ← 2\nb ← 4\na ← a + b\nb ← a + b\nDISPLAY(b)"
+      "text": "x ← 3\ny ← 8\ntemp ← x\nx ← y\ny ← temp\nDISPLAY(x)\nDISPLAY(y)"
     },
-    "answer_verification": "10"
-  },
-  {
-    "question_id": "apcsp-csp-csp-tracing-medium-b0011",
-    "exam_id": "apcsp",
-    "exam_name": "AP CSP",
-    "domain": "computer_science",
-    "section": "csp_u3",
-    "skill": "csp_tracing",
-    "lesson_id": "apcsp-csp-csp-tracing-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "conditionals",
-    "prompt": "What is displayed when the program runs?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "fast steady",
-        "rationale": "The second IF is inside the ELSE, so at most one word is displayed."
-      },
-      {
-        "id": "B",
-        "text": "fast",
-        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
-      },
-      {
-        "id": "C",
-        "text": "slow",
-        "rationale": "Test each condition with speed = 31; note whether the comparison includes equality."
-      },
-      {
-        "id": "D",
-        "text": "steady",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "31 > 55 is false; 31 > 30 is true. The program displays steady.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "computer_science",
-      "code",
-      "nested_if",
-      "family:cp_cond"
-    ],
-    "stimulus": {
-      "type": "code",
-      "title": "Program",
-      "text": "speed ← 31\nIF(speed > 55)\n{\n   DISPLAY(\"fast\")\n}\nELSE\n{\n   IF(speed > 30)\n   {\n      DISPLAY(\"steady\")\n   }\n   ELSE\n   {\n      DISPLAY(\"slow\")\n   }\n}"
-    },
-    "answer_verification": "steady"
+    "answer_verification": "8 3"
   },
   {
     "question_id": "apcsp-csp-csp-tracing-medium-b0012",
@@ -571,44 +571,44 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "loops",
+    "subskill": "boolean_logic",
     "prompt": "What is displayed when the program runs?",
     "choices": [
       {
         "id": "A",
-        "text": "23",
-        "rationale": "The loop stops as soon as the condition is true."
+        "text": "false false",
+        "rationale": "The first value is wrong: p is true."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "That is how many times the loop ran, not the value of x."
+        "text": "true true",
+        "rationale": "The second value is wrong: q is false."
       },
       {
         "id": "C",
-        "text": "17",
-        "rationale": "17 is still below 20, so the loop runs once more."
+        "text": "false true",
+        "rationale": "Both values are wrong: p is true and q is false."
       },
       {
         "id": "D",
-        "text": "20",
+        "text": "true false",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "x takes the values 2, 5, 8, 11, 14, 17, 20. 20 is the first that is at least 20, so the loop stops.",
+    "explanation": "x > z is true, z < y is false and z = x is false. OR needs at least one side true, so p is true; AND needs both, so q is false.",
     "estimated_time_seconds": 90,
     "tags": [
       "computer_science",
       "code",
-      "repeat_until",
-      "family:cp_loop"
+      "boolean",
+      "family:cp_bool"
     ],
     "stimulus": {
       "type": "code",
       "title": "Program",
-      "text": "x ← 2\nREPEAT UNTIL(x ≥ 20)\n{\n   x ← x + 3\n}\nDISPLAY(x)"
+      "text": "x ← 8\ny ← 7\nz ← 7\np ← (x > z) OR (z < y)\nq ← (z < y) AND (z = x)\nDISPLAY(p)\nDISPLAY(q)"
     },
-    "answer_verification": "20"
+    "answer_verification": "true false"
   }
 ]

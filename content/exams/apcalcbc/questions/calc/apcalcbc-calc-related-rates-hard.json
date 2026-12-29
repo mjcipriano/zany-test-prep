@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A spherical balloon is inflated so that its radius increases at 2 centimeters per second. How fast is its volume increasing when the radius is 5 centimeters?",
+    "prompt": "Air is blown into a spherical balloon at 180 cubic centimeters per second. How fast, in centimeters per second, is its radius increasing when the radius is 3 centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "40π cm³/s",
-        "rationale": "dV/dt = 4πr²·(dr/dt): the radius is squared."
+        "text": "6480π",
+        "rationale": "Divide by 4πr². The rate given is that of the volume, not of the radius."
       },
       {
         "id": "B",
-        "text": "100π cm³/s",
-        "rationale": "Multiply by dr/dt."
+        "text": "5/π",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "500π/3 cm³/s",
-        "rationale": "That is the volume, not its rate of change."
+        "text": "20/π",
+        "rationale": "dV/dt = 4πr²·(dr/dt): the 4 is missing."
       },
       {
         "id": "D",
-        "text": "200π cm³/s",
-        "rationale": "Correct."
+        "text": "15/π",
+        "rationale": "The derivative of (4/3)πr³ is 4πr²: the 3 cancels."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt) = 4π(25)(2) = 200π.",
+    "correct_choice": "B",
+    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt). Then 180 = 36π·(dr/dt), and dr/dt = 5/π.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_rates"
     ],
-    "answer_verification": "200π cm³/s"
+    "answer_verification": "5/π"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q02",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Car A travels east at 20 miles per hour and car B travels north at 10 miles per hour, both away from the same intersection. At a certain moment car A is 3 miles and car B is 4 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
+    "prompt": "Car A travels east at 40 miles per hour and car B travels north at 30 miles per hour, both away from the same intersection. At a certain moment car A is 3 miles and car B is 4 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "15",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "50",
+        "rationale": "Each car's distance goes with its own speed."
       },
       {
         "id": "B",
-        "text": "20",
-        "rationale": "Correct."
+        "text": "70",
+        "rationale": "The distance between them is a hypotenuse. The two speeds do not simply add."
       },
       {
         "id": "C",
-        "text": "30",
-        "rationale": "The distance is a hypotenuse; speeds do not simply add."
+        "text": "48",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "22",
-        "rationale": "Pair each car's distance with its own speed."
+        "text": "0",
+        "rationale": "Car B's distance from the intersection is increasing, so dy/dt is 30."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "z² = x² + y² gives z(dz/dt) = x(dx/dt) + y(dy/dt). With x = 3, y = 4, z = 5: dz/dt = (3·20 + 4·10)/5 = 20.",
+    "correct_choice": "C",
+    "explanation": "z² = x² + y² gives z·(dz/dt) = x·(dx/dt) + y·(dy/dt). With x = 3, y = 4 and z = 5: dz/dt = (3·40 + 4·30)/5 = 48.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_shapes"
     ],
-    "answer_verification": "val=20"
+    "answer_verification": "48"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q03",
@@ -99,31 +99,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the area A of a rectangle whose length x and width y both change, linked by A = xy. Which equation results from differentiating both sides with respect to time t?",
+    "prompt": "A related-rates problem involves the area A of a rectangle whose length x and width y both change, linked by A = xy. Differentiating with respect to time t, which equation relates the rates of change?",
     "choices": [
       {
         "id": "A",
         "text": "dA/dt = xy·(dx/dt)·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "rationale": "The product rule adds two terms."
       },
       {
         "id": "B",
         "text": "dA/dt = x·(dx/dt) + y·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "rationale": "Each rate is multiplied by the other side."
       },
       {
         "id": "C",
-        "text": "dA/dt = x·(dy/dt) + y·(dx/dt)",
-        "rationale": "Correct."
+        "text": "dA/dt = (dx/dt)·(dy/dt)",
+        "rationale": "The derivative of a product is not the product of the derivatives."
       },
       {
         "id": "D",
-        "text": "dA/dt = (dx/dt)·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dA/dt = x·(dy/dt) + y·(dx/dt)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differentiating A = xy with respect to t, with the chain rule on each changing quantity, gives dA/dt = x·(dy/dt) + y·(dx/dt).",
+    "correct_choice": "D",
+    "explanation": "Differentiate A = xy with respect to t. Each quantity that changes brings in its own rate by the chain rule: dA/dt = x·(dy/dt) + y·(dx/dt).",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
@@ -144,37 +144,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A spherical balloon is inflated so that its radius increases at 3 centimeters per second. How fast is its volume increasing when the radius is 2 centimeters?",
+    "prompt": "Air is blown into a spherical balloon at 128 cubic centimeters per second. How fast, in centimeters per second, is its radius increasing when the radius is 4 centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "24π cm³/s",
-        "rationale": "dV/dt = 4πr²·(dr/dt): the radius is squared."
+        "text": "6/π",
+        "rationale": "The derivative of (4/3)πr³ is 4πr²: the 3 cancels."
       },
       {
         "id": "B",
-        "text": "48π cm³/s",
+        "text": "2/π",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16π cm³/s",
-        "rationale": "Multiply by dr/dt."
+        "text": "3/(2π)",
+        "rationale": "Use the derivative of the volume, 4πr²·(dr/dt), not the volume itself."
       },
       {
         "id": "D",
-        "text": "32π/3 cm³/s",
-        "rationale": "That is the volume, not its rate of change."
+        "text": "8/π",
+        "rationale": "dV/dt = 4πr²·(dr/dt): the 4 is missing."
       }
     ],
     "correct_choice": "B",
-    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt) = 4π(4)(3) = 48π.",
+    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt). Then 128 = 64π·(dr/dt), and dr/dt = 2/π.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_rates"
     ],
-    "answer_verification": "48π cm³/s"
+    "answer_verification": "2/π"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q05",
@@ -188,37 +188,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Car A travels east at 10 miles per hour and car B travels north at 30 miles per hour, both away from the same intersection. At a certain moment car A is 9 miles and car B is 12 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
+    "prompt": "Car A travels east, away from an intersection, at 35 miles per hour. Car B travels south, toward the same intersection, at 20 miles per hour. At a certain moment car A is 4 miles east of the intersection and car B is 3 miles north of it. At what rate is the distance between them changing at that moment, in miles per hour? (A negative rate means that the distance is decreasing.)",
     "choices": [
       {
         "id": "A",
-        "text": "40",
-        "rationale": "The distance is a hypotenuse; speeds do not simply add."
+        "text": "15",
+        "rationale": "The distance between them is a hypotenuse. The two speeds do not simply add."
       },
       {
         "id": "B",
-        "text": "26",
-        "rationale": "Pair each car's distance with its own speed."
+        "text": "5",
+        "rationale": "Each car's distance goes with its own speed."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "That would be right only if the distances were in the same ratio as the speeds."
+        "text": "−16",
+        "rationale": "Check the signs of the two rates."
       },
       {
         "id": "D",
-        "text": "30",
+        "text": "16",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "z² = x² + y² gives z(dz/dt) = x(dx/dt) + y(dy/dt). With x = 9, y = 12, z = 15: dz/dt = (9·10 + 12·30)/15 = 30.",
+    "explanation": "z² = x² + y² gives z·(dz/dt) = x·(dx/dt) + y·(dy/dt). With x = 4, y = 3 and z = 5: dz/dt = (4·35 − 3·20)/5 = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_shapes"
     ],
-    "answer_verification": "val=30"
+    "answer_verification": "16"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q06",
@@ -232,31 +232,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the area A of a rectangle whose length x and width y both change, linked by A = xy. Differentiating with respect to time t, which equation relates the rates of change?",
+    "prompt": "A related-rates problem involves the area A of a rectangle whose length x and width y both change, linked by A = xy. Which equation results from differentiating both sides with respect to time t?",
     "choices": [
       {
         "id": "A",
         "text": "dA/dt = xy·(dx/dt)·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "rationale": "The product rule adds two terms."
       },
       {
         "id": "B",
-        "text": "dA/dt = x·(dy/dt) + y·(dx/dt)",
-        "rationale": "Correct."
+        "text": "dA/dt = (dx/dt)·(dy/dt)",
+        "rationale": "The derivative of a product is not the product of the derivatives."
       },
       {
         "id": "C",
         "text": "dA/dt = x·(dx/dt) + y·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "rationale": "Each rate is multiplied by the other side."
       },
       {
         "id": "D",
-        "text": "dA/dt = (dx/dt)·(dy/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dA/dt = x·(dy/dt) + y·(dx/dt)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Differentiating A = xy with respect to t, with the chain rule on each changing quantity, gives dA/dt = x·(dy/dt) + y·(dx/dt).",
+    "correct_choice": "D",
+    "explanation": "Differentiate A = xy with respect to t. Each quantity that changes brings in its own rate by the chain rule: dA/dt = x·(dy/dt) + y·(dx/dt).",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
@@ -277,37 +277,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A spherical balloon is inflated so that its radius increases at 2 centimeters per second. How fast is its volume increasing when the radius is 2 centimeters?",
+    "prompt": "Air is blown into a spherical balloon at 64 cubic centimeters per second. How fast, in centimeters per second, is its radius increasing when the radius is 2 centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "33π cm³/s",
-        "rationale": "Recheck the arithmetic step by step."
+        "text": "6/π",
+        "rationale": "Use the derivative of the volume, 4πr²·(dr/dt), not the volume itself."
       },
       {
         "id": "B",
-        "text": "32π/3 cm³/s",
-        "rationale": "That is the volume, not its rate of change."
+        "text": "1024π",
+        "rationale": "Divide by 4πr². The rate given is that of the volume, not of the radius."
       },
       {
         "id": "C",
-        "text": "32π cm³/s",
-        "rationale": "Correct."
+        "text": "8/π",
+        "rationale": "dV/dt = 4πr²·(dr/dt): the radius is squared."
       },
       {
         "id": "D",
-        "text": "16π cm³/s",
-        "rationale": "Multiply by dr/dt."
+        "text": "4/π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt) = 4π(4)(2) = 32π.",
+    "correct_choice": "D",
+    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt). Then 64 = 16π·(dr/dt), and dr/dt = 4/π.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_rates"
     ],
-    "answer_verification": "32π cm³/s"
+    "answer_verification": "4/π"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q08",
@@ -321,37 +321,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Car A travels east at 30 miles per hour and car B travels north at 40 miles per hour, both away from the same intersection. At a certain moment car A is 3 miles and car B is 4 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
+    "prompt": "Car A travels east, away from an intersection, at 35 miles per hour. Car B travels south, toward the same intersection, at 20 miles per hour. At a certain moment car A is 4 miles east of the intersection and car B is 3 miles north of it. At what rate is the distance between them changing at that moment, in miles per hour? (A negative rate means that the distance is decreasing.)",
     "choices": [
       {
         "id": "A",
-        "text": "70",
-        "rationale": "The distance is a hypotenuse; speeds do not simply add."
+        "text": "80",
+        "rationale": "Divide by the distance between the cars, 5."
       },
       {
         "id": "B",
-        "text": "48",
-        "rationale": "Pair each car's distance with its own speed."
-      },
-      {
-        "id": "C",
-        "text": "50",
+        "text": "16",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "15",
+        "rationale": "The distance between them is a hypotenuse. The two speeds do not simply add."
+      },
+      {
         "id": "D",
-        "text": "49",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "40",
+        "rationale": "Car B's distance from the intersection is decreasing, so dy/dt is −20."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "z² = x² + y² gives z(dz/dt) = x(dx/dt) + y(dy/dt). With x = 3, y = 4, z = 5: dz/dt = (3·30 + 4·40)/5 = 50.",
+    "correct_choice": "B",
+    "explanation": "z² = x² + y² gives z·(dz/dt) = x·(dx/dt) + y·(dy/dt). With x = 4, y = 3 and z = 5: dz/dt = (4·35 − 3·20)/5 = 16.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_shapes"
     ],
-    "answer_verification": "val=50"
+    "answer_verification": "16"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q09",
@@ -365,31 +365,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the volume V of water of depth h in a cylinder of fixed radius R, linked by V = πR²h. Differentiating with respect to time t, which equation relates the rates of change?",
+    "prompt": "A related-rates problem involves the volume V of water of depth h in a cylinder of fixed radius R, linked by V = πR²h. Which equation results from differentiating both sides with respect to time t?",
     "choices": [
       {
         "id": "A",
-        "text": "dV/dt = 2πR·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dV/dt = πR²h·(dh/dt)",
+        "rationale": "The derivative of h is dh/dt, with no h left."
       },
       {
         "id": "B",
-        "text": "dV/dt = 2πRh·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
-      },
-      {
-        "id": "C",
         "text": "dV/dt = πR²·(dh/dt)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "dV/dt = 2πRh·(dh/dt)",
+        "rationale": "R is fixed. Only h changes with time."
+      },
+      {
         "id": "D",
-        "text": "dV/dt = πR²h·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dV/dt = 2πR·(dh/dt)",
+        "rationale": "R² is a constant factor. It is not differentiated."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differentiating V = πR²h with respect to t, with the chain rule on each changing quantity, gives dV/dt = πR²·(dh/dt).",
+    "correct_choice": "B",
+    "explanation": "Differentiate V = πR²h with respect to t. Each quantity that changes brings in its own rate by the chain rule: dV/dt = πR²·(dh/dt).",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
@@ -410,37 +410,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "A spherical balloon is inflated so that its radius increases at 2 centimeters per second. How fast is its volume increasing when the radius is 6 centimeters?",
+    "prompt": "Air is blown into a spherical balloon at 200 cubic centimeters per second. How fast, in centimeters per second, is its radius increasing when the radius is 5 centimeters?",
     "choices": [
       {
         "id": "A",
-        "text": "48π cm³/s",
-        "rationale": "dV/dt = 4πr²·(dr/dt): the radius is squared."
+        "text": "6/(5π)",
+        "rationale": "Use the derivative of the volume, 4πr²·(dr/dt), not the volume itself."
       },
       {
         "id": "B",
-        "text": "96π cm³/s",
-        "rationale": "Differentiating (4/3)πr³ gives 4πr²; the 3 cancels."
+        "text": "20000π",
+        "rationale": "Divide by 4πr². The rate given is that of the volume, not of the radius."
       },
       {
         "id": "C",
-        "text": "288π cm³/s",
-        "rationale": "Correct."
+        "text": "6/π",
+        "rationale": "The derivative of (4/3)πr³ is 4πr²: the 3 cancels."
       },
       {
         "id": "D",
-        "text": "144π cm³/s",
-        "rationale": "Multiply by dr/dt."
+        "text": "2/π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt) = 4π(36)(2) = 288π.",
+    "correct_choice": "D",
+    "explanation": "V = (4/3)πr³, so dV/dt = 4πr²·(dr/dt). Then 200 = 100π·(dr/dt), and dr/dt = 2/π.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_rates"
     ],
-    "answer_verification": "288π cm³/s"
+    "answer_verification": "2/π"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q11",
@@ -454,37 +454,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates",
-    "prompt": "Car A travels east at 50 miles per hour and car B travels north at 25 miles per hour, both away from the same intersection. At a certain moment car A is 9 miles and car B is 12 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
+    "prompt": "Car A travels east at 20 miles per hour and car B travels north at 10 miles per hour, both away from the same intersection. At a certain moment car A is 3 miles and car B is 4 miles from the intersection. How fast is the distance between them increasing at that moment, in miles per hour?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "Correct."
+        "text": "30",
+        "rationale": "The distance between them is a hypotenuse. The two speeds do not simply add."
       },
       {
         "id": "B",
-        "text": "56",
-        "rationale": "That would be right only if the distances were in the same ratio as the speeds."
+        "text": "22",
+        "rationale": "Each car's distance goes with its own speed."
       },
       {
         "id": "C",
-        "text": "75",
-        "rationale": "The distance is a hypotenuse; speeds do not simply add."
+        "text": "100",
+        "rationale": "Divide by the distance between the cars, 5."
       },
       {
         "id": "D",
-        "text": "55",
-        "rationale": "Pair each car's distance with its own speed."
+        "text": "20",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "z² = x² + y² gives z(dz/dt) = x(dx/dt) + y(dy/dt). With x = 9, y = 12, z = 15: dz/dt = (9·50 + 12·25)/15 = 50.",
+    "correct_choice": "D",
+    "explanation": "z² = x² + y² gives z·(dz/dt) = x·(dx/dt) + y·(dy/dt). With x = 3, y = 4 and z = 5: dz/dt = (3·20 + 4·10)/5 = 20.",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "family:ca_related_shapes"
     ],
-    "answer_verification": "val=50"
+    "answer_verification": "20"
   },
   {
     "question_id": "apcalcbc-calc-related-rates-hard-q12",
@@ -498,37 +498,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "related_rates_setup",
-    "prompt": "A related-rates problem involves the angle θ of elevation to a balloon at height h, seen from a point a fixed distance D away, linked by tan θ = h/D. Differentiating with respect to time t, which equation relates the rates of change?",
+    "prompt": "A related-rates problem involves the volume V of a cylinder whose radius r and height h both change, linked by V = πr²h. Differentiating with respect to time t, which equation relates the rates of change?",
     "choices": [
       {
         "id": "A",
-        "text": "dθ/dt = (1/D)·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dV/dt = πr²·(dh/dt)",
+        "rationale": "r changes too, so the product rule gives a second term."
       },
       {
         "id": "B",
-        "text": "tan θ·(dθ/dt) = (1/D)·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dV/dt = 2πr·(dr/dt)·(dh/dt)",
+        "rationale": "The derivative of a product is not the product of the derivatives."
       },
       {
         "id": "C",
-        "text": "sec²θ·(dθ/dt) = (1/D)·(dh/dt)",
-        "rationale": "Correct."
+        "text": "dV/dt = πr²·(dh/dt) + πrh·(dr/dt)",
+        "rationale": "The derivative of r² is 2r·(dr/dt): the 2 is missing."
       },
       {
         "id": "D",
-        "text": "sec²θ = (1/D)·(dh/dt)",
-        "rationale": "Differentiate every changing quantity with respect to t, using the chain rule."
+        "text": "dV/dt = πr²·(dh/dt) + 2πrh·(dr/dt)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Differentiating tan θ = h/D with respect to t, with the chain rule on each changing quantity, gives sec²θ·(dθ/dt) = (1/D)·(dh/dt).",
+    "correct_choice": "D",
+    "explanation": "Differentiate V = πr²h with respect to t. Each quantity that changes brings in its own rate by the chain rule: dV/dt = πr²·(dh/dt) + 2πrh·(dr/dt).",
     "estimated_time_seconds": 80,
     "tags": [
       "related-rates",
       "setup",
       "family:ca_related_setup"
     ],
-    "answer_verification": "sec²θ·(dθ/dt) = (1/D)·(dh/dt)"
+    "answer_verification": "dV/dt = πr²·(dh/dt) + 2πrh·(dr/dt)"
   }
 ]

@@ -11,31 +11,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "data_analysis",
-    "prompt": "The mine and the market are 200 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?",
+    "prompt": "The supplier and the market are 200 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the supplier, at the market or halfway between?",
     "choices": [
       {
         "id": "A",
-        "text": "$600",
-        "rationale": "Correct."
+        "text": "$800",
+        "rationale": "Add up the ton-kilometers; do not subtract them."
       },
       {
         "id": "B",
-        "text": "$1,600",
-        "rationale": "That is the cost at the other end."
-      },
-      {
-        "id": "C",
-        "text": "$1,100",
+        "text": "$600",
         "rationale": "That is the cost halfway between."
       },
       {
+        "id": "C",
+        "text": "$1,000",
+        "rationale": "That is the cost at the other end."
+      },
+      {
         "id": "D",
-        "text": "$300",
-        "rationale": "That is half the answer: check each step of the calculation."
+        "text": "$1,200",
+        "rationale": "Only one of the two loads must travel the whole way."
+      },
+      {
+        "id": "E",
+        "text": "$200",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "At the market only the ore must be moved: 3 tons × 200 km = $600.",
+    "correct_choice": "E",
+    "explanation": "At the market only the syrup must be moved: 1 ton × 200 km = $200.",
     "estimated_time_seconds": 90,
     "tags": [
       "data-question",
@@ -52,17 +57,17 @@
         ],
         "rows": [
           [
-            "Ore, from the mine",
-            "3"
+            "Syrup, from the supplier",
+            "1"
           ],
           [
-            "Finished goods, to the market",
-            "8"
+            "Soft drinks, to the market",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "$600"
+    "answer_verification": "$200"
   },
   {
     "question_id": "aphug-hug-hug-industry-hard-d0002",
@@ -76,31 +81,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "data_analysis",
-    "prompt": "The mine and the market are 200 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?",
+    "prompt": "The supplier and the market are 100 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the supplier, at the market or halfway between?",
     "choices": [
       {
         "id": "A",
-        "text": "$1,600",
-        "rationale": "Only one of the two loads must travel the whole way."
-      },
-      {
-        "id": "B",
-        "text": "$800",
-        "rationale": "That is the cost halfway between."
-      },
-      {
-        "id": "C",
-        "text": "$400",
+        "text": "$100",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "$50",
+        "rationale": "That is half the answer: check each step of the calculation."
+      },
+      {
+        "id": "C",
+        "text": "$10",
+        "rationale": "That is ten times too small: check the decimal point."
+      },
+      {
         "id": "D",
-        "text": "$1,200",
+        "text": "$500",
         "rationale": "That is the cost at the other end."
+      },
+      {
+        "id": "E",
+        "text": "$90",
+        "rationale": "Close, but not what the numbers give: work the last step again."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "At the market only the ore must be moved: 2 tons × 200 km = $400.",
+    "correct_choice": "A",
+    "explanation": "At the market only the syrup must be moved: 1 ton × 100 km = $100.",
     "estimated_time_seconds": 90,
     "tags": [
       "data-question",
@@ -117,17 +127,17 @@
         ],
         "rows": [
           [
-            "Ore, from the mine",
-            "2"
+            "Syrup, from the supplier",
+            "1"
           ],
           [
-            "Finished goods, to the market",
-            "6"
+            "Soft drinks, to the market",
+            "5"
           ]
         ]
       }
     },
-    "answer_verification": "$400"
+    "answer_verification": "$100"
   },
   {
     "question_id": "aphug-hug-hug-industry-hard-d0003",
@@ -146,26 +156,31 @@
       {
         "id": "A",
         "text": "Near the market, because the product weighs less than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
+        "rationale": "The second half is right, but it points to a site near the mine."
       },
       {
         "id": "B",
-        "text": "Near the market, because the product weighs more than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
-      },
-      {
-        "id": "C",
         "text": "Near the mine, because the product weighs less than the material it is made from",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Halfway between them, because the two loads then travel the same distance",
+        "rationale": "Equal distances do not make the cost least when one load is heavier than the other."
+      },
+      {
         "id": "D",
         "text": "Near the mine, because the product weighs more than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
+        "rationale": "The first half is right, but not the second: 8 tons of ore make 3 tons of metal."
+      },
+      {
+        "id": "E",
+        "text": "Near the market, because the product weighs more than the material it is made from",
+        "rationale": "8 tons of ore make 3 tons of metal, which points to a site near the mine."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "This is a bulk-reducing industry: it costs less to ship the lighter goods than the heavy ore.",
+    "correct_choice": "B",
+    "explanation": "This is a bulk-reducing industry: it costs less to ship the light metal than the heavy ore.",
     "estimated_time_seconds": 90,
     "tags": [
       "data-question",
@@ -183,11 +198,11 @@
         "rows": [
           [
             "Ore, from the mine",
-            "6"
+            "8"
           ],
           [
-            "Finished goods, to the market",
-            "1"
+            "Metal, to the market",
+            "3"
           ]
         ]
       }
@@ -206,31 +221,36 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "data_analysis",
-    "prompt": "The mine and the market are 200 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?",
+    "prompt": "The mine and the market are 100 km apart, and moving one ton one kilometer costs $1. What is the lowest possible daily cost of transport for a factory at the mine, at the market or halfway between?",
     "choices": [
       {
         "id": "A",
-        "text": "$1,200",
-        "rationale": "That is the cost at the other end."
-      },
-      {
-        "id": "B",
-        "text": "$700",
+        "text": "$550",
         "rationale": "That is the cost halfway between."
       },
       {
+        "id": "B",
+        "text": "$500",
+        "rationale": "Add up the ton-kilometers; do not subtract them."
+      },
+      {
         "id": "C",
-        "text": "$1,400",
-        "rationale": "Only one of the two loads must travel the whole way."
+        "text": "$800",
+        "rationale": "That is the cost at the other end."
       },
       {
         "id": "D",
-        "text": "$200",
+        "text": "$300",
         "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "$1,100",
+        "rationale": "Only one of the two loads must travel the whole way."
       }
     ],
     "correct_choice": "D",
-    "explanation": "At the mine only the goods must be moved: 1 ton × 200 km = $200.",
+    "explanation": "At the mine only the metal must be moved: 3 tons × 100 km = $300.",
     "estimated_time_seconds": 90,
     "tags": [
       "data-question",
@@ -248,16 +268,16 @@
         "rows": [
           [
             "Ore, from the mine",
-            "6"
+            "8"
           ],
           [
-            "Finished goods, to the market",
-            "1"
+            "Metal, to the market",
+            "3"
           ]
         ]
       }
     },
-    "answer_verification": "$200"
+    "answer_verification": "$300"
   },
   {
     "question_id": "aphug-hug-hug-industry-hard-d0005",
@@ -275,27 +295,32 @@
     "choices": [
       {
         "id": "A",
-        "text": "Near the market, because the product weighs less than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
-      },
-      {
-        "id": "B",
         "text": "Near the market, because the product weighs more than the material it is made from",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "Near the market, because the product weighs less than the material it is made from",
+        "rationale": "The first half is right, but not the second: 3 tons of syrup make 8 tons of soft drinks."
+      },
+      {
         "id": "C",
-        "text": "Near the mine, because the product weighs less than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
+        "text": "Near the supplier, because the product weighs more than the material it is made from",
+        "rationale": "The second half is right, but it points to a site near the market."
       },
       {
         "id": "D",
-        "text": "Near the mine, because the product weighs more than the material it is made from",
-        "rationale": "Compare the two weights, then place the factory so that the heavier load travels the shorter way."
+        "text": "Halfway between them, because the two loads then travel the same distance",
+        "rationale": "Equal distances do not make the cost least when one load is heavier than the other."
+      },
+      {
+        "id": "E",
+        "text": "Near the supplier, because the product weighs less than the material it is made from",
+        "rationale": "3 tons of syrup make 8 tons of soft drinks, which points to a site near the market."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "This is a bulk-gaining industry: the heavier goods should travel as short a way as possible.",
+    "correct_choice": "A",
+    "explanation": "This is a bulk-gaining industry: water is added at the factory, so the heavy drinks should travel as short a way as possible.",
     "estimated_time_seconds": 90,
     "tags": [
       "data-question",
@@ -312,16 +337,864 @@
         ],
         "rows": [
           [
-            "Ore, from the mine",
+            "Syrup, from the supplier",
             "3"
           ],
           [
-            "Finished goods, to the market",
+            "Soft drinks, to the market",
             "8"
           ]
         ]
       }
     },
     "answer_verification": "Near the market, because the product weighs more than the material it is made from"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0006",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "According to the theory of comparative advantage, what should the two countries do?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Country A should export rice and Country B steel, since each then gives up less",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "Country A should export steel and Country B rice, since each then gives up less",
+        "rationale": "In Country A a crate of rice costs 0.33 crates of steel, and in Country B 0.5. Each should make what costs it less."
+      },
+      {
+        "id": "C",
+        "text": "Country B should not trade, since it needs more hours for both goods",
+        "rationale": "Country B still gives up less than Country A for one of the goods, so both can gain."
+      },
+      {
+        "id": "D",
+        "text": "Country A should export both goods, since it makes each in fewer hours",
+        "rationale": "It cannot use the same hours twice. What counts is what must be given up."
+      },
+      {
+        "id": "E",
+        "text": "Neither should trade, since the goods take different amounts of work",
+        "rationale": "Differences in cost are the reason why trade pays."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "A crate of rice costs Country A 0.33 crates of steel and Country B 0.5. Country A gives up less for rice and Country B for steel, even though Country A is faster at both.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:comparative_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Hours of work needed to make one crate",
+        "headers": [
+          "",
+          "Rice",
+          "Steel"
+        ],
+        "rows": [
+          [
+            "Country A",
+            "3",
+            "9"
+          ],
+          [
+            "Country B",
+            "6",
+            "12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country A should export rice and Country B steel, since each then gives up less"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0007",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "According to the theory of comparative advantage, what should the two countries do?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Country A should export both goods, since it makes each in fewer hours",
+        "rationale": "It cannot use the same hours twice. What counts is what must be given up."
+      },
+      {
+        "id": "B",
+        "text": "Country A should export shoes and Country B engines, since each then gives up less",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Country B should not trade, since it needs more hours for both goods",
+        "rationale": "Country B still gives up less than Country A for one of the goods, so both can gain."
+      },
+      {
+        "id": "D",
+        "text": "Neither should trade, since the goods take different amounts of work",
+        "rationale": "Differences in cost are the reason why trade pays."
+      },
+      {
+        "id": "E",
+        "text": "Country A should export engines and Country B shoes, since each then gives up less",
+        "rationale": "In Country A a crate of engines costs 3 crates of shoes, and in Country B 2. Each should make what costs it less."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "A crate of engines costs Country A 3 crates of shoes and Country B 2. Country A gives up less for shoes and Country B for engines, even though Country A is faster at both.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:comparative_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Hours of work needed to make one crate",
+        "headers": [
+          "",
+          "Engines",
+          "Shoes"
+        ],
+        "rows": [
+          [
+            "Country A",
+            "6",
+            "2"
+          ],
+          [
+            "Country B",
+            "8",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country A should export shoes and Country B engines, since each then gives up less"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0008",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "According to the theory of comparative advantage, what should the two countries do?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Neither should trade, since the goods take different amounts of work",
+        "rationale": "Differences in cost are the reason why trade pays."
+      },
+      {
+        "id": "B",
+        "text": "Country A should export radios and Country B shirts, since each then gives up less",
+        "rationale": "In Country A a crate of shirts costs 0.33 crates of radios, and in Country B 0.5. Each should make what costs it less."
+      },
+      {
+        "id": "C",
+        "text": "Country A should export both goods, since it makes each in fewer hours",
+        "rationale": "It cannot use the same hours twice. What counts is what must be given up."
+      },
+      {
+        "id": "D",
+        "text": "Country A should export shirts and Country B radios, since each then gives up less",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "Country B should not trade, since it needs more hours for both goods",
+        "rationale": "Country B still gives up less than Country A for one of the goods, so both can gain."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "A crate of shirts costs Country A 0.33 crates of radios and Country B 0.5. Country A gives up less for shirts and Country B for radios, even though Country A is faster at both.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:comparative_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Hours of work needed to make one crate",
+        "headers": [
+          "",
+          "Shirts",
+          "Radios"
+        ],
+        "rows": [
+          [
+            "Country A",
+            "3",
+            "9"
+          ],
+          [
+            "Country B",
+            "6",
+            "12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country A should export shirts and Country B radios, since each then gives up less"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0009",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "According to the theory of comparative advantage, what should the two countries do?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Country B should not trade, since it needs more hours for both goods",
+        "rationale": "Country B still gives up less than Country A for one of the goods, so both can gain."
+      },
+      {
+        "id": "B",
+        "text": "Country A should export both goods, since it makes each in fewer hours",
+        "rationale": "It cannot use the same hours twice. What counts is what must be given up."
+      },
+      {
+        "id": "C",
+        "text": "Country A should export tea and Country B tools, since each then gives up less",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "Neither should trade, since the goods take different amounts of work",
+        "rationale": "Differences in cost are the reason why trade pays."
+      },
+      {
+        "id": "E",
+        "text": "Country A should export tools and Country B tea, since each then gives up less",
+        "rationale": "In Country A a crate of tea costs 0.5 crates of tools, and in Country B 1. Each should make what costs it less."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "A crate of tea costs Country A 0.5 crates of tools and Country B 1. Country A gives up less for tea and Country B for tools, even though Country A is faster at both.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:comparative_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Hours of work needed to make one crate",
+        "headers": [
+          "",
+          "Tea",
+          "Tools"
+        ],
+        "rows": [
+          [
+            "Country A",
+            "2",
+            "4"
+          ],
+          [
+            "Country B",
+            "6",
+            "6"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Country A should export tea and Country B tools, since each then gives up less"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0010",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "Ore comes 2,000 km by barge to a port. The market for the metal is 200 km inland by train. It takes 3 tons of ore to make 1 ton of metal. For each ton of metal, how much cheaper is it to smelt the ore at the port than at the market?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$48",
+        "rationale": "Each ton of ore would also have to be loaded on the train."
+      },
+      {
+        "id": "B",
+        "text": "$147",
+        "rationale": "That is the train cost of all the ore. A smelter at the port still has to send the metal by train."
+      },
+      {
+        "id": "C",
+        "text": "$88",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "D",
+        "text": "$49",
+        "rationale": "That is the cost of one ton on the train. Compare the tons that ride the train in the two cases."
+      },
+      {
+        "id": "E",
+        "text": "$98",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "E",
+    "explanation": "The barge trip is the same either way. Smelted at the port, 1 ton goes inland; smelted at the market, 3 tons do. The difference is 2 tons × $49 = $98. A port where goods change from ship to train is a break-of-bulk point, and it often draws factories for this reason.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:freight_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Cost of moving one ton of goods",
+        "headers": [
+          "",
+          "Loading ($)",
+          "Per km ($)"
+        ],
+        "rows": [
+          [
+            "Barge",
+            "60",
+            "0.03"
+          ],
+          [
+            "Train",
+            "25",
+            "0.12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$98"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0011",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "Ore comes 2,500 km by barge to a port. The market for the metal is 400 km inland by train. It takes 3 tons of ore to make 1 ton of metal. For each ton of metal, how much cheaper is it to smelt the ore at the port than at the market?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$480",
+        "rationale": "The barge costs the same in both cases, so it does not count."
+      },
+      {
+        "id": "B",
+        "text": "$80",
+        "rationale": "Each ton of ore would also have to be loaded on the train."
+      },
+      {
+        "id": "C",
+        "text": "$62",
+        "rationale": "That is the cost of one ton on the train. Compare the tons that ride the train in the two cases."
+      },
+      {
+        "id": "D",
+        "text": "$124",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "$186",
+        "rationale": "That is the train cost of all the ore. A smelter at the port still has to send the metal by train."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The barge trip is the same either way. Smelted at the port, 1 ton goes inland; smelted at the market, 3 tons do. The difference is 2 tons × $62 = $124. A port where goods change from ship to train is a break-of-bulk point, and it often draws factories for this reason.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:freight_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Cost of moving one ton of goods",
+        "headers": [
+          "",
+          "Loading ($)",
+          "Per km ($)"
+        ],
+        "rows": [
+          [
+            "Barge",
+            "60",
+            "0.04"
+          ],
+          [
+            "Train",
+            "22",
+            "0.10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$124"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0012",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "Ore comes 2,000 km by barge to a port. The market for the metal is 300 km inland by train. It takes 2 tons of ore to make 1 ton of metal. For each ton of metal, how much cheaper is it to smelt the ore at the port than at the market?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$51",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "B",
+        "text": "$31",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "C",
+        "text": "$36",
+        "rationale": "Each ton of ore would also have to be loaded on the train."
+      },
+      {
+        "id": "D",
+        "text": "$61",
+        "rationale": "Correct."
+      },
+      {
+        "id": "E",
+        "text": "$41",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "The barge trip is the same either way. Smelted at the port, 1 ton goes inland; smelted at the market, 2 tons do. The difference is 1 ton × $61 = $61. A port where goods change from ship to train is a break-of-bulk point, and it often draws factories for this reason.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:freight_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Cost of moving one ton of goods",
+        "headers": [
+          "",
+          "Loading ($)",
+          "Per km ($)"
+        ],
+        "rows": [
+          [
+            "Barge",
+            "60",
+            "0.03"
+          ],
+          [
+            "Train",
+            "25",
+            "0.12"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$61"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0013",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "Ore comes 1,500 km by barge to a port. The market for the metal is 300 km inland by train. It takes 3 tons of ore to make 1 ton of metal. For each ton of metal, how much cheaper is it to smelt the ore at the port than at the market?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "$100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "$50",
+        "rationale": "That is the cost of one ton on the train. Compare the tons that ride the train in the two cases."
+      },
+      {
+        "id": "C",
+        "text": "$324",
+        "rationale": "The barge costs the same in both cases, so it does not count."
+      },
+      {
+        "id": "D",
+        "text": "$60",
+        "rationale": "Each ton of ore would also have to be loaded on the train."
+      },
+      {
+        "id": "E",
+        "text": "$150",
+        "rationale": "That is the train cost of all the ore. A smelter at the port still has to send the metal by train."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The barge trip is the same either way. Smelted at the port, 1 ton goes inland; smelted at the market, 3 tons do. The difference is 2 tons × $50 = $100. A port where goods change from ship to train is a break-of-bulk point, and it often draws factories for this reason.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:freight_costs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Cost of moving one ton of goods",
+        "headers": [
+          "",
+          "Loading ($)",
+          "Per km ($)"
+        ],
+        "rows": [
+          [
+            "Barge",
+            "48",
+            "0.04"
+          ],
+          [
+            "Train",
+            "20",
+            "0.10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "$100"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0014",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "The town chose the car plant. Years later it closes and nothing takes its place. If the multiplier works in reverse, about how many local jobs are lost in all?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "320",
+        "rationale": "Add the jobs in the firm itself."
+      },
+      {
+        "id": "B",
+        "text": "720",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1,080",
+        "rationale": "Add the firm's jobs and the others that they brought."
+      },
+      {
+        "id": "D",
+        "text": "400",
+        "rationale": "Stores and suppliers that lived from the firm lose jobs too."
+      },
+      {
+        "id": "E",
+        "text": "80",
+        "rationale": "Add the two losses; do not subtract them."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The firm's own 400 jobs go, and with them the 320 jobs that they supported: 720. The loss of a large plant spreads through a town in the same way as its gain, one reason why deindustrialization hits whole regions.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:multiplier_jobs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Five plans for a town: jobs in the new firm, and other local jobs that each of those jobs brings",
+        "headers": [
+          "Plan",
+          "Jobs",
+          "Brings"
+        ],
+        "rows": [
+          [
+            "Car plant",
+            "400",
+            "0.8"
+          ],
+          [
+            "Warehouse",
+            "300",
+            "1.0"
+          ],
+          [
+            "Cannery",
+            "200",
+            "2.0"
+          ],
+          [
+            "Call center",
+            "800",
+            "1.2"
+          ],
+          [
+            "Chip factory",
+            "500",
+            "0.4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "720"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0015",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "The town chose the warehouse. Years later it closes and nothing takes its place. If the multiplier works in reverse, about how many local jobs are lost in all?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "900",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1,000",
+        "rationale": "Close, but not what the numbers give: work the last step again."
+      },
+      {
+        "id": "C",
+        "text": "1,800",
+        "rationale": "That is twice the answer: check each step."
+      },
+      {
+        "id": "D",
+        "text": "1,350",
+        "rationale": "Add the firm's jobs and the others that they brought."
+      },
+      {
+        "id": "E",
+        "text": "9,000",
+        "rationale": "That is ten times too large: check the decimal point."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "The firm's own 300 jobs go, and with them the 600 jobs that they supported: 900. The loss of a large plant spreads through a town in the same way as its gain, one reason why deindustrialization hits whole regions.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:multiplier_jobs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Five plans for a town: jobs in the new firm, and other local jobs that each of those jobs brings",
+        "headers": [
+          "Plan",
+          "Jobs",
+          "Brings"
+        ],
+        "rows": [
+          [
+            "Cannery",
+            "600",
+            "0.5"
+          ],
+          [
+            "Call center",
+            "1,000",
+            "1.6"
+          ],
+          [
+            "Warehouse",
+            "300",
+            "2.0"
+          ],
+          [
+            "Car plant",
+            "200",
+            "1.5"
+          ],
+          [
+            "Chip factory",
+            "500",
+            "0.8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "900"
+  },
+  {
+    "question_id": "aphug-hug-hug-industry-hard-d0016",
+    "exam_id": "aphug",
+    "exam_name": "AP Human Geo",
+    "domain": "human_geography",
+    "section": "hug_u7",
+    "skill": "hug_industry",
+    "lesson_id": "aphug-hug-hug-industry-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "data_analysis",
+    "prompt": "The town chose the car plant. Years later it closes and nothing takes its place. If the multiplier works in reverse, about how many local jobs are lost in all?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "200",
+        "rationale": "Stores and suppliers that lived from the firm lose jobs too."
+      },
+      {
+        "id": "B",
+        "text": "280",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "80",
+        "rationale": "Add the jobs in the firm itself."
+      },
+      {
+        "id": "D",
+        "text": "120",
+        "rationale": "Add the two losses; do not subtract them."
+      },
+      {
+        "id": "E",
+        "text": "420",
+        "rationale": "Add the firm's jobs and the others that they brought."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The firm's own 200 jobs go, and with them the 80 jobs that they supported: 280. The loss of a large plant spreads through a town in the same way as its gain, one reason why deindustrialization hits whole regions.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "data-question",
+      "human_geography",
+      "family:multiplier_jobs"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Five plans for a town: jobs in the new firm, and other local jobs that each of those jobs brings",
+        "headers": [
+          "Plan",
+          "Jobs",
+          "Brings"
+        ],
+        "rows": [
+          [
+            "Cannery",
+            "1,000",
+            "1.0"
+          ],
+          [
+            "Call center",
+            "800",
+            "0.5"
+          ],
+          [
+            "Chip factory",
+            "500",
+            "2.0"
+          ],
+          [
+            "Warehouse",
+            "400",
+            "1.5"
+          ],
+          [
+            "Car plant",
+            "200",
+            "0.4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "280"
   }
 ]

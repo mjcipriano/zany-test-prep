@@ -10,38 +10,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (10, π)?",
+    "subskill": "complex_numbers",
+    "prompt": "The complex number −8 − 15i is a point in the complex plane. What are its rectangular coordinates, and in which quadrant is it?",
     "choices": [
       {
         "id": "A",
-        "text": "(0, 10)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(−15, −8), in Quadrant III",
+        "rationale": "The real part is the horizontal coordinate, and the number in front of i is the vertical one."
       },
       {
         "id": "B",
-        "text": "(10, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(−8, −15), in Quadrant I",
+        "rationale": "The real part is negative and the imaginary part is negative."
       },
       {
         "id": "C",
-        "text": "(−10, 0)",
-        "rationale": "Correct."
+        "text": "(−15, −8), in Quadrant I",
+        "rationale": "The real part is the horizontal coordinate. Its sign and that of the imaginary part give the quadrant."
       },
       {
         "id": "D",
-        "text": "(0, −10)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(−8, −15), in Quadrant III",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "x = 10cos(π) = −10 and y = 10sin(π) = 0.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "a + bi is the point (a, b). Here a = −8 and b = −15: left of the vertical axis and below the horizontal one.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polar",
-      "family:pp_convert"
+      "complex",
+      "family:pz_complex"
     ],
-    "answer_verification": "(−10, 0)"
+    "answer_verification": "(−8, −15), in Quadrant III"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0002",
@@ -54,38 +55,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 9 + 8cos θ, what is r when θ = π?",
+    "subskill": "polar_coordinates",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (3, 3π/2)?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(0, −3)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "17",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(−3, 0)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "Check whether the trigonometric term is zero here."
+        "text": "(0, 3)",
+        "rationale": "At θ = 3π/2 the point lies on the lower part of the y-axis."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "(3, 3π/2)",
+        "rationale": "Those are the polar coordinates. Convert them."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "cos(π) = −1, so r = 9 + 8(−1) = 1.",
+    "correct_choice": "A",
+    "explanation": "x = 3 cos(3π/2) = 0 and y = 3 sin(3π/2) = −3.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "family:pp_convert"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "(0, −3)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0003",
@@ -97,39 +98,73 @@
     "lesson_id": "apprecalc-precalc-polar-functions-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 8 + 9cos θ, what is r when θ = 3π/2?",
+    "question_type": "data_interpretation",
+    "subskill": "polar_rates",
+    "prompt": "The table gives values of the polar function r = f(θ). What is the average rate of change of r with respect to θ from θ = π/4 to θ = π?",
     "choices": [
       {
         "id": "A",
-        "text": "−1",
-        "rationale": "Evaluate the trigonometric function at the given angle."
-      },
-      {
-        "id": "B",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "8",
+        "text": "20/(3π)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−20/(3π)",
+        "rationale": "Subtract the earlier value of r from the later one."
+      },
+      {
+        "id": "C",
+        "text": "5",
+        "rationale": "That is the change in r. Divide it by the change in θ, 3π/4."
+      },
+      {
         "id": "D",
-        "text": "17",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "−4/π",
+        "rationale": "The two values of r are subtracted, not added."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "cos(3π/2) = 0, so r = 8 + 9(0) = 8.",
+    "correct_choice": "A",
+    "explanation": "r changes by 1 − (−4) = 5 while θ changes by 3π/4. The rate is 5/(3π/4) = 20/(3π) per radian.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "rates",
+      "table",
+      "family:pr_rate"
     ],
-    "answer_verification": "val=8"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of r = f(θ)",
+        "headers": [
+          "θ",
+          "r"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "π/4",
+            "−4"
+          ],
+          [
+            "π/2",
+            "−6"
+          ],
+          [
+            "3π/4",
+            "7"
+          ],
+          [
+            "π",
+            "1"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "20/(3π)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0004",
@@ -143,37 +178,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 9 + 3cos θ, what is r when θ = π/2?",
+    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 4sin(4θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "14",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "16",
+        "rationale": "The number in front of θ is inside the sine. It does not multiply r."
       },
       {
         "id": "B",
-        "text": "9",
-        "rationale": "Correct."
+        "text": "8",
+        "rationale": "That is the distance between the tips of two petals on one line, at most."
       },
       {
         "id": "C",
-        "text": "6",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "6",
+        "rationale": "This is too large. Compare your steps with the explanation to see where the difference comes in."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "cos(π/2) = 0, so r = 9 + 3(0) = 9.",
+    "correct_choice": "C",
+    "explanation": "|sin(4θ)| ≤ 1, so |r| ≤ 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "rose",
+      "family:pf_rose"
     ],
-    "answer_verification": "val=9"
+    "answer_verification": "val=4"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0005",
@@ -187,174 +223,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_coordinates",
-    "prompt": "Which polar coordinates name the same point as (1, 2π/3)?",
+    "prompt": "Which polar coordinates name the same point as (5, π/4)?",
     "choices": [
       {
         "id": "A",
-        "text": "(1, −2π/3)",
+        "text": "(5, −π/4)",
         "rationale": "That reflects the point across the polar axis."
       },
       {
         "id": "B",
-        "text": "(−1, 2π/3)",
+        "text": "(−5, π/4)",
         "rationale": "A negative r reflects the point through the origin."
       },
       {
         "id": "C",
-        "text": "(1, 8π/3)",
-        "rationale": "Correct."
+        "text": "(5, 5π/4)",
+        "rationale": "Adding π points in the opposite direction."
       },
       {
         "id": "D",
-        "text": "(1, 5π/3)",
-        "rationale": "Adding π points in the opposite direction."
+        "text": "(5, 9π/4)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "D",
     "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pf_points"
     ],
-    "answer_verification": "(1, 8π/3)"
+    "answer_verification": "(5, 9π/4)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0006",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 4sin(2θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "The cosine or sine factor is at most 1."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "2",
-        "rationale": "That value controls the number of petals."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "|sin(2θ)| ≤ 1, so |r| ≤ 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "rose",
-      "family:pf_rose"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0007",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 8sin(7θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "The cosine or sine factor is at most 1."
-      },
-      {
-        "id": "B",
-        "text": "16",
-        "rationale": "The maximum of |r| is the coefficient."
-      },
-      {
-        "id": "C",
-        "text": "7",
-        "rationale": "That value controls the number of petals."
-      },
-      {
-        "id": "D",
-        "text": "8",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "|sin(7θ)| ≤ 1, so |r| ≤ 8.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "rose",
-      "family:pf_rose"
-    ],
-    "answer_verification": "val=8"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0008",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 4 + sin θ, what is r when θ = π?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Evaluate the trigonometric function at the given angle."
-      },
-      {
-        "id": "B",
-        "text": "3",
-        "rationale": "Evaluate the trigonometric function at the given angle."
-      },
-      {
-        "id": "C",
-        "text": "4",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "sin(π) = 0, so r = 4 + (0) = 4.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pf_value"
-    ],
-    "answer_verification": "val=4"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0009",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -369,8 +271,8 @@
     "choices": [
       {
         "id": "A",
-        "text": "(3, 13π/6)",
-        "rationale": "Correct."
+        "text": "(3, −π/6)",
+        "rationale": "That reflects the point across the polar axis."
       },
       {
         "id": "B",
@@ -384,11 +286,11 @@
       },
       {
         "id": "D",
-        "text": "(3, −π/6)",
-        "rationale": "That reflects the point across the polar axis."
+        "text": "(3, 13π/6)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
+    "correct_choice": "D",
     "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
     "estimated_time_seconds": 80,
     "tags": [
@@ -396,6 +298,207 @@
       "family:pf_points"
     ],
     "answer_verification": "(3, 13π/6)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0007",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "polar_rates",
+    "prompt": "The table gives values of the polar function r = f(θ). What is the average rate of change of r with respect to θ from θ = π/3 to θ = π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "15/π",
+        "rationale": "Subtract the earlier value of r from the later one."
+      },
+      {
+        "id": "B",
+        "text": "−20π/3",
+        "rationale": "Divide by the change in θ. Do not multiply."
+      },
+      {
+        "id": "C",
+        "text": "−15/π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "−10",
+        "rationale": "That is the change in r. Divide it by the change in θ, 2π/3."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "r changes by −2 − 8 = −10 while θ changes by 2π/3. The rate is −10/(2π/3) = −15/π per radian.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "rates",
+      "table",
+      "family:pr_rate"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of r = f(θ)",
+        "headers": [
+          "θ",
+          "r"
+        ],
+        "rows": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "π/3",
+            "8"
+          ],
+          [
+            "2π/3",
+            "−5"
+          ],
+          [
+            "π",
+            "−2"
+          ],
+          [
+            "4π/3",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "−15/π"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0008",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "polar_rates",
+    "prompt": "The table gives values of the polar function r = f(θ). What is the average rate of change of r with respect to θ from θ = 0 to θ = 3π/4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−21π/4",
+        "rationale": "Divide by the change in θ. Do not multiply."
+      },
+      {
+        "id": "B",
+        "text": "−56/(3π)",
+        "rationale": "The change in θ is 3π/4."
+      },
+      {
+        "id": "C",
+        "text": "−7",
+        "rationale": "That is the change in r. Divide it by the change in θ, 3π/4."
+      },
+      {
+        "id": "D",
+        "text": "−28/(3π)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "r changes by 0 − 7 = −7 while θ changes by 3π/4. The rate is −7/(3π/4) = −28/(3π) per radian.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "rates",
+      "table",
+      "family:pr_rate"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of r = f(θ)",
+        "headers": [
+          "θ",
+          "r"
+        ],
+        "rows": [
+          [
+            "0",
+            "7"
+          ],
+          [
+            "π/4",
+            "1"
+          ],
+          [
+            "π/2",
+            "8"
+          ],
+          [
+            "3π/4",
+            "0"
+          ],
+          [
+            "π",
+            "5"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "−28/(3π)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0009",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "For 3π/2 < θ < 2π, the polar function r = f(θ) is positive. In which quadrant are the points (f(θ), θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Quadrant I",
+        "rationale": "The terminal ray of θ is in Quadrant IV. Because r is positive, the points are on that ray."
+      },
+      {
+        "id": "B",
+        "text": "Quadrant IV",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "Quadrant III",
+        "rationale": "The terminal ray of θ is in Quadrant IV. Because r is positive, the points are on that ray."
+      },
+      {
+        "id": "D",
+        "text": "Quadrant II",
+        "rationale": "r is positive, so the points lie on the terminal ray of θ itself, not on the opposite side of the pole."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "For these θ the terminal ray is in Quadrant IV. Because r is positive, the points are on that ray.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "polar",
+      "negative-r",
+      "family:pd_quadrant"
+    ],
+    "answer_verification": "Quadrant IV"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0010",
@@ -408,38 +511,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 8 + 8cos θ, what is r when θ = π?",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar coordinates name the same point as (7, 5π/6)?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(7, −5π/6)",
+        "rationale": "That reflects the point across the polar axis."
       },
       {
         "id": "B",
-        "text": "10",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(7, 11π/6)",
+        "rationale": "Adding π points in the opposite direction."
       },
       {
         "id": "C",
-        "text": "0",
+        "text": "(7, 17π/6)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Check whether the trigonometric term is zero here."
+        "text": "(−7, 5π/6)",
+        "rationale": "A negative r reflects the point through the origin."
       }
     ],
     "correct_choice": "C",
-    "explanation": "cos(π) = −1, so r = 8 + 8(−1) = 0.",
+    "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "family:pf_points"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "(7, 17π/6)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0011",
@@ -453,37 +556,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (4, 3π/2)?",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (8, 3π/2)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−4, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(−8, 0)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
       },
       {
         "id": "B",
-        "text": "(0, −4)",
-        "rationale": "Correct."
+        "text": "(8, 3π/2)",
+        "rationale": "Those are the polar coordinates. Convert them."
       },
       {
         "id": "C",
-        "text": "(0, 4)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(0, 8)",
+        "rationale": "At θ = 3π/2 the point lies on the lower part of the y-axis."
       },
       {
         "id": "D",
-        "text": "(4, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "(0, −8)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x = 4cos(3π/2) = 0 and y = 4sin(3π/2) = −4.",
+    "correct_choice": "D",
+    "explanation": "x = 8 cos(3π/2) = 0 and y = 8 sin(3π/2) = −8.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pp_convert"
     ],
-    "answer_verification": "(0, −4)"
+    "answer_verification": "(0, −8)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0012",
@@ -497,37 +600,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 8 + 6cos θ, what is r when θ = 3π/2?",
+    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 4sin(2θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "8",
+        "rationale": "The number in front of θ is inside the sine. It does not multiply r."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "2",
+        "rationale": "That value controls the number of petals."
       },
       {
         "id": "D",
-        "text": "8",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "4 multiplies the sine and 2 multiplies θ. They do not add."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "cos(3π/2) = 0, so r = 8 + 6(0) = 8.",
+    "correct_choice": "B",
+    "explanation": "|sin(2θ)| ≤ 1, so |r| ≤ 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "rose",
+      "family:pf_rose"
     ],
-    "answer_verification": "val=8"
+    "answer_verification": "4"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0013",
@@ -540,38 +644,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (8, 0)?",
+    "subskill": "polar_graphs",
+    "prompt": "For 0 < θ < π/2, the polar function r = f(θ) is positive. In which quadrant are the points (f(θ), θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "(8, 0)",
+        "text": "Quadrant I",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "(0, 8)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "Quadrant IV",
+        "rationale": "The terminal ray of θ is in Quadrant I. Because r is positive, the points are on that ray."
       },
       {
         "id": "C",
-        "text": "(−8, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "Quadrant III",
+        "rationale": "r is positive, so the points lie on the terminal ray of θ itself, not on the opposite side of the pole."
       },
       {
         "id": "D",
-        "text": "(0, −8)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "Quadrant II",
+        "rationale": "The terminal ray of θ is in Quadrant I. Because r is positive, the points are on that ray."
       }
     ],
     "correct_choice": "A",
-    "explanation": "x = 8cos(0) = 8 and y = 8sin(0) = 0.",
-    "estimated_time_seconds": 80,
+    "explanation": "For these θ the terminal ray is in Quadrant I. Because r is positive, the points are on that ray.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polar",
-      "family:pp_convert"
+      "negative-r",
+      "family:pd_quadrant"
     ],
-    "answer_verification": "(8, 0)"
+    "answer_verification": "Quadrant I"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0014",
@@ -584,38 +689,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 1 + 6sin θ, what is r when θ = 0?",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar coordinates name the same point as (4, π/4)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "(4, 5π/4)",
+        "rationale": "Adding π points in the opposite direction."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(4, 9π/4)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(−4, π/4)",
+        "rationale": "A negative r reflects the point through the origin."
       },
       {
         "id": "D",
-        "text": "−5",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(4, −π/4)",
+        "rationale": "That reflects the point across the polar axis."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "sin(0) = 0, so r = 1 + 6(0) = 1.",
+    "correct_choice": "B",
+    "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "family:pf_points"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "(4, 9π/4)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0015",
@@ -629,590 +734,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_graphs",
-    "prompt": "Which of these polar equations has the graph shown?",
+    "prompt": "For the polar function r = 6 + 4sin θ, what is r when θ = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "r = 3sin(2θ)",
-        "rationale": "That is a rose curve, with petals that meet at the pole."
+        "text": "−6",
+        "rationale": "Check the sign."
       },
       {
         "id": "B",
-        "text": "r = 3cos θ",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is r where sin θ = −1. At θ = 0, sin θ = 0."
       },
       {
         "id": "C",
-        "text": "r = 1 + 2sin θ",
-        "rationale": "That is a limaçon: a single closed curve around or through the pole."
+        "text": "4",
+        "rationale": "Add the constant 6 as well."
       },
       {
         "id": "D",
-        "text": "r = 3",
-        "rationale": "That is a circle centered at the pole."
+        "text": "6",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Circle of diameter 3 that passes through the pole, with its center on the ray θ = 0, 1.5 units from the pole. The graph is a circle that passes through the pole. Its equation is r = 3cos θ.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "sin(0) = 0, so r = 6 + 4·0 = 6.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "graph",
       "polar",
-      "graphs",
-      "family:pg_polar"
+      "family:pf_value"
     ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "diagram",
-        "caption": "Polar graph",
-        "width": 300,
-        "height": 300,
-        "elements": [
-          {
-            "type": "circle",
-            "cx": 150,
-            "cy": 150,
-            "r": 37.3,
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "circle",
-            "cx": 150,
-            "cy": 150,
-            "r": 74.7,
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "circle",
-            "cx": 150,
-            "cy": 150,
-            "r": 112.0,
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              262.0,
-              150.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              247.0,
-              94.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              206.0,
-              53.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              150.0,
-              38.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              94.0,
-              53.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              53.0,
-              94.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              38.0,
-              150.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              53.0,
-              206.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              94.0,
-              247.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              150.0,
-              262.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              206.0,
-              247.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "line",
-            "from": [
-              150,
-              150
-            ],
-            "to": [
-              247.0,
-              206.0
-            ],
-            "stroke": "muted",
-            "line_width": 0.6
-          },
-          {
-            "type": "text",
-            "x": 276.0,
-            "y": 150.0,
-            "text": "0",
-            "size": "s",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 150.0,
-            "y": 27.0,
-            "text": "π/2",
-            "size": "s",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 25.0,
-            "y": 150.0,
-            "text": "π",
-            "size": "s",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 150.0,
-            "y": 274.0,
-            "text": "3π/2",
-            "size": "s",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 187.3,
-            "y": 159,
-            "text": "1",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 224.7,
-            "y": 159,
-            "text": "2",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "text",
-            "x": 262.0,
-            "y": 159,
-            "text": "3",
-            "halo": true,
-            "size": "xs",
-            "color": "muted"
-          },
-          {
-            "type": "polyline",
-            "points": [
-              [
-                262.0,
-                150.0
-              ],
-              [
-                261.8,
-                145.1
-              ],
-              [
-                261.1,
-                140.3
-              ],
-              [
-                260.1,
-                135.5
-              ],
-              [
-                258.6,
-                130.8
-              ],
-              [
-                256.8,
-                126.3
-              ],
-              [
-                254.5,
-                122.0
-              ],
-              [
-                251.9,
-                117.9
-              ],
-              [
-                248.9,
-                114.0
-              ],
-              [
-                245.6,
-                110.4
-              ],
-              [
-                242.0,
-                107.1
-              ],
-              [
-                238.1,
-                104.1
-              ],
-              [
-                234.0,
-                101.5
-              ],
-              [
-                229.7,
-                99.2
-              ],
-              [
-                225.2,
-                97.4
-              ],
-              [
-                220.5,
-                95.9
-              ],
-              [
-                215.7,
-                94.9
-              ],
-              [
-                210.9,
-                94.2
-              ],
-              [
-                206.0,
-                94.0
-              ],
-              [
-                201.1,
-                94.2
-              ],
-              [
-                196.3,
-                94.9
-              ],
-              [
-                191.5,
-                95.9
-              ],
-              [
-                186.8,
-                97.4
-              ],
-              [
-                182.3,
-                99.2
-              ],
-              [
-                178.0,
-                101.5
-              ],
-              [
-                173.9,
-                104.1
-              ],
-              [
-                170.0,
-                107.1
-              ],
-              [
-                166.4,
-                110.4
-              ],
-              [
-                163.1,
-                114.0
-              ],
-              [
-                160.1,
-                117.9
-              ],
-              [
-                157.5,
-                122.0
-              ],
-              [
-                155.2,
-                126.3
-              ],
-              [
-                153.4,
-                130.8
-              ],
-              [
-                151.9,
-                135.5
-              ],
-              [
-                150.9,
-                140.3
-              ],
-              [
-                150.2,
-                145.1
-              ],
-              [
-                150.0,
-                150.0
-              ],
-              [
-                150.2,
-                154.9
-              ],
-              [
-                150.9,
-                159.7
-              ],
-              [
-                151.9,
-                164.5
-              ],
-              [
-                153.4,
-                169.2
-              ],
-              [
-                155.2,
-                173.7
-              ],
-              [
-                157.5,
-                178.0
-              ],
-              [
-                160.1,
-                182.1
-              ],
-              [
-                163.1,
-                186.0
-              ],
-              [
-                166.4,
-                189.6
-              ],
-              [
-                170.0,
-                192.9
-              ],
-              [
-                173.9,
-                195.9
-              ],
-              [
-                178.0,
-                198.5
-              ],
-              [
-                182.3,
-                200.8
-              ],
-              [
-                186.8,
-                202.6
-              ],
-              [
-                191.5,
-                204.1
-              ],
-              [
-                196.3,
-                205.1
-              ],
-              [
-                201.1,
-                205.8
-              ],
-              [
-                206.0,
-                206.0
-              ],
-              [
-                210.9,
-                205.8
-              ],
-              [
-                215.7,
-                205.1
-              ],
-              [
-                220.5,
-                204.1
-              ],
-              [
-                225.2,
-                202.6
-              ],
-              [
-                229.7,
-                200.8
-              ],
-              [
-                234.0,
-                198.5
-              ],
-              [
-                238.1,
-                195.9
-              ],
-              [
-                242.0,
-                192.9
-              ],
-              [
-                245.6,
-                189.6
-              ],
-              [
-                248.9,
-                186.0
-              ],
-              [
-                251.9,
-                182.1
-              ],
-              [
-                254.5,
-                178.0
-              ],
-              [
-                256.8,
-                173.7
-              ],
-              [
-                258.6,
-                169.2
-              ],
-              [
-                260.1,
-                164.5
-              ],
-              [
-                261.1,
-                159.7
-              ],
-              [
-                261.8,
-                154.9
-              ],
-              [
-                262.0,
-                150.0
-              ]
-            ],
-            "smooth": true,
-            "stroke": "accent",
-            "line_width": 2
-          }
-        ],
-        "alt": "Circle of diameter 3 that passes through the pole, with its center on the ray θ = 0, 1.5 units from the pole. The grid has circles at every whole-number distance from the pole up to 3 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
-      }
-    },
-    "answer_verification": "r = 3cos θ"
+    "answer_verification": "6"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0016",
@@ -1225,38 +777,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_coordinates",
-    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (8, π)?",
+    "subskill": "polar_graphs",
+    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 7cos(5θ)?",
     "choices": [
       {
         "id": "A",
-        "text": "(−8, 0)",
-        "rationale": "Correct."
+        "text": "5",
+        "rationale": "That value controls the number of petals."
       },
       {
         "id": "B",
-        "text": "(0, −8)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "35",
+        "rationale": "The number in front of θ is inside the cosine. It does not multiply r."
       },
       {
         "id": "C",
-        "text": "(0, 8)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "14",
+        "rationale": "That is the distance between the tips of two petals on one line, at most."
       },
       {
         "id": "D",
-        "text": "(8, 0)",
-        "rationale": "Use x = r cos θ and y = r sin θ."
+        "text": "7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "x = 8cos(π) = −8 and y = 8sin(π) = 0.",
+    "correct_choice": "D",
+    "explanation": "|cos(5θ)| ≤ 1, so |r| ≤ 7.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pp_convert"
+      "rose",
+      "family:pf_rose"
     ],
-    "answer_verification": "(−8, 0)"
+    "answer_verification": "7"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0017",
@@ -1270,174 +823,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_coordinates",
-    "prompt": "Which polar coordinates name the same point as (9, π/4)?",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (10, π)?",
     "choices": [
       {
         "id": "A",
-        "text": "(9, −π/4)",
-        "rationale": "That reflects the point across the polar axis."
+        "text": "(0, −10)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
       },
       {
         "id": "B",
-        "text": "(−9, π/4)",
-        "rationale": "A negative r reflects the point through the origin."
+        "text": "(10, π)",
+        "rationale": "Those are the polar coordinates. Convert them."
       },
       {
         "id": "C",
-        "text": "(9, 5π/4)",
-        "rationale": "Adding π points in the opposite direction."
-      },
-      {
-        "id": "D",
-        "text": "(9, 9π/4)",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pf_points"
-    ],
-    "answer_verification": "(9, 9π/4)"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0018",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 5 + 8sin θ, what is r when θ = 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−59",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "C",
-        "text": "−19",
-        "rationale": "This is not what the calculation gives; work through each step again."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "Evaluate the trigonometric function at the given angle."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "sin(0) = 0, so r = 5 + 8(0) = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "family:pf_value"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0019",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 2cos(4θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "The cosine or sine factor is at most 1."
-      },
-      {
-        "id": "C",
-        "text": "−8",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "4",
-        "rationale": "That value controls the number of petals."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "|cos(4θ)| ≤ 1, so |r| ≤ 2.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "polar",
-      "rose",
-      "family:pf_rose"
-    ],
-    "answer_verification": "val=2"
-  },
-  {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0020",
-    "exam_id": "apprecalc",
-    "exam_name": "AP Precalc",
-    "domain": "precalculus",
-    "section": "trigonometric_polar",
-    "skill": "polar_functions",
-    "lesson_id": "apprecalc-precalc-polar-functions-easy",
-    "difficulty": "easy",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 7cos(4θ)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "14",
-        "rationale": "The maximum of |r| is the coefficient."
-      },
-      {
-        "id": "B",
-        "text": "4",
-        "rationale": "That value controls the number of petals."
-      },
-      {
-        "id": "C",
-        "text": "7",
+        "text": "(−10, 0)",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "28",
-        "rationale": "The cosine or sine factor is at most 1."
+        "text": "(10, 0)",
+        "rationale": "At θ = π the point lies on the left part of the x-axis."
       }
     ],
     "correct_choice": "C",
-    "explanation": "|cos(4θ)| ≤ 1, so |r| ≤ 7.",
+    "explanation": "x = 10 cos(π) = −10 and y = 10 sin(π) = 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "rose",
-      "family:pf_rose"
+      "family:pp_convert"
     ],
-    "answer_verification": "val=7"
+    "answer_verification": "(−10, 0)"
   },
   {
-    "question_id": "apprecalc-precalc-polar-functions-easy-b0021",
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0018",
     "exam_id": "apprecalc",
     "exam_name": "AP Precalc",
     "domain": "precalculus",
@@ -1457,22 +876,22 @@
       },
       {
         "id": "B",
+        "text": "r = 4cos(3θ)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
         "text": "r = 4sin θ",
         "rationale": "That is a circle that passes through the pole."
       },
       {
-        "id": "C",
-        "text": "r = 4sin(2θ)",
-        "rationale": "That is a rose curve, with petals that meet at the pole."
-      },
-      {
         "id": "D",
-        "text": "r = 3 + cos θ",
-        "rationale": "Correct."
+        "text": "r = 2 + 2sin θ",
+        "rationale": "That is a limaçon: a single closed curve around or through the pole."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Closed curve 4 units from the pole along the ray θ = 0 and 3 units along the two rays at right angles to it; along the opposite ray it is 2 units from the pole, and it does not pass through the pole. The graph is a limaçon: a single closed curve around or through the pole. Its equation is r = 3 + cos θ.",
+    "correct_choice": "B",
+    "explanation": "Rose curve with 3 petals, each 4 units long, one of them along the ray θ = 0 and the others evenly spaced around the pole. The graph is a rose curve, with petals that meet at the pole. Its equation is r = 4cos(3θ).",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
@@ -1752,287 +1171,980 @@
                 150.0
               ],
               [
-                261.5,
-                140.2
+                261.4,
+                146.4
               ],
               [
-                259.9,
-                130.6
+                259.6,
+                142.8
               ],
               [
-                257.3,
-                121.3
+                256.7,
+                139.5
               ],
               [
-                253.7,
-                112.3
+                252.6,
+                136.5
               ],
               [
-                249.1,
-                103.8
+                247.5,
+                133.9
               ],
               [
-                243.7,
-                95.9
+                241.3,
+                131.8
               ],
               [
-                237.6,
-                88.7
-              ],
-              [
-                230.8,
-                82.2
-              ],
-              [
-                223.4,
-                76.6
-              ],
-              [
-                215.6,
-                71.9
-              ],
-              [
-                207.4,
-                68.0
-              ],
-              [
-                199.0,
-                65.1
-              ],
-              [
-                190.5,
-                63.1
-              ],
-              [
-                182.0,
-                62.1
-              ],
-              [
-                173.6,
-                61.9
-              ],
-              [
-                165.4,
-                62.5
-              ],
-              [
-                157.5,
-                63.9
-              ],
-              [
-                150.0,
-                66.0
-              ],
-              [
-                142.9,
-                68.8
-              ],
-              [
-                136.3,
-                72.1
-              ],
-              [
-                130.1,
-                75.9
-              ],
-              [
-                124.5,
-                80.1
-              ],
-              [
-                119.5,
-                84.6
-              ],
-              [
-                115.0,
-                89.4
-              ],
-              [
-                111.0,
-                94.3
-              ],
-              [
-                107.6,
-                99.4
-              ],
-              [
-                104.6,
-                104.6
-              ],
-              [
-                102.1,
-                109.8
-              ],
-              [
-                100.0,
-                115.0
-              ],
-              [
-                98.3,
-                120.1
-              ],
-              [
-                96.9,
-                125.2
-              ],
-              [
-                95.8,
+                234.3,
                 130.3
               ],
               [
-                95.0,
-                135.3
+                226.5,
+                129.5
               ],
               [
-                94.4,
-                140.2
+                218.0,
+                129.4
               ],
               [
-                94.1,
-                145.1
+                208.9,
+                130.0
               ],
               [
-                94.0,
-                150.0
+                199.4,
+                131.4
               ],
               [
-                94.1,
-                154.9
+                189.6,
+                133.6
               ],
               [
-                94.4,
-                159.8
+                179.6,
+                136.6
               ],
               [
-                95.0,
-                164.7
+                169.6,
+                140.3
               ],
               [
-                95.8,
-                169.7
-              ],
-              [
-                96.9,
-                174.8
-              ],
-              [
-                98.3,
-                179.9
-              ],
-              [
-                100.0,
-                185.0
-              ],
-              [
-                102.1,
-                190.2
-              ],
-              [
-                104.6,
-                195.4
-              ],
-              [
-                107.6,
-                200.6
-              ],
-              [
-                111.0,
-                205.7
-              ],
-              [
-                115.0,
-                210.6
-              ],
-              [
-                119.5,
-                215.4
-              ],
-              [
-                124.5,
-                219.9
-              ],
-              [
-                130.1,
-                224.1
-              ],
-              [
-                136.3,
-                227.9
-              ],
-              [
-                142.9,
-                231.2
+                159.7,
+                144.8
               ],
               [
                 150.0,
-                234.0
+                150.0
               ],
               [
-                157.5,
-                236.1
+                140.7,
+                155.8
               ],
               [
-                165.4,
-                237.5
+                131.8,
+                162.1
               ],
               [
-                173.6,
-                238.1
+                123.6,
+                168.9
               ],
               [
-                182.0,
-                237.9
+                116.0,
+                176.1
               ],
               [
-                190.5,
-                236.9
+                109.2,
+                183.5
               ],
               [
-                199.0,
-                234.9
+                103.2,
+                191.0
               ],
               [
-                207.4,
-                232.0
+                98.1,
+                198.6
               ],
               [
-                215.6,
-                228.1
+                94.0,
+                206.0
               ],
               [
-                223.4,
-                223.4
+                90.8,
+                213.2
               ],
               [
-                230.8,
-                217.8
+                88.6,
+                220.0
               ],
               [
-                237.6,
-                211.3
+                87.3,
+                226.4
               ],
               [
-                243.7,
-                204.1
+                87.0,
+                232.1
               ],
               [
-                249.1,
-                196.2
+                87.6,
+                237.1
               ],
               [
-                253.7,
-                187.7
+                89.0,
+                241.3
               ],
               [
-                257.3,
-                178.7
+                91.1,
+                244.7
               ],
               [
-                259.9,
+                94.0,
+                247.0
+              ],
+              [
+                97.5,
+                248.3
+              ],
+              [
+                101.4,
+                248.5
+              ],
+              [
+                105.8,
+                247.6
+              ],
+              [
+                110.4,
+                245.6
+              ],
+              [
+                115.2,
+                242.4
+              ],
+              [
+                120.1,
+                238.2
+              ],
+              [
+                124.9,
+                232.8
+              ],
+              [
+                129.5,
+                226.5
+              ],
+              [
+                133.9,
+                219.2
+              ],
+              [
+                137.9,
+                211.0
+              ],
+              [
+                141.4,
+                202.1
+              ],
+              [
+                144.4,
+                192.5
+              ],
+              [
+                146.8,
+                182.4
+              ],
+              [
+                148.6,
+                171.8
+              ],
+              [
+                149.6,
+                161.0
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                149.6,
+                139.0
+              ],
+              [
+                148.6,
+                128.2
+              ],
+              [
+                146.8,
+                117.6
+              ],
+              [
+                144.4,
+                107.5
+              ],
+              [
+                141.4,
+                97.9
+              ],
+              [
+                137.9,
+                89.0
+              ],
+              [
+                133.9,
+                80.8
+              ],
+              [
+                129.5,
+                73.5
+              ],
+              [
+                124.9,
+                67.2
+              ],
+              [
+                120.1,
+                61.8
+              ],
+              [
+                115.2,
+                57.6
+              ],
+              [
+                110.4,
+                54.4
+              ],
+              [
+                105.8,
+                52.4
+              ],
+              [
+                101.4,
+                51.5
+              ],
+              [
+                97.5,
+                51.7
+              ],
+              [
+                94.0,
+                53.0
+              ],
+              [
+                91.1,
+                55.3
+              ],
+              [
+                89.0,
+                58.7
+              ],
+              [
+                87.6,
+                62.9
+              ],
+              [
+                87.0,
+                67.9
+              ],
+              [
+                87.3,
+                73.6
+              ],
+              [
+                88.6,
+                80.0
+              ],
+              [
+                90.8,
+                86.8
+              ],
+              [
+                94.0,
+                94.0
+              ],
+              [
+                98.1,
+                101.4
+              ],
+              [
+                103.2,
+                109.0
+              ],
+              [
+                109.2,
+                116.5
+              ],
+              [
+                116.0,
+                123.9
+              ],
+              [
+                123.6,
+                131.1
+              ],
+              [
+                131.8,
+                137.9
+              ],
+              [
+                140.7,
+                144.2
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                159.7,
+                155.2
+              ],
+              [
+                169.6,
+                159.7
+              ],
+              [
+                179.6,
+                163.4
+              ],
+              [
+                189.6,
+                166.4
+              ],
+              [
+                199.4,
+                168.6
+              ],
+              [
+                208.9,
+                170.0
+              ],
+              [
+                218.0,
+                170.6
+              ],
+              [
+                226.5,
+                170.5
+              ],
+              [
+                234.3,
+                169.7
+              ],
+              [
+                241.3,
+                168.2
+              ],
+              [
+                247.5,
+                166.1
+              ],
+              [
+                252.6,
+                163.5
+              ],
+              [
+                256.7,
+                160.5
+              ],
+              [
+                259.6,
+                157.2
+              ],
+              [
+                261.4,
+                153.6
+              ],
+              [
+                262.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          }
+        ],
+        "alt": "Rose curve with 3 petals, each 4 units long, one of them along the ray θ = 0 and the others evenly spaced around the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
+      }
+    },
+    "answer_verification": "r = 4cos(3θ)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0019",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "Which of these polar equations has the graph shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 3sin θ",
+        "rationale": "That is a circle that passes through the pole."
+      },
+      {
+        "id": "B",
+        "text": "r = 3sin(2θ)",
+        "rationale": "That is a rose curve, with petals that meet at the pole."
+      },
+      {
+        "id": "C",
+        "text": "r = 2 + sin θ",
+        "rationale": "That is a limaçon: a single closed curve around or through the pole."
+      },
+      {
+        "id": "D",
+        "text": "r = 3",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Circle of radius 3 centered at the pole. The graph is a circle centered at the pole. Its equation is r = 3.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "polar",
+      "graphs",
+      "family:pg_polar"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Polar graph",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 37.3,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 74.7,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 187.3,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 224.7,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.6,
+                140.2
+              ],
+              [
+                260.3,
+                130.6
+              ],
+              [
+                258.2,
+                121.0
+              ],
+              [
+                255.2,
+                111.7
+              ],
+              [
+                251.5,
+                102.7
+              ],
+              [
+                247.0,
+                94.0
+              ],
+              [
+                241.7,
+                85.8
+              ],
+              [
+                235.8,
+                78.0
+              ],
+              [
+                229.2,
+                70.8
+              ],
+              [
+                222.0,
+                64.2
+              ],
+              [
+                214.2,
+                58.3
+              ],
+              [
+                206.0,
+                53.0
+              ],
+              [
+                197.3,
+                48.5
+              ],
+              [
+                188.3,
+                44.8
+              ],
+              [
+                179.0,
+                41.8
+              ],
+              [
+                169.4,
+                39.7
+              ],
+              [
+                159.8,
+                38.4
+              ],
+              [
+                150.0,
+                38.0
+              ],
+              [
+                140.2,
+                38.4
+              ],
+              [
+                130.6,
+                39.7
+              ],
+              [
+                121.0,
+                41.8
+              ],
+              [
+                111.7,
+                44.8
+              ],
+              [
+                102.7,
+                48.5
+              ],
+              [
+                94.0,
+                53.0
+              ],
+              [
+                85.8,
+                58.3
+              ],
+              [
+                78.0,
+                64.2
+              ],
+              [
+                70.8,
+                70.8
+              ],
+              [
+                64.2,
+                78.0
+              ],
+              [
+                58.3,
+                85.8
+              ],
+              [
+                53.0,
+                94.0
+              ],
+              [
+                48.5,
+                102.7
+              ],
+              [
+                44.8,
+                111.7
+              ],
+              [
+                41.8,
+                121.0
+              ],
+              [
+                39.7,
+                130.6
+              ],
+              [
+                38.4,
+                140.2
+              ],
+              [
+                38.0,
+                150.0
+              ],
+              [
+                38.4,
+                159.8
+              ],
+              [
+                39.7,
                 169.4
               ],
               [
-                261.5,
+                41.8,
+                179.0
+              ],
+              [
+                44.8,
+                188.3
+              ],
+              [
+                48.5,
+                197.3
+              ],
+              [
+                53.0,
+                206.0
+              ],
+              [
+                58.3,
+                214.2
+              ],
+              [
+                64.2,
+                222.0
+              ],
+              [
+                70.8,
+                229.2
+              ],
+              [
+                78.0,
+                235.8
+              ],
+              [
+                85.8,
+                241.7
+              ],
+              [
+                94.0,
+                247.0
+              ],
+              [
+                102.7,
+                251.5
+              ],
+              [
+                111.7,
+                255.2
+              ],
+              [
+                121.0,
+                258.2
+              ],
+              [
+                130.6,
+                260.3
+              ],
+              [
+                140.2,
+                261.6
+              ],
+              [
+                150.0,
+                262.0
+              ],
+              [
+                159.8,
+                261.6
+              ],
+              [
+                169.4,
+                260.3
+              ],
+              [
+                179.0,
+                258.2
+              ],
+              [
+                188.3,
+                255.2
+              ],
+              [
+                197.3,
+                251.5
+              ],
+              [
+                206.0,
+                247.0
+              ],
+              [
+                214.2,
+                241.7
+              ],
+              [
+                222.0,
+                235.8
+              ],
+              [
+                229.2,
+                229.2
+              ],
+              [
+                235.8,
+                222.0
+              ],
+              [
+                241.7,
+                214.2
+              ],
+              [
+                247.0,
+                206.0
+              ],
+              [
+                251.5,
+                197.3
+              ],
+              [
+                255.2,
+                188.3
+              ],
+              [
+                258.2,
+                179.0
+              ],
+              [
+                260.3,
+                169.4
+              ],
+              [
+                261.6,
                 159.8
               ],
               [
@@ -2045,10 +2157,652 @@
             "line_width": 2
           }
         ],
-        "alt": "Closed curve 4 units from the pole along the ray θ = 0 and 3 units along the two rays at right angles to it; along the opposite ray it is 2 units from the pole, and it does not pass through the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
+        "alt": "Circle of radius 3 centered at the pole. The grid has circles at every whole-number distance from the pole up to 3 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
       }
     },
-    "answer_verification": "r = 3 + cos θ"
+    "answer_verification": "r = 3"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0020",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "What is the greatest distance from the origin of a point on the polar curve r = 6sin(3θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "The number in front of θ is inside the sine. It does not multiply r."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "That is the distance between the tips of two petals on one line, at most."
+      },
+      {
+        "id": "C",
+        "text": "3",
+        "rationale": "That value controls the number of petals."
+      },
+      {
+        "id": "D",
+        "text": "6",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "|sin(3θ)| ≤ 1, so |r| ≤ 6.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "rose",
+      "family:pf_rose"
+    ],
+    "answer_verification": "6"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0021",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "Which of these polar equations has the graph shown?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "r = 3cos(2θ)",
+        "rationale": "That is a rose curve, with petals that meet at the pole."
+      },
+      {
+        "id": "B",
+        "text": "r = −3cos θ",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "r = 2 + cos θ",
+        "rationale": "That is a limaçon: a single closed curve around or through the pole."
+      },
+      {
+        "id": "D",
+        "text": "r = 3",
+        "rationale": "That is a circle centered at the pole."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Circle of diameter 3 that passes through the pole, with its center on the ray θ = π, 1.5 units from the pole. The graph is a circle that passes through the pole. Its equation is r = −3cos θ.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "polar",
+      "graphs",
+      "family:pg_polar"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Polar graph",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 37.3,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 74.7,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 187.3,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 224.7,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                38.0,
+                150.0
+              ],
+              [
+                38.2,
+                154.9
+              ],
+              [
+                38.9,
+                159.7
+              ],
+              [
+                39.9,
+                164.5
+              ],
+              [
+                41.4,
+                169.2
+              ],
+              [
+                43.2,
+                173.7
+              ],
+              [
+                45.5,
+                178.0
+              ],
+              [
+                48.1,
+                182.1
+              ],
+              [
+                51.1,
+                186.0
+              ],
+              [
+                54.4,
+                189.6
+              ],
+              [
+                58.0,
+                192.9
+              ],
+              [
+                61.9,
+                195.9
+              ],
+              [
+                66.0,
+                198.5
+              ],
+              [
+                70.3,
+                200.8
+              ],
+              [
+                74.8,
+                202.6
+              ],
+              [
+                79.5,
+                204.1
+              ],
+              [
+                84.3,
+                205.1
+              ],
+              [
+                89.1,
+                205.8
+              ],
+              [
+                94.0,
+                206.0
+              ],
+              [
+                98.9,
+                205.8
+              ],
+              [
+                103.7,
+                205.1
+              ],
+              [
+                108.5,
+                204.1
+              ],
+              [
+                113.2,
+                202.6
+              ],
+              [
+                117.7,
+                200.8
+              ],
+              [
+                122.0,
+                198.5
+              ],
+              [
+                126.1,
+                195.9
+              ],
+              [
+                130.0,
+                192.9
+              ],
+              [
+                133.6,
+                189.6
+              ],
+              [
+                136.9,
+                186.0
+              ],
+              [
+                139.9,
+                182.1
+              ],
+              [
+                142.5,
+                178.0
+              ],
+              [
+                144.8,
+                173.7
+              ],
+              [
+                146.6,
+                169.2
+              ],
+              [
+                148.1,
+                164.5
+              ],
+              [
+                149.1,
+                159.7
+              ],
+              [
+                149.8,
+                154.9
+              ],
+              [
+                150.0,
+                150.0
+              ],
+              [
+                149.8,
+                145.1
+              ],
+              [
+                149.1,
+                140.3
+              ],
+              [
+                148.1,
+                135.5
+              ],
+              [
+                146.6,
+                130.8
+              ],
+              [
+                144.8,
+                126.3
+              ],
+              [
+                142.5,
+                122.0
+              ],
+              [
+                139.9,
+                117.9
+              ],
+              [
+                136.9,
+                114.0
+              ],
+              [
+                133.6,
+                110.4
+              ],
+              [
+                130.0,
+                107.1
+              ],
+              [
+                126.1,
+                104.1
+              ],
+              [
+                122.0,
+                101.5
+              ],
+              [
+                117.7,
+                99.2
+              ],
+              [
+                113.2,
+                97.4
+              ],
+              [
+                108.5,
+                95.9
+              ],
+              [
+                103.7,
+                94.9
+              ],
+              [
+                98.9,
+                94.2
+              ],
+              [
+                94.0,
+                94.0
+              ],
+              [
+                89.1,
+                94.2
+              ],
+              [
+                84.3,
+                94.9
+              ],
+              [
+                79.5,
+                95.9
+              ],
+              [
+                74.8,
+                97.4
+              ],
+              [
+                70.3,
+                99.2
+              ],
+              [
+                66.0,
+                101.5
+              ],
+              [
+                61.9,
+                104.1
+              ],
+              [
+                58.0,
+                107.1
+              ],
+              [
+                54.4,
+                110.4
+              ],
+              [
+                51.1,
+                114.0
+              ],
+              [
+                48.1,
+                117.9
+              ],
+              [
+                45.5,
+                122.0
+              ],
+              [
+                43.2,
+                126.3
+              ],
+              [
+                41.4,
+                130.8
+              ],
+              [
+                39.9,
+                135.5
+              ],
+              [
+                38.9,
+                140.3
+              ],
+              [
+                38.2,
+                145.1
+              ],
+              [
+                38.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          }
+        ],
+        "alt": "Circle of diameter 3 that passes through the pole, with its center on the ray θ = π, 1.5 units from the pole. The grid has circles at every whole-number distance from the pole up to 3 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
+      }
+    },
+    "answer_verification": "r = −3cos θ"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0022",
@@ -2061,38 +2815,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 1 + sin θ, what is r when θ = 0?",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar coordinates name the same point as (9, 5π/6)?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(−9, 5π/6)",
+        "rationale": "A negative r reflects the point through the origin."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(9, 17π/6)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "2",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(9, −5π/6)",
+        "rationale": "That reflects the point across the polar axis."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "(9, 11π/6)",
+        "rationale": "Adding π points in the opposite direction."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "sin(0) = 0, so r = 1 + (0) = 1.",
+    "correct_choice": "B",
+    "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "family:pf_points"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "(9, 17π/6)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0023",
@@ -2105,38 +2859,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 8 + 7sin θ, what is r when θ = π/2?",
+    "subskill": "polar_coordinates",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (6, π)?",
     "choices": [
       {
         "id": "A",
-        "text": "16",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "(6, π)",
+        "rationale": "Those are the polar coordinates. Convert them."
       },
       {
         "id": "B",
-        "text": "15",
+        "text": "(−6, 0)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Check whether the trigonometric term is zero here."
+        "text": "(6, 0)",
+        "rationale": "At θ = π the point lies on the left part of the x-axis."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "(0, −6)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
       }
     ],
     "correct_choice": "B",
-    "explanation": "sin(π/2) = 1, so r = 8 + 7(1) = 15.",
+    "explanation": "x = 6 cos(π) = −6 and y = 6 sin(π) = 0.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
-      "family:pf_value"
+      "family:pp_convert"
     ],
-    "answer_verification": "val=15"
+    "answer_verification": "(−6, 0)"
   },
   {
     "question_id": "apprecalc-precalc-polar-functions-easy-b0024",
@@ -2150,36 +2904,995 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "polar_graphs",
-    "prompt": "For the polar function r = 4 + 3cos θ, what is r when θ = π?",
+    "prompt": "Which of these polar equations has the graph shown?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Check whether the trigonometric term is zero here."
+        "text": "r = 4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1",
+        "text": "r = 3 + cos θ",
+        "rationale": "That is a limaçon: a single closed curve around or through the pole."
+      },
+      {
+        "id": "C",
+        "text": "r = 4cos(3θ)",
+        "rationale": "That is a rose curve, with petals that meet at the pole."
+      },
+      {
+        "id": "D",
+        "text": "r = 4cos θ",
+        "rationale": "That is a circle that passes through the pole."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Circle of radius 4 centered at the pole. The graph is a circle centered at the pole. Its equation is r = 4.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "polar",
+      "graphs",
+      "family:pg_polar"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "diagram",
+        "caption": "Polar graph",
+        "width": 300,
+        "height": 300,
+        "elements": [
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 28.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 56.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 84.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "circle",
+            "cx": 150,
+            "cy": 150,
+            "r": 112.0,
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              262.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              38.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              53.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              94.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              38.0,
+              150.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              53.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              94.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              150.0,
+              262.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              206.0,
+              247.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "line",
+            "from": [
+              150,
+              150
+            ],
+            "to": [
+              247.0,
+              206.0
+            ],
+            "stroke": "muted",
+            "line_width": 0.6
+          },
+          {
+            "type": "text",
+            "x": 276.0,
+            "y": 150.0,
+            "text": "0",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 27.0,
+            "text": "π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 25.0,
+            "y": 150.0,
+            "text": "π",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 150.0,
+            "y": 274.0,
+            "text": "3π/2",
+            "size": "s",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 178.0,
+            "y": 159,
+            "text": "1",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 206.0,
+            "y": 159,
+            "text": "2",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 234.0,
+            "y": 159,
+            "text": "3",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "text",
+            "x": 262.0,
+            "y": 159,
+            "text": "4",
+            "halo": true,
+            "size": "xs",
+            "color": "muted"
+          },
+          {
+            "type": "polyline",
+            "points": [
+              [
+                262.0,
+                150.0
+              ],
+              [
+                261.6,
+                140.2
+              ],
+              [
+                260.3,
+                130.6
+              ],
+              [
+                258.2,
+                121.0
+              ],
+              [
+                255.2,
+                111.7
+              ],
+              [
+                251.5,
+                102.7
+              ],
+              [
+                247.0,
+                94.0
+              ],
+              [
+                241.7,
+                85.8
+              ],
+              [
+                235.8,
+                78.0
+              ],
+              [
+                229.2,
+                70.8
+              ],
+              [
+                222.0,
+                64.2
+              ],
+              [
+                214.2,
+                58.3
+              ],
+              [
+                206.0,
+                53.0
+              ],
+              [
+                197.3,
+                48.5
+              ],
+              [
+                188.3,
+                44.8
+              ],
+              [
+                179.0,
+                41.8
+              ],
+              [
+                169.4,
+                39.7
+              ],
+              [
+                159.8,
+                38.4
+              ],
+              [
+                150.0,
+                38.0
+              ],
+              [
+                140.2,
+                38.4
+              ],
+              [
+                130.6,
+                39.7
+              ],
+              [
+                121.0,
+                41.8
+              ],
+              [
+                111.7,
+                44.8
+              ],
+              [
+                102.7,
+                48.5
+              ],
+              [
+                94.0,
+                53.0
+              ],
+              [
+                85.8,
+                58.3
+              ],
+              [
+                78.0,
+                64.2
+              ],
+              [
+                70.8,
+                70.8
+              ],
+              [
+                64.2,
+                78.0
+              ],
+              [
+                58.3,
+                85.8
+              ],
+              [
+                53.0,
+                94.0
+              ],
+              [
+                48.5,
+                102.7
+              ],
+              [
+                44.8,
+                111.7
+              ],
+              [
+                41.8,
+                121.0
+              ],
+              [
+                39.7,
+                130.6
+              ],
+              [
+                38.4,
+                140.2
+              ],
+              [
+                38.0,
+                150.0
+              ],
+              [
+                38.4,
+                159.8
+              ],
+              [
+                39.7,
+                169.4
+              ],
+              [
+                41.8,
+                179.0
+              ],
+              [
+                44.8,
+                188.3
+              ],
+              [
+                48.5,
+                197.3
+              ],
+              [
+                53.0,
+                206.0
+              ],
+              [
+                58.3,
+                214.2
+              ],
+              [
+                64.2,
+                222.0
+              ],
+              [
+                70.8,
+                229.2
+              ],
+              [
+                78.0,
+                235.8
+              ],
+              [
+                85.8,
+                241.7
+              ],
+              [
+                94.0,
+                247.0
+              ],
+              [
+                102.7,
+                251.5
+              ],
+              [
+                111.7,
+                255.2
+              ],
+              [
+                121.0,
+                258.2
+              ],
+              [
+                130.6,
+                260.3
+              ],
+              [
+                140.2,
+                261.6
+              ],
+              [
+                150.0,
+                262.0
+              ],
+              [
+                159.8,
+                261.6
+              ],
+              [
+                169.4,
+                260.3
+              ],
+              [
+                179.0,
+                258.2
+              ],
+              [
+                188.3,
+                255.2
+              ],
+              [
+                197.3,
+                251.5
+              ],
+              [
+                206.0,
+                247.0
+              ],
+              [
+                214.2,
+                241.7
+              ],
+              [
+                222.0,
+                235.8
+              ],
+              [
+                229.2,
+                229.2
+              ],
+              [
+                235.8,
+                222.0
+              ],
+              [
+                241.7,
+                214.2
+              ],
+              [
+                247.0,
+                206.0
+              ],
+              [
+                251.5,
+                197.3
+              ],
+              [
+                255.2,
+                188.3
+              ],
+              [
+                258.2,
+                179.0
+              ],
+              [
+                260.3,
+                169.4
+              ],
+              [
+                261.6,
+                159.8
+              ],
+              [
+                262.0,
+                150.0
+              ]
+            ],
+            "smooth": true,
+            "stroke": "accent",
+            "line_width": 2
+          }
+        ],
+        "alt": "Circle of radius 4 centered at the pole. The grid has circles at every whole-number distance from the pole up to 4 and rays every π/6; the rays θ = 0, π/2, π and 3π/2 are labeled."
+      }
+    },
+    "answer_verification": "r = 4"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0025",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "complex_numbers",
+    "prompt": "The complex number −8 − 6i is a point in the complex plane. What are its rectangular coordinates, and in which quadrant is it?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(−6, −8), in Quadrant I",
+        "rationale": "The real part is the horizontal coordinate. Its sign and that of the imaginary part give the quadrant."
+      },
+      {
+        "id": "B",
+        "text": "(−8, −6), in Quadrant I",
+        "rationale": "The real part is negative and the imaginary part is negative."
+      },
+      {
+        "id": "C",
+        "text": "(−6, −8), in Quadrant III",
+        "rationale": "The real part is the horizontal coordinate, and the number in front of i is the vertical one."
+      },
+      {
+        "id": "D",
+        "text": "(−8, −6), in Quadrant III",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "a + bi is the point (a, b). Here a = −8 and b = −6: left of the vertical axis and below the horizontal one.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "polar",
+      "complex",
+      "family:pz_complex"
+    ],
+    "answer_verification": "(−8, −6), in Quadrant III"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0026",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "Which polar coordinates name the same point as (2, 5π/6)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(2, −5π/6)",
+        "rationale": "That reflects the point across the polar axis."
+      },
+      {
+        "id": "B",
+        "text": "(2, 11π/6)",
+        "rationale": "Adding π points in the opposite direction."
+      },
+      {
+        "id": "C",
+        "text": "(−2, 5π/6)",
+        "rationale": "A negative r reflects the point through the origin."
+      },
+      {
+        "id": "D",
+        "text": "(2, 17π/6)",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Adding a full turn of 2π to the angle returns to the same point.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pf_points"
+    ],
+    "answer_verification": "(2, 17π/6)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0027",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "For π/2 < θ < π, the polar function r = f(θ) is positive. In which quadrant are the points (f(θ), θ)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Quadrant I",
+        "rationale": "The terminal ray of θ is in Quadrant II. Because r is positive, the points are on that ray."
+      },
+      {
+        "id": "B",
+        "text": "Quadrant II",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "7",
-        "rationale": "Evaluate the trigonometric function at the given angle."
+        "text": "Quadrant III",
+        "rationale": "The terminal ray of θ is in Quadrant II. Because r is positive, the points are on that ray."
       },
       {
         "id": "D",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "Quadrant IV",
+        "rationale": "r is positive, so the points lie on the terminal ray of θ itself, not on the opposite side of the pole."
       }
     ],
     "correct_choice": "B",
-    "explanation": "cos(π) = −1, so r = 4 + 3(−1) = 1.",
+    "explanation": "For these θ the terminal ray is in Quadrant II. Because r is positive, the points are on that ray.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "polar",
+      "negative-r",
+      "family:pd_quadrant"
+    ],
+    "answer_verification": "Quadrant II"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0028",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (7, 3π/2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(7, 3π/2)",
+        "rationale": "Those are the polar coordinates. Convert them."
+      },
+      {
+        "id": "B",
+        "text": "(0, −7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(0, 7)",
+        "rationale": "At θ = 3π/2 the point lies on the lower part of the y-axis."
+      },
+      {
+        "id": "D",
+        "text": "(−7, 0)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "x = 7 cos(3π/2) = 0 and y = 7 sin(3π/2) = −7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "(0, −7)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0029",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_coordinates",
+    "prompt": "What are the rectangular coordinates of the point with polar coordinates (r, θ) = (7, π/2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(7, π/2)",
+        "rationale": "Those are the polar coordinates. Convert them."
+      },
+      {
+        "id": "B",
+        "text": "(0, −7)",
+        "rationale": "At θ = π/2 the point lies on the upper part of the y-axis."
+      },
+      {
+        "id": "C",
+        "text": "(0, 7)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "(7, 0)",
+        "rationale": "x uses the cosine of θ and y uses the sine. They have changed places."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "x = 7 cos(π/2) = 0 and y = 7 sin(π/2) = 7.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "family:pp_convert"
+    ],
+    "answer_verification": "(0, 7)"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0030",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "polar_graphs",
+    "prompt": "For the polar function r = 9 + 8sin θ, what is r when θ = π?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "17",
+        "rationale": "That is r where sin θ = 1. At θ = π, sin θ = 0."
+      },
+      {
+        "id": "B",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "72",
+        "rationale": "The two numbers are not multiplied."
+      },
+      {
+        "id": "D",
+        "text": "1",
+        "rationale": "That is r where sin θ = −1. At θ = π, sin θ = 0."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "sin(π) = 0, so r = 9 + 8·0 = 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "polar",
       "family:pf_value"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0031",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "data_interpretation",
+    "subskill": "polar_rates",
+    "prompt": "The table gives values of the polar function r = f(θ). What is the average rate of change of r with respect to θ from θ = 0 to θ = π/6?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−30/π",
+        "rationale": "Use the changes in r and in θ, not the last values."
+      },
+      {
+        "id": "B",
+        "text": "−12/π",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−2",
+        "rationale": "That is the change in r. Divide it by the change in θ, π/6."
+      },
+      {
+        "id": "D",
+        "text": "−48/π",
+        "rationale": "The two values of r are subtracted, not added."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "r changes by −5 − (−3) = −2 while θ changes by π/6. The rate is −2/(π/6) = −12/π per radian.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "polar",
+      "rates",
+      "table",
+      "family:pr_rate"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of r = f(θ)",
+        "headers": [
+          "θ",
+          "r"
+        ],
+        "rows": [
+          [
+            "0",
+            "−3"
+          ],
+          [
+            "π/6",
+            "−5"
+          ],
+          [
+            "π/3",
+            "0"
+          ],
+          [
+            "π/2",
+            "−4"
+          ],
+          [
+            "2π/3",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "−12/π"
+  },
+  {
+    "question_id": "apprecalc-precalc-polar-functions-easy-b0032",
+    "exam_id": "apprecalc",
+    "exam_name": "AP Precalc",
+    "domain": "precalculus",
+    "section": "trigonometric_polar",
+    "skill": "polar_functions",
+    "lesson_id": "apprecalc-precalc-polar-functions-easy",
+    "difficulty": "easy",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "complex_numbers",
+    "prompt": "In polar coordinates (r, θ) with r > 0, what is r for the point that represents the complex number −4 + 3i?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "r is the distance from the origin, √(a² + b²), not the sum of the two parts."
+      },
+      {
+        "id": "B",
+        "text": "5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "1",
+        "rationale": "Square both parts, add, and take the root."
+      },
+      {
+        "id": "D",
+        "text": "−1",
+        "rationale": "Square both parts, add, and take the root."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The number is the point (−4, 3), and r = √(16 + 9) = 5.",
+    "estimated_time_seconds": 60,
+    "tags": [
+      "polar",
+      "complex",
+      "family:pz_complex"
+    ],
+    "answer_verification": "5"
   }
 ]

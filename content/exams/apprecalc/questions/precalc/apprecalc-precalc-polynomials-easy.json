@@ -9,40 +9,68 @@
     "lesson_id": "apprecalc-precalc-polynomials-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If (x + 5)(3x + 8) is written in the form px² + qx + r, what is the value of q?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table shows where the polynomial function p is increasing and where it is decreasing. At what values of x does p have a local minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "x = 3 and x = 6",
+        "rationale": "At x = 6 p changes the other way."
       },
       {
         "id": "B",
-        "text": "8",
-        "rationale": "This includes only one of the two x-terms."
+        "text": "x = −5 and x = 3",
+        "rationale": "At x = −5 p changes the other way."
       },
       {
         "id": "C",
-        "text": "40",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "x = −5 and x = 6",
+        "rationale": "There p changes from increasing to decreasing, so p has a local maximum."
       },
       {
         "id": "D",
-        "text": "23",
+        "text": "x = 3 only",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Using FOIL, the x-terms are x·(8) and (5)·3x, giving (8) + (15) = 23.",
-    "estimated_time_seconds": 80,
+    "explanation": "p changes from decreasing to increasing at x = 3, and nowhere else.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "extrema",
+      "family:pl_extrema"
     ],
-    "answer_verification": "x2=3,x=23,c=40"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Behavior of p",
+        "headers": [
+          "Interval",
+          "p is"
+        ],
+        "rows": [
+          [
+            "x < −5",
+            "increasing"
+          ],
+          [
+            "−5 < x < 3",
+            "decreasing"
+          ],
+          [
+            "3 < x < 6",
+            "increasing"
+          ],
+          [
+            "x > 6",
+            "decreasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "x = 3 only"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q02",
@@ -55,39 +83,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + x + 6) + (x² + 2x + 2)?",
+    "subskill": "even_odd",
+    "prompt": "The graph of an even polynomial function p passes through (−6, 3). Which other point must be on the graph?",
     "choices": [
       {
         "id": "A",
-        "text": "x² + 3x + 8",
-        "rationale": "Like terms add; coefficients aren't multiplied."
+        "text": "(−3, 6)",
+        "rationale": "The input changes its sign. The coordinates do not trade places."
       },
       {
         "id": "B",
-        "text": "2x² + 3x + 8",
-        "rationale": "Correct."
+        "text": "(−6, −3)",
+        "rationale": "p(−6) is 3. A function has one value for each input."
       },
       {
         "id": "C",
-        "text": "2x² + 3x + 12",
-        "rationale": "Constants add; they aren't multiplied."
+        "text": "(6, −3)",
+        "rationale": "That would hold for an odd function."
       },
       {
         "id": "D",
-        "text": "−x + 4",
-        "rationale": "This subtracts instead of adding."
+        "text": "(6, 3)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Add like terms: (1 + 1)x² + (1 + 2)x + (6 + 2) = 2x² + 3x + 8.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "For an even function p(−x) = p(x), so p(6) = p(−6) = 3. The graph is symmetric over the line x = 0.",
+    "estimated_time_seconds": 50,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "symmetry",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "result [2, 3, 8]"
+    "answer_verification": "(6, 3)"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q03",
@@ -100,39 +128,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 20x² + 45x?",
+    "subskill": "long_division",
+    "prompt": "The polynomial function f can be written as f(x) = (x − 6)(2x − 6) + 3. What are the quotient and the remainder when f(x) is divided by x − 6?",
     "choices": [
       {
         "id": "A",
-        "text": "5(4x + 9)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "Quotient 2x − 6, remainder 6",
+        "rationale": "6 is the zero of the divisor. The remainder is what is added to the product."
       },
       {
         "id": "B",
-        "text": "x(20x + 45)",
-        "rationale": "Factor out the common numerical factor 5 as well."
+        "text": "Quotient x − 6, remainder 6",
+        "rationale": "That is the divisor and its zero."
       },
       {
         "id": "C",
-        "text": "5x(4x + 9)",
+        "text": "Quotient 2x − 6, remainder 3",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5x(4x − 9)",
-        "rationale": "Check the sign of the second term."
+        "text": "Quotient x − 6, remainder 3",
+        "rationale": "That is the divisor."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Both terms share the factor 5x: 20x² + 45x = 5x(4x + 9).",
-    "estimated_time_seconds": 85,
+    "explanation": "f(x) = (divisor)(quotient) + remainder, and the remainder 3 has a lower degree than the divisor.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "division",
+      "remainder",
+      "family:pl_division"
     ],
-    "answer_verification": "factor 5x(4x + 9)"
+    "answer_verification": "Quotient 2x − 6, remainder 3"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q04",
@@ -144,40 +173,63 @@
     "lesson_id": "apprecalc-precalc-polynomials-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 5x² + 4x + 6 when x = 0?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table describes a polynomial function p near x = 6. What does the graph of p have at x = 6?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "Correct."
+        "text": "A zero",
+        "rationale": "A zero is where p(x) = 0. Nothing is said about the value of p(6)."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "A local maximum",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "16",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "A local minimum",
+        "rationale": "There p must change from decreasing to increasing."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Arithmetic slip; recompute carefully."
+        "text": "A point of inflection",
+        "rationale": "There the rate of change must switch from increasing to decreasing or the reverse. Here it does not switch."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Substitute: 5(0)² + 4(0) + 6 = 0 + 0 + 6 = 6.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "B",
+    "explanation": "p changes from increasing to decreasing, and its rate of change is decreasing on both sides.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "inflection",
+      "family:pl_inflection"
     ],
-    "answer_verification": "val=6"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "p near x = 6",
+        "headers": [
+          "",
+          "Left of 6",
+          "Right of 6"
+        ],
+        "rows": [
+          [
+            "p is",
+            "increasing",
+            "decreasing"
+          ],
+          [
+            "Rate of change is",
+            "decreasing",
+            "decreasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "A local maximum"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q05",
@@ -190,39 +242,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (6x² + 6x) ÷ 2x?",
+    "subskill": "zeros_and_factors",
+    "prompt": "What are all the real zeros of p(x) = 3x³ + 33x² + 90x?",
     "choices": [
       {
         "id": "A",
-        "text": "3x² + 3x",
-        "rationale": "Divide each term by x as well: the degree drops by 1."
+        "text": "−6, −5, 0 and 3",
+        "rationale": "The factor 3 is never 0."
       },
       {
         "id": "B",
-        "text": "3x + 3",
-        "rationale": "Correct."
+        "text": "−6 and −5",
+        "rationale": "Every term has the factor x, so p(0) = 0 as well."
       },
       {
         "id": "C",
-        "text": "6x + 3",
-        "rationale": "Divide every term by 2x."
+        "text": "−5, 0 and 6",
+        "rationale": "The factor (x + 6) is 0 at x = −6."
       },
       {
         "id": "D",
-        "text": "3x + 6",
-        "rationale": "Divide the second term by 2 too."
+        "text": "−6, −5 and 0",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Divide term by term: 6x²/2x = 3x and 6x/2x = 3: 3x + 3.",
+    "correct_choice": "D",
+    "explanation": "p(x) = 3x(x² + 11x + 30) = 3x(x + 6)(x + 5).",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "zeros",
+      "family:pl_zeros"
     ],
-    "answer_verification": "3x + 3"
+    "answer_verification": "−6, −5 and 0"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q06",
@@ -235,39 +287,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x + 4)(x + 8)?",
+    "subskill": "binomial_theorem",
+    "prompt": "One row of Pascal's triangle is 1, 5, 10, 10, 5, 1. In the expansion of (x + y)⁵, what is the coefficient of x³y²?",
     "choices": [
       {
         "id": "A",
-        "text": "x = −8 and x = −4",
-        "rationale": "Correct."
+        "text": "15",
+        "rationale": "That number is in the next row, for the power 6."
       },
       {
         "id": "B",
-        "text": "x = −4 only",
-        "rationale": "Both factors give a zero."
+        "text": "6",
+        "rationale": "The exponents are not multiplied."
       },
       {
         "id": "C",
-        "text": "x = −12",
-        "rationale": "That is the sum of the zeros, not a zero."
+        "text": "5",
+        "rationale": "That is the coefficient of x⁴y. The row starts with the coefficient of x⁵."
       },
       {
         "id": "D",
-        "text": "x = 8 and x = 4",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "10",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Set each factor to 0: x = −4 or x = −8.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "D",
+    "explanation": "The row gives the coefficients in order, starting with x⁵. The term x³y² is number 3 in the row: 10.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "binomial",
+      "family:pl_binomial"
     ],
-    "answer_verification": "x = −8 and x = −4"
+    "answer_verification": "10"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q07",
@@ -280,39 +332,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x + 4)(6x + 2), what is the coefficient of x?",
+    "subskill": "constant_differences",
+    "prompt": "The outputs of a polynomial function p are listed for equally spaced inputs. The first differences of the outputs are −3, 4, 11, 18, 25. What is the degree of p?",
     "choices": [
       {
         "id": "A",
-        "text": "−16",
-        "rationale": "Add the Outer and Inner products; don't subtract."
+        "text": "4",
+        "rationale": "Take differences once more and see whether they are equal."
       },
       {
         "id": "B",
-        "text": "32",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "This is the constant term, not the x coefficient."
+        "text": "1",
+        "rationale": "The first differences are not constant, so the degree is greater than 1."
       },
       {
         "id": "D",
-        "text": "24",
-        "rationale": "This is the coefficient of x², not x."
+        "text": "3",
+        "rationale": "The second differences are constant already. The degree is the first n for which that happens."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Using FOIL, the x-terms are 4x·(2) and (4)·6x, giving (8) + (24) = 32.",
-    "estimated_time_seconds": 80,
+    "explanation": "The second differences are 7, 7, 7, 7: constant. The first differences are not, so the degree is 2.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "differences",
+      "family:pl_differences"
     ],
-    "answer_verification": "x2=24,x=32,c=8"
+    "answer_verification": "2"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q08",
@@ -324,40 +376,68 @@
     "lesson_id": "apprecalc-precalc-polynomials-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (9x² + 8x + 9) + (9x² + 8x + 6)?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table shows where the polynomial function p is increasing and where it is decreasing. At what values of x does p have a local minimum?",
     "choices": [
       {
         "id": "A",
-        "text": "81x² + 16x + 15",
-        "rationale": "Like terms add; coefficients aren't multiplied."
+        "text": "x = 0 and x = 7",
+        "rationale": "There p changes from increasing to decreasing, so p has a local maximum."
       },
       {
         "id": "B",
-        "text": "18x² + 16x + 54",
-        "rationale": "Constants add; they aren't multiplied."
+        "text": "x = 3 and x = 7",
+        "rationale": "At x = 7 p changes the other way."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "This subtracts instead of adding."
+        "text": "x = 3 only",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "18x² + 16x + 15",
-        "rationale": "Correct."
+        "text": "x = 0, x = 3 and x = 7",
+        "rationale": "p changes direction at all three, but only from decreasing to increasing makes a local minimum."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Add like terms: (9 + 9)x² + (8 + 8)x + (9 + 6) = 18x² + 16x + 15.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "p changes from decreasing to increasing at x = 3, and nowhere else.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "extrema",
+      "family:pl_extrema"
     ],
-    "answer_verification": "result [18, 16, 15]"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Behavior of p",
+        "headers": [
+          "Interval",
+          "p is"
+        ],
+        "rows": [
+          [
+            "x < 0",
+            "increasing"
+          ],
+          [
+            "0 < x < 3",
+            "decreasing"
+          ],
+          [
+            "3 < x < 7",
+            "increasing"
+          ],
+          [
+            "x > 7",
+            "decreasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "x = 3 only"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q09",
@@ -370,39 +450,39 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is the completely factored form of 35x² + 25x?",
+    "subskill": "even_odd",
+    "prompt": "The graph of an even polynomial function p passes through (−6, −9). Which other point must be on the graph?",
     "choices": [
       {
         "id": "A",
-        "text": "5(7x + 5)",
-        "rationale": "x is also a common factor of both terms."
+        "text": "(−9, −6)",
+        "rationale": "That swaps the coordinates, as for the inverse of a function."
       },
       {
         "id": "B",
-        "text": "5x(7x + 5)",
-        "rationale": "Correct."
+        "text": "(9, 6)",
+        "rationale": "The input changes its sign. The coordinates do not trade places."
       },
       {
         "id": "C",
-        "text": "x(35x + 25)",
-        "rationale": "Factor out the common numerical factor 5 as well."
+        "text": "(6, 9)",
+        "rationale": "That would hold for an odd function."
       },
       {
         "id": "D",
-        "text": "5x(7x − 5)",
-        "rationale": "Check the sign of the second term."
+        "text": "(6, −9)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Both terms share the factor 5x: 35x² + 25x = 5x(7x + 5).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "For an even function p(−x) = p(x), so p(6) = p(−6) = −9. The graph is symmetric over the line x = 0.",
+    "estimated_time_seconds": 50,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "symmetry",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "factor 5x(7x + 5)"
+    "answer_verification": "(6, −9)"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q10",
@@ -415,39 +495,40 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "What is the value of 2x² − x + 4 when x = 2?",
+    "subskill": "long_division",
+    "prompt": "The polynomial function f can be written as f(x) = (x − 4)(4x − 5) − 12. What are the quotient and the remainder when f(x) is divided by x − 4?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
+        "text": "Quotient 4x − 5, remainder −12",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−6",
-        "rationale": "A squared negative is positive."
+        "text": "Quotient 4x − 5, remainder 4",
+        "rationale": "4 is the zero of the divisor. The remainder is what is added to the product."
       },
       {
         "id": "C",
-        "text": "14",
-        "rationale": "Check the sign of the x-term."
+        "text": "Quotient x − 4, remainder 4",
+        "rationale": "That is the divisor and its zero."
       },
       {
         "id": "D",
-        "text": "6",
-        "rationale": "x² means square x before multiplying by 2."
+        "text": "Quotient x − 4, remainder −12",
+        "rationale": "That is the divisor."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Substitute: 2(2)² − (2) + 4 = 8 − 2 + 4 = 10.",
-    "estimated_time_seconds": 75,
+    "explanation": "f(x) = (divisor)(quotient) + remainder, and the remainder −12 has a lower degree than the divisor.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "division",
+      "remainder",
+      "family:pl_division"
     ],
-    "answer_verification": "val=10"
+    "answer_verification": "Quotient 4x − 5, remainder −12"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q11",
@@ -459,40 +540,63 @@
     "lesson_id": "apprecalc-precalc-polynomials-easy",
     "difficulty": "easy",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (30x² + 20x) ÷ 5x?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table describes a polynomial function p near x = 0. What does the graph of p have at x = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "6x² + 4x",
-        "rationale": "Divide each term by x as well: the degree drops by 1."
+        "text": "A zero",
+        "rationale": "A zero is where p(x) = 0. Nothing is said about the value of p(0)."
       },
       {
         "id": "B",
-        "text": "30x + 4",
-        "rationale": "Divide every term by 5x."
+        "text": "A point of inflection",
+        "rationale": "There the rate of change must switch from increasing to decreasing or the reverse. Here it does not switch."
       },
       {
         "id": "C",
-        "text": "6x + 20",
-        "rationale": "Divide the second term by 5 too."
+        "text": "A local minimum",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "6x + 4",
-        "rationale": "Correct."
+        "text": "A local maximum",
+        "rationale": "There p must change from increasing to decreasing."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Divide term by term: 30x²/5x = 6x and 20x/5x = 4: 6x + 4.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "p changes from decreasing to increasing, and its rate of change is increasing on both sides.",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "inflection",
+      "family:pl_inflection"
     ],
-    "answer_verification": "6x + 4"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "p near x = 0",
+        "headers": [
+          "",
+          "Left of 0",
+          "Right of 0"
+        ],
+        "rows": [
+          [
+            "p is",
+            "decreasing",
+            "increasing"
+          ],
+          [
+            "Rate of change is",
+            "increasing",
+            "increasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "A local minimum"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-easy-q12",
@@ -505,38 +609,38 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "What are the zeros of the function f(x) = (x − 8)(x − 6)?",
+    "subskill": "zeros_and_factors",
+    "prompt": "What are all the real zeros of p(x) = 2x³ + 14x² + 12x?",
     "choices": [
       {
         "id": "A",
-        "text": "x = 8 only",
-        "rationale": "Both factors give a zero."
+        "text": "−1, 0 and 6",
+        "rationale": "The factor (x + 6) is 0 at x = −6."
       },
       {
         "id": "B",
-        "text": "x = 14",
-        "rationale": "That is the sum of the zeros, not a zero."
-      },
-      {
-        "id": "C",
-        "text": "x = 6 and x = 8",
+        "text": "−6, −1 and 0",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "−6 and −1",
+        "rationale": "Every term has the factor x, so p(0) = 0 as well."
+      },
+      {
         "id": "D",
-        "text": "x = −6 and x = −8",
-        "rationale": "Each factor x − r is 0 when x = r; the signs flip from what is written."
+        "text": "−6, −1, 0 and 2",
+        "rationale": "The factor 2 is never 0."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Set each factor to 0: x = 8 or x = 6.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "p(x) = 2x(x² + 7x + 6) = 2x(x + 6)(x + 1).",
+    "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
       "zeros",
-      "family:poly_zeros"
+      "family:pl_zeros"
     ],
-    "answer_verification": "x = 6 and x = 8"
+    "answer_verification": "−6, −1 and 0"
   }
 ]

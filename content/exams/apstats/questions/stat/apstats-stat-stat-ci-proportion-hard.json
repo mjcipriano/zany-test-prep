@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 150 adults, 90 support a proposal. Which is the 95% confidence interval for the population proportion? (z* = 1.96)",
+    "prompt": "In a random sample of 150 customers of a phone company, 90 plan to switch. Which is the 90% confidence interval for the population proportion? (z* = 1.645)",
     "choices": [
       {
         "id": "A",
-        "text": "0.522 to 0.678",
-        "rationale": "Correct."
+        "text": "0.567 to 0.633",
+        "rationale": "Add and subtract the whole margin of error."
       },
       {
         "id": "B",
-        "text": "0.56 to 0.64",
-        "rationale": "Multiply the standard error by z*."
-      },
-      {
-        "id": "C",
-        "text": "0.6 to 0.678",
+        "text": "0.6 to 0.666",
         "rationale": "The interval is centered at the sample proportion."
       },
       {
+        "id": "C",
+        "text": "0.534 to 0.666",
+        "rationale": "Correct."
+      },
+      {
         "id": "D",
-        "text": "0.561 to 0.639",
-        "rationale": "Add and subtract the whole margin of error."
+        "text": "0.56 to 0.64",
+        "rationale": "Multiply the standard error by z*."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Margin of error: z*·SE = (1.96)(0.04) = 0.078. The interval is 0.6 ± 0.078.",
+    "correct_choice": "C",
+    "explanation": "Margin of error: z*·SE = (1.645)(0.04) = 0.066. The interval is 0.6 ± 0.066.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -43,7 +43,7 @@
       "interval",
       "family:ci_prop"
     ],
-    "answer_verification": "0.522 to 0.678"
+    "answer_verification": "0.534 to 0.666"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q02",
@@ -57,38 +57,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "What happens to a confidence interval for a proportion if the confidence level is lowered with the same data?",
+    "prompt": "A confidence interval for the proportion of voters in a city who favor a new park is made from a random sample. How would the interval be different if the sample size is a quarter as large, with the same sample proportion and confidence level?",
     "choices": [
       {
         "id": "A",
-        "text": "The interval does not change",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes half as wide",
+        "rationale": "A smaller sample gives a wider interval, not a narrower one."
       },
       {
         "id": "B",
-        "text": "The interval becomes narrower",
+        "text": "It becomes twice as wide",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "The interval becomes wider",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes four times as wide",
+        "rationale": "The width depends on √n, not on n."
       },
       {
         "id": "D",
-        "text": "The interval becomes twice as wide",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It stays the same width",
+        "rationale": "The standard error depends on the sample size."
       }
     ],
     "correct_choice": "B",
-    "explanation": "A smaller critical value gives a smaller margin.",
+    "explanation": "The width is proportional to 1/√n. With n divided by 4, √n is divided by 2 and the width doubles.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin_of_error",
       "family:ci_interpret"
     ],
-    "answer_verification": "The interval becomes narrower"
+    "answer_verification": "It becomes twice as wide"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q03",
@@ -102,12 +102,12 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A pollster wants a margin of error of at most 0.05 at 95% confidence, using p̂ = 0.5 to be safe (z* = 1.96). What is the smallest sample size that works?",
+    "prompt": "An earlier survey put a proportion at 0.1. A new survey is to estimate it with a margin of error of at most 0.03 at 95% confidence (z* = 1.96). Using the earlier value for p̂, what is the smallest sample size that works?",
     "choices": [
       {
         "id": "A",
-        "text": "578",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "1068",
+        "rationale": "That uses p̂ = 0.5. The earlier value, 0.1, allows a smaller sample."
       },
       {
         "id": "B",
@@ -116,17 +116,17 @@
       },
       {
         "id": "C",
-        "text": "770",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "196",
+        "rationale": "z* is squared as well."
       },
       {
         "id": "D",
-        "text": "1155",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "100",
+        "rationale": "Include the square of z*."
       }
     ],
     "correct_choice": "B",
-    "explanation": "n ≥ (z*)²(0.5)(0.5)/ME² = (1.96)²(0.25)/(0.05)² = 384.16, so round up to 385.",
+    "explanation": "n ≥ (z*)²·p̂(1 − p̂)/ME² = (1.96)²(0.1)(0.9)/(0.03)² = 384.16, so n is 385, rounded up.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -147,31 +147,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 900 adults, 90 support a proposal. Which is the 90% confidence interval for the population proportion? (z* = 1.645)",
+    "prompt": "In a random sample of 2100 households in a county, 630 recycle glass. Which is the 90% confidence interval for the population proportion? (z* = 1.645)",
     "choices": [
       {
         "id": "A",
-        "text": "0.09 to 0.11",
-        "rationale": "Multiply the standard error by z*."
+        "text": "0.3 to 0.316",
+        "rationale": "The interval is centered at the sample proportion."
       },
       {
         "id": "B",
-        "text": "0.084 to 0.116",
-        "rationale": "Correct."
+        "text": "0.29 to 0.31",
+        "rationale": "Multiply the standard error by z*."
       },
       {
         "id": "C",
-        "text": "0.092 to 0.108",
+        "text": "0.292 to 0.308",
         "rationale": "Add and subtract the whole margin of error."
       },
       {
         "id": "D",
-        "text": "0.1 to 0.116",
-        "rationale": "The interval is centered at the sample proportion."
+        "text": "0.284 to 0.316",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Margin of error: z*·SE = (1.645)(0.01) = 0.016. The interval is 0.1 ± 0.016.",
+    "correct_choice": "D",
+    "explanation": "Margin of error: z*·SE = (1.645)(0.01) = 0.016. The interval is 0.3 ± 0.016.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -179,7 +179,7 @@
       "interval",
       "family:ci_prop"
     ],
-    "answer_verification": "0.084 to 0.116"
+    "answer_verification": "0.284 to 0.316"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q05",
@@ -193,38 +193,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "What happens to a confidence interval for a proportion if the sample size is cut to a quarter, with the same sample proportion and confidence level?",
+    "prompt": "A confidence interval for the proportion of households in a county who have solar panels is made from a random sample. How would the interval be different if the confidence level is lowered, with the same data?",
     "choices": [
       {
         "id": "A",
-        "text": "The interval becomes wider",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It moves so that its center is lower",
+        "rationale": "The center is the sample proportion, which has not changed."
       },
       {
         "id": "B",
-        "text": "The interval becomes narrower",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes wider",
+        "rationale": "A lower level needs a smaller critical value, so the margin shrinks."
       },
       {
         "id": "C",
-        "text": "The interval becomes twice as wide",
-        "rationale": "Correct."
+        "text": "It stays the same width",
+        "rationale": "The data are the same, but the critical value is not."
       },
       {
         "id": "D",
-        "text": "The interval does not change",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes narrower",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The standard error doubles when n is divided by 4.",
+    "correct_choice": "D",
+    "explanation": "A smaller critical value gives a smaller margin of error.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin_of_error",
       "family:ci_interpret"
     ],
-    "answer_verification": "The interval becomes twice as wide"
+    "answer_verification": "It becomes narrower"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q06",
@@ -238,38 +238,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A pollster wants a margin of error of at most 0.02 at 95% confidence, using p̂ = 0.5 to be safe (z* = 1.96). What is the smallest sample size that works?",
+    "prompt": "An earlier survey put a proportion at 0.2. A new survey is to estimate it with a margin of error of at most 0.1 at 95% confidence (z* = 1.96). Using the earlier value for p̂, what is the smallest sample size that works?",
     "choices": [
       {
         "id": "A",
-        "text": "49",
-        "rationale": "Square the ratio z*/ME."
+        "text": "7",
+        "rationale": "Square the margin of error too."
       },
       {
         "id": "B",
-        "text": "2401",
+        "text": "62",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "1200",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "16",
+        "rationale": "Include the square of z*."
       },
       {
         "id": "D",
-        "text": "625",
-        "rationale": "Include z*²."
+        "text": "32",
+        "rationale": "z* is squared as well."
       }
     ],
     "correct_choice": "B",
-    "explanation": "n ≥ (z*)²(0.5)(0.5)/ME² = (1.96)²(0.25)/(0.02)² = 2401, so round up to 2401.",
+    "explanation": "n ≥ (z*)²·p̂(1 − p̂)/ME² = (1.96)²(0.2)(0.8)/(0.1)² ≈ 61.47, so n is 62, rounded up.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sample_size",
       "family:ci_size"
     ],
-    "answer_verification": "2401"
+    "answer_verification": "62"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q07",
@@ -283,31 +283,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 400 adults, 80 support a proposal. Which is the 99% confidence interval for the population proportion? (z* = 2.576)",
+    "prompt": "In a random sample of 100 customers of a phone company, 80 plan to switch. Which is the 95% confidence interval for the population proportion? (z* = 1.96)",
     "choices": [
       {
         "id": "A",
-        "text": "0.174 to 0.226",
+        "text": "0.761 to 0.839",
         "rationale": "Add and subtract the whole margin of error."
       },
       {
         "id": "B",
-        "text": "0.18 to 0.22",
-        "rationale": "Multiply the standard error by z*."
-      },
-      {
-        "id": "C",
-        "text": "0.148 to 0.252",
+        "text": "0.722 to 0.878",
         "rationale": "Correct."
       },
       {
-        "id": "D",
-        "text": "0.2 to 0.252",
+        "id": "C",
+        "text": "0.8 to 0.878",
         "rationale": "The interval is centered at the sample proportion."
+      },
+      {
+        "id": "D",
+        "text": "0.76 to 0.84",
+        "rationale": "Multiply the standard error by z*."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Margin of error: z*·SE = (2.576)(0.02) = 0.052. The interval is 0.2 ± 0.052.",
+    "correct_choice": "B",
+    "explanation": "Margin of error: z*·SE = (1.96)(0.04) = 0.078. The interval is 0.8 ± 0.078.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -315,7 +315,7 @@
       "interval",
       "family:ci_prop"
     ],
-    "answer_verification": "0.148 to 0.252"
+    "answer_verification": "0.722 to 0.878"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q08",
@@ -329,38 +329,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "What happens to a confidence interval for a proportion if the confidence level is raised with the same data?",
+    "prompt": "A confidence interval for the proportion of students at a university who commute is made from a random sample. How would the interval be different if the sample size is four times as large, with the same sample proportion and confidence level?",
     "choices": [
       {
         "id": "A",
-        "text": "The interval becomes twice as wide",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes half as wide",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "The interval does not change",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes a quarter as wide",
+        "rationale": "The width depends on √n, not on n."
       },
       {
         "id": "C",
-        "text": "The interval becomes narrower",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It stays the same width",
+        "rationale": "The standard error depends on the sample size."
       },
       {
         "id": "D",
-        "text": "The interval becomes wider",
-        "rationale": "Correct."
+        "text": "It becomes twice as wide",
+        "rationale": "A larger sample gives a narrower interval, not a wider one."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "More confidence needs a larger critical value.",
+    "correct_choice": "A",
+    "explanation": "The width is proportional to 1/√n. With 4 times the sample, √n doubles and the width is halved.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin_of_error",
       "family:ci_interpret"
     ],
-    "answer_verification": "The interval becomes wider"
+    "answer_verification": "It becomes half as wide"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q09",
@@ -374,38 +374,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A pollster wants a margin of error of at most 0.04 at 95% confidence, using p̂ = 0.5 to be safe (z* = 1.96). What is the smallest sample size that works?",
+    "prompt": "An earlier survey put a proportion at 0.8. A new survey is to estimate it with a margin of error of at most 0.1 at 95% confidence (z* = 1.96). Using the earlier value for p̂, what is the smallest sample size that works?",
     "choices": [
       {
         "id": "A",
-        "text": "601",
+        "text": "62",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Square the ratio z*/ME."
+        "text": "308",
+        "rationale": "Include the factor 1 − p̂ = 0.2."
       },
       {
         "id": "C",
-        "text": "1202",
-        "rationale": "Recheck the set-up and the arithmetic."
+        "text": "32",
+        "rationale": "z* is squared as well."
       },
       {
         "id": "D",
-        "text": "157",
-        "rationale": "Include z*²."
+        "text": "97",
+        "rationale": "That uses p̂ = 0.5. The earlier value, 0.8, allows a smaller sample."
       }
     ],
     "correct_choice": "A",
-    "explanation": "n ≥ (z*)²(0.5)(0.5)/ME² = (1.96)²(0.25)/(0.04)² = 600.25, so round up to 601.",
+    "explanation": "n ≥ (z*)²·p̂(1 − p̂)/ME² = (1.96)²(0.8)(0.2)/(0.1)² ≈ 61.47, so n is 62, rounded up.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sample_size",
       "family:ci_size"
     ],
-    "answer_verification": "601"
+    "answer_verification": "62"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q10",
@@ -419,31 +419,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "In a random sample of 600 adults, 240 support a proposal. Which is the 99% confidence interval for the population proportion? (z* = 2.576)",
+    "prompt": "In a random sample of 100 adults in a state, 80 support a proposal. Which is the 95% confidence interval for the population proportion? (z* = 1.96)",
     "choices": [
       {
         "id": "A",
-        "text": "0.38 to 0.42",
-        "rationale": "Multiply the standard error by z*."
+        "text": "0.8 to 0.878",
+        "rationale": "The interval is centered at the sample proportion."
       },
       {
         "id": "B",
-        "text": "0.374 to 0.426",
+        "text": "0.761 to 0.839",
         "rationale": "Add and subtract the whole margin of error."
       },
       {
         "id": "C",
-        "text": "0.4 to 0.452",
-        "rationale": "The interval is centered at the sample proportion."
+        "text": "0.722 to 0.878",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.348 to 0.452",
-        "rationale": "Correct."
+        "text": "0.76 to 0.84",
+        "rationale": "Multiply the standard error by z*."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Margin of error: z*·SE = (2.576)(0.02) = 0.052. The interval is 0.4 ± 0.052.",
+    "correct_choice": "C",
+    "explanation": "Margin of error: z*·SE = (1.96)(0.04) = 0.078. The interval is 0.8 ± 0.078.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
@@ -451,7 +451,7 @@
       "interval",
       "family:ci_prop"
     ],
-    "answer_verification": "0.348 to 0.452"
+    "answer_verification": "0.722 to 0.878"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q11",
@@ -465,38 +465,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "What happens to a confidence interval for a proportion if the sample size is increased, with the same sample proportion and confidence level?",
+    "prompt": "A confidence interval for the proportion of households in a county who have solar panels is made from a random sample. How would the interval be different if the sample size is larger, with the same sample proportion and confidence level?",
     "choices": [
       {
         "id": "A",
-        "text": "The interval becomes narrower",
-        "rationale": "Correct."
+        "text": "It stays the same width",
+        "rationale": "The standard error depends on the sample size."
       },
       {
         "id": "B",
-        "text": "The interval does not change",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes wider",
+        "rationale": "A larger sample gives a smaller standard error, not a larger one."
       },
       {
         "id": "C",
-        "text": "The interval becomes wider",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It becomes narrower",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The interval becomes twice as wide",
-        "rationale": "Think about the critical value and the standard error."
+        "text": "It moves so that its center is higher",
+        "rationale": "The center is the sample proportion, which is the same."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The standard error shrinks as n grows.",
+    "correct_choice": "C",
+    "explanation": "The standard error, √(p̂(1 − p̂)/n), shrinks as n grows.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "margin_of_error",
       "family:ci_interpret"
     ],
-    "answer_verification": "The interval becomes narrower"
+    "answer_verification": "It becomes narrower"
   },
   {
     "question_id": "apstats-stat-stat-ci-proportion-hard-q12",
@@ -510,37 +510,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "confidence_intervals",
-    "prompt": "A pollster wants a margin of error of at most 0.1 at 95% confidence, using p̂ = 0.5 to be safe (z* = 1.96). What is the smallest sample size that works?",
+    "prompt": "An earlier survey put a proportion at 0.2. A new survey is to estimate it with a margin of error of at most 0.04 at 95% confidence (z* = 1.96). Using the earlier value for p̂, what is the smallest sample size that works?",
     "choices": [
       {
         "id": "A",
-        "text": "25",
-        "rationale": "Include z*²."
+        "text": "601",
+        "rationale": "That uses p̂ = 0.5. The earlier value, 0.2, allows a smaller sample."
       },
       {
         "id": "B",
-        "text": "194",
-        "rationale": "Recheck the set-up and the arithmetic."
-      },
-      {
-        "id": "C",
-        "text": "97",
+        "text": "385",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "100",
+        "rationale": "Include the square of z*."
+      },
+      {
         "id": "D",
-        "text": "10",
-        "rationale": "Square the ratio z*/ME."
+        "text": "481",
+        "rationale": "Include the factor 1 − p̂ = 0.8."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "n ≥ (z*)²(0.5)(0.5)/ME² = (1.96)²(0.25)/(0.1)² = 96.04, so round up to 97.",
+    "correct_choice": "B",
+    "explanation": "n ≥ (z*)²·p̂(1 − p̂)/ME² = (1.96)²(0.2)(0.8)/(0.04)² = 384.16, so n is 385, rounded up.",
     "estimated_time_seconds": 80,
     "tags": [
       "statistics",
       "sample_size",
       "family:ci_size"
     ],
-    "answer_verification": "97"
+    "answer_verification": "385"
   }
 ]

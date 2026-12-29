@@ -11,38 +11,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_1000(100)?",
+    "prompt": "What is the value of 3^(2 · log₃(16))?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
-        "rationale": "Correct."
+        "text": "32",
+        "rationale": "The factor 2 in the exponent makes a power of 16, not a multiple."
       },
       {
         "id": "B",
-        "text": "1/10",
-        "rationale": "A logarithm is an exponent, not a quotient."
+        "text": "9",
+        "rationale": "That is a power of the base. What is left is a power of 16."
       },
       {
         "id": "C",
-        "text": "3/2",
-        "rationale": "This inverts the exponent: check 1000^(2/3) = 100."
+        "text": "256",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5/3",
-        "rationale": "Write both as powers of a common base."
+        "text": "16",
+        "rationale": "That leaves out the factor 2 in the exponent."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "1000^(2/3) = 100, so log_1000(100) = 2/3.",
+    "correct_choice": "C",
+    "explanation": "2 · log₃(16) = log₃(16²) = log₃(256). Raising 3 to a logarithm with base 3 undoes the logarithm, which leaves 256.",
     "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=2/3"
+    "answer_verification": "256"
   },
   {
     "question_id": "act-math-logarithms-medium-q02",
@@ -56,38 +56,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convert_forms",
-    "prompt": "Which of the following is equivalent to log_5(125) = 3?",
+    "prompt": "Which of the following is another way to write log₁₁(1,331) = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "5^3 = 125",
-        "rationale": "Correct."
+        "text": "11 · 3 = 1,331",
+        "rationale": "A logarithm is an exponent, not a factor."
       },
       {
         "id": "B",
-        "text": "3^5 = 125",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "11³ = 1,331",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "5^125 = 3",
-        "rationale": "The log's value is the exponent."
+        "text": "11¹³³¹ = 3",
+        "rationale": "The value of the logarithm is the exponent, not the result of the power."
       },
       {
         "id": "D",
-        "text": "125^3 = 5",
-        "rationale": "The argument 125 is the result of the power."
+        "text": "1331³ = 11",
+        "rationale": "1,331 is the result of the power, not its base."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log_b(x) = y means b^y = x: 5^3 = 125.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "A logarithm is an exponent: log₁₁(1,331) = 3 says that 11 to the power 3 is 1,331.",
+    "estimated_time_seconds": 65,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "5^3 = 125"
+    "answer_verification": "11³ = 1,331"
   },
   {
     "question_id": "act-math-logarithms-medium-q03",
@@ -101,38 +101,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "If log 2 ≈ 0.3 and log 7 ≈ 0.85, what is the approximate value of log 14?",
+    "prompt": "If log(3) ≈ 0.477 and log(5) ≈ 0.699, which of the following is closest to log(45)? (log means the logarithm with base 10.)",
     "choices": [
       {
         "id": "A",
-        "text": "0.55",
-        "rationale": "Subtraction is for a quotient."
+        "text": "1.176",
+        "rationale": "That is the logarithm of 3 · 5 = 15."
       },
       {
         "id": "B",
-        "text": "1.25",
-        "rationale": "Arithmetic slip."
+        "text": "2.352",
+        "rationale": "That is the logarithm of (3 · 5)² = 225."
       },
       {
         "id": "C",
-        "text": "0.255",
-        "rationale": "Logs of a product add."
+        "text": "1.653",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1.15",
-        "rationale": "Correct."
+        "text": "1.875",
+        "rationale": "That is the logarithm of 3 · 5² = 75."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log(2·7) = log 2 + log 7 ≈ 0.3 + 0.85 = 1.15.",
+    "correct_choice": "C",
+    "explanation": "45 = 3² · 5, so log(45) = 2 · log(3) + log(5) ≈ 2 · 0.477 + 0.699 = 1.653.",
     "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "val=1.15"
+    "answer_verification": "1.653"
   },
   {
     "question_id": "act-math-logarithms-medium-q04",
@@ -146,38 +146,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "What is the solution to log_12(x + 4) = 3?",
+    "prompt": "What is the solution to the equation 3^(2x − 4) = 81?",
     "choices": [
       {
         "id": "A",
-        "text": "1724",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "2 multiplies x, so divide by it; do not subtract it."
       },
       {
         "id": "B",
-        "text": "−1",
-        "rationale": "Rewrite the log as a power first."
+        "text": "8",
+        "rationale": "That is 2x. Divide by 2."
       },
       {
         "id": "C",
-        "text": "1728",
-        "rationale": "Subtract 4 after rewriting."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "12^3 means 12 raised to the 3, not 12·3."
+        "text": "16",
+        "rationale": "Divide by 2; do not multiply by it."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Rewrite: x + 4 = 12^3 = 1728, so x = 1724.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "C",
+    "explanation": "81 = 3⁴, so the exponents are equal: 2x − 4 = 4. So 2x = 8 and x = 4.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x=1724"
+    "answer_verification": "4"
   },
   {
     "question_id": "act-math-logarithms-medium-q05",
@@ -191,38 +191,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "On the Richter scale, each whole-number increase in magnitude corresponds to a tenfold increase in amplitude: M = log(A/A₀). How many times greater is the amplitude of a magnitude-6 earthquake than that of a magnitude-3 earthquake?",
+    "prompt": "The pH of a solution is −log[H⁺], where [H⁺] is the concentration of hydrogen ions and the logarithm has base 10. Solution A has a pH of 2, and solution B has a pH of 5. The concentration of hydrogen ions in A is how many times the concentration in B?",
     "choices": [
       {
         "id": "A",
-        "text": "1000",
-        "rationale": "Correct."
+        "text": "3",
+        "rationale": "That is the difference of the logarithms. A difference of 3 means a factor of 10³."
       },
       {
         "id": "B",
-        "text": "10000",
-        "rationale": "The exponent is the difference 6 − 3 = 3."
+        "text": "1,000",
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "30",
-        "rationale": "Each unit is a factor of 10, so the factor is 10^3, not 10·3."
+        "rationale": "Each step of 1 in the logarithm is a factor of 10, so 3 steps are a factor of 10³, not of 10 · 3."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "A difference of 3 on a log scale is a factor of 10^3."
+        "text": "10,000",
+        "rationale": "The difference of the logarithms is 3, not 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Ratio = 10^6/10^3 = 10^3 = 1000.",
+    "correct_choice": "B",
+    "explanation": "The concentrations are 10⁻² and 10⁻⁵. Their ratio is 10⁻² ÷ 10⁻⁵ = 10³ = 1,000.",
     "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "val=1000"
+    "answer_verification": "1,000"
   },
   {
     "question_id": "act-math-logarithms-medium-q06",
@@ -236,38 +236,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "If e^x = 97, which expression gives x?",
+    "prompt": "Which of the following is the solution to the equation 2e^(5x) = 78?",
     "choices": [
       {
         "id": "A",
-        "text": "x = log(97)",
-        "rationale": "The base is e, so use the natural log (ln), not log base 10."
-      },
-      {
-        "id": "B",
-        "text": "x = ln(97)",
+        "text": "x = ln(39)/5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "x = e³⁹/5",
+        "rationale": "Undo the power of e with a logarithm, not with another power."
+      },
+      {
         "id": "C",
-        "text": "x = e^97",
-        "rationale": "Apply ln to both sides, not e^x."
+        "text": "x = 39/(5e)",
+        "rationale": "x is an exponent. It is found with a logarithm, not by dividing."
       },
       {
         "id": "D",
-        "text": "x = 97/e",
-        "rationale": "x is an exponent; use ln."
+        "text": "x = ln(78)/5",
+        "rationale": "Divide both sides by 2 before taking the logarithm."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Take ln of both sides: ln(e^x) = x = ln(97).",
+    "correct_choice": "A",
+    "explanation": "Divide by 2: e^(5x) = 39. Take ln of both sides: 5x = ln(39). Divide by 5: x = ln(39)/5.",
     "estimated_time_seconds": 75,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = ln(97)"
+    "answer_verification": "x = ln(39)/5"
   },
   {
     "question_id": "act-math-logarithms-medium-q07",
@@ -281,38 +281,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_4(8)?",
+    "prompt": "What is the value of log(1/1,000)?",
     "choices": [
       {
         "id": "A",
-        "text": "5/2",
-        "rationale": "Write both as powers of a common base."
+        "text": "3",
+        "rationale": "10³ is 1,000, not 1/1,000. The exponent has to be negative."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "A logarithm is an exponent, not a quotient."
+        "text": "1/3",
+        "rationale": "10^(1/3) is a root of 10, which is greater than 1."
       },
       {
         "id": "C",
-        "text": "2/3",
-        "rationale": "This inverts the exponent: check 4^(3/2) = 8."
+        "text": "−3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "3/2",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "10⁻² is 1/100."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "4^(3/2) = 8, so log_4(8) = 3/2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "1/1,000 = 1/10³ = 10⁻³, so the logarithm is −3.",
+    "estimated_time_seconds": 70,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=3/2"
+    "answer_verification": "−3"
   },
   {
     "question_id": "act-math-logarithms-medium-q08",
@@ -326,38 +326,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convert_forms",
-    "prompt": "Which of the following is equivalent to log_10(100) = 2?",
+    "prompt": "Which of the following is another way to write log₃(2,187) = 7?",
     "choices": [
       {
         "id": "A",
-        "text": "10^2 = 100",
-        "rationale": "Correct."
+        "text": "3²¹⁸⁷ = 7",
+        "rationale": "The value of the logarithm is the exponent, not the result of the power."
       },
       {
         "id": "B",
-        "text": "2^10 = 100",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "3 · 7 = 2,187",
+        "rationale": "A logarithm is an exponent, not a factor."
       },
       {
         "id": "C",
-        "text": "100^2 = 10",
-        "rationale": "The argument 100 is the result of the power."
+        "text": "3⁷ = 2,187",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "10^100 = 2",
-        "rationale": "The log's value is the exponent."
+        "text": "2187⁷ = 3",
+        "rationale": "2,187 is the result of the power, not its base."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log_b(x) = y means b^y = x: 10^2 = 100.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "C",
+    "explanation": "A logarithm is an exponent: log₃(2,187) = 7 says that 3 to the power 7 is 2,187.",
+    "estimated_time_seconds": 65,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "10^2 = 100"
+    "answer_verification": "3⁷ = 2,187"
   },
   {
     "question_id": "act-math-logarithms-medium-q09",
@@ -371,38 +371,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "If log 3 ≈ 0.48 and log 13 ≈ 1.11, what is the approximate value of log 39?",
+    "prompt": "If log(5) ≈ 0.699 and log(7) ≈ 0.845, which of the following is closest to log(175)? (log means the logarithm with base 10.)",
     "choices": [
       {
         "id": "A",
-        "text": "1.59",
-        "rationale": "Correct."
+        "text": "3.088",
+        "rationale": "That is the logarithm of (5 · 7)² = 1,225."
       },
       {
         "id": "B",
-        "text": "0.533",
-        "rationale": "Logs of a product add."
+        "text": "2.389",
+        "rationale": "That is the logarithm of 5 · 7² = 245."
       },
       {
         "id": "C",
-        "text": "1.69",
-        "rationale": "Arithmetic slip."
+        "text": "2.243",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "0.63",
-        "rationale": "Subtraction is for a quotient."
+        "text": "1.544",
+        "rationale": "That is the logarithm of 5 · 7 = 35."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "log(3·13) = log 3 + log 13 ≈ 0.48 + 1.11 = 1.59.",
+    "correct_choice": "C",
+    "explanation": "175 = 5² · 7, so log(175) = 2 · log(5) + log(7) ≈ 2 · 0.699 + 0.845 = 2.243.",
     "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "val=1.59"
+    "answer_verification": "2.243"
   },
   {
     "question_id": "act-math-logarithms-medium-q10",
@@ -416,38 +416,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "What is the solution to log_2(x + 4) = 2?",
+    "prompt": "What is the solution to the equation 12^(x − 3) = 1,728?",
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Move 4 to the other side with the opposite sign."
+        "text": "6",
+        "rationale": "Correct."
       },
       {
         "id": "B",
         "text": "0",
-        "rationale": "Correct."
+        "rationale": "Moving −3 to the other side changes its sign."
       },
       {
         "id": "C",
-        "text": "4",
-        "rationale": "Subtract 4 after rewriting."
+        "text": "147",
+        "rationale": "1,728 is 12³, not 12 times the exponent."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "Rewrite the log as a power first."
+        "text": "3",
+        "rationale": "That is the value of x − 3, not of x."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rewrite: x + 4 = 2^2 = 4, so x = 0.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "A",
+    "explanation": "1,728 = 12³, so the exponents are equal: x − 3 = 3 and x = 6.",
+    "estimated_time_seconds": 75,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x=0"
+    "answer_verification": "6"
   },
   {
     "question_id": "act-math-logarithms-medium-q11",
@@ -461,38 +461,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "On the Richter scale, each whole-number increase in magnitude corresponds to a tenfold increase in amplitude: M = log(A/A₀). How many times greater is the amplitude of a magnitude-5 earthquake than that of a magnitude-3 earthquake?",
+    "prompt": "The loudness of a sound, in decibels, is 10 · log(I/c), where I is the intensity of the sound, c is a constant, and the logarithm has base 10. The intensity of a sound of 100 decibels is how many times the intensity of a sound of 50 decibels?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
+        "text": "100,000",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "A difference of 2 on a log scale is a factor of 10^2."
+        "text": "50",
+        "rationale": "Each step of 1 in the logarithm is a factor of 10, so 5 steps are a factor of 10⁵, not of 10 · 5."
       },
       {
         "id": "C",
-        "text": "1000",
-        "rationale": "The exponent is the difference 5 − 3 = 2."
+        "text": "1,000,000",
+        "rationale": "The difference of the logarithms is 5, not 6."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "Each unit is a factor of 10, so the factor is 10^2, not 10·2."
+        "text": "5",
+        "rationale": "That is the difference of the logarithms. A difference of 5 means a factor of 10⁵."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Ratio = 10^5/10^3 = 10^2 = 100.",
+    "explanation": "The difference, 100 − 50 = 50 decibels, is 10 times the logarithm of the ratio of the intensities. So the logarithm is 5, and the ratio is 10⁵ = 100,000.",
     "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "100,000"
   },
   {
     "question_id": "act-math-logarithms-medium-q12",
@@ -506,38 +506,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "Which of the following is the solution to e^x = 46?",
+    "prompt": "Which of the following is the solution to the equation eˣ = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "x = 46/e",
-        "rationale": "x is an exponent; use ln."
+        "text": "x = e³",
+        "rationale": "Undo the power of e with a logarithm, not with another power."
       },
       {
         "id": "B",
-        "text": "x = e^46",
-        "rationale": "Apply ln to both sides, not e^x."
+        "text": "x = log(3)",
+        "rationale": "The base of the power is e, so it takes the natural logarithm, ln, not the logarithm with base 10."
       },
       {
         "id": "C",
-        "text": "x = ln(46)",
-        "rationale": "Correct."
+        "text": "x = 3/e",
+        "rationale": "x is an exponent. It is found with a logarithm, not by dividing."
       },
       {
         "id": "D",
-        "text": "x = log(46)",
-        "rationale": "The base is e, so use the natural log (ln), not log base 10."
+        "text": "x = ln(3)",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Take ln of both sides: ln(e^x) = x = ln(46).",
+    "correct_choice": "D",
+    "explanation": "Take ln of both sides. ln(eˣ) is x, so x = ln(3).",
     "estimated_time_seconds": 75,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = ln(46)"
+    "answer_verification": "x = ln(3)"
   },
   {
     "question_id": "act-math-logarithms-medium-q13",
@@ -551,38 +551,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_100(10)?",
+    "prompt": "What is the value of log₃(1/3)?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "This inverts the exponent: check 100^(1/2) = 10."
+        "text": "−3",
+        "rationale": "That is the opposite of the base. The logarithm is the exponent."
       },
       {
         "id": "B",
-        "text": "3/2",
-        "rationale": "Write both as powers of a common base."
+        "text": "1",
+        "rationale": "3 is 3, not 1/3. The exponent has to be negative."
       },
       {
         "id": "C",
-        "text": "1/2",
-        "rationale": "Correct."
+        "text": "−2",
+        "rationale": "3⁻² is 1/9."
       },
       {
         "id": "D",
-        "text": "1/10",
-        "rationale": "A logarithm is an exponent, not a quotient."
+        "text": "−1",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "100^(1/2) = 10, so log_100(10) = 1/2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "1/3 = 3⁻¹, so the logarithm is −1.",
+    "estimated_time_seconds": 70,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=1/2"
+    "answer_verification": "−1"
   },
   {
     "question_id": "act-math-logarithms-medium-q14",
@@ -596,38 +596,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convert_forms",
-    "prompt": "The equation log_3(81) = 4 is equivalent to which of the following?",
+    "prompt": "Which of the following equations is equivalent to log₉(729) = 3?",
     "choices": [
       {
         "id": "A",
-        "text": "81^4 = 3",
-        "rationale": "The argument 81 is the result of the power."
+        "text": "3⁹ = 729",
+        "rationale": "The base of the logarithm, 9, is the base of the power."
       },
       {
         "id": "B",
-        "text": "4^3 = 81",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "9³ = 729",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3^81 = 4",
-        "rationale": "The log's value is the exponent."
+        "text": "9 · 3 = 729",
+        "rationale": "A logarithm is an exponent, not a factor."
       },
       {
         "id": "D",
-        "text": "3^4 = 81",
-        "rationale": "Correct."
+        "text": "9⁷²⁹ = 3",
+        "rationale": "The value of the logarithm is the exponent, not the result of the power."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log_b(x) = y means b^y = x: 3^4 = 81.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "B",
+    "explanation": "A logarithm is an exponent: log₉(729) = 3 says that 9 to the power 3 is 729.",
+    "estimated_time_seconds": 65,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "3^4 = 81"
+    "answer_verification": "9³ = 729"
   },
   {
     "question_id": "act-math-logarithms-medium-q15",
@@ -641,38 +641,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "properties",
-    "prompt": "If log 3 ≈ 0.48 and log 13 ≈ 1.11, what is the approximate value of log(13/3)?",
+    "prompt": "If log(7) ≈ 0.845 and log(13) ≈ 1.114, which of the following is closest to log(13/7)? (log means the logarithm with base 10.)",
     "choices": [
       {
         "id": "A",
-        "text": "−0.63",
-        "rationale": "Numerator minus denominator."
+        "text": "−0.269",
+        "rationale": "That is the logarithm of 7/13."
       },
       {
         "id": "B",
-        "text": "1.59",
-        "rationale": "Addition is for a product."
+        "text": "−0.576",
+        "rationale": "That is the logarithm of 13/49."
       },
       {
         "id": "C",
-        "text": "2.31",
-        "rationale": "Logs of a quotient subtract."
+        "text": "1.318",
+        "rationale": "The logarithm of a quotient is the difference of the logarithms, not their quotient."
       },
       {
         "id": "D",
-        "text": "0.63",
+        "text": "0.269",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "log(13/3) = log 13 − log 3 ≈ 1.11 − 0.48 = 0.63.",
+    "explanation": "log(13/7) = log(13) − log(7) ≈ 1.114 − 0.845 = 0.269.",
     "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "properties",
       "family:lg_properties"
     ],
-    "answer_verification": "val=0.63"
+    "answer_verification": "0.269"
   },
   {
     "question_id": "act-math-logarithms-medium-q16",
@@ -686,38 +686,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "What is the solution to 8^(x − 1) = 512?",
+    "prompt": "What is the solution to the equation log₅(2x − 1) = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "12",
+        "rationale": "Moving −1 to the other side changes its sign."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Subtract −1; don't add."
+        "text": "25",
+        "rationale": "That is the value of 2x − 1, not of x."
       },
       {
         "id": "C",
-        "text": "513",
-        "rationale": "Match exponents first."
+        "text": "11/2",
+        "rationale": "5² means 5 to the power 2, not 5 · 2."
       },
       {
         "id": "D",
-        "text": "3",
-        "rationale": "Still solve x − 1 = 3."
+        "text": "13",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "512 = 8^3, so x − 1 = 3 and x = 4.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "The equation says that 2x − 1 = 5² = 25. So 2x = 26 and x = 13.",
+    "estimated_time_seconds": 80,
     "tags": [
       "logarithms",
       "solve",
       "family:lg_solve"
     ],
-    "answer_verification": "x=4"
+    "answer_verification": "13"
   },
   {
     "question_id": "act-math-logarithms-medium-q17",
@@ -731,38 +731,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "Solution A has a pH of 4 and solution B has a pH of 6. Since pH = −log[H⁺], how many times greater is the hydrogen ion concentration of solution A than that of solution B?",
+    "prompt": "The loudness of a sound, in decibels, is 10 · log(I/c), where I is the intensity of the sound, c is a constant, and the logarithm has base 10. The intensity of a sound of 80 decibels is how many times the intensity of a sound of 50 decibels?",
     "choices": [
       {
         "id": "A",
-        "text": "100",
+        "text": "1,000",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "1000",
-        "rationale": "The exponent is the difference 6 − 4 = 2."
+        "text": "3",
+        "rationale": "That is the difference of the logarithms. A difference of 3 means a factor of 10³."
       },
       {
         "id": "C",
-        "text": "20",
-        "rationale": "Each unit is a factor of 10, so the factor is 10^2, not 10·2."
+        "text": "30",
+        "rationale": "Each step of 1 in the logarithm is a factor of 10, so 3 steps are a factor of 10³, not of 10 · 3."
       },
       {
         "id": "D",
-        "text": "2",
-        "rationale": "A difference of 2 on a log scale is a factor of 10^2."
+        "text": "10,000",
+        "rationale": "The difference of the logarithms is 3, not 4."
       }
     ],
     "correct_choice": "A",
-    "explanation": "[H⁺] = 10^(−pH); ratio = 10^(−4)/10^(−6) = 10^2 = 100.",
+    "explanation": "The difference, 80 − 50 = 30 decibels, is 10 times the logarithm of the ratio of the intensities. So the logarithm is 3, and the ratio is 10³ = 1,000.",
     "estimated_time_seconds": 95,
     "tags": [
       "logarithms",
       "word-problem",
       "family:lg_word"
     ],
-    "answer_verification": "val=100"
+    "answer_verification": "1,000"
   },
   {
     "question_id": "act-math-logarithms-medium-q18",
@@ -776,38 +776,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "solve_exponential",
-    "prompt": "If e^x = 84, which expression gives x?",
+    "prompt": "Which of the following is the solution to the equation eˣ = 24?",
     "choices": [
       {
         "id": "A",
-        "text": "x = e^84",
-        "rationale": "Apply ln to both sides, not e^x."
+        "text": "x = log(24)",
+        "rationale": "The base of the power is e, so it takes the natural logarithm, ln, not the logarithm with base 10."
       },
       {
         "id": "B",
-        "text": "x = ln(84)",
+        "text": "x = ln(24)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x = log(84)",
-        "rationale": "The base is e, so use the natural log (ln), not log base 10."
+        "text": "x = 1/ln(24)",
+        "rationale": "Taking ln of both sides gives x itself, not its reciprocal."
       },
       {
         "id": "D",
-        "text": "x = 84/e",
-        "rationale": "x is an exponent; use ln."
+        "text": "x = e²⁴",
+        "rationale": "Undo the power of e with a logarithm, not with another power."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Take ln of both sides: ln(e^x) = x = ln(84).",
+    "explanation": "Take ln of both sides. ln(eˣ) is x, so x = ln(24).",
     "estimated_time_seconds": 75,
     "tags": [
       "logarithms",
       "natural",
       "family:lg_natural"
     ],
-    "answer_verification": "x = ln(84)"
+    "answer_verification": "x = ln(24)"
   },
   {
     "question_id": "act-math-logarithms-medium-q19",
@@ -821,38 +821,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "evaluate",
-    "prompt": "What is the value of log_10(1/10)?",
+    "prompt": "What is the value of log₈(4)?",
     "choices": [
       {
         "id": "A",
-        "text": "−1/10",
-        "rationale": "The log is the exponent, −1."
+        "text": "1/2",
+        "rationale": "That is 4 ÷ 8. A logarithm is an exponent, not a quotient."
       },
       {
         "id": "B",
-        "text": "1",
-        "rationale": "1/10 is 10 to a negative power."
+        "text": "2/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−2",
-        "rationale": "Count the factors of 10."
+        "text": "3/2",
+        "rationale": "That is upside down: it is the logarithm of 8 with base 4."
       },
       {
         "id": "D",
-        "text": "−1",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "4 is 2², but the base of the logarithm is 8, not 2."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "1/10 = 10^(−1), so the logarithm is −1.",
+    "correct_choice": "B",
+    "explanation": "Write both numbers as powers of 2: 8 = 2³ and 4 = 2². If 8ʸ = 4, then 3y = 2 and y = 2/3.",
     "estimated_time_seconds": 85,
     "tags": [
       "logarithms",
       "evaluate",
       "family:lg_evaluate"
     ],
-    "answer_verification": "val=-1"
+    "answer_verification": "2/3"
   },
   {
     "question_id": "act-math-logarithms-medium-q20",
@@ -866,37 +866,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "convert_forms",
-    "prompt": "Which of the following is equivalent to log_2(32) = 5?",
+    "prompt": "If log₇(p) = 5, which of the following gives the value of p?",
     "choices": [
       {
         "id": "A",
-        "text": "2^32 = 5",
-        "rationale": "The log's value is the exponent."
+        "text": "7⁵",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "32^5 = 2",
-        "rationale": "The argument 32 is the result of the power."
+        "text": "7 · 5",
+        "rationale": "A logarithm is an exponent, not a factor."
       },
       {
         "id": "C",
-        "text": "5^2 = 32",
-        "rationale": "The base of the log becomes the base of the power."
+        "text": "7^(1/5)",
+        "rationale": "The exponent is 5, not 1/5."
       },
       {
         "id": "D",
-        "text": "2^5 = 32",
-        "rationale": "Correct."
+        "text": "5⁷",
+        "rationale": "The base of the logarithm, 7, is the base of the power."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "log_b(x) = y means b^y = x: 2^5 = 32.",
-    "estimated_time_seconds": 70,
+    "correct_choice": "A",
+    "explanation": "A logarithm is an exponent: log₇(p) = 5 says that 7 to the power 5 is p. So p = 7⁵, or 16,807.",
+    "estimated_time_seconds": 65,
     "tags": [
       "logarithms",
       "convert",
       "family:lg_convert"
     ],
-    "answer_verification": "2^5 = 32"
+    "answer_verification": "7⁵"
   }
 ]

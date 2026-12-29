@@ -15,27 +15,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "34",
+        "text": "54",
         "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "31",
+        "text": "53",
         "rationale": "That is the trapezoidal sum."
       },
       {
         "id": "C",
-        "text": "36",
-        "rationale": "That is the left Riemann sum."
+        "text": "56",
+        "rationale": "That is the right Riemann sum."
       },
       {
         "id": "D",
-        "text": "26",
-        "rationale": "That is the right Riemann sum."
+        "text": "50",
+        "rationale": "That is the left Riemann sum."
       }
     ],
     "correct_choice": "A",
-    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 5, 5, 4, 3. Sum: 2(5 + 5 + 4 + 3) = 34.",
+    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 4, 7, 8, 8. Sum: 2(4 + 7 + 8 + 8) = 54.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -81,11 +81,11 @@
             "points": [
               [
                 0,
-                7
+                3
               ],
               [
                 1,
-                5
+                4
               ],
               [
                 2,
@@ -93,27 +93,27 @@
               ],
               [
                 3,
-                5
+                7
               ],
               [
                 4,
-                3
+                8
               ],
               [
                 5,
-                4
+                8
               ],
               [
                 6,
-                2
+                8
               ],
               [
                 7,
-                3
+                8
               ],
               [
                 8,
-                2
+                6
               ]
             ],
             "curve": true,
@@ -121,10 +121,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (0, 7), (1, 5), (2, 6), (3, 5), (4, 3), (5, 4), (6, 2), (7, 3), (8, 2). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
+        "alt": "Curve through (0, 3), (1, 4), (2, 6), (3, 7), (4, 8), (5, 8), (6, 8), (7, 8), (8, 6). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "34"
+    "answer_verification": "54"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-medium-b0002",
@@ -137,32 +137,122 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a trapezoidal sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from −3 to 6 is 7. What is the integral of 4f(x) + 8 from −3 to 6?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
+        "text": "100",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "79",
+        "rationale": "f is multiplied by 4."
+      },
+      {
+        "id": "C",
+        "text": "28",
+        "rationale": "The constant 8 has to be integrated too."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "The constant 8 is integrated over an interval of length 9."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "4·7 + 8·9 = 100: the constant 8 is multiplied by the length of the interval.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "properties",
+      "family:in_properties"
+    ],
+    "answer_verification": "100"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0003",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 2 to 2x of (2t − 4) dt. What is g′(4)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "24",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "8",
+        "rationale": "Evaluate the function at 2x = 8, not at 4."
+      },
+      {
+        "id": "C",
+        "text": "96",
+        "rationale": "The derivative of 2x is 2, not 2x."
+      },
+      {
+        "id": "D",
+        "text": "12",
+        "rationale": "Multiply by the derivative of the upper limit, 2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "g′(x) = f(2x) times the derivative of 2x, where f is the function under the integral. f(8) = 12, so g′(4) = 12·2 = 24.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "24"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0004",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a midpoint Riemann sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "38",
         "rationale": "That is the left Riemann sum."
       },
       {
         "id": "B",
-        "text": "14",
+        "text": "34",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "10",
+        "text": "30",
         "rationale": "That is the right Riemann sum."
       },
       {
         "id": "D",
-        "text": "7",
-        "rationale": "Multiply each height by the width of its subinterval, 2."
+        "text": "40",
+        "rationale": "Use four heights, one for each subinterval."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Each trapezoid has width 2: (2/2)[5 + 2(2) + 2(1) + 2(1) + 1] = 14.",
+    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 7, 4, 5, 1. Sum: 2(7 + 4 + 5 + 1) = 34.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -212,31 +302,31 @@
               ],
               [
                 1,
-                4
+                7
               ],
               [
                 2,
-                2
+                5
               ],
               [
                 3,
-                1
+                4
               ],
               [
                 4,
-                1
+                6
               ],
               [
                 5,
-                1
+                5
               ],
               [
                 6,
-                1
+                3
               ],
               [
                 7,
-                2
+                1
               ],
               [
                 8,
@@ -248,100 +338,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (0, 5), (1, 4), (2, 2), (3, 1), (4, 1), (5, 1), (6, 1), (7, 2), (8, 1). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
+        "alt": "Curve through (0, 5), (1, 7), (2, 5), (3, 4), (4, 6), (5, 5), (6, 3), (7, 1), (8, 1). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "14"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0003",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from 2 to 4 is 2. What is the integral of 4f(x) + 4 from 2 to 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "8",
-        "rationale": "Integrate the constant term too."
-      },
-      {
-        "id": "B",
-        "text": "12",
-        "rationale": "Integrating a constant gives the constant times the interval's length."
-      },
-      {
-        "id": "C",
-        "text": "24",
-        "rationale": "Only f is multiplied by the constant."
-      },
-      {
-        "id": "D",
-        "text": "16",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "4(2) + (4)(2) = 16.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=16"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0004",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from 0 to x² of (3t − 6) dt. What is g′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "0",
-        "rationale": "Evaluate the integrand at x², not x."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "6",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
-      },
-      {
-        "id": "D",
-        "text": "14",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4) = 6, times 4, gives 24.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "ftc",
-      "chain-rule",
-      "family:in_accumulation"
-    ],
-    "answer_verification": "val=24"
+    "answer_verification": "34"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-medium-b0005",
@@ -359,27 +359,27 @@
     "choices": [
       {
         "id": "A",
-        "text": "54",
-        "rationale": "Correct."
+        "text": "52",
+        "rationale": "The heights are 6, 8, 6, 4, 6. Check them on the grid."
       },
       {
         "id": "B",
-        "text": "27",
-        "rationale": "Multiply each height by the width of its subinterval, 2."
+        "text": "48",
+        "rationale": "Correct."
       },
       {
         "id": "C",
         "text": "50",
-        "rationale": "Read each height from the grid."
+        "rationale": "The heights are 6, 8, 6, 4, 6. Check them on the grid."
       },
       {
         "id": "D",
-        "text": "52",
-        "rationale": "That is the left Riemann sum."
+        "text": "60",
+        "rationale": "Use four heights, one for each subinterval."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Each trapezoid has width 2: (2/2)[4 + 2(7) + 2(7) + 2(8) + 6] = 54.",
+    "correct_choice": "B",
+    "explanation": "Each trapezoid has width 2: (2/2)[6 + 2(8) + 2(6) + 2(4) + 6] = 48.",
     "estimated_time_seconds": 110,
     "tags": [
       "graph",
@@ -425,35 +425,35 @@
             "points": [
               [
                 0,
-                4
+                6
               ],
               [
                 1,
-                6
+                7
               ],
               [
                 2,
-                7
+                8
               ],
               [
                 3,
-                8
+                7
               ],
               [
                 4,
-                7
-              ],
-              [
-                5,
                 6
               ],
               [
+                5,
+                5
+              ],
+              [
                 6,
-                8
+                4
               ],
               [
                 7,
-                7
+                5
               ],
               [
                 8,
@@ -465,10 +465,10 @@
             "color": "accent"
           }
         ],
-        "alt": "Curve through (0, 4), (1, 6), (2, 7), (3, 8), (4, 7), (5, 6), (6, 8), (7, 7), (8, 6). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
+        "alt": "Curve through (0, 6), (1, 7), (2, 8), (3, 7), (4, 6), (5, 5), (6, 4), (7, 5), (8, 6). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
       }
     },
-    "answer_verification": "54"
+    "answer_verification": "48"
   },
   {
     "question_id": "apcalcab-calc-riemann-accumulation-medium-b0006",
@@ -481,1342 +481,37 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "56",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "B",
-        "text": "46",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "30",
-        "rationale": "Multiply each height by the width of its subinterval."
-      },
-      {
-        "id": "D",
-        "text": "36",
-        "rationale": "That is the right sum."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Widths [2, 2, 2, 2]; a trapezoidal sum gives 46.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "12",
-            "2",
-            "2",
-            "12",
-            "2"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=46"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0007",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
     "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. What is the value of g(3)?",
+    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = 2 to t = x. What is g′(1.5)?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Include the semicircle."
-      },
-      {
-        "id": "B",
-        "text": "1 − π/2",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "1 + π/2",
-        "rationale": "Check whether the semicircle is above or below the axis."
-      },
-      {
-        "id": "D",
-        "text": "1 − π",
-        "rationale": "The curved region is half a circle: its area is πr²/2."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Signed areas from 0 to 3: −π/2 on [0, 2], 1 on [2, 3] (the semicircle has radius 1, area π·1²/2). The total is 1 − π/2.",
-    "estimated_time_seconds": 120,
-    "tags": [
-      "graph",
-      "integration",
-      "accumulation",
-      "area",
-      "family:gi_accumulation"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "t",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -3,
-        "y_max": 3,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0.0,
-                -0.0
-              ],
-              [
-                0.0192,
-                -0.1951
-              ],
-              [
-                0.0761,
-                -0.3827
-              ],
-              [
-                0.1685,
-                -0.5556
-              ],
-              [
-                0.2929,
-                -0.7071
-              ],
-              [
-                0.4444,
-                -0.8315
-              ],
-              [
-                0.6173,
-                -0.9239
-              ],
-              [
-                0.8049,
-                -0.9808
-              ],
-              [
-                1.0,
-                -1.0
-              ],
-              [
-                1.1951,
-                -0.9808
-              ],
-              [
-                1.3827,
-                -0.9239
-              ],
-              [
-                1.5556,
-                -0.8315
-              ],
-              [
-                1.7071,
-                -0.7071
-              ],
-              [
-                1.8315,
-                -0.5556
-              ],
-              [
-                1.9239,
-                -0.3827
-              ],
-              [
-                1.9808,
-                -0.1951
-              ],
-              [
-                2.0,
-                -0.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                2
-              ],
-              [
-                5,
-                2
-              ],
-              [
-                6,
-                0
-              ],
-              [
-                8,
-                2
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through semicircle (0,0) (1,-1) (2,0) (3,2) (5,2) (6,0) (8,2). It is the graph of f: a semicircle below the axis from (0, 0) to (2, 0), lowest at (1, −1); then line segments joining (2, 0), (3, 2), (5, 2), (6, 0), (8, 2). Horizontal axis: t, 0 to 8. Vertical axis: y, −3 to 3. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "1 − π/2"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0008",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 12?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "60",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "57",
-        "rationale": "That is the right sum."
-      },
-      {
-        "id": "C",
-        "text": "63",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "D",
-        "text": "30",
-        "rationale": "Multiply each height by the width of its subinterval."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Widths [3, 3, 3, 3]; a trapezoidal sum gives 60.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "3",
-          "6",
-          "9",
-          "12"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "11",
-            "6",
-            "2",
-            "2",
-            "9"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=60"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0009",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "27",
-        "rationale": "Multiply each height by the width of its subinterval."
-      },
-      {
-        "id": "B",
-        "text": "39",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "36",
-        "rationale": "That is the right sum."
-      },
-      {
-        "id": "D",
-        "text": "42",
-        "rationale": "That is the left sum."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Widths [2, 2, 2, 2]; a trapezoidal sum gives 39.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "9",
-            "1",
-            "8",
-            "3",
-            "6"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=39"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0010",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −3 to −1 is 3. What is the integral of 2f(x) + 9 from −3 to −1?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "6",
-        "rationale": "Integrate the constant term too."
-      },
-      {
-        "id": "B",
-        "text": "15",
-        "rationale": "Integrating a constant gives the constant times the interval's length."
-      },
-      {
-        "id": "C",
-        "text": "27",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "D",
-        "text": "24",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "2(3) + (9)(2) = 24.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=24"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0011",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −1 to 0 is 1. What is the integral of 3f(x) − 8 from −1 to 0?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "3",
-        "rationale": "Integrate the constant term too."
-      },
-      {
-        "id": "B",
-        "text": "−5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "−21",
-        "rationale": "Only f is multiplied by the constant."
-      },
-      {
-        "id": "D",
-        "text": "−2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "3(1) + (−8)(1) = −5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=-5"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0012",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. What is g′(5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−0.5",
-        "rationale": "That is the slope of f at 5, which is g″(5)."
-      },
-      {
-        "id": "B",
-        "text": "1.5",
-        "rationale": "Read the height of the graph from the grid."
-      },
-      {
-        "id": "C",
-        "text": "0.5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "1.75 + π/2",
-        "rationale": "That is not the height of the graph there. g′ is the integrand itself."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "By the Fundamental Theorem, g′(x) = f(x). The graph gives f(5) = 0.5.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "integration",
-      "ftc",
-      "family:gi_accumulation"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "t",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0.0,
-                0.0
-              ],
-              [
-                0.0192,
-                0.1951
-              ],
-              [
-                0.0761,
-                0.3827
-              ],
-              [
-                0.1685,
-                0.5556
-              ],
-              [
-                0.2929,
-                0.7071
-              ],
-              [
-                0.4444,
-                0.8315
-              ],
-              [
-                0.6173,
-                0.9239
-              ],
-              [
-                0.8049,
-                0.9808
-              ],
-              [
-                1.0,
-                1.0
-              ],
-              [
-                1.1951,
-                0.9808
-              ],
-              [
-                1.3827,
-                0.9239
-              ],
-              [
-                1.5556,
-                0.8315
-              ],
-              [
-                1.7071,
-                0.7071
-              ],
-              [
-                1.8315,
-                0.5556
-              ],
-              [
-                1.9239,
-                0.3827
-              ],
-              [
-                1.9808,
-                0.1951
-              ],
-              [
-                2.0,
-                0.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                2,
-                0
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                6,
-                0
-              ],
-              [
-                7,
-                -3
-              ],
-              [
-                8,
-                0
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through semicircle (0,0) (1,1) (2,0) (4,1) (6,0) (7,-3) (8,0). It is the graph of f: a semicircle above the axis from (0, 0) to (2, 0), highest at (1, 1); then line segments joining (2, 0), (4, 1), (6, 0), (7, −3), (8, 0). Horizontal axis: t, 0 to 8. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "0.5"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0013",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "57",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "64",
-        "rationale": "That is the left sum."
-      },
-      {
-        "id": "C",
-        "text": "33",
-        "rationale": "Multiply each height by the width of its subinterval."
-      },
-      {
-        "id": "D",
-        "text": "50",
-        "rationale": "That is the right sum."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Widths [2, 2, 2, 2]; a trapezoidal sum gives 57.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "riemann",
-      "family:in_riemann"
-    ],
-    "stimulus": {
-      "type": "table",
-      "table": {
-        "caption": "Selected values of f",
-        "headers": [
-          "x",
-          "0",
-          "2",
-          "4",
-          "6",
-          "8"
-        ],
-        "rows": [
-          [
-            "f(x)",
-            "8",
-            "7",
-            "12",
-            "5",
-            "1"
-          ]
-        ]
-      }
-    },
-    "answer_verification": "val=57"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0014",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a trapezoidal sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "54",
-        "rationale": "That is the right Riemann sum."
-      },
-      {
-        "id": "B",
-        "text": "55",
-        "rationale": "Read each height from the grid."
-      },
-      {
-        "id": "C",
-        "text": "53",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "64",
-        "rationale": "Use four heights, one for each subinterval."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each trapezoid has width 2: (2/2)[5 + 2(5) + 2(8) + 2(8) + 6] = 53.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "riemann",
-      "family:gi_riemann_graph"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": 0,
-        "y_max": 9,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                5
-              ],
-              [
-                1,
-                6
-              ],
-              [
-                2,
-                5
-              ],
-              [
-                3,
-                6
-              ],
-              [
-                4,
-                8
-              ],
-              [
-                5,
-                7
-              ],
-              [
-                6,
-                8
-              ],
-              [
-                7,
-                7
-              ],
-              [
-                8,
-                6
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (0, 5), (1, 6), (2, 5), (3, 6), (4, 8), (5, 7), (6, 8), (7, 7), (8, 6). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "53"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0015",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "riemann_sums",
-    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a midpoint Riemann sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "22",
-        "rationale": "Multiply each height by the width of its subinterval, 2."
-      },
-      {
-        "id": "B",
-        "text": "48",
-        "rationale": "That is the right Riemann sum."
-      },
-      {
-        "id": "C",
-        "text": "44",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "46",
-        "rationale": "That is the left Riemann sum."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 6, 3, 5, 8. Sum: 2(6 + 3 + 5 + 8) = 44.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "graph",
-      "riemann",
-      "family:gi_riemann_graph"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": 0,
-        "x_max": 8,
-        "y_min": 0,
-        "y_max": 9,
-        "x_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8
-        ],
-        "y_ticks": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                0,
-                7
-              ],
-              [
-                1,
-                6
-              ],
-              [
-                2,
-                5
-              ],
-              [
-                3,
-                3
-              ],
-              [
-                4,
-                4
-              ],
-              [
-                5,
-                5
-              ],
-              [
-                6,
-                7
-              ],
-              [
-                7,
-                8
-              ],
-              [
-                8,
-                8
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Curve through (0, 7), (1, 6), (2, 5), (3, 3), (4, 4), (5, 5), (6, 7), (7, 8), (8, 8). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "44"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0016",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from −3 to 2 is 8. What is the integral of 3f(x) − 3 from −3 to 2?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "15",
-        "rationale": "Only f is multiplied by the constant."
-      },
-      {
-        "id": "B",
-        "text": "24",
-        "rationale": "Integrate the constant term too."
-      },
-      {
-        "id": "C",
-        "text": "21",
-        "rationale": "Integrating a constant gives the constant times the interval's length."
-      },
-      {
-        "id": "D",
-        "text": "9",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "3(8) + (−3)(5) = 9.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=9"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0017",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "Let g(x) be the integral from 0 to x² of (3t + 1) dt. What is g′(2)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "13",
-        "rationale": "Multiply by the derivative of the upper limit, 2x."
-      },
-      {
-        "id": "B",
-        "text": "28",
-        "rationale": "Evaluate the integrand at x², not x."
-      },
-      {
-        "id": "C",
-        "text": "52",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "7",
-        "rationale": "Use the chain rule: g′(x) = f(x²)·2x."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "g′(x) = f(x²)·2x. At x = 2: f(4) = 13, times 4, gives 52.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "ftc",
-      "chain-rule",
-      "family:in_accumulation"
-    ],
-    "answer_verification": "val=52"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0018",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = −2 to t = x. What is g′(−3)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1.5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "2.5",
-        "rationale": "Read the height of the graph from the grid."
-      },
-      {
-        "id": "C",
-        "text": "0.75",
-        "rationale": "That is not the height of the graph there. g′ is the integrand itself."
-      },
-      {
-        "id": "D",
         "text": "−1.5",
-        "rationale": "That is the slope of f at −3, which is g″(−3)."
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−3.5",
+        "rationale": "The graph has the height −1.5 at t = 1.5. Check it on the grid."
+      },
+      {
+        "id": "C",
+        "text": "−3",
+        "rationale": "That is not the height of the graph there. g′ is the integrand itself."
+      },
+      {
+        "id": "D",
+        "text": "−2.5",
+        "rationale": "The graph has the height −1.5 at t = 1.5. Check it on the grid."
       }
     ],
     "correct_choice": "A",
-    "explanation": "By the Fundamental Theorem, g′(x) = f(x). The graph gives f(−3) = 1.5.",
+    "explanation": "By the Fundamental Theorem, g′(x) = f(x). The graph gives f(1.5) = −1.5.",
     "estimated_time_seconds": 90,
     "tags": [
       "graph",
       "integration",
       "ftc",
-      "family:gi_accumulation"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graph of f",
-        "x_label": "t",
-        "y_label": "y",
-        "x_min": -4,
-        "x_max": 4,
-        "y_min": -4,
-        "y_max": 4,
-        "x_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "y_ticks": [
-          -4,
-          -3,
-          -2,
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
-        "lines": [
-          {
-            "points": [
-              [
-                -4,
-                3
-              ],
-              [
-                -2,
-                0
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                -2.0,
-                -0.0
-              ],
-              [
-                -1.9616,
-                -0.3902
-              ],
-              [
-                -1.8478,
-                -0.7654
-              ],
-              [
-                -1.6629,
-                -1.1111
-              ],
-              [
-                -1.4142,
-                -1.4142
-              ],
-              [
-                -1.1111,
-                -1.6629
-              ],
-              [
-                -0.7654,
-                -1.8478
-              ],
-              [
-                -0.3902,
-                -1.9616
-              ],
-              [
-                -0.0,
-                -2.0
-              ],
-              [
-                0.3902,
-                -1.9616
-              ],
-              [
-                0.7654,
-                -1.8478
-              ],
-              [
-                1.1111,
-                -1.6629
-              ],
-              [
-                1.4142,
-                -1.4142
-              ],
-              [
-                1.6629,
-                -1.1111
-              ],
-              [
-                1.8478,
-                -0.7654
-              ],
-              [
-                1.9616,
-                -0.3902
-              ],
-              [
-                2.0,
-                -0.0
-              ]
-            ],
-            "curve": true,
-            "label_at": "none",
-            "color": "accent"
-          },
-          {
-            "points": [
-              [
-                2,
-                0
-              ],
-              [
-                4,
-                -1
-              ]
-            ],
-            "label_at": "none",
-            "color": "accent"
-          }
-        ],
-        "alt": "Graph through (−4,3) (−2,0) semicircle (−2,0) (0,-2) (2,0) (4,-1). It is the graph of f: line segments joining (−4, 3), (−2, 0); then a semicircle below the axis from (−2, 0) to (2, 0), lowest at (0, −2); then line segments joining (2, 0), (4, −1). Horizontal axis: t, −4 to 4. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
-      }
-    },
-    "answer_verification": "1.5"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0019",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "integral_properties",
-    "prompt": "The integral of f from 2 to 4 is 7. What is the integral of 3f(x) − 8 from 2 to 4?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "21",
-        "rationale": "Integrate the constant term too."
-      },
-      {
-        "id": "B",
-        "text": "5",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "13",
-        "rationale": "Integrating a constant gives the constant times the interval's length."
-      },
-      {
-        "id": "D",
-        "text": "−3",
-        "rationale": "Only f is multiplied by the constant."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "3(7) + (−8)(2) = 5.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "properties",
-      "family:in_properties"
-    ],
-    "answer_verification": "val=5"
-  },
-  {
-    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0020",
-    "exam_id": "apcalcab",
-    "exam_name": "AP Calc AB",
-    "domain": "calculus",
-    "section": "integration",
-    "skill": "riemann_accumulation",
-    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
-    "difficulty": "medium",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "accumulation_functions",
-    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = −2 to t = x. What is g″(−0.5)?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "−1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−3",
-        "rationale": "Find the slope of the segment through that point."
-      },
-      {
-        "id": "C",
-        "text": "−2",
-        "rationale": "Find the slope of the segment through that point."
-      },
-      {
-        "id": "D",
-        "text": "−4",
-        "rationale": "Find the slope of the segment through that point."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "g′ = f, so g″ = f′: the slope of the segment through t = −0.5, which is −1.",
-    "estimated_time_seconds": 90,
-    "tags": [
-      "graph",
-      "integration",
-      "ftc",
-      "second-derivative",
       "family:gi_accumulation"
     ],
     "stimulus": {
@@ -1860,19 +555,15 @@
                 3
               ],
               [
-                1,
+                0,
                 0
               ],
               [
+                1,
+                -3
+              ],
+              [
                 2,
-                3
-              ],
-              [
-                3,
-                3
-              ],
-              [
-                4,
                 0
               ]
             ],
@@ -1882,71 +573,1197 @@
           {
             "points": [
               [
+                2.0,
+                0.0
+              ],
+              [
+                2.0384,
+                0.3902
+              ],
+              [
+                2.1522,
+                0.7654
+              ],
+              [
+                2.3371,
+                1.1111
+              ],
+              [
+                2.5858,
+                1.4142
+              ],
+              [
+                2.8889,
+                1.6629
+              ],
+              [
+                3.2346,
+                1.8478
+              ],
+              [
+                3.6098,
+                1.9616
+              ],
+              [
                 4.0,
-                -0.0
+                2.0
               ],
               [
-                4.0192,
-                -0.1951
+                4.3902,
+                1.9616
               ],
               [
-                4.0761,
-                -0.3827
+                4.7654,
+                1.8478
               ],
               [
-                4.1685,
-                -0.5556
+                5.1111,
+                1.6629
               ],
               [
-                4.2929,
-                -0.7071
+                5.4142,
+                1.4142
               ],
               [
-                4.4444,
-                -0.8315
+                5.6629,
+                1.1111
               ],
               [
-                4.6173,
-                -0.9239
+                5.8478,
+                0.7654
               ],
               [
-                4.8049,
-                -0.9808
-              ],
-              [
-                5.0,
-                -1.0
-              ],
-              [
-                5.1951,
-                -0.9808
-              ],
-              [
-                5.3827,
-                -0.9239
-              ],
-              [
-                5.5556,
-                -0.8315
-              ],
-              [
-                5.7071,
-                -0.7071
-              ],
-              [
-                5.8315,
-                -0.5556
-              ],
-              [
-                5.9239,
-                -0.3827
-              ],
-              [
-                5.9808,
-                -0.1951
+                5.9616,
+                0.3902
               ],
               [
                 6.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (−2,3) (0,0) (1,-3) (2,0) semicircle (2,0) (4,2) (6,0). It is the graph of f: line segments joining (−2, 3), (0, 0), (1, −3), (2, 0); then a semicircle above the axis from (2, 0) to (6, 0), highest at (4, 2). Horizontal axis: t, −2 to 6. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−1.5"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0007",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 12?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "177",
+        "rationale": "A trapezoid's area is the width times the average of its two heights: divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "99",
+        "rationale": "That is the right Riemann sum."
+      },
+      {
+        "id": "C",
+        "text": "177/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "78",
+        "rationale": "That is the left Riemann sum."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "Width times average height, for each subinterval: 3·(1 + 7)/2 + 3·(7 + 12)/2 + 3·(12 + 6)/2 + 3·(6 + 8)/2 = 177/2.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "riemann",
+      "family:in_riemann"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "1",
+            "7",
+            "12",
+            "6",
+            "8"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "177/2"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0008",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 12?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "108",
+        "rationale": "A trapezoid's area is the width times the average of its two heights: divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "45",
+        "rationale": "That is the right Riemann sum."
+      },
+      {
+        "id": "C",
+        "text": "63",
+        "rationale": "That is the left Riemann sum."
+      },
+      {
+        "id": "D",
+        "text": "54",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Width times average height, for each subinterval: 3·(8 + 1)/2 + 3·(1 + 6)/2 + 3·(6 + 6)/2 + 3·(6 + 2)/2 = 54.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "riemann",
+      "family:in_riemann"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "8",
+            "1",
+            "6",
+            "6",
+            "2"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "54"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0009",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 0 to x² of (4t − 2) dt. What is g′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "204",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "306",
+        "rationale": "The derivative of x² is 2x = 6, not x²."
+      },
+      {
+        "id": "C",
+        "text": "34",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
+      },
+      {
+        "id": "D",
+        "text": "60",
+        "rationale": "Evaluate the function at x² = 9, not at 3."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "g′(x) = f(x²) times the derivative of x², where f is the function under the integral. f(9) = 34, so g′(3) = 34·6 = 204.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "204"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0010",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 0 to 2x of (2t − 1) dt. What is g′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "11",
+        "rationale": "Multiply by the derivative of the upper limit, 2."
+      },
+      {
+        "id": "B",
+        "text": "66",
+        "rationale": "The derivative of 2x is 2, not 2x."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "Evaluate the function at 2x = 6, not at 3."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "g′(x) = f(2x) times the derivative of 2x, where f is the function under the integral. f(6) = 11, so g′(3) = 11·2 = 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0011",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a midpoint Riemann sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "28",
+        "rationale": "Use four heights, one for each subinterval."
+      },
+      {
+        "id": "B",
+        "text": "26",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "20",
+        "rationale": "That is the left Riemann sum."
+      },
+      {
+        "id": "D",
+        "text": "13",
+        "rationale": "Multiply each height by the width of its subinterval, 2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 5, 2, 3, 3. Sum: 2(5 + 2 + 3 + 3) = 26.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "riemann",
+      "family:gi_riemann_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 9,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                8,
+                4
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (0, 4), (1, 5), (2, 3), (3, 2), (4, 1), (5, 3), (6, 2), (7, 3), (8, 4). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "26"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0012",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from 1 to 4 is 4. What is the integral of 3f(x) − 1 from 1 to 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "3",
+        "rationale": "Only f is multiplied by 3."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "f is multiplied by 3."
+      },
+      {
+        "id": "C",
+        "text": "9",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8",
+        "rationale": "The length of the interval is 4 − 1 = 3."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "3·4 + (−1)·3 = 9: the constant −1 is multiplied by the length of the interval.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "properties",
+      "family:in_properties"
+    ],
+    "answer_verification": "9"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0013",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 4?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "23",
+        "rationale": "That is the left Riemann sum."
+      },
+      {
+        "id": "B",
+        "text": "44",
+        "rationale": "A trapezoid's area is the width times the average of its two heights: divide by 2."
+      },
+      {
+        "id": "C",
+        "text": "21",
+        "rationale": "That is the right Riemann sum."
+      },
+      {
+        "id": "D",
+        "text": "22",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "Width times average height, for each subinterval: 1·(6 + 5)/2 + 1·(5 + 4)/2 + 1·(4 + 8)/2 + 1·(8 + 4)/2 = 22.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "riemann",
+      "family:in_riemann"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "6",
+            "5",
+            "4",
+            "8",
+            "4"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "22"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0014",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = 0 to t = x. What is the value of g(8)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−2.5 + π/2",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−2.5 − π/2",
+        "rationale": "Check whether the semicircle is above or below the axis."
+      },
+      {
+        "id": "C",
+        "text": "−3.5 + π/2",
+        "rationale": "The signed areas are 2 on [0, 3], −4.5 on [3, 6], π/2 on [6, 8]. Add them."
+      },
+      {
+        "id": "D",
+        "text": "−2.5",
+        "rationale": "Include the semicircle."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "Signed areas from 0 to 8: 2 on [0, 3], −4.5 on [3, 6], π/2 on [6, 8] (the semicircle has radius 1, area π·1²/2). The total is −2.5 + π/2.",
+    "estimated_time_seconds": 120,
+    "tags": [
+      "graph",
+      "integration",
+      "accumulation",
+      "area",
+      "family:gi_accumulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "t",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": -4,
+        "y_max": 4,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                -3
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                6.0,
+                0.0
+              ],
+              [
+                6.0192,
+                0.1951
+              ],
+              [
+                6.0761,
+                0.3827
+              ],
+              [
+                6.1685,
+                0.5556
+              ],
+              [
+                6.2929,
+                0.7071
+              ],
+              [
+                6.4444,
+                0.8315
+              ],
+              [
+                6.6173,
+                0.9239
+              ],
+              [
+                6.8049,
+                0.9808
+              ],
+              [
+                7.0,
+                1.0
+              ],
+              [
+                7.1951,
+                0.9808
+              ],
+              [
+                7.3827,
+                0.9239
+              ],
+              [
+                7.5556,
+                0.8315
+              ],
+              [
+                7.7071,
+                0.7071
+              ],
+              [
+                7.8315,
+                0.5556
+              ],
+              [
+                7.9239,
+                0.3827
+              ],
+              [
+                7.9808,
+                0.1951
+              ],
+              [
+                8.0,
+                0.0
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Graph through (0,0) (1,1) (2,1) (3,0) (4,-3) (6,0) semicircle (6,0) (7,1) (8,0). It is the graph of f: line segments joining (0, 0), (1, 1), (2, 1), (3, 0), (4, −3), (6, 0); then a semicircle above the axis from (6, 0) to (8, 0), highest at (7, 1). Horizontal axis: t, 0 to 8. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "−2.5 + π/2"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0015",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "The graph of the function f is shown for 0 ≤ x ≤ 8. Using a midpoint Riemann sum with four subintervals of equal width, what is the approximation of the integral of f from 0 to 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "12",
+        "rationale": "The heights are 1, 1, 1, 4. Check them on the grid."
+      },
+      {
+        "id": "B",
+        "text": "14",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "10",
+        "rationale": "The heights are 1, 1, 1, 4. Check them on the grid."
+      },
+      {
+        "id": "D",
+        "text": "7",
+        "rationale": "Multiply each height by the width of its subinterval, 2."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Each subinterval has width 2. Heights at x = 1, 3, 5, 7: 1, 1, 1, 4. Sum: 2(1 + 1 + 1 + 4) = 14.",
+    "estimated_time_seconds": 110,
+    "tags": [
+      "graph",
+      "riemann",
+      "family:gi_riemann_graph"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": 0,
+        "x_max": 8,
+        "y_min": 0,
+        "y_max": 9,
+        "x_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "y_ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                7,
+                4
+              ],
+              [
+                8,
+                5
+              ]
+            ],
+            "curve": true,
+            "label_at": "none",
+            "color": "accent"
+          }
+        ],
+        "alt": "Curve through (0, 2), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 3), (7, 4), (8, 5). It is smooth and passes through a grid point at every whole number x. Horizontal axis: x, 0 to 8. Vertical axis: y, 0 to 9. Grid lines every 1 and 1."
+      }
+    },
+    "answer_verification": "14"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0016",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "integral_properties",
+    "prompt": "The integral of f from −3 to −1 is 6. What is the integral of 2f(x) − 5 from −3 to −1?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "7",
+        "rationale": "The constant −5 is integrated over an interval of length 2."
+      },
+      {
+        "id": "B",
+        "text": "12",
+        "rationale": "The constant −5 has to be integrated too."
+      },
+      {
+        "id": "C",
+        "text": "−8",
+        "rationale": "Only f is multiplied by 2."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "Correct."
+      }
+    ],
+    "correct_choice": "D",
+    "explanation": "2·6 + (−5)·2 = 2: the constant −5 is multiplied by the length of the interval.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "properties",
+      "family:in_properties"
+    ],
+    "answer_verification": "2"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0017",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 0 to x² of (−3t + 5) dt. What is g′(2)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−28",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "−1",
+        "rationale": "Evaluate the function at x² = 4, and multiply by the derivative of x²."
+      },
+      {
+        "id": "C",
+        "text": "−7",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
+      },
+      {
+        "id": "D",
+        "text": "−4",
+        "rationale": "Evaluate the function at x² = 4, not at 2."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "g′(x) = f(x²) times the derivative of x², where f is the function under the integral. f(4) = −7, so g′(2) = (−7)·4 = −28.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "-28"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0018",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "riemann_sums",
+    "prompt": "Using a trapezoidal sum with the 4 subintervals indicated by the table, what is the approximation for the integral of f from 0 to 8?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "120",
+        "rationale": "A trapezoid's area is the width times the average of its two heights: divide by 2."
+      },
+      {
+        "id": "B",
+        "text": "60",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "64",
+        "rationale": "That is the right Riemann sum."
+      },
+      {
+        "id": "D",
+        "text": "76",
+        "rationale": "The first and the last height count half."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Width times average height, for each subinterval: 2·(6 + 7)/2 + 2·(7 + 7)/2 + 2·(7 + 8)/2 + 2·(8 + 10)/2 = 60.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "riemann",
+      "family:in_riemann"
+    ],
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Selected values of f",
+        "headers": [
+          "x",
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "6",
+            "7",
+            "7",
+            "8",
+            "10"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "60"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0019",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "The graph of the function f, which consists of line segments and a semicircle, is shown. Let g(x) be the integral of f(t) from t = −4 to t = x. What is g″(1.5)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "−1",
+        "rationale": "Correct."
+      },
+      {
+        "id": "B",
+        "text": "1",
+        "rationale": "Check whether the segment rises or falls."
+      },
+      {
+        "id": "C",
+        "text": "0.5",
+        "rationale": "That is f(1.5), which is g′(1.5)."
+      },
+      {
+        "id": "D",
+        "text": "0",
+        "rationale": "g″ = f′, and f is not level at t = 1.5."
+      }
+    ],
+    "correct_choice": "A",
+    "explanation": "g′ = f, so g″ = f′: the slope of the segment through t = 1.5, which is −1.",
+    "estimated_time_seconds": 90,
+    "tags": [
+      "graph",
+      "integration",
+      "ftc",
+      "second-derivative",
+      "family:gi_accumulation"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graph of f",
+        "x_label": "t",
+        "y_label": "y",
+        "x_min": -4,
+        "x_max": 4,
+        "y_min": -3,
+        "y_max": 3,
+        "x_ticks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lines": [
+          {
+            "points": [
+              [
+                -4,
+                -1
+              ],
+              [
+                -2,
+                0
+              ],
+              [
+                -1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "label_at": "none",
+            "color": "accent"
+          },
+          {
+            "points": [
+              [
+                2.0,
+                -0.0
+              ],
+              [
+                2.0192,
+                -0.1951
+              ],
+              [
+                2.0761,
+                -0.3827
+              ],
+              [
+                2.1685,
+                -0.5556
+              ],
+              [
+                2.2929,
+                -0.7071
+              ],
+              [
+                2.4444,
+                -0.8315
+              ],
+              [
+                2.6173,
+                -0.9239
+              ],
+              [
+                2.8049,
+                -0.9808
+              ],
+              [
+                3.0,
+                -1.0
+              ],
+              [
+                3.1951,
+                -0.9808
+              ],
+              [
+                3.3827,
+                -0.9239
+              ],
+              [
+                3.5556,
+                -0.8315
+              ],
+              [
+                3.7071,
+                -0.7071
+              ],
+              [
+                3.8315,
+                -0.5556
+              ],
+              [
+                3.9239,
+                -0.3827
+              ],
+              [
+                3.9808,
+                -0.1951
+              ],
+              [
+                4.0,
                 -0.0
               ]
             ],
@@ -1955,9 +1772,55 @@
             "color": "accent"
           }
         ],
-        "alt": "Graph through (−2,3) (1,0) (2,3) (3,3) (4,0) semicircle (4,0) (5,-1) (6,0). It is the graph of f: line segments joining (−2, 3), (1, 0), (2, 3), (3, 3), (4, 0); then a semicircle below the axis from (4, 0) to (6, 0), lowest at (5, −1). Horizontal axis: t, −2 to 6. Vertical axis: y, −4 to 4. Grid lines every 1 and 1."
+        "alt": "Graph through (−4,-1) (−2,0) (−1,1) (1,1) (2,0) semicircle (2,0) (3,-1) (4,0). It is the graph of f: line segments joining (−4, −1), (−2, 0), (−1, 1), (1, 1), (2, 0); then a semicircle below the axis from (2, 0) to (4, 0), lowest at (3, −1). Horizontal axis: t, −4 to 4. Vertical axis: y, −3 to 3. Grid lines every 1 and 1."
       }
     },
     "answer_verification": "−1"
+  },
+  {
+    "question_id": "apcalcab-calc-riemann-accumulation-medium-b0020",
+    "exam_id": "apcalcab",
+    "exam_name": "AP Calc AB",
+    "domain": "calculus",
+    "section": "integration",
+    "skill": "riemann_accumulation",
+    "lesson_id": "apcalcab-calc-riemann-accumulation-medium",
+    "difficulty": "medium",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "accumulation_functions",
+    "prompt": "Let g(x) be the integral from 1 to x² of (t + 7) dt. What is g′(3)?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "60",
+        "rationale": "Evaluate the function at x² = 9, not at 3."
+      },
+      {
+        "id": "B",
+        "text": "10",
+        "rationale": "Evaluate the function at x² = 9, and multiply by the derivative of x²."
+      },
+      {
+        "id": "C",
+        "text": "96",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "16",
+        "rationale": "Multiply by the derivative of the upper limit, 2x."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "g′(x) = f(x²) times the derivative of x², where f is the function under the integral. f(9) = 16, so g′(3) = 16·6 = 96.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "ftc",
+      "chain-rule",
+      "family:in_accumulation"
+    ],
+    "answer_verification": "96"
   }
 ]

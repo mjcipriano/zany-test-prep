@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Which is the indefinite integral of x·cos(7x) with respect to x?",
+    "prompt": "Which is the indefinite integral of x·e^(5x) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "(x/7)sin(7x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/5)e^(5x) + (1/25)e^(5x) + C",
+        "rationale": "The formula is uv minus the integral of v du."
       },
       {
         "id": "B",
-        "text": "(x/7)sin(7x) − (1/49)cos(7x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x²/2)·(1/5)e^(5x) + C",
+        "rationale": "The antiderivative of a product is not found factor by factor. Use u = x."
       },
       {
         "id": "C",
-        "text": "(x/7)sin(7x) + (1/49)cos(7x) + C",
+        "text": "(x/5)e^(5x) − (1/25)e^(5x) + C",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x²/2)sin(7x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/5)e^(5x) + C",
+        "rationale": "The second part, the integral of v du, is missing."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Use parts with u = x and dv the other factor: ∫u dv = uv − ∫v du. Differentiating the result returns the integrand.",
+    "explanation": "Take u = x and dv = e^(5x) dx. Then du = dx, and uv minus the integral of v du gives the answer.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "(x/7)sin(7x) + (1/49)cos(7x) + C"
+    "answer_verification": "(x/5)e^(5x) − (1/25)e^(5x) + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q02",
@@ -55,37 +55,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "If 5/((x + 1)(x + 6)) = A/(x + 1) + B/(x + 6), what is the value of A?",
+    "prompt": "If 5/((x + 1)(x − 3)) = A/(x + 1) + B/(x − 3), what is the value of A?",
     "choices": [
       {
         "id": "A",
-        "text": "5",
-        "rationale": "Divide by the value of the other factor at x = a."
+        "text": "−5/4",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "−5/7",
-        "rationale": "Substitute x = a into the remaining factor (x − b)."
+        "text": "5/2",
+        "rationale": "Substitute x = −1 into (x − 3): −1 − 3 = −4."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "That is B; cover the factor (x − a) and substitute x = a."
+        "text": "−4",
+        "rationale": "That is the value of (x − 3) at x = −1. Divide 5 by it."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "5/4",
+        "rationale": "That is B. For A substitute x = −1, where (x + 1) is 0."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Multiply by (x + 1) and set x = −1: A = 5/(−1 − (−6)) = 1.",
+    "correct_choice": "A",
+    "explanation": "Multiply both sides by (x + 1) and set x = −1: A = 5/(−1 − 3) = −5/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "val=1"
+    "answer_verification": "-5/4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q03",
@@ -99,37 +99,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x² from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 3/x⁵ from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "The integral diverges.",
+        "rationale": "The exponent is 5, greater than 1, so the integral converges."
       },
       {
         "id": "B",
-        "text": "1/3",
-        "rationale": "Integrating lowers the exponent's size by 1, not raises it."
+        "text": "−3/4",
+        "rationale": "The function is positive, so the value is positive."
       },
       {
         "id": "C",
-        "text": "The integral diverges.",
-        "rationale": "For powers greater than 1 the integral converges."
+        "text": "3/4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/2",
-        "rationale": "The antiderivative has exponent p − 1."
+        "text": "3",
+        "rationale": "That is the function at x = 1. The antiderivative divides by 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The antiderivative is −1/((1)x¹). It tends to 0 at ∞ and equals −1/1 at 1, so the value is 1.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative of 3x⁻⁵ is −(3/4)x⁻⁴. It tends to 0 as x approaches ∞, and at x = 1 it is −3/4, so the value is 3/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1"
+    "answer_verification": "3/4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q04",
@@ -143,37 +143,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Which is the indefinite integral of x·sin(6x) with respect to x?",
+    "prompt": "Which is the indefinite integral of x·e^(4x) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "−(x/6)cos(6x) + (1/36)sin(6x) + C",
-        "rationale": "Correct."
+        "text": "(x²/2)·(1/4)e^(4x) + C",
+        "rationale": "The antiderivative of a product is not found factor by factor. Use u = x."
       },
       {
         "id": "B",
-        "text": "−(x²/2)cos(6x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/4)e^(4x) − (1/4)e^(4x) + C",
+        "rationale": "e^(4x) is integrated twice, and each time it brings a factor of 1/4."
       },
       {
         "id": "C",
-        "text": "−(x/6)cos(6x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/4)e^(4x) − (1/16)e^(4x) + C",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x/6)cos(6x) + (1/36)sin(6x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/4)e^(4x) + C",
+        "rationale": "The second part, the integral of v du, is missing."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Use parts with u = x and dv the other factor: ∫u dv = uv − ∫v du. Differentiating the result returns the integrand.",
+    "correct_choice": "C",
+    "explanation": "Take u = x and dv = e^(4x) dx. Then du = dx, and uv minus the integral of v du gives the answer.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "−(x/6)cos(6x) + (1/36)sin(6x) + C"
+    "answer_verification": "(x/4)e^(4x) − (1/16)e^(4x) + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q05",
@@ -187,37 +187,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "If 6/((x + 1)(x + 3)) = A/(x + 1) + B/(x + 3), what is the value of A?",
+    "prompt": "If 4/((x + 6)(x − 6)) = A/(x + 6) + B/(x − 6), what is the value of A?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "1/9",
+        "rationale": "That is the left side at x = 0, not A."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "Divide by the value of the other factor at x = a."
+        "text": "−3",
+        "rationale": "4 goes on top, and the value of (x − 6) below."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "That is B; cover the factor (x − a) and substitute x = a."
+        "text": "−1/3",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−3/2",
-        "rationale": "Substitute x = a into the remaining factor (x − b)."
+        "text": "1/3",
+        "rationale": "That is B. For A substitute x = −6, where (x + 6) is 0."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Multiply by (x + 1) and set x = −1: A = 6/(−1 − (−3)) = 3.",
+    "correct_choice": "C",
+    "explanation": "Multiply both sides by (x + 6) and set x = −6: A = 4/(−6 − 6) = −1/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "-1/3"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q06",
@@ -231,37 +231,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x⁷ from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 4/x⁵ from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1/7",
-        "rationale": "The antiderivative has exponent p − 1."
+        "text": "2/3",
+        "rationale": "Adding 1 to −5 gives −4, not −6."
       },
       {
         "id": "B",
-        "text": "1/8",
-        "rationale": "Integrating lowers the exponent's size by 1, not raises it."
+        "text": "The integral diverges.",
+        "rationale": "The exponent is 5, greater than 1, so the integral converges."
       },
       {
         "id": "C",
-        "text": "1/6",
+        "text": "1",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "The integral diverges.",
-        "rationale": "For powers greater than 1 the integral converges."
+        "text": "−1",
+        "rationale": "The function is positive, so the value is positive."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The antiderivative is −1/((6)x⁶). It tends to 0 at ∞ and equals −1/6 at 1, so the value is 1/6.",
+    "explanation": "An antiderivative of 4x⁻⁵ is −x⁻⁴. It tends to 0 as x approaches ∞, and at x = 1 it is −1, so the value is 1.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1/6"
+    "answer_verification": "1"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q07",
@@ -275,37 +275,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Which is the indefinite integral of x·cos(2x) with respect to x?",
+    "prompt": "Which is the indefinite integral of x·cos(3x) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "(x/2)sin(2x) + (1/4)cos(2x) + C",
-        "rationale": "Correct."
+        "text": "(x/3) sin(3x) + (1/3) cos(3x) + C",
+        "rationale": "There are two integrations, and each brings a factor of 1/3."
       },
       {
         "id": "B",
-        "text": "(x²/2)sin(2x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/3) sin(3x) + C",
+        "rationale": "The second part, the integral of v du, is missing."
       },
       {
         "id": "C",
-        "text": "(x/2)sin(2x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/3) sin(3x) + (1/9) cos(3x) + C",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "(x/2)sin(2x) − (1/4)cos(2x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x²/2)·(1/3) sin(3x) + C",
+        "rationale": "The antiderivative of a product is not found factor by factor. Use u = x."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Use parts with u = x and dv the other factor: ∫u dv = uv − ∫v du. Differentiating the result returns the integrand.",
+    "correct_choice": "C",
+    "explanation": "Take u = x and dv = cos(3x) dx. Then du = dx, and uv minus the integral of v du gives the answer.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "(x/2)sin(2x) + (1/4)cos(2x) + C"
+    "answer_verification": "(x/3) sin(3x) + (1/9) cos(3x) + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q08",
@@ -319,37 +319,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "If 1/((x − 2)(x + 1)) = A/(x − 2) + B/(x + 1), what is the value of A?",
+    "prompt": "If 4/((x + 6)(x − 1)) = A/(x + 6) + B/(x − 1), what is the value of A?",
     "choices": [
       {
         "id": "A",
-        "text": "−2/3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "B",
-        "text": "1/3",
+        "text": "−4/7",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "−4/5",
+        "rationale": "Substitute x = −6 into (x − 1): −6 − 1 = −7."
+      },
+      {
         "id": "C",
-        "text": "−1/3",
-        "rationale": "That is B; cover the factor (x − a) and substitute x = a."
+        "text": "4/7",
+        "rationale": "That is B. For A substitute x = −6, where (x + 6) is 0."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Substitute x = a into the remaining factor (x − b)."
+        "text": "−7/4",
+        "rationale": "4 goes on top, and the value of (x − 1) below."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Multiply by (x − 2) and set x = 2: A = 1/(2 − (−1)) = 1/3.",
+    "correct_choice": "A",
+    "explanation": "Multiply both sides by (x + 6) and set x = −6: A = 4/(−6 − 1) = −4/7.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "val=1/3"
+    "answer_verification": "-4/7"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q09",
@@ -363,37 +363,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x⁶ from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 1/x⁵ from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "The integral diverges.",
-        "rationale": "For powers greater than 1 the integral converges."
+        "text": "−1/4",
+        "rationale": "The function is positive, so the value is positive."
       },
       {
         "id": "B",
-        "text": "1/6",
-        "rationale": "The antiderivative has exponent p − 1."
+        "text": "The integral diverges.",
+        "rationale": "The exponent is 5, greater than 1, so the integral converges."
       },
       {
         "id": "C",
-        "text": "1/7",
-        "rationale": "Integrating lowers the exponent's size by 1, not raises it."
+        "text": "1/4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "1/5",
-        "rationale": "Correct."
+        "text": "1/6",
+        "rationale": "Adding 1 to −5 gives −4, not −6."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The antiderivative is −1/((5)x⁵). It tends to 0 at ∞ and equals −1/5 at 1, so the value is 1/5.",
+    "correct_choice": "C",
+    "explanation": "An antiderivative of x⁻⁵ is −(1/4)x⁻⁴. It tends to 0 as x approaches ∞, and at x = 1 it is −1/4, so the value is 1/4.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1/5"
+    "answer_verification": "1/4"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q10",
@@ -407,37 +407,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "integration_by_parts",
-    "prompt": "Which is the indefinite integral of x·cos(5x) with respect to x?",
+    "prompt": "Which is the indefinite integral of x·sin(4x) with respect to x?",
     "choices": [
       {
         "id": "A",
-        "text": "(x/5)sin(5x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "(x/4) cos(4x) + (1/16) sin(4x) + C",
+        "rationale": "An antiderivative of sin(4x) is −(1/4) cos(4x)."
       },
       {
         "id": "B",
-        "text": "(x/5)sin(5x) + (1/25)cos(5x) + C",
-        "rationale": "Correct."
+        "text": "−(x²/2)·(1/4) cos(4x) + C",
+        "rationale": "The antiderivative of a product is not found factor by factor. Use u = x."
       },
       {
         "id": "C",
-        "text": "(x/5)sin(5x) − (1/25)cos(5x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "−(x/4) cos(4x) − (1/16) sin(4x) + C",
+        "rationale": "The formula is uv minus the integral of v du, and here that integral is negative."
       },
       {
         "id": "D",
-        "text": "(x²/2)sin(5x) + C",
-        "rationale": "Differentiate this candidate: it does not return the integrand."
+        "text": "−(x/4) cos(4x) + (1/16) sin(4x) + C",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Use parts with u = x and dv the other factor: ∫u dv = uv − ∫v du. Differentiating the result returns the integrand.",
+    "correct_choice": "D",
+    "explanation": "Take u = x and dv = sin(4x) dx. Then du = dx, and uv minus the integral of v du gives the answer.",
     "estimated_time_seconds": 80,
     "tags": [
       "by-parts",
       "family:bi_parts"
     ],
-    "answer_verification": "(x/5)sin(5x) + (1/25)cos(5x) + C"
+    "answer_verification": "−(x/4) cos(4x) + (1/16) sin(4x) + C"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q11",
@@ -451,37 +451,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "partial_fractions",
-    "prompt": "If 3/((x + 2)(x − 4)) = A/(x + 2) + B/(x − 4), what is the value of A?",
+    "prompt": "If 3/((x − 1)(x + 1)) = A/(x − 1) + B/(x + 1), what is the value of A?",
     "choices": [
       {
         "id": "A",
-        "text": "−1/2",
-        "rationale": "Correct."
+        "text": "2",
+        "rationale": "That is the value of (x + 1) at x = 1. Divide 3 by it."
       },
       {
         "id": "B",
         "text": "3/2",
-        "rationale": "Substitute x = a into the remaining factor (x − b)."
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "3",
-        "rationale": "Divide by the value of the other factor at x = a."
+        "text": "−3/2",
+        "rationale": "That is B. For A substitute x = 1, where (x − 1) is 0."
       },
       {
         "id": "D",
-        "text": "1/2",
-        "rationale": "That is B; cover the factor (x − a) and substitute x = a."
+        "text": "3",
+        "rationale": "Substitute x = 1 into (x + 1): 1 + 1 = 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Multiply by (x + 2) and set x = −2: A = 3/(−2 − (4)) = −1/2.",
+    "correct_choice": "B",
+    "explanation": "Multiply both sides by (x − 1) and set x = 1: A = 3/(1 + 1) = 3/2.",
     "estimated_time_seconds": 80,
     "tags": [
       "partial-fractions",
       "family:bi_partial"
     ],
-    "answer_verification": "val=-1/2"
+    "answer_verification": "3/2"
   },
   {
     "question_id": "apcalcbc-calc-integration-techniques-easy-q12",
@@ -495,36 +495,36 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "improper_integrals",
-    "prompt": "What is the value of the integral of 1/x³ from x = 1 to ∞?",
+    "prompt": "What is the value of the integral of 2/x² from x = 1 to ∞?",
     "choices": [
       {
         "id": "A",
-        "text": "1/4",
-        "rationale": "Integrating lowers the exponent's size by 1, not raises it."
+        "text": "−2",
+        "rationale": "The function is positive, so the value is positive."
       },
       {
         "id": "B",
-        "text": "1/3",
-        "rationale": "The antiderivative has exponent p − 1."
-      },
-      {
-        "id": "C",
-        "text": "1/2",
+        "text": "2",
         "rationale": "Correct."
       },
       {
-        "id": "D",
+        "id": "C",
         "text": "The integral diverges.",
-        "rationale": "For powers greater than 1 the integral converges."
+        "rationale": "The exponent is 2, greater than 1, so the integral converges."
+      },
+      {
+        "id": "D",
+        "text": "2/3",
+        "rationale": "Adding 1 to −2 gives −1, not −3."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The antiderivative is −1/((2)x²). It tends to 0 at ∞ and equals −1/2 at 1, so the value is 1/2.",
+    "correct_choice": "B",
+    "explanation": "An antiderivative of 2x⁻² is −2x⁻¹. It tends to 0 as x approaches ∞, and at x = 1 it is −2, so the value is 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "improper",
       "family:bi_improper"
     ],
-    "answer_verification": "1/2"
+    "answer_verification": "2"
   }
 ]

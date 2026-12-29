@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 76 users of an app halves every month. How many will there be after 2 months?",
+    "subskill": "from_two_points",
+    "prompt": "The function f(x) = a·bˣ, with b > 0, has f(1) = 12 and f(3) = 48. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "72",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "f(x) = 6·(1/2)ˣ",
+        "rationale": "The outputs grow as x grows, so the base is greater than 1."
       },
       {
         "id": "B",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "f(x) = 12·4ˣ",
+        "rationale": "At x = 0 this gives 12 and multiplies by 4 in every single step."
       },
       {
         "id": "C",
-        "text": "38",
-        "rationale": "This stops one period too early."
+        "text": "f(x) = 12·2ˣ",
+        "rationale": "At x = 0 this gives 12. The point given is for x = 1, so go back one step."
       },
       {
         "id": "D",
-        "text": "20",
-        "rationale": "This goes one period too far."
+        "text": "f(x) = 6·2ˣ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Divide by 2 each month: 76 ÷ 2^2 = 19.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "From x = 1 to x = 3 the output is multiplied by b² = 48/12 = 4, so b = 2. Then a = 12/2 = 6.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_value"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "val=19"
+    "answer_verification": "f(x) = 6·2ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q02",
@@ -55,40 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A town's population is 1000 and decreases by 20% per year. Which function gives the population V after t years?",
+    "subskill": "features",
+    "prompt": "Which describes the graph of f(x) = 5·5ˣ?",
     "choices": [
       {
         "id": "A",
-        "text": "V(t) = 1000(0.2)^t",
-        "rationale": "The factor is 1 ± the rate, not the rate alone."
+        "text": "Increasing, and concave down everywhere",
+        "rationale": "The graph of 5ˣ is concave up. The factor 5 keeps it that way."
       },
       {
         "id": "B",
-        "text": "V(t) = 1000(1.2)^t",
-        "rationale": "A 20% decrease means a factor of 0.8, not 1.2."
+        "text": "Increasing, and concave up everywhere",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "V(t) = 1000 − 200t",
-        "rationale": "Percent change compounds (exponential), it doesn't add a fixed amount each year."
+        "text": "Decreasing, and concave down everywhere",
+        "rationale": "Compare f(0) = 5 with f(1) = 25, and the changes from step to step."
       },
       {
         "id": "D",
-        "text": "V(t) = 1000(0.8)^t",
-        "rationale": "Correct."
+        "text": "Decreasing, and concave up everywhere",
+        "rationale": "5ˣ rises as x grows. A positive factor does not change that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "A 20% decrease per year multiplies by 0.8 each year: V(t) = 1000(0.8)^t.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "5ˣ is increasing and its graph is concave up. The factor 5 is positive and changes neither.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "concavity",
+      "family:xf_features"
     ],
-    "answer_verification": "model V(t) = 1000(0.8)^t"
+    "answer_verification": "Increasing, and concave up everywhere"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q03",
@@ -101,40 +100,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 1200(1.05)^t models the mass, in grams, of a yeast culture t hours after it was first measured. By what percent does the quantity increase each hour?",
+    "subskill": "equivalent_forms",
+    "prompt": "Which function is equal to f(x) = 10^(−2x) for all x?",
     "choices": [
       {
         "id": "A",
-        "text": "5%",
-        "rationale": "Correct."
+        "text": "g(x) = 100ˣ",
+        "rationale": "10⁻² is 1/100."
       },
       {
         "id": "B",
-        "text": "10%",
-        "rationale": "Arithmetic slip; 1.05 − 1 = ±0.05."
+        "text": "g(x) = (1/20)ˣ",
+        "rationale": "The new base is 10⁻², a power, not a product."
       },
       {
         "id": "C",
-        "text": "95%",
-        "rationale": "Compare the factor to 1 (100%)."
+        "text": "g(x) = (1/100)ˣ",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "105%",
-        "rationale": "105% is the factor as a percent; the change is the part above or below 100%."
+        "text": "g(x) = (1/100)·10ˣ",
+        "rationale": "That is 10^(x − 2)."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The factor 1.05 = 1 + 0.05, so the quantity grows by 5% per hour.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "10^(−2x) = (10⁻²)ˣ, and 10⁻² = 1/100. A horizontal dilation of this graph is the same as a change of the base.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "rate=5%"
+    "answer_verification": "g(x) = (1/100)ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q04",
@@ -147,40 +145,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 100 years: every 100 years, half of it decays. If the sample starts at 400 grams, how many grams remain after 300 years?",
+    "subskill": "linear_or_exponential",
+    "prompt": "A function f has f(2) = 3 and f(3) = 12. What is f(4) if f is linear, and what is it if f is exponential?",
     "choices": [
       {
         "id": "A",
-        "text": "50",
-        "rationale": "Correct."
+        "text": "Linear 21, exponential 24",
+        "rationale": "From x = 2 to x = 4 there are 2 steps, each a multiplication by 4."
       },
       {
         "id": "B",
-        "text": "200",
-        "rationale": "That is after one half-life only."
+        "text": "Linear 21, exponential 48",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "25",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
+        "text": "Linear 12, exponential 48",
+        "rationale": "From x = 2 to x = 4 there are 2 steps, each adding 9."
       },
       {
         "id": "D",
-        "text": "200/3",
-        "rationale": "Divide by 2 repeatedly (3 times), not by 2·3."
+        "text": "Linear 12, exponential 24",
+        "rationale": "Count the steps from x = 2: there are 2, each adding 9 or multiplying by 4."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "300 years is 3 half-lives; 400 ÷ 2^3 = 50 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "Linear: 3 + 2·9 = 21. Exponential: 3·4² = 48.",
+    "estimated_time_seconds": 80,
     "tags": [
-      "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "linear",
+      "family:xf_linear_or_exponential"
     ],
-    "answer_verification": "400/2^3"
+    "answer_verification": "Linear 21, exponential 48"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q05",
@@ -193,40 +190,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "An investment of $8000 grows by 8% per year, compounded annually. Which expression gives the value, in dollars, of the investment after 2 years?",
+    "subskill": "units_of_time",
+    "prompt": "The number of subscribers of a channel is modeled by S(t) = 40(1.08)ᵗ, where t is measured in weeks. Which function gives it d days after the start?",
     "choices": [
       {
         "id": "A",
-        "text": "8000(1 + 2·0.08)",
-        "rationale": "Compound growth is repeated multiplication, not repeated addition."
+        "text": "f(d) = (40/7)(1.08)ᵈ",
+        "rationale": "The starting value stays 40. Only the exponent has to change."
       },
       {
         "id": "B",
-        "text": "8000·2·1.08",
-        "rationale": "The number of years is an exponent."
-      },
-      {
-        "id": "C",
-        "text": "8000(1.08)^2",
+        "text": "f(d) = 40(1.08)^(d/7)",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "f(d) = 40(1.08)^(7d)",
+        "rationale": "In d days there are d/7 weeks, not 7d."
+      },
+      {
         "id": "D",
-        "text": "8000(0.08)^2",
-        "rationale": "The growth factor is 1 + r, not r."
+        "text": "f(d) = 40(1 + 0.08/7)^(7d)",
+        "rationale": "The growth of 8% is for a whole week. In d days it is reached d/7 times."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Each year multiplies the value by 1 + 8/100 = 1.08; after 2 years: 8000(1.08)^2.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "B",
+    "explanation": "d days are d/7 weeks, so put t = d/7 into S(t).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "8000(1.08)^2"
+    "answer_verification": "f(d) = 40(1.08)^(d/7)"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q06",
@@ -238,41 +235,69 @@
     "lesson_id": "apprecalc-precalc-exponential-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of trees in a forest is 500 and increases by 5% each year. Which statement best describes the quantity over time?",
+    "question_type": "data_interpretation",
+    "subskill": "shifted_models",
+    "prompt": "The outputs of f in the table do not change by equal factors. After one number is subtracted from every output, they do. Which number is it?",
     "choices": [
       {
         "id": "A",
-        "text": "It changes exponentially: it is multiplied by 1.05 each year.",
-        "rationale": "Correct."
+        "text": "−10",
+        "rationale": "The outputs become 52, 36, 28, and 36/52 is not 28/36."
       },
       {
         "id": "B",
-        "text": "It changes exponentially: it changes by exactly 25 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
+        "text": "10",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "It changes linearly: it changes by exactly 25 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
+        "text": "9",
+        "rationale": "The outputs become 33, 17, 9, and 17/33 is not 9/17."
       },
       {
         "id": "D",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
+        "text": "−16",
+        "rationale": "The outputs become 58, 42, 34, and 42/58 is not 34/42."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "A 5% increase multiplies by 1.05 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "Subtracting 10 leaves 32, 16, 8, 4, and each of these is 1/2 times the one before. So f(x) = 10 + 32·(1/2)ˣ.",
+    "estimated_time_seconds": 110,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "transformations",
+      "table",
+      "family:xf_shifted"
     ],
-    "answer_verification": "It changes exponentially: it is multiplied by 1.05 each year."
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "42"
+          ],
+          [
+            "1",
+            "26"
+          ],
+          [
+            "2",
+            "18"
+          ],
+          [
+            "3",
+            "14"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "10"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q07",
@@ -285,39 +310,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A population of 128 subscribers to a newsletter halves every month. How many will there be after 3 months?",
+    "subskill": "natural_base",
+    "prompt": "A population is modeled by P(t) = 200e^((ln 5)t/5). What is P(10)?",
     "choices": [
       {
         "id": "A",
-        "text": "21",
-        "rationale": "This divides once by r×time instead of repeatedly."
+        "text": "1000",
+        "rationale": "That is P(5)."
       },
       {
         "id": "B",
-        "text": "16",
-        "rationale": "Correct."
+        "text": "2000",
+        "rationale": "e^(2 ln 5) is 5², not 5·2."
       },
       {
         "id": "C",
-        "text": "32",
-        "rationale": "This stops one period too early."
+        "text": "25000",
+        "rationale": "That is P(15)."
       },
       {
         "id": "D",
-        "text": "122",
-        "rationale": "This subtracts instead of repeatedly dividing."
+        "text": "5000",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Divide by 2 each month: 128 ÷ 2^3 = 16.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "e^(ln 5) = 5, so P(t) = 200·5^(t/5) and P(10) = 200·5² = 5000.",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "family:ex_value"
+      "natural-base",
+      "family:xf_natural"
     ],
-    "answer_verification": "val=16"
+    "answer_verification": "5000"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q08",
@@ -330,40 +355,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A town's population is 800 and increases by 8% per year. Which function gives the population V after t years?",
+    "subskill": "from_two_points",
+    "prompt": "The function f(x) = a·bˣ, with b > 0, has f(1) = 12 and f(3) = 108. Which is an equation for f?",
     "choices": [
       {
         "id": "A",
-        "text": "V(t) = 800 + 64t",
-        "rationale": "Percent change compounds (exponential), it doesn't add a fixed amount each year."
+        "text": "f(x) = 12·3ˣ",
+        "rationale": "At x = 0 this gives 12. The point given is for x = 1, so go back one step."
       },
       {
         "id": "B",
-        "text": "V(t) = 800(1.08)^t",
-        "rationale": "Correct."
+        "text": "f(x) = 4·(9/2)ˣ",
+        "rationale": "Take the square root of 9. Do not divide it by 2."
       },
       {
         "id": "C",
-        "text": "V(t) = 800(0.92)^t",
-        "rationale": "An 8% increase means a factor of 1.08, not 0.92."
+        "text": "f(x) = 4·(1/3)ˣ",
+        "rationale": "The outputs grow as x grows, so the base is greater than 1."
       },
       {
         "id": "D",
-        "text": "V(t) = 800(0.08)^t",
-        "rationale": "The factor is 1 ± the rate, not the rate alone."
+        "text": "f(x) = 4·3ˣ",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "An 8% increase per year multiplies by 1.08 each year: V(t) = 800(1.08)^t.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "D",
+    "explanation": "From x = 1 to x = 3 the output is multiplied by b² = 108/12 = 9, so b = 3. Then a = 12/3 = 4.",
+    "estimated_time_seconds": 100,
     "tags": [
-      "advanced-math",
       "exponential",
-      "model",
-      "family:ex_model"
+      "models",
+      "family:xf_points"
     ],
-    "answer_verification": "model V(t) = 800(1.08)^t"
+    "answer_verification": "f(x) = 4·3ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q09",
@@ -376,40 +400,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The function f(t) = 2000(1.3)^t models the value, in dollars, of a collectible t years after it was first measured. By what percent does the quantity increase each year?",
+    "subskill": "features",
+    "prompt": "Which describes the graph of f(x) = −2·2ˣ?",
     "choices": [
       {
         "id": "A",
-        "text": "130%",
-        "rationale": "130% is the factor as a percent; the change is the part above or below 100%."
+        "text": "Increasing, and concave down everywhere",
+        "rationale": "2ˣ rises as x grows, and the negative factor −2 turns that around."
       },
       {
         "id": "B",
-        "text": "70%",
-        "rationale": "Compare the factor to 1 (100%)."
-      },
-      {
-        "id": "C",
-        "text": "30%",
+        "text": "Decreasing, and concave down everywhere",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "Decreasing, and concave up everywhere",
+        "rationale": "The graph of 2ˣ is concave up. The factor −2 reflects it over the x-axis, which turns that around."
+      },
+      {
         "id": "D",
-        "text": "60%",
-        "rationale": "Arithmetic slip; 1.3 − 1 = ±0.3."
+        "text": "Increasing, and concave up everywhere",
+        "rationale": "Compare f(0) = −2 with f(1) = −4, and the changes from step to step."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The factor 1.3 = 1 + 0.3, so the quantity grows by 30% per year.",
+    "correct_choice": "B",
+    "explanation": "2ˣ is increasing and its graph is concave up. The factor −2 is negative: it reflects the graph over the x-axis and reverses both.",
     "estimated_time_seconds": 80,
     "tags": [
-      "advanced-math",
       "exponential",
-      "interpret",
-      "family:ex_interpret"
+      "concavity",
+      "family:xf_features"
     ],
-    "answer_verification": "rate=30%"
+    "answer_verification": "Decreasing, and concave down everywhere"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q10",
@@ -422,40 +445,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "A radioactive sample has a half-life of 3 minutes: every 3 minutes, half of it decays. If the sample starts at 96 grams, how many grams remain after 6 minutes?",
+    "subskill": "equivalent_forms",
+    "prompt": "Which function is equal to f(x) = 2^(4x) for all x?",
     "choices": [
       {
         "id": "A",
-        "text": "48",
-        "rationale": "That is after one half-life only."
+        "text": "g(x) = 4·2ˣ",
+        "rationale": "The 4 multiplies x in the exponent, not the whole power."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Each half-life halves what remains; it doesn't subtract a fixed amount."
-      },
-      {
-        "id": "C",
-        "text": "24",
+        "text": "g(x) = 16ˣ",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "g(x) = 8ˣ",
+        "rationale": "The new base is 2⁴, a power, not a product."
+      },
+      {
         "id": "D",
-        "text": "43/2",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "g(x) = (1/16)ˣ",
+        "rationale": "2⁴ is 16."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "6 minutes is 2 half-lives; 96 ÷ 2^2 = 24 grams.",
-    "estimated_time_seconds": 90,
+    "correct_choice": "B",
+    "explanation": "2^(4x) = (2⁴)ˣ, and 2⁴ = 16. A horizontal dilation of this graph is the same as a change of the base.",
+    "estimated_time_seconds": 70,
     "tags": [
-      "advanced-math",
       "exponential",
-      "half-life",
-      "family:ex_periods"
+      "properties",
+      "family:xf_rewrite"
     ],
-    "answer_verification": "96/2^2"
+    "answer_verification": "g(x) = 16ˣ"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q11",
@@ -468,40 +490,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "An investment of $5000 grows by 4% per year, compounded annually. Which expression gives the value, in dollars, of the investment after 3 years?",
+    "subskill": "linear_or_exponential",
+    "prompt": "A function f has f(3) = 2 and f(4) = 4. What is f(5) if f is linear, and what is it if f is exponential?",
     "choices": [
       {
         "id": "A",
-        "text": "5000(1.04)^3",
-        "rationale": "Correct."
+        "text": "Linear 4, exponential 8",
+        "rationale": "From x = 3 to x = 5 there are 2 steps, each adding 2."
       },
       {
         "id": "B",
-        "text": "5000·3·1.04",
-        "rationale": "The number of years is an exponent."
+        "text": "Linear 6, exponential 16",
+        "rationale": "From x = 3 to x = 5 there are 2 steps, each a multiplication by 2."
       },
       {
         "id": "C",
-        "text": "5000(0.04)^3",
-        "rationale": "The growth factor is 1 + r, not r."
+        "text": "Linear 6, exponential 8",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "5000(1 + 3·0.04)",
-        "rationale": "Compound growth is repeated multiplication, not repeated addition."
+        "text": "Linear 4, exponential 16",
+        "rationale": "Count the steps from x = 3: there are 2, each adding 2 or multiplying by 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Each year multiplies the value by 1 + 4/100 = 1.04; after 3 years: 5000(1.04)^3.",
+    "correct_choice": "C",
+    "explanation": "Linear: 2 + 2·2 = 6. Exponential: 2·2² = 8.",
     "estimated_time_seconds": 80,
     "tags": [
-      "advanced-math",
       "exponential",
-      "compound",
-      "family:ex_compound"
+      "linear",
+      "family:xf_linear_or_exponential"
     ],
-    "answer_verification": "5000(1.04)^3"
+    "answer_verification": "Linear 6, exponential 8"
   },
   {
     "question_id": "apprecalc-precalc-exponential-medium-q12",
@@ -514,39 +535,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "growth_decay",
-    "prompt": "The number of trees in a forest is 100 and increases by 8% each year. Which statement best describes the quantity over time?",
+    "subskill": "units_of_time",
+    "prompt": "The mass of a crystal, in milligrams, is modeled by M(t) = 40(1.04)ᵗ, where t is measured in days. Which function gives it h hours after the start?",
     "choices": [
       {
         "id": "A",
-        "text": "It changes exponentially: it changes by exactly 8 every year.",
-        "rationale": "Exponential change is a constant factor, not a constant amount."
+        "text": "f(h) = 40(1.04)^(h/24)",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "It changes linearly: the same percent is applied every year.",
-        "rationale": "A constant percent is a constant multiplier, which is exponential."
+        "text": "f(h) = 40(1.04)^(24h)",
+        "rationale": "In h hours there are h/24 days, not 24h."
       },
       {
         "id": "C",
-        "text": "It changes linearly: it changes by exactly 8 every year.",
-        "rationale": "A percent change is proportional to the current amount, so the yearly change is not constant."
+        "text": "f(h) = 40(1.04/24)ʰ",
+        "rationale": "The factor for one hour, used 24 times, must give 1.04. Take a root; do not divide."
       },
       {
         "id": "D",
-        "text": "It changes exponentially: it is multiplied by 1.08 each year.",
-        "rationale": "Correct."
+        "text": "f(h) = 40(1 + 0.04/24)^(24h)",
+        "rationale": "The growth of 4% is for a whole day. In h hours it is reached h/24 times."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "An 8% increase multiplies by 1.08 every year, so the model is exponential.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "h hours are h/24 days, so put t = h/24 into M(t).",
+    "estimated_time_seconds": 90,
     "tags": [
-      "advanced-math",
       "exponential",
-      "identify",
-      "family:ex_identify_type"
+      "models",
+      "units",
+      "family:xf_units"
     ],
-    "answer_verification": "It changes exponentially: it is multiplied by 1.08 each year."
+    "answer_verification": "f(h) = 40(1.04)^(h/24)"
   }
 ]

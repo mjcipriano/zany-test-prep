@@ -11,37 +11,37 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "What is the area of the region enclosed by y = 8 − 2x² and the x-axis?",
+    "prompt": "What is the area of the region enclosed by y = 1 − x² and the x-axis?",
     "choices": [
       {
         "id": "A",
-        "text": "32",
-        "rationale": "Subtract the area under the parabola."
-      },
-      {
-        "id": "B",
-        "text": "32/3",
-        "rationale": "Integrate over the whole interval between the intersection points."
-      },
-      {
-        "id": "C",
-        "text": "64/3",
+        "text": "4/3",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2",
+        "rationale": "That is the whole rectangle 2 by 1. Subtract the part outside the region."
+      },
+      {
+        "id": "C",
+        "text": "2/3",
+        "rationale": "That is the half from x = 0 to x = 1. The region also reaches from −1 to 0."
+      },
+      {
         "id": "D",
-        "text": "16/3",
-        "rationale": "The region runs from −a to a."
+        "text": "8/3",
+        "rationale": "Subtract the integral of the squared term, do not add it."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The boundary curves meet at x = ±2. The integral of 2(4 − x²) from −2 to 2 is 64/3.",
+    "correct_choice": "A",
+    "explanation": "The curves meet at x = −1 and x = 1. The integral of 1 − x² from −1 to 1 is 2 − 2/3 = 4/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "area-between",
       "family:ia_area"
     ],
-    "answer_verification": "val=64/3"
+    "answer_verification": "4/3"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-hard-q02",
@@ -55,38 +55,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "The base of a solid is the region bounded by y = x, the x-axis and x = 4. Cross-sections perpendicular to the x-axis are squares. What is the volume of the solid?",
+    "prompt": "The base of a solid is the region enclosed by y = x² and y = 9. Cross sections perpendicular to the x-axis are squares. What is the volume of the solid?",
     "choices": [
       {
         "id": "A",
-        "text": "64",
-        "rationale": "Integrating x² gives x³/3."
+        "text": "648/5",
+        "rationale": "The region runs from x = −3 to x = 3."
       },
       {
         "id": "B",
-        "text": "18",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "486/5",
+        "rationale": "The side is 9 − x², not x²."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "That is the area of the base; square the side length before integrating."
+        "text": "1296/5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "64/3",
-        "rationale": "Correct."
+        "text": "1944/5",
+        "rationale": "(9 − x²)² has a middle term, −18x²."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Each square has side x and area x². Integrating from 0 to 4 gives 64/3.",
+    "correct_choice": "C",
+    "explanation": "The side of a square at x is 9 − x². The integral of (9 − x²)² = 81 − 18x² + x⁴ from −3 to 3 is 1296/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "volume",
       "cross-sections",
       "family:ia_volume"
     ],
-    "answer_verification": "val=64/3"
+    "answer_verification": "1296/5"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-hard-q03",
@@ -99,40 +99,40 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume_disks",
-    "prompt": "The region between the line y = 3x and the x-axis, from x = 0 to x = 4, is revolved about the x-axis. What is the volume of the solid formed?",
+    "subskill": "volume_washers",
+    "prompt": "The region enclosed by y = √x and y = x/6 is revolved about the x-axis. What is the volume of the solid formed?",
     "choices": [
       {
         "id": "A",
-        "text": "576π",
-        "rationale": "∫ x² dx = x³/3."
+        "text": "648π",
+        "rationale": "That is the solid under y = √x. Subtract the hole made by y = x/6."
       },
       {
         "id": "B",
-        "text": "384π",
-        "rationale": "Disks have area πr², with no extra factor of 2."
+        "text": "36π",
+        "rationale": "Square both radii before integrating. That is π times the area of the region."
       },
       {
         "id": "C",
-        "text": "192π",
-        "rationale": "Correct."
+        "text": "216π/5",
+        "rationale": "Square each radius and then subtract: R² − r², not (R − r)²."
       },
       {
         "id": "D",
-        "text": "24π",
-        "rationale": "Square the radius: the cross-sectional area is π(3x)²."
+        "text": "216π",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Disks: V = π∫ (3x)² dx from 0 to 4 = π·9·4³/3 = 192π.",
+    "correct_choice": "D",
+    "explanation": "√x = x/6 at x = 0 and x = 36, and √x is larger between them. A washer has the area π(x − x²/36), and the integral from 0 to 36 is π(648 − 432) = 216π.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "volume",
-      "disk",
+      "washer",
       "family:ia_cross_section"
     ],
-    "answer_verification": "192π"
+    "answer_verification": "216π"
   },
   {
     "question_id": "apcalcbc-calc-integral-area-volume-hard-q04",
@@ -146,428 +146,30 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The graphs of f(x) = −x² + 6x − 7 and g(x) = 2x − 4 are shown. What is the area of the shaded region R, which the two graphs enclose?",
+    "prompt": "The graphs of f(x) = −3x + 4 and g(x) = −x² + 2x are shown. What is the area of the shaded region R, which the two graphs enclose?",
     "choices": [
       {
         "id": "A",
-        "text": "2/3",
-        "rationale": "Integrate over the whole interval between the crossing points."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "Integrate the difference of the functions; do not multiply width by height."
-      },
-      {
-        "id": "D",
-        "text": "8/3",
-        "rationale": "Check the antiderivative of the squared term: x³/3."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "The graphs cross at x = 1 and x = 3, with f on top. The integral of f(x) − g(x) = (x − 1)(3 − x) from 1 to 3 is 2³/6 = 4/3.",
-    "estimated_time_seconds": 150,
-    "tags": [
-      "graph",
-      "integration",
-      "area-between",
-      "family:gb_area_between"
-    ],
-    "stimulus": {
-      "type": "figure",
-      "figure": {
-        "kind": "graph",
-        "caption": "Graphs of f and g",
-        "x_label": "x",
-        "y_label": "y",
-        "x_min": -1,
-        "x_max": 5,
-        "y_min": -8,
-        "y_max": 6,
-        "x_ticks": [
-          -1,
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "y_ticks": [
-          -8,
-          -6,
-          -4,
-          -2,
-          0,
-          2,
-          4,
-          6
-        ],
-        "lines": [
-          {
-            "label": "g",
-            "points": [
-              [
-                -1,
-                -6
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                5,
-                6
-              ]
-            ],
-            "curve": true,
-            "color": "ink"
-          },
-          {
-            "label": "f",
-            "points": [
-              [
-                -0.162,
-                -8
-              ],
-              [
-                -0.1,
-                -7.61
-              ],
-              [
-                0.05,
-                -6.7
-              ],
-              [
-                0.2,
-                -5.84
-              ],
-              [
-                0.35,
-                -5.02
-              ],
-              [
-                0.5,
-                -4.25
-              ],
-              [
-                0.65,
-                -3.52
-              ],
-              [
-                0.8,
-                -2.84
-              ],
-              [
-                0.95,
-                -2.2
-              ],
-              [
-                1.1,
-                -1.61
-              ],
-              [
-                1.25,
-                -1.06
-              ],
-              [
-                1.4,
-                -0.56
-              ],
-              [
-                1.55,
-                -0.1
-              ],
-              [
-                1.7,
-                0.31
-              ],
-              [
-                1.85,
-                0.68
-              ],
-              [
-                2,
-                1
-              ],
-              [
-                2.15,
-                1.28
-              ],
-              [
-                2.3,
-                1.51
-              ],
-              [
-                2.45,
-                1.7
-              ],
-              [
-                2.6,
-                1.84
-              ],
-              [
-                2.75,
-                1.94
-              ],
-              [
-                2.9,
-                1.99
-              ],
-              [
-                3,
-                2
-              ],
-              [
-                3.2,
-                1.96
-              ],
-              [
-                3.35,
-                1.88
-              ],
-              [
-                3.5,
-                1.75
-              ],
-              [
-                3.65,
-                1.58
-              ],
-              [
-                3.8,
-                1.36
-              ],
-              [
-                3.95,
-                1.1
-              ],
-              [
-                4.1,
-                0.79
-              ],
-              [
-                4.25,
-                0.44
-              ],
-              [
-                4.4,
-                0.04
-              ],
-              [
-                4.55,
-                -0.4
-              ],
-              [
-                4.7,
-                -0.89
-              ],
-              [
-                4.85,
-                -1.42
-              ],
-              [
-                5,
-                -2
-              ]
-            ],
-            "curve": true,
-            "color": "accent"
-          }
-        ],
-        "regions": [
-          {
-            "kind": "between",
-            "lines": [
-              "g",
-              "f"
-            ],
-            "from": 1,
-            "to": 3,
-            "label": "R"
-          }
-        ],
-        "alt": "Line g through (1, −2) and (3, 2); parabola f opening down with vertex (3, 2), through the same two points. Between x = 1 and x = 3 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −1 to 5. Vertical axis: y, −8 to 6. Grid lines every 1 and 2."
-      }
-    },
-    "answer_verification": "4/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q05",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "What is the area of the region enclosed by y = 4 − x² and the x-axis?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "16/3",
-        "rationale": "Integrate over the whole interval between the intersection points."
-      },
-      {
-        "id": "B",
-        "text": "8/3",
-        "rationale": "The region runs from −a to a."
-      },
-      {
-        "id": "C",
-        "text": "16",
-        "rationale": "Subtract the area under the parabola."
-      },
-      {
-        "id": "D",
-        "text": "32/3",
-        "rationale": "Correct."
-      }
-    ],
-    "correct_choice": "D",
-    "explanation": "The boundary curves meet at x = ±2. The integral of (4 − x²) from −2 to 2 is 32/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "area-between",
-      "family:ia_area"
-    ],
-    "answer_verification": "val=32/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q06",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume",
-    "prompt": "The base of a solid is the region bounded by y = x, the x-axis and x = 4. Cross-sections perpendicular to the x-axis are squares. What is the volume of the solid?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "64",
-        "rationale": "Integrating x² gives x³/3."
-      },
-      {
-        "id": "B",
-        "text": "8",
-        "rationale": "That is the area of the base; square the side length before integrating."
-      },
-      {
-        "id": "C",
-        "text": "64/3",
-        "rationale": "Correct."
-      },
-      {
-        "id": "D",
-        "text": "125/6",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      }
-    ],
-    "correct_choice": "C",
-    "explanation": "Each square has side x and area x². Integrating from 0 to 4 gives 64/3.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "volume",
-      "cross-sections",
-      "family:ia_volume"
-    ],
-    "answer_verification": "val=64/3"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q07",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "volume_disks",
-    "prompt": "The region between y = √x and the x-axis, from x = 0 to x = 6, is revolved about the x-axis. What is the volume of the solid formed?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "18π",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "9π",
-        "rationale": "Check the antiderivative of x."
-      },
-      {
-        "id": "C",
-        "text": "36π",
-        "rationale": "∫ x dx = x²/2."
-      },
-      {
-        "id": "D",
-        "text": "3π",
-        "rationale": "The cross-sectional area is π(√x)² = πx; integrate it."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "Disks: V = π∫ (√x)² dx = π∫ x dx from 0 to 6 = 18π.",
-    "estimated_time_seconds": 80,
-    "tags": [
-      "integration",
-      "volume",
-      "disk",
-      "family:ia_cross_section"
-    ],
-    "answer_verification": "18π"
-  },
-  {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q08",
-    "exam_id": "apcalcbc",
-    "exam_name": "AP Calc BC",
-    "domain": "calculus",
-    "section": "integration_applications",
-    "skill": "integral_area_volume",
-    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "area",
-    "prompt": "The graphs of f(x) = −x − 1 and g(x) = −x² + 4x − 5 are shown. What is the area of the shaded region R, which the two graphs enclose?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "2.25",
-        "rationale": "Integrate over the whole interval between the crossing points."
-      },
-      {
-        "id": "B",
-        "text": "27/8",
-        "rationale": "Evaluate the antiderivative at both crossing points."
-      },
-      {
-        "id": "C",
         "text": "4.5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "10.5",
+        "rationale": "That leaves out the integral of g."
+      },
+      {
+        "id": "C",
+        "text": "6.75",
+        "rationale": "That is a rectangle as wide and as tall as the region. The region is smaller."
+      },
+      {
         "id": "D",
-        "text": "1.5",
-        "rationale": "Recheck the arithmetic at the limits."
+        "text": "27/8",
+        "rationale": "That is the triangle inside the region, with its top at the greatest height. The region is larger."
       }
     ],
-    "correct_choice": "C",
+    "correct_choice": "A",
     "explanation": "The graphs cross at x = 1 and x = 4, with g on top. The integral of g(x) − f(x) = (x − 1)(4 − x) from 1 to 4 is 3³/6 = 4.5.",
     "estimated_time_seconds": 150,
     "tags": [
@@ -585,8 +187,8 @@
         "y_label": "y",
         "x_min": -1,
         "x_max": 6,
-        "y_min": -11,
-        "y_max": 0,
+        "y_min": -16,
+        "y_max": 6,
         "x_ticks": [
           -1,
           0,
@@ -598,26 +200,26 @@
           6
         ],
         "y_ticks": [
-          -11,
+          -16,
+          -14,
+          -12,
           -10,
-          -9,
           -8,
-          -7,
           -6,
-          -5,
           -4,
-          -3,
           -2,
-          -1,
-          0
+          0,
+          2,
+          4,
+          6
         ],
         "lines": [
           {
             "label": "f",
             "points": [
               [
-                -1,
-                0
+                -0.667,
+                6
               ],
               [
                 2.5,
@@ -625,7 +227,7 @@
               ],
               [
                 6,
-                -7
+                -14
               ]
             ],
             "curve": true,
@@ -636,83 +238,83 @@
             "points": [
               [
                 -1,
-                -10
+                -3
               ],
               [
                 -0.825,
-                -8.98
+                -2.33
               ],
               [
                 -0.65,
-                -8.02
+                -1.72
               ],
               [
                 -0.475,
-                -7.13
+                -1.18
               ],
               [
                 -0.3,
-                -6.29
+                -0.69
               ],
               [
                 -0.125,
-                -5.52
+                -0.27
               ],
               [
                 0.05,
-                -4.8
+                0.1
               ],
               [
                 0.225,
-                -4.15
+                0.4
               ],
               [
                 0.4,
-                -3.56
+                0.64
               ],
               [
                 0.575,
-                -3.03
+                0.82
               ],
               [
                 0.75,
-                -2.56
+                0.94
               ],
               [
-                0.925,
-                -2.16
+                1,
+                1
               ],
               [
                 1.1,
-                -1.81
+                0.99
               ],
               [
                 1.275,
-                -1.53
+                0.92
               ],
               [
                 1.45,
-                -1.3
+                0.8
               ],
               [
                 1.625,
-                -1.14
+                0.61
               ],
               [
                 1.8,
-                -1.04
+                0.36
               ],
               [
-                2,
-                -1
+                1.975,
+                0.05
               ],
               [
                 2.15,
-                -1.02
+                -0.32
               ],
               [
                 2.325,
-                -1.11
+                -0.76
               ],
               [
                 2.5,
@@ -720,67 +322,63 @@
               ],
               [
                 2.675,
-                -1.46
+                -1.81
               ],
               [
                 2.85,
-                -1.72
+                -2.42
               ],
               [
                 3.025,
-                -2.05
+                -3.1
               ],
               [
                 3.2,
-                -2.44
+                -3.84
               ],
               [
                 3.375,
-                -2.89
+                -4.64
               ],
               [
                 3.55,
-                -3.4
+                -5.5
               ],
               [
                 3.725,
-                -3.98
+                -6.43
               ],
               [
                 3.9,
-                -4.61
+                -7.41
               ],
               [
                 4.075,
-                -5.31
+                -8.46
               ],
               [
                 4.25,
-                -6.06
+                -9.56
               ],
               [
                 4.425,
-                -6.88
+                -10.73
               ],
               [
                 4.6,
-                -7.76
+                -11.96
               ],
               [
                 4.775,
-                -8.7
+                -13.25
               ],
               [
                 4.95,
-                -9.7
+                -14.6
               ],
               [
-                5.125,
-                -10.77
-              ],
-              [
-                5.162,
-                -11
+                5.123,
+                -16
               ]
             ],
             "curve": true,
@@ -799,13 +397,13 @@
             "label": "R"
           }
         ],
-        "alt": "Line f through (1, −2) and (4, −5); parabola g opening down with vertex (2, −1), through the same two points. Between x = 1 and x = 4 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −1 to 6. Vertical axis: y, −11 to 0. Grid lines every 1 and 1."
+        "alt": "Line f through (1, 1) and (4, −8); parabola g opening down with vertex (1, 1), through the same two points. Between x = 1 and x = 4 the parabola is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −1 to 6. Vertical axis: y, −16 to 6. Grid lines every 1 and 2."
       }
     },
     "answer_verification": "4.5"
   },
   {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q09",
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q05",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -816,40 +414,40 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "What is the area of the region enclosed by y = 16 − x² and the x-axis?",
+    "prompt": "What is the area of the region enclosed by y = 2x² and y = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "64/3",
-        "rationale": "The region runs from −a to a."
+        "text": "4",
+        "rationale": "That is the whole rectangle 2 by 2. Subtract the part outside the region."
       },
       {
         "id": "B",
-        "text": "128",
-        "rationale": "Subtract the area under the parabola."
+        "text": "8/3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "128/3",
-        "rationale": "Integrate over the whole interval between the intersection points."
+        "text": "8",
+        "rationale": "The antiderivative of x² is x³/3."
       },
       {
         "id": "D",
-        "text": "256/3",
-        "rationale": "Correct."
+        "text": "16/3",
+        "rationale": "Subtract the integral of the squared term, do not add it."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The boundary curves meet at x = ±4. The integral of (16 − x²) from −4 to 4 is 256/3.",
+    "correct_choice": "B",
+    "explanation": "The curves meet at x = −1 and x = 1. The integral of 2 − 2x² from −1 to 1 is 4 − 4/3 = 8/3.",
     "estimated_time_seconds": 80,
     "tags": [
       "area-between",
       "family:ia_area"
     ],
-    "answer_verification": "val=256/3"
+    "answer_verification": "8/3"
   },
   {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q10",
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q06",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -860,41 +458,41 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "volume",
-    "prompt": "The base of a solid is the region bounded by y = 2x, the x-axis and x = 2. Cross-sections perpendicular to the x-axis are squares. What is the volume of the solid?",
+    "prompt": "The base of a solid is the region bounded by y = x, the x-axis and x = 3. Cross sections perpendicular to the x-axis are squares. What is the volume of the solid?",
     "choices": [
       {
         "id": "A",
-        "text": "32/3",
-        "rationale": "Correct."
+        "text": "27",
+        "rationale": "The antiderivative of x² is x³/3."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "That is the area of the base; square the side length before integrating."
+        "text": "9",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "8",
-        "rationale": "Integrate the square of the side."
+        "text": "27/2",
+        "rationale": "A square's area is the side squared, and the antiderivative of x² is x³/3."
       },
       {
         "id": "D",
-        "text": "32",
-        "rationale": "Integrating x² gives x³/3."
+        "text": "9/2",
+        "rationale": "That is the area of the base. Square the side before integrating."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Each square has side 2x and area 4x². Integrating from 0 to 2 gives 32/3.",
+    "correct_choice": "B",
+    "explanation": "The side of a square at x is x, and its area is x². The integral from 0 to 3 is 9.",
     "estimated_time_seconds": 80,
     "tags": [
       "volume",
       "cross-sections",
       "family:ia_volume"
     ],
-    "answer_verification": "val=32/3"
+    "answer_verification": "9"
   },
   {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q11",
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q07",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -904,43 +502,43 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "volume_disks",
-    "prompt": "The region between the line y = 2x and the x-axis, from x = 0 to x = 1, is revolved about the x-axis. What is the volume of the solid formed?",
+    "subskill": "volume_washers",
+    "prompt": "The region enclosed by y = 3x and y = x² is revolved about the x-axis. What is the volume of the solid formed?",
     "choices": [
       {
         "id": "A",
-        "text": "8π/3",
-        "rationale": "Disks have area πr², with no extra factor of 2."
+        "text": "162/5",
+        "rationale": "Each cross section is a washer between two circles: π is a factor."
       },
       {
         "id": "B",
-        "text": "4π/3",
+        "text": "162π/5",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "π",
-        "rationale": "Square the radius: the cross-sectional area is π(2x)²."
+        "text": "81π/10",
+        "rationale": "Square each radius and then subtract: R² − r², not (R − r)²."
       },
       {
         "id": "D",
-        "text": "4π",
-        "rationale": "∫ x² dx = x³/3."
+        "text": "81π",
+        "rationale": "That is the solid under the line. Subtract the hole made by y = x²."
       }
     ],
     "correct_choice": "B",
-    "explanation": "Disks: V = π∫ (2x)² dx from 0 to 1 = π·4·1³/3 = 4π/3.",
+    "explanation": "The curves meet at x = 0 and x = 3, with the line on top. A washer has the area π(9x² − x⁴), and the integral from 0 to 3 is π(81 − 243/5) = 162π/5.",
     "estimated_time_seconds": 80,
     "tags": [
       "integration",
       "volume",
-      "disk",
+      "washer",
       "family:ia_cross_section"
     ],
-    "answer_verification": "4π/3"
+    "answer_verification": "162π/5"
   },
   {
-    "question_id": "apcalcbc-calc-integral-area-volume-hard-q12",
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q08",
     "exam_id": "apcalcbc",
     "exam_name": "AP Calc BC",
     "domain": "calculus",
@@ -951,31 +549,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "area",
-    "prompt": "The graphs of f(x) = −2x − 1 and g(x) = x² − 1 are shown. What is the area of the shaded region R, which the two graphs enclose?",
+    "prompt": "The graphs of f(x) = 3x + 10 and g(x) = x² + 6x + 10 are shown. What is the area of the shaded region R, which the two graphs enclose?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Integrate the difference of the functions; do not multiply width by height."
-      },
-      {
-        "id": "B",
-        "text": "4/3",
+        "text": "4.5",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "2.25",
+        "rationale": "That is only half of the region. It runs from x = −3 to x = 0."
+      },
+      {
         "id": "C",
-        "text": "8/3",
-        "rationale": "Check the antiderivative of the squared term: x³/3."
+        "text": "6.75",
+        "rationale": "That is a rectangle as wide and as tall as the region. The region is smaller."
       },
       {
         "id": "D",
-        "text": "2/3",
-        "rationale": "Integrate over the whole interval between the crossing points."
+        "text": "27/8",
+        "rationale": "That is the triangle inside the region, with its top at the greatest height. The region is larger."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The graphs cross at x = −2 and x = 0, with f on top. The integral of f(x) − g(x) = (x + 2)(0 − x) from −2 to 0 is 2³/6 = 4/3.",
+    "correct_choice": "A",
+    "explanation": "The graphs cross at x = −3 and x = 0, with f on top. The integral of f(x) − g(x) = (x + 3)(0 − x) from −3 to 0 is 3³/6 = 4.5.",
     "estimated_time_seconds": 150,
     "tags": [
       "graph",
@@ -990,11 +588,12 @@
         "caption": "Graphs of f and g",
         "x_label": "x",
         "y_label": "y",
-        "x_min": -4,
+        "x_min": -5,
         "x_max": 2,
         "y_min": -4,
-        "y_max": 10,
+        "y_max": 18,
         "x_ticks": [
+          -5,
           -4,
           -3,
           -2,
@@ -1011,23 +610,27 @@
           4,
           6,
           8,
-          10
+          10,
+          12,
+          14,
+          16,
+          18
         ],
         "lines": [
           {
             "label": "f",
             "points": [
               [
-                -4,
-                7
-              ],
-              [
-                -1,
-                1
-              ],
-              [
-                1.5,
+                -4.667,
                 -4
+              ],
+              [
+                -1.5,
+                5.5
+              ],
+              [
+                2,
+                16
               ]
             ],
             "curve": true,
@@ -1037,152 +640,148 @@
             "label": "g",
             "points": [
               [
-                -3.317,
-                10
+                -5,
+                5
+              ],
+              [
+                -4.825,
+                4.33
+              ],
+              [
+                -4.65,
+                3.72
+              ],
+              [
+                -4.475,
+                3.18
+              ],
+              [
+                -4.3,
+                2.69
+              ],
+              [
+                -4.125,
+                2.27
+              ],
+              [
+                -3.95,
+                1.9
+              ],
+              [
+                -3.775,
+                1.6
+              ],
+              [
+                -3.6,
+                1.36
+              ],
+              [
+                -3.425,
+                1.18
               ],
               [
                 -3.25,
-                9.56
+                1.06
               ],
               [
-                -3.1,
-                8.61
+                -3,
+                1
               ],
               [
-                -2.95,
-                7.7
+                -2.9,
+                1.01
               ],
               [
-                -2.8,
-                6.84
+                -2.725,
+                1.08
               ],
               [
-                -2.65,
-                6.02
+                -2.55,
+                1.2
               ],
               [
-                -2.5,
-                5.25
-              ],
-              [
-                -2.35,
-                4.52
+                -2.375,
+                1.39
               ],
               [
                 -2.2,
-                3.84
+                1.64
               ],
               [
-                -2.05,
-                3.2
+                -2.025,
+                1.95
               ],
               [
-                -1.9,
-                2.61
+                -1.85,
+                2.32
               ],
               [
-                -1.75,
-                2.06
+                -1.675,
+                2.76
               ],
               [
-                -1.6,
-                1.56
+                -1.5,
+                3.25
               ],
               [
-                -1.45,
-                1.1
-              ],
-              [
-                -1.3,
-                0.69
+                -1.325,
+                3.81
               ],
               [
                 -1.15,
-                0.32
+                4.42
               ],
               [
-                -1,
-                0
+                -0.975,
+                5.1
               ],
               [
-                -0.85,
-                -0.28
+                -0.8,
+                5.84
               ],
               [
-                -0.7,
-                -0.51
+                -0.625,
+                6.64
               ],
               [
-                -0.55,
-                -0.7
+                -0.45,
+                7.5
               ],
               [
-                -0.4,
-                -0.84
-              ],
-              [
-                -0.25,
-                -0.94
+                -0.275,
+                8.43
               ],
               [
                 -0.1,
-                -0.99
+                9.41
               ],
               [
-                0,
-                -1
+                0.075,
+                10.46
               ],
               [
-                0.2,
-                -0.96
+                0.25,
+                11.56
               ],
               [
-                0.35,
-                -0.88
+                0.425,
+                12.73
               ],
               [
-                0.5,
-                -0.75
+                0.6,
+                13.96
               ],
               [
-                0.65,
-                -0.58
-              ],
-              [
-                0.8,
-                -0.36
+                0.775,
+                15.25
               ],
               [
                 0.95,
-                -0.1
+                16.6
               ],
               [
-                1.1,
-                0.21
-              ],
-              [
-                1.25,
-                0.56
-              ],
-              [
-                1.4,
-                0.96
-              ],
-              [
-                1.55,
-                1.4
-              ],
-              [
-                1.7,
-                1.89
-              ],
-              [
-                1.85,
-                2.42
-              ],
-              [
-                2,
-                3
+                1.123,
+                18
               ]
             ],
             "curve": true,
@@ -1196,14 +795,421 @@
               "f",
               "g"
             ],
-            "from": -2,
+            "from": -3,
             "to": 0,
             "label": "R"
           }
         ],
-        "alt": "Line f through (−2, 3) and (0, −1); parabola g opening up with vertex (0, −1), through the same two points. Between x = −2 and x = 0 the line is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −4 to 2. Vertical axis: y, −4 to 10. Grid lines every 1 and 2."
+        "alt": "Line f through (−3, 1) and (0, 10); parabola g opening up with vertex (−3, 1), through the same two points. Between x = −3 and x = 0 the line is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −5 to 2. Vertical axis: y, −4 to 18. Grid lines every 1 and 2."
       }
     },
-    "answer_verification": "4/3"
+    "answer_verification": "4.5"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q09",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "What is the area of the region enclosed by y = 48 − 3x² and the x-axis?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "384",
+        "rationale": "That is the whole rectangle 8 by 48. Subtract the part outside the region."
+      },
+      {
+        "id": "B",
+        "text": "128",
+        "rationale": "That is the half from x = 0 to x = 4. The region also reaches from −4 to 0."
+      },
+      {
+        "id": "C",
+        "text": "256",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "48",
+        "rationale": "That is the greatest height of the region, not its area."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The curves meet at x = −4 and x = 4. The integral of 48 − 3x² from −4 to 4 is 384 − 128 = 256.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "area-between",
+      "family:ia_area"
+    ],
+    "answer_verification": "256"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q10",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume",
+    "prompt": "The base of a solid is the region enclosed by y = x² and y = 9. Cross sections perpendicular to the x-axis are squares. What is the volume of the solid?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "648/5",
+        "rationale": "The region runs from x = −3 to x = 3."
+      },
+      {
+        "id": "B",
+        "text": "1944/5",
+        "rationale": "(9 − x²)² has a middle term, −18x²."
+      },
+      {
+        "id": "C",
+        "text": "1296/5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "36",
+        "rationale": "That is the area of the base. Square the side before integrating."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "The side of a square at x is 9 − x². The integral of (9 − x²)² = 81 − 18x² + x⁴ from −3 to 3 is 1296/5.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "volume",
+      "cross-sections",
+      "family:ia_volume"
+    ],
+    "answer_verification": "1296/5"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q11",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "volume_washers",
+    "prompt": "The region enclosed by y = √x and y = x/2 is revolved about the x-axis. What is the volume of the solid formed?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "8π/15",
+        "rationale": "Square each radius and then subtract: R² − r², not (R − r)²."
+      },
+      {
+        "id": "B",
+        "text": "8/3",
+        "rationale": "Each cross section is a washer between two circles: π is a factor."
+      },
+      {
+        "id": "C",
+        "text": "8π/3",
+        "rationale": "Correct."
+      },
+      {
+        "id": "D",
+        "text": "8π",
+        "rationale": "That is the solid under y = √x. Subtract the hole made by y = x/2."
+      }
+    ],
+    "correct_choice": "C",
+    "explanation": "√x = x/2 at x = 0 and x = 4, and √x is larger between them. A washer has the area π(x − x²/4), and the integral from 0 to 4 is π(8 − 16/3) = 8π/3.",
+    "estimated_time_seconds": 80,
+    "tags": [
+      "integration",
+      "volume",
+      "washer",
+      "family:ia_cross_section"
+    ],
+    "answer_verification": "8π/3"
+  },
+  {
+    "question_id": "apcalcbc-calc-integral-area-volume-hard-q12",
+    "exam_id": "apcalcbc",
+    "exam_name": "AP Calc BC",
+    "domain": "calculus",
+    "section": "integration_applications",
+    "skill": "integral_area_volume",
+    "lesson_id": "apcalcbc-calc-integral-area-volume-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "area",
+    "prompt": "The graphs of f(x) = x² + 2x + 3 and g(x) = 3x + 5 are shown. What is the area of the shaded region R, which the two graphs enclose?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "19.5",
+        "rationale": "That is the integral of g alone. Subtract the integral of f."
+      },
+      {
+        "id": "B",
+        "text": "4.5",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "6.75",
+        "rationale": "That is a rectangle as wide and as tall as the region. The region is smaller."
+      },
+      {
+        "id": "D",
+        "text": "27/8",
+        "rationale": "That is the triangle inside the region, with its top at the greatest height. The region is larger."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "The graphs cross at x = −1 and x = 2, with g on top. The integral of g(x) − f(x) = (x + 1)(2 − x) from −1 to 2 is 3³/6 = 4.5.",
+    "estimated_time_seconds": 150,
+    "tags": [
+      "graph",
+      "integration",
+      "area-between",
+      "family:gb_area_between"
+    ],
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "caption": "Graphs of f and g",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -3,
+        "x_max": 4,
+        "y_min": -2,
+        "y_max": 20,
+        "x_ticks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "y_ticks": [
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "lines": [
+          {
+            "label": "g",
+            "points": [
+              [
+                -2.333,
+                -2
+              ],
+              [
+                0.5,
+                6.5
+              ],
+              [
+                4,
+                17
+              ]
+            ],
+            "curve": true,
+            "color": "ink"
+          },
+          {
+            "label": "f",
+            "points": [
+              [
+                -3,
+                6
+              ],
+              [
+                -2.825,
+                5.33
+              ],
+              [
+                -2.65,
+                4.72
+              ],
+              [
+                -2.475,
+                4.18
+              ],
+              [
+                -2.3,
+                3.69
+              ],
+              [
+                -2.125,
+                3.27
+              ],
+              [
+                -1.95,
+                2.9
+              ],
+              [
+                -1.775,
+                2.6
+              ],
+              [
+                -1.6,
+                2.36
+              ],
+              [
+                -1.425,
+                2.18
+              ],
+              [
+                -1.25,
+                2.06
+              ],
+              [
+                -1,
+                2
+              ],
+              [
+                -0.9,
+                2.01
+              ],
+              [
+                -0.725,
+                2.08
+              ],
+              [
+                -0.55,
+                2.2
+              ],
+              [
+                -0.375,
+                2.39
+              ],
+              [
+                -0.2,
+                2.64
+              ],
+              [
+                -0.025,
+                2.95
+              ],
+              [
+                0.15,
+                3.32
+              ],
+              [
+                0.325,
+                3.76
+              ],
+              [
+                0.5,
+                4.25
+              ],
+              [
+                0.675,
+                4.81
+              ],
+              [
+                0.85,
+                5.42
+              ],
+              [
+                1.025,
+                6.1
+              ],
+              [
+                1.2,
+                6.84
+              ],
+              [
+                1.375,
+                7.64
+              ],
+              [
+                1.55,
+                8.5
+              ],
+              [
+                1.725,
+                9.43
+              ],
+              [
+                1.9,
+                10.41
+              ],
+              [
+                2.075,
+                11.46
+              ],
+              [
+                2.25,
+                12.56
+              ],
+              [
+                2.425,
+                13.73
+              ],
+              [
+                2.6,
+                14.96
+              ],
+              [
+                2.775,
+                16.25
+              ],
+              [
+                2.95,
+                17.6
+              ],
+              [
+                3.125,
+                19.02
+              ],
+              [
+                3.243,
+                20
+              ]
+            ],
+            "curve": true,
+            "color": "accent"
+          }
+        ],
+        "regions": [
+          {
+            "kind": "between",
+            "lines": [
+              "g",
+              "f"
+            ],
+            "from": -1,
+            "to": 2,
+            "label": "R"
+          }
+        ],
+        "alt": "Line g through (−1, 2) and (2, 11); parabola f opening up with vertex (−1, 2), through the same two points. Between x = −1 and x = 2 the line is on top and the region between the graphs is shaded and labeled R. Horizontal axis: x, −3 to 4. Vertical axis: y, −2 to 20. Grid lines every 1 and 2."
+      }
+    },
+    "answer_verification": "4.5"
   }
 ]

@@ -11,31 +11,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Based on Table 1, which statement best describes the trend in the volume of base needed over the range of acid concentration tested?",
+    "prompt": "Based on Table 1, which statement best describes the trend in the horizontal distance the ball traveled over the range of launch angle tested?",
     "choices": [
       {
         "id": "A",
-        "text": "increased, by larger and larger amounts",
-        "rationale": "The increases do not get steadily larger down the column."
+        "text": "decreased, but by smaller and smaller amounts",
+        "rationale": "The values rise and then fall; they do not keep going one way."
       },
       {
         "id": "B",
-        "text": "increased, but by smaller and smaller amounts",
-        "rationale": "The increases do not get steadily smaller down the column."
+        "text": "decreased to a minimum and then increased",
+        "rationale": "The order is reversed: the values rise first and fall afterward."
       },
       {
         "id": "C",
-        "text": "decreased by approximately the same amount for each step in acid concentration",
-        "rationale": "The values rise down the column; they never decrease."
+        "text": "increased to a maximum and then decreased",
+        "rationale": "Correct. The changes from row to row are +1.5, +0.8, −0.1, −0.9, which fits this description."
       },
       {
         "id": "D",
-        "text": "increased by approximately the same amount for each step in acid concentration",
-        "rationale": "Correct. The row-to-row changes are 11.5, 11.6, 11.6, 11.6, which fits this description."
+        "text": "decreased by approximately the same amount for each step in launch angle",
+        "rationale": "The values rise and then fall; they do not keep going one way."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Compute the change between consecutive rows (11.5, 11.6, 11.6, 11.6). The volume of base needed increased by approximately the same amount for each step in acid concentration.",
+    "correct_choice": "C",
+    "explanation": "Compute the change between consecutive rows (+1.5, +0.8, −0.1, −0.9). The horizontal distance the ball traveled increased to a maximum and then decreased.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
@@ -45,38 +45,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Acid Concentration and Titration",
+      "title": "Launch Angle and Range",
       "table": {
-        "caption": "Table 1. Volume of base solution needed to neutralize 25 mL of acid at several acid concentrations.",
+        "caption": "Table 1. Horizontal distance traveled by a ball launched at several angles.",
         "headers": [
-          "Acid concentration (mol/L)",
-          "Volume of base (mL)"
+          "Launch angle (°)",
+          "Range (m)"
         ],
         "rows": [
           [
-            "0.1",
-            "23.2"
+            "20",
+            "4.6"
           ],
           [
-            "0.15",
-            "34.7"
+            "30",
+            "6.1"
           ],
           [
-            "0.2",
-            "46.3"
+            "40",
+            "6.9"
           ],
           [
-            "0.25",
-            "57.9"
+            "50",
+            "6.8"
           ],
           [
-            "0.3",
-            "69.5"
+            "60",
+            "5.9"
           ]
         ]
       }
     },
-    "answer_verification": "science:shape;col=1;expect=inc_const"
+    "answer_verification": "science:shape;col=1;expect=peak"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q02",
@@ -90,31 +90,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "Based on the trend in Table 1, if the time the lamp had been lit had been 3 h, the voltage of the battery would most likely have been:",
+    "prompt": "Suppose a measurement had been made at a depth of 250 m. Based on Table 1, the salinity of the water would most likely have been:",
     "choices": [
       {
         "id": "A",
-        "text": "between 1.26 V and 1.39 V",
-        "rationale": "This is the interval for time between 4 h and 6 h."
+        "text": "between 34.45 g/kg and 34.73 g/kg",
+        "rationale": "Correct. 250 m lies between 200 m and 300 m, whose values are 34.45 and 34.73."
       },
       {
         "id": "B",
-        "text": "between 1.39 V and 1.48 V",
-        "rationale": "Correct. 3 h lies between 2 h and 4 h, whose values are 1.39 and 1.48."
+        "text": "between 34.73 g/kg and 34.90 g/kg",
+        "rationale": "These are the values at 300 m and at 400 m; the depth asked about is not between them."
       },
       {
         "id": "C",
-        "text": "above every listed value, greater than 1.48 V",
-        "rationale": "This is above every value in the table; the trend has no reason to jump there."
+        "text": "between 34.90 g/kg and 35.01 g/kg",
+        "rationale": "These are the values at 400 m and at 500 m; the depth asked about is not between them."
       },
       {
         "id": "D",
-        "text": "below every listed value, less than 0.92 V",
-        "rationale": "This is below every value in the table; the trend has no reason to jump there."
+        "text": "below 34.45 g/kg",
+        "rationale": "This is below every value in the table; the trend does not lead there."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "3 h falls between the rows for 2 h and 4 h; since the values change steadily, the result should fall between 1.39 and 1.48 V.",
+    "correct_choice": "A",
+    "explanation": "250 m falls between the rows for 200 m and 300 m; since the values change steadily, the result should fall between 34.45 and 34.73 g/kg.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
@@ -124,38 +124,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Battery Voltage Over Time",
+      "title": "Ocean Salinity and Depth",
       "table": {
-        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp.",
+        "caption": "Table 1. Salinity of seawater measured at several depths at one station.",
         "headers": [
-          "Time (h)",
-          "Voltage (V)"
+          "Depth (m)",
+          "Salinity (g/kg)"
         ],
         "rows": [
           [
-            "2",
-            "1.48"
+            "200",
+            "34.45"
           ],
           [
-            "4",
-            "1.39"
+            "300",
+            "34.73"
           ],
           [
-            "6",
-            "1.26"
+            "400",
+            "34.90"
           ],
           [
-            "8",
-            "1.11"
+            "500",
+            "35.01"
           ],
           [
-            "10",
-            "0.92"
+            "600",
+            "35.07"
           ]
         ]
       }
     },
-    "answer_verification": "science:interp_range;x=3;col=1"
+    "answer_verification": "science:interp_range;x=250;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q03",
@@ -169,31 +169,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "extrapolation",
-    "prompt": "If the trend in Table 1 continued, the stopping distance at a speed of 120 km/h would most likely be:",
+    "prompt": "Based on Table 1, if a measurement were made at a dissolved oxygen of 12 mg/L, the number of mayfly nymphs would most likely be:",
     "choices": [
       {
         "id": "A",
-        "text": "between 7.3 m and 67.5 m",
-        "rationale": "These are values from earlier rows; the trend has already moved past them."
+        "text": "below 6 nymphs",
+        "rationale": "This is below every value in the table; the trend does not lead there."
       },
       {
         "id": "B",
-        "text": "less than 7.3 m",
-        "rationale": "This is below the very first value; the data rise, not fall."
+        "text": "between 21 nymphs and 43 nymphs",
+        "rationale": "These are the values at 4 mg/L and at 6 mg/L; the dissolved oxygen asked about is not between them."
       },
       {
         "id": "C",
-        "text": "greater than 100.3 m",
-        "rationale": "Correct. The values rise with every row, so the next value should exceed the last one, 100.3 m."
+        "text": "above 111 nymphs",
+        "rationale": "Correct. 12 mg/L is past the last row, and the values rise toward it, so the result should be above 111 nymphs."
       },
       {
         "id": "D",
-        "text": "between 67.5 m and 100.3 m",
-        "rationale": "This would require the trend to reverse and fall back below the last value."
+        "text": "between 73 nymphs and 111 nymphs",
+        "rationale": "These are the values at 8 mg/L and at 10 mg/L; the dissolved oxygen asked about is not between them."
       }
     ],
     "correct_choice": "C",
-    "explanation": "Every step in speed raised the stopping distance, so one more step beyond 100 km/h should give a value greater than 100.3 m.",
+    "explanation": "12 mg/L is beyond every dissolved oxygen in the table. Toward that end the number of mayfly nymphs rises at every step, so the next value should be above 111 nymphs.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -203,38 +203,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Stopping Distance",
+      "title": "Dissolved Oxygen and Mayflies",
       "table": {
-        "caption": "Table 1. Distance needed for a car to stop from several speeds.",
+        "caption": "Table 1. Number of mayfly nymphs found in stream samples with several dissolved-oxygen levels.",
         "headers": [
-          "Speed (km/h)",
-          "Stopping distance (m)"
+          "Dissolved oxygen (mg/L)",
+          "Mayfly count (nymphs)"
         ],
         "rows": [
           [
-            "20",
-            "7.3"
+            "2",
+            "6"
           ],
           [
-            "40",
-            "21.0"
+            "4",
+            "21"
           ],
           [
-            "60",
-            "41.0"
+            "6",
+            "43"
           ],
           [
-            "80",
-            "67.5"
+            "8",
+            "73"
           ],
           [
-            "100",
-            "100.3"
+            "10",
+            "111"
           ]
         ]
       }
     },
-    "answer_verification": "science:beyond;col=1;expect=gt"
+    "answer_verification": "science:beyond;x=12;col=1;expect=gt"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q04",
@@ -248,31 +248,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "trend_shape",
-    "prompt": "Which of the following best describes the relationship between current and voltage shown in Figure 1?",
+    "prompt": "According to Figure 1, as the temperature of the mixture increases, the time to break down the starch:",
     "choices": [
       {
         "id": "A",
-        "text": "decreases",
-        "rationale": "The points would have to fall from left to right; they do not."
+        "text": "increases only",
+        "rationale": "This would need a graph in which each point is higher than the one to its left. Here the points come down to a lowest one and then climb."
       },
       {
         "id": "B",
-        "text": "increases",
-        "rationale": "Correct. Reading the points from left to right shows this pattern."
+        "text": "stays about the same",
+        "rationale": "This would need a graph in which the points stay at nearly one height, with no rise or fall that lasts. Here the points come down to a lowest one and then climb."
       },
       {
         "id": "C",
-        "text": "decreases, then increases",
-        "rationale": "The points would have to fall and then rise; they do not."
+        "text": "decreases only",
+        "rationale": "This would need a graph in which each point is lower than the one to its left. Here the points come down to a lowest one and then climb."
       },
       {
         "id": "D",
-        "text": "increases, then decreases",
-        "rationale": "The points keep climbing to the rightmost one; they never turn down."
+        "text": "decreases, then increases",
+        "rationale": "Correct. From left to right, the points come down to a lowest one and then climb."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Follow the points from left (small current) to right (large current): the voltage across the resistor increases.",
+    "correct_choice": "D",
+    "explanation": "Follow the points from left (small temperature) to right (large temperature): the points come down to a lowest one and then climb.",
     "estimated_time_seconds": 45,
     "tags": [
       "science",
@@ -282,37 +282,37 @@
     ],
     "stimulus": {
       "type": "figure",
-      "title": "Current and Voltage",
+      "title": "Temperature and Starch Digestion",
       "figure": {
         "kind": "scatter",
         "points": [
           [
-            0.3,
-            11.0
+            30.0,
+            4.5
           ],
           [
-            0.4,
-            14.6
+            35.0,
+            4.0
           ],
           [
-            0.5,
-            18.3
+            40.0,
+            4.2
           ],
           [
-            0.6,
-            21.9
+            45.0,
+            5.2
+          ],
+          [
+            50.0,
+            7.6
           ]
         ],
-        "xlabel": "Current (A)",
-        "ylabel": "Voltage (V)",
-        "caption": "Figure 1. Voltage (V) (vertical axis) versus Current (A) (horizontal axis). Each point is one trial.",
-        "line": {
-          "m": 36.4,
-          "b": 0.07
-        }
+        "xlabel": "Temperature (°C)",
+        "ylabel": "Time (min)",
+        "caption": "Figure 1. Time (min) (vertical axis) versus Temperature (°C) (horizontal axis). Each point is one trial."
       }
     },
-    "answer_verification": "science:fig_trend;expect=inc"
+    "answer_verification": "science:fig_trend;expect=valley"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q05",
@@ -326,31 +326,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Based on Table 1, what was the average rate of decrease in the blood glucose level as time went from 60 min to 90 min?",
+    "prompt": "Based on Table 1, what was the average rate of decrease in the pressure of the air as volume went from 40 mL to 50 mL?",
     "choices": [
       {
         "id": "A",
-        "text": "0.333 mg/dL per min",
-        "rationale": "Correct. Change in blood glucose ÷ change in time = 10 ÷ 30 ≈ 0.333."
+        "text": "30 kPa per mL",
+        "rationale": "This is the whole change in pressure; it still has to be divided by the change in volume, 10."
       },
       {
         "id": "B",
-        "text": "0.667 mg/dL per min",
-        "rationale": "This is twice the rate; recheck the division."
+        "text": "5.1 kPa per mL",
+        "rationale": "This is the rate between 30 mL and 40 mL."
       },
       {
         "id": "C",
-        "text": "0.167 mg/dL per min",
-        "rationale": "This is half the rate; recheck the division."
+        "text": "3 kPa per mL",
+        "rationale": "Correct. Change in pressure ÷ change in volume = 30 ÷ 10 ≈ 3."
       },
       {
         "id": "D",
-        "text": "10 mg/dL over the whole interval",
-        "rationale": "This is the total change in blood glucose, not divided by the change in time."
+        "text": "6 kPa per mL",
+        "rationale": "This is twice the rate; divide the change, 30, by 10."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Rate = Δblood glucose ÷ Δtime = (150 − 160) ÷ (90 − 60) ≈ −0.333 mg/dL per min. The minus sign means a decrease.",
+    "correct_choice": "C",
+    "explanation": "Rate = change in pressure ÷ change in volume = (120 − 150) ÷ (50 − 40) ≈ −3 kPa per mL. The minus sign means a decrease.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -360,38 +360,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Blood Glucose After a Meal",
+      "title": "Volume and Pressure of a Gas",
       "table": {
-        "caption": "Table 1. Blood glucose of a volunteer at several times after eating a meal.",
+        "caption": "Table 1. Pressure of the air in a closed syringe at several volumes.",
         "headers": [
-          "Time after meal (min)",
-          "Blood glucose (mg/dL)"
+          "Volume (mL)",
+          "Pressure (kPa)"
         ],
         "rows": [
           [
-            "15",
-            "126"
+            "20",
+            "301"
           ],
           [
             "30",
-            "149"
+            "201"
           ],
           [
-            "45",
-            "159"
-          ],
-          [
-            "60",
-            "160"
-          ],
-          [
-            "90",
+            "40",
             "150"
+          ],
+          [
+            "50",
+            "120"
           ]
         ]
       }
     },
-    "answer_verification": "science:rate;x1=60;x2=90;col=1"
+    "answer_verification": "science:rate;x1=40;x2=50;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q06",
@@ -405,31 +401,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the height of the dough increased as the proofing temperature increased up to which value, after which it decreased?",
+    "prompt": "According to Table 1, the percent of seeds that sprouted increased as the soaking time increased up to which value, after which it decreased?",
     "choices": [
       {
         "id": "A",
-        "text": "35 °C",
-        "rationale": "At this temperature the values were already falling, not at the turning point."
+        "text": "8 h",
+        "rationale": "Here the value is 57, and it is still rising."
       },
       {
         "id": "B",
-        "text": "30 °C",
-        "rationale": "Correct. The height of the dough rises to 9.3 cm here and falls in the next row."
+        "text": "12 h",
+        "rationale": "Correct. The percent of seeds that sprouted rises to 67% here and falls in the next row."
       },
       {
         "id": "C",
-        "text": "25 °C",
-        "rationale": "At this temperature the values were still rising, not at the turning point."
+        "text": "4 h",
+        "rationale": "Here the value is 42, and it is still rising."
       },
       {
         "id": "D",
-        "text": "The trend never reversed within the range tested",
-        "rationale": "The values rise to 9.3 and then fall, so the trend does reverse."
+        "text": "16 h",
+        "rationale": "Here the value is 63; it has already begun to fall."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The values rise down the column until 30 °C (9.3) and fall after it, so that is where the trend reverses.",
+    "explanation": "The values rise down the column until 12 h (67) and fall after it, so that is where the trend reverses.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -439,33 +435,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Proofing Temperature and Dough Rise",
+      "title": "Seed Soaking and Germination",
       "table": {
-        "caption": "Table 1. Height of bread dough after rising for one hour at several temperatures.",
+        "caption": "Table 1. Percent of radish seeds that sprouted after soaking for several lengths of time.",
         "headers": [
-          "Temperature (°C)",
-          "Dough height (cm)"
+          "Soaking time (h)",
+          "Seeds sprouted (%)"
         ],
         "rows": [
           [
-            "20",
-            "6.3"
+            "0",
+            "30"
           ],
           [
-            "25",
-            "8.9"
+            "4",
+            "42"
           ],
           [
-            "30",
-            "9.3"
+            "8",
+            "57"
           ],
           [
-            "35",
-            "6.8"
+            "12",
+            "67"
           ],
           [
-            "40",
-            "5.0"
+            "16",
+            "63"
           ]
         ]
       }
@@ -484,31 +480,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, as the temperature of the water increased, the mass of salt that dissolved:",
+    "prompt": "According to Table 1, as the treadmill speed increased, the heart rate:",
     "choices": [
       {
         "id": "A",
-        "text": "increased, by larger and larger amounts",
-        "rationale": "Correct. The row-to-row changes are 25, 35, 46, 58, which fits this description."
+        "text": "decreased by approximately the same amount for each step in speed",
+        "rationale": "The values rise down the column, the opposite direction."
       },
       {
         "id": "B",
         "text": "increased, but by smaller and smaller amounts",
-        "rationale": "The increases do not get steadily smaller down the column."
+        "rationale": "The changes from row to row (19, 19, 19, 19) are not steadily smaller."
       },
       {
         "id": "C",
-        "text": "increased by approximately the same amount for each step in water temperature",
-        "rationale": "The increases from row to row are not all about the same size."
+        "text": "decreased, but by smaller and smaller amounts",
+        "rationale": "The values rise down the column, the opposite direction."
       },
       {
         "id": "D",
-        "text": "decreased, by larger and larger amounts",
-        "rationale": "The values rise down the column; they never decrease."
+        "text": "increased by approximately the same amount for each step in speed",
+        "rationale": "Correct. The changes from row to row are 19, 19, 19, 19, which fits this description."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Compute the change between consecutive rows (25, 35, 46, 58). The mass of salt that dissolved increased, by larger and larger amounts.",
+    "correct_choice": "D",
+    "explanation": "Compute the change between consecutive rows (19, 19, 19, 19). The heart rate increased by approximately the same amount for each step in speed.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
@@ -518,38 +514,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Solubility and Temperature",
+      "title": "Exercise Intensity and Heart Rate",
       "table": {
-        "caption": "Table 1. Mass of a salt that dissolves in 100 g of water at several temperatures.",
+        "caption": "Table 1. Heart rate of a volunteer walking or running on a treadmill at several speeds.",
         "headers": [
-          "Water temperature (°C)",
-          "Mass dissolved (g)"
+          "Treadmill speed (km/h)",
+          "Heart rate (beats/min)"
         ],
         "rows": [
           [
-            "20",
-            "25"
-          ],
-          [
-            "40",
-            "50"
-          ],
-          [
-            "60",
+            "2",
             "85"
           ],
           [
-            "80",
-            "131"
+            "4",
+            "104"
           ],
           [
-            "100",
-            "189"
+            "6",
+            "123"
+          ],
+          [
+            "8",
+            "142"
+          ],
+          [
+            "10",
+            "161"
           ]
         ]
       }
     },
-    "answer_verification": "science:shape;col=1;expect=inc_acc"
+    "answer_verification": "science:shape;col=1;expect=inc_const"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q08",
@@ -563,31 +559,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "interpolation",
-    "prompt": "Suppose a trial had been run at a temperature of 16.5 °C. Based on Table 1, the chirping rate would most likely have been:",
+    "prompt": "Based on the trend in Table 1, if the air temperature had been 35°C, the tire pressure would most likely have been:",
     "choices": [
       {
         "id": "A",
-        "text": "above every listed value, greater than 163 chirps/min",
-        "rationale": "This is above every value in the table; the trend has no reason to jump there."
+        "text": "between 226.2 kPa and 236.7 kPa",
+        "rationale": "These are the values at 40°C and at 50°C; the temperature asked about is not between them."
       },
       {
         "id": "B",
-        "text": "between 74 chirps/min and 97 chirps/min",
-        "rationale": "Correct. 16.5 °C lies between 15 °C and 18 °C, whose values are 74 and 97."
+        "text": "below 205.3 kPa",
+        "rationale": "This is below every value in the table; the trend does not lead there."
       },
       {
         "id": "C",
-        "text": "below every listed value, less than 74 chirps/min",
-        "rationale": "This is below every value in the table; the trend has no reason to jump there."
+        "text": "between 215.8 kPa and 226.2 kPa",
+        "rationale": "Correct. 35°C lies between 30°C and 40°C, whose values are 215.8 and 226.2."
       },
       {
         "id": "D",
-        "text": "between 97 chirps/min and 119 chirps/min",
-        "rationale": "This is the interval for temperature between 18 °C and 21 °C."
+        "text": "between 205.3 kPa and 215.8 kPa",
+        "rationale": "These are the values at 20°C and at 30°C; the temperature asked about is not between them."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "16.5 °C falls between the rows for 15 °C and 18 °C; since the values change steadily, the result should fall between 74 and 97 chirps/min.",
+    "correct_choice": "C",
+    "explanation": "35°C falls between the rows for 30°C and 40°C; since the values change steadily, the result should fall between 215.8 and 226.2 kPa.",
     "estimated_time_seconds": 60,
     "tags": [
       "science",
@@ -597,38 +593,34 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Temperature and Cricket Chirps",
+      "title": "Temperature and Tire Pressure",
       "table": {
-        "caption": "Table 1. Number of chirps per minute made by a cricket at several air temperatures.",
+        "caption": "Table 1. Pressure in a sealed tire at several air temperatures.",
         "headers": [
           "Air temperature (°C)",
-          "Chirps per minute (chirps/min)"
+          "Pressure (kPa)"
         ],
         "rows": [
           [
-            "15",
-            "74"
+            "20",
+            "205.3"
           ],
           [
-            "18",
-            "97"
+            "30",
+            "215.8"
           ],
           [
-            "21",
-            "119"
+            "40",
+            "226.2"
           ],
           [
-            "24",
-            "141"
-          ],
-          [
-            "27",
-            "163"
+            "50",
+            "236.7"
           ]
         ]
       }
     },
-    "answer_verification": "science:interp_range;x=16.5;col=1"
+    "answer_verification": "science:interp_range;x=35;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q09",
@@ -641,73 +633,69 @@
     "difficulty": "easy",
     "version": "1.0.0",
     "question_type": "data_interpretation",
-    "subskill": "extrapolation",
-    "prompt": "Based on Table 1, if a trial were run in 2018, the length of the glacier would most likely be:",
+    "subskill": "interpolation",
+    "prompt": "Suppose a measurement had been made at a body mass of 25 g. Based on Table 1, the pitch of the song would most likely have been:",
     "choices": [
       {
         "id": "A",
-        "text": "between 12.26 km and 12.85 km",
-        "rationale": "These are values from earlier rows; the trend has already moved past them."
+        "text": "between 2.15 kHz and 2.41 kHz",
+        "rationale": "These are the values at 30 g and at 40 g; the body mass asked about is not between them."
       },
       {
         "id": "B",
-        "text": "greater than 12.85 km",
-        "rationale": "This is above the very first value; the data fall, not rise."
+        "text": "between 2.84 kHz and 3.75 kHz",
+        "rationale": "These are the values at 10 g and at 20 g; the body mass asked about is not between them."
       },
       {
         "id": "C",
-        "text": "less than 12.00 km",
-        "rationale": "Correct. The values fall with every row, so the next value should be below the last one, 12.00 km."
+        "text": "above 3.75 kHz",
+        "rationale": "This is above every value in the table; the trend does not lead there."
       },
       {
         "id": "D",
-        "text": "between 12.00 km and 12.26 km",
-        "rationale": "This would require the trend to reverse and climb back above the last value."
+        "text": "between 2.41 kHz and 2.84 kHz",
+        "rationale": "Correct. 25 g lies between 20 g and 30 g, whose values are 2.84 and 2.41."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "Every step in year lowered the length of the glacier, so one more step beyond 2016 should give a value less than 12.00 km.",
-    "estimated_time_seconds": 55,
+    "correct_choice": "D",
+    "explanation": "25 g falls between the rows for 20 g and 30 g; since the values change steadily, the result should fall between 2.41 and 2.84 kHz.",
+    "estimated_time_seconds": 60,
     "tags": [
       "science",
       "trends",
-      "extrapolate",
+      "interpolate",
       "family:tr_beyond_direction"
     ],
     "stimulus": {
       "type": "table",
-      "title": "Glacier Length Over Time",
+      "title": "Body Size and Song Pitch",
       "table": {
-        "caption": "Table 1. Length of a mountain glacier measured each summer.",
+        "caption": "Table 1. Average pitch of the song of several songbird species of different body mass.",
         "headers": [
-          "Year",
-          "Glacier length (km)"
+          "Body mass (g)",
+          "Song pitch (kHz)"
         ],
         "rows": [
           [
-            "2008",
-            "12.85"
+            "10",
+            "3.75"
           ],
           [
-            "2010",
-            "12.68"
+            "20",
+            "2.84"
           ],
           [
-            "2012",
-            "12.48"
+            "30",
+            "2.41"
           ],
           [
-            "2014",
-            "12.26"
-          ],
-          [
-            "2016",
-            "12.00"
+            "40",
+            "2.15"
           ]
         ]
       }
     },
-    "answer_verification": "science:beyond;col=1;expect=lt"
+    "answer_verification": "science:interp_range;x=25;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q10",
@@ -721,31 +709,31 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "trend_shape",
-    "prompt": "According to Figure 1, as the mass of sugar increases, the volume of carbon dioxide produced:",
+    "prompt": "Which of the following best describes the relationship between temperature and pressure shown in Figure 1? As temperature increases, pressure:",
     "choices": [
       {
         "id": "A",
-        "text": "decreases",
-        "rationale": "The points would have to fall from left to right; they do not."
+        "text": "stays about the same",
+        "rationale": "This would need a graph in which the points stay at nearly one height, with no rise or fall that lasts. Here each point is higher than the one to its left."
       },
       {
         "id": "B",
-        "text": "increases, then decreases",
-        "rationale": "The points keep climbing to the rightmost one; they never turn down."
+        "text": "decreases, then increases",
+        "rationale": "This would need a graph in which the points come down to a lowest one and then climb. Here each point is higher than the one to its left."
       },
       {
         "id": "C",
-        "text": "stays about the same",
-        "rationale": "The points change height clearly from left to right."
+        "text": "increases, then decreases",
+        "rationale": "This would need a graph in which the points climb to a highest one and then come down. Here each point is higher than the one to its left."
       },
       {
         "id": "D",
-        "text": "increases",
-        "rationale": "Correct. Reading the points from left to right shows this pattern."
+        "text": "increases only",
+        "rationale": "Correct. From left to right, each point is higher than the one to its left."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Follow the points from left (small sugar mass) to right (large sugar mass): the volume of carbon dioxide produced increases.",
+    "explanation": "Follow the points from left (small temperature) to right (large temperature): each point is higher than the one to its left.",
     "estimated_time_seconds": 45,
     "tags": [
       "science",
@@ -755,33 +743,37 @@
     ],
     "stimulus": {
       "type": "figure",
-      "title": "Sugar and Yeast Fermentation",
+      "title": "Temperature and Tire Pressure",
       "figure": {
         "kind": "scatter",
         "points": [
           [
-            4.0,
-            44.0
-          ],
-          [
-            6.0,
-            52.0
-          ],
-          [
-            8.0,
-            57.0
-          ],
-          [
             10.0,
-            61.0
+            209.9
+          ],
+          [
+            20.0,
+            220.9
+          ],
+          [
+            30.0,
+            231.9
+          ],
+          [
+            40.0,
+            242.9
+          ],
+          [
+            50.0,
+            253.9
           ]
         ],
-        "xlabel": "Sugar (g)",
-        "ylabel": "CO₂ produced (mL)",
-        "caption": "Figure 1. CO₂ produced (mL) (vertical axis) versus Sugar (g) (horizontal axis). Each point is one trial.",
+        "xlabel": "Air temperature (°C)",
+        "ylabel": "Pressure (kPa)",
+        "caption": "Figure 1. Pressure (kPa) (vertical axis) versus Air temperature (°C) (horizontal axis). Each point is one trial.",
         "line": {
-          "m": 2.8,
-          "b": 33.9
+          "m": 1.1,
+          "b": 198.9
         }
       }
     },
@@ -799,31 +791,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "Based on Table 1, what was the average rate of increase in the mass of soil eroded as slope angle went from 10° to 20°?",
+    "prompt": "Based on Table 1, what was the average rate of decrease in the voltage of the battery as time went from 0 h to 2 h?",
     "choices": [
       {
         "id": "A",
-        "text": "9.9 g per °",
-        "rationale": "This is half the rate; recheck the division."
+        "text": "28.6 V per h",
+        "rationale": "This divides the change in time by the change in voltage, which is upside down."
       },
       {
         "id": "B",
-        "text": "19.8 g per °",
-        "rationale": "Correct. Change in soil eroded ÷ change in slope angle = 198 ÷ 10 ≈ 19.8."
+        "text": "0.07 V per h",
+        "rationale": "This is the whole change in voltage; it still has to be divided by the change in time, 2."
       },
       {
         "id": "C",
-        "text": "39.6 g per °",
-        "rationale": "This is twice the rate; recheck the division."
+        "text": "0.0175 V per h",
+        "rationale": "This is half the rate; divide the change, 0.07, by 2."
       },
       {
         "id": "D",
-        "text": "198 g over the whole interval",
-        "rationale": "This is the total change in soil eroded, not divided by the change in slope angle."
+        "text": "0.035 V per h",
+        "rationale": "Correct. Change in voltage ÷ change in time = 0.07 ÷ 2 ≈ 0.035."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Rate = Δsoil eroded ÷ Δslope angle = (313 − 115) ÷ (20 − 10) ≈ 19.8 g per °.",
+    "correct_choice": "D",
+    "explanation": "Rate = change in voltage ÷ change in time = (1.52 − 1.59) ÷ (2 − 0) ≈ −0.035 V per h. The minus sign means a decrease.",
     "estimated_time_seconds": 70,
     "tags": [
       "science",
@@ -833,38 +825,38 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Slope and Soil Erosion",
+      "title": "Battery Voltage Over Time",
       "table": {
-        "caption": "Table 1. Mass of soil washed from trays set at several slope angles.",
+        "caption": "Table 1. Voltage of a battery after several hours of powering a lamp.",
         "headers": [
-          "Slope angle (°)",
-          "Soil eroded (g)"
+          "Time (h)",
+          "Voltage (V)"
         ],
         "rows": [
           [
-            "5",
-            "47"
+            "0",
+            "1.59"
           ],
           [
-            "10",
-            "115"
+            "2",
+            "1.52"
           ],
           [
-            "15",
-            "203"
+            "4",
+            "1.42"
           ],
           [
-            "20",
-            "313"
+            "6",
+            "1.28"
           ],
           [
-            "25",
-            "444"
+            "8",
+            "1.10"
           ]
         ]
       }
     },
-    "answer_verification": "science:rate;x1=10;x2=20;col=1"
+    "answer_verification": "science:rate;x1=0;x2=2;col=1"
   },
   {
     "question_id": "act-science-trends-extrapolation-easy-q12",
@@ -878,31 +870,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "trend_shape",
-    "prompt": "According to Table 1, the fuel efficiency increased as the steady speed of the car increased up to which value, after which it decreased?",
+    "prompt": "Based on Table 1, the trend in the activity of the enzyme reversed direction at approximately which pH?",
     "choices": [
       {
         "id": "A",
-        "text": "80 km/h",
-        "rationale": "At this speed the values were already falling, not at the turning point."
+        "text": "pH 9",
+        "rationale": "Here the value is 30; it has already begun to fall."
       },
       {
         "id": "B",
-        "text": "The trend never reversed within the range tested",
-        "rationale": "The values rise to 17.9 and then fall, so the trend does reverse."
+        "text": "pH 8",
+        "rationale": "Here the value is 74; it has already begun to fall."
       },
       {
         "id": "C",
-        "text": "70 km/h",
-        "rationale": "Correct. The fuel efficiency rises to 17.9 km/L here and falls in the next row."
+        "text": "pH 7",
+        "rationale": "Correct. The activity of the enzyme rises to 87 µmol/min here and falls in the next row."
       },
       {
         "id": "D",
-        "text": "60 km/h",
-        "rationale": "At this speed the values were still rising, not at the turning point."
+        "text": "pH 6",
+        "rationale": "Here the value is 47, and it is still rising."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The values rise down the column until 70 km/h (17.9) and fall after it, so that is where the trend reverses.",
+    "explanation": "The values rise down the column until pH 7 (87) and fall after it, so that is where the trend reverses.",
     "estimated_time_seconds": 55,
     "tags": [
       "science",
@@ -912,29 +904,33 @@
     ],
     "stimulus": {
       "type": "table",
-      "title": "Speed and Fuel Efficiency",
+      "title": "Enzyme Activity and pH",
       "table": {
-        "caption": "Table 1. Fuel efficiency of a car driven at several steady speeds.",
+        "caption": "Table 1. Activity of an enzyme in solutions of several pH values.",
         "headers": [
-          "Speed (km/h)",
-          "Fuel efficiency (km/L)"
+          "pH",
+          "Enzyme activity (µmol/min)"
         ],
         "rows": [
           [
-            "50",
-            "17.3"
+            "5",
+            "12"
           ],
           [
-            "60",
-            "17.8"
+            "6",
+            "47"
           ],
           [
-            "70",
-            "17.9"
+            "7",
+            "87"
           ],
           [
-            "80",
-            "17.6"
+            "8",
+            "74"
+          ],
+          [
+            "9",
+            "30"
           ]
         ]
       }

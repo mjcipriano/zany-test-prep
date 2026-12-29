@@ -18,7 +18,25 @@
       "accepted": [
         "196"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": 136,
+          "note": "This leaves out n."
+        },
+        {
+          "value": 108,
+          "note": "This counts only the ferry tickets."
+        },
+        {
+          "value": 244,
+          "note": "This counts the 48 twice."
+        },
+        {
+          "value": 60,
+          "note": "This is the value of n."
+        }
+      ]
     },
     "explanation": "The ferry tickets number n + 48, and the 48 are 4/9 of them. So n + 48 is 48 ÷ (4/9) = 108, and n = 60. The total is 136 + 60 = 196.",
     "estimated_time_seconds": 120,
@@ -205,31 +223,31 @@
     "version": "1.0.0",
     "question_type": "data_interpretation",
     "subskill": "multistep",
-    "prompt": "The table shows how many orders from two stores arrived on time or late. If the same share of the orders from store B had arrived on time as from store A, how many more orders from store B would have arrived on time?",
+    "prompt": "The table shows how many patients kept or missed their appointments at two clinics in a week. If the same share of clinic B's patients had kept their appointments as at clinic A, how many more patients would have kept their appointments at clinic B?",
     "choices": [
       {
         "id": "A",
-        "text": "9",
-        "rationale": "This compares the counts, but the totals are different."
+        "text": "64",
+        "rationale": "This compares the numbers in the “Missed” column."
       },
       {
         "id": "B",
-        "text": "39",
-        "rationale": "This compares the numbers in the “Late” column."
+        "text": "56",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "91",
-        "rationale": "This is the number store B would have in all. Take away the 72 it already has."
+        "text": "5",
+        "rationale": "This is a number for clinic A."
       },
       {
         "id": "D",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "78",
+        "rationale": "This is the number clinic B would have in all. Take away the 22 it already has."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Store A has 108 in all, and its share is 63/108 = 7/12. The same share of the 156 for store B is 91. It has 72, so the difference is 91 − 72 = 19.",
+    "correct_choice": "B",
+    "explanation": "Clinic A has 35 in all, and its share is 30/35 = 6/7. The same share of the 91 for clinic B is 78. It has 22, so the difference is 78 − 22 = 56.",
     "estimated_time_seconds": 120,
     "tags": [
       "multistep",
@@ -238,26 +256,26 @@
     "stimulus": {
       "type": "table",
       "table": {
-        "caption": "Orders at two places",
+        "caption": "Patients at two clinics",
         "headers": [
-          "Store",
-          "On time",
-          "Late"
+          "Clinic",
+          "Kept",
+          "Missed"
         ],
         "rows": [
           [
             "A",
-            "63",
-            "45"
+            "30",
+            "5"
           ],
           [
             "B",
-            "72",
-            "84"
+            "22",
+            "69"
           ]
         ]
       }
     },
-    "answer_verification": "19"
+    "answer_verification": "56"
   }
 ]

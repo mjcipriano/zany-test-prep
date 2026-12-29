@@ -10,39 +10,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (4x − 8)(2x − 9), what is the constant term?",
+    "subskill": "extrema_inflection",
+    "prompt": "A polynomial function p of degree 4 has exactly three local extrema: p(−4) = 4, p(−3) = 3 and p(4) = 8. What global extrema does p have?",
     "choices": [
       {
         "id": "A",
-        "text": "−52",
-        "rationale": "This is the coefficient of x, not the constant."
-      },
-      {
-        "id": "B",
-        "text": "−17",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "C",
-        "text": "72",
+        "text": "A global maximum of 8, and no global minimum",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "No global minimum and no global maximum",
+        "rationale": "That is so for a polynomial of odd degree. One of even degree always has a global minimum or a global maximum."
+      },
+      {
+        "id": "C",
+        "text": "A global maximum of 8 and a global minimum of 3",
+        "rationale": "3 is only a local minimum. The degree is even, and p decreases without bound at both ends."
+      },
+      {
         "id": "D",
-        "text": "8",
-        "rationale": "This is the coefficient of x², not the constant."
+        "text": "A global maximum of 4, and no global minimum",
+        "rationale": "4 is a local maximum, but 8 is greater."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The constant term is (−8)·(−9) = 72.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The value in the middle, 3, is the least of the three, so p rises, falls, rises and falls. Both ends go down without bound, so there is no global minimum. The highest point is at the greater of the two local maxima, 8.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "extrema",
+      "family:pl_extrema"
     ],
-    "answer_verification": "x2=8,x=-52,c=72"
+    "answer_verification": "A global maximum of 8, and no global minimum"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q02",
@@ -55,39 +55,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (8x² + 4x + 7) − (9x² + 3x − 3)?",
+    "subskill": "even_odd",
+    "prompt": "Which of these functions is even?",
     "choices": [
       {
         "id": "A",
-        "text": "x² − x − 10",
-        "rationale": "This subtracts in the wrong order."
+        "text": "f(x) = −2x⁶ + 2x⁴ + 7x",
+        "rationale": "The term 7x changes its sign when x does, and the other terms do not."
       },
       {
         "id": "B",
-        "text": "−x² + x + 10",
-        "rationale": "Correct."
+        "text": "f(x) = −2x⁵ + 2x⁴",
+        "rationale": "The powers 5 and 4 are not both even, so the function is neither even nor odd."
       },
       {
         "id": "C",
-        "text": "−x² + 7x + 4",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "f(x) = −2x⁶ + 2x³",
+        "rationale": "The powers 6 and 3 are not both even, so the function is neither even nor odd."
       },
       {
         "id": "D",
-        "text": "17x² + 7x + 4",
-        "rationale": "This adds instead of subtracting."
+        "text": "f(x) = −2x⁶ + 2x⁴ + 7",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −x² + x + 10.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "Every term of this function has an even power of x (a constant such as 7 counts as x⁰), so f(−x) = f(x).",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "symmetry",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "result [-1, 1, 10]"
+    "answer_verification": "f(x) = −2x⁶ + 2x⁴ + 7"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q03",
@@ -100,39 +100,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of 36x² − 225?",
+    "subskill": "long_division",
+    "prompt": "Which is equivalent to (4x² − x − 10)/(x − 2) for x ≠ 2?",
     "choices": [
       {
         "id": "A",
-        "text": "(6x + 30)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √225 = 15."
-      },
-      {
-        "id": "B",
-        "text": "(6x + 225)",
-        "rationale": "Take the square root of 225, which is 15."
-      },
-      {
-        "id": "C",
-        "text": "(6x + 15)",
+        "text": "4x + 7 + 4/(x − 2)",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "4x − 9 + 8/(x − 2)",
+        "rationale": "Subtract 4x·(x − 2) from the first two terms: −x + 8x = 7x."
+      },
+      {
+        "id": "C",
+        "text": "4x − 1 − 10/(x − 2)",
+        "rationale": "The first step of the division changes the x-term too."
+      },
+      {
         "id": "D",
-        "text": "(36x + 15)",
-        "rationale": "Take the square root of the leading coefficient as well."
+        "text": "4x + 7 − 4/(x − 2)",
+        "rationale": "Multiply back: (x − 2)(4x + 7) = 4x² − x − 14, which is 4 less than the numerator."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "36x² − 225 is a difference of squares: (6x + 15)(6x − 15).",
-    "estimated_time_seconds": 85,
+    "correct_choice": "A",
+    "explanation": "(x − 2)(4x + 7) = 4x² − x − 14, and 4 is left over: the remainder over the divisor.",
+    "estimated_time_seconds": 110,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "division",
+      "remainder",
+      "family:pl_division"
     ],
-    "answer_verification": "factor (6x + 15)"
+    "answer_verification": "4x + 7 + 4/(x − 2)"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q04",
@@ -144,40 +145,73 @@
     "lesson_id": "apprecalc-precalc-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 2, what is the value of (4x − 3)²?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table describes a polynomial function p. At what values of x does the graph of p have a point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "10",
-        "rationale": "Square the value; don't double it."
+        "text": "x = −4, x = −1 and x = 1",
+        "rationale": "At x = −4 only p changes direction. Its rate of change does not."
       },
       {
         "id": "B",
-        "text": "25",
-        "rationale": "Correct."
+        "text": "x = −4 only",
+        "rationale": "There p changes from increasing to decreasing or the reverse, so p has a local extremum."
       },
       {
         "id": "C",
-        "text": "−25",
-        "rationale": "A square is never negative."
+        "text": "x = −1 and x = 1",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "73",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "x = −4 and x = 1",
+        "rationale": "Look at the last column. A point of inflection is where its entry changes."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "4(2) − 3 = 5, and (5)² = 25.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "C",
+    "explanation": "The rate of change of p switches between increasing and decreasing at x = −1 and x = 1, so the concavity changes there. At x = −4 p has a local extremum.",
+    "estimated_time_seconds": 90,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "inflection",
+      "family:pl_inflection"
     ],
-    "answer_verification": "val=25"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Behavior of p",
+        "headers": [
+          "Interval",
+          "p is",
+          "Its rate of change is"
+        ],
+        "rows": [
+          [
+            "x < −4",
+            "increasing",
+            "decreasing"
+          ],
+          [
+            "−4 < x < −1",
+            "decreasing",
+            "decreasing"
+          ],
+          [
+            "−1 < x < 1",
+            "decreasing",
+            "increasing"
+          ],
+          [
+            "x > 1",
+            "decreasing",
+            "decreasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "x = −1 and x = 1"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q05",
@@ -190,39 +224,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x − 3)²?",
+    "subskill": "zeros_and_factors",
+    "prompt": "A polynomial function p of degree 10 has real coefficients. Its only real zeros are 2 with multiplicity 2, −2 with multiplicity 3 and −4 with multiplicity 1. Counting multiplicities, how many nonreal zeros does p have?",
     "choices": [
       {
         "id": "A",
-        "text": "x² + 9",
-        "rationale": "(p + q)² has a middle term 2pq."
+        "text": "3",
+        "rationale": "Nonreal zeros come in conjugate pairs, so their number is even."
       },
       {
         "id": "B",
-        "text": "x² − 6x − 9",
-        "rationale": "The last term is q², which is positive."
+        "text": "2",
+        "rationale": "That is the number of conjugate pairs. Each pair is two zeros."
       },
       {
         "id": "C",
-        "text": "x² − 3x + 9",
-        "rationale": "The middle term is 2·p·q, not p·q."
+        "text": "4",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "x² − 6x + 9",
-        "rationale": "Correct."
+        "text": "0",
+        "rationale": "Counting multiplicities, a polynomial of degree 10 has 10 complex zeros, and only 6 are named."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(x − 3)² = (x − 3)(x − 3) = x² − 6x + 9.",
+    "correct_choice": "C",
+    "explanation": "Counting multiplicities, there are 10 complex zeros. The real ones make 2 + 3 + 1 = 6, which leaves 4.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "square",
-      "family:poly_product_coeff"
+      "zeros",
+      "complex",
+      "family:pl_zeros"
     ],
-    "answer_verification": "x² − 6x + 9"
+    "answer_verification": "4"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q06",
@@ -235,39 +270,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (x² + 2x − 3) ÷ (x − 1) for x ≠ 1?",
+    "subskill": "binomial_theorem",
+    "prompt": "What is the coefficient of x in the expansion of (x + 3)⁴?",
     "choices": [
       {
         "id": "A",
-        "text": "x − 3",
-        "rationale": "Check the sign: the other factor's root is −3."
+        "text": "27",
+        "rationale": "That leaves out the number 4 from Pascal's triangle."
       },
       {
         "id": "B",
-        "text": "x + 3",
-        "rationale": "Correct."
+        "text": "−108",
+        "rationale": "Every factor of the term is positive."
       },
       {
         "id": "C",
-        "text": "x + 2",
-        "rationale": "Factor the trinomial; the quotient is the other factor."
+        "text": "4",
+        "rationale": "That is only the number from Pascal's triangle. The 3 has a power too."
       },
       {
         "id": "D",
-        "text": "x − 1",
-        "rationale": "That is the divisor itself."
+        "text": "108",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "x² + 2x − 3 = (x − 1)(x + 3), so dividing by (x − 1) leaves x + 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "D",
+    "explanation": "The row for the power 4 is 1, 4, 6, 4, 1. The term is 4·x·3³, and 4·27 = 108.",
+    "estimated_time_seconds": 90,
     "tags": [
       "polynomials",
-      "division",
-      "family:poly_divide"
+      "binomial",
+      "family:pl_binomial"
     ],
-    "answer_verification": "x + 3"
+    "answer_verification": "108"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q07",
@@ -279,40 +314,73 @@
     "lesson_id": "apprecalc-precalc-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "How many distinct real zeros does the function f(x) = x(x + 1)²(x + 4) have?",
+    "question_type": "data_interpretation",
+    "subskill": "constant_differences",
+    "prompt": "The table gives values of a function f at equally spaced inputs. What type of function models f?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "Quartic",
+        "rationale": "The second differences are constant already, so the degree is only 2."
       },
       {
         "id": "B",
-        "text": "2",
-        "rationale": "Don't forget the factor x, which gives the zero 0."
+        "text": "Exponential",
+        "rationale": "The quotients of neighboring outputs are not equal."
       },
       {
         "id": "C",
-        "text": "1",
-        "rationale": "Each distinct factor gives a zero."
+        "text": "Quadratic",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "The repeated factor (x + 1)² gives one zero, not two."
+        "text": "Cubic",
+        "rationale": "The second differences are constant already, so the degree is only 2."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The zeros are 0, −1 (repeated), and −4: 3 distinct zeros.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "C",
+    "explanation": "The second differences are constant (−8), and the first differences are not. That marks a polynomial of degree 2.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "zeros",
-      "family:poly_zeros"
+      "differences",
+      "table",
+      "family:pl_differences"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Values of f",
+        "headers": [
+          "x",
+          "f(x)"
+        ],
+        "rows": [
+          [
+            "−1",
+            "−2"
+          ],
+          [
+            "1",
+            "−4"
+          ],
+          [
+            "3",
+            "−14"
+          ],
+          [
+            "5",
+            "−32"
+          ],
+          [
+            "7",
+            "−58"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "Quadratic"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q08",
@@ -325,39 +393,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "In the expansion of (5x + 9)(5x + 9), what is the constant term?",
+    "subskill": "extrema_inflection",
+    "prompt": "A polynomial function p of degree 4 has exactly three local extrema: p(−4) = −3, p(−2) = 5 and p(−1) = 0. What global extrema does p have?",
     "choices": [
       {
         "id": "A",
-        "text": "18",
-        "rationale": "Multiply the constants; don't add them."
-      },
-      {
-        "id": "B",
-        "text": "25",
-        "rationale": "This is the coefficient of x², not the constant."
-      },
-      {
-        "id": "C",
-        "text": "81",
+        "text": "A global minimum of −3, and no global maximum",
         "rationale": "Correct."
       },
       {
+        "id": "B",
+        "text": "A global minimum of −3 and a global maximum of 5",
+        "rationale": "5 is only a local maximum. The degree is even, and p increases without bound at both ends."
+      },
+      {
+        "id": "C",
+        "text": "A global minimum of 0, and no global maximum",
+        "rationale": "0 is a local minimum, but −3 is less."
+      },
+      {
         "id": "D",
-        "text": "90",
-        "rationale": "This is the coefficient of x, not the constant."
+        "text": "A global maximum of 5, and no global minimum",
+        "rationale": "5 is only a local maximum, because p increases without bound at both ends."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The constant term is (9)·(9) = 81.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "The value in the middle, 5, is the greatest of the three, so p falls, rises, falls and rises. Both ends go up without bound, so there is no global maximum. The lowest point is at the smaller of the two local minima, −3.",
+    "estimated_time_seconds": 100,
     "tags": [
       "polynomials",
-      "foil",
-      "family:poly_expand"
+      "extrema",
+      "family:pl_extrema"
     ],
-    "answer_verification": "x2=25,x=90,c=81"
+    "answer_verification": "A global minimum of −3, and no global maximum"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q09",
@@ -370,39 +438,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x² + 7x − 5) − (7x² − x − 2)?",
+    "subskill": "even_odd",
+    "prompt": "Which of these functions is odd?",
     "choices": [
       {
         "id": "A",
-        "text": "11x² + 6x − 7",
-        "rationale": "This adds instead of subtracting."
+        "text": "f(x) = x³ + 2x",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "3x² − 8x + 3",
-        "rationale": "This subtracts in the wrong order."
+        "text": "f(x) = x² + 2x",
+        "rationale": "The powers 2 and 1 are not both odd, so the function is neither even nor odd."
       },
       {
         "id": "C",
-        "text": "−3x² + 6x − 7",
-        "rationale": "The minus sign must be distributed to every term, not just the first."
+        "text": "f(x) = x² + 2x⁴",
+        "rationale": "This function is even."
       },
       {
         "id": "D",
-        "text": "−3x² + 8x − 3",
-        "rationale": "Correct."
+        "text": "f(x) = x³ + 2x²",
+        "rationale": "The powers 3 and 2 are not both odd, so the function is neither even nor odd."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "Distribute the minus sign to every term of the second polynomial, then combine: −3x² + 8x − 3.",
-    "estimated_time_seconds": 80,
+    "correct_choice": "A",
+    "explanation": "Every term of this function has an odd power of x, so f(−x) = −f(x).",
+    "estimated_time_seconds": 60,
     "tags": [
       "polynomials",
-      "add-subtract",
-      "family:poly_add_sub"
+      "symmetry",
+      "family:pl_even_odd"
     ],
-    "answer_verification": "result [-3, 8, -3]"
+    "answer_verification": "f(x) = x³ + 2x"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q10",
@@ -415,39 +483,40 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which of the following is a factor of x² − 324?",
+    "subskill": "long_division",
+    "prompt": "Which is equivalent to (2x² − 17x + 33)/(x − 5) for x ≠ 5?",
     "choices": [
       {
         "id": "A",
-        "text": "(x + 324)",
-        "rationale": "Take the square root of 324, which is 18."
+        "text": "2x − 27 + 168/(x − 5)",
+        "rationale": "Subtract 2x·(x − 5) from the first two terms: −17x + 10x = −7x."
       },
       {
         "id": "B",
-        "text": "(x + 18)",
+        "text": "2x − 7 − 2/(x − 5)",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "(x + 36)",
-        "rationale": "a² − b² = (a + b)(a − b); b is √324 = 18."
+        "text": "2x − 7 + 2/(x − 5)",
+        "rationale": "Multiply back: (x − 5)(2x − 7) = 2x² − 17x + 35, which is 2 more than the numerator."
       },
       {
         "id": "D",
-        "text": "(x + 18)²",
-        "rationale": "A difference of squares has two different factors, not a square."
+        "text": "2x − 17 + 33/(x − 5)",
+        "rationale": "The first step of the division changes the x-term too."
       }
     ],
     "correct_choice": "B",
-    "explanation": "x² − 324 is a difference of squares: (x + 18)(x − 18).",
-    "estimated_time_seconds": 85,
+    "explanation": "(x − 5)(2x − 7) = 2x² − 17x + 35, and −2 is left over: the remainder over the divisor.",
+    "estimated_time_seconds": 110,
     "tags": [
       "polynomials",
-      "factoring",
-      "family:poly_factor"
+      "division",
+      "remainder",
+      "family:pl_division"
     ],
-    "answer_verification": "factor (x + 18)"
+    "answer_verification": "2x − 7 − 2/(x − 5)"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q11",
@@ -459,40 +528,73 @@
     "lesson_id": "apprecalc-precalc-polynomials-medium",
     "difficulty": "medium",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "If x = 3, what is the value of (3x − 8)²?",
+    "question_type": "data_interpretation",
+    "subskill": "extrema_inflection",
+    "prompt": "The table describes a polynomial function p. At what values of x does the graph of p have a point of inflection?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Square the value; don't double it."
+        "text": "x = 0 and x = 8",
+        "rationale": "Correct."
       },
       {
         "id": "B",
-        "text": "145",
-        "rationale": "(p + q)² = p² + 2pq + q²; the middle term is missing."
+        "text": "x = −1 and x = 8",
+        "rationale": "Look at the last column. A point of inflection is where its entry changes."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "A square is never negative."
+        "text": "x = −1 only",
+        "rationale": "There p changes from increasing to decreasing or the reverse, so p has a local extremum."
       },
       {
         "id": "D",
-        "text": "1",
-        "rationale": "Correct."
+        "text": "x = −1, x = 0 and x = 8",
+        "rationale": "At x = −1 only p changes direction. Its rate of change does not."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "3(3) − 8 = 1, and (1)² = 1.",
-    "estimated_time_seconds": 75,
+    "correct_choice": "A",
+    "explanation": "The rate of change of p switches between increasing and decreasing at x = 0 and x = 8, so the concavity changes there. At x = −1 p has a local extremum.",
+    "estimated_time_seconds": 90,
     "tags": [
       "polynomials",
-      "evaluate",
-      "family:poly_evaluate"
+      "inflection",
+      "family:pl_inflection"
     ],
-    "answer_verification": "val=1"
+    "stimulus": {
+      "type": "table",
+      "table": {
+        "caption": "Behavior of p",
+        "headers": [
+          "Interval",
+          "p is",
+          "Its rate of change is"
+        ],
+        "rows": [
+          [
+            "x < −1",
+            "decreasing",
+            "increasing"
+          ],
+          [
+            "−1 < x < 0",
+            "increasing",
+            "increasing"
+          ],
+          [
+            "0 < x < 8",
+            "increasing",
+            "decreasing"
+          ],
+          [
+            "x > 8",
+            "increasing",
+            "increasing"
+          ]
+        ]
+      }
+    },
+    "answer_verification": "x = 0 and x = 8"
   },
   {
     "question_id": "apprecalc-precalc-polynomials-medium-q12",
@@ -505,38 +607,39 @@
     "difficulty": "medium",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "operations",
-    "prompt": "Which of the following is equivalent to (4x − 4)²?",
+    "subskill": "zeros_and_factors",
+    "prompt": "A polynomial function p of degree 9 has real coefficients. Its only real zeros are −7 with multiplicity 2, 7 with multiplicity 3 and −2 with multiplicity 2. Counting multiplicities, how many nonreal zeros does p have?",
     "choices": [
       {
         "id": "A",
-        "text": "16x² − 16x + 16",
-        "rationale": "The middle term is 2·p·q, not p·q."
+        "text": "7",
+        "rationale": "That is the number of real zeros, counted with multiplicity."
       },
       {
         "id": "B",
-        "text": "16x² − 32x + 16",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "Count each real zero with its multiplicity."
       },
       {
         "id": "C",
-        "text": "16x² + 16",
-        "rationale": "(p + q)² has a middle term 2pq."
+        "text": "9",
+        "rationale": "That is the number of all complex zeros, the real ones included."
       },
       {
         "id": "D",
-        "text": "16x² − 32x − 16",
-        "rationale": "The last term is q², which is positive."
+        "text": "2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "(4x − 4)² = (4x − 4)(4x − 4) = 16x² − 32x + 16.",
+    "correct_choice": "D",
+    "explanation": "Counting multiplicities, there are 9 complex zeros. The real ones make 2 + 3 + 2 = 7, which leaves 2.",
     "estimated_time_seconds": 80,
     "tags": [
       "polynomials",
-      "square",
-      "family:poly_product_coeff"
+      "zeros",
+      "complex",
+      "family:pl_zeros"
     ],
-    "answer_verification": "16x² − 32x + 16"
+    "answer_verification": "2"
   }
 ]

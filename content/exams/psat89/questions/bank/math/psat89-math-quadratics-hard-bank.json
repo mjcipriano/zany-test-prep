@@ -10,40 +10,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The graph of y = 2(x + 5)(x + 7) in the xy-plane has its vertex at (h, k). What is the value of k?",
+    "subskill": "roots",
+    "prompt": "What are the solutions to x² − 5x + 5 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Sign slip."
+        "text": "x = (−5 ± √5)/2",
+        "rationale": "The formula begins with −b."
       },
       {
         "id": "B",
-        "text": "70",
-        "rationale": "That is the y-intercept, not the vertex's y-coordinate."
+        "text": "x = (−5 ± √45)/2",
+        "rationale": "The formula begins with −b. Under the root is b² − 4ac."
       },
       {
         "id": "C",
-        "text": "−2",
-        "rationale": "Correct."
+        "text": "x = (5 ± √45)/2",
+        "rationale": "Under the root is b² − 4ac."
       },
       {
         "id": "D",
-        "text": "−6",
-        "rationale": "That is h, not k."
+        "text": "x = (5 ± √5)/2",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "h is midway between the intercepts: h = −6; k = 2(−6 − (−5))(−6 − (−7)) = −2.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "D",
+    "explanation": "By the quadratic formula, b² − 4ac = 25 − 4·1·5 = 5, so x = (5 ± √5)/2.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "intercepts",
-      "vertex",
-      "family:q_intercepts"
+      "formula",
+      "family:qs_solve"
     ],
-    "answer_verification": "h=-6,k=-2"
+    "answer_verification": "x = (5 ± √5)/2"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0002",
@@ -57,23 +56,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "What is the positive solution to the equation x² + 4x − 32 = 0?",
+    "prompt": "What is one possible value of x if x² − 3x = 10?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": 5,
       "accepted": [
-        "4"
+        "5",
+        "-2"
       ],
-      "tolerance": 0.0
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -5,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": 2,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": 3,
+          "note": "This is the sum of the two solutions."
+        }
+      ]
     },
-    "explanation": "Factor: (x − 4)(x + 8) = 0, so the positive solution is 4.",
-    "estimated_time_seconds": 85,
+    "explanation": "Write the equation as x² − 3x − 10 = 0. It factors as (x − 5)(x + 2) = 0, so x = 5 or x = −2. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
+      "factoring",
       "grid-in",
-      "family:q_gridin"
+      "several-answers",
+      "family:ty_one_root"
     ],
-    "answer_verification": "x=4"
+    "answer_verification": "answer=5 or -2"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0003",
@@ -87,38 +103,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "roots",
-    "prompt": "What is the lesser of the two solutions to x² − 4x − 12 = 0?",
+    "prompt": "The graph of y = (x − 5)(x + 7) in the xy-plane crosses the y-axis at (0, c). What is the value of c?",
     "choices": [
       {
         "id": "A",
-        "text": "2",
-        "rationale": "Check the signs when reading roots from the factors."
+        "text": "5",
+        "rationale": "That is an x-intercept, not the y-intercept."
       },
       {
         "id": "B",
-        "text": "6",
-        "rationale": "That is the other root."
+        "text": "−2",
+        "rationale": "That is the sum of the x-intercepts."
       },
       {
         "id": "C",
-        "text": "−2",
-        "rationale": "Correct."
+        "text": "35",
+        "rationale": "(−5)(7) is −35, not 35."
       },
       {
         "id": "D",
-        "text": "−12",
-        "rationale": "That is the product/sum of the roots, not what was asked."
+        "text": "−35",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "The expression factors as (x − (−2))(x − (6)) = 0, so x = −2 or x = 6; the lesser of the two solutions is −2.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "Set x = 0: y = (−5)(7) = −35.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "factoring",
-      "family:q_roots"
+      "intercepts",
+      "family:q_intercepts"
     ],
-    "answer_verification": "val=-2"
+    "answer_verification": "roots 5,-7"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0004",
@@ -131,39 +147,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which equation has solutions x = −6 and x = 5?",
+    "subskill": "roots",
+    "prompt": "What is the greater of the two solutions to the equation 5x² − 9x + 4 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "x² − x + 30 = 0",
-        "rationale": "Both the x-coefficient and the constant have the wrong sign."
+        "text": "9/5",
+        "rationale": "That is the sum of the two solutions."
       },
       {
         "id": "B",
-        "text": "x² + x + 30 = 0",
-        "rationale": "The constant is the product of the roots, including its sign."
+        "text": "1",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "x² − x − 30 = 0",
-        "rationale": "The x-coefficient is −(sum of roots); the sign is wrong."
+        "text": "4/5",
+        "rationale": "That is the other solution."
       },
       {
         "id": "D",
-        "text": "x² + x − 30 = 0",
-        "rationale": "Correct."
+        "text": "5/4",
+        "rationale": "5x − 4 is 0 at x = 4/5, not at x = 5/4."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "(x − (−6))(x − (5)) = x² + x − 30, since the sum of the roots is −1 and their product is −30.",
+    "correct_choice": "B",
+    "explanation": "Factor: (5x − 4)(x − 1) = 0, so x = 4/5 or x = 1. Then the greater of the two solutions is 1.",
     "estimated_time_seconds": 85,
     "tags": [
       "quadratics",
       "factoring",
-      "family:q_equivalent_form"
+      "family:q_roots"
     ],
-    "answer_verification": "roots -6,5"
+    "answer_verification": "val=1"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0005",
@@ -176,39 +192,203 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the product of the solutions to x² + 5x − 6 = 0?",
+    "subskill": "factoring",
+    "prompt": "Which equation could define the parabola shown in the xy-plane?",
     "choices": [
       {
         "id": "A",
-        "text": "−6",
-        "rationale": "Correct."
+        "text": "y = (x + 1)(x + 3)",
+        "rationale": "This has both faults: the wrong x-intercepts, and it opens the other way."
       },
       {
         "id": "B",
-        "text": "−11",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "y = −(x + 1)(x + 3)",
+        "rationale": "This graph meets the x-axis at −1 and −3. The factor of 1 is x − 1."
       },
       {
         "id": "C",
-        "text": "−7",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "y = −(x − 1)(x − 3)",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−14",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "y = (x − 1)(x − 3)",
+        "rationale": "This parabola opens upward. The one shown opens downward."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The expression factors as (x − (−6))(x − (1)) = 0, so x = −6 or x = 1; the product of the solutions is −6.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "C",
+    "explanation": "The graph meets the x-axis at 1 and 3, which gives the factors x − 1 and x − 3. It opens downward, and at x = 2 the value is 1, as the graph shows.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "factoring",
-      "family:q_roots"
+      "graph",
+      "equation",
+      "family:sg_parabola"
     ],
-    "answer_verification": "val=-6"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1.32,
+                -10
+              ],
+              [
+                -1.25,
+                -9.56
+              ],
+              [
+                -1,
+                -8
+              ],
+              [
+                -0.75,
+                -6.56
+              ],
+              [
+                -0.5,
+                -5.25
+              ],
+              [
+                -0.25,
+                -4.06
+              ],
+              [
+                0,
+                -3
+              ],
+              [
+                0.25,
+                -2.06
+              ],
+              [
+                0.5,
+                -1.25
+              ],
+              [
+                0.75,
+                -0.56
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1.25,
+                0.44
+              ],
+              [
+                1.5,
+                0.75
+              ],
+              [
+                1.75,
+                0.94
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2.25,
+                0.94
+              ],
+              [
+                2.5,
+                0.75
+              ],
+              [
+                2.75,
+                0.44
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3.25,
+                -0.56
+              ],
+              [
+                3.5,
+                -1.25
+              ],
+              [
+                3.75,
+                -2.06
+              ],
+              [
+                4,
+                -3
+              ],
+              [
+                4.25,
+                -4.06
+              ],
+              [
+                4.5,
+                -5.25
+              ],
+              [
+                4.75,
+                -6.56
+              ],
+              [
+                5,
+                -8
+              ],
+              [
+                5.25,
+                -9.56
+              ],
+              [
+                5.32,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1.32, −10), up to a high point at (2, 1), then down to (5.32, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y = −(x − 1)(x − 3)"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0006",
@@ -220,40 +400,40 @@
     "lesson_id": "psat89-math-quadratics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
+    "question_type": "multi_step_math",
     "subskill": "roots",
-    "prompt": "What is the sum of the solutions to x² − 81 = 0?",
+    "prompt": "Two consecutive positive integers have a product of 2,652. What is the greater of the two?",
     "choices": [
       {
         "id": "A",
-        "text": "−9",
-        "rationale": "That is the other root."
+        "text": "51",
+        "rationale": "That is the smaller integer."
       },
       {
         "id": "B",
-        "text": "0",
-        "rationale": "Correct."
+        "text": "1,326",
+        "rationale": "The integers multiply to 2,652; halving isn't the way."
       },
       {
         "id": "C",
-        "text": "−81",
-        "rationale": "That is the product/sum of the roots, not what was asked."
+        "text": "53",
+        "rationale": "Check: 52·53 ≠ 2,652."
       },
       {
         "id": "D",
-        "text": "−3",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "52",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "The expression factors as (x − (−9))(x − (9)) = 0, so x = −9 or x = 9; the sum of the solutions is 0.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "D",
+    "explanation": "n(n + 1) = 2,652 → n² + n − 2,652 = 0 → (n − 51)(n + 52) = 0 → n = 51; the larger is 52.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "factoring",
-      "family:q_roots"
+      "word-problem",
+      "family:q_word"
     ],
-    "answer_verification": "val=0"
+    "answer_verification": "val=52"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0007",
@@ -266,43 +446,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "student_produced",
-    "subskill": "vertex",
-    "prompt": "A ball is thrown upward, and its height above the ground, in feet, t seconds after it is thrown is given by h(t) = −16t² + 96t. What is the maximum height, in feet, the ball reaches?",
+    "subskill": "roots",
+    "prompt": "A rectangular garden measures 18 feet by 4 feet and is surrounded by a path of uniform width. If the garden and path together cover 120 square feet, what is the width of the path, in feet?",
     "answer": {
       "type": "numeric",
-      "value": 144,
+      "value": 1,
       "accepted": [
-        "144"
+        "1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 160,
-          "note": "Include the initial height in the maximum."
+          "value": 0.5,
+          "note": "This halves the width once too often."
         },
         {
-          "value": 3,
-          "note": "That is the time of the peak, not the height."
+          "value": 48,
+          "note": "That is the area of the path in square feet."
         },
         {
-          "value": 96,
-          "note": "Substitute the vertex time, not t = 1."
-        },
-        {
-          "value": 6,
-          "note": "That is when the ball lands."
+          "value": 2,
+          "note": "That is how much the path adds to the length. It lies on both sides, so its width is half of that."
         }
       ]
     },
-    "explanation": "The vertex is at t = −b/(2a) = 96/32 = 3; h(3) = 144 feet.",
+    "explanation": "(18 + 2x)(4 + 2x) = 120 → 4x² + 44x + 72 = 120 → 4x² + 44x − 48 = 0 → x = 1.",
     "estimated_time_seconds": 110,
     "tags": [
       "quadratics",
-      "model",
+      "word-problem",
       "grid-in",
-      "family:ty_q_projectile"
+      "family:ty_q_word"
     ],
-    "answer_verification": "peak t=3 h=144 ground t=6"
+    "answer_verification": "x=1"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0008",
@@ -315,39 +491,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The graph of y = x² + 14x + 55 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "subskill": "roots",
+    "prompt": "What are the solutions to x² + 8x + 3 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "6",
-        "rationale": "That is the y-coordinate of the vertex."
+        "text": "x = 4 ± √19",
+        "rationale": "The square is (x + 4)², so x = −4 plus or minus the root. Move 3 across with the opposite sign, then add 16."
       },
       {
         "id": "B",
-        "text": "7",
-        "rationale": "x = −b/(2a); watch the sign."
+        "text": "x = −4 ± √19",
+        "rationale": "Move 3 across with the opposite sign, then add 16."
       },
       {
         "id": "C",
-        "text": "−7",
+        "text": "x = −4 ± √13",
         "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−14",
-        "rationale": "Divide by 2a, not a."
+        "text": "x = 4 ± √13",
+        "rationale": "The square is (x + 4)², so x = −4 plus or minus the root."
       }
     ],
     "correct_choice": "C",
-    "explanation": "The vertex is at x = −b/(2a) = −14/(2) = −7.",
-    "estimated_time_seconds": 95,
+    "explanation": "Complete the square: x² + 8x + 16 = 13, so (x + 4)² = 13 and x = −4 ± √13.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "vertex",
-      "family:q_vertex"
+      "formula",
+      "family:qs_solve"
     ],
-    "answer_verification": "vertex (-7,6)"
+    "answer_verification": "x = −4 ± √13"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0009",
@@ -361,38 +537,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vertex",
-    "prompt": "The graph of y = x² − 12x + 39 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "prompt": "The graph of y = x² − 4x in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "That is the y-coordinate of the vertex."
+        "text": "4",
+        "rationale": "This divides 4 by 1. It has to be divided by 2·1 = 2."
       },
       {
         "id": "B",
-        "text": "6",
+        "text": "2",
         "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−6",
-        "rationale": "x = −b/(2a); watch the sign."
+        "text": "−2",
+        "rationale": "The sign is wrong: 4/2 is 2."
       },
       {
         "id": "D",
-        "text": "12",
-        "rationale": "Divide by 2a, not a."
+        "text": "−4",
+        "rationale": "That is the y-coordinate of the vertex."
       }
     ],
     "correct_choice": "B",
-    "explanation": "The vertex is at x = −b/(2a) = 12/(2) = 6.",
+    "explanation": "The vertex is at x = −b/(2a) = 4/2 = 2.",
     "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
       "vertex",
       "family:q_vertex"
     ],
-    "answer_verification": "vertex (6,3)"
+    "answer_verification": "vertex (2,-4)"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0010",
@@ -406,34 +582,41 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "A rectangular garden measures 16 feet by 7 feet and is surrounded by a path of uniform width. If the garden and path together cover 360 square feet, what is the width of the path, in feet?",
+    "prompt": "2x² + 19x = −44\nWhat is one solution to the given equation?",
     "answer": {
       "type": "numeric",
-      "value": 4,
+      "value": -4,
       "accepted": [
-        "4"
+        "-4",
+        "-11/2",
+        "-5.5"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 5,
-          "note": "Check: (26)(17) ≠ 360."
+          "value": 5.5,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
         },
         {
-          "value": 8,
-          "note": "The path adds 2x to each dimension, but its width is x."
+          "value": 4,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": -11,
+          "note": "Divide by 2 as well: the factor is 2x + 11."
         }
       ]
     },
-    "explanation": "(16 + 2x)(7 + 2x) = 360 → 4x² + 46x + 112 = 360 → 4x² + 46x − 248 = 0 → x = 4.",
+    "explanation": "Write the equation as 2x² + 19x + 44 = 0. It factors as (2x + 11)(x + 4) = 0, so x = −11/2 or x = −4. Either one is a correct answer; type only one.",
     "estimated_time_seconds": 110,
     "tags": [
       "quadratics",
-      "word-problem",
+      "factoring",
       "grid-in",
-      "family:ty_q_word"
+      "several-answers",
+      "family:ty_one_root"
     ],
-    "answer_verification": "x=4"
+    "answer_verification": "answer=-4 or -11/2"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0011",
@@ -447,38 +630,38 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "roots",
-    "prompt": "If (x + 13)² = 9, what is the greatest possible value of x?",
+    "prompt": "What are the solutions to x² − 10x + 20 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "−13",
-        "rationale": "That is the center of the two solutions."
+        "text": "x = −5 ± √5",
+        "rationale": "The square is (x − 5)², so x = 5 plus or minus the root."
       },
       {
         "id": "B",
-        "text": "−4",
-        "rationale": "Take the square root before solving for x."
+        "text": "x = 5 ± √45",
+        "rationale": "Move 20 across with the opposite sign, then add 25."
       },
       {
         "id": "C",
-        "text": "−16",
-        "rationale": "That is the lesser solution."
+        "text": "x = −5 ± √45",
+        "rationale": "The square is (x − 5)², so x = 5 plus or minus the root. Move 20 across with the opposite sign, then add 25."
       },
       {
         "id": "D",
-        "text": "−10",
+        "text": "x = 5 ± √5",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "Take square roots: x + 13 = ±3, so x = −10 or x = −16. The greatest is −10.",
-    "estimated_time_seconds": 85,
+    "explanation": "Complete the square: x² − 10x + 25 = 5, so (x − 5)² = 5 and x = 5 ± √5.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "square-root",
-      "family:q_square_root"
+      "formula",
+      "family:qs_solve"
     ],
-    "answer_verification": "val=-10"
+    "answer_verification": "x = 5 ± √5"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0012",
@@ -490,40 +673,40 @@
     "lesson_id": "psat89-math-quadratics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multi_step_math",
+    "question_type": "multiple_choice",
     "subskill": "roots",
-    "prompt": "Two consecutive positive integers have a product of 2256. What is the greater of the two?",
+    "prompt": "What are the solutions to x² + 12x + 19 = 0?",
     "choices": [
       {
         "id": "A",
-        "text": "49",
-        "rationale": "Check: 48·49 ≠ 2256."
+        "text": "x = −6 ± √55",
+        "rationale": "Move 19 across with the opposite sign, then add 36."
       },
       {
         "id": "B",
-        "text": "47",
-        "rationale": "That is the smaller integer."
-      },
-      {
-        "id": "C",
-        "text": "48",
+        "text": "x = −6 ± √17",
         "rationale": "Correct."
       },
       {
+        "id": "C",
+        "text": "x = 6 ± √55",
+        "rationale": "The square is (x + 6)², so x = −6 plus or minus the root. Move 19 across with the opposite sign, then add 36."
+      },
+      {
         "id": "D",
-        "text": "1128",
-        "rationale": "The integers multiply to 2256; halving isn't the way."
+        "text": "x = 6 ± √17",
+        "rationale": "The square is (x + 6)², so x = −6 plus or minus the root."
       }
     ],
-    "correct_choice": "C",
-    "explanation": "n(n + 1) = 2256 → n² + n − 2256 = 0 → (n − 47)(n + 48) = 0 → n = 47; the larger is 48.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Complete the square: x² + 12x + 36 = 17, so (x + 6)² = 17 and x = −6 ± √17.",
+    "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
-      "word-problem",
-      "family:q_word"
+      "formula",
+      "family:qs_solve"
     ],
-    "answer_verification": "val=48"
+    "answer_verification": "x = −6 ± √17"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0013",
@@ -537,41 +720,179 @@
     "version": "1.0.0",
     "question_type": "multiple_choice",
     "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = x² − 18x + 85. When f(x) is written in the form a(x − h)² + k, what is the value of k?",
+    "prompt": "The function f is defined by f(x) = −x² − 14x − 44. What is the maximum value of f(x)?",
     "choices": [
       {
         "id": "A",
-        "text": "−4",
-        "rationale": "Sign slip."
+        "text": "−7",
+        "rationale": "That is the x-coordinate of the vertex, not the value of f there."
       },
       {
         "id": "B",
-        "text": "85",
-        "rationale": "k is f(h), not the constant c."
+        "text": "−44",
+        "rationale": "That is f(0), not the extreme value."
       },
       {
         "id": "C",
-        "text": "9",
-        "rationale": "That is h, not k."
+        "text": "5",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "4",
-        "rationale": "Correct."
+        "text": "−5",
+        "rationale": "The sign is wrong: f(−7) = 5."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "h = −b/(2a) = 9; k = f(9) = (9)² − 18(9) + 85 = 4.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "The vertex is at x = −b/(2a) = −7; f(−7) = −(−7)² − 14(−7) − 44 = 5.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
+      "vertex",
+      "family:q_vertex"
     ],
-    "answer_verification": "h=9,k=4"
+    "answer_verification": "vertex (-7,5)"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0014",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "factoring",
+    "prompt": "Which of the following is equivalent to x² + 3x − 40?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "(x − 8)(x + 5)",
+        "rationale": "Expanding this gives −3x in the middle, not 3x."
+      },
+      {
+        "id": "B",
+        "text": "(x + 8)(x − 5)",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "(x + 8)(x + 5)",
+        "rationale": "Expanding this gives 13x in the middle, not 3x."
+      },
+      {
+        "id": "D",
+        "text": "(x − 8)(x − 5)",
+        "rationale": "Expanding this gives −13x in the middle, not 3x."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "Find two numbers with product −40 and sum 3: 8 and −5. So the expression is (x + 8)(x − 5).",
+    "estimated_time_seconds": 85,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "family:q_equivalent_form"
+    ],
+    "answer_verification": "roots -8,5"
+  },
+  {
+    "question_id": "psat89-math-quadratics-hard-b0015",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "student_produced",
+    "subskill": "roots",
+    "prompt": "What is one possible value of x if x² − 16x = −48?",
+    "answer": {
+      "type": "numeric",
+      "value": 12,
+      "accepted": [
+        "12",
+        "4"
+      ],
+      "tolerance": 0.0,
+      "mistakes": [
+        {
+          "value": -12,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": -4,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
+        },
+        {
+          "value": 16,
+          "note": "This is the sum of the two solutions."
+        }
+      ]
+    },
+    "explanation": "Write the equation as x² − 16x + 48 = 0. It factors as (x − 12)(x − 4) = 0, so x = 12 or x = 4. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 95,
+    "tags": [
+      "quadratics",
+      "factoring",
+      "grid-in",
+      "several-answers",
+      "family:ty_one_root"
+    ],
+    "answer_verification": "answer=12 or 4"
+  },
+  {
+    "question_id": "psat89-math-quadratics-hard-b0016",
+    "exam_id": "psat89",
+    "exam_name": "PSAT 8/9",
+    "domain": "math",
+    "section": "advanced_math",
+    "skill": "quadratics",
+    "lesson_id": "psat89-math-quadratics-hard",
+    "difficulty": "hard",
+    "version": "1.0.0",
+    "question_type": "multiple_choice",
+    "subskill": "vertex",
+    "prompt": "The graph of y = 2(x + 1)(x − 5) in the xy-plane has its vertex at (h, k). What is the value of k?",
+    "choices": [
+      {
+        "id": "A",
+        "text": "18",
+        "rationale": "The size is right, but the sign is wrong."
+      },
+      {
+        "id": "B",
+        "text": "−18",
+        "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "−10",
+        "rationale": "That is the y-intercept, not the y-coordinate of the vertex."
+      },
+      {
+        "id": "D",
+        "text": "2",
+        "rationale": "That is h, not k."
+      }
+    ],
+    "correct_choice": "B",
+    "explanation": "h is midway between the intercepts: h = 2; k = 2(2 − (−1))(2 − 5) = −18.",
+    "estimated_time_seconds": 100,
+    "tags": [
+      "quadratics",
+      "intercepts",
+      "vertex",
+      "family:q_intercepts"
+    ],
+    "answer_verification": "h=2,k=-18"
+  },
+  {
+    "question_id": "psat89-math-quadratics-hard-b0017",
     "exam_id": "psat89",
     "exam_name": "PSAT 8/9",
     "domain": "math",
@@ -586,26 +907,26 @@
     "choices": [
       {
         "id": "A",
-        "text": "8",
-        "rationale": "Check: 7·8 ≠ 42."
-      },
-      {
-        "id": "B",
-        "text": "21",
-        "rationale": "The integers multiply to 42; halving isn't the way."
-      },
-      {
-        "id": "C",
         "text": "6",
         "rationale": "That is the smaller integer."
       },
       {
-        "id": "D",
+        "id": "B",
         "text": "7",
         "rationale": "Correct."
+      },
+      {
+        "id": "C",
+        "text": "8",
+        "rationale": "Check: 7·8 ≠ 42."
+      },
+      {
+        "id": "D",
+        "text": "21",
+        "rationale": "The integers multiply to 42; halving isn't the way."
       }
     ],
-    "correct_choice": "D",
+    "correct_choice": "B",
     "explanation": "n(n + 1) = 42 → n² + n − 42 = 0 → (n − 6)(n + 7) = 0 → n = 6; the larger is 7.",
     "estimated_time_seconds": 95,
     "tags": [
@@ -614,143 +935,6 @@
       "family:q_word"
     ],
     "answer_verification": "val=7"
-  },
-  {
-    "question_id": "psat89-math-quadratics-hard-b0015",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "student_produced",
-    "subskill": "roots",
-    "prompt": "What is one possible value of x if x² − 3x = 10?",
-    "answer": {
-      "type": "numeric",
-      "value": -2,
-      "accepted": [
-        "-2",
-        "5"
-      ],
-      "tolerance": 0.0,
-      "mistakes": [
-        {
-          "value": 2,
-          "note": "Set each factor equal to 0 and solve: the sign changes."
-        },
-        {
-          "value": -5,
-          "note": "Set each factor equal to 0 and solve: the sign changes."
-        },
-        {
-          "value": 3,
-          "note": "This is the sum of the two solutions."
-        }
-      ]
-    },
-    "explanation": "Write the equation as x² − 3x − 10 = 0. It factors as (x + 2)(x − 5) = 0, so x = −2 or x = 5. Either one is a correct answer; type only one.",
-    "estimated_time_seconds": 95,
-    "tags": [
-      "quadratics",
-      "factoring",
-      "grid-in",
-      "several-answers",
-      "family:ty_one_root"
-    ],
-    "answer_verification": "answer=-2 or 5"
-  },
-  {
-    "question_id": "psat89-math-quadratics-hard-b0016",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multi_step_math",
-    "subskill": "roots",
-    "prompt": "A rectangular garden measures 18 feet by 15 feet and is surrounded by a path of uniform width. If the garden and path together cover 340 square feet, what is the width of the path, in feet?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "1",
-        "rationale": "Correct."
-      },
-      {
-        "id": "B",
-        "text": "−1",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
-      },
-      {
-        "id": "C",
-        "text": "2",
-        "rationale": "The path adds 2x to each dimension, but its width is x."
-      },
-      {
-        "id": "D",
-        "text": "3",
-        "rationale": "Arithmetic slip."
-      }
-    ],
-    "correct_choice": "A",
-    "explanation": "(18 + 2x)(15 + 2x) = 340 → 4x² + 66x + 270 = 340 → 4x² + 66x − 70 = 0 → x = 1.",
-    "estimated_time_seconds": 110,
-    "tags": [
-      "quadratics",
-      "word-problem",
-      "family:q_word"
-    ],
-    "answer_verification": "x=1"
-  },
-  {
-    "question_id": "psat89-math-quadratics-hard-b0017",
-    "exam_id": "psat89",
-    "exam_name": "PSAT 8/9",
-    "domain": "math",
-    "section": "advanced_math",
-    "skill": "quadratics",
-    "lesson_id": "psat89-math-quadratics-hard",
-    "difficulty": "hard",
-    "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "If (x − 7)² = 144, what is the greatest possible value of x?",
-    "choices": [
-      {
-        "id": "A",
-        "text": "7",
-        "rationale": "That is the center of the two solutions."
-      },
-      {
-        "id": "B",
-        "text": "19",
-        "rationale": "Correct."
-      },
-      {
-        "id": "C",
-        "text": "151",
-        "rationale": "Take the square root before solving for x."
-      },
-      {
-        "id": "D",
-        "text": "−5",
-        "rationale": "That is the lesser solution."
-      }
-    ],
-    "correct_choice": "B",
-    "explanation": "Take square roots: x − 7 = ±12, so x = 19 or x = −5. The greatest is 19.",
-    "estimated_time_seconds": 85,
-    "tags": [
-      "quadratics",
-      "square-root",
-      "family:q_square_root"
-    ],
-    "answer_verification": "val=19"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0018",
@@ -764,42 +948,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "What is the product of the solutions to x² + x − 6 = 0?",
+    "prompt": "What is one possible value of x if x² − 6x = −5?",
     "answer": {
       "type": "numeric",
-      "value": -6,
+      "value": 5,
       "accepted": [
-        "-6"
+        "5",
+        "1"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 1,
-          "note": "That is the coefficient b, which equals −(sum of roots)."
-        },
-        {
-          "value": -3,
-          "note": "That is the other root."
+          "value": -5,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
         },
         {
           "value": -1,
-          "note": "That is the product/sum of the roots, not what was asked."
+          "note": "Set each factor equal to 0 and solve: the sign changes."
         },
         {
           "value": 6,
-          "note": "Check the signs when reading roots from the factors."
+          "note": "This is the sum of the two solutions."
         }
       ]
     },
-    "explanation": "The expression factors as (x − (−3))(x − (2)) = 0, so x = −3 or x = 2; the product of the solutions is −6.",
-    "estimated_time_seconds": 85,
+    "explanation": "Write the equation as x² − 6x + 5 = 0. It factors as (x − 5)(x − 1) = 0, so x = 5 or x = 1. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
       "factoring",
       "grid-in",
-      "family:ty_q_roots"
+      "several-answers",
+      "family:ty_one_root"
     ],
-    "answer_verification": "val=-6"
+    "answer_verification": "answer=5 or 1"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0019",
@@ -812,39 +994,251 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = 3x² + 6x + 15. When f(x) is written in the form a(x − h)² + k, what is the value of k?",
+    "subskill": "roots",
+    "prompt": "The graph of the quadratic equation y = f(x) is shown in the xy-plane. What is true of the system of the equations y = f(x) and y = 2?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "This is not what the calculation gives; work through each step again."
+        "text": "It has no solutions.",
+        "rationale": "A line without a common point would have to lie beyond the vertex."
       },
       {
         "id": "B",
-        "text": "12",
-        "rationale": "Correct."
+        "text": "It has exactly one solution.",
+        "rationale": "Only the line through the vertex meets the parabola exactly once."
       },
       {
         "id": "C",
-        "text": "−1",
-        "rationale": "That is h, not k."
+        "text": "It has exactly two solutions.",
+        "rationale": "Correct."
       },
       {
         "id": "D",
-        "text": "−12",
-        "rationale": "Sign slip."
+        "text": "It has infinitely many solutions.",
+        "rationale": "A line and a parabola meet at most twice."
       }
     ],
-    "correct_choice": "B",
-    "explanation": "h = −b/(2a) = −1; k = f(−1) = 3(−1)² + 6(−1) + 15 = 12.",
-    "estimated_time_seconds": 100,
+    "correct_choice": "C",
+    "explanation": "The vertex is (3, 6), and the parabola opens downward. The horizontal line y = 2 cuts the parabola twice.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "vertex-form",
-      "family:q_complete_square"
+      "systems",
+      "graph",
+      "family:sg_line_parabola"
     ],
-    "answer_verification": "h=-1,k=12"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1,
+                -10
+              ],
+              [
+                -0.8,
+                -8.44
+              ],
+              [
+                -0.6,
+                -6.96
+              ],
+              [
+                -0.4,
+                -5.56
+              ],
+              [
+                -0.2,
+                -4.24
+              ],
+              [
+                0,
+                -3
+              ],
+              [
+                0.2,
+                -1.84
+              ],
+              [
+                0.4,
+                -0.76
+              ],
+              [
+                0.6,
+                0.24
+              ],
+              [
+                0.8,
+                1.16
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1.2,
+                2.76
+              ],
+              [
+                1.4,
+                3.44
+              ],
+              [
+                1.6,
+                4.04
+              ],
+              [
+                1.8,
+                4.56
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                2.2,
+                5.36
+              ],
+              [
+                2.4,
+                5.64
+              ],
+              [
+                2.6,
+                5.84
+              ],
+              [
+                2.8,
+                5.96
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3.2,
+                5.96
+              ],
+              [
+                3.4,
+                5.84
+              ],
+              [
+                3.6,
+                5.64
+              ],
+              [
+                3.8,
+                5.36
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                4.2,
+                4.56
+              ],
+              [
+                4.4,
+                4.04
+              ],
+              [
+                4.6,
+                3.44
+              ],
+              [
+                4.8,
+                2.76
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                5.2,
+                1.16
+              ],
+              [
+                5.4,
+                0.24
+              ],
+              [
+                5.6,
+                -0.76
+              ],
+              [
+                5.8,
+                -1.84
+              ],
+              [
+                6,
+                -3
+              ],
+              [
+                6.2,
+                -4.24
+              ],
+              [
+                6.4,
+                -5.56
+              ],
+              [
+                6.6,
+                -6.96
+              ],
+              [
+                6.8,
+                -8.44
+              ],
+              [
+                7,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1, −10), up to a high point at (3, 6), then down to (7, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "It has exactly two solutions."
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0020",
@@ -857,39 +1251,251 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What is the sum of the solutions to x² − 3x − 10 = 0?",
+    "subskill": "factoring",
+    "prompt": "Which equation could define the parabola shown in the xy-plane?",
     "choices": [
       {
         "id": "A",
-        "text": "3",
-        "rationale": "Correct."
+        "text": "y = (1/2)(x + 2)(x + 6)",
+        "rationale": "This has both faults: the wrong x-intercepts, and it opens the other way."
       },
       {
         "id": "B",
-        "text": "−3",
-        "rationale": "Check the signs when reading roots from the factors."
+        "text": "y = −(1/2)(x − 2)(x − 6)",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−10",
-        "rationale": "That is the product/sum of the roots, not what was asked."
+        "text": "y = −(1/2)(x + 2)(x + 6)",
+        "rationale": "This graph meets the x-axis at −2 and −6. The factor of 2 is x − 2."
       },
       {
         "id": "D",
-        "text": "−2",
-        "rationale": "That is the other root."
+        "text": "y = (1/2)(x − 2)(x − 6)",
+        "rationale": "This parabola opens upward. The one shown opens downward."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "The expression factors as (x − (−2))(x − (5)) = 0, so x = −2 or x = 5; the sum of the solutions is 3.",
-    "estimated_time_seconds": 85,
+    "correct_choice": "B",
+    "explanation": "The graph meets the x-axis at 2 and 6, which gives the factors x − 2 and x − 6. It opens downward, and at x = 4 the value is 2, as the graph shows.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "factoring",
-      "family:q_roots"
+      "graph",
+      "equation",
+      "family:sg_parabola"
     ],
-    "answer_verification": "val=3"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -0.9,
+                -10
+              ],
+              [
+                -0.75,
+                -9.28
+              ],
+              [
+                -0.5,
+                -8.12
+              ],
+              [
+                -0.25,
+                -7.03
+              ],
+              [
+                0,
+                -6
+              ],
+              [
+                0.25,
+                -5.03
+              ],
+              [
+                0.5,
+                -4.12
+              ],
+              [
+                0.75,
+                -3.28
+              ],
+              [
+                1,
+                -2.5
+              ],
+              [
+                1.25,
+                -1.78
+              ],
+              [
+                1.5,
+                -1.12
+              ],
+              [
+                1.75,
+                -0.53
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2.25,
+                0.47
+              ],
+              [
+                2.5,
+                0.88
+              ],
+              [
+                2.75,
+                1.22
+              ],
+              [
+                3,
+                1.5
+              ],
+              [
+                3.25,
+                1.72
+              ],
+              [
+                3.5,
+                1.88
+              ],
+              [
+                3.75,
+                1.97
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4.25,
+                1.97
+              ],
+              [
+                4.5,
+                1.88
+              ],
+              [
+                4.75,
+                1.72
+              ],
+              [
+                5,
+                1.5
+              ],
+              [
+                5.25,
+                1.22
+              ],
+              [
+                5.5,
+                0.88
+              ],
+              [
+                5.75,
+                0.47
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                6.25,
+                -0.53
+              ],
+              [
+                6.5,
+                -1.12
+              ],
+              [
+                6.75,
+                -1.78
+              ],
+              [
+                7,
+                -2.5
+              ],
+              [
+                7.25,
+                -3.28
+              ],
+              [
+                7.5,
+                -4.12
+              ],
+              [
+                7.75,
+                -5.03
+              ],
+              [
+                8,
+                -6
+              ],
+              [
+                8.25,
+                -7.03
+              ],
+              [
+                8.5,
+                -8.12
+              ],
+              [
+                8.75,
+                -9.28
+              ],
+              [
+                8.9,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−0.9, −10), up to a high point at (4, 2), then down to (8.9, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "y = −(1/2)(x − 2)(x − 6)"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0021",
@@ -902,39 +1508,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "roots",
-    "prompt": "What are the solutions to x² + 12x + 33 = 0?",
+    "subskill": "nonlinear_systems",
+    "prompt": "The system y = x² − 3x − 22 and y = −3x + 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
     "choices": [
       {
         "id": "A",
-        "text": "x = −6 ± √3",
-        "rationale": "Correct."
+        "text": "18",
+        "rationale": "This is y at the other solution, where x = −5."
       },
       {
         "id": "B",
-        "text": "x = 6 ± √69",
-        "rationale": "The square is (x + 6)², so x = −6 plus or minus the root. Move 33 across with the opposite sign, then add 36."
+        "text": "−15",
+        "rationale": "This is −3x at x = 5, without the 3."
       },
       {
         "id": "C",
-        "text": "x = −6 ± √69",
-        "rationale": "Move 33 across with the opposite sign, then add 36."
+        "text": "5",
+        "rationale": "This is the x-value. The question asks for y."
       },
       {
         "id": "D",
-        "text": "x = 6 ± √3",
-        "rationale": "The square is (x + 6)², so x = −6 plus or minus the root."
+        "text": "−12",
+        "rationale": "Correct."
       }
     ],
-    "correct_choice": "A",
-    "explanation": "Complete the square: x² + 12x + 36 = 3, so (x + 6)² = 3 and x = −6 ± √3.",
+    "correct_choice": "D",
+    "explanation": "Setting them equal gives x² − 25 = 0, so x = −5 or x = 5. At x = 5, y = −3(5) + 3 = −12.",
     "estimated_time_seconds": 80,
     "tags": [
-      "quadratics",
-      "formula",
-      "family:qs_solve"
+      "systems",
+      "quadratic",
+      "family:ne_system"
     ],
-    "answer_verification": "x = −6 ± √3"
+    "answer_verification": "val=-12"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0022",
@@ -947,39 +1553,267 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "factoring",
-    "prompt": "Which equation has solutions x = −5 and x = 4?",
+    "subskill": "roots",
+    "prompt": "The graph of the quadratic equation y = f(x) is shown in the xy-plane. What is true of the system of the equations y = f(x) and y = 9?",
     "choices": [
       {
         "id": "A",
-        "text": "x² + x + 20 = 0",
-        "rationale": "The constant is the product of the roots, including its sign."
+        "text": "It has no solutions.",
+        "rationale": "A line without a common point would have to lie beyond the vertex."
       },
       {
         "id": "B",
-        "text": "x² − x + 20 = 0",
-        "rationale": "Both the x-coefficient and the constant have the wrong sign."
+        "text": "It has infinitely many solutions.",
+        "rationale": "A line and a parabola meet at most twice."
       },
       {
         "id": "C",
-        "text": "x² − x − 20 = 0",
-        "rationale": "The x-coefficient is −(sum of roots); the sign is wrong."
+        "text": "It has exactly two solutions.",
+        "rationale": "The two graphs would have to meet twice."
       },
       {
         "id": "D",
-        "text": "x² + x − 20 = 0",
+        "text": "It has exactly one solution.",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "(x − (−5))(x − (4)) = x² + x − 20, since the sum of the roots is −1 and their product is −20.",
-    "estimated_time_seconds": 85,
+    "explanation": "The vertex is (3, 9), and the parabola opens downward. The horizontal line y = 9 touches the parabola only at its vertex.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "factoring",
-      "family:q_equivalent_form"
+      "systems",
+      "graph",
+      "family:sg_line_parabola"
     ],
-    "answer_verification": "roots -5,4"
+    "stimulus": {
+      "type": "figure",
+      "figure": {
+        "kind": "graph",
+        "x_label": "x",
+        "y_label": "y",
+        "x_min": -10,
+        "x_max": 10,
+        "y_min": -10,
+        "y_max": 10,
+        "x_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "y_ticks": [
+          -10,
+          -8,
+          -6,
+          -4,
+          -2,
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "lines": [
+          {
+            "label": "",
+            "points": [
+              [
+                -1.36,
+                -10
+              ],
+              [
+                -1.2,
+                -8.64
+              ],
+              [
+                -1,
+                -7
+              ],
+              [
+                -0.8,
+                -5.44
+              ],
+              [
+                -0.6,
+                -3.96
+              ],
+              [
+                -0.4,
+                -2.56
+              ],
+              [
+                -0.2,
+                -1.24
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0.2,
+                1.16
+              ],
+              [
+                0.4,
+                2.24
+              ],
+              [
+                0.6,
+                3.24
+              ],
+              [
+                0.8,
+                4.16
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1.2,
+                5.76
+              ],
+              [
+                1.4,
+                6.44
+              ],
+              [
+                1.6,
+                7.04
+              ],
+              [
+                1.8,
+                7.56
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                2.2,
+                8.36
+              ],
+              [
+                2.4,
+                8.64
+              ],
+              [
+                2.6,
+                8.84
+              ],
+              [
+                2.8,
+                8.96
+              ],
+              [
+                3,
+                9
+              ],
+              [
+                3.2,
+                8.96
+              ],
+              [
+                3.4,
+                8.84
+              ],
+              [
+                3.6,
+                8.64
+              ],
+              [
+                3.8,
+                8.36
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                4.2,
+                7.56
+              ],
+              [
+                4.4,
+                7.04
+              ],
+              [
+                4.6,
+                6.44
+              ],
+              [
+                4.8,
+                5.76
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                5.2,
+                4.16
+              ],
+              [
+                5.4,
+                3.24
+              ],
+              [
+                5.6,
+                2.24
+              ],
+              [
+                5.8,
+                1.16
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                6.2,
+                -1.24
+              ],
+              [
+                6.4,
+                -2.56
+              ],
+              [
+                6.6,
+                -3.96
+              ],
+              [
+                6.8,
+                -5.44
+              ],
+              [
+                7,
+                -7
+              ],
+              [
+                7.2,
+                -8.64
+              ],
+              [
+                7.36,
+                -10
+              ]
+            ],
+            "curve": true
+          }
+        ],
+        "alt": "The curve runs from (−1.36, −10), up to a high point at (3, 9), then down to (7.36, −10). Horizontal axis: x, −10 to 10. Vertical axis: y, −10 to 10."
+      }
+    },
+    "answer_verification": "It has exactly one solution."
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0023",
@@ -993,42 +1827,40 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "If (x + 9)² = 16, what is the greatest possible value of x?",
+    "prompt": "x² − 17x + 72 = 0\nWhat is one solution to the given equation?",
     "answer": {
       "type": "numeric",
-      "value": -5,
+      "value": 8,
       "accepted": [
-        "-5"
+        "8",
+        "9"
       ],
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 7,
-          "note": "Take the square root before solving for x."
-        },
-        {
-          "value": 5,
-          "note": "Sign slip after taking the square root."
+          "value": -8,
+          "note": "Set each factor equal to 0 and solve: the sign changes."
         },
         {
           "value": -9,
-          "note": "That is the center of the two solutions."
+          "note": "Set each factor equal to 0 and solve: the sign changes."
         },
         {
-          "value": -13,
-          "note": "That is the lesser solution."
+          "value": 17,
+          "note": "This is the sum of the two solutions."
         }
       ]
     },
-    "explanation": "Take square roots: x + 9 = ±4, so x = −5 or x = −13. The greatest is −5.",
-    "estimated_time_seconds": 85,
+    "explanation": "It factors as (x − 8)(x − 9) = 0, so x = 8 or x = 9. Either one is a correct answer; type only one.",
+    "estimated_time_seconds": 95,
     "tags": [
       "quadratics",
-      "square-root",
+      "factoring",
       "grid-in",
-      "family:ty_q_square_root"
+      "several-answers",
+      "family:ty_one_root"
     ],
-    "answer_verification": "val=-5"
+    "answer_verification": "answer=8 or 9"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0024",
@@ -1041,39 +1873,39 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "nonlinear_systems",
-    "prompt": "The system y = x² − 6 and y = 2x − 3 has two solutions (x, y). What is the value of y at the solution with the greater x-value?",
+    "subskill": "vertex",
+    "prompt": "Which of the following is equivalent to −x² + 10x − 13?",
     "choices": [
       {
         "id": "A",
-        "text": "0",
-        "rationale": "This comes from a small arithmetic slip; recompute carefully."
+        "text": "−(x + 5)² + 12",
+        "rationale": "Expanding this gives −10x, but the expression has 10x."
       },
       {
         "id": "B",
-        "text": "−5",
-        "rationale": "That is y at the solution with the smaller x-value."
+        "text": "−(x − 5)² − 13",
+        "rationale": "The square already contains (−1)·25 = −25, so take it away from the constant."
       },
       {
         "id": "C",
-        "text": "−3",
-        "rationale": "Substitute the x-value into either equation."
+        "text": "−(x − 5)² − 38",
+        "rationale": "The square contains (−1)·25, not just 25."
       },
       {
         "id": "D",
-        "text": "3",
+        "text": "−(x − 5)² + 12",
         "rationale": "Correct."
       }
     ],
     "correct_choice": "D",
-    "explanation": "The x-values are −1 and 3; at x = 3, y = 2(3) − 3 = 3.",
-    "estimated_time_seconds": 80,
+    "explanation": "Factor −1 from the x-terms: −(x² − 10x) − 13 = −(x − 5)² + 25 − 13 = −(x − 5)² + 12.",
+    "estimated_time_seconds": 85,
     "tags": [
-      "systems",
-      "quadratic",
-      "family:ne_system"
+      "quadratics",
+      "vertex-form",
+      "family:q_complete_square"
     ],
-    "answer_verification": "val=3"
+    "answer_verification": "−(x − 5)² + 12"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0025",
@@ -1085,40 +1917,40 @@
     "lesson_id": "psat89-math-quadratics-hard",
     "difficulty": "hard",
     "version": "1.0.0",
-    "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The function f is defined by f(x) = −x² − 4x + 15. What is the maximum value of f(x)?",
+    "question_type": "multi_step_math",
+    "subskill": "roots",
+    "prompt": "A rectangular garden measures 14 feet by 11 feet and is surrounded by a path of uniform width. If the garden and path together cover 340 square feet, what is the width of the path, in feet?",
     "choices": [
       {
         "id": "A",
-        "text": "−2",
-        "rationale": "That is the x-coordinate of the vertex, not the value of f there."
+        "text": "3/2",
+        "rationale": "This halves the width once too often."
       },
       {
         "id": "B",
-        "text": "−19",
-        "rationale": "Sign slip evaluating f at the vertex."
+        "text": "3",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "15",
-        "rationale": "That is f(0), not the extreme value."
+        "text": "4",
+        "rationale": "With that width the whole would measure 22 by 19 feet, or 418 square feet."
       },
       {
         "id": "D",
-        "text": "19",
-        "rationale": "Correct."
+        "text": "6",
+        "rationale": "That is how much the path adds to the length. It lies on both sides, so its width is half of that."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The vertex is at x = −b/(2a) = −2; f(−2) = −(−2)² − 4(−2) + 15 = 19.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "(14 + 2x)(11 + 2x) = 340 → 4x² + 50x + 154 = 340 → 4x² + 50x − 186 = 0 → x = 3.",
+    "estimated_time_seconds": 110,
     "tags": [
       "quadratics",
-      "vertex",
-      "family:q_vertex"
+      "word-problem",
+      "family:q_word"
     ],
-    "answer_verification": "vertex (-2,19)"
+    "answer_verification": "x=3"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0026",
@@ -1132,7 +1964,7 @@
     "version": "1.0.0",
     "question_type": "student_produced",
     "subskill": "roots",
-    "prompt": "The graph of y = (x − 7)(x + 4) in the xy-plane crosses the y-axis at (0, c). What is the value of c?",
+    "prompt": "The graph of y = (x − 4)(x + 7) in the xy-plane crosses the y-axis at (0, c). What is the value of c?",
     "answer": {
       "type": "numeric",
       "value": -28,
@@ -1142,24 +1974,24 @@
       "tolerance": 0.0,
       "mistakes": [
         {
-          "value": 7,
-          "note": "That is an x-intercept, not the y-intercept."
-        },
-        {
-          "value": 3,
+          "value": -3,
           "note": "That is the sum of the x-intercepts."
         },
         {
-          "value": -3,
+          "value": 3,
           "note": "Multiply the constants; don't add."
         },
         {
+          "value": 4,
+          "note": "That is an x-intercept, not the y-intercept."
+        },
+        {
           "value": 28,
-          "note": "Check the signs: (−r₁)(−r₂) = r₁r₂."
+          "note": "(−4)(7) is −28, not 28."
         }
       ]
     },
-    "explanation": "Set x = 0: y = (−7)(4) = −28.",
+    "explanation": "Set x = 0: y = (−4)(7) = −28.",
     "estimated_time_seconds": 80,
     "tags": [
       "quadratics",
@@ -1167,7 +1999,7 @@
       "grid-in",
       "family:ty_q_intercepts"
     ],
-    "answer_verification": "roots 7,-4"
+    "answer_verification": "roots 4,-7"
   },
   {
     "question_id": "psat89-math-quadratics-hard-b0027",
@@ -1180,38 +2012,38 @@
     "difficulty": "hard",
     "version": "1.0.0",
     "question_type": "multiple_choice",
-    "subskill": "vertex",
-    "prompt": "The graph of y = x² + 8x + 29 in the xy-plane is a parabola. What is the x-coordinate of its vertex?",
+    "subskill": "roots",
+    "prompt": "If (x − 2)² = 225, what is the greatest possible value of x?",
     "choices": [
       {
         "id": "A",
-        "text": "13",
-        "rationale": "That is the y-coordinate of the vertex."
+        "text": "2",
+        "rationale": "That is the center of the two solutions."
       },
       {
         "id": "B",
-        "text": "4",
-        "rationale": "x = −b/(2a); watch the sign."
+        "text": "17",
+        "rationale": "Correct."
       },
       {
         "id": "C",
-        "text": "−8",
-        "rationale": "Divide by 2a, not a."
+        "text": "−13",
+        "rationale": "That is the lesser solution."
       },
       {
         "id": "D",
-        "text": "−4",
-        "rationale": "Correct."
+        "text": "227",
+        "rationale": "Take the square root before solving for x."
       }
     ],
-    "correct_choice": "D",
-    "explanation": "The vertex is at x = −b/(2a) = −8/(2) = −4.",
-    "estimated_time_seconds": 95,
+    "correct_choice": "B",
+    "explanation": "Take square roots: x − 2 = ±15, so x = 17 or x = −13. The greatest is 17.",
+    "estimated_time_seconds": 85,
     "tags": [
       "quadratics",
-      "vertex",
-      "family:q_vertex"
+      "square-root",
+      "family:q_square_root"
     ],
-    "answer_verification": "vertex (-4,13)"
+    "answer_verification": "val=17"
   }
 ]
