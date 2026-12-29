@@ -684,7 +684,7 @@ def ex_interpret(rng, d):
         expl = f"The factor {f:g} = 1 {'+' if up else '−'} {pct / 100:g}, so the quantity {'grows' if up else 'shrinks'} by {pct}% per {ctx[1][:-1]}."
         ds = [(round(f * 100), "{0}% is the factor as a percent; the change is the part above or below 100%.".format(round(f * 100))), (100 - pct if up else 100 + pct, f"Compare the factor {f:g} with 1. The difference is {pct / 100:g}, or {pct}%."), (Fraction(pct, 100), f"{pct / 100:g} as a percent is {pct}%."), (pct * 10, f"{pct / 100:g} as a percent is {pct}%.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="growth_decay", explanation=expl,
-                           tags=["advanced-math", "exponential", "interpret"], fmt=lambda v: f"{num_str(v)}%", est=80, verify=f"rate={pct}%")
+                           tags=["advanced-math", "exponential", "interpret"], fmt=lambda v: f"{float(v):g}%", est=80, verify=f"rate={pct}%")
     prompt = f"The function {rule} models {ctx[0]} t {ctx[1]} after it was first measured. Which statement best interprets the number {f:g} in this model?"
     correct = f"Each {ctx[1][:-1]}, the quantity is {f:g} times what it was the previous {ctx[1][:-1]}."
     one, moves, moved = ctx[1][:-1], "increases" if up else "decreases", ("rises", "twice", "doubles") if up else ("falls", "half", "halves")
@@ -997,7 +997,7 @@ tw_gridin.sat_only = True
 # --------------------------------------------------------------------------- #
 # scatterplots
 # --------------------------------------------------------------------------- #
-_SP_UP = [("study time (hours)", "test score", "points", "hour"), ("temperature (°C)", "ice cream sales", "sales", "degree"),
+_SP_UP = [("study time (hours)", "test score", "points", "hour"), ("temperature (°C)", "number of ice creams sold", "ice creams", "degree"),
           ("years since 2010", "price (dollars)", "dollars", "year"), ("weeks since planting", "plant height (centimeters)", "centimeters", "week")]
 _SP_DOWN = [("age of car (years)", "value (thousands of dollars)", "thousand dollars", "year"), ("days since delivery", "stock on hand (boxes)", "boxes", "day"),
             ("minutes since the drain opened", "water in the tub (gallons)", "gallons", "minute")]
