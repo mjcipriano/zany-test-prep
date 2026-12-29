@@ -95,7 +95,7 @@ class FunctionTypeTests(unittest.TestCase):
 
 def canon(text):
     """An option with its notation reduced, so that equal values written two ways compare equal."""
-    s = text.replace("e¹", "e").replace("(eˣ)²", "e²ˣ")
+    s = re.sub(r"e¹(?![⁰¹²³⁴-⁹])", "e", text).replace("(eˣ)²", "e²ˣ")            # e¹ is e, but e¹² is not e²
     s = re.sub(r"(?<![\d⁰¹²³⁴-⁹.])1e(?![⁰¹²³⁴-⁹a-zA-Z])", "e", s)
     s = re.sub(r"\((−?\d+)\)·", r"\1·", s)
     return s.replace(" ", "")

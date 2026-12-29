@@ -243,14 +243,21 @@ COURSES = [
             ("trigonometric_polar", "Unit 3 · Trigonometric & Polar Functions",
              ["unit_circle_trig", "sinusoidal_functions", "inverse_trig_equations", "trig_identities",
               "polar_functions"])],
-           [("Section I, Part A · no calculator", 29, 65, {"quotas": [{"tag": "multistep", "count": 5}]}), ("Section I, Part B · calculator", 13, 40, {"quotas": [{"tag": "multistep", "count": 2}]})],
+           # "Only some of the Part B questions require the use of the graphing calculator" (course description, page 128).
+           # A count of 0 keeps the questions that need one out of Part A.
+           [("Section I, Part A · no calculator", 29, 65, {"quotas": [{"tag": "calculator", "count": 0}, {"tag": "multistep", "count": 5}]}),
+            ("Section I, Part B · calculator", 13, 40, {"quotas": [{"tag": "calculator", "count": 5}, {"tag": "multistep", "count": 2}]})],
            "This mirrors the multiple-choice section of the exam: Part A (29 questions, 65 minutes, no calculator) "
-           "and Part B (13 questions, 40 minutes, graphing calculator). The last five questions of Part A and the last two of "
+           "and Part B (13 questions, 40 minutes). Have your own graphing calculator ready for Part B, set to radians: five of its "
+           "questions need it. The last five questions of Part A and the last two of "
            "Part B take several steps. Free-response tasks are practiced separately, from the home screen.\n",
-           bank_per_tier=24,
-           titles={"polynomials": "Polynomial Algebra", "exponential": "Exponential Functions",
-                   "sequences": "Sequences", "logarithms": "Logarithms"},
-           sources={"sequences": "sequences_as_functions"}),
+           bank_per_tier=24, stems=True,
+           bank={"rates_of_change": 34, "polynomials": 30, "function_models": 34, "logarithms": 30, "exp_log_models": 34, "sinusoidal_functions": 42, "polar_functions": 32},
+           titles={"polynomials": "Polynomial Functions", "exponential": "Exponential Functions",
+                   "sequences": "Sequences", "logarithms": "Logarithmic Functions"},
+           # The SAT's and the ACT's questions under these names are algebra the course assumes (precalc_core.py).
+           sources={"sequences": "sequences_as_functions", "polynomials": "polynomial_functions",
+                    "exponential": "exponential_functions", "logarithms": "logarithmic_functions"}),
     Course("apphysics1", "AP Physics 1", "AP Physics 1: Algebra-Based", "Mechanics, rotation & fluids", 20261204,
            ("physics", "Physics 1"), "phys",
            [("kinematics", "Unit 1 · Kinematics", ["motion_1d", "motion_2d"]),

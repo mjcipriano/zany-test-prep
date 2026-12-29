@@ -352,7 +352,7 @@ def gl_limits(rng, d):
                  (nd["x"], "That is the x-value being approached, not the height of the graph."),
                  (Fraction(val + other, 2), "A one-sided limit follows one branch; the two branches are not averaged.")]
         wrong += [(h["value"], "That is a value of f at another point.") for h in holes]
-        wrong += [(val + k, "Read the height the branch is heading for.") for k in (1, -1, 2, -2, 3, -3)]
+        wrong += [(val + k, f"From the {side} the graph heads for the height {n_(val)}. Check it on the grid.") for k in (1, -1, 2, -2, 3, -3)]
         return asknum(rng, g.fig, intro + f"What is the limit of f(x) as x approaches {n_(nd['x'])} from the {side}?",
                       val, wrong, sub="one_sided_limits", tags=["limits", "one-sided"],
                       why=f"Coming from the {side}, the graph heads for the point {pt((nd['x'], val))}, so the limit is "
@@ -391,7 +391,7 @@ def gl_limits(rng, d):
                       [(one + h["value"], f"The limit at x = {n_(h['x'])} is where the curve heads, {n_(h['left'])}, not the filled dot."),
                        (other + h["left"], f"Use the branch on the {side} of x = {n_(j['x'])}."),
                        (other + h["value"], "Check both readings: the side of the jump, and the open circle rather than the dot."),
-                       *[(val + k, "Read each height from the grid.") for k in (1, -1, 2, -2, 3, -3)]],
+                       *[(val + k, f"The two heights are {n_(one)} and {n_(h['left'])}. Check them on the grid.") for k in (1, -1, 2, -2, 3, -3)]],
                       sub="estimate_limits", tags=["limits", "one-sided", "removable"],
                       why=f"From the {side} at x = {n_(j['x'])} the graph heads for {n_(one)}. At x = {n_(h['x'])} both sides "
                           f"head for the open circle at height {n_(h['left'])}. The sum is {n_(val)}.")
@@ -400,8 +400,8 @@ def gl_limits(rng, d):
                                       f"the {side}?", val,
                   [(h["left"] - one, f"f({n_(h['x'])}) is the filled dot, {n_(h['value'])}; the open circle marks the limit."),
                    (h["value"] - other, f"Use the branch on the {side} of x = {n_(j['x'])}."),
-                   (one - h["value"], "Subtract in the order asked."), (h["left"] - other, "Check both readings."),
-                   *[(val + k, "Read each height from the grid.") for k in (1, -1, 2, -2, 3, -3)]],
+                   (one - h["value"], "Subtract in the order asked."), (h["left"] - other, f"f({n_(h['x'])}) is the filled dot, and the limit is taken from the {side}."),
+                   *[(val + k, f"The two heights are {n_(h['value'])} and {n_(one)}. Check them on the grid.") for k in (1, -1, 2, -2, 3, -3)]],
                   sub="estimate_limits", tags=["limits", "one-sided", "removable"],
                   why=f"The filled dot gives f({n_(h['x'])}) = {n_(h['value'])}. From the {side} at x = {n_(j['x'])} the "
                       f"graph heads for {n_(one)}. The difference is {n_(val)}.")
@@ -458,7 +458,7 @@ def gl_asymptotes(rng, d):
     say = lambda lf, rt: (f"The limit of f(x) as x approaches {n_(a)} is {inf(lf)} from the left and {inf(rt)} from the right")
     right = say(up_left, up_right)
     return ask(rng, fig, intro + f"Which statement about f near x = {n_(a)} is true?", right,
-               [(say(lf, rt), "Follow each branch toward the dashed vertical line and see whether it rises or falls.")
+               [(say(lf, rt), " ".join([f"On the left of the dashed line the graph {word(up_left)}."] * (lf != up_left) + [f"On the right of the dashed line the graph {word(up_right)}."] * (rt != up_right)))
                 for lf in (True, False) for rt in (True, False) if (lf, rt) != (up_left, up_right)],
                sub="infinite_limits", tags=["limits", "infinite", "one-sided"],
                why=f"Left of x = {n_(a)} the graph {word(up_left)}; right of it the graph {word(up_right)}.")
@@ -665,15 +665,20 @@ def gd_slope_signs(rng, d):
     pts = [(name, cu.x(v)) for name, v in zip("PQR", vs)]
     order = sorted(pts, key=lambda p: cu.d1(p[1]))
     say = lambda seq: " < ".join(f"f′({name})" for name, _ in seq)
+    how = lambda x: "0" if abs(cu.d1(x)) < 1e-9 else "positive" if cu.d1(x) > 0 else "negative"
+
+    def slip(seq):                                             # the first two neighbors that stand the wrong way round
+        (n1, x1), (n2, x2) = next(pair for pair in zip(seq, seq[1:]) if cu.d1(pair[0][1]) > cu.d1(pair[1][1]))
+        a, b = how(x1), how(x2)
+        return f"The slope is {b} at {n2} and {a} at {n1}, so f′({n2}) is less than f′({n1})." if a != b else f"The graph is steeper at {n1 if a == 'positive' else n2}, so f′({n2}) is less than f′({n1})."
     alts = [[order[i] for i in perm] for perm in ((2, 1, 0), (1, 0, 2), (0, 2, 1), (1, 2, 0), (2, 0, 1))]
     rng.shuffle(alts)
     return ask(rng, cu.fig(pts), intro + "Which list puts the values of f′ at the three points in order from least to greatest?",
-               say(order), [(say(a), "Compare the slopes: a falling graph has a negative slope, a level tangent has slope 0, "
-                                     "and the steepest rising stretch has the greatest slope.") for a in alts],
+               say(order), [(say(a), slip(a)) for a in alts],
                sub="concavity", tags=["derivative", "slope"],
-               why="At " + ", ".join(f"{name} the graph is " + ("level (slope 0)" if abs(cu.d1(x)) < 1e-9 else
-                                                               "rising steeply" if cu.d1(x) > 0 else "falling")
-                                     for name, x in order) + f". So {say(order)}.")
+               why=" ".join(f"At {name} the graph is " + ("level, so the slope is 0." if abs(cu.d1(x)) < 1e-9 else
+                                                          "rising, so the slope is positive." if cu.d1(x) > 0 else "falling, so the slope is negative.")
+                            for name, x in order) + f" So {say(order)}.")
 
 
 # --------------------------------------------------------------------------- a curve through whole-number points
@@ -1193,7 +1198,7 @@ def gi_accumulation(rng, d):
                       [(total, "Area below the axis counts as negative in an integral."), (-val, "Keep the sign of each region."),
                        (bl.area(max(a, last["x0"]), c), f"Accumulate from t = {n_(a)}, including the earlier regions."),
                        (bl.value(c), f"That is f({n_(c)}), which is g′({n_(c)}), not g({n_(c)})."),
-                       *[(val + j, "Find the area of each triangle or trapezoid from the grid.") for j in (1, -1, 2, -2, 3, -3)],
+                       *[(val + j, f"The signed areas are {_areas_why(bl, a, c)}. Add them.") for j in (1, -1, 2, -2, 3, -3)],
                        (val * 2, "The area of a triangle is half its base times its height."),
                        (-total, "Regions above the axis count as positive.")],
                       sub="accumulation_functions", tags=["integration", "accumulation", "area"], est=110,
@@ -1215,8 +1220,8 @@ def gi_accumulation(rng, d):
                            (rest - sb["area"], "Check whether the semicircle is above or below the axis."),
                            (rest + Pi(0, sb["area"].p / sb["r"]), "The area of a semicircle is πr²/2, not πr/2."),
                            (rest, "Include the semicircle."), (sb["area"], "Include the regions bounded by line segments."),
-                           (-val, "Keep the sign of each region."), (val + 1, "Find the area of each straight-sided region from the grid."),
-                           (val - 1, "Find the area of each straight-sided region from the grid.")],
+                           (-val, "Keep the sign of each region."), (val + 1, f"The signed areas are {_areas_why(bl, a, c)}. Add them."),
+                           (val - 1, f"The signed areas are {_areas_why(bl, a, c)}. Add them.")],
                           sub="accumulation_functions", tags=["integration", "accumulation", "area"], est=120,
                           why=f"Signed areas from {n_(a)} to {n_(c)}: {_areas_why(bl, a, c)} (the semicircle has radius "
                               f"{sb['r']}, area π·{sb['r']}²/2). The total is {n_(val)}.")
@@ -1231,13 +1236,13 @@ def gi_accumulation(rng, d):
             return asknum(rng, fig, intro + f"What is g′({n_(c)})?", fc,
                           [(sc, f"That is the slope of f at {n_(c)}, which is g″({n_(c)})."), (bl.area(min(a, c), max(a, c)) if c in safe and c != a else -sc, "That is not the height of the graph there. g′ is the integrand itself."),
                            (-fc, "Check whether the graph is above or below the axis there."), (0, "g′(x) = f(x), which is not 0 here."),
-                           *[(fc + k, "Read the height of the graph from the grid.") for k in (1, -1, 2, -2, 3, -3)]],
+                           *[(fc + k, f"The graph has the height {n_(fc)} at t = {n_(c)}. Check it on the grid.") for k in (1, -1, 2, -2, 3, -3)]],
                           sub="accumulation_functions", tags=["integration", "ftc"],
                           why=f"By the Fundamental Theorem, g′(x) = f(x). The graph gives f({n_(c)}) = {n_(fc)}.")
         return asknum(rng, fig, intro + f"What is g″({n_(c)})?", sc,
                       [(fc, f"That is f({n_(c)}), which is g′({n_(c)})."), (-sc, "Check whether the segment rises or falls."),
                        (0, f"g″ = f′, and f is not level at t = {n_(c)}."), (1 / sc, "Slope is rise over run."),
-                       *[(sc + k, "Find the slope of the segment through that point.") for k in (1, -1, 2, -2, 3, -3)]],
+                       *[(sc + k, f"The segment through t = {n_(c)} has the slope {n_(sc)}. Take rise over run between two of its grid points.") for k in (1, -1, 2, -2, 3, -3)]],
                       sub="accumulation_functions", tags=["integration", "ftc", "second-derivative"],
                       why=f"g′ = f, so g″ = f′: the slope of the segment through t = {n_(c)}, which is {n_(sc)}.")
     want = rng.choice(["maximum", "minimum"])
@@ -1275,8 +1280,8 @@ def gi_ftc_area(rng, d):
                       [(total, "Area below the x-axis counts as negative in an integral."), (-val, "Keep the sign of each region."),
                        (-total, "Regions above the x-axis count as positive."), (val * 2, "The area of a triangle is half its base times its height."),
                        (total * 2, "The area of a triangle is half its base times its height, and regions below the axis are negative."),
-                       (val + 1, "Find each area from the grid."), (val - 1, "Find each area from the grid."),
-                       (val + 2, "Find each area from the grid."), (val - 2, "Find each area from the grid.")],
+                       (val + 1, f"The signed areas are {_areas_why(bl, a, b)}. Add them."), (val - 1, f"The signed areas are {_areas_why(bl, a, b)}. Add them."),
+                       (val + 2, f"The signed areas are {_areas_why(bl, a, b)}. Add them."), (val - 2, f"The signed areas are {_areas_why(bl, a, b)}. Add them.")],
                       sub="definite_integrals", tags=["integration", "area"], est=110,
                       why=f"Signed areas: {_areas_why(bl, a, b)}. The integral is {n_(val)}.")
     if d == "medium":
@@ -1287,10 +1292,10 @@ def gi_ftc_area(rng, d):
                       [(val, f"That is the change in f. Add it to f({n_(a)})."), (fa + total, "Area below the x-axis lowers f."),
                        (fa - val, "Add the integral of f′; do not subtract it."), (fa + bl.value(b), f"f′({n_(b)}) is a slope, not the change in f."),
                        (fa + val * 2, "The area of a triangle is half its base times its height."),
-                       *[(fa + val + j, "Find each area from the grid.") for j in (1, -1, 2, -2, 3, -3)]],
+                       *[(fa + val + j, f"The signed areas are {_areas_why(bl, a, b)}. Add them.") for j in (1, -1, 2, -2, 3, -3)]],
                       sub="ftc", tags=["integration", "ftc", "net-change"], est=120,
                       why=f"f({n_(b)}) = f({n_(a)}) + the integral of f′ from {n_(a)} to {n_(b)}. Signed areas: "
-                          f"{_areas_why(bl, a, b)}, total {n_(val)}. So f({n_(b)}) = {n_(fa)} + ({n_(val)}) = {n_(fa + val)}.")
+                          f"{_areas_why(bl, a, b)}, total {n_(val)}. So f({n_(b)}) = {n_(fa)} {"−" if float(val) < 0 else "+"} {n_(abs(val))} = {n_(fa + val)}.")
     fig = bl.fig("Graph of f", "f")
     k = rng.choice([1, 2, 3, -1, -2])
     width = b - a
@@ -1305,8 +1310,8 @@ def gi_ftc_area(rng, d):
                    (total + k * width, "Area below the x-axis counts as negative."),
                    (ans + sb["area"], "A semicircle of radius r has area πr²/2."),
                    (ans - sb["area"] * 2, "Check whether the semicircle is above or below the axis."),
-                   (val - k * width, "Check the sign of the constant."), (ans + 1, "Find each straight-sided area from the grid."),
-                   (ans - 1, "Find each straight-sided area from the grid.")],
+                   (val - k * width, "Check the sign of the constant."), (ans + 1, f"The signed areas are {_areas_why(bl, a, b)}. Add them and the part from the constant."),
+                   (ans - 1, f"The signed areas are {_areas_why(bl, a, b)}. Add them and the part from the constant.")],
                   sub="definite_integrals", tags=["integration", "area", "properties"], est=130,
                   why=f"Split the integral. The integral of f is the signed area: {_areas_why(bl, a, b)}, total {n_(val)}. "
                       f"The constant adds {n_(k)}·{width} = {n_(k * width)}. Together: {n_(ans)}.")
@@ -1348,7 +1353,7 @@ def gm_velocity_motion(rng, d):
                        (-a, "Check whether the graph is rising or falling at that time."),
                        *[(o, "That is the slope of a different segment of the graph.") for o in others],
                        (1 / a, "Slope is the change in v divided by the change in t."), (0, "The graph is not level at that time."),
-                       *[(a + k, "Find the slope of the segment through that time.") for k in (1, -1, 2, -2, 3, -3)]],
+                       *[(a + k, f"The segment through t = {n_(c)} has the slope {n_(a)}. Take rise over run between two of its grid points.") for k in (1, -1, 2, -2, 3, -3)]],
                       sub="motion", tags=["motion", "acceleration"],
                       why=f"Acceleration is the slope of the velocity graph. The segment through t = {n_(c)} has slope {n_(a)}.")
     if d == "medium":
@@ -1409,32 +1414,33 @@ def gm_velocity_distance(rng, d):
     if disp == dist or disp == -dist:
         raise Degenerate("one direction only")
     steps = _areas_why(bl, 0, T)
+    sizes = steps.replace("−", "")
     if d == "easy":
         return asknum(rng, fig, intro + f"What is the displacement of the particle, in meters, from t = 0 to t = {n_(T)}?", disp,
                       [(dist, "That is the total distance. Displacement counts motion in the negative direction as negative."),
                        (-disp, "Keep the sign of each region."), (bl.value(T) - bl.value(0), "That is a change in velocity. Displacement is the area under the graph."),
                        (-dist, "Regions above the t-axis count as positive."), (disp * 2, "The area of a triangle is half its base times its height."),
-                       *[(disp + j, "Find each area from the grid.") for j in (1, -1, 2, -2, 3, -3)]],
+                       *[(disp + j, f"The signed areas are {steps}. Add them.") for j in (1, -1, 2, -2, 3, -3)]],
                       sub="motion", tags=["motion", "displacement"], est=110,
                       why=f"Displacement is the signed area between the graph and the t-axis: {steps}. The total is {n_(disp)}.")
     if d == "medium":
         return asknum(rng, fig, intro + f"What is the total distance the particle travels, in meters, from t = 0 to t = {n_(T)}?", dist,
                       [(disp, "That is the displacement. Distance counts motion in both directions as positive."),
                        (abs(disp), "Add the sizes of the areas; do not let them cancel."), (dist * 2, "The area of a triangle is half its base times its height."),
-                       (dist / 2, "Check each area: half base times height for a triangle."),
-                       *[(dist + j, "Find each area from the grid.") for j in (1, -1, 2, -2, 3, -3)]],
+                       (dist / 2, "The area of a triangle is half its base times its height, and all the regions count."),
+                       *[(dist + j, f"The sizes of the areas are {sizes}. Add them.") for j in (1, -1, 2, -2, 3, -3)]],
                       sub="motion", tags=["motion", "distance"], est=110,
-                      why=f"Total distance is the integral of |v|: add the sizes of the areas ({steps}). The total is {n_(dist)}.")
+                      why=f"Total distance is the integral of |v|: add the sizes of the areas, {sizes}. The total is {n_(dist)}.")
     if rng.random() < 0.5:
         x0 = rng.randint(-6, 9)
         return asknum(rng, fig, intro + f"At t = 0 the particle is at x = {n_(x0)}. What is its position at t = {n_(T)}?", x0 + disp,
                       [(disp, "That is the displacement. Add it to the starting position."), (x0 + dist, "Position uses displacement, not total distance."),
                        (x0 - disp, "Add the displacement; do not subtract it."), (x0 + bl.value(T), "The velocity at the end is not the change in position."),
                        (x0 - dist, "Position uses displacement, the signed area."),
-                       *[(x0 + disp + j, "Find each area from the grid.") for j in (1, -1, 2, -2, 3, -3)]],
+                       *[(x0 + disp + j, f"The signed areas are {steps}. Add them.") for j in (1, -1, 2, -2, 3, -3)]],
                       sub="motion", tags=["motion", "position"], est=120,
                       why=f"Position = starting position + displacement. Signed areas: {steps}, total {n_(disp)}. "
-                          f"{n_(x0)} + ({n_(disp)}) = {n_(x0 + disp)}.")
+                          f"{n_(x0)} {"−" if disp < 0 else "+"} {n_(abs(disp))} = {n_(x0 + disp)}.")
     side = rng.choice(["right", "left"])
     cands = [0, bl.hi] + [x for x, ch in bl.zeros() if ch]
     pos = {x: bl.area(0, x).q if x else Fraction(0) for x in cands}
@@ -1476,8 +1482,8 @@ def gi_riemann_graph(rng, d):
         return ask(rng, fig, "The graph of the function f is shown for 0 ≤ x ≤ 8. The integral of f from 0 to 8 is approximated "
                              "by a left Riemann sum, a right Riemann sum and a trapezoidal sum, each with four subintervals of "
                              "equal width. Which of these approximations are greater than the integral?", opts[over],
-                   [(opts[k], "A rising function makes the right sum too large and the left sum too small (a falling one, the "
-                              "reverse); a trapezoidal sum is too large only where the graph is concave up.") for k in opts if k != over],
+                   [(opts[k], " ".join([f"f is {'increasing' if way == 'up' else 'decreasing'}, so the left sum is too {'small' if way == 'up' else 'large'} and the right sum too {'large' if way == 'up' else 'small'}."] * (k[0] != over[0])
+                                       + [f"The graph is concave {bend}, so the trapezoidal sum is too {'large' if bend == 'up' else 'small'}."] * (("trap" in k) != ("trap" in over)))) for k in opts if k != over],
                    sub="riemann_sums", tags=["riemann", "error"], est=110,
                    why=f"f is {'increasing' if way == 'up' else 'decreasing'}, so the {'right' if way == 'up' else 'left'} sum "
                        f"is too large and the {'left' if way == 'up' else 'right'} sum too small. The graph is concave {bend}, so each "
@@ -1504,7 +1510,7 @@ def gi_riemann_graph(rng, d):
            f"Each trapezoid has width 2: (2/2)[{ys[0]} + 2({ys[2]}) + 2({ys[4]}) + 2({ys[6]}) + {ys[8]}] = {n_(val)}.")
     wrong = [(v, f"That is the {k} sum.") for k, v in sums.items() if k != kind]
     wrong += [(val / 2, "Multiply each height by the width of its subinterval, 2."), (sum(ys[0:9:2]) * 2, "Use four heights, one for each subinterval."),
-              *[(val + j, "Read each height from the grid.") for j in (2, -2, 4, -4, 6, -6)]]
+              *[(val + j, f"The heights are {', '.join(map(str, heights.get(kind, ys[0:9:2])))}. Check them on the grid.") for j in (2, -2, 4, -4, 6, -6)]]
     return asknum(rng, fig, f"The graph of the function f is shown for 0 ≤ x ≤ 8. Using a {kind} sum with four subintervals of "
                             f"equal width, what is the approximation of the integral of f from 0 to 8?", val, wrong,
                   sub="riemann_sums", tags=["riemann"], est=110, why=why)
@@ -1587,15 +1593,17 @@ def gb_area_between(rng, d):
                    why=f"Over R (x from {n_(p)} to {n_(q)}) {top} is above {bot}; over S (x from {n_(q)} to {n_(r)}) {bot} is above "
                        f"{top}. Each region's area is the integral of upper minus lower, and the two are added.")
     val = Fraction(abs(a) * (q - p) ** 3, 6)
+    whole = lambda fn: Fraction(q - p, 6) * (fn(Fraction(p)) + 4 * fn(Fraction(p + q, 2)) + fn(Fraction(q)))   # exact for a quadratic
+    U, L = (whole(line), whole(para)) if a > 0 else (whole(para), whole(line))
+    under = [(v, note) for v, note in ((U, f"That is the integral of {top} alone. Subtract the integral of {bot}."), (U + L, f"Subtract the integral of {bot}, do not add it."), (-L, f"That leaves out the integral of {top}.")) if v > 0]
     eq = {names[0]: _line_str(a * (p + q) - 2 * a * h, a * h * h + v - a * p * q), names[1]: poly([a, -2 * a * h, a * h * h + v])}
     return asknum(rng, fig, f"The graphs of f(x) = {eq['f']} and g(x) = {eq['g']} are shown. What is the area of the shaded "
                             f"region R, which the two graphs enclose?", val,
-                  [(val * 2, "Check the antiderivative of the squared term: x³/3."), (val / 2, "Integrate over the whole interval between the crossing points."),
-                   (Fraction(abs(a) * (q - p) ** 2, 2), "Integrate the difference of the functions; do not multiply width by height."),
-                   (val * 3, "Divide by 3 when integrating the squared term."), (Fraction(abs(a) * (q - p) ** 3, 12), "Recheck the arithmetic at the limits."),
-                   (val + 1, "Evaluate the antiderivative at both crossing points."), (val * 4, "Recheck the arithmetic at the limits."),
-                   (val / 3, "Recheck the arithmetic at the limits."), (val * Fraction(3, 4), "Evaluate the antiderivative at both crossing points."),
-                   (val * Fraction(3, 2), "Evaluate the antiderivative at both crossing points."), (val / 4, "Recheck the arithmetic at the limits.")],
+                  [(val * Fraction(3, 2), "That is a rectangle as wide and as tall as the region. The region is smaller."),
+                   (val * Fraction(3, 4), "That is the triangle inside the region, with its top at the greatest height. The region is larger."),
+                   *under, (val / 2, f"That is only half of the region. It runs from x = {n_(p)} to x = {n_(q)}."),
+                   (Fraction(abs(a) * (q - p) ** 2, 4), "That is the greatest height of the region, not its area."),
+                   (val * 2, "The region is counted once, not twice.")],
                   sub="area", tags=["integration", "area-between"], est=150,
                   why=f"The graphs cross at x = {n_(p)} and x = {n_(q)}, with {top} on top. The integral of {top}(x) − {bot}(x) = "
                       f"{n_(abs(a)) if abs(a) != 1 else ''}{factor(-p)}({n_(q)} − x) from {n_(p)} to {n_(q)} is {f'{n_(abs(a))}·' if abs(a) != 1 else ''}{n_(q - p)}³/6 = {n_(val)}.")
@@ -1670,12 +1678,17 @@ def gs_slope_field(rng, d):
             right = f"y approaches {n_(b)}" if y0 > a else "y decreases without bound"
         else:
             right = f"y approaches {n_(a)}" if y0 < b else "y increases without bound"
-        opts = [f"y approaches {n_(a)}", f"y approaches {n_(b)}", "y increases without bound", "y decreases without bound"]
+        up = s0 > 0
+        go = f"At (0, {n_(y0)}) the slope is {'positive' if up else 'negative'}, so y {'increases' if up else 'decreases'}"
+        row = (min if up else max)([v for v in (a, b) if (v > y0) == up], default=None)      # the level row it is moving toward
+        block = f"It would have to cross the row of level segments at y = {n_(row)}, and a solution does not." if row is not None else ""
+        opts = {f"y approaches {n_(v)}": block if (v > y0) == up else f"{go}, away from {n_(v)}." for v in (a, b)}
+        opts["y increases without bound"] = block if up else go + "."
+        opts["y decreases without bound"] = go + "." if up else block
         return ask(rng, slope_field(slope), f"The slope field of a differential equation is shown; its slopes depend only on y. "
                                             f"A solution of the equation passes through the point (0, {n_(y0)}). As x increases, "
                                             f"what happens to y along that solution?", right,
-                   [(o, "Follow the segments from the starting point: a solution cannot cross a row of level segments, and it "
-                        "moves up where the slopes are positive and down where they are negative.") for o in opts if o != right],
+                   [(o, note) for o, note in opts.items() if o != right],
                    sub="slope_fields", tags=["slope-field", "equilibrium"], est=110,
                    why=f"The segments are level along y = {n_(a)} and y = {n_(b)}, which are constant solutions. At (0, {n_(y0)}) "
                        f"the slope is {'positive' if s0 > 0 else 'negative'}, and it keeps that sign until the solution nears a "
@@ -1838,11 +1851,11 @@ def _ellipse(rng, ccw, *, marks=(), start=None):
     if start is not None:
         x, y = xy(start)
         els += pl.dot(x, y, "t = 0", dx=26 if x > 0 else 0, dy=-12 if x > 0 else -13)
-    alt = (f"Oval through ({a}, 0) and (0, {b}), arrowheads {'counter-clockwise' if ccw else 'clockwise'}"
+    alt = (f"Oval through ({a}, 0) and (0, {b}), arrowheads {'counterclockwise' if ccw else 'clockwise'}"
            + "".join(f", {name} at {pt(tuple(round(v, 2) for v in xy(deg)))}" for name, deg in marks)
            + (f", start at {pt(tuple(round(v) for v in xy(start)))}" if start is not None else "") + ". "
            f"Oval curve centered at the origin through ({a}, 0), (0, {b}), (−{a}, 0) and (0, −{b}), with arrowheads pointing "
-           f"{'counter-clockwise' if ccw else 'clockwise'} around it. "
+           f"{'counterclockwise' if ccw else 'clockwise'} around it. "
            + (f"Marked points: {', '.join(said)}. " if said else "")
            + (f"The point labeled t = 0 is at {pt(tuple(round(v) for v in xy(start)))}. " if start is not None else "")
            + f"Grid lines every 1 unit, from −{pl.half} to {pl.half} on both axes.")
@@ -1893,7 +1906,7 @@ def gp_parametric(rng, d):
                          "labeled t = 0. Which parametric equations, for 0 ≤ t ≤ 2π, describe its motion?", right, wrong,
                sub="parametric_derivatives", tags=["parametric", "equations"], est=110,
                why=f"At t = 0 the equations must give {pt(tuple(round(v) for v in xy(start)))}, and just after t = 0 the particle must move "
-                   f"{'counter-clockwise' if ccw else 'clockwise'}. The curve reaches x = ±{a} and y = ±{b}. Only {right} does all of this.")
+                   f"{'counterclockwise' if ccw else 'clockwise'}. The curve reaches x = ±{a} and y = ±{b}. Only {right} does all of this.")
 
 
 # --------------------------------------------------------------------------- polar curves
