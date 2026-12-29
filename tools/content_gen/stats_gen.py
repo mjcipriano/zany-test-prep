@@ -374,8 +374,8 @@ def sn_inverse(rng, d):
         pct, z = 100 - pct, -z
     x = mu + z * sigma
     if d == "hard":
-        return nq(rng, f"A machine fills bags with a mean of {mu} g, and the weights are normally distributed. If {dec(pct, 1)}% "
-                       f"of bags weigh less than {dec(x, 2)} g, what is the standard deviation? (The {dec(pct, 1)}th percentile of the "
+        return nq(rng, f"The fruits of one kind of plant have a mean weight of {mu} g, and the weights are normally distributed. If {dec(pct, 1)}% "
+                       f"of them weigh less than {dec(x, 2)} g, what is the standard deviation? (The {dec(pct, 1)}th percentile of the "
                        f"standard normal distribution is z = {dec(z, 3)}.)", sigma,
                   [(abs(x - mu), "That is the distance from the mean. Divide it by z."), (abs(x - mu) * abs(z), "Divide the distance by z, do not multiply."), (abs(x - mu) / (pct / 100), "Divide by the z-score, not by the percentile."),
                    (abs(x / z), "Take the distance from the mean, not the weight itself."), (abs(x - mu) * 2, "One distance, divided by z, gives the standard deviation.")],
