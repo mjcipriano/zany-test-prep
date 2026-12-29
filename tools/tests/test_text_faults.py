@@ -70,12 +70,14 @@ class DrawTests(unittest.TestCase):
         self.assertEqual([hit for hit in found if hit[1] not in ELSEWHERE], [])
 
     def test_no_lesson_makes_a_slip(self):
-        from content_gen import hard_lessons, teaching_psat
+        from content_gen import hard_lessons, teaching_psat, teaching_suite
         from content_gen.exam_plans import PLANS
         from generate_content import load_teaching
         cards = [{"lesson_id": skill, **card} for skill, card in load_teaching().items()]
         cards += [{"lesson_id": f"{exam}/{skill}", **card} for exam, own in teaching_psat.CARDS.items() for skill, card in own.items()]
         cards += [{"lesson_id": f"{exam}/{skill}", "screens": screens} for exam in PLANS for skill, screens in hard_lessons.load(exam).items()]
+        cards += [{"lesson_id": f"{exam}/{skill}", **card} for exam in ("sat", "psat", "psat89") for skill, card in teaching_suite.cards(exam).items()]
+        cards += [{"lesson_id": f"{exam}/{skill}", "screens": screens} for exam in ("sat", "psat", "psat89") for skill, screens in teaching_suite.hard(exam).items()]
         self.assertEqual(T.sweep(cards), [])
 
 

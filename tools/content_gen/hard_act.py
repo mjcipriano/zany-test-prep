@@ -14,12 +14,13 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from fractions import Fraction as F
 
 from . import figures as fig
-from .ap_core import Degenerate, m, pi, poly, root, sg, sup, table
+from .ap_core import Degenerate, m, pi, poly, root, sg, sub, sup, table
 from .hard_tasks import ask, hard
-from .util import bracket, count as counted, factor, joined, ordinal, term as cterm, units
+from .util import bracket, count as counted, factor, grouped, joined, ordinal, term as cterm, units
 
 EACH = 2
 NAMES = ["Amara", "Ben", "Carla", "Deshawn", "Elena", "Farid", "Grace", "Hugo", "Imani", "Jonah", "Keiko", "Luis"]
@@ -63,7 +64,13 @@ def same(a, b):
 
 
 def cents(v):
-    return F(round(v * 100), 100)
+    """An amount rounded to the cent, a half cent up."""
+    return F(math.floor(v * 100 + F(1, 2)), 100)
+
+
+def price(v):
+    """An amount among others that have cents: "$10.00"."""
+    return f"${float(v):,.2f}"
 
 
 def hrs(k):
@@ -100,7 +107,14 @@ def nums(rng, prompt, val, wrong, why, *, fmt=n, stim=None, pos=True, whole=None
         kept.append((v, note))
     need(len(kept) >= 3)
     chosen = _spread(rng, val, kept, lambda w: w[0])
-    return ask(rng, prompt, fmt(val), [(fmt(v), note) for v, note in chosen], why, stim, rank=False, est=est)
+    c = _commas(prompt)
+    return ask(rng, c(prompt), c(fmt(val)), [(c(fmt(v)), c(note)) for v, note in chosen], c(why), stim, rank=False, est=est)
+
+
+def _commas(prompt):
+    """Commas in the numbers of 1,000 and more, but not in the years of a question that counts from one."""
+    keep = {str(y) for y in range(1950, 2100)} if re.search(r"years after \d{4}", prompt) else ()
+    return lambda text: grouped(text, keep)
 
 
 def texts(rng, prompt, right, wrong, why, *, stim=None, est=120):
@@ -113,7 +127,8 @@ def texts(rng, prompt, right, wrong, why, *, stim=None, est=120):
             kept.append((w, note))
     need(len(kept) >= 3)
     rng.shuffle(kept)
-    return ask(rng, prompt, right, _spread(rng, len(right), kept, lambda w: len(w[0])), why, stim, rank=False, est=est)
+    c = _commas(prompt)
+    return ask(rng, c(prompt), c(right), [(c(w), c(note)) for w, note in _spread(rng, len(right), kept, lambda w: len(w[0]))], c(why), stim, rank=False, est=est)
 
 
 def must_be_true(rng, prompt, names, cases, claims, why):
@@ -326,7 +341,7 @@ def cx_root_coefficients(rng, d):
                 f"With real coefficients {_ci(a, -b)} is a zero too. The polynomial is (x {sg(-r)})(x² {sg(-2 * a)}x + {c}), and its constant term is {m(-r)} · {c} = {n(-r * c)}.", pos=False)
 
 
-def cx_powers(rng, d):
+def cx_power_sums(rng, d):
     if rng.random() < 0.5:
         k, s = rng.choice([4, 6, 8, 10, 12, 14]), rng.choice([1, -1])
         z = complex(0, 2 * s) ** (k // 2)
@@ -360,7 +375,7 @@ def mv_commute(rng, d):
                 f"Compare the entries in row 1, column 2. In AB it is {a} · {u * b} + {b} · {bracket(low)} = {n(a * u * b + b * low)}; in BA it is {'' if b == 1 else b}k + {u * b} · {e} = {'' if b == 1 else b}k + {u * b * e}. These are equal when k = {n(k)}, and the other entries then agree too.", pos=False)
 
 
-def mv_determinant(rng, d):
+def mv_singular_twice(rng, d):
     p, s, q, r = rng.randint(1, 8), rng.randint(-6, 8), rng.randint(1, 6), rng.randint(1, 6)
     disc = (p - s) ** 2 + 4 * q * r
     w = math.isqrt(disc)
@@ -416,6 +431,7 @@ def mv_opposite(rng, d):
     x, y, h = rng.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 15, 17), (15, 8, 17)])
     x, y, k = x * rng.choice([1, -1]), y * rng.choice([1, -1]), rng.randint(2, 6)
     size = h * k
+    need(size * max(abs(x), abs(y)) < 1000)            # a comma inside a vector would read as one more part
     wrong = [(_vec(k * x, k * y), "That vector points the same way as the given one."), (_vec(-size * x, -size * y), f"The given vector already has length {h}: multiply by {size}/{h}, not by {size}."),
              (_vec(-k * y, -k * x), "The components have changed places, so the direction is different."), (_vec(-k * x, k * y), "Both components must change sign."), (_vec(k * x, -k * y), "Both components must change sign."), (_vec(-F(x, k), -F(y, k)), f"Multiply by {k}; do not divide by it.")]
     return texts(rng, f"Which of the following vectors has a magnitude of {size} and points in the direction opposite to {_vec(x, y)}?", _vec(-k * x, -k * y), wrong,
@@ -438,7 +454,7 @@ def le_identity(rng, d):
     g = k * a + e
     need(g, k * b != f)
     return nums(rng, f"For what value of k does the equation k({poly([a, b])}) + {'' if e == 1 else e}x = {poly([g, f])} have no solution?", k,
-                [(F(g, a), f"The {'' if e == 1 else e}x on the left counts too."), (F(g + e, a), f"Subtract {e} from {m(g)}; do not add it."), (F(f, b), "That makes the constants equal; for no solution the coefficients of x must be equal."), (g - e, f"One step is left: divide by {a}."), (-k, "Check the sign.")],
+                [(F(g, a), f"The {'' if e == 1 else e}x on the left counts too."), (F(g + e, a), f"Subtract {e} from {m(g)}; do not add it."), (F(f, b), "That makes the constants equal; for no solution the coefficients of x must be equal."), (g - e, f"One step is left: divide by {a}."), (-k, f"{a}k is {m(g)} − {e} = {m(g - e)}, so k has the same sign as {m(g - e)}.")],
                 f"Collect the x-terms: the left side is ({a}k + {e})x {sg(b)}k. There is no solution when the coefficients of x are equal and the constants are not: {a}k + {e} = {m(g)}, so k = {m(k)}, and then the constants are {m(k * b)} and {f}.", pos=False)
 
 
@@ -488,7 +504,7 @@ _ORDER_CLAIMS = [
 ]
 
 
-def li_must_be_true(rng, d):
+def li_which_order(rng, d):
     prompt, names, cases, claims, why = rng.choice(_ORDER_CLAIMS)
     return must_be_true(rng, prompt, names, cases, claims, why)
 
@@ -593,9 +609,9 @@ def sys_three_prices(rng, d):
     A, B, C = rng.choice([("muffin", "coffee", "juice"), ("pen", "notebook", "folder"), ("taco", "drink", "salad"), ("ticket", "snack", "poster")])
     q = lambda k, w: f"{k} {w}{'' if k == 1 or w == 'juice' else 's'}" if w != "juice" else f"{k} juice{'' if k == 1 else 's'}"
     total = 3 * a + 3 * b + 3 * c - 3
-    return nums(rng, f"At one stand, {q(a, A)}, {q(b, B)}, and {q(c, C)} cost {usd(e1)} in all. At the same prices, {q(2 * a - 1, A)}, {q(2 * b - 1, B)}, and {q(2 * c - 1, C)} cost {usd(e2)}. What is the total cost of 1 {A}, 1 {B}, and 1 {C}?", val,
+    return nums(rng, f"At one stand, {q(a, A)}, {q(b, B)}, and {q(c, C)} cost {price(e1)} in all. At the same prices, {q(2 * a - 1, A)}, {q(2 * b - 1, B)}, and {q(2 * c - 1, C)} cost {price(e2)}. What is the total cost of 1 {A}, 1 {B}, and 1 {C}?", val,
                 [(e2 - e1, "That is the cost of " + (f"{q(a - 1, A)} and {q(b - 1, B)}." if c == 1 else f"{q(a - 1, A)}, {q(b - 1, B)}, and {q(c - 1, C)}.")), (cents((e1 + e2) / total * 3), "The three prices are not equal, so an average price does not work."), (cents(e1 / 3), "Dividing the first total by 3 does not leave one of each."), (cents(e1 / 2), "Halving the first total does not leave one of each."), (val + x, f"That is the cost with one more {A}."), (val + min(y, z), "Check how many of each item are left after subtracting.")],
-                f"Twice the first purchase is {q(2 * a, A)}, {q(2 * b, B)}, and {q(2 * c, C)} for {usd(2 * e1)}. That is one more of each item than the second purchase, so one of each costs {usd(2 * e1)} − {usd(e2)} = {usd(val)}. The separate prices are not needed.", fmt=usd)
+                f"Twice the first purchase is {q(2 * a, A)}, {q(2 * b, B)}, and {q(2 * c, C)} for {price(2 * e1)}. That is one more of each item than the second purchase, so one of each costs {price(2 * e1)} − {price(e2)} = {price(val)}. The separate prices are not needed.", fmt=price)
 
 
 def wp_pump_stops(rng, d):
@@ -644,7 +660,7 @@ def wp_shared_cost(rng, d):
     later = rng.random() < 0.4
     val = F(first + k) if later else F(first)
     return nums(rng, f"A group of {who} agreed to {what} for ${cost} and to share the cost equally. Then {k} more {'person' if k == 1 else 'people'} joined, and each share fell by ${less}. How many people " + ("were in the group after that?" if later else "were in the group at first?"), val,
-                [(F(first) if later else F(first + k), f"That is the number {'at first' if later else 'after the others joined'}."), (cost / first, "That is the share, in dollars, at first."), (cost / (first + k), "That is the share, in dollars, after the others joined."), (cost / less / k if (cost / less / k).denominator == 1 else None, "The drop in the share is a difference of two quotients, not the cost divided by the drop."), (F(k * less), "That multiplies the number of new people by the drop in each share."), (val + k if later else F(first + 2 * k), "Check the solution: the share must fall by exactly the amount given.")],
+                [(F(first) if later else F(first + k), f"That is the number {'at first' if later else 'after the others joined'}."), (cost / first, "That is the share, in dollars, at first."), (cost / (first + k), "That is the share, in dollars, after the others joined."), (cost / less / k if (cost / less / k).denominator == 1 else None, "The drop in the share is a difference of two quotients, not the cost divided by the drop."), (F(k * less), "That multiplies the number of new people by the drop in each share."), (val + k if later else F(first + 2 * k), f"That adds {k} {'person' if k == 1 else 'people'} twice.")],
                 f"With x people at first, {cost}/x − {cost}/(x + {k}) = {less}. Multiplying by x(x + {k}) gives {n(cost * k)} = {less}x(x + {k}), so x(x + {k}) = {n(cost * k / less)} and x = {first}." + (f" After {k} more joined there were {first + k}." if later else ""), whole=True)
 
 
@@ -674,7 +690,7 @@ def ab_extraneous(rng, d):
     val, bad = good[0], x2 if good[0] == x1 else x1
     need(val.denominator <= 3, bad.denominator <= 5, val)
     return nums(rng, f"What is the sum of all real values of x for which {_abs(1, -b)} = {poly([k, -c])}?", val,
-                [(x1 + x2, f"One of the two candidates, {n(bad)}, makes the right side negative, so it is not a solution."), (bad, f"At x = {n(bad)} the right side is {n(k * bad - c)}, and an absolute value is never negative."), (-val, "Check the signs."), (F(c, k), "That is where the right side is 0."), (F(b), "That is where the left side is 0."), (F(b + c, k - 1), "Check the sign of x when the terms are collected.")],
+                [(x1 + x2, f"One of the two candidates, {n(bad)}, makes the right side negative, so it is not a solution."), (bad, f"At x = {n(bad)} the right side is {n(k * bad - c)}, and an absolute value is never negative."), (-val, f"At x = {n(-val)} the left side is {n(abs(-val - b))}, and the right side is {n(k * -val - c)}."), (F(c, k), "That is where the right side is 0."), (F(b), "That is where the left side is 0."), (F(b + c, k - 1), f"In x − {b} = −({poly([k, -c])}) the term {k}x moves to the left side, which makes {k + 1}x, not {cterm(k - 1, "x")}.")],
                 f"x − {b} = {poly([k, -c])} gives x = {n(x1)}, and x − {b} = −({poly([k, -c])}) gives x = {n(x2)}. The right side must not be negative. At x = {n(bad)} it is {n(k * bad - c)}, so that value is rejected. The only solution is {n(val)}.", pos=False)
 
 
@@ -758,7 +774,7 @@ def po_double_zero(rng, d):
     need(F(c).denominator == 1, val.denominator == 1)
     return nums(rng, f"A polynomial function f of degree 3 has exactly two different zeros: {m(r)}, which is a zero of multiplicity 2, and {m(s)}. If f(0) = {m(c)}, what is the value of f({m(x)})?", val,
                 [(F((x - r) ** 2 * (x - s)), f"That takes the leading coefficient to be 1; f(0) = {m(c)} makes it {n(a)}."), (F(c, s * s * -r) * (x - s) ** 2 * (x - r), f"The factor that is squared belongs to {m(r)}, not to {m(s)}."), (-val, "Check the signs of the factors."), (F(a * (x - r) * (x - s)), f"The factor (x {sg(-r)}) counts twice."), (F(c) * (x - r) ** 2 * (x - s), f"f(0) is not the leading coefficient: it is the leading coefficient times {m(r * r * -s)}.")],
-                f"f(x) = a(x {sg(-r)})²(x {sg(-s)}). At x = 0 this is {m(r * r * -s)}a = {m(c)}, so a = {n(a)}. Then f({m(x)}) = {n(a)} · {(x - r) ** 2} · ({m(x - s)}) = {n(val)}.", pos=False)
+                f"f(x) = a(x {sg(-r)})²(x {sg(-s)}). At x = 0 this is {m(r * r * -s)}a = {m(c)}, so a = {n(a)}. Then f({m(x)}) = {n(a)} · {(x - r) ** 2} · {bracket(x - s)} = {n(val)}.", pos=False)
 
 
 def ne_solve_for(rng, d):
@@ -797,7 +813,7 @@ def ne_two_radicals(rng, d):
     need(a != b, a, b, x, abs(a) <= 40, abs(b) <= 40)
     inside = lambda k: f"√(x {sg(k)})"
     return nums(rng, f"What value of x satisfies {inside(a)} − {inside(b)} = {c}?", x,
-                [(v * v, f"That is x {sg(b)}, not x."), (u * u, f"That is x {sg(a)}, not x."), (u * u - b, "The two radicands have been mixed up in the last step."), (F(c * c - a - b, 2), "Squaring a difference leaves a middle term: the square of √A − √B is not A + B."), (v, f"That is the value of {inside(b)}."), (-x, "Check the sign in the last step."), (v * v + b, f"Subtract {m(b)} in the last step." )],
+                [(v * v, f"That is x {sg(b)}, not x."), (u * u, f"That is x {sg(a)}, not x."), (u * u - b, "The two radicands have been mixed up in the last step."), (F(c * c - a - b, 2), "Squaring a difference leaves a middle term: the square of √A − √B is not A + B."), (v, f"That is the value of {inside(b)}."), (-x, f"x {sg(b)} = {v * v} gives x = {m(x)}, not {m(-x)}."), (v * v + b, f"Subtract {m(b)} in the last step." )],
                 f"Write {inside(a)} = {inside(b)} + {c} and square: x {sg(a)} = x {sg(b)} + {2 * c}{inside(b)} + {c * c}. So {2 * c}{inside(b)} = {a - b - c * c} and {inside(b)} = {v}. Then x {sg(b)} = {v * v} and x = {m(x)}, which checks: {u} − {v} = {c}.", pos=False)
 
 
@@ -840,7 +856,7 @@ def fn_piecewise(rng, d):
     first, second = (low, high) if t < cut else (high, low)
     hi_text = f"{poly([s * b, c])}" if s > 0 else f"{c} − {b}x"
     return nums(rng, f"The function f is defined by f(x) = x² − {a} for x < {m(cut)} and f(x) = {hi_text} for x ≥ {m(cut)}. What is the value of f(f({m(t)}))?", val,
-                [(first(first(t)), f"f({m(t)}) = {m(y)} falls in the other part of the domain, so the other rule applies the second time."), (y, f"That is f({m(t)}); apply f once more."), (first(second(t)), f"The rules are used in the wrong order: {m(t)} belongs to the {'first' if t < cut else 'second'} part of the domain."), (second(second(t)) if abs(second(second(t))) <= 150 else None, f"{m(t)} belongs to the {'first' if t < cut else 'second'} part of the domain."), (y * y, "f(f(x)) means to apply f twice, not to square f(x)."), (-val, "Check the signs.")],
+                [(first(first(t)), f"f({m(t)}) = {m(y)} falls in the other part of the domain, so the other rule applies the second time."), (y, f"That is f({m(t)}); apply f once more."), (first(second(t)), f"The rules are used in the wrong order: {m(t)} belongs to the {'first' if t < cut else 'second'} part of the domain."), (second(second(t)) if abs(second(second(t))) <= 150 else None, f"{m(t)} belongs to the {'first' if t < cut else 'second'} part of the domain."), (y * y, "f(f(x)) means to apply f twice, not to square f(x)."), (2 * y, "f(f(x)) means to apply f twice, not to double f(x).")],
                 f"{m(t)} {'<' if t < cut else '≥'} {m(cut)}, so f({m(t)}) = {m(y)}. {m(y)} {'<' if y < cut else '≥'} {m(cut)}, so the {'first' if y < cut else 'second'} rule applies now: f({m(y)}) = {m(val)}.", pos=False)
 
 
@@ -1043,7 +1059,7 @@ def sq_sum_formula(rng, d):
     S = lambda i: a * i * i + b * i
     val = S(k) - S(k - 1)
     need(a + b > 0)
-    return nums(rng, f"For every positive integer n, the sum of the first n terms of a sequence is {'' if a == 1 else a}n² {sg(b) if abs(b) > 1 else sg(b)[0]}n. What is the {ordinal(k)} term of the sequence?", val,
+    return nums(rng, f"For every positive integer n, the sum of the first n terms of a sequence is {joined(cterm(a, 'n²'), cterm(b, 'n'))}. What is the {ordinal(k)} term of the sequence?", val,
                 [(S(k), f"That is the sum of the first {k} terms, not the {ordinal(k)} term."), (2 * a * k + b, f"The {ordinal(k)} term is the sum of {k} terms minus the sum of {k - 1} terms."), (S(k + 1) - S(k), f"That is the {ordinal(k + 1)} term."), (F(S(k), k), "That is the average of the terms."), (S(1) * k, f"The terms are not all equal to the first one, {S(1)}."), (S(k - 1) - S(k - 2), f"That is the {ordinal(k - 1)} term.")],
                 f"The {ordinal(k)} term is the sum of the first {k} terms minus the sum of the first {k - 1}: {S(k):,} − {S(k - 1):,} = {val}.")
 
@@ -1084,8 +1100,8 @@ def sq_cycle(rng, d):
             seq.append(1 / (1 - seq[-1]))
         cyc = seq[:3]
         val = cyc[(k - 1) % 3]
-        ds = [(v, f"That is the value at positions with the same remainder as {i + 1} on division by 3; {k} leaves {k % 3}.") for i, v in enumerate(cyc) if v != val] + [(-val, "Check the sign in 1 − a_n."), (1 - val, "The rule takes the reciprocal of the difference."), (1 / (1 + a) if a != -1 else None, "The rule subtracts the term from 1.")]
-        return nums(rng, f"A sequence is defined by a₁ = {n(a)} and a_(n+1) = 1/(1 − a_n) for every positive integer n. What is the value of the {ordinal(k)} term?", val, ds,
+        ds = [(v, f"That is the value at positions with the same remainder as {i + 1} on division by 3; {k} leaves {k % 3}.") for i, v in enumerate(cyc) if v != val] + [(-val, f"The value of 1 − aₙ is {n(1 / val)}, so its reciprocal has the opposite sign."), (1 - val, "The rule takes the reciprocal of the difference."), (1 / (1 + a) if a != -1 else None, "The rule subtracts the term from 1.")]
+        return nums(rng, f"A sequence is defined by a₁ = {n(a)} and aₙ₊₁ = 1/(1 − aₙ) for every positive integer n. What is the value of the {ordinal(k)} term?", val, ds,
                     f"The first terms are {n(cyc[0])}, {n(cyc[1])}, {n(cyc[2])}, {n(cyc[0])}, so the sequence repeats every 3 terms. {k} = 3 · {(k - 1) // 3} + {(k - 1) % 3 + 1}, so the {ordinal(k)} term equals term {(k - 1) % 3 + 1}, which is {n(val)}.", pos=False)
     a, b = rng.randint(2, 9), rng.randint(2, 12)
     need(a != b)
@@ -1120,10 +1136,10 @@ def lg_extraneous(rng, d):
     big = b ** k
     y = rng.choice([v for v in range(1, big) if big % v == 0 and v * v < big])
     x = big // y
-    a = x - y
-    return nums(rng, f"What value of x satisfies log_{b}(x) + log_{b}(x − {a}) = {k}?", x,
-                [(y, f"The other solution of the quadratic equation is −{y}, and neither {y} nor −{y} keeps x − {a} positive."), (F(big + a, 2), "A sum of logarithms is the logarithm of a product, not of a sum."), (big + a, f"That solves log_{b}(x − {a}) = {k} alone."), (big, f"That solves log_{b}(x) = {k} alone."), (F(k * b + a, 2), f"log_{b} of a number is {k} when the number is {b}{sup(k)}, not {b} · {k}."), (a, f"At x = {a} the second logarithm is not defined.")],
-                f"The sum is log_{b}(x(x − {a})) = {k}, so x² − {a}x = {b}{sup(k)} = {big}. This factors as (x − {x})(x + {y}) = 0. A logarithm needs a positive input, so x = {x}.")
+    a, log = x - y, f"log{sub(b)}"
+    return nums(rng, f"What value of x satisfies {log}(x) + {log}(x − {a}) = {k}?", x,
+                [(y, f"The other solution of the quadratic equation is −{y}, and neither {y} nor −{y} keeps x − {a} positive."), (F(big + a, 2), "A sum of logarithms is the logarithm of a product, not of a sum."), (big + a, f"That solves {log}(x − {a}) = {k} alone."), (big, f"That solves {log}(x) = {k} alone."), (F(k * b + a, 2), f"{log} of a number is {k} when the number is {b}{sup(k)}, not {b} · {k}."), (a, f"At x = {a} the second logarithm is not defined.")],
+                f"The sum is {log}(x(x − {a})) = {k}, so x² − {a}x = {b}{sup(k)} = {big}. This factors as (x − {x})(x + {y}) = 0. A logarithm needs a positive input, so x = {x}.")
 
 
 def lg_two_bases(rng, d):
@@ -1304,13 +1320,14 @@ def rt_unknown_sides(rng, d):
     else:
         first, leg, hyp = y, x, z
     a, b = leg - first, hyp - first
-    need(a, abs(a) <= 20)
+    other = -2 * (a - b) - first                    # the second solution of the equation
+    need(a, abs(a) <= 20, other <= 0 or other + a <= 0)
     which = rng.choice(["area", "perimeter"])
     val = F(x * y, 2) if which == "area" else F(x + y + z)
     ds = ([(F(x * y), "The area of a right triangle is half the product of its legs."), (F(first * z, 2), "Use the two legs, not a leg and the hypotenuse."), (F(leg * z, 2), "Use the two legs, not a leg and the hypotenuse."), (F(x + y + z), "That is the perimeter."), (F(z * z, 2), "Use the two legs, not the hypotenuse twice.")] if which == "area" else
           [(F(x + y), "That leaves out the hypotenuse."), (F(x * y, 2), "That is the area."), (F(first), "That is the value of x."), (F(z), "That is the hypotenuse alone."), (F(x + y + 2 * z), "The hypotenuse has been counted twice."), (F(2 * (x + y)), "That is the perimeter of a rectangle with those legs.")])
     return nums(rng, f"The legs of a right triangle are x and x {sg(a)} units long, and its hypotenuse is x {sg(b)} units long. What is the {which} of the triangle, in {'square ' if which == 'area' else ''}units?", val, ds,
-                f"x² + (x {sg(a)})² = (x {sg(b)})² simplifies to {poly([1, 2 * (a - b), a * a - b * b])} = 0, whose positive solution is x = {first}" + (f" (the other, {m(-(2 * (a - b)) - first)}, is not a length)" if -(2 * (a - b)) - first <= 0 else "") + f". The sides are {first}, {leg}, and {hyp}, so the {which} is {n(val)}.", est=130)
+                f"x² + (x {sg(a)})² = (x {sg(b)})² simplifies to {poly([1, 2 * (a - b), a * a - b * b])} = 0, so x = {first} or x = {m(other)}. " + (f"With x = {m(other)} the leg x {sg(a)} would not be positive, so x = {first}" if other > 0 else f"A length is positive, so x = {first}") + f". The sides are {first}, {leg}, and {hyp}, so the {which} is {n(val)}.", est=130)
 
 
 def rt_altitude_special(rng, d):
@@ -2096,7 +2113,8 @@ def pp_workers(rng, d):
     w2, j2 = rng.choice([2, 3, 4, 5, 6, 8, 9, 10, 12, 15]), rng.choice([3, 4, 5, 6, 7, 8, 9, 10, 12])
     need(w1 != w2, j1 != j2)
     back = rng.random() < 0.4
-    who, job = rng.choice([("painters", "apartments"), ("mechanics", "buses"), ("tailors", "costumes"), ("bakers", "wedding cakes"), ("carpenters", "decks")])
+    who, job = rng.choice([("painters", "apartments"), ("mechanics", "buses"), ("tailors", "costumes"), ("gardeners", "parks"), ("carpenters", "decks")])
+    need(*((lo <= F(w1 * d1, j1) <= hi) for name, lo, hi in (("painters", 3, 15), ("mechanics", 3, 12), ("tailors", 2, 10), ("gardeners", 4, 24), ("carpenters", 4, 20)) if name == who))
     days = F(d1 * w1 * j2, j1 * w2)
     need(days.denominator == 1, 2 <= days <= 60)
     lead = f"Working at the same steady rate, {w1} {who} need {d1} days to finish {j1} {job}."
@@ -2151,10 +2169,10 @@ def pp_map_density(rng, d):
 SKILLS = {
     "number_properties": [np_remainder, np_common_remainder, np_perfect_cube, np_units_digit, np_must_be_true],
     "exponents_radicals": [ex_same_base, ex_root_unknown, ex_nested_root, ex_compare_powers],
-    "complex_numbers": [cx_real_product, cx_solve_division, cx_root_coefficients, cx_powers],
-    "matrices_vectors": [mv_commute, mv_determinant, mv_product_size, mv_combination, mv_opposite],
+    "complex_numbers": [cx_real_product, cx_solve_division, cx_root_coefficients, cx_power_sums],
+    "matrices_vectors": [mv_commute, mv_singular_twice, mv_product_size, mv_combination, mv_opposite],
     "linear_equations": [le_identity, le_axis_triangle, le_candles],
-    "linear_inequalities": [li_must_be_true, li_extreme_value, li_count_pairs, li_best_mix],
+    "linear_inequalities": [li_which_order, li_extreme_value, li_count_pairs, li_best_mix],
     "systems_of_equations": [sys_concurrent, sys_pairs, sys_digits, sys_three_prices],
     "word_problems": [wp_pump_stops, wp_current, wp_replace, wp_shared_cost],
     "absolute_value": [ab_two_distances, ab_extraneous, ab_fahrenheit, ab_ring],

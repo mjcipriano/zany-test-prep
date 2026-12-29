@@ -241,18 +241,18 @@ HARD = {
              "HDI adds health and schooling to income, so it can rank a country far from its income."]),
         screen(
             "Worked example: sixty years of copper",
-            "Invented case: For sixty years Zanu has sold raw copper to rich countries and bought machines from them. "
+            "Invented case: For sixty years Belmora has sold raw copper to rich countries and bought machines from them. "
             "When the price of copper falls, its government cuts schools and clinics. It has roads, mines, banks and a "
             "port, but income per person has hardly risen. Which theory explains this best?",
             ["Sixty years is long enough to test a prediction.",
-             "Ask what is setting Zanu's income: its own choices, or prices abroad?"],
+             "Ask what is setting Belmora's income: its own choices, or prices abroad?"],
             "1. The evidence: raw goods out, machines in, and income tied to a price set abroad.\n"
             "2. Test Rostow. He expects a country with banks, mines and transport to take off into steady growth. "
             "Sixty years on, it has not.\n"
-            "3. Reject “Zanu is in Rostow's first stage.” That is a traditional society of mostly subsistence "
+            "3. Reject “Belmora is in Rostow's first stage.” That is a traditional society of mostly subsistence "
             "farming.\n"
             "4. Test dependency theory. It says that unequal trade itself keeps such a country poor. That fits.\n"
-            "5. Answer: dependency theory. In world-systems terms, Zanu is in the periphery."),
+            "5. Answer: dependency theory. In world-systems terms, Belmora is in the periphery."),
     ],
     "hug_industry": [
         screen(
