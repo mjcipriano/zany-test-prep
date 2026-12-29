@@ -61,6 +61,10 @@ def question_view(q) -> dict:
             "options": sorted([c["text"], c.get("rationale") or notes.get(c["id"]) or ""] for c in q.get("choices") or [])}
 
 
+def module_of(fn) -> str:
+    return fn.__module__.rsplit(".", 1)[-1]
+
+
 def table_rows() -> dict:
     """fact unit id -> (skill, name, text to review) for every concept and history table."""
     from content_gen import apush_gen, concept_gen, euro_gen, world_gen
@@ -80,7 +84,7 @@ def table_rows() -> dict:
             **({"notes on the wrong": {k: list(v) for k, v in notes[name].items()}} if notes else {})})
     for skill, _period, _title, entries in apush_gen.topics():
         for row in entries:
-            event(skill, row, apush_gen.WRONG)
+            event(skill, row, apush_gen.WRONG, {row[0]: apush_gen.NOTES[apush_gen.slug(row[0])]})
     for mod in (world_gen, euro_gen):
         for skill, (_unit, _title, rows) in mod.TOPICS.items():
             for row in rows:
@@ -88,10 +92,11 @@ def table_rows() -> dict:
     return out
 
 
-def family_draws(fn, per_tier: int = DRAWS, seed: str = "review") -> list:
-    """(tier, body) for draws with fixed seeds; a tier the family does not have is left out."""
+def family_draws(fn, per_tier: int = DRAWS, seed: str = "review", choices: int = 4) -> list:
+    """(tier, body) for draws with fixed seeds, with the exam's number of answer choices; a tier
+    the family does not have is left out."""
     from content_gen import registry, util
-    util.set_option_count(4)
+    util.set_option_count(choices)
     out = []
     for tier in TIERS:
         rng = random.Random(zlib.crc32(f"{seed}/{fn.__name__}/{tier}".encode()))
@@ -102,6 +107,7 @@ def family_draws(fn, per_tier: int = DRAWS, seed: str = "review") -> list:
             except (KeyError, IndexError, ValueError, AssertionError, RuntimeError, TypeError):
                 break
         out += got
+    util.set_option_count(4)
     return out
 
 
@@ -114,7 +120,8 @@ class Exam:
         registry.USED.clear()
         self.exam = exam
         built = generate_content.generate(exam)
-        self.fns = dict(registry.USED)
+        self.choices = built.plan.default_option_count
+        self.fns = {name: list(fns) for name, fns in registry.USED.items()}
         self.lessons = built.lessons
         self.questions = [q for qs in built.questions_by_lesson.values() for q in qs] \
             + [q for _, qs in built.bank_files.values() for q in qs]
@@ -145,8 +152,8 @@ class Exam:
             tags = q.get("tags") or []
             family = next((t[7:] for t in tags if t.startswith("family:")), None)
             group = next((t.split(":", 1)[1] for t in tags if t.startswith(("passage-set:", "topic:"))), None)
-            fn = self.fns.get(family)
-            module = fn.__module__.rsplit(".", 1)[-1] if fn else ""
+            fn = (self.fns.get(family) or [None])[0]
+            module = module_of(fn) if fn else ""
             s = q.get("stimulus") or {}
             uids = []
             if fn is None or group or (module in HISTORY and s.get("type") == "passage"):
@@ -173,10 +180,16 @@ class Exam:
                     if shown in why or shown[0].lower() + shown[1:] in why:
                         uids.append(self._add(uid, self.rows[uid][2]))
             else:
-                if family not in prints:
-                    prints[family] = digest([[t, question_view(b)] for t, b in family_draws(fn)])
-                uids.append(self._add(f"family:{module}.{family}", {"family": family, "doc": (fn.__doc__ or "").strip()},
-                                      key=prints[family]))
+                # Two modules may use one name, and one factory may make several families of a name:
+                # the question then rests on all of them.
+                for one in self.fns[family]:
+                    if one not in prints:
+                        prints[one] = digest([[t, question_view(b)] for t, b in family_draws(one, choices=self.choices)])
+                    uid = f"family:{module_of(one)}.{family}"
+                    if uid in uids:
+                        self.units[uid]["items"].setdefault(prints[one], {"family": family})
+                    else:
+                        uids.append(self._add(uid, {"family": family, "doc": (one.__doc__ or "").strip()}, key=prints[one]))
             self.of_question[q["question_id"]] = uids
         for skill, rows in self.by_skill.items():          # a row no question happens to use still ships in lessons
             if any(q["skill"] == skill for q in self.questions):

@@ -202,7 +202,7 @@ def _show(value, depth=0) -> str:
 
 
 def cmd_sheet(args):
-    from review_units import Exam, family_draws, question_view
+    from review_units import Exam, family_draws, module_of, question_view
     built = Exam(args.exam[0])
     held = reviews()
     for uid in picked(args.exam[0], args.units, args.kind):
@@ -211,9 +211,10 @@ def cmd_sheet(args):
         print(f"\n===== {uid}  ({built.units[uid]['n']} questions)")
         shared = None
         if uid.startswith("family:"):
-            fn = built.fns[uid.rsplit(".", 1)[-1]]
-            for tier, body in family_draws(fn, args.draws, "sheet"):
-                print(f"[{tier}]\n{_show(question_view(body), 1)}")
+            module, name = uid.split(":", 1)[1].rsplit(".", 1)
+            for fn in built.fns[name]:
+                for tier, body in family_draws(fn, args.draws, "sheet", built.choices) if module_of(fn) == module else ():
+                    print(f"[{tier}]\n{_show(question_view(body), 1)}")
             continue
         for item, text in built.units[uid]["items"].items():
             if isinstance(text, dict) and "stimulus" in text and "prompt" in text:
@@ -290,13 +291,27 @@ def cmd_carry(args):
     print(f"carried {len(new)} reviews over")
 
 
+def split_pattern(pattern: str) -> tuple:
+    """A piece named in a coverage list, and the questions of it that are meant: "set:essay-bakery#3,10"
+    means the third and the tenth, in the order in which `sheet` prints them; no "#" means all."""
+    unit, _, numbers = pattern.partition("#")
+    return unit, {int(n) for n in numbers.split(",")} if numbers else set()
+
+
 def coverage(exam: str):
-    """[(topic, questions)] for the official topics in content/coverage/<name>.json."""
+    """[(topic, questions)] for the official topics in content/coverage/<name>.json. Where one set tests
+    several of them, "questions" in that file gives the code of each of its questions."""
     plan = json.loads((COVERAGE / f"{exam}.json").read_text(encoding="utf-8"))
     units = index(plan["exam"])["units"]
+    coded = {u: codes.split() for u, codes in plan.get("questions", {}).items()}
     for topic in plan["topics"]:
-        hit = {u for u in units for p in topic.get("units", ()) if fnmatch.fnmatch(u, p)}
-        yield topic, sum(units[u]["n"] for u in hit if not u.startswith(("card:", "task:")))
+        hit = collections.defaultdict(set)     # unit -> the numbers of its questions
+        for unit, numbers in map(split_pattern, topic.get("units", ())):
+            for u in units:
+                if fnmatch.fnmatch(u, unit) and not u.startswith(("card:", "task:")):
+                    codes = coded.get(u, [topic["code"]] * units[u]["n"])
+                    hit[u] |= numbers or {n for n, code in enumerate(codes, 1) if code == topic["code"]}
+        yield topic, sum(map(len, hit.values()))
 
 
 def cmd_coverage(args):
@@ -411,7 +426,7 @@ def main():
         p = sub.add_parser(name)
         p.set_defaults(run=globals()[f"cmd_{name}"])
         if name in ("index", "status", "coverage"):
-            p.add_argument("--exam", nargs="*", default=None)
+            p.add_argument("--exam", nargs="*", action="extend", default=None)
         if name in ("todo", "sheet", "blind"):
             p.add_argument("--exam", nargs=1, required=True)
             p.add_argument("--kind", choices=["fact", "form", "family", "set", "pool", "card", "task"])

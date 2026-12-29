@@ -13,9 +13,10 @@ import 'package:zany_test_prep/features/lessons/question_view.dart';
 import '../helpers/adaptive_fixtures.dart';
 import '../helpers/fonts.dart';
 
-// Phone previews (360 logical pixels wide, 3x) of the two ACT forms that put
-// a long stimulus above a question: a Science passage set (an introduction
-// and its tables) and an English essay with marked portions. Each question is
+// Phone previews (360 logical pixels wide, 3x) of the ACT forms that put a
+// long stimulus above a question: a Science passage set (an introduction and
+// its tables), an English essay with marked portions, and a Reading passage
+// that comes with tables. Each question is
 // shot twice: `_screen` is what a 780-pixel-tall phone shows first, `_whole`
 // is the whole scrolling column. Written to build/previews/.
 //
@@ -49,6 +50,8 @@ const _ids = {
   'set_duckweed': 'act-science-set-duckweed-q03',
   'essay_lawn': 'act-english-essay-lawn-q09',
   'essay_tharp': 'act-english-essay-tharp-q07',
+  'essay_bench': 'act-english-essay-bench-q06',
+  'reading_tables': 'act-reading-passage-surtsey-q04',
 };
 
 void main() {

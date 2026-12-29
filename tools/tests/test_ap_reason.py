@@ -18,6 +18,8 @@ import yaml
 
 from tools.tests import helpers
 from content_gen import ap_data, ap_reason_econ as E, ap_reason_physics as P
+from content_gen import exam_plans  # noqa: F401  (must load before ap_exams)
+from content_gen.ap_exams import FIVE_CHOICES  # noqa: E402
 
 EXAMS = helpers.ROOT / "content" / "exams"
 COURSES = {"apphysics1": 14, "apmicro": 18, "apmacro": 18, "apcsp": 12}
@@ -130,7 +132,7 @@ SYMBOL = {"the initial speed": "v", "the size of the acceleration": "a", "the he
           "the speed of the truck": "v", "the mass of the truck": "m", "the compression of the spring": "x", "the mass of the marble": "m", "the spring constant": "k", "the speed of the ball": "v", "the time taken to stop it": "t", "the mass of the clay": "m",
           "the speed of the clay": "v", "the mass of the block": "M", "the weight": "W", "the distance of the weight from the pivot": "d", "the distance of the push from the pivot": "L", "the distance of each mass from the center": "r", "the torque": "T", "each mass": "m",
           "the angular speed": "ω", "the rotational inertia": "I", "the radius of the orbit": "r", "the mass of the planet": "M", "the mass of the satellite": "", "the amplitude": "A", "the length of the string": "L", "the mass of the bob": "", "the mass of the stone": "",
-          "the mass of the crate": "", "the volume of the block": "V", "the density of the liquid": "ρ", "the depth of the block": "", "the depth": "h", "the size of the sensor": "", "the diameter of the pipe at that point": "d", "the volume of water passing each second": "Q"}
+          "the mass of the crate": "", "the volume of the block": "V", "the density of the liquid": "ρ", "the depth of the block": "", "the depth": "h", "the size of the sensor": "", "the diameter of the pipe at P": "d", "the volume of water passing each second": "Q"}
 
 
 class PhysicsTests(unittest.TestCase):
@@ -206,6 +208,9 @@ MARKETS = {
 }
 PRICE = re.compile(r"^the (price (?!at)(?!buyers).*|wage|rent|real interest rate|value of the dollar)$|^the price buyers pay$|^the price level$")
 QUANTITY = re.compile(r"^the (quantity of (?!money).*|number of (meals|coats|carpenters|electricians|robots|shots).*)$|^real output$|^the quantity sold$")
+
+
+TABLES = {"labor_schedule", "cost_schedule", "demand_schedule", "price_basket", "gdp_table", "t_account"}
 
 
 def solve(dd, ds):
@@ -324,7 +329,7 @@ class EconomicsTests(unittest.TestCase):
         seen = collections.Counter()
         for exam in ("apmicro", "apmacro"):
             for q in questions(exam):
-                if not q.get("stimulus"):
+                if family(q) not in TABLES:                    # the topic modules' families have tests of their own
                     continue
                 want = self.table_answer(q)
                 seen[family(q)] += 1
@@ -333,7 +338,7 @@ class EconomicsTests(unittest.TestCase):
                         self.assertTrue(key(q).startswith(want), q["prompt"])
                     else:
                         self.assertEqual([o for o in options(q) if abs(num(o) - want) < 0.006], [key(q)], f"{q['prompt']} {want}")
-        self.assertEqual(len(seen), 6)
+        self.assertEqual(set(seen), TABLES)
 
 
 # ------------------------------------------------------------------- programs
@@ -455,7 +460,7 @@ class ProgramTests(unittest.TestCase):
                     m = re.search(r"display “(\w+)” for anyone aged (\d+) or older and “(\w+)”", p)
                     ok = run(text, age=int(o)) == [m[1] if int(o) >= int(m[2]) else m[3]]
                 elif "For which list" in p:
-                    xs = OneList(json.loads(o))
+                    xs = OneList(json.loads(o.replace("−", "-")))
                     ok = run(text, nums=xs) == [(max if "largest" in p else min)(xs)]
                 else:
                     a, b = map(int, re.search(r"both (\d+) and (\d+)", p).groups())
@@ -528,8 +533,8 @@ class ShapeTests(unittest.TestCase):
             qs = list(questions(exam))
             with self.subTest(exam=exam):
                 self.assertGreaterEqual(len(qs), 5 * share)
-                self.assertTrue(all(q["subskill"] == "reasoning" and len(set(options(q))) == 4 for q in qs))
-                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "") != "multistep"})
+                self.assertTrue(all(q["subskill"] == "reasoning" and len(set(options(q))) == (5 if exam in FIVE_CHOICES else 4) for q in qs))
+                self.assertEqual({q["skill"] for q in qs}, {row[0] for row in ap_data.load()[exam] if getattr(row[1], "sub", "reasoning") == "reasoning"})
                 modules = yaml.safe_load((EXAMS / exam / "exam.yaml").read_text(encoding="utf-8"))["timed_test"]["modules"]
                 self.assertIn({"tag": "reasoning", "count": share}, modules[0]["quotas"])
 

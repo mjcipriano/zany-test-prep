@@ -8,7 +8,9 @@ calculation. Answers are computed from the same numbers.
 """
 from __future__ import annotations
 
-from .ap_core import Degenerate, by_rank, retrying, text
+import re
+
+from .ap_core import _NEAR_NOTE, _SCALE, Degenerate, by_rank, retrying, text
 from .econ_graphs import graph
 
 TAGS = ["environmental_science", "data"]
@@ -18,7 +20,27 @@ def table(caption, headers, rows):
     return {"type": "table", "table": {"caption": caption, "headers": headers, "rows": [[str(x) for x in r] for r in rows]}}
 
 
-def _ask(rng, stim, prompt, right, wrong, *, sub, why, numeric=True):
+FILLERS = {_NEAR_NOTE, *(note for _, note in _SCALE)}
+
+
+def explain(body, check):
+    """``by_rank`` fills a short side with the answer doubled, halved or one step off, and its note says
+    only that. ``check(value)`` says instead what that value would mean in this very question."""
+    for c in body["choices"]:
+        if c.get("rationale") in FILLERS:
+            c["text"] = re.sub(r"(?<![\d.,])\d{4,}", lambda m: f"{int(m[0]):,}", c["text"])     # 1,600 like the other options
+            c["rationale"] = check(float(re.search(r"\d[\d,]*(?:\.\d+)?", c["text"])[0].replace(",", "")))
+    return body
+
+
+def _n(v, places=2):
+    """A number inside a note: 1,250 or 12.5, no zeros at the end."""
+    s = f"{round(v, places):,.{places}f}"
+    s = s.rstrip("0").rstrip(".") if "." in s else s
+    return "0" if s == "-0" else s.replace("-", "−")
+
+
+def _ask(rng, stim, prompt, right, wrong, *, sub, why, numeric=True, check=None):
     seen, opts = {right}, []
     for w, note in wrong:
         if w not in seen:
@@ -26,8 +48,9 @@ def _ask(rng, stim, prompt, right, wrong, *, sub, why, numeric=True):
             opts.append((w, note))
     if len(opts) < 3:
         raise Degenerate(prompt, right, wrong)
-    return text(rng, prompt, right, by_rank(rng, right, opts) if numeric else opts[:3], sub=sub, why=why, est=95,
+    body = text(rng, prompt, right, by_rank(rng, right, opts) if numeric else opts[:3], sub=sub, why=why, est=95,
                 tags=TAGS, stim=stim)
+    return explain(body, check) if check else body
 
 
 def _g(v, places=1):
@@ -68,7 +91,9 @@ def ed_water(rng, d):
                      (f"{round(abs(col[i + 1] - col[i]), 1):g} mg/L", f"That is the change from site {i + 1} to site {i + 2} only."),
                      (f"{round(abs(col[j] - col[j - 1]), 1):g} mg/L", f"That is the change from site {j} to site {j + 1} only.")],
                     sub="water_quality",
-                    why=f"{name.capitalize()} is {col[i]:g} mg/L at site {i + 1} and {col[j]:g} mg/L at site {j + 1}: a {word} of {diff:g} mg/L.")
+                    why=f"{name.capitalize()} is {col[i]:g} mg/L at site {i + 1} and {col[j]:g} mg/L at site {j + 1}: a {word} of {diff:g} mg/L.",
+                    check=lambda v: (f"Site {i + 1} has {col[i]:g} mg/L. A {word} of {_n(v)} would " + (f"bring it to {_n(col[i] + v)}" if word == "rise" else
+                                     f"leave {_n(col[i] - v)}" if v < col[i] else "be more than all of it") + f", and site {j + 1} has {col[j]:g}."))
     if d == "medium":
         return _ask(rng, stim, "Fertilizer from farmland washes into the river along one stretch. Which stretch is it most "
                                "likely to be?", between(gap),
@@ -87,7 +112,8 @@ def ed_water(rng, d):
     return _ask(rng, stim, "By about what percent does dissolved oxygen fall between site 1 and site 5?", f"{_g(drop, 0)}%",
                 [(f"{_g(v, 0)}%", note) for v, note in slips if abs(v - drop) >= 4],
                 sub="water_quality",
-                why=f"({do[0]} − {do[4]}) ÷ {do[0]} = {_g(drop / 100, 2)}, a fall of about {_g(drop, 0)}%.")
+                why=f"({do[0]} − {do[4]}) ÷ {do[0]} = {_g(drop / 100, 2)}, a fall of about {_g(drop, 0)}%.",
+                check=lambda v: f"A fall of {_n(v)}% from {do[0]} mg/L would leave {_n(do[0] * (1 - v / 100), 1)} mg/L. Site 5 has {do[4]}.")
 
 
 # --------------------------------------------------------------------------- an electricity mix
@@ -116,7 +142,8 @@ def ed_energy(rng, d):
                      (f"{wind + solar}%", "Hydroelectric power is renewable too."),
                      (f"{fossil}%", "That is the share from fossil fuels."),
                      (f"{100 - coal}%", "Natural gas and uranium are nonrenewable as well.")],
-                    sub="energy_data", why=f"Hydroelectric, wind and solar are renewable: {hydro} + {wind} + {solar} = {renewable}%.")
+                    sub="energy_data", why=f"Hydroelectric, wind and solar are renewable: {hydro} + {wind} + {solar} = {renewable}%.",
+                    check=lambda v: f"Add the shares of hydroelectric, wind and solar power: {hydro} + {wind} + {solar} is not {_n(v)}.")
     if d == "medium":
         return _ask(rng, stim, "On average, how much carbon dioxide is released for each kilowatt-hour generated?",
                     f"{average} g",
@@ -127,7 +154,8 @@ def ed_energy(rng, d):
                      ("725 g", "That is the plain average of the two rates; weight each rate by its share of generation.")],
                     sub="energy_data",
                     why=f"Weight each rate by its share: {coal / 100:g} × 1,000 + {gas / 100:g} × 450 = {average} g per kWh. The "
-                        "other sources add nothing at the plant.")
+                        "other sources add nothing at the plant.",
+                    check=lambda v: f"Coal adds {coal * 10} g to the average kilowatt-hour and natural gas {gas * 9 // 2} g. Together that is {average} g, not {_n(v)}.")
     name, share, part, other = rng.choice([("coal", coal, coal * 10, "Natural gas"), ("natural gas", gas, gas * 9 // 2, "Coal")])
     cut = part / average * 100
     slips = [(share, f"That is the share of generation from {name}; its share of emissions is different."),
@@ -139,7 +167,9 @@ def ed_energy(rng, d):
                 [(f"{_g(v, 0)}%", note) for v, note in slips if abs(v - cut) >= 4],
                 sub="energy_data",
                 why=f"{name.capitalize()} accounts for {part} of the {average} g released per average kWh: {part} ÷ {average} = "
-                    f"about {_g(cut, 0)}%.")
+                    f"about {_g(cut, 0)}%.",
+                check=lambda v: f"A fall of {_n(v)}% would take away {_n(average * v / 100, 0)} g of the {average} g for each kilowatt-hour. "
+                                f"{name.capitalize()} accounts for {part} g.")
 
 
 # --------------------------------------------------------------------------- a population curve
@@ -169,7 +199,8 @@ def ed_population(rng, d):
                      (f"{pop[3]:,}", "The population is still growing at that point."),
                      (f"{int(k * 1.25) // 100 * 100:,}", "That is the top of the axis; read where the curve levels off."),
                      (f"{pop[2]:,}", "The population is still growing at that point.")],
-                    sub="population_data", why=f"The curve levels off at about {k:,}: the number the environment can support.")
+                    sub="population_data", why=f"The curve levels off at about {k:,}: the number the environment can support.",
+                    check=lambda v: f"Follow the flat end of the curve across to the axis. It lies at {k:,}, not at {_n(v)}.")
     if d == "medium":
         best = max(range(7), key=lambda i: gains[i])
         if sorted(gains)[-1] == sorted(gains)[-2]:
@@ -191,7 +222,8 @@ def ed_population(rng, d):
                  (f"{_g(rate * 2)} per year", f"The period is {years[j] - years[i]} years long."),
                  (f"{_g((pop[j] - pop[i]) / years[j])} per year", f"The period is {years[j] - years[i]} years long, not {years[j]}.")],
                 sub="population_data",
-                why=f"({pop[j]:,} − {pop[i]:,}) ÷ ({years[j]} − {years[i]}) = {_g(rate)} per year.")
+                why=f"({pop[j]:,} − {pop[i]:,}) ÷ ({years[j]} − {years[i]}) = {_g(rate)} per year.",
+                check=lambda v: f"At {_n(v)} a year, {years[j] - years[i]} years would add {_n(v * (years[j] - years[i]), 0)}. The population grew by {pop[j] - pop[i]:,}.")
 
 
 # --------------------------------------------------------------------------- a trend over decades
@@ -227,7 +259,9 @@ def ed_trend(rng, d):
                      (f"{vals[0]:g} {unit}", "That is the value in 1970."),
                      (f"{vals[5]:g} {unit}", "That is the value in 2020."),
                      (f"{vals[i - 2]:g} {unit}", f"That is the value in {years[i - 2]}; {years[i]} is {i} decades after 1970.")],
-                    sub="trend_data", why=f"{years[i]} is {i} decades after 1970, where the line stands at {vals[i]:g} {unit}.")
+                    sub="trend_data", why=f"{years[i]} is {i} decades after 1970, where the line stands at {vals[i]:g} {unit}.",
+                    check=lambda v: (f"The line reaches {_n(v)} {unit} in about {round(1970 + (v - start) / per * 10)}, not in {years[i]}."
+                                     if 0 <= (v - start) / per <= 5 else f"The line never stands at {_n(v)} {unit} between 1970 and 2020."))
     if d == "medium":
         return _ask(rng, stim, f"The horizontal axis counts decades from 1970. At what average rate did the value change "
                                "between 1970 and 2020?", f"{abs(per):g} {unit} per decade",
@@ -237,7 +271,8 @@ def ed_trend(rng, d):
                      (f"{vals[5] / 5:g} {unit} per decade", "Use the change in the value, not the value in 2020.")],
                     sub="trend_data",
                     why=f"The value went from {vals[0]:g} to {vals[5]:g} {unit} in five decades: {abs(vals[5] - vals[0]):g} ÷ 5 = "
-                        f"{abs(per):g} {unit} per decade.")
+                        f"{abs(per):g} {unit} per decade.",
+                    check=lambda v: f"At {_n(v)} a decade, the value would change by {_n(5 * v)} {unit} in five decades. It changed by {_n(5 * abs(per))}.")
     ahead = rng.choice([2, 3])
     future = vals[5] + per * ahead
     if future <= 0:
@@ -250,7 +285,8 @@ def ed_trend(rng, d):
                  (f"{vals[5] + per * ahead * 2:g} {unit}", f"Add {ahead} decades of change at {abs(per):g} {unit} each.")],
                 sub="trend_data",
                 why=f"The value {'rises' if per > 0 else 'falls'} by {abs(per):g} {unit} each decade. {ahead} more decades from "
-                    f"{vals[5]:g} gives {future:g} {unit}.")
+                    f"{vals[5]:g} gives {future:g} {unit}.",
+                check=lambda v: f"From {vals[5]:g} {unit} in 2020 to {_n(v)} would be {_n(abs(v - vals[5]) / ahead, 1)} {unit} a decade. The line changes by {abs(per):g}.")
 
 
 # --------------------------------------------------------------------------- dose and response
@@ -277,7 +313,9 @@ def ed_dose(rng, d):
                      (mg(50), "The LD50 is the dose that kills 50%, not a dose of 50."),
                      (mg(doses[5]), "That dose kills nearly all of the animals."),
                      (mg(doses[i50 - 1]), "Find the dose at which 50% died.")],
-                    sub="toxicity_data", why=f"Half of the rats died at {mg(doses[i50])}: that dose is the LD50.")
+                    sub="toxicity_data", why=f"Half of the rats died at {mg(doses[i50])}: that dose is the LD50.",
+                    check=lambda v: (f"At {_n(v)} mg/kg, {curve[doses.index(v)]}% of the rats died, not 50%." if v in doses else
+                                     f"No rats were given {_n(v)} mg/kg. Look down the column for {_CHEMICALS[0]} until it says 50."))
     if d == "medium":
         more, less = (0, 1) if i50 < j50 else (1, 0)
         say = lambda a, why: f"{_CHEMICALS[a]}, because {why}"
@@ -303,7 +341,8 @@ def ed_dose(rng, d):
                  (mg(doses[[k for k in range(6) if curve[k] > 0][0]] / 100), "Use the highest dose at which none died, not the lowest at which some did.")],
                 sub="toxicity_data",
                 why=f"No rats died at {mg(threshold)} or below. {threshold:g} ÷ 100 = {mg(safe)}. (Real limits are stricter "
-                    "still: they start from the highest dose with no harmful effect of any kind, then divide by safety factors.)")
+                    "still: they start from the highest dose with no harmful effect of any kind, then divide by safety factors.)",
+                check=lambda v: f"A limit of {_n(v, 4)} mg/kg would come from a dose of {_n(100 * v)} mg/kg. The highest dose with no deaths is {threshold:g}.")
 
 
 # --------------------------------------------------------------------------- age structure
@@ -348,7 +387,8 @@ def ed_age(rng, d):
                  (f"{_g(work[i] / (young[i] + old[i]) * 100, 0)}", "Divide dependents by people of working age, not the reverse."),
                  (f"{work[i]}", "That is the working-age share itself.")],
                 sub="age_structure",
-                why=f"({young[i]} + {old[i]}) ÷ {work[i]} × 100 = {_g(ratio, 0)} dependents for every 100 people of working age.")
+                why=f"({young[i]} + {old[i]}) ÷ {work[i]} × 100 = {_g(ratio, 0)} dependents for every 100 people of working age.",
+                check=lambda v: f"A ratio of {_n(v)} would mean about {_n(work[i] * v / 100, 0)} dependents beside the {work[i]} people of working age. The table gives {young[i] + old[i]}.")
 
 
 FAMILIES = [ed_water, ed_energy, ed_population, ed_trend, ed_dose, ed_age]

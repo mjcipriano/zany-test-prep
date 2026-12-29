@@ -39,7 +39,7 @@ FamilyTable = Dict[str, Dict[str, List[FamilyFn]]]
 
 DIFFICULTIES = ("easy", "medium", "hard")
 FAMILY_TAG_PREFIX = "family:"
-USED: Dict[str, "FamilyFn"] = {}      # every family run so far, by name (review_units.py reads it)
+USED: Dict[str, list] = {}      # every family run so far, by name (review_units.py reads it); a name may have several
 
 
 def merge(*tables: FamilyTable) -> FamilyTable:
@@ -69,7 +69,8 @@ def family_name(fn: FamilyFn) -> str:
 def run_family(fn: FamilyFn, rng: random.Random, difficulty: str) -> Body:
     """Call a family and stamp the body with its ``family:<name>`` tag."""
     body = fn(rng, difficulty)
-    USED[family_name(fn)] = fn
+    if fn not in (held := USED.setdefault(family_name(fn), [])):
+        held.append(fn)
     tags = list(body.get("tags") or [])
     tag = FAMILY_TAG_PREFIX + family_name(fn)
     if tag not in tags:

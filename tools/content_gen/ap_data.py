@@ -18,6 +18,7 @@ from __future__ import annotations
 import importlib
 from pathlib import Path
 
+from . import util
 from .ap_core import Degenerate, by_rank, numeric_values, retrying, text
 
 TAG = "data-question"
@@ -43,7 +44,8 @@ def ask(rng, prompt, right, wrong, why, stim=None, *, tags=(), est=90, rank=True
         raise Degenerate("too few different wrong answers")
     values = numeric_values([right, *(w for w, _ in kept)])
     if values is None or not rank:
-        kept = kept if len(kept) == 3 else rng.sample(kept, 3)
+        n = util.OPTION_COUNT - 1
+        kept = kept if len(kept) <= n else rng.sample(kept, n)
     else:
         if len(set(values)) < len(values):
             raise Degenerate("two options are equal")
@@ -82,8 +84,9 @@ SCREENS = {
                     ["Square each species' share, add the squares and subtract from 1.", "One species dominates: the index is near 0.", "Many species in equal numbers: the index is near 1."]),
     "psy_research": ("What a study can show", "Ask two separate questions. Were people put into groups by chance? Were they chosen by chance from the population?",
                      ["Random assignment: the study can support a conclusion about cause.", "Random sampling: the results can be extended to the population.", "Correlation, however strong, does not show cause: a third factor may affect both.", "r runs from −1 to +1. The sign is the direction; the distance from 0 is the strength.", "A long tail toward high scores is positive skew, and it pulls the mean above the median."]),
-    "psy_perception": ("Signal detection and Weber's law", "In a detection task there are four outcomes: hits, misses, false alarms and correct rejections. Someone who says “yes” readily has more hits and more false alarms.",
-                       ["Hit rate: “yes” answers on trials with a signal. False alarm rate: “yes” answers on trials without.", "Weber's law: the just noticeable difference is a constant proportion of the starting value."]),
+    "psy_brain": ("Thresholds and Weber's law", "A sense has two kinds of limit: how weak a stimulus can be and still be detected, and how small a change can be and still be noticed.",
+                  ["Absolute threshold: the weakest stimulus a person detects at least 50% of the time.", "On a graph, go across from 50% to the curve, then down to the level of the stimulus.", "A lower threshold means a more sensitive observer.",
+                   "Weber's law: the just noticeable difference is a constant proportion of the starting value."]),
     "psy_intelligence": ("The normal curve", "Many test scores follow a normal curve. About 68% of people score within one standard deviation of the mean and about 95% within two.",
                          ["Percentile rank is the percent of people who score lower.", "One SD above the mean: about the 84th percentile. Two above: about the 98th.", "One SD below the mean: about the 16th percentile."]),
     "psy_treatment": ("Reading a drug trial", "Compare the drug with a placebo, not with no treatment.",
@@ -96,8 +99,6 @@ SCREENS = {
                       ["Majority opinion: signed by five or more. It is precedent.", "Concurring opinion: same result, different reason.", "Dissenting opinion: the losing side.", "Five votes but no opinion with five signatures: a plurality, and no majority reasoning to follow."]),
     "gov_ideology": ("Margin of error", "A margin of ±3 means that each candidate's true support is probably within 3 points of the result.",
                      ["Take the margin from the leader and add it to the other. If the ranges overlap, the race is too close to call.", "Larger random samples have smaller margins: about 100 ÷ √n points.", "No margin of error corrects for loaded questions or a sample that chose itself."]),
-    "hug_thinking": ("Three densities", "Which density to use depends on the question.",
-                     ["Arithmetic: people ÷ all land.", "Physiological: people ÷ farmland. It shows pressure on food supply.", "Agricultural: farmers ÷ farmland. A low value often means machines do the work."]),
     "hug_population": ("Working with population data", "Rates of birth and death are given per 1,000 people. Subtract and divide by 10 to get a percent.",
                        ["Rate of natural increase = (births − deaths) ÷ 10. It leaves out migration.", "Doubling time is about 70 ÷ the percent rate.", "Dependency ratio = people under 15 or over 64 for every 100 aged 15 to 64."]),
     "hug_agriculture": ("Rent and distance", "Each line shows the most rent a use of land can pay at each distance from the market. The highest line wins the land.",
@@ -106,7 +107,7 @@ SCREENS = {
                   ["Primate city: more than twice the size of the next, and dominant in jobs and services.", "To test the rule, divide the largest population by the rank."]),
     "gases": ("One equation for every gas", "PV = nRT holds for any gas that behaves ideally, whatever its identity. Temperature is in kelvins.",
               ["Moles are proportional to PV/T.", "Molar mass = mass ÷ moles, with moles from PV/RT.", "Same temperature, same average kinetic energy: lighter particles are faster.", "Hotter gas: the curve of speeds is wider, lower and shifted right."]),
-    "atomic_structure_trends": ("Photoelectron spectra", "Each peak is a sublevel. Its height gives the number of electrons and its position how tightly they are held.",
+    "atomic_structure_trends": ("Naming an element from its spectrum", "Each peak is a sublevel. Its height gives the number of electrons and its position how tightly they are held.",
                                 ["Highest binding energy: 1s, closest to the nucleus.", "Add up the electrons to identify the element.", "One more proton moves every peak to higher energy."]),
     "mechanisms_energy": ("Reading an energy profile", "The peak sets the rate, and the two ends set ΔH.",
                           ["Activation energy: peak minus starting level.", "ΔH: products minus reactants.", "A catalyst lowers the peak for both directions and leaves the ends, and K, unchanged."]),
@@ -139,8 +140,9 @@ SCREENS = {
                         ["Test the boundary: at 18, is the condition > 18 or ≥ 18?", "Test lists of negative numbers when a program starts from 0.", "A test shows an error only if the program's answer differs from the right one."]),
     "csp_tracing": ("Conditions that mean the same", "Two conditions are the same if they agree for every combination of true and false.",
                     ["NOT(a AND b) is the same as (NOT a) OR (NOT b).", "NOT(a OR b) is the same as (NOT a) AND (NOT b).", "NOT(n > 5) is the same as n ≤ 5."]),
-    "csp_algorithms": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
-                       ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest."]),
+    "csp_internet": ("Steps at the same time", "Independent steps can run at the same time on several processors.",
+                     ["One processor: add up the steps.", "Two processors: the time is the longer of the two loads.", "A step that must come first cannot be shared; it is added to the rest.",
+                      "Speedup: the time on one processor ÷ the time when the work is shared."]),
 }
 
 

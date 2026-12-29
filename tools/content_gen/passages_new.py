@@ -249,9 +249,11 @@ PASSAGES4 = [
             "The word “So” marks the move from the doubt to the study designed to answer it."),
         "wic": q("As used in the passage, the word “awkward” most nearly means",
             "inconvenient", "The possibility would undercut the finding.",
-            [("clumsy in movement", "Nothing physical is being described."),
-             ("socially embarrassing", "The difficulty is logical, not social."),
-             ("difficult to pronounce", "Pronunciation is irrelevant here.")],
+            [("clumsy in movement", "A new skater is awkward in that sense; a possibility cannot stumble."),
+             ("socially embarrassing", "A silence at dinner is awkward in that sense; this doubt troubles "
+                                       "an argument, not a guest."),
+             ("difficult to pronounce", "A name can be awkward to say, but it is the idea that causes "
+                                        "trouble here.")],
             "The possibility is awkward because it offers another explanation."),
         "evidence": q("Which finding reported in the passage most directly supports the idea that training itself causes the brain region to grow?",
             "Trainees who qualified showed growth; those who failed did not.",
@@ -432,9 +434,9 @@ PASSAGES4 = [
             "The pivot is “Almost all of this comes from one book.”"),
         "wic": q("As used in the passage, the word “honor” most nearly means",
             "keep", "To honor one's word is to do what was promised.",
-            [("praise", "No one is being praised."),
-             ("decorate", "The ceremonial sense does not fit."),
-             ("worship", "Nothing religious is meant.")],
+            [("praise", "A city honors a hero in that sense; these people did not keep their word."),
+             ("decorate", "A soldier is honored with a medal in that sense; a word is honored by being kept."),
+             ("worship", "People honor a god in that sense; a word is honored by being kept.")],
             "They gave their word and would not keep it."),
         "evidence": q("Which detail from the passage best supports Goldgar's view that the crash did little financial damage?",
             "She could not identify one person driven to bankruptcy by tulips alone.",
@@ -456,17 +458,17 @@ PASSAGES4 = [
             "was how they ate. Anning went out after winter storms, when landslides exposed fresh rock and also "
             "made the cliffs most likely to come down on her, and over the next three decades she found the "
             "first complete plesiosaur, a pterosaur, and a great many fish. The gentlemen who bought her "
-            "specimens wrote the scientific papers. Her name was usually left out. She could not have joined "
-            "the Geological Society of London in any case, since it did not admit women until 1919. “The world "
-            "has used me so unkindly,” she wrote to a friend, “I fear it has made me suspicious of everyone.” "
-            "When she was dying, in 1847, the Society's members took up a collection for her."),
+            "specimens wrote the scientific papers. Her name was often left out. She could not have joined "
+            "the Geological Society of London in any case, since no woman could be a full member until 1919. “The world "
+            "has used me so unkindly,” she wrote in a letter, “I fear it has made me suspicious of everyone.” "
+            "In 1846, hearing that she had cancer, its members raised money to help."),
         "main_idea": q(MAIN,
             "Anning made major fossil finds out of need and got little credit for them.",
             "Need, discoveries, and the missing credit are the passage's three threads.",
             [("Anning gave up fossil collecting after the Geological Society refused to publish her papers.",
               "She collected for three decades, and no refused papers are mentioned."),
              ("Anning became wealthy by selling fossils to the gentlemen of the Geological Society.",
-              "The family lived on relief, and a collection was taken up for her at the end."),
+              "The family lived on relief, and money had to be raised for her at the end."),
              ("Anning and her brother shared equal credit for discovering the first ichthyosaur.",
               "Credit is exactly what the passage says she rarely received.")],
             "The passage sets what she found against how she was treated."),
@@ -497,7 +499,7 @@ PASSAGES4 = [
              ("operated", "A person is not being operated like a tool here.")],
             "In older English, to “use” someone unkindly is to treat that person badly."),
         "evidence": q("Which detail from the passage best supports the claim that Anning's contributions went largely unacknowledged?",
-            "The men who bought her specimens wrote the papers and usually left her name out.",
+            "The men who bought her specimens wrote the papers and often left her name out.",
             "It states directly that her name was omitted.",
             [("Her father had sold fossils to tourists on the side before his death.",
               "This is family background."),
@@ -513,17 +515,17 @@ PASSAGES4 += [
     {
         "id": "wegener", "title": "A Meteorologist's Geology",
         "text": (
-            "Alfred Wegener was trained in astronomy and made his living as a meteorologist, which did not help "
-            "his case when, in 1912, he told geologists that the continents move. His evidence was not trivial. "
-            "The coast of Brazil fits against the coast of West Africa. Fossils of Mesosaurus, a small "
-            "freshwater reptile that could not have swum an ocean, turn up on both sides of the South Atlantic "
-            "and nowhere else. "
-            "Wegener proposed that all the land had once been joined in a single mass and had since drifted "
-            "apart. What he could not supply was a force. He suggested that the continents plow through the "
-            "ocean floor, pushed by forces arising from the Earth's rotation, and physicists showed without much "
-            "trouble that those pushes were far too weak. Most geologists, especially American ones, dismissed "
-            "the whole idea along with its mechanism. Wegener died on the Greenland ice in 1930. Thirty years "
-            "later, surveys of the sea floor showed new crust forming along mid-ocean ridges and spreading "
+            "Alfred Wegener was trained in astronomy and made his living as a meteorologist, which did not "
+            "help his case when, in 1912, he told geologists that the continents move. His evidence was "
+            "not trivial. The coast of Brazil fits against the coast of West Africa. Fossils of "
+            "Mesosaurus, a small reptile of shallow coastal waters that could not have swum an ocean, turn "
+            "up on both sides of the South Atlantic and nowhere else. Wegener proposed that all the land "
+            "had once been joined in a single mass and had since drifted apart. What he could not supply "
+            "was a force. He suggested that the continents plow through the ocean floor, pushed by forces "
+            "arising from the Earth's rotation, and physicists showed without much trouble that those "
+            "pushes were far too weak. Most geologists, especially American ones, dismissed the whole idea "
+            "along with its mechanism. Wegener died on the Greenland ice in 1930. Thirty years later, "
+            "surveys of the sea floor showed new crust forming along mid-ocean ridges and spreading "
             "outward, and the continents were found to be riding on it."),
         "main_idea": q(MAIN,
             "Wegener had good evidence that continents move but no workable cause, so his idea was long rejected.",
@@ -537,7 +539,8 @@ PASSAGES4 += [
             "The passage separates the observation, which held up, from the explanation, which did not."),
         "inference": q("The passage suggests that Mesosaurus fossils supported Wegener's idea because the animal",
             "could not have crossed an ocean, so the lands where it lived were probably once joined",
-            "A freshwater reptile on both sides of the Atlantic needs an explanation other than swimming.",
+            "A slow swimmer that lived near the shore and is found on both sides of an ocean needs an "
+            "explanation other than swimming.",
             [("is found on every continent, which shows that all land was once covered by a shallow sea",
               "The fossils turn up on both sides of the South Atlantic “and nowhere else.”"),
              ("was a strong ocean swimmer that could spread quickly from one coast to another",
@@ -557,8 +560,10 @@ PASSAGES4 += [
             "The passage follows the idea from its proposal through its rejection to its acceptance."),
         "wic": q("As used in the passage, the word “supply” most nearly means",
             "provide", "He could not provide a force that would move continents.",
-            [("store", "Nothing is being kept in reserve."),
-             ("deliver goods to", "The commercial sense does not fit."),
+            [("store", "A supply is something kept in store, but the word is a verb here: he had no force "
+                       "to offer."),
+             ("deliver goods to", "A company supplies a shop in that sense; what Wegener lacked was a "
+                                  "cause, not goods."),
              ("replace", "He is not substituting one thing for another.")],
             "What he lacked was a cause to offer."),
         "evidence": q("Which detail from the passage best supports the claim that Wegener's idea was rejected for its mechanism and not for lack of evidence?",
@@ -575,16 +580,17 @@ PASSAGES4 += [
     {
         "id": "betty_crow", "title": "Betty's Hook",
         "text": (
-            "In 2002, researchers at Oxford gave two New Caledonian crows a problem: a small bucket of meat at "
-            "the bottom of a clear tube, and a choice between a straight wire and a hooked one. The male flew "
-            "off with the hook. The female, Betty, was left with the straight wire. She poked at the bucket for "
-            "a while, then wedged one end of the wire against the base of the tube, pulled it into a bend with "
-            "her beak, and lifted the bucket out. She did it again on nine of the next ten trials. The report "
-            "became famous, because Betty had apparently never handled wire, and bending a tool to fit a task "
-            "she had just met looked a great deal like insight. Years later, a team watching wild New "
-            "Caledonian crows saw them bending the twigs they use for digging out grubs, in much the same way "
-            "and without any prompting. That does not make Betty less clever. It does suggest she may have been "
-            "adapting a habit of her species rather than inventing something on the spot."),
+            "In 2002, researchers at Oxford gave two New Caledonian crows a problem: a small bucket of "
+            "meat at the bottom of a clear tube, and a choice between a straight wire and a hooked one. "
+            "The male flew off with the hook. The female, Betty, was left with the straight wire. She "
+            "poked at the bucket for a while, then wedged one end of the wire against the base of the "
+            "tube, pulled it into a bend with her beak, and lifted the bucket out. She did it again on "
+            "nine of the next ten trials. The report became famous, because Betty had apparently never "
+            "handled wire, and bending a tool to fit a task she had just met looked a great deal like "
+            "insight. Years later, a team that had caught wild New Caledonian crows for a study saw them "
+            "bend the sticks they use for digging out grubs, in much the same way and without any "
+            "prompting. That does not make Betty less clever. It does suggest she may have been adapting a "
+            "habit of her species rather than inventing something on the spot."),
         "main_idea": q(MAIN,
             "A crow's famous feat of bending wire into a hook may reflect a species habit, not sudden insight.",
             "The later field observations change how the experiment is read.",
@@ -617,12 +623,14 @@ PASSAGES4 += [
             "The last three sentences reinterpret what came before."),
         "wic": q("As used in the passage, the word “met” most nearly means",
             "encountered", "She had only just come across the task.",
-            [("satisfied", "As in “met a requirement”; that is not the sense here."),
-             ("been introduced to socially", "A task is not a person."),
-             ("gathered with others", "No gathering is described.")],
+            [("satisfied", "A plan meets a need in that sense, but the task was new to her; she had not "
+                           "yet dealt with it."),
+             ("been introduced to socially", "People meet at a party in that sense; the crow had come "
+                                             "across a problem."),
+             ("gathered with others", "A club meets on Fridays in that sense; nobody gathers here.")],
             "A task “she had just met” is one she had just encountered."),
         "evidence": q("Which detail from the passage best supports the idea that Betty's behavior was not entirely an invention of the moment?",
-            "Wild crows were later seen bending twigs the same way.",
+            "Crows from the wild later bent sticks in the same way.",
             "It shows the behavior exists in the species without prompting.",
             [("Betty succeeded again on nine of the next ten trials.",
               "This shows reliability, not where the behavior came from."),
@@ -696,9 +704,7 @@ PASSAGES4 += [
         "id": "maier", "title": "Storage Locker",
         "text": (
             "In 2007 a young man named John Maloof, looking for old pictures of his Chicago neighborhood, bought at an auction a box of negatives from a storage locker whose rent had gone unpaid. "
-            "He did not find what he wanted. What he found, once he began scanning the film, were street "
-            "photographs: a boy on a curb with a filthy face, women in furs glaring at the camera, the "
-            "photographer's own shadow falling across a lawn. They were good, and there were tens of thousands "
+            "He did not find what he wanted. What he found, once he began scanning the film, were street photographs: old people in a Polish neighborhood, women dressed too grandly for the afternoon, the photographer's own shadow. They were good, and there were tens of thousands "
             "of them. The photographer was Vivian Maier, who had worked for forty years as a nanny for families "
             "in the Chicago suburbs and had shown her pictures to almost no one. Much of her film she never "
             "even developed. Maloof searched for her name online and found nothing until April 2009, when an "
@@ -797,9 +803,11 @@ PASSAGES4 += [
             "The turn comes at “Engineers who have studied the failure describe something different.”"),
         "wic": q("As used in the first sentence, the word “misbehaving” most nearly means",
             "moving in unwanted ways", "The deck rose and fell in waves.",
-            [("breaking the law", "A bridge cannot break laws."),
-             ("being rude to visitors", "The human sense is used figuratively here."),
-             ("costing more than planned", "Cost is not discussed.")],
+            [("breaking the law", "A bridge cannot break a law; the word jokes about the way the deck moved."),
+             ("being rude to visitors", "A child misbehaves in that sense, and the word is borrowed from "
+                                        "there as a joke about the deck."),
+             ("costing more than planned", "Nothing is said about money; the next sentence describes the "
+                                           "moving deck.")],
             "The word is applied playfully to the deck's unwanted motion."),
         "evidence": q("Which detail from the passage best supports the claim that the bridge showed signs of trouble before the day it fell?",
             "The deck rose and fell in waves in even a moderate wind.",
@@ -857,7 +865,7 @@ PASSAGES4 += [
             "The passage ends before we learn whether the narrator gets up the hill."),
         "wic": q("As used in the passage, the word “died” most nearly means",
             "stopped running", "The engine stalls.",
-            [("lost its paint", "Nothing about the truck's appearance is meant."),
+            [("broke down for good", "The truck starts again at once; they try eleven times that day."),
              ("faded from memory", "The truck is not being forgotten."),
              ("was sold", "The truck is still being driven.")],
             "An engine that “dies” has stalled."),
@@ -919,9 +927,11 @@ PASSAGES4 += [
             "The concession comes before the writer's strongest claim."),
         "wic": q("As used in the passage, the word “settles” most nearly means",
             "resolves", "The study does not resolve the bus problem.",
-            [("sinks to the bottom of", "The physical sense does not apply."),
-             ("moves in and lives in", "No one is taking up residence."),
-             ("pays in full", "No debt is involved.")],
+            [("sinks to the bottom of", "Dust settles in that sense; a problem is settled when it is decided."),
+             ("moves in and lives in", "A family settles in a town in that sense; a problem is settled "
+                                       "when it is decided."),
+             ("pays in full", "A customer settles a bill in that sense; the study does not decide the "
+                              "question of the buses.")],
             "To settle a problem is to resolve it."),
         "evidence": q("Which finding from the passage most directly answers the objection that teenagers “would just stay up later”?",
             "The students did not go to bed appreciably later.",

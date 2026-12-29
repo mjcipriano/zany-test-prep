@@ -29,7 +29,7 @@ LAWS = {
     "energy_conservation": [("A compressed spring launches a marble straight up from rest, with no energy lost.", "the greatest height the marble reaches above its starting point", "h = kx²/(2mg)", {"the compression of the spring": 2, "the mass of the marble": -1, "the spring constant": 1})],
     "impulse_momentum": [("A thrown ball is brought to rest by a catcher's glove.", "the average force on the ball", "F = mv/Δt", {"the speed of the ball": 1, "the time taken to stop it": -1, "the mass of the ball": 1})],
     "collisions": [("A lump of clay slides on frictionless ice and sticks to a much heavier block at rest. Treat the total mass as the mass of the block alone.", "the speed of the block afterward", "V ≈ mv/M", {"the mass of the clay": 1, "the speed of the clay": 1, "the mass of the block": -1})],
-    "torque_equilibrium": [("A light, level rod is pivoted at its center. A weight hangs on the left side, and a downward push at the right end holds the rod level.", "the push that is needed", "F = Wd/L", {"the weight": 1, "the distance of the weight from the pivot": 1, "the distance of the push from the pivot": -1})],
+    "torque_equilibrium": [("A light, level rod is pivoted at its center. A weight hangs on the left side, and a downward push on the right side holds the rod level.", "the push that is needed", "F = Wd/L", {"the weight": 1, "the distance of the weight from the pivot": 1, "the distance of the push from the pivot": -1})],
     "rotational_dynamics": [("Two small, equal masses are fixed to the ends of a very light rod, which is turned about its center by a constant torque.", "the angular acceleration", "α = τ/(2mr²)", {"the distance of each mass from the center": -2, "the torque": 1, "each mass": -1})],
     "rotational_energy": [("A flywheel spins about a fixed axis.", "its rotational kinetic energy", "K = ½Iω²", {"the angular speed": 2, "the rotational inertia": 1})],
     "angular_momentum_orbits": [("A satellite moves in a circular orbit around a planet.", "the orbital speed of the satellite", "v = √(GM/r)", {"the radius of the orbit": -HALF, "the mass of the planet": HALF, "the mass of the satellite": 0})],
@@ -39,7 +39,7 @@ LAWS = {
                    ("A block oscillates on a horizontal spring without friction.", "the greatest speed of the block", "v = A√(k/m)", {"the amplitude": 1, "the mass of the block": -HALF, "the spring constant": HALF})],
     "pressure_buoyancy": [("A block is held completely under the surface of a liquid.", "the buoyant force on the block", "F = ρVg", {"the volume of the block": 1, "the density of the liquid": 1, "the depth of the block": 0}),
                           ("A small sensor hangs in a tank of still liquid that is open to the air.", "the gauge pressure at the sensor", "P = ρgh", {"the depth": 1, "the density of the liquid": 1, "the size of the sensor": 0})],
-    "fluid_flow": [("Water fills a pipe and flows through it at a steady rate. The rate at one end is fixed.", "the speed of the water at a point along the pipe", "v = Q/(πd²/4)", {"the diameter of the pipe at that point": -2, "the volume of water passing each second": 1})],
+    "fluid_flow": [("Water fills a pipe and flows steadily past a point P in it.", "the speed of the water at P", "v = Q/(πd²/4)", {"the diameter of the pipe at P": -2, "the volume of water passing each second": 1})],
 }
 CHANGES = {2: "doubled", 3: "tripled", 4: "made four times as large", Fraction(1, 2): "halved", Fraction(1, 3): "cut to one third", Fraction(1, 4): "cut to one fourth"}
 
@@ -63,35 +63,71 @@ def effect(change, power):
     return Fraction(change) ** int(2 * power)
 
 
+def _low(t):
+    return t[0].lower() + t[1:]
+
+
+def _place(p, a):
+    """Where a variable stands in a law, in words: "the initial speed is squared"."""
+    p = Fraction(p)
+    how = {Fraction(2): "is squared", Fraction(1): "stands on top, to the first power", Fraction(-1): "stands underneath, to the first power",
+           Fraction(-2): "stands underneath, squared", HALF: "stands on top, under the root", -HALF: "stands underneath, under the root", Fraction(0): "does not appear"}[p]
+    return f"{a} {how}"
+
+
+def _slip(k, p, w, what, law, a):
+    """Why ``w`` (the square of a factor) is wrong when ``a`` changes by ``k`` and the law has it to the power ``p``."""
+    p = Fraction(p)
+    if not p:
+        return f"In {law}, {_place(p, a)}, so changing it does nothing to {what}."
+    if w == 1:
+        return f"In {law}, {_place(p, a)}, so changing it does change {what}."
+    if w == effect(k, -p):
+        return f"That is the right factor turned over. In {law}, {_place(p, a)}: making it {'larger' if k > 1 else 'smaller'} makes {what} {'larger' if (k > 1) == (p > 0) else 'smaller'}."
+    if (w > 1) != (effect(k, p) > 1):
+        return f"In {law}, {_place(p, a)}. Making it {'larger' if k > 1 else 'smaller'} makes {what} {'larger' if (k > 1) == (p > 0) else 'smaller'}, not the other way round."
+    if abs(p) == 2:
+        return f"In {law}, {_place(p, a)}, so the change counts twice."
+    if abs(p) == HALF:
+        return f"In {law}, {_place(p, a)}, so take the square root of the change."
+    return f"In {law}, {_place(p, a)}: neither a square nor a root belongs here."
+
+
 def scaling(skill):
     def family(rng, d):
         setting, what, law, powers = rng.choice(LAWS[skill])
         names = [n for n in powers if powers[n] or d == "easy"]
         k = rng.choice(list(CHANGES))
         a = rng.choice(names)
-        note = f"Use {law}. Raise the change to the power that the law gives it."
         if d == "easy":
             sq = effect(k, powers[a])
             wrong = [effect(k, 1), effect(k, -1), Fraction(1), effect(k, 2), effect(k, -2), effect(k, HALF)]
             why = f"{law}, " + (f"which does not contain {a}." if not powers[a] else f"so {what} is multiplied by the factor {times(sq).split(' ')[0]}.")
-            return ask(rng, f"{setting} If {a} is {CHANGES[k]} and nothing else changes, what is the new value of {what}?", times(sq), [(times(w), note) for w in _shuffled(rng, wrong) if w != sq], why, tags=TAGS, est=60)
+            return ask(rng, f"{setting} If {a} is {CHANGES[k]} and nothing else changes, what is the new value of {what}?", times(sq), [(times(w), _slip(k, powers[a], w, what, law, a)) for w in _shuffled(rng, wrong) if w != sq], why, tags=TAGS, est=60)
         if len(names) < 2:
             raise Degenerate
         b = rng.choice([n for n in names if n != a])
         if d == "medium":
             j = rng.choice([c for c in CHANGES if c != k])
             x, y = effect(k, powers[a]), effect(j, powers[b])
-            wrong = [x, y, x / y, y / x, 1 / (x * y), Fraction(1), effect(k * j, 1)]
-            return ask(rng, f"{setting} If {a} is {CHANGES[k]}, {b} is {CHANGES[j]} and nothing else changes, what is the new value of {what}?", times(x * y), [(times(w), note + " Then combine the two effects.") for w in _shuffled(rng, wrong) if w != x * y and _sayable(w)],
-                       f"{law}. The first change alone gives {times(x)[0].lower() + times(x)[1:]}, the second alone {times(y)[0].lower() + times(y)[1:]}, and the two factors multiply.", tags=TAGS, est=80)
+            wrong = {effect(k * j, 1): "That multiplies the two changes as they stand. The law gives each its own power.", Fraction(1): "The two changes do not cancel here. Work out each factor, then multiply.",
+                     1 / (x * y): "That is the right factor turned over.", x / y: f"The effect of {b} is turned over. By the law, {_place(powers[b], b)}.",
+                     y / x: f"The effect of {a} is turned over. By the law, {_place(powers[a], a)}.", y: f"That is the effect of {b} alone.", x: f"That is the effect of {a} alone."}
+            return ask(rng, f"{setting} If {a} is {CHANGES[k]}, {b} is {CHANGES[j]} and nothing else changes, what is the new value of {what}?", times(x * y), [(times(w), f"{wrong[w]} The law is {law}.") for w in _shuffled(rng, wrong) if w != x * y and _sayable(w)],
+                       f"{law}. The first change alone gives {_low(times(x))}, the second alone {_low(times(y))}, and the two factors multiply.", tags=TAGS, est=80)
         # What must b become so that the quantity stays the same?
         p = Fraction(-powers[a], 1) / Fraction(powers[b])
         if p.denominator > 2 or abs(p) > 4:
             raise Degenerate
         sq = effect(k, p)
-        wrong = [effect(k, q) for q in (1, -1, 2, -2, HALF, -HALF)] + [Fraction(1)]
-        return ask(rng, f"{setting} Suppose that {a} is {CHANGES[k]}. For {what} to stay the same, what must {b} become?", times(sq), [(times(w), f"Use {law}. The two changes must cancel.") for w in _shuffled(rng, wrong) if w != sq],
-                   f"{law}. The change in {a} alone would make {what} {times(effect(k, powers[a]))[0].lower() + times(effect(k, powers[a]))[1:]}. {b[0].upper() + b[1:]} must undo that.", tags=TAGS, est=90)
+        wrong = {}
+        for q in (1, -1, 2, -2, HALF, -HALF, 0):              # what the quantity would do if b changed by the power q of the change in a
+            left = 2 * (Fraction(powers[a]) + q * Fraction(powers[b]))
+            then = Fraction(k) ** int(left) if left.denominator == 1 else None
+            known = then is not None and then != 1 and _sayable(then)
+            wrong[effect(k, q)] = f"Then {what} would be {_low(times(then))}. The law is {law}." if known else f"Use {law}. The two changes must cancel exactly."
+        return ask(rng, f"{setting} Suppose that {a} is {CHANGES[k]}. For {what} to stay the same, what must {b} become?", times(sq), [(times(w), wrong[w]) for w in _shuffled(rng, wrong) if w != sq],
+                   f"{law}. The change in {a} alone would make {what} {_low(times(effect(k, powers[a])))}. {b[0].upper() + b[1:]} must undo that.", tags=TAGS, est=90)
     family.__name__ = "scaling"
     return family
 
@@ -159,33 +195,33 @@ def symbols(skill):
 
 
 # ------------------------------------------------------------------- claims and reasons
-# skill: (question, two claims, two reasons, explanation). The first claim and the first
-# reason are the right ones.
+# skill: (question, two claims, two reasons, explanation, why the second claim is wrong, why the second
+# reason is wrong or beside the point). The first claim and the first reason are the right ones.
 CLAIMS = {
-    "motion_1d": ("A ball is thrown straight up. What is its acceleration at the highest point?", ("It is g, downward", "It is zero"), ("gravity still acts on the ball", "the ball is at rest for an instant"), "Zero velocity does not mean zero acceleration. The velocity is changing from upward to downward at the rate g."),
-    "motion_2d": ("One ball is dropped. At the same moment another is thrown horizontally from the same height. There is no air resistance. Which lands first?", ("They land together", "The dropped ball lands first"), ("their vertical motions are the same", "the thrown ball travels a longer path"), "Both start with no vertical velocity and fall with acceleration g. The horizontal motion has no effect on the fall."),
-    "newtons_laws": ("A small car and a heavy truck collide. How do the forces they exert on each other compare?", ("The forces are equal in size", "The truck exerts the greater force"), ("they are the two sides of one interaction", "the truck has the greater mass"), "By Newton's third law the forces are equal and opposite. The car is affected more because its mass is smaller."),
-    "friction_inclines": ("Two crates, one heavier than the other, slide onto the same rough floor at the same speed. How far do they slide?", ("They slide equally far", "The heavier crate stops sooner"), ("friction and inertia both grow in proportion to mass", "the heavier crate meets a greater friction force"), "The friction force μmg divided by the mass m gives the same acceleration, μg, for both."),
-    "circular_gravity": ("A car turns left at constant speed. In which direction is the net force on a passenger?", ("Toward the center of the turn", "Away from the center of the turn"), ("the passenger's velocity is bending toward the center", "the turning car throws the passenger outward"), "Turning means accelerating toward the center. The door pushes the passenger inward; the feeling of being thrown outward is the passenger's inertia."),
-    "work_power": ("A waiter carries a tray across a room at constant height and constant velocity. How much work does his upward force do on the tray?", ("None", "A positive amount"), ("the force is at right angles to the motion", "the force holds up the tray all the way across"), "Work needs a part of the force along the motion. Here the force is vertical and the motion horizontal."),
-    "energy_conservation": ("Two frictionless slides drop through the same height, one steep and one gentle. A child starts from rest on each. How do the speeds at the bottom compare?", ("They are the same", "The speed is greater on the steep slide"), ("both children lose the same potential energy per kilogram", "the steep slide gives a greater acceleration"), "mgh = ½mv² on either slide. The steep slide is quicker, but the final speed depends only on the height."),
-    "impulse_momentum": ("How does an air bag protect a passenger who is brought to rest in a crash?", ("It lowers the average force on the passenger", "It lowers the passenger's change in momentum"), ("it makes the stop take longer", "it makes the stop take less time"), "The passenger goes from the same speed to rest either way, so the change in momentum is fixed. Spread over more time, it takes less force."),
-    "collisions": ("A spring between two carts at rest pushes them apart on a frictionless track. One cart is lighter. How do their kinetic energies compare?", ("The lighter cart has more", "The two carts have equal amounts"), ("the momenta are equal in size and it moves faster", "the spring gives the same energy to each"), "Equal forces for equal times give equal momenta p. K = p²/(2m), so the smaller mass has more kinetic energy."),
-    "torque_equilibrium": ("A wrench will not turn a tight bolt. Which change gives more torque for the same force at a right angle to the handle?", ("Holding the wrench farther from the bolt", "Holding the wrench closer to the bolt"), ("the lever arm is longer", "the lever arm is shorter"), "Torque is force times lever arm."),
-    "rotational_dynamics": ("A disk and a hoop have the same mass and radius. The same torque acts on each about its center. Which speeds up more quickly?", ("The disk", "The hoop"), ("more of its mass is near the axis", "more of its mass is near the rim"), "Mass near the axis adds little rotational inertia. The disk has I = ½MR² and the hoop MR²."),
-    "rotational_energy": ("A solid ball and a hoop roll from rest down the same ramp without slipping. Which reaches the bottom first?", ("The ball", "The hoop"), ("less of its energy goes into turning", "more of its energy goes into turning"), "Both turn the same height into kinetic energy. The ball has the smaller rotational inertia for its mass, so more of the energy moves its center."),
-    "angular_momentum_orbits": ("A spinning skater pulls in her arms. What happens to her rotational kinetic energy?", ("It increases", "It stays the same"), ("her muscles do work as her arms move inward", "her rate of turning does not change"), "With no outside torque her angular momentum stays the same, but K = L²/(2I) grows as I falls. The energy comes from her muscles."),
-    "shm_period": ("A pendulum clock is taken from Earth to the Moon. What happens to its period?", ("It becomes longer", "It stays the same"), ("the pull of gravity is weaker there", "its length and mass have not changed"), "T = 2π√(L/g), and g is smaller on the Moon."),
-    "shm_energy": ("A block oscillates on a spring. What is its acceleration at the point farthest from equilibrium?", ("It has its greatest size", "It is zero"), ("the spring force is greatest there", "the block is at rest for an instant"), "The force kx is greatest where x is greatest, even though the velocity is zero for an instant."),
-    "pressure_buoyancy": ("A steel block and an aluminum block of equal volume rest on the bottom of a tank, completely under water that also reaches beneath them. How do the buoyant forces compare?", ("They are equal", "The force on the aluminum is greater"), ("both blocks displace the same volume of water", "the aluminum block weighs less"), "The buoyant force is the weight of the water displaced, which depends on the volume and not on what the block is made of."),
-    "fluid_flow": ("Water flows steadily through a level pipe that narrows. How does the pressure in the narrow part compare with the pressure in the wide part?", ("It is lower", "It is higher"), ("the water moves faster there", "the water is compressed there"), "The same volume must pass each second, so the water speeds up. By Bernoulli's equation a faster flow at the same height has a lower pressure."),
+    "motion_1d": ("A ball is thrown straight up. What is its acceleration at the highest point?", ("It is g, downward", "It is zero"), ("gravity still acts on the ball", "the ball is at rest for an instant"), "Zero velocity does not mean zero acceleration. The velocity is changing from upward to downward at the rate g.", 'Zero is its velocity there, not its acceleration.', 'Being at rest for an instant would not give it an acceleration. A force does.'),
+    "motion_2d": ("One ball is dropped. At the same moment another is thrown horizontally from the same height. There is no air resistance. Which lands first?", ("They land together", "The dropped ball lands first"), ("their vertical motions are the same", "the thrown ball travels a longer path"), "Both start with no vertical velocity and fall with acceleration g. The horizontal motion has no effect on the fall.", 'The thrown ball starts with no vertical velocity either, so it falls just as fast.', 'The longer path is covered at a greater speed. It has no effect on the time of the fall.'),
+    "newtons_laws": ("A small car and a heavy truck collide. How do the forces they exert on each other compare?", ("The forces are equal in size", "The truck exerts the greater force"), ("they are the two sides of one interaction", "the truck has the greater mass"), "By Newton's third law the forces are equal and opposite. The car is affected more because its mass is smaller.", "By Newton's third law the two forces are always equal in size.", 'The masses decide the accelerations, not the sizes of the two forces.'),
+    "friction_inclines": ("Two crates, one heavier than the other, slide onto the same rough floor at the same speed. How far do they slide?", ("They slide equally far", "The heavier crate stops sooner"), ("friction and inertia both grow in proportion to mass", "the heavier crate meets a greater friction force"), "The friction force μmg divided by the mass m gives the same acceleration, μg, for both.", 'The heavier crate meets more friction, but it also has more inertia, and the two cancel.', 'That is true, but by itself it would stop the heavier crate sooner. The greater inertia makes up for it.'),
+    "circular_gravity": ("A car turns left at constant speed. In which direction is the net force on a passenger?", ("Toward the center of the turn", "Away from the center of the turn"), ("the passenger's velocity is bending toward the center", "the turning car throws the passenger outward"), "Turning means accelerating toward the center. The door pushes the passenger inward; the feeling of being thrown outward is the passenger's inertia.", "The passenger's velocity turns toward the center, so the net force points there too.", 'No force throws the passenger outward. That is how inertia feels from inside a turning car.'),
+    "work_power": ("A waiter carries a tray across a room at constant height and constant velocity. How much work does his upward force do on the tray?", ("None", "A positive amount"), ("the force is at right angles to the motion", "the force holds up the tray all the way across"), "Work needs a part of the force along the motion. Here the force is vertical and the motion horizontal.", 'A force at a right angle to the motion does no work.', 'Holding a thing up is not work unless the force moves it along its own direction.'),
+    "energy_conservation": ("Two frictionless slides drop through the same height, one steep and one gentle. A child starts from rest on each. How do the speeds at the bottom compare?", ("They are the same", "The speed is greater on the steep slide"), ("both children lose the same potential energy per kilogram", "the steep slide gives a greater acceleration"), "mgh = ½mv² on either slide. The steep slide is quicker, but the final speed depends only on the height.", 'Both lose the same height, so both gain the same kinetic energy per kilogram.', 'The steep slide accelerates the child more, but over a shorter distance.'),
+    "impulse_momentum": ("How does an air bag protect a passenger who is brought to rest in a crash?", ("It lowers the average force on the passenger", "It lowers the passenger's change in momentum"), ("it makes the stop take longer", "it makes the stop take less time"), "The passenger goes from the same speed to rest either way, so the change in momentum is fixed. Spread over more time, it takes less force.", 'The passenger goes from the same speed to rest, with or without the air bag, so that change is fixed.', 'A shorter stop would need a greater force.'),
+    "collisions": ("A spring between two carts at rest pushes them apart on a frictionless track. One cart is lighter. How do their kinetic energies compare?", ("The lighter cart has more", "The two carts have equal amounts"), ("the momenta are equal in size and it moves faster", "the spring gives the same energy to each"), "Equal forces for equal times give equal momenta p. K = p²/(2m), so the smaller mass has more kinetic energy.", 'With equal momenta, K = p²/(2m) is greater for the lighter cart.', 'The spring gives both carts the same size of momentum, not the same energy.'),
+    "torque_equilibrium": ("A wrench will not turn a tight bolt. Which change gives more torque for the same force at a right angle to the handle?", ("Holding the wrench farther from the bolt", "Holding the wrench closer to the bolt"), ("the lever arm is longer", "the lever arm is shorter"), "Torque is force times lever arm.", 'Closer to the bolt the lever arm is shorter, so the same force gives less torque.', 'Farther from the bolt the lever arm is longer; closer to it, shorter.'),
+    "rotational_dynamics": ("A disk and a hoop have the same mass and radius. The same torque acts on each about its center. Which speeds up more quickly?", ("The disk", "The hoop"), ("more of its mass is near the axis", "more of its mass is near the rim"), "Mass near the axis adds little rotational inertia. The disk has I = ½MR² and the hoop MR².", 'The hoop has the greater rotational inertia, so the same torque speeds it up less.', 'That is the hoop. Mass at the rim makes a wheel harder to turn.'),
+    "rotational_energy": ("A solid ball and a hoop roll from rest down the same ramp without slipping. Which reaches the bottom first?", ("The ball", "The hoop"), ("less of its energy goes into turning", "more of its energy goes into turning"), "Both turn the same height into kinetic energy. The ball has the smaller rotational inertia for its mass, so more of the energy moves its center.", 'The hoop puts more of its energy into turning, so its center moves more slowly.', 'More energy in turning leaves less for the motion of the center.'),
+    "angular_momentum_orbits": ("A spinning skater pulls in her arms. What happens to her rotational kinetic energy?", ("It increases", "It stays the same"), ("her muscles do work as her arms move inward", "her rate of turning does not change"), "With no outside torque her angular momentum stays the same, but K = L²/(2I) grows as I falls. The energy comes from her muscles.", 'Her angular momentum stays the same. Her kinetic energy, L²/(2I), does not.', 'She turns faster as her rotational inertia falls.'),
+    "shm_period": ("A pendulum clock is taken from Earth to the Moon. What happens to its period?", ("It becomes longer", "It stays the same"), ("the pull of gravity is weaker there", "its length and mass have not changed"), "T = 2π√(L/g), and g is smaller on the Moon.", 'T = 2π√(L/g) depends on g, and g is smaller on the Moon.', 'That is true, but the period depends on g as well.'),
+    "shm_energy": ("A block oscillates on a spring. What is its acceleration at the point farthest from equilibrium?", ("It has its greatest size", "It is zero"), ("the spring force is greatest there", "the block is at rest for an instant"), "The force kx is greatest where x is greatest, even though the velocity is zero for an instant.", 'Zero is its velocity there. The spring pulls hardest at that point.', 'The velocity at one instant does not set the acceleration. The force does.'),
+    "pressure_buoyancy": ("A steel block and an aluminum block of equal volume rest on the bottom of a tank, completely under water that also reaches beneath them. How do the buoyant forces compare?", ("They are equal", "The force on the aluminum is greater"), ("both blocks displace the same volume of water", "the aluminum block weighs less"), "The buoyant force is the weight of the water displaced, which depends on the volume and not on what the block is made of.", 'The buoyant force depends on the volume of water pushed aside, and the volumes are equal.', 'The weight of a block does not enter into the buoyant force.'),
+    "fluid_flow": ("Water flows steadily through a level pipe that narrows. How does the pressure in the narrow part compare with the pressure in the wide part?", ("It is lower", "It is higher"), ("the water moves faster there", "the water is compressed there"), "The same volume must pass each second, so the water speeds up. By Bernoulli's equation a faster flow at the same height has a lower pressure.", 'Where the water moves faster at the same height, its pressure is lower.', 'Water hardly compresses at all.'),
 }
 
 
 def claims(skill):
     def family(rng, d):
-        prompt, verdicts, reasons, why = CLAIMS[skill]
-        right, wrong = both_ways(verdicts, reasons, verdicts[0], reasons[0], lambda v, r: "Check the claim and the reason separately. " + why.split(". ")[0].rstrip(".") + ".")
+        prompt, verdicts, reasons, why, not_claim, not_reason = CLAIMS[skill]
+        right, wrong = both_ways(verdicts, reasons, verdicts[0], reasons[0], lambda v, r: " ".join(n for n, bad in ((not_claim, v != verdicts[0]), (not_reason, r != reasons[0])) if bad))
         return ask(rng, prompt, right, wrong, why, tags=TAGS, est=60)
     family.__name__ = "claims"
     return family

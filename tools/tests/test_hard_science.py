@@ -27,7 +27,8 @@ EXAMS = ("apchem", "apbio", "apphysics1", "apes")
 CONTENT = helpers.ROOT / "content" / "exams"
 R = 0.0821
 # Written by hand, with facts that are listed in docs/fact-checks.md; no computation can check them.
-BY_HAND = {"tradeoff", "mend_the_study", "second_change", "cyclin_mutants"}
+BY_HAND = {"tradeoff_farm", "tradeoff_land", "tradeoff_energy", "tradeoff_air", "tradeoff_waste", "tradeoff_global",
+           "mend_the_study", "second_change", "cyclin_mutants"}
 
 NUM = r"−?\d[\d,]*(?:\.\d+)?(?: × 10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?"
 DOWN = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "01234567890123456789-+")
@@ -753,7 +754,7 @@ def boiling_free_energy(q):
 
 @check
 def cell_disturbed(q):
-    a, c = re.search(r"galvanic cell has a (\w+) electrode.*?and a (\w+) electrode", q.p).groups()
+    a, c = re.search(r"galvanic cell has an electrode of (\w+) in.*?and an electrode of (\w+) in", q.p).groups()
     names = {"copper": "Cu", "lead": "Pb", "nickel": "Ni", "cobalt": "Co", "cadmium": "Cd", "iron": "Fe", "zinc": "Zn", "manganese": "Mn"}
     def change(o):
         conc = {a: 1.0, c: 1.0}

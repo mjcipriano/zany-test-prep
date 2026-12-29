@@ -14,30 +14,30 @@ WRONG["psy"] = concepts("""
 independent variable :: a factor that a researcher holds constant for every participant in a study | the factor that differs by chance between groups and cannot be controlled
 dependent variable :: the outcome a researcher predicts before any data have been collected | a characteristic of participants that the researcher cannot change, such as age
 operational definition :: a general statement of what a concept means in everyday language | a prediction about how two variables in a study will be related
-confounding variable :: a factor the researcher changes on purpose to see what effect it has | an outcome that turns out differently from what the hypothesis predicted
+confounding variable :: a factor that is measured twice, before and after a study, to look for change | an outcome that turns out differently from what the hypothesis predicted
 random assignment :: letting participants choose the group that they would prefer to join | placing participants into groups so that each group differs in a known way
-random sampling :: choosing the participants who are easiest for the researcher to reach and recruit | dividing the people already in a study into groups by the flip of a coin
+random sampling :: choosing the participants who are easiest for the researcher to reach and recruit | choosing the people who answer an advertisement asking for volunteers for a study
 case study :: a brief survey given once to a very large number of people | an experiment in which one variable is changed for a single group
 naturalistic observation :: recording behavior in a laboratory where conditions can be controlled | asking people to report their own behavior on a questionnaire
-correlational study :: research that changes one variable to see whether it causes a change in another variable | research that follows one person in depth over many years without measuring any variables
+correlational study :: research that changes one variable to see whether it causes a change in another variable | research that combines the results of many earlier studies of one question into a single result
 double-blind procedure :: a procedure in which participants do not know which group they are in but the researchers who run it do | a procedure in which two researchers independently score every participant's results and compare them
-informed consent :: an explanation of a study's true purpose given after it has ended | approval from an ethics board that a study may go ahead
-debriefing :: telling participants what a study involves before they agree to take part | removing participants' names from the data so that results stay private
-action potential :: a chemical message that crosses the gap between two neurons | the stable negative charge of a neuron that is not firing
+informed consent :: a promise by participants that they will stay until the study is over | approval from an ethics board that a study may go ahead
+debriefing :: telling participants at the start which group they have been placed in | removing participants' names from the data so that results stay private
+action potential :: the short pause during which a neuron cannot fire again | the stable negative charge of a neuron that is not firing
 neurotransmitter :: a chemical released by a gland that travels through the bloodstream | an electrical charge that jumps directly from one neuron to the next
 reuptake :: the breakdown of a neurotransmitter by enzymes in the synapse | the release of a neurotransmitter from its vesicles into the synapse
 myelin sheath :: the branching fibers of a neuron that receive incoming signals | a fatty covering on the cell body that blocks the transmission of impulses
 agonist :: a drug that destroys the neurons that produce a neurotransmitter | a neurotransmitter that makes the receiving neuron more likely to fire
 antagonist :: a hormone that opposes the effect of another hormone in the blood | a neurotransmitter that makes the receiving neuron less likely to fire
-sympathetic nervous system :: the set of glands that prepares the body for action by releasing hormones | the division of the nervous system that carries touch and pain signals to the brain
+sympathetic nervous system :: the nerve cells in the spinal cord that carry out a reflex before the brain takes part | the division of the nervous system that carries touch and pain signals to the brain
 parasympathetic nervous system :: the division of the central nervous system that controls sleep and dreaming | the nerves that carry commands from the brain to the skeletal muscles while the body is at rest
 somatic nervous system :: the part of the peripheral nervous system that controls the glands and the internal organs | the part of the central nervous system that produces reflexes without involving the brain
 endocrine system :: the body's network of neurons that send fast electrical signals to muscles | the body's set of glands that release neurotransmitters into synapses
 hippocampus :: a brain structure essential for storing skills and habits such as riding a bicycle | a brain structure that relays incoming sensory signals to the cortex
-amygdala :: a brain structure central to balance and coordination | a brain structure central to hunger and thirst
+amygdala :: a brain structure that controls breathing and heart rate | a brain structure that joins the two hemispheres
 cerebellum :: the brain structure that controls heartbeat, breathing and other vital functions | the brain structure that plans voluntary movements and sends the commands to begin them
-hypothalamus :: a brain structure that relays incoming sensory information to the cerebral cortex | a brain structure that stores long-term memories of facts, events and personal experiences
-frontal lobe :: the region of the cerebral cortex that receives information about touch and body position | the region of the cerebral cortex involved in hearing and in understanding spoken language
+hypothalamus :: a brain structure that relays incoming sensory information to the cerebral cortex | a wide band of fibers through which the two halves of the brain share information
+frontal lobe :: the region of the cerebral cortex that receives information about touch and body position | the region of the cerebral cortex that receives sounds and tells them apart
 occipital lobe :: the region of the cerebral cortex that processes sounds | the region of the brain stem that controls movements of the eyes
 Broca's area :: a region, usually in the right frontal lobe, that controls the recognition of faces | a region of the motor cortex that controls the muscles of the hands and fingers
 Wernicke's area :: a region, usually in the right temporal lobe, involved in recognizing melodies | a region of the occipital lobe involved in reading printed words
@@ -45,8 +45,8 @@ REM sleep :: the deepest stage of sleep, with slow brain waves, little dreaming 
 circadian rhythm :: the body's roughly 90-minute cycle through the stages of sleep | the body's monthly cycle of rising and falling hormone levels
 transduction :: the conversion of neural signals into conscious perceptions | the transmission of neural signals from one neuron to the next
 sensory adaptation :: reduced sensitivity caused by damage to a sense organ | increased sensitivity to a stimulus that is repeated
-top-down processing :: perception built up entirely from the features of the stimulus | perception that happens without attention or awareness
-bottom-up processing :: perception that begins with expectations and then fills in the sensory details | perception that begins in the brain's memory stores before the senses respond
+top-down processing :: perception in which one sense is experienced through another | perception that happens without attention or awareness
+bottom-up processing :: perception of movement in an object that is in fact standing still | perception that begins in the brain's memory stores before the senses respond
 selective attention :: dividing awareness evenly among several tasks at once | failing to notice a large change in a visual scene
 perceptual set :: the smallest difference between two stimuli that can be detected | a tendency to see objects as unchanging despite changes in the image
 availability heuristic :: judging how likely something is by calculating its actual frequency | judging a later estimate by adjusting from the first number one heard
@@ -54,54 +54,54 @@ representativeness heuristic :: judging how likely something is from a carefully
 confirmation bias :: the tendency to believe, after an outcome is known, that one saw it coming | the tendency to be more confident in one's judgments than the evidence supports
 functional fixedness :: the inability to solve a problem for lack of knowledge | the inability to recall the usual name of a familiar object
 framing :: the way the amount of information available changes how confident people feel | the way an early number pulls later estimates toward it
-algorithm :: a rule of thumb that is quick but can lead to errors | a sudden solution that arrives without step-by-step effort
-insight :: a solution reached by trying each possibility in turn | a solution found by following a fixed procedure
-mental set :: the tendency to search for information that supports one's view | the tendency to give up on a problem after early failures
-encoding :: the process of holding information in memory over time | the process of bringing information back into awareness
-retrieval :: the process of keeping information in memory over a long period | the process of converting sensations into a form memory can hold
+algorithm :: a rule of thumb that is quick but can lead to errors | a method that stops at the first answer that seems good enough
+insight :: a solution copied from someone who has already solved the problem | a growing sense, step by step, of coming closer to a solution
+mental set :: the tendency to believe, once the answer is known, that one would have found it | the tendency to give up on a problem after early failures
+encoding :: the process of holding information in memory over time | the fading of information from memory as time passes
+retrieval :: the process of keeping information in memory over a long period | the process of repeating information so that it does not fade
 working memory :: the unlimited, permanent store that holds a person's knowledge, skills and experiences | the brief sensory record that holds an exact image or sound for a fraction of a second
 implicit memory :: retention of facts and events that a person can consciously recall and describe | retention of information for a few seconds before it fades unless it is rehearsed
-episodic memory :: implicit memory of how to perform practiced skills | memory for tasks one intends to carry out in the future
-semantic memory :: implicit memory for well-practiced physical skills | explicit memory of events from one's own childhood
+episodic memory :: a false memory of an event that other people have described | memory for tasks one intends to carry out in the future
+semantic memory :: a brief record of a sight or a sound that lasts less than a second | memory of a plan to do something later
 chunking :: repeating items over and over to keep them in mind | linking each item to a vivid image or a place
 spacing effect :: the tendency for a single long study session to produce better retention than several short ones | the tendency to remember material better when tested in the same place where it was learned
 proactive interference :: the fading of a memory simply because time has passed | the blocking of a painful memory from awareness
 retroactive interference :: the loss of memories for events before an injury | the improvement of old memories by similar new ones
 misinformation effect :: the forgetting of where and when a piece of information was first learned | the strengthening of a memory each time it is recalled and described accurately
-serial position effect :: the tendency to recall items better when they are grouped into units | the tendency to recall the middle items of a list best
-reliability :: the extent to which a test is given the same way to everyone | the extent to which test scores form a bell-shaped curve
-validity :: the extent to which a test is free of questions that are too difficult | the extent to which scores have been compared with those of a sample group
+serial position effect :: the tendency to recall items better when each is linked to a place | the tendency to recall the middle items of a list best
+reliability :: the extent to which a test takes everyone the same time | the extent to which test scores form a bell-shaped curve
+validity :: the extent to which a test is free of questions that are too difficult | the extent to which the people who take a test find it fair and interesting
 standardization :: giving a test twice to the same people to see whether their scores stay the same | adjusting each person's score for age and schooling before comparing it with others
-general intelligence :: a set of several unrelated mental abilities that operate independently of one another | the knowledge and vocabulary that a person gains from schooling and everyday experience
-multiple intelligences :: the theory that one general ability underlies every mental skill, from music to mathematics | the theory that intelligence has exactly three parts: analytical, creative and practical ability
-fluid intelligence :: the store of facts and vocabulary a person has built up, which tends to grow with age | the ability to understand and manage emotions in oneself and in other people
-crystallized intelligence :: the speed with which a person can solve new kinds of puzzles | inborn ability that is unaffected by schooling or experience
+general intelligence :: a set of several unrelated mental abilities that operate independently of one another | the ability to understand and manage emotions in oneself and in other people
+multiple intelligences :: the theory that everyone is born with a fixed amount of ability that schooling cannot change | the theory that intelligence has exactly three parts: analytical, creative and practical ability
+fluid intelligence :: the ability to call up long lists of words and pictures exactly as they were first seen | the ability to work well with other people and to understand what they feel
+crystallized intelligence :: the ability to come up with many new and unusual ideas in a short time | inborn ability that is unaffected by schooling or experience
 stereotype threat :: the tendency to judge individuals by widely held beliefs about the group they belong to | the expectation of others that leads a person to behave in the way that was predicted
 growth mindset :: the belief that abilities are set at birth and cannot change | the belief that success depends mainly on luck
 Flynn effect :: the decline in an individual's test scores during old age | the tendency of extreme scores to move toward the average on retesting
 object permanence :: the understanding that objects keep the same size when seen from far away | the ability to imitate an action that was seen some time earlier
-conservation :: the understanding that objects still exist when they are out of sight | the ability to sort objects into classes and subclasses
+conservation :: the ability to reason about ideas that are abstract or imaginary | the ability to sort objects into classes and subclasses
 egocentrism :: a young child's belief that lifeless objects have feelings | an adolescent's refusal to follow rules set by adults
 assimilation :: building a completely new schema for each new experience | forgetting an old schema once a new one is learned
-accommodation :: fitting new information into a schema unchanged | repeating an action because of its pleasing result
+accommodation :: losing a schema that has gone unused for a long time | repeating an action because of its pleasing result
 secure attachment :: a bond in which an infant shows little distress when the caregiver leaves and avoids the caregiver on return | a bond in which an infant clings anxiously, is very upset by separation and is not comforted on reunion
-authoritative parenting :: a parenting style that sets few rules and makes few demands | a parenting style that offers warmth but leaves every decision to the child
+authoritative parenting :: a parenting style in which parents take little part in the child's life | a parenting style that offers warmth but leaves every decision to the child
 authoritarian parenting :: a parenting style that is uninvolved and offers neither rules nor support | a parenting style that is indulgent and avoids all confrontation with the child
 identity versus role confusion :: Erikson's stage in which infants learn whether the world can be relied on | Erikson's stage in which young adults seek close relationships
 critical period :: a time in adolescence when abstract reasoning first appears and schooling matters most | any period in which a child happens to be learning faster than other children
 scaffolding :: support from a more skilled person that stays the same however much the learner improves | learning that takes place by watching a more skilled person and copying what that person does
-theory of mind :: the belief that everyone else sees and understands the world exactly as one does | the understanding that thinking develops through a fixed series of stages
+theory of mind :: the understanding that one's own actions can make things happen in the world | the understanding that thinking develops through a fixed series of stages
 """)
 
 WRONG["psy"].update(concepts("""
-classical conditioning :: learning in which a behavior becomes more likely because it is followed by a reward or by the removal of something unpleasant | learning in which a response to a stimulus weakens because the stimulus is presented again and again with no consequence
-extinction :: the sudden return of a learned response after a pause, without any new pairing of the conditioned stimulus and the unconditioned stimulus | the weakening of a behavior because it is followed by an unpleasant consequence, such as a reprimand or the loss of a privilege
+classical conditioning :: learning in which a new behavior is built up step by step by rewarding tries that come closer and closer to it | learning in which a response to a stimulus weakens because the stimulus is presented again and again with no consequence
+extinction :: the sudden return of a learned response after a pause, without any new pairing of the conditioned stimulus and the unconditioned stimulus | a passing drop in a learned response that comes from tiredness, illness or a full stomach and ends once the animal has rested
 stimulus generalization :: responding only to the exact stimulus used in training | responding more strongly each time a stimulus is repeated
 stimulus discrimination :: learning to respond to every stimulus that resembles the original | losing a response because the stimulus is no longer presented
 positive reinforcement :: making a behavior more likely by giving a reward before it occurs | making a neutral stimulus pleasant by pairing it with a reward
 negative reinforcement :: strengthening a behavior by rewarding it only some of the time | reducing a behavior by no longer rewarding it
 positive punishment :: weakening a behavior by rewarding a different behavior | strengthening a behavior by following it with mild discomfort
-negative punishment :: weakening a behavior by no longer paying attention to it | weakening a behavior by delaying the reward it earns
+negative punishment :: weakening a behavior by having it repeated many times | weakening a behavior by delaying the reward it earns
 variable-ratio schedule :: reinforcement after an unpredictable amount of time | reinforcement after every single correct response
 fixed-interval schedule :: reinforcement after a set number of responses | reinforcement at unpredictable times, with or without a response
 observational learning :: learning through rewards and punishments alone | learning by sudden insight into a problem
@@ -109,30 +109,30 @@ latent learning :: learning that occurs only when each correct response is immed
 fundamental attribution error :: the tendency to explain other people's behavior by the situation while underestimating their character | the tendency to assume that other people share one's opinions and would act as one does
 self-serving bias :: the tendency to blame one's successes on luck and one's failures on lack of ability | the tendency to judge people by the group they belong to rather than as individuals
 cognitive dissonance :: the discomfort felt when a person's beliefs conflict with a group's, which leads to conformity | the relief felt when actions and beliefs agree, which makes people resist all new information
-conformity :: changing a group's view to match one's own | performing better because others are watching
+conformity :: changing a group's view to match one's own | setting oneself apart from a group on purpose
 obedience :: agreeing to a request made by a friend or equal | copying the behavior of an admired model
 foot-in-the-door technique :: gaining agreement to a small request by first making a large one that is refused | gaining agreement by offering a good deal and then raising its cost
-social facilitation :: improved performance on difficult, unfamiliar tasks in the presence of others | reduced effort by individuals when their work is pooled with a group's
+social facilitation :: improved performance on difficult, unfamiliar tasks in the presence of others | the calm that people feel when friends stay with them in a stressful situation
 social loafing :: the tendency to perform worse on hard tasks when being watched | the tendency to lose self-awareness and restraint when part of a crowd
-groupthink :: a pattern of decision making in which a group weighs so many alternatives that it cannot reach agreement | a pattern in which individuals work less hard because responsibility is shared across the whole group
+groupthink :: a pattern of decision making in which a group weighs so many alternatives that it cannot reach agreement | a pattern of decision making in which one member with authority decides everything and never asks the others
 bystander effect :: the tendency for a person to be more likely to help when other people are present | the tendency to help others in the expectation that they will return the favor
 group polarization :: the weakening of a group's opinion as members hear other views | the splitting of a group into two hostile camps after discussion
 in-group bias :: the tendency to see members of other groups as all alike | the tendency to blame another group for one's troubles
 conscientiousness :: the Big Five trait of being trusting, helpful and good-natured | the Big Five trait of being imaginative and curious
 extraversion :: the Big Five trait of being imaginative and open to new ideas | the Big Five trait of being cooperative, kind and trusting
-neuroticism :: the Big Five trait of being careless, disorganized and impulsive | the Big Five trait of preferring routine and resisting new experiences
+emotional stability :: the Big Five trait of being curious and imaginative; its low end prefers routine | the Big Five trait of being trusting and helpful; its low end is critical and competitive
 projection :: a defense mechanism in which a person returns to the behavior of an earlier stage of development | a defense mechanism in which a person refuses to accept that a painful fact is true
 displacement :: a defense mechanism in which unacceptable impulses are turned into socially valued activities | a defense mechanism in which a person acts in the opposite way to his or her real feelings
 rationalization :: a defense mechanism in which a person pushes anxiety-arousing thoughts and memories out of conscious awareness | a defense mechanism in which a person deals with a threat by thinking about it in a detached, purely abstract way
 self-efficacy :: a person's overall sense of his or her own worth | a person's belief that outcomes are controlled by outside forces
-intrinsic motivation :: the desire to do something to earn praise | the desire to avoid failure at any cost
+intrinsic motivation :: the desire to do whatever one's friends are doing | the desire to avoid failure at any cost
 extrinsic motivation :: the desire to do something because of an inborn, unlearned instinct | the desire to reach one's full potential once basic needs are met
 drive-reduction theory :: the idea that people are motivated to seek an optimal level of stimulation, neither too little nor too much | the idea that behavior is pulled by external rewards rather than pushed by internal needs
-facial feedback effect :: the tendency of people to read emotions from others' faces across cultures | the tendency of emotions to produce the same expression in everyone
+facial-feedback hypothesis :: the idea that people in every culture can read the basic emotions from a face | the idea that people hide their feelings by copying the faces of those around them
 display rules :: inborn facial expressions shared by all cultures | laws that limit the public expression of opinions
 general adaptation syndrome :: the immediate response to a sudden threat: a burst of energy to fight or flee | the three-stage process of learning: acquisition, extinction and recovery
 problem-focused coping :: reducing stress by avoiding thoughts of its source | reducing stress by seeking comfort from friends
-emotion-focused coping :: increasing stress by dwelling on one's reaction to it | reducing stress with medication prescribed by a doctor
+emotion-focused coping :: increasing stress by dwelling on one's reaction to it | reducing stress by never starting anything that might be difficult
 learned helplessness :: active resistance that develops after repeated exposure to events one cannot control | passive resignation that is present from birth and is unaffected by experience
 internal locus of control :: the belief that one's abilities are fixed and cannot be improved | the belief that one can succeed at one specific task
 external locus of control :: the belief that other people's outcomes are determined by their character | the belief that effort always leads to success
@@ -140,7 +140,7 @@ eustress :: stress that is experienced as harmful and overwhelming | stress that
 tend-and-befriend response :: a reaction to stress marked by attacking or fleeing its source | a reaction to stress marked by withdrawal and giving up
 resilience :: the ability to avoid ever experiencing adversity | the tendency to blame oneself for setbacks
 gratitude :: confidence in one's ability to handle future difficulties | pleasure taken in possessions, a habit linked to lower well-being
-generalized anxiety disorder :: a disorder marked by intense fear of one particular object or situation, with little other worry | a disorder marked by excessive worry about having a serious illness despite medical reassurance
+generalized anxiety disorder :: a disorder marked by a short spell of worry before one stressful event, which ends when the event is over | a disorder marked by excessive worry about having a serious illness despite medical reassurance
 panic disorder :: a disorder marked by intense fear of being judged or embarrassed in social situations and avoidance of them | a disorder marked by sudden loss of muscle tone and attacks of sleep during a person's waking hours
 specific phobia :: a mild, reasonable caution about a dangerous situation | an intense fear of being unable to escape from crowded places
 obsessive-compulsive disorder :: a disorder marked by a rigid need for order and perfection that the person regards as reasonable and correct | a disorder marked by repeated checking of the body for signs of illness in spite of reassurance from doctors
@@ -148,18 +148,18 @@ posttraumatic stress disorder :: a disorder that follows a traumatic event, mark
 major depressive disorder :: a disorder marked by mild but long-lasting low mood on most days for at least two years, without the more severe symptoms | a disorder marked by a low mood that appears only in the weeks after a specific loss and lifts without any other symptoms
 bipolar disorder :: a disorder in which mood changes with the seasons of the year | a disorder in which a person alternates between anxiety and episodes of panic
 schizophrenia :: a disorder marked by loss of memory for personal information after a trauma | a disorder marked by distrust of others but no hallucinations or delusions
-dissociative identity disorder :: a disorder in which a person loses touch with reality and hears voices | a disorder in which a person forgets his or her identity and travels away
+dissociative identity disorder :: a disorder in which a person feels that the world is not real | a disorder in which a person forgets his or her identity and travels away
 antisocial personality disorder :: a disorder marked by extreme shyness and avoidance of social contact for fear of rejection | a disorder marked by unstable moods, relationships and self-image, with impulsive behavior
-psychodynamic therapy :: therapy that rewards desired behaviors and ignores unwanted ones | therapy that challenges irrational beliefs through logical argument
+psychodynamic therapy :: therapy that uses sensors to teach a person to slow the heartbeat | therapy that sets the past aside and deals only with present habits
 person-centered therapy :: humanistic therapy in which the therapist interprets the client's dreams and resistance to uncover hidden conflicts | directive therapy in which the therapist assigns homework and corrects the client's errors in thinking
 active listening :: giving advice and solutions as soon as a problem is described | interpreting the hidden meaning of what a person says
 systematic desensitization :: a behavior therapy that exposes a person all at once to the most feared stimulus | a behavior therapy that rewards a person with tokens for approaching a feared object
-aversive conditioning :: a behavior therapy that pairs a feared object with relaxation | a behavior therapy that removes rewards for an unwanted behavior
-token economy :: a behavior therapy in which unwanted behaviors are paired with an unpleasant stimulus | a cognitive therapy in which clients keep a record of their thoughts and exchange it for feedback
-cognitive therapy :: therapy that teaches people to relax in the presence of feared stimuli | therapy that explores childhood experiences to explain present feelings
+aversion therapy :: a behavior therapy that lets a client watch another person touch a feared object | a behavior therapy that removes rewards for an unwanted behavior
+token economy :: a behavior therapy in which each unwanted behavior is followed by the loss of a privilege | a cognitive therapy in which clients keep a record of their thoughts and exchange it for feedback
+cognitive therapy :: therapy that changes mood with light, sleep and exercise and leaves thinking alone | therapy that asks people to accept every thought they have as true
 cognitive-behavioral therapy :: therapy that combines medication with the interpretation of dreams | therapy that changes behavior through rewards without addressing thoughts
 antidepressant drugs :: medications, including lithium, used to level the extreme highs and lows of bipolar disorder | medications that slow central nervous system activity, used for short-term relief of anxiety and insomnia
-antipsychotic drugs :: medications that raise serotonin levels to relieve depressed mood | medications that stimulate the nervous system to improve attention
+antipsychotic drugs :: medications that are taken for short-term relief of everyday anxiety | medications that stimulate the nervous system to improve attention
 group therapy :: treatment in which several therapists work together with a single client | treatment in which family members are seen separately to protect their privacy
 placebo effect :: improvement that results from the active ingredient in a medication | improvement that happens naturally as time passes
 """))
@@ -308,24 +308,24 @@ popular sovereignty :: the principle that a monarch's authority comes from God |
 social contract :: the idea that people keep all their natural freedoms and owe no obedience to any government they form | the idea that rulers receive their power by inheritance and that subjects owe them loyalty in return for order
 limited government :: the principle that government may do anything the Constitution does not specifically forbid | the principle that the national government has fewer powers than the governments of the states
 republicanism :: the principle that citizens vote directly on every law | the principle that power belongs to the states rather than the people
-participatory democracy :: a model of democracy in which citizens leave decisions to a few experts | a model of democracy in which organized groups bargain on citizens' behalf
-pluralist democracy :: a model of democracy in which citizens vote directly on most laws | a model of democracy in which one dominant group sets policy
-elite democracy :: a model of democracy in which all citizens take part directly in making most decisions | a model of democracy in which competing interest groups share influence so that none dominates
-Federalist No. 10 :: the essay arguing that each branch must have the means to resist the others | the essay arguing that a strong single executive is needed for good government
-Brutus No. 1 :: the essay arguing that a large republic would control the effects of faction | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
-Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that a large republic makes it hard for any one faction to gain control
+participatory democracy :: a model of democracy in which citizens elect leaders and then leave every decision to them until the next election | a model of democracy in which every citizen is required by law to hold public office for a time
+pluralist democracy :: a model of democracy in which the majority's view becomes law and smaller groups have little say | a model of democracy in which many small parties share seats in proportion to their votes
+elite democracy :: a model of democracy in which only citizens who pass a test of knowledge are allowed by law to vote | a model of democracy in which the upper house is filled by families who inherit their seats
+Federalist No. 10 :: the essay arguing that a small republic controls the dangers of faction better than a large one | the essay arguing that a strong single executive is needed for good government
+Brutus No. 1 :: the Anti-Federalist essay arguing that a large republic is safe so long as a bill of rights is added | the Anti-Federalist essay arguing that the national government would be too weak to defend the states
+Federalist No. 51 :: the essay arguing that the judiciary is the weakest branch and needs life tenure | the essay arguing that the executive must be stronger than the legislature so that it can control the government
 Articles of Confederation :: the first national framework, which created a strong president and federal courts | the document that listed the colonies' grievances and declared their independence
-separation of powers :: the division of power between the national government and the governments of the fifty states | the rule that no person may serve in Congress or as president for more than a fixed number of terms
-checks and balances :: the assignment of lawmaking to Congress alone | the division of authority between nation and states
-federalism :: the division of the national government into three separate branches | the concentration of all governing power in one central government
+separation of powers :: the rule that each branch must approve the actions of the other two before they take effect | the rule that no person may serve in Congress or as president for more than a fixed number of terms
+checks and balances :: the rule that each branch must do its own work without any part in the work of the others | the requirement that both major parties be represented in every branch
+federalism :: the right of each state to ignore any national law that its legislature rejects | the concentration of all governing power in one central government
 enumerated powers :: powers that are not listed but are needed to carry out listed ones | powers that the Constitution denies to the national government
-reserved powers :: powers that the Constitution gives only to Congress | powers that belong to the president in wartime
+reserved powers :: powers that the national government holds back for use in an emergency | powers that belong to the president in wartime
 concurrent powers :: powers denied to both levels of government | powers that states hold but the nation lacks
 necessary and proper clause :: the clause that reserves to the states all powers not given to Congress | the clause that requires states to honor one another's laws and court rulings
-supremacy clause :: the clause that lets Congress make laws needed to carry out its powers | the clause that gives states the final say when laws conflict
+supremacy clause :: the clause that gives Congress the final say when it disagrees with the president or the courts | the clause that gives states the final say when laws conflict
 commerce clause :: the clause that gives Congress power to tax and to borrow money | the clause that bars states from making treaties with other nations
-categorical grant :: federal money given to states to spend as they choose, with no conditions | a federal loan that a state must repay with interest
-block grant :: federal money given to states for one narrow project, with strict rules | federal money paid directly to individual citizens
+categorical grant :: federal money paid to a state only in years when its own tax revenue falls | a federal loan that a state must repay with interest
+block grant :: federal money that a state receives only if it raises the same sum from its own taxes | federal money paid directly to individual citizens
 unfunded mandate :: a federal grant that states may accept or refuse without any penalty | a state law that the federal government must pay to carry out
 McCulloch v. Maryland :: the decision that established the Supreme Court's power to strike down acts of Congress | the decision that let states tax federal agencies operating within their borders
 United States v. Lopez :: the decision that expanded Congress's commerce power to cover any activity that might affect the economy | the decision that struck down a state law because it conflicted with a federal law regulating guns
@@ -336,15 +336,15 @@ conference committee :: a temporary committee of one chamber created to investig
 House Rules Committee :: the committee that writes all tax bills | the committee that investigates members accused of misconduct
 discharge petition :: a petition signed by voters to remove a member of Congress from office | a motion in the Senate to end debate and move to a vote
 pork-barrel legislation :: spending that is required by existing law, such as Social Security | a bill with unrelated amendments attached to help it pass
-logrolling :: delaying a bill by long debate | adding local projects to a bill
+logrolling :: changing one's vote on a bill after pressure from party leaders | attaching an unrelated amendment to a bill that is sure to pass
 trustee model :: the view that a representative should follow the party's leaders on every vote, whatever voters think | the view that a representative should act as constituents wish on some issues and use judgment on others
-delegate model :: the view that a representative should follow his or her own conscience | the view that a representative should vote with the president
+delegate model :: the view that a representative should vote as party leaders ask, so that the party keeps its promises | the view that a representative should support any president of the same party
 oversight :: presidential review of bills before they are signed into law | judicial review of whether a law is constitutional
 power of the purse :: the president's authority to refuse to spend money | the Treasury's authority to print currency
 Baker v. Carr :: the decision that federal courts may not hear disputes over how legislative districts are drawn, since they are political | the decision that states may set limits on the number of terms their members of Congress serve
 Shaw v. Reno :: the decision that legislative districts must be roughly equal in population | the decision that race may never be considered at all when districts are drawn
 veto :: the president's formal rejection of a bill, which Congress cannot override under any circumstances | the president's power to cancel individual spending items in a bill while signing the rest into law
-pocket veto :: the president's rejection of a bill by returning it to Congress with a list of objections | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
+pocket veto :: the president's rejection of one part of a bill while signing the rest into law | the president's approval of a bill by leaving it unsigned for ten days while Congress is in session
 executive order :: a presidential directive that must be approved by two-thirds of the Senate | a law passed by Congress that the president must carry out
 executive agreement :: a formal treaty that takes effect only after two-thirds of the Senate votes to ratify it | an agreement between the president and congressional leaders on the federal budget
 signing statement :: a president's written explanation of why a bill is being returned to Congress unsigned | a president's order directing agencies how to act, issued without any action by Congress
@@ -361,9 +361,9 @@ Federalist No. 78 :: the essay arguing that the executive must be a single perso
 stare decisis :: the practice of overturning rulings when the Court's membership changes | the power to refuse to hear a case
 precedent :: a law passed by Congress that overrides a court's ruling | a written argument submitted by someone not party to a case
 judicial activism :: the view that judges should interpret the Constitution only by its meaning when it was written | the view that judges should be chosen by election rather than by appointment
-judicial restraint :: the view that courts should strike down any law that judges consider unwise or outdated | the view that courts may not review acts of the president
-original jurisdiction :: the authority to review a lower court's ruling | the authority to interpret the Constitution's original meaning
-appellate jurisdiction :: the authority of a court to hold the first trial in a case | the authority of a court to advise Congress on bills
+judicial restraint :: the view that courts should set policy whenever the elected branches fail to act | the view that courts may not review acts of the president
+original jurisdiction :: the authority to hear only cases that involve the federal government or its officials | the authority to interpret the Constitution's original meaning
+appellate jurisdiction :: the authority of a court to hold a second trial, with a new jury, when the loser asks for one | the authority of a court to advise Congress on bills
 writ of certiorari :: an order requiring that a prisoner be brought before a judge | a brief filed by an outside group in support of one side
 life tenure :: the provision that judges serve one long fixed term | the provision that judges may be removed by the president
 majority opinion :: a statement by a judge who agrees with the outcome but for different reasons | a statement by judges who disagree with the outcome
@@ -384,40 +384,40 @@ equal protection clause :: the Fifth Amendment clause that requires the federal 
 due process clause :: the clause that guarantees a speedy and public trial by jury in criminal cases | the clause that bars government from punishing an act that was legal when committed
 Brown v. Board of Education :: the decision that upheld separate facilities so long as they were equal | the decision that ordered busing to integrate schools
 Civil Rights Act of 1964 :: the law that banned discrimination in the sale and rental of housing | the amendment that abolished poll taxes in federal elections
-Voting Rights Act of 1965 :: the law that banned discrimination in hotels, restaurants and hiring and cut federal funds to programs that discriminated | the constitutional amendment that barred the states from denying the right to vote on account of race or color
+Voting Rights Act of 1965 :: the law that moved control of all state and local elections to a single federal agency | the constitutional amendment that barred the states from denying the right to vote on account of race or color
 Title IX :: the section of the 1964 law that bans job discrimination on the basis of race and sex | the 1990 law that bans discrimination against people with disabilities
 Letter from Birmingham Jail :: the speech in which Martin Luther King Jr. described his dream of racial equality at the Lincoln Memorial | the document in which civil rights leaders urged patience and asked protesters to wait for the courts
 civil disobedience :: the use of violence to resist a government considered illegitimate | the refusal to vote in protest at the candidates on offer
 affirmative action :: policies that forbid any consideration of race or sex in hiring | laws that punish employers who discriminate
-de jure segregation :: separation that arises from private choices | separation that courts have ordered ended
-de facto segregation :: separation of groups that is written into law and enforced by the government | separation of groups that ended when the courts struck down segregation laws
+de jure segregation :: separation of groups that is found only in private clubs and businesses | separation of groups that courts have ordered ended
+de facto segregation :: separation of groups that a state law permits but does not require | separation of groups that ended when the courts struck down segregation laws
 Nineteenth Amendment :: the amendment that provided for the direct election of senators | the amendment that guaranteed equal pay for women
 political socialization :: the process by which parties choose their candidates | the movement of voters from one party to another
-liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that government should own the major industries and plan the economy in place of private markets
-conservative ideology :: the belief that government should expand social programs and regulate business more closely | the belief that government should stay out of the economy and out of all questions of personal morality
-libertarian ideology :: the belief that government should regulate the economy closely but leave personal choices free | the belief that government should guide both the economy and personal conduct
+liberal ideology :: the belief that government should leave the economy alone but enforce traditional values in personal life | the belief that the government should own the major industries and plan the economy in place of private markets
+conservative ideology :: the belief that the president should have more power than Congress in both foreign and domestic policy | the belief that laws, taxes and customs should stay exactly as they are, whatever the voters in any state decide
+libertarian ideology :: the belief that the majority, acting through government, may decide both how people trade and how they live | the belief that government should be run by experts who stand apart from party politics
 Keynesian economics :: the view that government should balance its budget every year, even in a recession | the view that controlling the money supply is the key to a stable economy
-supply-side economics :: the view that government spending is the best cure for unemployment | the view that higher taxes on the wealthy speed economic growth
+supply-side economics :: the view that the central bank should create more money whenever output falls | the view that higher taxes on the wealthy speed economic growth
 fiscal policy :: the government's rules on what businesses may produce and sell | the government's agreements on tariffs with other countries
 monetary policy :: the regulation of banks' lending practices by state governments | the setting of the minimum wage and price controls by federal agencies
 random sample :: a sample made up of the people who choose to respond to a survey | a sample chosen to include only likely voters
 sampling error :: the mistake made when a poll's questions are worded in a way that pushes respondents toward an answer | the difference between what people tell pollsters they will do and what they actually do on election day
 tracking poll :: a poll taken once, just after an election | a poll designed to spread negative claims
 exit poll :: a survey of voters taken a week before an election | a survey of people who chose not to vote
-rational-choice voting :: voting for the same party in every election out of habit | voting on the basis of a candidate's personality
+rational-choice voting :: voting only after studying every candidate's record and qualifications in detail | voting on the basis of a candidate's personality
 retrospective voting :: voting on the basis of one's parents' party loyalty | voting on the basis of advice from interest groups
 prospective voting :: voting on the basis of which candidate leads in the polls | voting on the basis of one's long-standing party identification
-party-line voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
+straight-ticket voting :: voting for candidates of different parties on one ballot | voting only in presidential elections
 political efficacy :: a citizen's knowledge of how government works | a citizen's loyalty to one political party
-voter turnout :: the share of citizens registered to vote | the number of votes the winner receives
+voter turnout :: the share of citizens registered to vote | the change in a party's share of the vote from one election to the next
 Fifteenth Amendment :: the amendment that gave women the right to vote | the amendment that abolished slavery
-Twenty-Sixth Amendment :: the amendment that banned poll taxes | the amendment that limited presidents to two terms
-Twenty-Fourth Amendment :: the amendment that lowered the voting age | the amendment that gave electoral votes to the District of Columbia
+Twenty-Sixth Amendment :: the amendment that gave the vote to everyone in the armed forces, whatever their age | the amendment that limited presidents to two terms
+Twenty-Fourth Amendment :: the amendment that banned literacy tests as a condition of voting | the amendment that gave electoral votes to the District of Columbia
 linkage institution :: an agency that carries out federal law | a court that settles disputes between states
 voter registration :: the requirement that citizens show identification at the polls | the requirement that citizens vote or pay a fine
 political party :: an organization that seeks to influence policy without running candidates | a committee that raises money for candidates
-closed primary :: a primary election in which any voter may take part | a general election between two parties' nominees
-open primary :: a primary election in which only voters registered with a party may take part in that party's contest | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
+closed primary :: a primary election held in private, with the results announced at the party's convention | a general election between two parties' nominees
+open primary :: a primary election in which any citizen may run, whether or not a party approves | a single primary in which all candidates appear on one ballot and the top two advance, whatever their party
 caucus :: a statewide election held by secret ballot | a convention at which a party adopts its platform
 Electoral College :: the body that counts the national popular vote | the group of party leaders who pick nominees
 winner-take-all :: the rule by which a state's electoral votes are divided in proportion to each candidate's share of the vote | the rule by which the candidate with the most votes nationwide wins the presidency
@@ -533,7 +533,7 @@ translation :: the synthesis of mRNA in the nucleus using the sequence of DNA | 
 RNA splicing :: the removal of exons from a pre-mRNA and the joining of introns | the addition of a cap and a poly-A tail to a pre-mRNA
 codon :: a sequence of three tRNA nucleotides that pairs with a matching sequence in mRNA | a sequence of DNA where RNA polymerase binds to begin transcription
 point mutation :: the loss of a whole chromosome | a change in the number of chromosome sets
-frameshift mutation :: a substitution of one nucleotide for another that changes a single amino acid in the protein | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
+frameshift mutation :: the reversal of a stretch of DNA, so that its bases are read in the opposite order | an insertion or deletion of exactly three nucleotides, which adds or removes one amino acid
 silent mutation :: a change in DNA that creates an early stop codon | a change in DNA that replaces one amino acid with another
 operon :: a single eukaryotic gene with its own promoter and several enhancers | a segment of DNA that can move from one place in a genome to another
 repressor :: a protein that binds DNA and increases transcription | an RNA that blocks a ribosome
@@ -595,42 +595,42 @@ replication :: repeating the measurement on a single experimental unit many time
 """)
 
 WRONG["lang"] = concepts("""
-exigence :: the group of readers or listeners that a writer most hopes to persuade | the result that a writer hopes a piece of writing will bring about
-audience :: the people whom a text is about | the person or group who produces a text and stands behind it
-purpose :: the event or problem that first moved a writer to take up the subject | the main claim that the writer states and then supports with evidence
-context :: the attitude that a writer takes toward the subject and the audience | the reasons and evidence that a writer offers in support of a claim
-ethos :: an appeal based on the values and beliefs the audience already holds | an appeal that rests on facts, figures and the testimony of experts
-pathos :: an appeal to the speaker's good name | an appeal to what the audience can be shown by reasoning to be true
-logos :: an appeal to loyalty, fear or pride | an appeal based on the reputation and experience of the speaker
-concession :: a statement that the writer's own claim was wrong | an argument showing that an opposing point is mistaken or unsupported
-refutation :: an admission that part of an opposing argument is correct | a restatement of the writer's own claim in stronger and plainer terms
-counterargument :: evidence that the writer offers in support of the main claim | a second claim by the writer that goes further than the first one did
-qualifier :: a word that makes a claim more sweeping | a reason given to show that a claim applies in every possible case
-thesis :: the piece of evidence on which an argument most heavily depends | the opening sentence of an essay, whatever that sentence happens to say
-inductive reasoning :: reasoning from a general rule to one case | reasoning that compares two cases alike in some important respect
-deductive reasoning :: reasoning from a number of observed cases to a general rule | reasoning that assumes the truth of the conclusion it is meant to reach
-analogy :: a conclusion about a whole group that is drawn from a few of its members | a contrast showing that two things which seem alike are in fact different
-hasty generalization :: a conclusion that restates one of the argument's own premises | a claim that a single cause explains an event that in fact had many causes
-ad hominem :: an appeal to the authority of a well-known person in place of evidence | a weakened version of an opponent's argument that is easy to defeat
-straw man :: an attack on an opponent's character instead of the opponent's argument | an irrelevant point introduced to lead the audience away from the issue
-false dilemma :: a choice between two identical options | a claim that a first step must lead to a series of worse ones
-slippery slope :: a presentation of only two extreme outcomes as the available choices | a claim that an event was caused by whatever happened just before it
+exigence :: the limit on time or length under which a writer has to work | the difficulty that an audience has in following a text on an unfamiliar subject
+audience :: the people whom a text is about | the people who agreed with the writer before they had read a word
+purpose :: the subject that a text discusses | the good that a text turned out to do, whatever its writer had in mind when it was written
+context :: the subject of a text and the opinion that its writer holds of it | the books and other sources that a writer has consulted before beginning to write
+ethos :: an appeal to the customs of a place | an appeal to what has always been thought right or done in the past
+pathos :: an appeal to custom | an appeal that asks the audience to remember what has been said earlier in the speech
+logos :: an appeal made through a memorable phrase or slogan | an appeal to a sign or symbol that the audience will know at once
+concession :: a statement that the writer's whole argument was wrong | a promise to come back to an opposing point later in the essay
+refutation :: a refusal to discuss any opposing point | a restatement of the writer's own claim in stronger and plainer terms
+counterargument :: a mistake in reasoning that weakens the writer's own case | a second claim by the writer that goes further than the first one did
+qualifier :: a word that makes a claim sound more certain | a fact about writers that shows they are fit to speak on their subject
+thesis :: a question that an essay raises and leaves for its readers to answer | the opening sentence of an essay, whatever that sentence happens to say
+inductive reasoning :: reasoning that rules out every explanation except one | reasoning backward from a result to the single thing that must have caused it
+deductive reasoning :: reasoning that removes the weak points of an argument until only the strong ones are left | reasoning that offers the most likely explanation of a surprising fact
+analogy :: a brief and amusing story told before an argument begins | a contrast showing that two things which seem alike are in fact different
+hasty generalization :: a general statement that is true but is offered without support | a judgment announced before the other side has been allowed to speak
+ad hominem :: an argument addressed to one listener instead of to the whole audience | an appeal to the authority of a well-known person in place of evidence
+straw man :: an imaginary person whose story is told in support of a claim | an argument that a speaker makes and then withdraws because it is weak
+false dilemma :: a choice between two identical options | a decision that is made to look harder than it really is for the people who must make it
+slippery slope :: a gradual change in the meaning of a word during an argument | an argument that moves so fast that some of its steps are left out
 circular reasoning :: an argument that returns at its end to an image used at its beginning | an argument whose conclusion contradicts one of its own premises
-false cause :: a claim that two events are unrelated because they happened at different times | a conclusion about a whole group drawn from a few cases
+false cause :: a claim that two events are unrelated because they happened at different times | a claim that nobody can know why something happened
 bandwagon appeal :: an argument that something is true because an expert has said so | an argument that something is good because it is new and untried
-red herring :: a misleading version of an opponent's position that is easy to attack | a personal attack on an opponent used in place of a reply to the argument
+red herring :: a false statement that is repeated until people come to believe it | an early hint of a conclusion that will be stated only at the end
 anaphora :: the repetition of a word or phrase at the end of successive clauses or sentences | the repetition of the same consonant sound at the start of nearby words
-parallelism :: the repetition of the same opening word in a series of sentences | the placement of two contrasting images next to each other in a passage
+parallelism :: the use of sentences of about the same length throughout a paragraph | the telling of two stories in turn so that each throws light on the other
 antithesis :: similar ideas set in a balanced structure | a statement that seems to contradict itself but proves to be true
-juxtaposition :: the comparison of two things by speaking of one as if it were the other | the placement of similar things side by side so that they blur together
-rhetorical question :: a question that a writer answers at once | a question addressed to an opponent who is expected to reply
-understatement :: a statement that means the opposite of what its words appear to say | the deliberate presentation of something as larger than it is
-hyperbole :: a description of something as less than it is | a comparison of two unlike things that uses the word "like" or "as"
-verbal irony :: a statement that describes something as much greater than it is | an outcome that is the reverse of what the audience was led to expect
-metaphor :: a comparison of two unlike things that uses the word "like" or "as" | a brief reference to a person or event that the reader is expected to know
-allusion :: a direct quotation with its source named | a comparison that speaks of one thing as though it were another
-periodic sentence :: a sentence that states its main clause first | a sentence that repeats its opening phrase at the start of each clause
-imagery :: abstract and general language | language that compares two things without using "like" or "as"
+juxtaposition :: the separation of two related ideas by a long interruption | the placement of similar things together so that they blur into one
+rhetorical question :: a question that a writer raises and then answers at once | a question addressed to an opponent who is expected to reply
+understatement :: a statement that leaves out its main point by mistake | a bare statement of the facts that offers no opinion about them
+hyperbole :: a false statement that the audience is meant to believe | a comparison that is carried on through the whole of a passage
+verbal irony :: a statement that means more to the audience than the speaker knows | an outcome that is the reverse of what the audience was led to expect
+metaphor :: a comparison of two unlike things that uses the word "like" or "as" | the use of a word whose sound imitates the thing that it names
+allusion :: a direct quotation with its source named | a false impression that a writer creates in order to mislead the audience
+periodic sentence :: a sentence that states its main clause first | a sentence that breaks off before its thought has been completed
+imagery :: language that names ideas and feelings without describing them | the photographs and drawings that are printed beside a text
 """)
 
 WRONG["env"] = concepts("""
@@ -904,7 +904,7 @@ transfer payment :: a payment from a household to a firm in exchange for a good 
 liquidity :: the rate of return that an asset pays its holder each year | the total value of the assets that a person or firm owns
 stock :: a certificate of debt that pays its holder a fixed rate of interest | the goods that a firm holds in its warehouse
 rate of return :: the price at which an asset can be sold today | the interest rate that the central bank charges
-present value :: the amount that a sum of money held today will grow to at a future date | the current market price of a share
+opportunity cost of holding money :: the loss in what a dollar can buy when the price level rises | the fee that a bank charges each month to keep a checking account open
 financial intermediary :: a government agency that insures deposits against the failure of a bank | a firm that sells goods on credit
 bank assets :: the things a bank owes to others, chiefly the deposits of its customers | the profits a bank pays to its owners
 bank liabilities :: the things a bank owns or is owed, such as reserves and loans | the fines a bank pays to regulators
@@ -1114,7 +1114,7 @@ append :: the adding of a value at the beginning of an ordered collection | the 
 insert :: the replacing of the value at a chosen position in an ordered collection with a new one, leaving the length unchanged | the swapping of two values in an ordered collection
 procedure :: a single instruction that stores a value under a name | a value that a block of code hands back to the line that asked for it
 parameter :: a value that the calling code supplies to a procedure at the moment the procedure is called | the result that a procedure sends back
-argument :: a name in a procedure's definition that stands for a value to be supplied later | a disagreement between two parts of a program
+argument :: a name in a procedure's definition that stands for a value to be supplied later | the value that a procedure hands back to the code that called it
 return value :: a value passed into a procedure when it is called | the line of code to which a program goes back after a loop
 procedural abstraction :: the rewriting of a procedure's instructions in full at every place in a program where they are needed | the removal of unused procedures
 library :: a collection of data files, such as images and sounds, that a program reads while it runs | a document that explains how a program works
@@ -1122,14 +1122,14 @@ algorithm :: a programming language used to write instructions for a computer | 
 simulation :: a program that controls a real machine directly | a test of a program with every input that a user could possibly give it
 random number generator :: a procedure that returns the same value each time it is called | a procedure that sorts numbers into order
 linear search :: a method that sorts a collection by repeatedly swapping neighboring items that are out of order | a method that looks only at the first and the last item of a collection
-binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a search of base-2 numbers
+binary search :: a method that checks each item of a collection in order from the first to the last until the target turns up | a method that checks the first and last items of a collection, then the next two inward, and so on
 efficiency :: a measure of how often a method gives the correct answer when it is tested | a measure of how many lines of code a program has
 reasonable time :: a running time that doubles, or worse, each time one more item is added to the input | a running time of less than one second
 unreasonable time :: a running time that grows in direct proportion to the size of the input | a running time of more than one minute
 heuristic :: an approach that is guaranteed to find the best possible solution, however long the search takes | a proof that a problem cannot be solved
 optimization problem :: a problem of rewriting a working program so that it uses less memory and time | a problem that no method can solve for every input
 decision problem :: a problem of finding the best of many possible solutions | a problem for which every method runs too slowly
-undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a problem with two answers
+undecidable problem :: a problem that can be solved, but only by a method that takes far too long to be practical | a yes-or-no problem for which nobody has yet written a program
 computer network :: a single computer with more than one processor | the collection of linked pages and files that web browsers request and display
 packet :: the complete message that a sender wants to deliver, sent whole along a single fixed path | the path that data follows to its destination
 routing :: the process of breaking a message into small pieces | the process of checking that data arrived without errors
@@ -1157,8 +1157,8 @@ plagiarism :: the reuse of another's work with full credit and permission | the 
 personally identifiable information :: data about a group of people from which no individual can be picked out | any data stored on a personal device
 cookie :: a program that hides on a computer in order to damage its files or steal information from them | a message asking a user to reveal a password
 encryption :: the shrinking of a file so that it takes less space | the checking of a user's identity with a password before any access is granted
-symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method with no key
-public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method anyone can undo
+symmetric key encryption :: a method in which one key scrambles a message and a second, private key is needed to unscramble it | a method in which a key is needed to scramble a message but not to unscramble it
+public key encryption :: a method in which sender and receiver share one secret key that both scrambles and unscrambles a message, and must keep it from everyone else | a method in which a message is scrambled with the receiver's private key and unscrambled with a key anyone may know
 certificate authority :: an organization that assigns numeric addresses and domain names to devices and sites on the Internet | a program that removes malware
 multifactor authentication :: the requirement of a long password that must be changed at least once a month | the use of one password for many accounts
 strong password :: a login secret that is short and easy to remember, such as a pet's name or a birth year | a password that is written down
@@ -1208,6 +1208,10 @@ hyperbole :: accidental error in a speaker's account | repeating a phrase for ef
 understatement :: leaving the most important event out of a story | presenting something exactly as it is, in plain words
 paradox :: a statement that is false and is meant to deceive the listener | a pair of opposite words set side by side, such as “cold fire”
 allusion :: a false belief that a character holds about another | a long quotation printed at the head of a chapter
+juxtaposition :: the use of a word in a place where it does not belong, for the sake of a joke or a surprise | the repeating of one sentence in two chapters
+antithesis :: the statement of a rule, followed at once by a list of the exceptions to it | the telling of two unrelated stories in one book
+motif :: the reason that a character has for acting as he or she does | the lesson that a story states in so many words at its end
+ambiguity :: a slip of grammar that leaves a sentence with no meaning at all | a character's habit of putting off every decision that he or she has to make
 verbal irony :: saying the same thing twice over, in different words, for the sake of emphasis | saying something false in the hope that it will be believed
 first-person narrator :: a storyteller who addresses the reader throughout as “you” | a storyteller who happens to be the first character to appear in the story
 omniscient narrator :: a storyteller inside the story who reports only what he or she sees | a storyteller who reports speech and action but no one's thoughts
@@ -1218,6 +1222,10 @@ antagonist :: the character who is punished or dies at a story's end | the chara
 foil :: a character who defeats another's plans by cunning and trickery | a character who closely resembles another and comes to share the same fate
 flashback :: a scene that leaps ahead to show what happens later | a summary of the plot given at the start of a chapter
 foreshadowing :: a reminder of what happened earlier in the story | a full account of the ending, given at the start
+in medias res :: the breaking off of a story before its main question has been settled | the telling of a story from its last event back to its first
+conflict :: the scene in which the events of a story reach their highest and most exciting point | a mistake in a plot that its author has overlooked
+stream of consciousness :: a speech in which a character explains his or her beliefs to other people, point by point | a story told in letters
+narrative distance :: the length of time that a story covers, from its first event to its last | the coldness between two characters who have quarreled
 epiphany :: a character's long-delayed punishment | a character's first entrance in a story
 setting :: the order in which a story's events are told | the main problem that a story's characters face
 tone :: the feeling that a reader is left with on finishing a work | the pitch of an actor's voice in speaking a given line

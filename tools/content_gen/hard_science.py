@@ -694,9 +694,10 @@ def equal_masses(rng, d):
     k = min(ka, kb)
     left = m - k * exc[2] * exc[1]
     f = lambda v: f"{sf(v, 3)} g"
+    used = f"{m - left:.{len(sf(left, 3).partition('.')[2])}f}"           # as many decimals as the answer
     return num(rng, f"Equal masses of {A[0]} and {B[0]}, {m:g} g of each, react as completely as possible: {eq}. What mass of the reactant in excess is left? (Molar masses: {A[0]} {A[1]}, {B[0]} {B[1]} g/mol)", left,
                [(k * exc[2] * exc[1], "That is the mass of the excess reactant that was used up."), (m - k * exc[1] * lim[2] if m > k * exc[1] * lim[2] else k * exc[1] * lim[2], "The coefficients in the equation are switched."), (m - m / lim[1] * exc[1] if m > m / lim[1] * exc[1] else m / lim[1] * exc[1], "That uses the reactants mole for mole; the equation has other coefficients."), (2 * m - 2 * left if 2 * m > 2 * left else None, "That is the mass that reacted, not the mass left over."), (m, "Some of the reactant in excess does react."), (left / 2, None), (m + left if left < m else None, "Start from the mass of one reactant, not the two together.")],
-               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {sf(k * exc[2] * exc[1])} g. That leaves {m:g} − {sf(k * exc[2] * exc[1])} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
+               f"{lim[0]} is limiting: {m:g} ÷ {lim[1]} = {sf(m / lim[1])} mol, which needs {sf(m / lim[1])} × {exc[2]}/{lim[2]} = {sf(k * exc[2])} mol of {exc[0]}, or {used} g. That leaves {m:g} − {used} = {f(left)}.", None, f, gap=0.06, check=lambda v: f"Then {n3(m - v)} g of {exc[0]} would have reacted, and that takes {n3((m - v) / exc[1] / exc[2] * lim[2] * lim[1])} g of {lim[0]}. There are only {m:g} g.", **CHEM)
 
 
 # salt 1 (ion that precipitates, count), salt 2, precipitate, ratio cation:anion
@@ -1252,7 +1253,7 @@ def make_a_buffer(rng, d):
     rr = {2: "2", 3: "3", 4: "4", 0.5: "1/2", 1 / 3: "1/3", 0.25: "1/4"}[r]
     return num(rng, f"About what volume of {cb:.2f} M NaOH must be added to {va:g} mL of a {ca:.2f} M solution of a weak acid with pKa = {pka:.2f} to make a buffer with a pH of {pka + dp:.2f}?", v,
                [(n * (1 / (1 + r)) / cb, "That gives the ratio of base to acid upside down."), (n / 2 / cb, "Half of the acid neutralized gives a pH equal to pKa."), (n * r / cb if r < 1 else n / cb, "The base that is added removes acid as it makes A⁻, so the two add up to the acid at the start." if r < 1 else "That is the equivalence point, where no acid is left to act as a buffer."), (n / cb, "That is the equivalence point, where no acid is left to act as a buffer."), (n * abs(dp) / cb, "The difference between pH and pKa is the logarithm of the ratio, not the ratio."), (v * 2, None), (v / 2, None)],
-               f"pH − pKa = log([A⁻]/[HA]) = {neg(f'{dp:.2f}')}, so the ratio is about {rr}. Of the {n:g} mmol of acid, {sf(frac, 2)} must become A⁻: {sf(n * frac)} mmol of NaOH, or {f(v)}.", None, f, est=130, check=lambda v: f"{f(v)} holds {n3(cb * v)} mmol of NaOH. " + (f"There are only {n:g} mmol of acid, so none would be left to act as a buffer." if cb * v >= n * 0.99 else f"That would turn {n3(cb * v)} of the {n:g} mmol of acid into A⁻ and give a pH of {pka + math.log10(cb * v / (n - cb * v)):.2f}."), **CHEM)
+               f"pH − pKa = log([A⁻]/[HA]) = {neg(f'{dp:.2f}')}, so the ratio is about {rr}. Of the {n:g} mmol of acid, {sf(frac, 2)} must become A⁻: {sf(n * frac)} mmol of NaOH, or {f(v)}.", None, f, est=130, check=lambda v: f"{f(v)} holds {n3(cb * v)} mmol of NaOH. " + (f"There are only {n:g} mmol of acid, so none would be left to act as a buffer." if cb * v >= n * 0.99 else f"That would turn {n3(cb * v)} of the {n:g} mmol of acid into A⁻ and give a pH of {pka + math.log10(cb * v / (n - cb * v)):.2f}."), gap=0.2, **CHEM)
 
 
 TITRATION_SLIPS = [
@@ -1346,7 +1347,7 @@ def cell_disturbed(rng, d):
           (f"Adding a substance to the {a} half-cell that precipitates {ION[a]}", 1, f"The solid takes {ION[a]} out of solution, so Q falls."), (f"Adding water to the {c} half-cell, which dilutes the {ION[c]}", -1, f"Dilution lowers [{ION[c]}], so Q rises."),
           (f"Adding a substance to the {c} half-cell that precipitates {ION[c]}", -1, f"The solid takes {ION[c]} out of solution, so Q rises."), (f"Replacing the {a} electrode with one twice as large", 0, "A solid is not in Q, so the size of an electrode does not affect the voltage."),
           (f"Replacing the {c} electrode with one twice as large", 0, f"Q holds only the two concentrations. More solid {c} changes neither."), (f"Doubling both [{ION[a]}] and [{ION[c]}]", 0, "Q is the ratio of the two concentrations, and the ratio does not change.")]
-    return mistake(rng, f"A galvanic cell has a {a} electrode in 1.0 M {ION[a]} and a {c} electrode in 1.0 M {ION[c]}. The cell reaction is {a}(s) + {ION[c]}(aq) → {ION[a]}(aq) + {c}(s). Which change would {'raise' if want > 0 else 'lower'} the voltage of the cell?".replace("  ", " "), ch, want,
+    return mistake(rng, f"A galvanic cell has an electrode of {a} in 1.0 M {ION[a]} and an electrode of {c} in 1.0 M {ION[c]}. The cell reaction is {a}(s) + {ION[c]}(aq) → {ION[a]}(aq) + {c}(s). Which change would {'raise' if want > 0 else 'lower'} the voltage of the cell?".replace("  ", " "), ch, want,
                    f"Q = [{ION[a]}]/[{ION[c]}]. The {'smaller' if want > 0 else 'larger'} Q is compared with K, the {'greater' if want > 0 else 'smaller'} the voltage.", outcome={1: "The voltage rises.", -1: "The voltage falls.", 0: "The voltage does not change."}, **CHEM)
 
 
@@ -2692,7 +2693,7 @@ def ball_from_braking_cart(rng, d):
     way = rng.random() < 0.7
     verb = "brakes" if way else "speeds up"
     return num(rng, f"A cart rolls along a level track at {u0} m/s. A tube on it shoots a ball straight up, as seen from the cart, at {vy} m/s. At the same moment the cart {verb} at {a} m/s². There is no air resistance. How far from the tube is the ball when it comes back down to the same height?{G10}", gap,
-               [(0, f"That would hold if the cart kept its speed. It {verb}, and the ball does not."), (u0 * t, "That is how far the ball travels along the track. The cart moves too."), (a * t * t, "The gap is ½at²."), (abs(u0 * t - (gap if way else -gap)), "That is how far the cart travels."), (0.5 * a * (t / 2) ** 2, "The ball goes up and comes down; that is only the time to the top."), (a * t, "That is the change in the cart's speed, not a distance."), (gap * 1.6, None)],
+               [(0, f"That would hold if the cart kept its speed. It {verb}, and the ball does not."), (u0 * t, "That is how far the ball travels along the track. The cart moves too."), (a * t * t, "The gap is ½at²."), (abs(u0 * t - (gap if way else -gap)), "That is how far the cart travels."), (0.5 * a * (t / 2) ** 2, f"That is the gap after {t / 2:g} s, when the ball is at the top of its path. It still has to come down."), (a * t, "That is the change in the cart's speed, not a distance."), (gap * 1.6, None)],
                f"The ball is in the air for 2({vy}) ÷ 10 = {t:g} s and keeps the horizontal velocity of {u0} m/s. In that time the cart covers ½({a})({t:g})² = {gap:g} m {'less' if way else 'more'} than the ball, whatever the speed of the cart was at first.", None, u("m"), check=lambda v: f"A gap of {n3(v)} m takes √(2 × {n3(v)}/{a}) = {n3(math.sqrt(2 * v / a))} s to open. The ball is in the air for {t:g} s.", **PHY)
 
 
@@ -2813,7 +2814,7 @@ def pull_and_acceleration(rng, d):
                    f"From the first row to the last, the pull rises {Ps[-1] - Ps[0]:g} N and the acceleration {a(Ps[-1]) - a(Ps[0]):g} m/s², so m = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so f = {fr:g} N. μ = {fr:g} ÷ {m * 10} = {f(mu)}.", stim, f, gap=0.06, est=140, check=lambda v: f"With μ = {f(v)}, friction on this {m} kg block would be {n3(v * m * 10)} N. The table puts the acceleration at zero at a pull of {fr:g} N.", **PHY)
     return num(rng, f"A block slides along a level surface, pulled by a horizontal force. The table shows its acceleration for different pulls. What pull would keep it moving at a constant velocity?", fr,
                [(Ps[0], "The block is still speeding up at that pull."), (0.001, "Without a pull, friction would slow the block."), (Ps[0] / 2, "The acceleration is not proportional to the pull, because friction does not change."), (Ps[1] - Ps[0], "That is the difference between two pulls in the table."), (m, "That is the mass of the block, in kilograms."), (Ps[0] - a(Ps[0]), "The acceleration has to be multiplied by the mass."), (fr * 1.4 if fr * 1.4 < Ps[0] * 0.95 else None, None)],
-               f"The mass is {Ps[-1] - Ps[0]:g} ÷ {a(Ps[-1]) - a(Ps[0]):g} = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so friction is {fr:g} N. A pull equal to that gives zero acceleration.", stim, lambda v: "0 N" if v < 0.01 else u("N")(v), est=130, check=lambda v: f"At {n3(v)} N the acceleration would be ({n3(v)} − {fr:g}) ÷ {m} = {n3((v - fr) / m)} m/s², not zero.", **PHY)
+               f"From the first row to the last, the pull rises {Ps[-1] - Ps[0]:g} N and the acceleration {a(Ps[-1]) - a(Ps[0]):g} m/s², so m = {m} kg. In the first row, {Ps[0]:g} − f = {m}({a(Ps[0]):g}), so friction is {fr:g} N. A pull equal to that gives zero acceleration.", stim, lambda v: "0 N" if v < 0.01 else u("N")(v), est=130, check=lambda v: f"At {n3(v)} N the acceleration would be ({n3(v)} − {fr:g}) ÷ {m} = {n3((v - fr) / m)} m/s², not zero.", **PHY)
 
 
 def banked_turn(rng, d):
@@ -2940,7 +2941,7 @@ def kinetic_energy_graph(rng, d):
     W = fr * x2
     return num(rng, f"{base} How much energy was lost to friction altogether?", W,
                [(K1, "Friction also acted while the child was pulling."), (fr * x1, "That is only the first part."), (pull * x1 + fr * x2, "The work done by the child is where the energy came from; it is not a second loss."), (K1 - k0, "That is the gain in kinetic energy over the first part."), (W * 1.5, None), (W / 2, None), (K1 + k0, None)],
-               f"Friction is the slope of the second part, {K1}/{x2 - x1:.0f} = {fr} N. Over all {x2:.0f} m it takes {W:.0f} J: the {k0} J at the start and the {pull * x1} J of work done by the child.", stim, u("J"), check=lambda v: f"{n3(v)} J over {x2:.0f} m would mean friction of {n3(v / x2)} N. The second part of the graph falls by {fr} J in each meter.", **PHY)
+               f"Friction is the slope of the second part, {K1}/{x2 - x1:.0f} = {fr} N. Over all {x2:.0f} m it takes {W:.0f} J: " + (f"the {k0} J at the start and the {pull * x1} J of work done by the child." if k0 else "all of the work that the child did."), stim, u("J"), check=lambda v: f"{n3(v)} J over {x2:.0f} m would mean friction of {n3(v / x2)} N. The second part of the graph falls by {fr} J in each meter.", **PHY)
 
 
 def spring_patch_ramp(rng, d):
@@ -3103,7 +3104,7 @@ def corner_crash(rng, d):
     ratio = rng.choice([(1, 1, "at 45° to both roads"), (4, 3, "with 4 m of travel north for every 3 m east"), (3, 4, "with 3 m of travel north for every 4 m east"), (2, 1, "with 2 m of travel north for every 1 m east"), (1, 2, "with 1 m of travel north for every 2 m east")])
     n, e, words_ = ratio
     v2 = m1 * v1 * n / e / m2
-    if abs(v2 - round(v2)) > 1e-9 or not 4 <= v2 <= 40:
+    if abs(v2 - round(v2)) > 1e-9 or not 4 <= v2 <= 28:
         raise Degenerate
     return num(rng, f"A {m1:,} kg car going east at {v1} m/s and a {m2:,} kg truck going north collide at a crossing and lock together. They slide off {words_}. How fast was the truck moving?", v2,
                [(v1 * n / e if m1 != m2 else None, "The momenta are in that ratio, not the speeds."), (m1 * v1 * e / n / m2 if n != e else None, "The ratio is upside down: north is the truck's direction."), (m2 * v1 * n / e / m1 if m1 != m2 else None, "The heavier vehicle needs less speed for the same momentum."), (v1, "Equal speeds do not give equal momenta here." if m1 != m2 else "Equal speeds would send them off at 45°."), (m1 * v1 / (m1 + m2), "That is the eastward velocity after the crash."), (v2 * 1.41421, None), (v2 / 2, None), (v2 * 1.7, None)],
@@ -3116,7 +3117,7 @@ def bounce_back(rng, d):
     va, vb = rng.choice([(1, 1), (2, 2), (2, 4), (1, 3), (1, 5), (3, 3), (2, 1), (3, 1), (4, 1), (1, 2), (4, 2), (3, 2)])
     k = Fr(v + va, vb)                                      # mB/mA
     before, after = Fr(v * v), Fr(va * va) + k * vb * vb
-    if after > before or k == 1:
+    if after > before or k == 1 or k.denominator not in (1, 2, 5):       # a ratio that a short decimal gives exactly
         raise Degenerate
     el = after == before
     s_ = rng.choice([1, 2])
@@ -3328,7 +3329,7 @@ def ends_of_an_orbit(rng, d):
                    [(0.5 * m * v1 ** 2, "The probe is still moving at the farthest point."), (0.5 * m * v2 ** 2, "That is the kinetic energy left at the farthest point."), (0.5 * m * (v1 - v2) ** 2, "Square each speed first, then subtract."), (0.5 * m * (v1 ** 2 - (v1 / math.sqrt(k)) ** 2), "Angular momentum mvr is the same at both points, so the speed goes as 1/r."), (m * (v1 ** 2 - v2 ** 2), "Kinetic energy is ½mv²."), (dK * 1.4, None)],
                    f"No outside torque acts about the star, so mvr is conserved: v = {v1}/{k} = {v2} km/s at the farthest point. The kinetic energy falls by ½({m})({v1}² − {v2}²) = {dK:,.0f} MJ, and the potential energy rises by the same amount.", None, f, check=lambda v: f"That is more than all of the kinetic energy at the closest point, {n3(0.5 * m * v1 ** 2)} MJ." if v > 0.5 * m * v1 ** 2 else f"That would leave {n3(0.5 * m * v1 ** 2 - v)} MJ of kinetic energy at the farthest point. Angular momentum gives a speed of {v2} km/s there, which is {n3(0.5 * m * v2 ** 2)} MJ.", **PHY)
     return grid(rng, f"A probe orbits a star in an ellipse. At its closest it is {r1} million km from the star's center and moves at {v1} km/s. What is its speed at its farthest point, {r1 * k} million km away, and why?",
-                (f"{v2} km/s", f"{v1 / math.sqrt(k):.1f} km/s"), ("the star's pull exerts no torque about the star", "the star's pull does no work on the probe"),
+                (f"{v2} km/s", f"{v1 / math.sqrt(k):.3g} km/s"), ("the star's pull exerts no torque about the star", "the star's pull does no work on the probe"),
                 "The speed goes as 1/r at these two points: mvr is the same.", "The pull does work: it slows the probe on its way out.",
                 f"The pull points straight at the star, so its torque about the star is zero, and mvr stays the same. v = {v1}({r1}/{r1 * k}) = {v2} km/s.", **PHY)
 
@@ -3552,6 +3553,7 @@ def fountain(rng, d):
                    [(v / k, "The area goes as the square of the diameter."), (v, "That is the speed in the nozzle."), (v * k ** 2, "The water is slower in the wider pipe."), (20 * h / k ** 2 if abs(20 * h - v) > 0.5 else None, "Take the square root: v² = 2gh."), (math.sqrt(10 * h) / k ** 2, "From ½v² = gh, v² = 2gh."), (V * 2, None), (V / 2, None)],
                    f"To rise {h:g} m the water leaves at √(2 × 10 × {h:g}) = {v:g} m/s. The pipe has {k}² = {k * k} times the area, so the water there moves at {v:g} ÷ {k * k} = {f(V)}.", None, f, check=lambda w: f"At {f(w)} in the pipe, the water would leave the nozzle {k * k} times as fast, at {n3(w * k * k)} m/s, and rise {n3((w * k * k) ** 2 / 20)} m, not {h:g} m.", **PHY)
     k2 = rng.choice([2, 3])
+    h = rng.choice([0.5, 0.8, 1.2, 1.5, 2] if k2 == 2 else [0.1, 0.2, 0.25, 0.3, 0.4])      # 81 times 0.4 m is 32 m
     from fractions import Fraction as Fr
     r_ = {2: "half", 3: "one third of"}[k2]
     g = lambda x: f"{x:g} times as high"
@@ -3585,12 +3587,23 @@ hard("apphysics1",
 ENV = {"tags": ["environmental_science"]}
 
 
-def tradeoff(items):
-    """Which drawback does a named solution bring? ``items``: (setting, right, wrong pairs, why)."""
+def shown(rng, prompt, val, wrong, why, stim=None, f=sf, *, check=None, **kw):
+    """:func:`num`, with each ``check`` note worked out from the value as it is printed: "20% of the 662
+    survivors would be 132", not the 131 that an unrounded 19.8% gives."""
+    def printed(v):
+        m = re.search(r"\d[\d,]*(?:\.\d+)?", f(v))
+        p = float(m[0].replace(",", "")) if m else 0
+        return check(p if p and abs(p - v) <= 0.06 * abs(v) else v)
+    return num(rng, prompt, val, wrong, why, stim, f, check=printed if check else None, **kw)
+
+
+def tradeoff(name, items):
+    """Which drawback does a named solution bring? ``items``: (setting, right, wrong pairs, why).
+    Each skill's list has a name of its own, so that the review log follows each one's text."""
     def family(rng, d):
         setting, right, wrong, why = rng.choice(items)
         return words(rng, f"{setting} Which drawback of this choice should they plan for?", right, wrong, why, None, est=80, **ENV)
-    family.__name__ = "tradeoff"
+    family.__name__ = f"tradeoff_{name}"
     return family
 
 
@@ -3649,7 +3662,7 @@ def land_and_productivity(rng, d):
     p = dict(A)
     need = km * p["Marsh"] / p["Grassland"]
     f = lambda v: f"{sf(v, 2)} km²"
-    return num(rng, f"The table gives the area of each kind of land in a region and its net primary productivity, the plant matter it adds in a year. A plan would drain {km} km² of {lose.lower()}. How much new grassland would have to be made to replace the plant matter that is lost each year?", need,
+    return shown(rng, f"The table gives the area of each kind of land in a region and its net primary productivity, the plant matter it adds in a year. A plan would drain {km} km² of {lose.lower()}. How much new grassland would have to be made to replace the plant matter that is lost each year?", need,
                [(km, "Marsh adds more plant matter than grassland on the same area."), (km * p["Grassland"] / p["Marsh"], "The ratio is upside down: it takes more grassland, not less."), (km * area["Grassland"] / area["Marsh"], "The areas in the region do not matter here; the productivity does."), (need * 2, None), (km * p["Marsh"] / p["Forest"], "That is the area of forest that would be needed."), (need / 2 if need / 2 > km * 1.1 else None, None), (need + km, "The marsh is gone; it does not have to be replaced twice.")],
                f"The marsh adds {km} × {p['Marsh']:,} = {km * p['Marsh']:,} t a year. Grassland adds {p['Grassland']} t on each km², so {km * p['Marsh']:,} ÷ {p['Grassland']} = {f(need)} is needed.", table("Land in a region", ["Land", "Area (km²)", "NPP (t/km²)"], [[n, area[n], f"{q:,}"] for n, q in A]), f, check=lambda v: f"{f(v)} of grassland would add {n3(v * p['Grassland'])} t a year. The {km} km² of marsh adds {km * p['Marsh']:,} t.", **ENV)
 
@@ -3663,13 +3676,13 @@ def how_long_it_stays(rng, d):
     ins = rng.choice([v for v in (10, 15, 20, 30) if v < flow])
     a, b = flow - ins, ins
     if rng.random() < 0.5:
-        return num(rng, f"{place[0].upper() + place[1:]} holds {stock:,} {unit} of {what}, and the amount does not change from year to year. Each year {a} {unit} enter from one source and {b} {unit} from another. On average, how long does {what} stay there?", yrs,
+        return shown(rng, f"{place[0].upper() + place[1:]} holds {stock:,} {unit} of {what}, and the amount does not change from year to year. Each year {a} {unit} enter from one source and {b} {unit} from another. On average, how long does {what} stay there?", yrs,
                    [(stock / a, f"That uses only the first source. The other {b} {unit} a year pass through as well."), (stock / b, f"That uses only the second source. The other {a} {unit} a year pass through as well."), (stock / abs(a - b) if a != b else None, "The two sources add; neither takes anything away."), (stock / (2 * flow), "What enters equals what leaves; count the flow once."), (flow / stock * 100, "Divide the amount held by the flow, not the flow by the amount held."), (yrs + 4, None), (yrs * 0.7, None)],
                    f"The flow in is {a} + {b} = {flow} {unit} a year, and the same amount leaves. {stock:,} ÷ {flow} = {yrs} years.", None, u("years"), check=lambda v: f"Staying {n3(v)} years with {flow} {unit} entering each year would mean {n3(v * flow)} {unit} held, not {stock:,}.", **ENV)
     cut = rng.choice([0.5, 0.25, 0.75, 0.2])
     new = flow * (1 - cut)
     ans = new * yrs
-    return num(rng, f"{place[0].upper() + place[1:]} holds {stock:,} {unit} of {what}. Each year {flow} {unit} enter and {flow} {unit} leave. The amount that leaves in a year is always the same fraction of what is there. If the inflow is cut by {cut * 100:.0f}% for good, at what amount will the {what} level off?", ans,
+    return shown(rng, f"{place[0].upper() + place[1:]} holds {stock:,} {unit} of {what}. Each year {flow} {unit} enter and {flow} {unit} leave. The amount that leaves in a year is always the same fraction of what is there. If the inflow is cut by {cut * 100:.0f}% for good, at what amount will the {what} level off?", ans,
                [(stock * 0.25 if abs(cut - 0.5) < 0.01 else None, None), (stock * cut if abs(cut - 0.5) > 0.01 else None, f"The inflow is cut by {cut * 100:.0f}%, so {100 - cut * 100:.0f}% of it remains."), (stock, "With less coming in, the old amount cannot be kept up."), (0.001, "It falls until the outflow matches the new inflow, not to nothing."), (new, "That is the new flow each year, not the amount held."), (stock - flow * cut, "That is the amount after one year. It goes on falling."), (ans * 1.3, None), (ans / 1.6, None)],
                f"Each year 1/{yrs} of the amount leaves. It levels off when that equals the new inflow, {new:g} {unit}: {new:g} × {yrs} = {ans:g} {unit}. A cut of {cut * 100:.0f}% in the inflow ends as a cut of {cut * 100:.0f}% in the amount.", None, lambda v: "None is left" if v < 0.01 else u(unit)(v), check=lambda v: f"At {n3(v)} {unit}, 1/{yrs} of the amount would be {n3(v / yrs)} {unit} leaving each year, with {new:g} entering. The amount would still {'fall' if v > ans else 'rise'}.", **ENV)
 
@@ -3684,14 +3697,14 @@ def nitrogen_budget(rng, d):
     stim = table("Nitrogen in a corn field (kg/ha each year)", ["Path", "Amount"], [["Fertilizer", fert], ["Fixed by bacteria", legume], ["From rain", rain], ["Taken away in the crop", crop], ["Lost to the air as gas", gas]])
     f = lambda v: f"{v:.0f} kg/ha"
     if want == "leach":
-        return num(rng, "The amount of nitrogen in the soil of a corn field stays the same from year to year. The table gives all of the paths by which nitrogen enters and leaves except one: washing out in water. How much is washed out each year?", left,
+        return shown(rng, "The amount of nitrogen in the soil of a corn field stays the same from year to year. The table gives all of the paths by which nitrogen enters and leaves except one: washing out in water. How much is washed out each year?", left,
                    [(fert - crop, "Bacteria, rain and loss to the air count as well."), (fert - crop - gas, "Bacteria and rain add nitrogen too."), (fert + legume + rain - crop, "Some leaves as gas."), (fert + legume + rain + gas - crop, "Loss to the air takes nitrogen out of the soil."), (crop + gas, "That is what leaves by the other paths."), (left * 1.4, None), (left / 1.5, None)],
                    f"In: {fert} + {legume} + {rain} = {fert + legume + rain}. Out by the paths listed: {crop} + {gas} = {crop + gas}. The soil neither gains nor loses, so {f(left)} is washed out.", stim, f, check=lambda v: f"If {v:.0f} kg/ha washed out, {crop + gas + v:.0f} would leave in all, and {fert + legume + rain} enters. The soil would {'lose' if v > left else 'gain'} nitrogen every year.", **ENV)
     goal = rng.choice([10, 15, 20])
     if left - goal < 10:
         raise Degenerate
     ans = fert - (left - goal)
-    return num(rng, f"The amount of nitrogen in the soil of a corn field stays the same from year to year. The table gives all of the paths by which nitrogen enters and leaves except washing out in water. How much fertilizer would the farmer use if only {goal} kg/ha were to wash out, with the other paths unchanged?", ans,
+    return shown(rng, f"The amount of nitrogen in the soil of a corn field stays the same from year to year. The table gives all of the paths by which nitrogen enters and leaves except washing out in water. How much fertilizer would the farmer use if only {goal} kg/ha were to wash out, with the other paths unchanged?", ans,
                [(fert - goal, f"{goal} kg/ha is what may still wash out, not the cut in fertilizer."), (left - goal, "That is the cut in fertilizer, not the amount that is used."), (crop + goal, "Bacteria and rain supply some of the nitrogen, and some is lost as gas."), (crop + gas + goal, "Bacteria and rain supply some of the nitrogen."), (fert - left, "That would leave nothing to wash out."), (ans * 1.25, None), (ans * 0.75, None)],
                f"Now {left} kg/ha washes out. To bring that down to {goal}, inputs must fall by {left - goal}: {fert} − {left - goal} = {f(ans)}.", stim, f, gap=0.04, check=lambda v: f"With {v:.0f} kg/ha of fertilizer, {neg(f'{v + legume + rain - crop - gas:.0f}')} kg/ha would be left over to wash out, not {goal}.", **ENV)
 
@@ -3707,13 +3720,13 @@ def field_to_plate(rng, d):
     share = rng.choice([25, 50, 75])
     mix = direct * (1 - share / 100) + meat * share / 100
     if rng.random() < 0.5:
-        return num(rng, f"One hectare of a grain crop yields {grain} GJ of food energy a year, and one person needs about {need:g} GJ a year. Animals fed on the grain turn {eff}% of its energy into meat. How much land would feed {n} people if {share}% of their food energy came from the meat and the rest from the grain?", mix,
+        return shown(rng, f"One hectare of a grain crop yields {grain} GJ of food energy a year, and one person needs about {need:g} GJ a year. Animals fed on the grain turn {eff}% of its energy into meat. How much land would feed {n} people if {share}% of their food energy came from the meat and the rest from the grain?", mix,
                    [(direct, "That is the land needed if everyone ate only grain."), (meat, "That is the land needed if everyone ate only meat."), (direct * 1.5, None), (meat * 0.75, None), ((direct + meat) / 2 if share != 50 else None, "Weight the two kinds of food by their shares."), (direct * share / 100 + meat * (1 - share / 100) if share != 50 else None, "The shares of meat and grain are switched."), (direct * share / 100 + meat, "Only part of the food energy comes from meat."), (direct * (1 + share / 100), "Meat takes far more land, because most of the energy in the feed is lost."), (meat * share / 100, "The part of the food that comes from grain needs land too.")],
                    f"Eating only grain, {n} people need {n} × {need:g} ÷ {grain} = {f(direct)}. Meat takes {100 / eff:g} times as much land for the same energy. {100 - share}% of {direct:.4g} plus {share}% of {meat:.4g} is {f(mix)}.", None, f, est=130, check=lambda v: f"The grain eaten directly takes {n3(direct * (1 - share / 100))} ha, which leaves {n3(max(0, v - direct * (1 - share / 100)))} ha for meat. Meat for {share}% of the energy takes {n3(meat * share / 100)} ha.", **ENV)
     H = rng.choice([100, 200, 400, 500])
     a, b = H * grain / need, H * grain / need * eff / 100
     g = lambda v: f"{v:,.0f}"
-    return num(rng, f"One hectare of a grain crop yields {grain} GJ of food energy a year, and one person needs about {need:g} GJ a year. Animals fed on the grain turn {eff}% of its energy into meat. A district grows this grain on {H} ha and feeds all of it to animals. How many more people could it feed if they ate the grain instead of the meat?", a - b,
+    return shown(rng, f"One hectare of a grain crop yields {grain} GJ of food energy a year, and one person needs about {need:g} GJ a year. Animals fed on the grain turn {eff}% of its energy into meat. A district grows this grain on {H} ha and feeds all of it to animals. How many more people could it feed if they ate the grain instead of the meat?", a - b,
                [(a, "That is everyone the grain could feed. The meat already feeds some."), (b, "That is the number the meat feeds now."), (a * eff / 100 * 2, None), (H * grain * (1 - eff / 100), "That is the energy lost, in GJ; divide by what one person needs."), (a + b, "The same grain cannot be used twice."), ((a - b) / 2, None), (H * grain / 10 if abs(need - 10) > 1 else None, "Divide the energy by what one person needs.")],
                f"As grain: {H} × {grain} ÷ {need:g} = {a:,.0f} people. As meat, {eff}% of that: {b:,.0f}. The difference is {a - b:,.0f}.", None, g, gap=0.04, est=130, check=lambda v: f"As meat the grain feeds {b:,.0f} people, so that would make {b + v:,.0f} with the grain itself. The grain itself feeds {a:,.0f}.", **ENV)
 
@@ -3724,7 +3737,7 @@ def trees_for_a_plant(rng, d):
     per = grow * 0.5 * 44 / 12
     ha = out * 1e6 / per
     g = lambda v: f"{sf(v / 1000, 2)} thousand ha"
-    return num(rng, f"A new forest adds {grow} t of dry wood on each hectare in a year, and half of the mass of dry wood is carbon. A power plant gives off {out} million t of carbon dioxide a year. How much new forest would it take to hold the carbon from one year of the plant's emissions, using one year of growth? (12 t of carbon makes 44 t of carbon dioxide.)", ha,
+    return shown(rng, f"A new forest adds {grow} t of dry wood on each hectare in a year, and half of the mass of dry wood is carbon. A power plant gives off {out} million t of carbon dioxide a year. How much new forest would it take to hold the carbon from one year of the plant's emissions, using one year of growth? (12 t of carbon makes 44 t of carbon dioxide.)", ha,
                [(out * 1e6 / (grow * 0.5), "That compares carbon with carbon dioxide. Turn the carbon in the wood into carbon dioxide."), (out * 1e6 / (grow * 44 / 12), "Only half of the wood is carbon."), (out * 1e6 / grow, "Wood is not carbon dioxide: half of it is carbon, and 12 t of carbon makes 44 t of carbon dioxide."), (out * 1e6 / (grow * 0.5 * 12 / 44), "The factor for turning carbon into carbon dioxide is upside down."), (ha * 12 / 44, "The carbon has been turned into carbon dioxide twice."), (ha * 1.5, None)],
                f"One hectare stores {grow * 0.5:g} t of carbon a year, which was {grow * 0.5:g} × 44/12 = {per:.3g} t of carbon dioxide. {out * 1e6:,.0f} ÷ {per:.3g} ≈ {g(ha)}.", None, g, gap=0.06, est=130, check=lambda v: f"{g(v)} would take up {n3(v * per / 1e6)} million t of carbon dioxide in a year. The plant gives off {out} million t.", **ENV)
 
@@ -3740,14 +3753,15 @@ def four_islands(rng, d):
     most = rng.random() < 0.5
     k = 2 if most else 1
     note = {0: "It is close to the mainland, so species arrive often, but it is small, so its populations are small and die out more often.", 3: "It is large, so few species die out, but it is far from the mainland, and few arrive.", 1: "It is small and far away: few species arrive, and many die out.", 2: "It is large and close to the mainland: many species arrive, and few die out."}
+    named = lambda i: note[i].replace("It is", f"{pos[i]} is", 1)
     if rng.random() < 0.6:
-        return words(rng, f"The table describes four islands with similar climates and their distance from the same mainland. Which island is likely to have the {'most' if most else 'fewest'} species of birds?", pos[k], [(pos[i], note[i]) for i in range(4) if i != k], f"{note[k]} Both effects work in the same direction there.", stim, **ENV)
+        return words(rng, f"The table describes four islands with similar climates and their distance from the same mainland. Which island is likely to have the {'most' if most else 'fewest'} species of birds?", pos[k], [(pos[i], note[i]) for i in range(4) if i != k], f"{named(k)} Both effects work in the same direction there.", stim, **ENV)
     i = rng.choice([0, 3])                                  # one factor good, one bad
     lab = pos[i]
     other = pos[2]
     return grid(rng, f"The table describes four islands with similar climates and their distance from the same mainland. {other} has more species of birds than {lab}. What is the most likely reason?",
                 ("More species die out on " + lab, "Fewer species arrive on " + lab) if i == 0 else ("Fewer species arrive on " + lab, "More species die out on " + lab), ("it is smaller", "it is farther from the mainland") if i == 0 else ("it is farther from the mainland", "it is smaller"),
-                f"The two islands are at {'about the same distance from the mainland' if i == 0 else 'different distances from the mainland, and both are large'}.", f"Compare {lab} and {other} in the table: they differ mainly in {'area' if i == 0 else 'distance'}.", f"{note[i]} {other} differs from it mainly in {'area' if i == 0 else 'distance'}.", stim, **ENV)
+                f"The two islands are at {'about the same distance from the mainland' if i == 0 else 'different distances from the mainland, and both are large'}.", f"Compare {lab} and {other} in the table: they differ mainly in {'area' if i == 0 else 'distance'}.", f"{named(i)} {other} differs from it mainly in {'area' if i == 0 else 'distance'}.", stim, **ENV)
 
 
 def shrinking_habitat(rng, d):
@@ -3757,7 +3771,7 @@ def shrinking_habitat(rng, d):
     a1 = a0 // 10 ** tens
     f = lambda v: f"{v:.0f}"
     lost = rng.random() < 0.5
-    return num(rng, f"Studies of the birds of one region show that a forest cut down to one tenth of its area keeps about half of its species in the end. A forest there of {a0:,} km² with {s0} species of birds is cut until {a1:,} km² is left. About how many species of birds should {'be lost' if lost else 'remain'} in the end?", s0 - s1 if lost else s1,
+    return shown(rng, f"Studies of the birds of one region show that a forest cut down to one tenth of its area keeps about half of its species in the end. A forest there of {a0:,} km² with {s0} species of birds is cut until {a1:,} km² is left. About how many species of birds should {'be lost' if lost else 'remain'} in the end?", s0 - s1 if lost else s1,
                [(s1 if lost else s0 - s1, f"That is the number that {'remain' if lost else 'are lost'}."), (s0 / 10 ** tens, f"That cuts the species to 1/{10 ** tens}, like the area. The number of species falls much more slowly." if not lost else None), (s0 * (1 - 1 / 10 ** tens), f"That cuts the species to 1/{10 ** tens}, like the area. The number of species falls much more slowly." if lost else None), (s0 / 2 if tens == 2 else s0 / 4, f"That halves the number {'once' if tens == 2 else 'twice'}. The area falls to one tenth {'twice' if tens == 2 else 'only once'}." if tens == 2 or not lost else None), (s0 * 0.75 if tens == 1 else s0 / 3, None), (s0 / 5, None), (s0 * 0.9, None)],
                f"{a0:,} to {a1:,} km² is a fall to 1/{10 ** tens}{', which is one tenth twice over' if tens == 2 else ''}. {s0} is halved {'twice' if tens == 2 else 'once'}: {s1:.0f} species remain and {s0 - s1:.0f} are lost.", None, f, gap=0.04, check=lambda v: f"{'Losing' if lost else 'Keeping'} {f(v)} of {s0} species would leave {100 * (1 - v / s0 if lost else v / s0):.0f}% of them. {'Two falls' if tens == 2 else 'One fall'} to one tenth of the area leave{'' if tens == 2 else 's'} {100 / 2 ** tens:.0f}%.", **ENV)
 
@@ -3769,7 +3783,7 @@ def resistant_few(rng, d):
     r, n = N * p / 100 * (1 - kr / 100), N * (1 - p / 100) * (1 - kn / 100)
     x = 100 * r / (r + n)
     f = lambda v: f"{v:.0f}%"
-    return num(rng, f"In a population of {N:,} {who}, {p}% carry a gene variant that helps them survive {stress}. The {stress[2:]} kills {kn}% of those without the variant and {kr}% of those with it. About what percent of the survivors carry the variant?", x,
+    return shown(rng, f"In a population of {N:,} {who}, {p}% carry a gene variant that helps them survive {stress}. The {stress[2:]} kills {kn}% of those without the variant and {kr}% of those with it. About what percent of the survivors carry the variant?", x,
                [(p, "The share changes, because the two groups do not die at the same rate."), (100 - kr, "That is the share of carriers that survive."), (100 * r / N, "Divide by the survivors, not by the whole population at the start."), (100 - x, "That is the share of survivors without the variant."), (100 * (1 - kr / 100) / (2 - kr / 100 - kn / 100), "The two groups were not the same size at first."), (x * 1.3 if x < 70 else None, None), (x * 0.7, None)],
                f"Carriers: {N * p // 100:,} at first, {r:,.0f} left. Others: {N - N * p // 100:,} at first, {n:,.0f} left. {r:,.0f} ÷ {r + n:,.0f} = {f(x)}.", None, f, gap=0.06, check=lambda v: f"{f(v)} of the {r + n:,.0f} survivors would be {v / 100 * (r + n):,.0f}. Of the carriers, {r:,.0f} are left.", **ENV)
 
@@ -3787,7 +3801,7 @@ def when_equal(rng, d):
     if abs(ra * 10 - round(ra * 10)) > 1e-6 or abs(rb * 100 - round(rb * 100)) > 1e-6:
         raise Degenerate
     f = u("years")
-    return num(rng, f"Country A has {P} million people and grows by {ra:g}% a year. Country B has {P * 2 ** k} million and grows by {rb:g}% a year. If these rates hold, about how long will it be before the two have the same number of people?", t,
+    return shown(rng, f"Country A has {P} million people and grows by {ra:g}% a year. Country B has {P * 2 ** k} million and grows by {rb:g}% a year. If these rates hold, about how long will it be before the two have the same number of people?", t,
                [(k * ta, "That is how long A takes to reach B's present size. B grows as well."), (k * tb, "That is how long B takes to grow by that factor."), (ta, "That is one doubling of A."), (100 * (2 ** k - 1) / (ra - rb) if 100 * (2 ** k - 1) / (ra - rb) < 400 else None, "Growth is compounded; the gap does not close by the same amount each year."), (t * 1.4, None), (t / 2, None), (tb if abs(tb - t) > 1 else None, "That is one doubling of B.")],
                f"By the rule of 70, A doubles in {ta} years and B in {tb}. In {t:.0f} years A doubles {t / ta:g} times, to {P * 2 ** (t / ta):,.0f} million, and B {t / tb:.3g} time{'s' if t / tb != 1 else ''}, to {P * 2 ** k * 2 ** (t / tb):,.0f} million.", None, f, gap=0.06, check=lambda v: f"After {f(v)} A would have about {n3(P * 2 ** (v / ta))} million people and B about {n3(P * 2 ** (k + v / tb))} million.", **ENV)
 
@@ -3801,12 +3815,12 @@ def with_migration(rng, d):
         t = 70 / g if g > 0.3 else 0
         if not t or abs(t - round(t)) > 1e-6:
             raise Degenerate
-        return num(rng, f"In a country of {N} million people there are {b} births and {dd} deaths each year for every 1,000 people. Each year {abs(m) * N * 1000:,} more people {'leave than arrive' if m < 0 else 'arrive than leave'}. If this goes on, about how long will the population take to double?", t,
+        return shown(rng, f"In a country of {N} million people there are {b} births and {dd} deaths each year for every 1,000 people. Each year {abs(m) * N * 1000:,} more people {'leave than arrive' if m < 0 else 'arrive than leave'}. If this goes on, about how long will the population take to double?", t,
                    [(700 / (b - dd), "People who move count as well."), (700 / (b - dd - m) if b - dd - m > 0 else None, f"{'Leaving takes people away' if m < 0 else 'Arriving adds people'}: the sign is wrong."), (700 / b, "Deaths and migration count as well."), (70 / (b - dd + m), "Rates for every 1,000 have to be divided by 10 to give percent."), (t * 1.5, None), (t / 2, None), (100 / g, "A population that grows by a percent each year doubles in about 70 ÷ the rate, not 100.")],
                    f"Migration is {abs(m) * N * 1000:,} ÷ {N} million = {abs(m)} for every 1,000. {b} − {dd} {'−' if m < 0 else '+'} {abs(m)} = {b - dd + m} for every 1,000, or {g:g}%. 70 ÷ {g:g} = {t:.0f} years.", None, u("years"), check=lambda v: f"Doubling in {n3(v)} years takes a growth of about 70 ÷ {n3(v)} = {n3(70 / v)}% a year. Births, deaths and migration together give {g:g}%.", **ENV)
     need = (b - dd) * N * 1000
     f = lambda v: f"{v:,.0f} more people must leave than arrive"
-    return num(rng, f"In a country of {N} million people there are {b} births and {dd} deaths each year for every 1,000 people. What migration would keep the population the same size?", need,
+    return shown(rng, f"In a country of {N} million people there are {b} births and {dd} deaths each year for every 1,000 people. What migration would keep the population the same size?", need,
                [(b * N * 1000, "Deaths make up for part of the births."), (dd * N * 1000, "That is the number of deaths."), ((b + dd) * N * 1000, "Births add people and deaths take them away, so subtract."), (need * 10, "The rates are for every 1,000 people, not for every 100."), (need / 10, "The rates are for every 1,000 people."), (need * 1.5, None), (need / 2, None)],
                f"Births exceed deaths by {b - dd} for every 1,000 people. In {N} million people that is {need:,.0f} a year, and as many must leave on balance.", None, f, check=lambda v: f"Births less deaths add {need:,.0f} people a year. With that many leaving, the population {'would still grow' if v < need else 'would fall'} by {n3(abs(v - need))} a year.", **ENV)
 
@@ -3871,7 +3885,7 @@ def over_the_mountain(rng, d):
     end = peak + dry * top
     f = lambda v: neg(f"{v:g}°C")
     if rng.random() < 0.6:
-        return num(rng, f"Air at sea level on the ocean side of a mountain is at {T0}°C. As it rises it cools by {dry}°C for each kilometer until clouds form at {base:g} km, and by {wet}°C for each kilometer above that, while it rains. It crosses the top at {top:g} km and comes down on the other side, warming by {dry}°C for each kilometer. What is its temperature when it reaches sea level again?", end,
+        return shown(rng, f"Air at sea level on the ocean side of a mountain is at {T0}°C. As it rises it cools by {dry}°C for each kilometer until clouds form at {base:g} km, and by {wet}°C for each kilometer above that, while it rains. It crosses the top at {top:g} km and comes down on the other side, warming by {dry}°C for each kilometer. What is its temperature when it reaches sea level again?", end,
                    [(T0, "Condensing water released heat on the way up, so the air ends warmer than it began."), (peak, "That is the temperature at the top."), (peak + wet * top, "The air is dry on the way down, so it warms at the faster rate."), (T0 + dry * top - wet * top if abs(T0 + (dry - wet) * top - end) > 0.4 else None, "Below the clouds the rising air cooled at the faster rate."), (T0 - (end - T0), "The air ends warmer than it began, not cooler."), (end + 5, None), (end - 4, None)],
                    f"At the base of the clouds: {T0} − {dry * base:g} = {neg(f'{T0 - dry * base:g}')}°C. At the top: {neg(f'{T0 - dry * base:g}')} − {wet * (top - base):g} = {f(peak)}. Back at sea level: {neg(f'{peak:g}')} + {dry * top:g} = {f(end)}. The far side is warmer and drier.", None, f, gap=0.02, est=130, below_zero=True, check=lambda v: f"At the top the air is at {f(peak)}. Coming down {top:g} km it warms by {dry * top:g} degrees, not by {n3(v - peak)}.", **ENV)
     return grid(rng, f"Moist air rises over a mountain range from the ocean side and comes down on the other side. It cools by {wet}°C for each kilometer while water condenses in it and changes by {dry}°C for each kilometer while it is dry. How does the air at sea level on the far side compare with the air at sea level on the ocean side?",
@@ -3893,7 +3907,7 @@ def soil_in_a_jar(rng, d):
     if goals and rng.random() < 0.6:
         goal = rng.choice(goals)
         add = 100 * (goal - s_) // (100 - goal)
-        return num(rng, f"A student shakes soil with water in a jar and lets it settle. Sand settles first, then silt, then clay. Measured from the bottom of the jar, the top of the sand is at {a} mm, the top of the silt at {b} mm, and the top of the clay at {H} mm. How much sand must be mixed into each 100 L of this soil to make it {goal}% sand by volume? Assume that the volumes add.", add,
+        return shown(rng, f"A student shakes soil with water in a jar and lets it settle. Sand settles first, then silt, then clay. Measured from the bottom of the jar, the top of the sand is at {a} mm, the top of the silt at {b} mm, and the top of the clay at {H} mm. How much sand must be mixed into each 100 L of this soil to make it {goal}% sand by volume? Assume that the volumes add.", add,
                    [(goal - s_, "That much sand makes the whole larger as well, so the share of sand comes out below the goal."), (goal, f"The soil holds {s_} L of sand in 100 L already, and what is added makes the whole larger."), (100 * (goal - s_) / goal, None), (100 * (goal - s_) / (100 - s_), None), (add * 1.5, None), (add * 2, None), (add / 2, None)],
                    f"The sand layer is {a} mm of {H} mm, so 100 L of soil holds {s_} L of sand. With x more, (_S + x) ÷ (100 + x) = {goal / 100:g}, which gives x = {add} L.".replace("_S", str(s_)), None, f, gap=0.06, check=lambda v: f"With {f(v)} more, {s_ + round(v)} L of the {100 + round(v)} L would be sand: {100 * (s_ + round(v)) / (100 + round(v)):.0f}%, not {goal}%.", est=130, **ENV)
     kind = "sandy" if s_ >= 60 else "clay" if c >= 60 else None
@@ -3915,12 +3929,12 @@ def paved_watershed(rng, d):
     extra = V(p1) - V(p0)
     f = lambda v: f"{v:,.0f} m³"
     if rng.random() < 0.6:
-        return num(rng, f"In a watershed of {A} km², {rh * 100:.0f}% of the rain that falls on roofs and pavement runs off, and {rs * 100:.0f}% of the rain that falls on other land. Building raises the share of roofs and pavement from {p0}% to {p1}% of the area. By how much does the runoff from a {rain} mm rainstorm rise?", extra,
+        return shown(rng, f"In a watershed of {A} km², {rh * 100:.0f}% of the rain that falls on roofs and pavement runs off, and {rs * 100:.0f}% of the rain that falls on other land. Building raises the share of roofs and pavement from {p0}% to {p1}% of the area. By how much does the runoff from a {rain} mm rainstorm rise?", extra,
                    [(V(p1), "That is all of the runoff afterward; take away the runoff from before."), (A * 1e6 * rain / 1000 * (p1 - p0) / 100, "Some rain ran off that land before it was built on."), (A * 1e6 * rain / 1000 * (p1 - p0) / 100 * rh if rh < 1 else V(p0), "Some rain ran off that land before it was built on." if rh < 1 else "That is the runoff from before."), (extra / 1000, "A square kilometer is a million square meters."), (extra * 1.5, None), (extra / 2, None), (A * 1e6 * rain / 1000, "That is all of the rain.")],
                    f"The change is on {p1 - p0}% of {A} km², or {A * (p1 - p0) * 10000:,} m². {rain} mm on it is {A * (p1 - p0) * 10000 * rain / 1000:,.0f} m³, of which {rh * 100:.0f}% runs off and not {rs * 100:.0f}%: {rh - rs:.1f} × {A * (p1 - p0) * 10000 * rain / 1000:,.0f} = {f(extra)}.", None, f, est=130, check=lambda v: f"The {A * (p1 - p0) * 10000 * rain / 1000:,.0f} m³ of rain on the land that was built on would have to give {100 * v / (A * (p1 - p0) * 10000 * rain / 1000):.0f}% of itself as extra runoff. The share that runs off goes from {rs * 100:.0f}% to {rh * 100:.0f}%.", **ENV)
     ratio = coef(p1) / coef(p0)
     g = lambda v: f"{sf(v, 2)} times as much"
-    return num(rng, f"In a watershed, {rh * 100:.0f}% of the rain that falls on roofs and pavement runs off, and {rs * 100:.0f}% of the rain that falls on other land. Building raises the share of roofs and pavement from {p0}% to {p1}% of the area. How much runoff does the same rainstorm give, compared with before?", ratio,
+    return shown(rng, f"In a watershed, {rh * 100:.0f}% of the rain that falls on roofs and pavement runs off, and {rs * 100:.0f}% of the rain that falls on other land. Building raises the share of roofs and pavement from {p0}% to {p1}% of the area. How much runoff does the same rainstorm give, compared with before?", ratio,
                [(p1 / p0, "The rest of the land gives some runoff too."), (rh / rs, "That compares pavement with other land, not the whole watershed before and after."), (1 + (p1 - p0) / 100, "The runoff grows by more than the share of land that changes."), (ratio * 1.4, None), (1 / ratio, "Building raises the runoff; it does not lower it."), ((ratio + 1) / 2, None)],
                f"Before: {p0 / 100:g}({rh:g}) + {1 - p0 / 100:g}({rs:g}) = {coef(p0):.3g} of the rain runs off. After: {p1 / 100:g}({rh:g}) + {1 - p1 / 100:g}({rs:g}) = {coef(p1):.3g}. The ratio is {sf(ratio, 2)}.", None, g, gap=0.06, check=lambda v: f"That would take {n3(100 * v * coef(p0))}% of all the rain running off, against {n3(100 * coef(p0))}% before. The new share is {n3(100 * coef(p1))}%.", **ENV)
 
@@ -3932,7 +3946,7 @@ def losing_ground(rng, d):
     t = 130 * cm / net                                      # 1 cm over 1 ha at 1.3 t/m³ is 130 t
     f = u("years", 2)
     if rng.random() < 0.6:
-        return num(rng, f"Erosion takes {loss} t of soil from each hectare of a sloping field every year, and {form} t forms. The soil has a mass of 1.3 t for each cubic meter. About how long will it take the field to lose {cm} cm of soil? (1 ha = 10,000 m²)", t,
+        return shown(rng, f"Erosion takes {loss} t of soil from each hectare of a sloping field every year, and {form} t forms. The soil has a mass of 1.3 t for each cubic meter. About how long will it take the field to lose {cm} cm of soil? (1 ha = 10,000 m²)", t,
                    [(130 * cm / loss, "New soil forms while the old is lost."), (130 * cm / (loss + form), "New soil makes up for part of the loss; subtract it."), (100 * cm / net, "A cubic meter of this soil has a mass of 1.3 t, not 1 t."), (100 * cm / 1.3 / net, "Multiply the volume by 1.3 t to get the mass."), (t * 10, None), (t / 10, None), (t * 1.6, None)],
                    f"{cm} cm over a hectare is {cm / 100:g} × 10,000 = {cm * 100:,} m³, or {130 * cm:,} t. The field loses {loss} − {form} = {net} t a year on balance: {130 * cm:,} ÷ {net} = {f(t)}.", None, f, check=lambda v: f"In {f(v)} the field would lose {n3(net * v)} t on balance. The top {cm} cm of a hectare has a mass of {130 * cm:,} t.", **ENV)
     cut = rng.choice([50, 60, 75, 80, 90])
@@ -3959,7 +3973,7 @@ def switch_irrigation(rng, d):
     H = rng.choice([10, 20, 40, 50])
     save = (old - new) * H
     f = lambda v: f"{sf(v, 2) if v < 100 else f'{round(v, 1 - int(math.floor(math.log10(v)))):,.0f}'} m³"
-    return num(rng, f"The crop on a {H} ha field needs {need:,} m³ of water on each hectare in a season. With {a}, about {la}% of the water is lost before it reaches the plants; with {b}, about {lb}%. About how much less water would have to be pumped in a season after a change to {b}?", save,
+    return shown(rng, f"The crop on a {H} ha field needs {need:,} m³ of water on each hectare in a season. With {a}, about {la}% of the water is lost before it reaches the plants; with {b}, about {lb}%. About how much less water would have to be pumped in a season after a change to {b}?", save,
                [(need * H * (la - lb) / 100, "The losses are a share of the water that is pumped, which is more than the crop needs."), (save / H, "That is the saving on one hectare."), (old * H, "That is all of the water pumped now."), (new * H, "That is all of the water that would be pumped with drip irrigation."), (need * H * la / 100, "Some water is lost with drip irrigation too, and losses are a share of the water pumped."), (save * 1.6, None), (save / 1.8, None)],
                f"With {a}, {need:,} ÷ {1 - la / 100:g} = {old:,.0f} m³ must be pumped for each hectare; with {b}, {need:,} ÷ {1 - lb / 100:g} = {new:,.0f}. The difference, {old - new:,.0f} m³, times {H} ha is about {f(save)}.", None, f, gap=0.08, est=130, check=lambda v: f"On {H} ha that is a saving of {n3(v / H)} m³ a hectare. The two methods pump {old:,.0f} and {new:,.0f} m³ a hectare, {old - new:,.0f} apart.", **ENV)
 
@@ -3976,9 +3990,9 @@ def survivors_of_the_spray(rng, d):
         raise Degenerate
     f = lambda v: f"{sf(v, 2)}%" if v < 10 else f"{v:.0f}%"
     one = 100 * r0 * (1 - kr / 100) / (a * (1 - kn / 100) + r0 * (1 - kr / 100))
-    return num(rng, f"Of {N:,} beetles in a field, {r0} carry a gene that protects them from an insecticide. A spraying kills {kn}% of the other beetles and {f'{kr}%' if kr else 'none'} of those with the gene. The field is sprayed twice before any beetles breed. About what percent of the beetles that are left carry the gene?", x,
+    return shown(rng, f"Of {N:,} beetles in a field, {r0} carry a gene that protects them from an insecticide. A spraying kills {kn}% of the other beetles and {f'{kr}%' if kr else 'none'} of those with the gene. The field is sprayed twice before any beetles breed. About what percent of the beetles that are left carry the gene?", x,
                [(one, "That is after one spraying. The second changes the share again."), (100 * r0 / N if 100 * r0 / N > 0.005 else None, "That is the share before the first spraying."), (100 - kn, f"That is the share of the other beetles that survive one spraying."), (100 - x, "That is the share without the gene."), (100, f"Some of the other beetles are left: {100 - kn}% of {100 - kn}%."), (x * 1.5 if x < 60 else x * 0.6, None), (x / 2, None)],
-               f"Without the gene, {N - r0:,} × {(1 - kn / 100):g}² ≈ {s_:,.0f} are left. With it, {r0}{f' × {1 - kr / 100:g}²' if kr else ''} ≈ {t_:,.0f}. The share is {t_:,.0f} ÷ {s_ + t_:,.0f} ≈ {f(x)}.", None, f, gap=0.1, est=130, check=lambda v: f"About {s_ + t_:.0f} beetles are left, and {f(v)} of them would be {n3(v / 100 * (s_ + t_))}. About {n3(t_)} carry the gene.", **ENV)
+               f"Without the gene, {N - r0:,} × {(1 - kn / 100):g}² ≈ {s_:,.0f} are left. With it, {f'{r0} × {1 - kr / 100:g}² ≈ {t_:,.0f}' if kr else f'all {r0}'} are left. The share is {t_:,.0f} ÷ {s_ + t_:,.0f} ≈ {f(x)}.", None, f, gap=0.1, est=130, check=lambda v: f"About {s_ + t_:.0f} beetles are left, and {f(v)} of them would be {n3(v / 100 * (s_ + t_))}. About {n3(t_)} carry the gene.", **ENV)
 
 
 def grain_for_meat(rng, d):
@@ -3990,7 +4004,7 @@ def grain_for_meat(rng, d):
     land = P * kg * (k[a] - k[b]) / 1000 / y
     f = lambda v: f"{v:,.0f} ha"
     stim = table("Grain needed for meat", ["Meat", "kg of grain per kg"], [[n, v] for n, v in k.items()])
-    return num(rng, f"Each of the {P:,} people of a city eats {kg} kg of {a} a year from animals fed on grain. If they all ate the same mass of {b} instead, how much cropland would be freed? One hectare yields {y} t of grain a year.", land,
+    return shown(rng, f"Each of the {P:,} people of a city eats {kg} kg of {a} a year from animals fed on grain. If they all ate the same mass of {b} instead, how much cropland would be freed? One hectare yields {y} t of grain a year.", land,
                [(P * kg * k[a] / 1000 / y, f"That is the land for the {a}. The {b} needs land too."), (P * kg * k[b] / 1000 / y, f"That is the land that the {b} would need."), (P * kg * (k[a] + k[b]) / 1000 / y, "Subtract the grain for the new diet from the grain for the old one."), (P * kg / 1000 / y, "Each kilogram of meat takes several kilograms of grain."), (P * kg * (k[a] - k[b]) / 1000, "That is the grain saved, in tons; divide by the yield."), (land * 1.5, None), (land / 10, None)],
                f"The grain saved is {k[a]} − {k[b]} = {k[a] - k[b]} kg for each kilogram of meat: {P:,} × {kg} × {k[a] - k[b]} = {P * kg * (k[a] - k[b]):,} kg, or {P * kg * (k[a] - k[b]) / 1000:,.0f} t. At {y} t/ha that is {f(land)}.", stim, f, check=lambda v: f"{f(v)} yields {n3(v * y)} t of grain a year. The change saves {P * kg * (k[a] - k[b]) / 1000:,.0f} t.", **ENV)
 
@@ -4044,14 +4058,14 @@ def falling_water_table(rng, d):
         raise Degenerate
     extra = f" About {ret}% of the water pumped seeps back down." if ret else ""
     if rng.random() < 0.55:
-        return num(rng, f"An aquifer holds {S} million m³ of water. Farms pump {pump} million m³ from it each year, and rain adds {rech} million.{extra} Pumping gets too costly when only {left}% of the water is left. How long until then?", t,
+        return shown(rng, f"An aquifer holds {S} million m³ of water. Farms pump {pump} million m³ from it each year, and rain adds {rech} million.{extra} Pumping gets too costly when only {left}% of the water is left. How long until then?", t,
                    [(S / net, f"Pumping stops with {left}% of the water still there."), (S * (100 - left) / 100 / pump, "Water is added to the aquifer while it is pumped."), (S * 0.25 / net if left == 50 else None, None), (S * left / 100 / net if left != 50 else None, f"{left}% is what is left, not what is used."), (S * (100 - left) / 100 / (pump + rech), "Rain adds water; it does not take it away."), (S * (100 - left) / 100 / (pump - rech) if ret else None, "Some of the water that is pumped seeps back."), (t * 1.5, None), (t / 2, None)],
-                   f"Each year the aquifer loses {pump} − {rech}{f' − {back:g}' if ret else ''} = {net:g} million m³. It can lose {100 - left}% of {S}, or {S * (100 - left) // 100} million. {S * (100 - left) // 100} ÷ {net:g} = {f(t)}.", None, f, check=lambda v: f"In {f(v)} the aquifer would lose {net:g} × {n3(v)} = {n3(net * v)} million m³, which leaves {max(0, 100 * (1 - net * v / S)):.0f}% of it, not {left}%.", **ENV)
+                   f"Each year the aquifer loses {pump} − {rech}{f' − {back:g}' if ret else ''} = {net:g} million m³. It can lose {100 - left}% of {S}, or {S * (100 - left) // 100} million. {S * (100 - left) // 100} ÷ {net:g} = {f(t)}.", None, f, check=lambda v: f"In {f(v)} the aquifer would lose {net:g} × {n3(v)} = {n3(net * v)} million m³, {f'which leaves {100 * (1 - net * v / S):.0f}% of it, not {left}%' if net * v < S else 'more than it holds'}.", **ENV)
     ans = 100 * (pump - rech) / pump
     g = lambda v: f"{v:.0f}%"
-    return num(rng, f"An aquifer holds {S} million m³ of water. Farms pump {pump} million m³ from it each year, and rain adds {rech} million. By what percent must the pumping be cut for the amount of water in the aquifer to stay the same?", ans,
+    return shown(rng, f"An aquifer holds {S} million m³ of water. Farms pump {pump} million m³ from it each year, and rain adds {rech} million. By what percent must the pumping be cut for the amount of water in the aquifer to stay the same?", ans,
                [(100 * rech / pump, "That is the share of the pumping that rain makes up for. The rest must be cut."), (100 * (pump - rech) / rech if (pump - rech) / rech < 1 else None, "Divide by the pumping, which is what is being cut."), (100 * (pump - rech) / S, "Compare the cut with the pumping, not with the water in the aquifer."), (100, "Some pumping can go on, because rain adds water."), (50 if abs(ans - 50) > 4 else 25, None), (ans * 0.7, None), (ans * 1.25 if ans < 75 else None, None)],
-               f"Pumping must fall from {pump} to {rech} million m³, a cut of {pump - rech}: {pump - rech} ÷ {pump} = {g(ans)}.", None, g, check=lambda v: f"A cut of {f(v)} would leave {n3(pump * (1 - v / 100))} million m³ pumped each year. Rain adds {rech} million.", **ENV)
+               f"Pumping must fall from {pump} to {rech} million m³, a cut of {pump - rech}: {pump - rech} ÷ {pump} = {g(ans)}.", None, g, check=lambda v: f"A cut of {g(v)} would leave {n3(pump * (1 - v / 100))} million m³ pumped each year. Rain adds {rech} million.", **ENV)
 
 
 def footprint(rng, d):
@@ -4062,14 +4076,14 @@ def footprint(rng, d):
     if rng.random() < 0.5:
         n = pop * cap / fp
         f = lambda v: f"{sf(v, 2)} million"
-        return num(rng, f"A country has {pop} million people. Its land and waters can renew the resources of {cap:g} global hectares for each of them, and each uses the output of {fp:g}. How many people living the same way could the country support without drawing on other places or on its own reserves?", n,
+        return shown(rng, f"A country has {pop} million people. Its land and waters can renew the resources of {cap:g} global hectares for each of them, and each uses the output of {fp:g}. How many people living the same way could the country support without drawing on other places or on its own reserves?", n,
                    [(pop * (fp - cap) / fp, "That is the number of people beyond what the country can support."), (pop * fp / cap, "The ratio is upside down: people use more than the country can renew."), (pop, "Each person now uses more than the country renews."), (pop * (1 - (fp - cap) / 10), None), (pop / fp, "The capacity for each person counts too."), (pop / 2 if abs(n - pop / 2) > 0.1 * n else pop / 3, None), (n * 1.3, None)],
                    f"The country can renew {pop} × {cap:g} = {pop * cap:g} million global hectares. At {fp:g} for each person that supports {pop * cap:g} ÷ {fp:g} = {f(n)}.", None, f, gap=0.06, check=lambda v: f"{f(v)} people at {fp:g} each would use {n3(v * fp)} million global hectares. The country can renew {n3(pop * cap)} million.", **ENV)
     cut = 100 * (fp - cap) / fp
     g = lambda v: f"{v:.0f}%"
     grow = rng.choice([20, 25, 50])
     c2 = 100 * (1 - cap / (1 + grow / 100) / fp)
-    return num(rng, f"A country's land and waters can now renew the resources of {cap:g} global hectares for each of its people, and each uses the output of {fp:g}. Its population is expected to grow by {grow}% while the land stays the same. By what percent will each person's use have to fall for the country to live within its means?", c2,
+    return shown(rng, f"A country's land and waters can now renew the resources of {cap:g} global hectares for each of its people, and each uses the output of {fp:g}. Its population is expected to grow by {grow}% while the land stays the same. By what percent will each person's use have to fall for the country to live within its means?", c2,
                [(cut, "The larger population leaves less land for each person."), (100 * cap / fp, "That is the share of its use that the country can now renew."), (100 - c2, "That is the share of use that can go on."), (cut + grow if cut + grow < 98 and abs(cut + grow - c2) > 3 else None, "The percents do not add; find the new capacity for each person first."), (grow, "People already use more than the country renews."), (c2 * 0.8 if abs(c2 * .8 - cut) > 3 else None, None), (c2 / 2, None)],
                f"With {grow}% more people, the capacity is {cap:g} ÷ {1 + grow / 100:g} = {cap / (1 + grow / 100):.3g} global hectares each. Use must fall from {fp:g} to that, a cut of {g(c2)}.", None, g, gap=0.04, check=lambda v: f"A cut of {g(v)} would bring each person's use to {n3(fp * (1 - v / 100))} global hectares. With {grow}% more people the land can renew {n3(cap / (1 + grow / 100))} for each.", **ENV)
 
@@ -4086,13 +4100,13 @@ def bulbs_that_pay(rng, d):
     if t < 20 or t > 400:
         raise Degenerate
     if rng.random() < 0.6:
-        return num(rng, f"A school replaces {n} bulbs of {w0} W with LED bulbs of {w1} W that cost ${c:.2f} each. The bulbs are on for {h} hours a day, and electricity costs ${p:.2f} for each kilowatt-hour. After how long has the saving paid for the new bulbs?", t,
+        return shown(rng, f"A school replaces {n} bulbs of {w0} W with LED bulbs of {w1} W that cost ${c:.2f} each. The bulbs are on for {h} hours a day, and electricity costs ${p:.2f} for each kilowatt-hour. After how long has the saving paid for the new bulbs?", t,
                    [(n * c / (n * w0 * h / 1000 * p), "The new bulbs use some electricity too."), (n * c / (n * w1 * h / 1000 * p) if n * c / (n * w1 * h / 1000 * p) < 3000 else None, "That is based on what the new bulbs use, not on what is saved."), (c / day if c / day > 5 else None, "The saving is for all of the bulbs, and so is the cost."), (t * h, "The hours each day have been counted already."), (n * c / (n * (w0 - w1) * 24 / 1000 * p), f"The bulbs are on for {h} hours a day, not 24."), (t * 1.5, None), (t / 2, None)],
                    f"The saving is {w0} − {w1} = {w0 - w1} W for each bulb: {n} × {w0 - w1} × {h} ÷ 1,000 = {n * (w0 - w1) * h / 1000:g} kWh a day, worth ${day:.2f}. The bulbs cost ${n * c:.2f}. {n * c:.0f} ÷ {day:.2f} ≈ {t:.0f} days. The number of bulbs cancels out.", None, f, est=130, check=lambda v: f"In {v:.0f} days the bulbs save {v:.0f} × ${day:.2f} = ${v * day:.0f}. They cost ${n * c:.0f}.", **ENV)
     kg = rng.choice([0.4, 0.5, 0.8, 0.9])
     yr = n * (w0 - w1) * h * 365 / 1000 * kg
     g = lambda v: f"About {sf(v, 2) if v < 100 else f'{round(v, 1 - int(math.floor(math.log10(v)))):,.0f}'} kg"
-    return num(rng, f"A school replaces {n} bulbs of {w0} W with LED bulbs of {w1} W. The bulbs are on for {h} hours a day all year, and the power plant gives off {kg:g} kg of carbon dioxide for each kilowatt-hour. By how much do the plant's emissions fall in a year?", yr,
+    return shown(rng, f"A school replaces {n} bulbs of {w0} W with LED bulbs of {w1} W. The bulbs are on for {h} hours a day all year, and the power plant gives off {kg:g} kg of carbon dioxide for each kilowatt-hour. By how much do the plant's emissions fall in a year?", yr,
                [(n * w0 * h * 365 / 1000 * kg, "The new bulbs use some electricity too."), (n * (w0 - w1) * h * 365 / 1000, "That is the electricity saved, in kilowatt-hours."), (yr / n, "That is the saving from one bulb."), (n * (w0 - w1) * h * 365 / 1000 / kg, "Multiply the electricity saved by the emissions for each kilowatt-hour."), (yr * 24 / h, f"The bulbs are on for {h} hours a day, not 24."), (yr / 2, None), (yr * 1.5, None)],
                f"{n} × {w0 - w1} W × {h} h × 365 ÷ 1,000 = {n * (w0 - w1) * h * 365 / 1000:,.0f} kWh a year. Times {kg:g} kg: {g(yr)[0].lower() + g(yr)[1:]}.", None, g, gap=0.12, est=130, check=lambda v: f"At {kg:g} kg for each kilowatt-hour, that would mean {n3(v / kg)} kWh saved. The bulbs save {n3(yr / kg)} kWh in a year.", **ENV)
 
@@ -4105,14 +4119,14 @@ def roof_of_panels(rng, d):
     A = use / (sun * eff / 100 * (1 - loss / 100))
     f = lambda v: f"{sf(v, 2)} m²"
     if rng.random() < 0.6:
-        return num(rng, f"A house uses {use} kWh of electricity a day. On average, {sun} kWh of sunlight falls on each square meter of its roof in a day. Solar panels turn {eff}% of that into electricity" + (f", and {loss}% of the electricity is lost in wiring and storage" if loss else "") + ". What area of panels would supply the house?", A,
+        return shown(rng, f"A house uses {use} kWh of electricity a day. On average, {sun} kWh of sunlight falls on each square meter of its roof in a day. Solar panels turn {eff}% of that into electricity" + (f", and {loss}% of the electricity is lost in wiring and storage" if loss else "") + ". What area of panels would supply the house?", A,
                    [(use / sun, "The panels turn only part of the sunlight into electricity."), (use / (sun * eff / 100) if loss else use / (sun * (1 - eff / 100)), "Some of the electricity is lost in wiring and storage." if loss else f"{eff}% is the part that is used, not the part that is lost."), (use * sun * eff / 100, "Divide the electricity needed by what one square meter supplies."), (use / (sun * eff / 100) * (1 - loss / 100) if loss else use / eff * 100, "Losses mean that more panels are needed, not fewer." if loss else f"Each square meter gets {sun} kWh a day."), (use / (sun * (eff - loss) / 100) if loss and eff > loss else None, "The two percents do not subtract; the loss is a share of the electricity."), (A * 1.6, None), (A / 1.7, None)],
                    f"One square meter supplies {sun} × {eff / 100:g}{f' × {1 - loss / 100:g}' if loss else ''} = {sun * eff / 100 * (1 - loss / 100):.3g} kWh a day. {use} ÷ {sun * eff / 100 * (1 - loss / 100):.3g} = {f(A)}.", None, f, check=lambda v: f"{f(v)} would supply {n3(v * use / A)} kWh a day. The house uses {use} kWh.", **ENV)
     cap_s, cap_g = rng.choice([20, 25]), rng.choice([80, 90, 75])
     MW = rng.choice([300, 400, 500, 600])
     need = MW * cap_g / cap_s
     g = lambda v: f"{v:,.0f} MW"
-    return num(rng, f"The capacity factor of a power plant is its average output as a percent of its greatest output. A {MW} MW coal plant has a capacity factor of {cap_g}%. How large a solar farm, with a capacity factor of {cap_s}%, would supply the same amount of electricity in a year?", need,
+    return shown(rng, f"The capacity factor of a power plant is its average output as a percent of its greatest output. A {MW} MW coal plant has a capacity factor of {cap_g}%. How large a solar farm, with a capacity factor of {cap_s}%, would supply the same amount of electricity in a year?", need,
                [(MW, "The solar farm runs at full output for less of the year."), (MW * cap_s / cap_g, "The ratio is upside down: more solar capacity is needed, not less."), (MW * cap_g / 100, "That is the average output of the coal plant."), (MW / (cap_s / 100), "The coal plant does not run at full output all year either."), (MW * (cap_g - cap_s) / cap_s, "Set the average outputs equal; do not subtract."), (need * 1.4, None), (need / 1.5, None)],
                f"The coal plant averages {MW} × {cap_g / 100:g} = {MW * cap_g / 100:g} MW. The solar farm must average the same: {MW * cap_g / 100:g} ÷ {cap_s / 100:g} = {g(need)}.", None, g, check=lambda v: f"A solar farm of {g(v)} would average {n3(v * cap_s / 100)} MW. The coal plant averages {n3(MW * cap_g / 100)} MW.", **ENV)
 
@@ -4122,7 +4136,7 @@ def coal_for_a_day(rng, d):
     MJ = rng.choice([20, 24, 25, 30])
     t = MW * 86400 / (eff / 100) / MJ / 1000                # t/day
     f = lambda v: f"{sf(v, 2) if v < 100 else f'{round(v, 1 - int(math.floor(math.log10(v)))):,.0f}'} t"
-    return num(rng, f"A coal plant delivers {MW} MW of electricity day and night and turns {eff}% of the energy in its coal into electricity. The coal holds {MJ} MJ in each kilogram. About how much coal does the plant burn in a day? (1 MW = 1 MJ each second; a day has 86,400 s.)", t,
+    return shown(rng, f"A coal plant delivers {MW} MW of electricity day and night and turns {eff}% of the energy in its coal into electricity. The coal holds {MJ} MJ in each kilogram. About how much coal does the plant burn in a day? (1 MW = 1 MJ each second; a day has 86,400 s.)", t,
                [(MW * 86400 / MJ / 1000, "Most of the energy in the coal is lost as heat, so more coal is needed."), (MW * 86400 * eff / 100 / MJ / 1000, "Divide by the efficiency; more energy goes in than comes out."), (MW * 86400 / (1 - eff / 100) / MJ / 1000, f"{eff}% is the part that becomes electricity."), (MW * 3600 / (eff / 100) / MJ / 1000, "That is the coal for one hour."), (MW * 86400 / (eff / 100) / 1000 / 10 if abs(MJ - 10) > 2 else None, f"Each kilogram holds {MJ} MJ."), (t * 1.6, None), (t / 10, None)],
                f"Electricity: {MW} × 86,400 = {MW * 86400:,} MJ a day. Coal energy: that ÷ {eff / 100:g} = {MW * 86400 / (eff / 100):,.0f} MJ. ÷ {MJ} MJ/kg ≈ {t * 1000:,.0f} kg, or about {f(t)}.", None, f, gap=0.1, est=130, check=lambda v: f"{f(v)} of coal holds {n3(v * MJ / 1000)} million MJ, and {eff}% of that is {n3(v * MJ / 1000 * eff / 100)} million MJ of electricity. The plant delivers {n3(MW * 0.0864)} million MJ a day.", **ENV)
 
@@ -4137,10 +4151,10 @@ def heat_two_ways(rng, d):
     f = lambda v: f"{sf(v, 3)} MJ"
     kind = rng.choice(["heater", "pump"])
     if kind == "heater":
-        return num(rng, f"A room needs {q} MJ of heat. A gas furnace in the house delivers {furn}% of the energy in the gas as heat. An electric heater delivers all of the electricity as heat, but the electricity comes from a gas power plant that is {pp}% efficient, over lines that deliver {line}% of it. How much more gas energy does the electric heater take?", el - gas,
+        return shown(rng, f"A room needs {q} MJ of heat. A gas furnace in the house delivers {furn}% of the energy in the gas as heat. An electric heater delivers all of the electricity as heat, but the electricity comes from a gas power plant that is {pp}% efficient, over lines that deliver {line}% of it. How much more gas energy does the electric heater take?", el - gas,
                    [(el, "That is all of the gas energy for the electric heater; take away what the furnace needs."), (gas, "That is the gas energy for the furnace."), (q / (pp / 100) - gas, "Some electricity is lost in the lines as well."), (el - q, "The furnace loses some energy too."), (q / (furn / 100) - q, "Most of the energy is lost at the power plant."), ((el - gas) * 1.5, None), ((el - gas) / 2, None)],
                    f"Furnace: {q} ÷ {furn / 100:g} = {gas:.0f} MJ of gas. Electric heater: {q} ÷ ({pp / 100:g} × {line / 100:g}) = {el:.0f} MJ. The difference is {f(el - gas)}.", None, f, gap=0.06, est=130, check=lambda v: f"The furnace takes {gas:.0f} MJ of gas, so the electric heater would take {gas + v:.0f} MJ. That much gas would bring {(gas + v) * pp / 100 * line / 100:.0f} MJ of heat to the room, not {q} MJ.", **ENV)
-    return num(rng, f"A room needs {q} MJ of heat. A heat pump moves {hp:g} MJ of heat into the room for each 1 MJ of electricity. The electricity comes from a gas power plant that is {pp}% efficient, over lines that deliver {line}% of it. How much gas energy does the plant use to heat the room?", pump,
+    return shown(rng, f"A room needs {q} MJ of heat. A heat pump moves {hp:g} MJ of heat into the room for each 1 MJ of electricity. The electricity comes from a gas power plant that is {pp}% efficient, over lines that deliver {line}% of it. How much gas energy does the plant use to heat the room?", pump,
                [(q / hp, "That is the electricity at the heat pump. The plant and the lines lose energy."), (el, "The heat pump delivers more heat than the electricity it uses."), (q / hp / (pp / 100), "Some electricity is lost in the lines as well."), (q / hp * pp / 100 * line / 100, "Divide by each efficiency when working backward."), (q * hp / (pp / 100 * line / 100), f"The pump needs less electricity than the heat it moves; divide by {hp:g}."), (pump * 1.5, None), (pump / 2, None)],
                f"Electricity at the pump: {q} ÷ {hp:g} = {q / hp:.3g} MJ. At the plant: ÷ {line / 100:g} = {q / hp / (line / 100):.3g} MJ. Gas: ÷ {pp / 100:g} = {f(pump)}.", None, f, gap=0.06, est=130, check=lambda v: f"From {f(v)} of gas, {n3(v * pp / 100 * line / 100)} MJ of electricity would reach the pump and move {n3(v * pp / 100 * line / 100 * hp)} MJ of heat, not {q} MJ.", **ENV)
 
@@ -4154,7 +4168,7 @@ def two_wastes(rng, d):
         raise Degenerate
     still = lambda T: f"By then A is down to {sf(a0 / 2 ** (T / ha), 2)} units and B to {sf(b0 / 2 ** (T / hb), 2)}."
     if rng.random() < 0.5:
-        return num(rng, f"A drum of waste holds isotope A, with a half-life of {ha} years and an activity of {a0} units, and isotope B, with a half-life of {hb} years and an activity of {b0} units. After how long will the two have the same activity?", t,
+        return shown(rng, f"A drum of waste holds isotope A, with a half-life of {ha} years and an activity of {a0} units, and isotope B, with a half-life of {hb} years and an activity of {b0} units. After how long will the two have the same activity?", t,
                    [(k * hb, f"That is when B has fallen to {a0}. A has fallen too."), (k * ha, "That uses only the half-life of A."), (ha, "That is one half-life of A."), (t * 1.5, still(t * 1.5)), (t / 2 if abs(t / 2 - k * hb) > 0.05 * t else None, still(t / 2)), (2 * t, still(2 * t)), ((ha + hb) / 2 * k if abs((ha + hb) / 2 * k - t) > 1 else None, "The two decay side by side, each at its own rate.")],
                    f"After {t:.0f} years A has gone through {t / ha:g} half-li{'fe' if t / ha == 1 else 'ves'} and B through {t / hb:g}: {a0} ÷ 2{sup(int(t / ha)) if t / ha == int(t / ha) else ''} = {a0 / 2 ** (t / ha):.3g} and {b0} ÷ 2{sup(int(t / hb))} = {b0 / 2 ** (t / hb):.3g}.", None, u("years"), **ENV)
     n = rng.choice([1, 2, 3])
@@ -4164,7 +4178,7 @@ def two_wastes(rng, d):
     tot = a0 / 2 ** n + b0 / 2 ** (T / hb)
     pct = 100 * tot / (a0 + b0)
     f = lambda v: f"{sf(v, 2)}%"
-    return num(rng, f"A drum of waste holds isotope A, with a half-life of {ha} years and an activity of {a0} units, and isotope B, with a half-life of {hb} years and an activity of {b0} units. What percent of the total activity is left after {T} years?", pct,
+    return shown(rng, f"A drum of waste holds isotope A, with a half-life of {ha} years and an activity of {a0} units, and isotope B, with a half-life of {hb} years and an activity of {b0} units. What percent of the total activity is left after {T} years?", pct,
                [(100 / 2 ** n, "That is the share of A that is left. B decays faster."), (100 / 2 ** (T / hb), "That is the share of B that is left. A decays more slowly."), ((100 / 2 ** n + 100 / 2 ** (T / hb)) / 2, "The two did not start with the same activity, so weight each by its amount."), (tot if tot < 100 else None, "That is the activity in units; divide by the total at the start."), (100 / 2 ** (T / ((ha + hb) / 2)), "The half-lives cannot be averaged; follow each isotope by itself."), (100 - pct, "That is the percent that has decayed."), (pct * 1.6, None)],
                f"A: {a0} ÷ 2{sup(n)} = {a0 / 2 ** n:g}. B: {b0} ÷ 2{sup(int(T / hb))} = {b0 / 2 ** (T / hb):g}. Together {tot:g} of {a0 + b0}, or {f(pct)}.", None, f, gap=0.06, check=lambda v: f"{f(v)} of the {a0 + b0} units at the start is {n3(v / 100 * (a0 + b0))} units. Isotope A has {a0 / 2 ** n:g} left and B {b0 / 2 ** (T / hb):g}.", **ENV)
 
@@ -4185,14 +4199,14 @@ def two_filters(rng, d):
     if rng.random() < 0.45:
         x = 100 - (100 - a) * (100 - b) / 100
         f = lambda v: f"{dec(v, 1)}%"
-        return num(rng, f"The gas from a smelter passes through one device that removes {a}% of the soot and then through a second that removes {b}% of the soot that reaches it. What percent of the soot is removed in all?", x,
+        return shown(rng, f"The gas from a smelter passes through one device that removes {a}% of the soot and then through a second that removes {b}% of the soot that reaches it. What percent of the soot is removed in all?", x,
                    [((a + b) / 2, "The devices work one after the other, so the total is more than either alone."), (a * b / 100, "Multiply the shares that get through, not the shares that are removed."), (a + b if a + b < 100 else 100, "The second device works only on what the first lets through."), (max(a, b), "Both devices remove some."), (100 - x, "That is the percent that gets through."), (b + (100 - b) / 3 if abs(b + (100 - b) / 3 - x) > 2 else None, None), (a * 0.9, None)],
                    f"{100 - a}% gets through the first device, and {100 - b}% of that through the second: {100 - a}% × {(100 - b) / 100:g} = {dec(100 - x, 1)}%. So {f(x)} is removed.", None, f, gap=0.01, check=lambda v: f"That would let {n3(100 - v)}% of the soot through. The first device passes {100 - a}% of it, and the second {100 - b}% of what is left.", **ENV)
     limit = out * (100 - a) / 100 * (100 - b) / 100
     if limit != int(limit):
         raise Degenerate
     f = lambda v: f"{dec(v, 1)}%"
-    return num(rng, f"A smelter makes {out:,} kg of soot a day. A filter already removes {a}% of it. A new rule allows it to give off {limit:.0f} kg a day. What percent of the soot that reaches it must a second device, placed after the first, remove?", b,
+    return shown(rng, f"A smelter makes {out:,} kg of soot a day. A filter already removes {a}% of it. A new rule allows it to give off {limit:.0f} kg a day. What percent of the soot that reaches it must a second device, placed after the first, remove?", b,
                [(100 - 100 * limit / out, "That is the percent that the two together must remove."), (100 - b, "That is the percent that may pass through the second device."), (100 * limit / out, "That is the percent of all the soot that may be given off."), (a, "The second device need not match the first."), (100 - 100 * limit / out - a if 100 - 100 * limit / out - a > 1 else None, "The percents do not subtract: the second device works on the soot that is left."), (b * 0.8, None), (b + (100 - b) / 2, None)],
                f"The first device lets through {out:,} × {(100 - a) / 100:g} = {out * (100 - a) / 100:g} kg. Of that, {limit:.0f} kg may pass: {limit:.0f} ÷ {out * (100 - a) / 100:g} = {100 - b}%, so {f(b)} must be removed.", None, f, gap=0.015, check=lambda v: f"Removing {f(v)} of the {out * (100 - a) / 100:g} kg that reaches it, the second device would let {n3(out * (100 - a) / 100 * (100 - v) / 100)} kg through. The rule allows {limit:.0f} kg.", **ENV)
 
@@ -4216,7 +4230,7 @@ def acid_in_the_lake(rng, d):
     x = 10 ** (p0 - p1)
     if rng.random() < 0.5:
         g = lambda v: f"About {round(v):,} times as many" if v > 1.8 else f"About {sf(v, 2)} times as many"
-        return num(rng, f"The pH of a lake fell from {p0} to {p1} after years of acid rain. How many hydrogen ions does each liter hold now, compared with before?", x,
+        return shown(rng, f"The pH of a lake fell from {p0} to {p1} after years of acid rain. How many hydrogen ions does each liter hold now, compared with before?", x,
                    [(p0 / p1, "The pH scale is not a simple scale: each step of 1 is a factor of 10."), (1 + p0 - p1, "Each step of 1 in pH is a factor of 10, not one more."), (10 * (p0 - p1) if abs(10 * (p0 - p1) - x) > 1 else None, "Raise 10 to the change in pH; do not multiply."), (5, None), (x * 10, None), (x / 5 if x > 15 else 100, None), (x * 3, None)],
                    f"The pH fell by {p0 - p1:.1f}, and 10 raised to the power {p0 - p1:.1f} is about {round(x)}. A lower pH means more hydrogen ions.", None, g, gap=0.15, check=lambda v: f"{g(v)} hydrogen ions goes with a fall in pH of {math.log10(v):.1f}. Here it fell by {p0 - p1:.1f}.", **ENV)
     dp = round(p0 - p1, 1)
@@ -4249,7 +4263,7 @@ def safe_to_drink(rng, d):
     child, cl = rng.choice([(10, 1), (20, 1), (15, 1)])
     dose = c * cl / child
     if rng.random() < 0.55:
-        return num(rng, f"The highest daily dose of a chemical that did no harm to rats was {noael} mg for each kilogram of body mass. To be safe, the limit for people is set at 1/{sf_} of that. What is the highest concentration in drinking water that keeps a {m} kg adult who drinks {L:g} L a day within the limit?", lim,
+        return shown(rng, f"The highest daily dose of a chemical that did no harm to rats was {noael} mg for each kilogram of body mass. To be safe, the limit for people is set at 1/{sf_} of that. What is the highest concentration in drinking water that keeps a {m} kg adult who drinks {L:g} L a day within the limit?", lim,
                    [(noael * m / L, f"The limit for people is 1/{sf_} of the dose for rats."), (noael / sf_ * m, "That is the dose for a day, in milligrams; divide by the liters drunk."), (noael / sf_ / L, "The dose is for each kilogram of body mass."), (noael / sf_ * m * L, "Divide by the liters drunk; do not multiply."), (noael / sf_, "That is the dose for each kilogram, not a concentration."), (lim / 10, None), (lim * 1.7, None)],
                    f"The limit is {noael / sf_:g} mg/kg a day, or {noael / sf_ * m:g} mg for {m} kg. In {L:g} L of water that is {f(lim)}.", None, f, est=130, check=lambda v: f"At {f(v)}, {L:g} L would bring {n3(v * L)} mg a day. The limit for {m} kg is {noael / sf_ * m:g} mg.", **ENV)
     a_dose = c * L / m
@@ -4257,7 +4271,7 @@ def safe_to_drink(rng, d):
     if abs(ratio - 1) < 0.2:
         raise Degenerate
     g = lambda v: f"{sf(v, 2)} times as large"
-    return num(rng, f"Drinking water holds {c:g} mg/L of a chemical. A {m} kg adult drinks {L:g} L a day, and a {child} kg child {cl} L. How large is the child's dose for each kilogram of body mass, compared with the adult's?", ratio,
+    return shown(rng, f"Drinking water holds {c:g} mg/L of a chemical. A {m} kg adult drinks {L:g} L a day, and a {child} kg child {cl} L. How large is the child's dose for each kilogram of body mass, compared with the adult's?", ratio,
                [(m / child, "The child also drinks less water."), (cl / L, "The dose is spread over a smaller body."), (1 / ratio, "The ratio is upside down: the child's dose is the larger one."), (child / m, "A smaller body makes the dose for each kilogram larger."), (L * m / child / cl, "The child drinks less than the adult, which lowers the ratio."), (1.0, "The concentration is the same, but the dose for each kilogram is not."), (ratio * 1.4 if abs(ratio * 1.4 - m / child) > 0.4 else None, None)],
                f"Child: {c:g} × {cl} ÷ {child} = {sf(dose, 2)} mg/kg. Adult: {c:g} × {L:g} ÷ {m} = {sf(a_dose, 2)} mg/kg. The ratio is {sf(ratio, 2)}; the concentration cancels out.", None, g, gap=0.06, check=lambda v: f"That would make the child's dose {n3(v * a_dose)} mg/kg. It is {sf(dose, 2)} mg/kg, against {sf(a_dose, 2)} for the adult.", **ENV)
 
@@ -4268,7 +4282,7 @@ def river_and_outfall(rng, d):
     mix = (Q * cr + q * ce) / (Q + q)
     f = lambda v: f"{sf(v, 2)} mg/L"
     if rng.random() < 0.5:
-        return num(rng, f"A river carries {Q} m³ of water a second with {cr:g} mg/L of nitrate. A sewage plant adds {q} m³ a second with {ce} mg/L. What is the concentration in the river once the two have mixed?", mix,
+        return shown(rng, f"A river carries {Q} m³ of water a second with {cr:g} mg/L of nitrate. A sewage plant adds {q} m³ a second with {ce} mg/L. What is the concentration in the river once the two have mixed?", mix,
                    [((cr + ce) / 2, "The two flows are not the same size."), (cr + ce, "The sewage is diluted by the river."), (cr + ce * q / Q if abs(cr + ce * q / Q - mix) > 0.06 * mix else None, "Divide by the whole flow after mixing."), (q * ce / (Q + q), "The river carried some nitrate already."), ((Q * ce + q * cr) / (Q + q), "The two flows are switched."), (mix * 1.7, None), (mix / 2, None)],
                    f"Each second the river brings {Q} × {cr:g} = {Q * cr:g} g and the plant {q} × {ce} = {q * ce} g. Together {Q * cr + q * ce:g} g in {Q + q} m³: {f(mix)}.", None, f, check=lambda v: f"At {f(v)}, the {Q + q} m³ passing each second would hold {n3(v * (Q + q))} g of nitrate. The river and the plant bring {Q * cr + q * ce:g} g.", **ENV)
     f = lambda v: f"{n3(v)} mg/L"                            # a limit must not be rounded up to two figures
@@ -4278,7 +4292,7 @@ def river_and_outfall(rng, d):
     ans = (lim * (Q + q) - Q * cr) / q
     if ans >= ce * 0.95:
         raise Degenerate
-    return num(rng, f"A river carries {Q} m³ of water a second with {cr:g} mg/L of nitrate. A sewage plant adds {q} m³ a second. A rule says that the river may hold no more than {lim:g} mg/L after the two have mixed. What is the highest concentration that the plant's water may have?", ans,
+    return shown(rng, f"A river carries {Q} m³ of water a second with {cr:g} mg/L of nitrate. A sewage plant adds {q} m³ a second. A rule says that the river may hold no more than {lim:g} mg/L after the two have mixed. What is the highest concentration that the plant's water may have?", ans,
                [(lim, "The river dilutes the plant's water, so it may be stronger than that."), (lim * (Q + q) / q, "The river brings some nitrate of its own."), ((lim - cr) * Q / q if abs((lim - cr) * Q / q - ans) > 0.05 * ans else None, "The plant's water must itself be brought down to the limit too: count the whole flow."), (lim - cr, "That is the rise that is allowed in the river, not the concentration in the plant's water."), (lim + cr, None), (ans * 1.5, None), (ans / 2, None)],
                f"The mixed water may carry {lim:g} × {Q + q} = {lim * (Q + q):g} g each second. The river brings {Q * cr:g} g, which leaves {lim * (Q + q) - Q * cr:g} g for the plant's {q} m³: {f(ans)}.", None, f, est=130, check=lambda v: f"With {f(v)} in the plant's water, the mixed river would hold {n3((Q * cr + q * v) / (Q + q))} mg/L, " + (f"over the limit of {lim:g}." if v > ans else f"and {lim:g} is allowed."), **ENV)
 
@@ -4290,7 +4304,7 @@ def years_of_landfill(rng, d):
     cut = rng.choice([20, 25, 40, 50, 60])
     y1 = y0 / (1 - cut / 100)
     if rng.random() < 0.5:
-        return num(rng, f"At the present rate, a city's landfill will be full in {y0} years. If the city begins now to recycle and compost {cut}% of what it buries, how much longer will the landfill last than under the old plan?", y1 - y0,
+        return shown(rng, f"At the present rate, a city's landfill will be full in {y0} years. If the city begins now to recycle and compost {cut}% of what it buries, how much longer will the landfill last than under the old plan?", y1 - y0,
                    [(y1, "That is how long it will last in all."), (y0 * cut / 100, f"Burying {cut}% less each year stretches the time by more than {cut}%."), (y0, "That would hold only if the waste were cut in half."), (y0 * (1 - cut / 100), "Less waste makes the landfill last longer."), (y0 / (cut / 100) - y0 if cut != 50 else None, f"{100 - cut}% is still buried."), ((y1 - y0) * 1.5, None), ((y1 - y0) / 2, None)] if cut != 50 else
                    [(y1, "That is how long it will last in all."), (y0 * cut / 100, f"Burying {cut}% less each year stretches the time by more than {cut}%."), (y0 * 1.5, None), (y0 * 0.75, None), (y0 / 3, None), (y0 * 3, None)],
                    f"With {100 - cut}% of the waste still buried each year, the space lasts {y0} ÷ {(100 - cut) / 100:g} = {y1:.3g} years, which is {y1 - y0:.3g} years more.", None, u("years"), check=lambda w_: f"That makes {n3(y0 + w_)} years in all. At {100 - cut}% of the present rate, the city would by then have buried what now takes {n3((y0 + w_) * (100 - cut) / 100)} years, and there is room for {y0}.", **ENV)
@@ -4300,7 +4314,7 @@ def years_of_landfill(rng, d):
     f = lambda v: f"About {sf(v, 2)} years"
     if not 5 < t < 90:
         raise Degenerate
-    return num(rng, f"Each of the {pop:,} people of a city throws away {per:g} kg of waste a day, and {cut}% of it is recycled or composted. The rest goes to a landfill with {space} million m³ of space left, where a cubic meter holds {dens:g} t. How long will the landfill last?", t,
+    return shown(rng, f"Each of the {pop:,} people of a city throws away {per:g} kg of waste a day, and {cut}% of it is recycled or composted. The rest goes to a landfill with {space} million m³ of space left, where a cubic meter holds {dens:g} t. How long will the landfill last?", t,
                [(space * 1e6 * dens / yr, "Only part of the waste is buried."), (space * 1e6 * dens / (yr * cut / 100), f"{cut}% is what is not buried."), (space * 1e6 / (yr * (1 - cut / 100)), f"A cubic meter holds {dens:g} t, not 1 t."), (space * 1e6 / dens / (yr * (1 - cut / 100)), "Multiply the space by the mass that each cubic meter holds."), (t * 1.6, None), (t / 10, None), (t / 1.8, None)],
                f"Buried each year: {pop:,} × {per:g} × 365 × {1 - cut / 100:g} ÷ 1,000 = {yr * (1 - cut / 100):,.0f} t. The space holds {space * 1e6 * dens:,.0f} t, so it lasts {f(t)[0].lower() + f(t)[1:]}.", None, f, gap=0.08, est=140, check=lambda v: f"In {n3(v)} years the city would bury {n3(v * yr * (1 - cut / 100) / 1e6)} million t. The space holds {n3(space * dens)} million t.", **ENV)
 
@@ -4344,7 +4358,7 @@ def parts_per_million(rng, d):
     t = (goal - c0) / rise
     f = lambda v: f"About {v:.0f} years"
     if rng.random() < 0.6:
-        return num(rng, f"The air holds {c0} ppm of carbon dioxide. People give off {E} billion tons of it a year, about half of which stays in the air. It takes 7.8 billion tons to raise the concentration by 1 ppm. If emissions stay the same, how long until the air holds {goal} ppm?", t,
+        return shown(rng, f"The air holds {c0} ppm of carbon dioxide. People give off {E} billion tons of it a year, about half of which stays in the air. It takes 7.8 billion tons to raise the concentration by 1 ppm. If emissions stay the same, how long until the air holds {goal} ppm?", t,
                    [((goal - c0) / (E / gt), "Only about half of the emissions stay in the air."), (goal / rise, "The air holds much carbon dioxide already; find the rise that is needed."), ((goal - c0) * gt / E * 4, "That takes half of the emissions twice. Half stays in the air, not a quarter."), ((goal - c0) / (E * 0.5), "It takes 7.8 billion tons to raise the concentration by 1 ppm."), (goal - c0, "The rise is not 1 ppm a year."), (t * 1.5, None), (t / 1.5, None)],
                    f"Each year {E} × 0.5 = {E / 2:g} billion tons stays in the air, which raises the concentration by {E / 2:g} ÷ 7.8 = {rise:.2f} ppm. {goal - c0} ÷ {rise:.2f} ≈ {t:.0f} years.", None, f, gap=0.08, est=130, check=lambda v: f"In {n3(v)} years the air would gain {rise:.2f} × {n3(v)} = {n3(rise * v)} ppm. It takes {goal - c0} ppm to reach {goal}.", **ENV)
     want = rng.choice([25, 40, 50])
@@ -4352,7 +4366,7 @@ def parts_per_million(rng, d):
     if Emax > 0.92 * E or Emax < 8:
         raise Degenerate
     g = lambda v: f"About {v:.0f} billion tons a year"
-    return num(rng, f"The air holds {c0} ppm of carbon dioxide. About half of what people give off stays in the air, and it takes 7.8 billion tons to raise the concentration by 1 ppm. What yearly emissions would bring the air to {goal} ppm in {want} years?", Emax,
+    return shown(rng, f"The air holds {c0} ppm of carbon dioxide. About half of what people give off stays in the air, and it takes 7.8 billion tons to raise the concentration by 1 ppm. What yearly emissions would bring the air to {goal} ppm in {want} years?", Emax,
                [((goal - c0) / want * gt, "Only about half of the emissions stay in the air, so twice as much can be given off."), ((goal - c0) / want * gt * 0.5, "Half of the emissions stay in the air: divide by 0.5; do not multiply."), (Emax * 2.2, None), (goal * gt / 0.5 / want, "Use the rise in concentration, not the final value."), (Emax * 1.5, None), (Emax / 1.5, None), ((goal - c0), "That is the rise in ppm.")],
                f"The rise is {goal - c0} ppm in {want} years, or {(goal - c0) / want:g} ppm a year. That is {(goal - c0) / want:g} × 7.8 = {(goal - c0) / want * gt:.3g} billion tons staying in the air, half of what is given off: about {Emax:.0f} billion tons.", None, g, gap=0.08, est=130, check=lambda v: f"Half of {v:.0f} billion tons a year, over {want} years, would raise the air by {v * 0.5 / gt * want:.0f} ppm. The rise is {goal - c0} ppm.", **ENV)
 
@@ -4363,14 +4377,14 @@ def leaky_gas(rng, d):
     be = (coal - gas) / gwp                                   # kg methane leaked per MWh
     f = lambda v: f"{sf(v, 2)} kg"
     if rng.random() < 0.5:
-        return num(rng, f"For each megawatt-hour of electricity, a coal plant gives off {coal:,} kg of carbon dioxide and a gas plant {gas} kg. Some of the gas, which is methane, leaks before it reaches the plant. Over 100 years, 1 kg of methane warms the climate as much as {gwp} kg of carbon dioxide. How much methane would have to leak for each megawatt-hour to cancel the climate advantage of gas?", be,
+        return shown(rng, f"For each megawatt-hour of electricity, a coal plant gives off {coal:,} kg of carbon dioxide and a gas plant {gas} kg. Some of the gas, which is methane, leaks before it reaches the plant. Over 100 years, 1 kg of methane warms the climate as much as {gwp} kg of carbon dioxide. How much methane would have to leak for each megawatt-hour to cancel the climate advantage of gas?", be,
                    [(coal / gwp, "The gas plant gives off carbon dioxide too."), (coal - gas, "That is in kilograms of carbon dioxide. Methane is far stronger."), (gas / gwp, "Compare the leak with the difference between the two plants."), ((coal - gas) * gwp / 1000 if abs((coal - gas) * gwp / 1000 - be) > 2 else None, "Divide by the strength of methane; do not multiply."), ((coal + gas) / gwp, "Subtract the emissions of the gas plant; do not add them."), (be * 1.7, None), (be / 2, None)],
                    f"Gas saves {coal:,} − {gas} = {coal - gas} kg of carbon dioxide. Leaked methane with the same effect: {coal - gas} ÷ {gwp} = {f(be)}.", None, f, est=130, check=lambda v: f"A leak of {f(v)} counts as {n3(v * gwp)} kg of carbon dioxide and brings gas to {n3(gas + v * gwp)} kg. Coal stands at {coal:,} kg.", **ENV)
     leak = rng.choice([v for v in (2, 4, 5, 6, 8, 10) if v < be * 0.92])
     tot = gas + leak * gwp
     cut = 100 * (coal - tot) / coal
     g = lambda v: f"{v:.0f}%"
-    return num(rng, f"For each megawatt-hour of electricity, a coal plant gives off {coal:,} kg of carbon dioxide and a gas plant {gas} kg, and {leak} kg of methane leaks on the way to the gas plant. Over 100 years, 1 kg of methane warms the climate as much as {gwp} kg of carbon dioxide. By what percent does a change from coal to gas lower the effect on the climate?", cut,
+    return shown(rng, f"For each megawatt-hour of electricity, a coal plant gives off {coal:,} kg of carbon dioxide and a gas plant {gas} kg, and {leak} kg of methane leaks on the way to the gas plant. Over 100 years, 1 kg of methane warms the climate as much as {gwp} kg of carbon dioxide. By what percent does a change from coal to gas lower the effect on the climate?", cut,
                [(100 * (coal - gas) / coal, "That leaves out the methane that leaks."), (100 * tot / coal, "That is the share of the effect that remains."), (100 * (coal - gas - leak) / coal if abs(100 * (coal - gas - leak) / coal - 100 * (coal - gas) / coal) > 3 else None, f"Each kilogram of methane counts as {gwp} kg of carbon dioxide."), (100 * (coal - tot) / tot if (coal - tot) / tot < 1 else None, "Divide by the emissions of the coal plant, where the change begins."), (100 * leak * gwp / coal, "That is the effect of the leak alone."), (cut * 1.4, None), (cut / 2, None)],
                f"The leak counts as {leak} × {gwp} = {leak * gwp} kg of carbon dioxide, so gas comes to {tot} kg. ({coal:,} − {tot}) ÷ {coal:,} = {g(cut)}.", None, g, gap=0.05, est=130, check=lambda v: f"A cut of {g(v)} would bring the effect to {n3(coal * (1 - v / 100))} kg. Gas with its leak comes to {gas} + {leak} × {gwp} = {tot} kg.", **ENV)
 
@@ -4382,7 +4396,7 @@ def which_ice(rng, d):
     rise = L / 360
     f = lambda v: f"About {sf(v, 2)} mm"
     if rng.random() < 0.6:
-        return num(rng, f"In one year, {L} billion tons of ice melts from ice sheets on land, and {S} billion tons of sea ice that was floating melts as well. It takes about 360 billion tons of water to raise the level of the ocean by 1 mm. By how much does the melting raise the sea level?", rise,
+        return shown(rng, f"In one year, {L} billion tons of ice melts from ice sheets on land, and {S} billion tons of sea ice that was floating melts as well. It takes about 360 billion tons of water to raise the level of the ocean by 1 mm. By how much does the melting raise the sea level?", rise,
                    [((L + S) / 360, "Floating ice already pushes aside its own weight of water, so it adds almost nothing when it melts."), (S / 360, "Floating ice adds almost nothing. The ice on land does."), (abs(L - S) / 360, "Melting sea ice does not take water away from the ocean."), (360 / L, "Divide the mass of water added by the mass needed for 1 mm."), (rise * 2, None), (rise / 2 if abs(rise / 2 - S / 360) > 0.04 else None, None), (L / 100, None)],
                    f"Floating ice displaces its own weight of water, so its melting hardly changes the level. The ice from land adds {L} ÷ 360 = {rise:.2f} mm.", None, f, gap=0.06, check=lambda v: f"Raising the ocean by {sf(v, 2)} mm takes {n3(360 * v)} billion tons of water. The ice on land gives {L} billion.", **ENV)
     return grid(rng, "Suppose that all of the sea ice of the Arctic Ocean melted in one summer, and no ice on land did. What would happen to the sea level and to the warming of the region?", ("The level would hardly change", "The level would rise by several meters"), ("the darker water would take in more sunlight", "the melting would keep the region cool for years"),
@@ -4397,16 +4411,16 @@ def spreading_vine(rng, d):
     if abs(t * 2 - round(t * 2)) > 1e-9:
         raise Degenerate
     if rng.random() < 0.5:
-        return num(rng, f"An invasive vine covers a roughly circular area and spreads outward by {v} km a year in every direction. It now reaches {r0} km from its center. How long will it take to cover {k * k} times its present area?", t,
+        return shown(rng, f"An invasive vine covers a roughly circular area and spreads outward by {v} km a year in every direction. It now reaches {r0} km from its center. How long will it take to cover {k * k} times its present area?", t,
                    [(r0 * (k * k - 1) / v, "The area grows as the square of the distance from the center."), (r0 * k / v, f"It already reaches {r0} km."), (k * k, "The area does not grow by the same amount each year."), (t * 2, None), (t / 2, None), (r0 * k * k / v, None)],
                    f"The area goes as the square of the radius, so the radius must grow {k} times, from {r0} to {r0 * k} km. At {v} km a year that takes {t:g} year{'s' if t != 1 else ''}.", None, u("years"), check=lambda w: f"In {n3(w)} years the vine will reach {n3(r0 + v * w)} km, {n3((r0 + v * w) / r0)} times as far as now, and cover {n3(((r0 + v * w) / r0) ** 2)} times the area.", **ENV)
     back = rng.choice([2, 3, 4, 5])
     r1 = r0 + v * back
     ratio = (r1 / r0) ** 2
-    g = lambda x: f"{sf(x, 3) if x >= 10 else sf(x, 2)} times as much"
-    return num(rng, f"An invasive vine covers a roughly circular area and spreads outward by {v} km a year in every direction. It now reaches {r0} km from its center. Removing it costs the same for each square kilometer. How much will it cost to remove the vine if the work is put off for {back} years, compared with now?", ratio,
+    g = lambda x: f"{n3(x) if x >= 10 else sf(x, 2)} times as much"
+    return shown(rng, f"An invasive vine covers a roughly circular area and spreads outward by {v} km a year in every direction. It now reaches {r0} km from its center. Removing it costs the same for each square kilometer. How much will it cost to remove the vine if the work is put off for {back} years, compared with now?", ratio,
                [(r1 / r0, "The cost goes with the area, which grows as the square of the distance."), (back, "The cost goes with the area, which does not grow evenly with time."), (1 + v * back / r0 * 2 if abs(1 + 2 * v * back / r0 - ratio) > 0.4 else None, None), (2 * ratio, None), ((v * back / r0) ** 2 if v * back != r0 else None, "Add the distance it reaches now."), (ratio / 2, None), (ratio * 1.5, None), (back ** 2 if abs(back ** 2 - ratio) > 0.3 else None, None)],
-               f"In {back} years it will reach {r0} + {v} × {back} = {r1} km. The area goes as the square: ({r1}/{r0})² = {sf(ratio, 3)}.", None, g, gap=0.05, check=lambda w: f"That would be the cost at {n3(r0 * math.sqrt(w))} km from the center. In {back} years the vine will reach {r1} km.", **ENV)
+               f"In {back} years it will reach {r0} + {v} × {back} = {r1} km. The area goes as the square: ({r1}/{r0})² {'=' if float(n3(ratio)) == ratio else '≈'} {n3(ratio)}.", None, g, gap=0.05, check=lambda w: f"That would be the cost at {n3(r0 * math.sqrt(w))} km from the center. In {back} years the vine will reach {r1} km.", **ENV)
 
 
 GLOBAL_CHOICES = [
@@ -4438,7 +4452,7 @@ def total_and_each(rng, d):
         a, b = b, a
     new = pop[a] * per[b]
     f = lambda v: f"{v:,.0f} million t"
-    return num(rng, f"If the people of {names[a]} came to give off as much carbon dioxide each as the people of {names[b]} do now, by how much would the total emissions of {names[a]} fall?", tot[a] - new,
+    return shown(rng, f"If the people of {names[a]} came to give off as much carbon dioxide each as the people of {names[b]} do now, by how much would the total emissions of {names[a]} fall?", tot[a] - new,
                [(new, "That is the new total, not the fall."), (abs(tot[a] - tot[b]), "The two countries do not have the same number of people."), (tot[a], "Some emissions would remain."), ((per[a] - per[b]) * pop[b], f"Multiply by the population of {names[a]}."), ((tot[a] - new) * 1.4, None), ((tot[a] - new) / 2, None)],
                f"{names[a]}: {tot[a]:,g} ÷ {pop[a]} = {per[a]:g} t each. {names[b]}: {tot[b]:,g} ÷ {pop[b]} = {per[b]:g} t each. At the lower figure {names[a]} would give off {pop[a]} × {per[b]:g} = {new:,g} million t, a fall of {f(tot[a] - new)}.", stim, f, est=130, check=lambda v: f"That fall would leave {n3(tot[a] - v)} million t, or {n3((tot[a] - v) / pop[a])} t for each person in {names[a]}. In {names[b]} it is {per[b]:g} t.", **ENV)
 
@@ -4455,7 +4469,7 @@ def lines_that_cross(rng, d):
     f = lambda v: f"{v:.0f}"
     Y = 2015 + x
     if rng.random() < 0.65:
-        return num(rng, f"If both trends in the table go on in straight lines, in what year will the two figures be equal?", Y,
+        return shown(rng, f"If both trends in the table go on in straight lines, in what year will the two figures be equal?", Y,
                    [(2025 + x, "Count from 2015, the first year in the table."), (2015 + (a0 - b0) / abs(a1) if (a0 - b0) / abs(a1) < 150 else None, "Both figures change, so the gap closes faster than that."), (2015 + (a0 - b0) / b1 if (a0 - b0) / b1 < 150 else None, "Both figures change, so the gap closes faster than that."), (2015 + a0 / abs(a1) if a0 / abs(a1) < 150 else None, f"That is when the first figure would reach zero."), (Y - 6, None), (Y + 7, None), (Y - 12 if Y - 12 > 2026 else None, None)],
                    f"In 2015 the gap is {a0} − {b0} = {a0 - b0}. Each year the first figure falls by {-a1} and the second rises by {b1}, so the gap closes by {b1 - a1} a year. {a0 - b0} ÷ {b1 - a1} = {x:.0f} years after 2015: {f(Y)}.", stim, f, gap=0.0005, years=True, check=lambda v: f"In {f(v)} the first figure would be {a0 + a1 * round(v - 2015)} and the second {b0 + b1 * round(v - 2015)}: " + ("still apart." if v < Y else "they have crossed already."), **ENV)
     t = rng.choice([15, 20])
@@ -4464,7 +4478,7 @@ def lines_that_cross(rng, d):
     if a <= 5:
         raise Degenerate
     p = 100 * b / (a + b)
-    return num(rng, f"If both trends in the table go on in straight lines, what percent of the two together will {nm[1].lower()} make up in {2015 + t}?", p,
+    return shown(rng, f"If both trends in the table go on in straight lines, what percent of the two together will {nm[1].lower()} make up in {2015 + t}?", p,
                [(100 * (b0 + 10 * b1) / (a0 + 10 * a1 + b0 + 10 * b1), "That is for 2025, the last year in the table."), (100 * b / a if b < a else None, "Divide by the two together."), (100 * a / (a + b), f"That is the share of {nm[0].lower()}."), (100 * b / a0, "Divide by the two together in the same year."), (p * 1.35 if p < 70 else None, None), (p * 0.7, None)],
                f"In {2015 + t}: {nm[0].lower()} {a0} − {-a1} × {t} = {a}, and {nm[1].lower()} {b0} + {b1} × {t} = {b}. {b} ÷ {a + b} = {s_(p)}.", stim, s_, gap=0.05, years=True, check=lambda v: f"In {2015 + t} the two make {a} + {b} = {a + b}. {s_(v)} of that would be {n3(v / 100 * (a + b))}, and {nm[1].lower()} will be at {b}.", **ENV)
 
@@ -4490,10 +4504,10 @@ hard("apes",
      ("env_biodiversity", four_islands, 1), ("env_biodiversity", shrinking_habitat, 1), ("env_biodiversity", resistant_few, 1),
      ("env_populations", when_equal, 1), ("env_populations", with_migration, 1), ("env_populations", momentum_of_youth, 1), ("env_populations", life_table, 1), ("env_populations", crowding_or_weather, 1),
      ("env_earth", over_the_mountain, 1), ("env_earth", soil_in_a_jar, 1), ("env_earth", paved_watershed, 1), ("env_earth", losing_ground, 1),
-     ("env_agriculture", switch_irrigation, 1), ("env_agriculture", survivors_of_the_spray, 1), ("env_agriculture", grain_for_meat, 1), ("env_agriculture", tradeoff(FARM_CHOICES), 1),
-     ("env_land", best_catch, 1), ("env_land", falling_water_table, 1), ("env_land", footprint, 1), ("env_land", tradeoff(LAND_CHOICES), 1),
-     ("env_energy", bulbs_that_pay, 1), ("env_energy", roof_of_panels, 1), ("env_energy", coal_for_a_day, 1), ("env_energy", heat_two_ways, 1), ("env_energy", two_wastes, 1), ("env_energy", tradeoff(ENERGY_CHOICES), 1),
-     ("env_air", two_filters, 1), ("env_air", smog_chamber, 1), ("env_air", acid_in_the_lake, 1), ("env_air", tradeoff(AIR_CHOICES), 1),
-     ("env_pollution", safe_to_drink, 1), ("env_pollution", river_and_outfall, 1), ("env_pollution", years_of_landfill, 1), ("env_pollution", up_and_down_stream, 1), ("env_pollution", tradeoff(WASTE_CHOICES), 1),
-     ("env_global", parts_per_million, 1), ("env_global", leaky_gas, 1), ("env_global", which_ice, 1), ("env_global", spreading_vine, 1), ("env_global", tradeoff(GLOBAL_CHOICES), 1),
+     ("env_agriculture", switch_irrigation, 1), ("env_agriculture", survivors_of_the_spray, 1), ("env_agriculture", grain_for_meat, 1), ("env_agriculture", tradeoff("farm", FARM_CHOICES), 1),
+     ("env_land", best_catch, 1), ("env_land", falling_water_table, 1), ("env_land", footprint, 1), ("env_land", tradeoff("land", LAND_CHOICES), 1),
+     ("env_energy", bulbs_that_pay, 1), ("env_energy", roof_of_panels, 1), ("env_energy", coal_for_a_day, 1), ("env_energy", heat_two_ways, 1), ("env_energy", two_wastes, 1), ("env_energy", tradeoff("energy", ENERGY_CHOICES), 1),
+     ("env_air", two_filters, 1), ("env_air", smog_chamber, 1), ("env_air", acid_in_the_lake, 1), ("env_air", tradeoff("air", AIR_CHOICES), 1),
+     ("env_pollution", safe_to_drink, 1), ("env_pollution", river_and_outfall, 1), ("env_pollution", years_of_landfill, 1), ("env_pollution", up_and_down_stream, 1), ("env_pollution", tradeoff("waste", WASTE_CHOICES), 1),
+     ("env_global", parts_per_million, 1), ("env_global", leaky_gas, 1), ("env_global", which_ice, 1), ("env_global", spreading_vine, 1), ("env_global", tradeoff("global", GLOBAL_CHOICES), 1),
      ("env_data", total_and_each, 1), ("env_data", lines_that_cross, 1), ("env_data", mend_the_study, 1))
