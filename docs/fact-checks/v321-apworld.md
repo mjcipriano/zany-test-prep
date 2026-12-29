@@ -123,8 +123,10 @@ Notes on single texts:
 | caracas-1989 | took office February 2, terms announced February 16, riots February 27; 277 dead by the official count | W: Caracazo | confirmed |
 | two-ways-to-say-no | about 40,000 marchers; Weibo opened August 14, 2009; Facebook blocked in China in 2009 | W: 1999 Seattle WTO protests; W: Weibo; W: Censorship of Facebook | confirmed |
 
-Not looked up, and so resting on the writer's knowledge: that letters to India once took months and a telegram less than a day; what the marchers in Seattle wore and which trade rulings they named; China as the main backer of the Khmer Rouge; and the general statements in the explanations that say why a
-wrong answer fails.
+Looked up afterwards (December 29, 2026): the inflation of the Yuan notes (W: Jiaochao); the Soviet proposal of 1958 and the American who led the smallpox campaign (W: Viktor Zhdanov; W: Donald Henderson); China as the source of at
+least 90 percent of the aid to the Khmer Rouge (W: Khmer Rouge); sea turtle costumes and the ruling on shrimp and turtles (W: 1999 Seattle WTO protests; W: Shrimp-Turtle Case); about three months to India by steamer around the Cape,
+and the cable of 1870 (W: Thomas Fletcher Waghorn; W: Submarine communications cable). Still from memory: that Samarkand sold cloth of its own (its paper is confirmed), and the general statements that say why a wrong answer
+fails.
 
 ## The 1,332 notes on wrong answers
 
@@ -132,10 +134,30 @@ Every wrong answer in `wrong_world.py` has a note that says what is true instead
 that nobody would choose, and the right answer had been the second longest of the four in two questions out of three. Its place by length is now spread evenly (test:
 `test_the_length_rank_of_the_right_answer_is_spread`).
 
-How the notes were checked: the descriptions, causes, effects and years they lean on are the confirmed rows of `fact-world.md`. A script then looked for the years in the notes on 389 saved Wikipedia
-pages. 389 notes give a year; for all but 39 of those years a page has the year within 200 characters of the names in the note. The 39 were read again and kept: well-known dates such as Sputnik (1957) and the Bessemer
-process (1850s). A match by script is not a reading of the page, and the other notes, which give no year, were not looked up. The log therefore gives the facts of all 148 developments as "memory", although the right answers
-themselves are "source".
+How the notes were checked (December 28 and 29, 2026): the descriptions, causes, effects and years that the notes lean on are the confirmed rows of `fact-world.md`. For the rest, one line was written for every date, name or event
+in a note that is not in the row itself: the page of that event, and the words that had to stand together on it. A script fetched the page as wikitext and printed the passage, and the passages were read. The lines that were
+found are in `v321-apworld-notes.tsv` (development, note, page, words), so that none of this has to be looked up again. In that list d, c and e are the wrong answers on description, cause and effect, 0 to 2 their order in
+`wrong_world.py`.
+
+Reworded because the page did not support the note or said something else:
+
+| Development, note | Before | Now |
+|---|---|---|
+| the Delhi Sultanate, e1 | "Horses, soldiers and scholars went on arriving" | nobles, soldiers and scholars (horses not on the page) |
+| the Black Death, d2 | the famine of 1315 "killed far fewer" | "fewer": 10 to 25 percent in many towns |
+| Louis XIV, c1 | England's beheaded king made him "more determined" | the fact alone |
+| the Atlantic slave trade, d0 | "fewer than a million" indentured Europeans | "far fewer"; the pages give half a million for the Caribbean and shares only for the mainland |
+| sugar plantations, c0 | demand rose "every decade" | "kept rising" |
+| the casta system, e1 | most high offices "were closed to them" | they went to people born in Spain |
+| Maroons, e1 | slavery went on "for a century or more" after the treaties | "about a century", in Jamaica |
+| the Liverpool and Manchester Railway, c1 | the canal "could not keep up" | merchants complained of its charges |
+| industrialization in Britain, d1 and e0 | "the largest maker of iron"; half of the British in towns by 1851 | "far more iron than before"; more than half of England and Wales in cities of 20,000 or more by 1891 |
+| the second industrial revolution, e1 | both countries passed Britain in steel by 1900 | the United States did, by 1889 |
+| the Five-Year Plan, c1 | "little help from the West" | western firms helped to build some factories |
+| the Armenian genocide, d1 | Armenians "asked for more rights" | the government feared that they wanted self-rule |
+| the Rwandan genocide, e1 | most soldiers "were withdrawn" | cut from 2,500 to 270 |
+
+Not looked up: plain sentences that only deny the wrong answer ("Spain did not attack American ports") or draw a conclusion from the row.
 
 ## Older open points, now checked
 
@@ -150,25 +172,35 @@ Great Leap Forward, the Cambodian massacres, the withdrawal from Afghanistan in 
 
 The new screens (`SCREENS`) repeat claims of the new sets and rows of `fact-world.md`. Beyond those, looked up on December 28: lateen sails of the caravel (W: Caravel); Gujarati merchants (W: Indian Ocean trade);
 firearms and the rise of Asante (W: Asante Empire); a league without an army whose council and assembly needed a unanimous vote (W: League of Nations); an Inca economy largely without money (W: Inca Empire); reggae
-(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. From memory: that the methods of finding latitude came to Europe through the Islamic world, and that
-many Algerians moved to France.
+(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. Looked up on December 29: the
+astrolabe, developed further in the Islamic world and brought to Europe from there (W: Astrolabe); Algerians who moved to France, above all from the 1960s (W: Algerians in France).
 
 ## The fifteen passages called "a historian's interpretation"
 
-They were written for the app earlier and nobody had looked their statements up. Read on December 28, 2026, on Wikipedia pages:
+They were written for the app earlier and nobody had looked their statements up. Read on December 28 and 29, 2026, on Wikipedia pages:
 
 | Passage | Statements | Page | Result |
 |---|---|---|---|
 | Mongols | merchants favored, postal relays (yam), engineers moved between countries, plague spread from the Mongol lands | W: Pax Mongolica; W: Mongol Empire | confirmed |
 | religion and rulers | princes chose Lutheranism or Catholicism for their lands; Akbar's Hindu nobles; Shia Islam official in Persia | W: Peace of Augsburg; W: Akbar; W: Safavid Iran | confirmed |
 | the cargo after 1492 | crops, animals, disease | W: Columbian exchange | confirmed |
-| sugar | about 12.75 million loaded; about 5.5 million of them to Brazil; shippers and insurers | W: Atlantic slave trade; W: Slavery in Brazil | confirmed; the share that went to the Caribbean, and so "the large majority" to sugar colonies, is from memory |
+| sugar | about 12.75 million loaded; of some 10.7 million landed, 4.86 million in Brazil, most of the others in the Caribbean, 389,000 in the United States; cut cane rots within a day; shippers and insurers | W: Atlantic slave trade; W: Triangular trade (the estimates of SlaveVoyages); W: Engenho; W: Sugar plantations in the Caribbean | confirmed |
 | the peace of 1919 | self-determination "at least for European states"; mandates | W: Self-determination; `fact-world.md` | confirmed |
 | dictatorships | control of the press, film and radio, one party, police | W: Totalitarianism; W: Fascism | confirmed; the page adds that some historians think that total control was never reached |
 | Cold War | no direct fighting, support of opposite sides in other wars, Angola | W: Cold War | confirmed |
 | independence | 200,000 to 2 million deaths at partition; general strike of 1950 in the Gold Coast; settlers in Algeria and Kenya | W: Partition of India; W: Kwame Nkrumah; W: Algerian War; W: Mau Mau rebellion | confirmed |
 | globalization | standard containers; more than 850 million people in China out of extreme poverty | W: Containerization; W: Poverty in China | confirmed |
-| Britain first | high wages and cheap coal (Allen); the Yangtze delta comparable to Europe; Egypt's state mills | W: Industrial Revolution; W: Great Divergence; W: Muhammad Ali of Egypt | confirmed; Russia's imports of machines not looked up |
-| migrants | Mauritius, Fiji, the Caribbean, the Uganda Railway | W: Indian indenture system; W: Uganda Railway | confirmed; tin in Malaya and the lost passage home not looked up |
-| tools of empire | steamships, Omdurman | `frq-history.md` | quinine for European troops not confirmed on the page read |
-| states of 1200–1450; gunpowder empires; Atlantic revolutions | general statements | `fact-world.md` in part | not looked up one by one |
+| Britain first | high wages and cheap coal (Allen); China's wealth, markets and learning; machines imported by Russia from the 1840s; Egypt's state mills; Western machines in Meiji Japan | W: Industrial Revolution; W: Great Divergence; W: High-level equilibrium trap; W: Industrialization in the Russian Empire; W: Muhammad Ali of Egypt; W: Meiji era | confirmed |
+| migrants | Mauritius, Fiji, the Caribbean, the Uganda Railway; tin in Malaya; hard to get home; Chinatowns with shops and temples; the two laws | W: Indian indenture system; W: Coolie; W: Uganda Railway; W: Malaysian Chinese; W: Chinatown; W: White Australia policy; W: Chinese Exclusion Act | confirmed |
+| tools of empire | steamships, quinine, the Maxim gun; markets and raw materials, rivalry, the "civilizing mission" | W: Scramble for Africa; W: Maxim gun; W: New Imperialism | confirmed |
+| gunpowder empires | artillery that only a strong center could own (McNeill); revenue systems; officials who depended on the ruler | W: Gunpowder empires; W: Mughal Empire; W: Devshirme; W: Mansabdar; W: Safavid Iran | confirmed; the page adds that the old "gunpowder empire" theory is out of favor, which is what the passage says too |
+| states of 1200 to 1450 | examinations since the Sui and Tang, kept by Song and Ming; Mali's Muslim jurists; Islamic rules and trust in trade; Delhi's nobles from Iran and Central Asia | W: Imperial examination; W: Mansa Musa; W: Trans-Saharan trade; W: Delhi Sultanate | confirmed |
+| Atlantic revolutions | leaders in North America who held slaves; nobles and Church in France; Haiti | W: George Washington and slavery; W: Thomas Jefferson and slavery; W: Abolition of feudalism in France; W: Haitian Revolution | confirmed |
+
+## Facts in the free-response tasks that were still open
+
+`frq-history.md` ends with a list of standard facts that nobody had looked up. For World they were read on December 29, 2026: passenger trains in India from 1853 and the telegraph (W: Rail transport in India; W: British Raj);
+the Congress and its educated founders, 1885 (W: Indian National Congress); quinine (W: Scramble for Africa); five ports, Hong Kong and an indemnity (W: Treaty of Nanking); the bombs of August 1945 (W: Atomic bombings of
+Hiroshima and Nagasaki); the Soviet test of 1949 (W: RDS-1); outside help in Korea and Vietnam (W: Korean War; W: Vietnam War); West German television in the East (W: Valley of the Clueless); 1895 (W: Treaty of Shimonoseki);
+Rajputs in Akbar's court and army (W: Akbar); religious communities with courts of their own, although not yet a fixed "system" before the 1800s (W: Millet (Ottoman Empire)); the Four Books in the Ming examinations (W: Imperial
+examination); private Chinese trade that went on after the voyages (W: Haijin); Portuguese passes, which Muslim, Hindu and Malay ships had to buy (W: Cartaz); "Coloured" as an official class (W: Coloureds).

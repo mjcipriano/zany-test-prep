@@ -1501,7 +1501,7 @@ LONG_PASSAGES = [
              1,
              ["Rebuilding in medieval style is closer to Viollet-le-Duc's approach.",
               "Correct. These principles “call for new work to be clearly distinguishable from old.”",
-              "The passage notes some additions are now valued and even protected.",
+              "The passage says that some of these additions “have become beloved in their own right.”",
               "Demolition is not among the principles mentioned."],
              "Paragraph 5 states the principle directly."),
             ("inference",

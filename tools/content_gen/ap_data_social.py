@@ -518,7 +518,7 @@ def city_ranks(rng, d):
     if d == "easy":
         r = rng.choice([2, 3, 4, 5, 6])
         stim = table("The largest city of a country", ["Rank", "Population (thousands)"], [[1, f"{top:,}"]])
-        return _hug(rng, f"By the rank-size rule, about how many people should live in the country's city of rank {r}?", f"{top // r:,} thousand", [(f"{top - r * 100:,} thousand", "Divide by the rank; do not subtract."), (f"{top // (r * r):,} thousand", "Divide by the rank once."), (f"{top // (r + 1):,} thousand", "That is the next city down."), (f"{top // (r - 1):,} thousand", "That is the city above it.")],
+        return _hug(rng, f"By the rank-size rule, about how many people should live in the country's city of rank {r}?", f"{top // r:,} thousand", [(f"{top - r * 100:,} thousand", "Divide by the rank; do not subtract."), (f"{top // (r * r):,} thousand", "Divide by the rank once."), (f"{top // (r + 1):,} thousand", "That is the next city down."), (f"{top // (r - 1):,} thousand", "That is the city above it."), (f"{top // r * 2:,} thousand", "That is twice what the rule gives."), (f"{top // r * 10:,} thousand", "That is ten times what the rule gives.")],
                     f"The rule divides the largest city's population by the rank: {top:,} ÷ {r} = {top // r:,}.", stim)
     countries = LANDS[:]
     prim = rng.randrange(5)

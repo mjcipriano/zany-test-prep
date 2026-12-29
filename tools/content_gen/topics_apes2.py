@@ -55,7 +55,7 @@ UNIT_6 = [
             ("One that is driven by steam from hot rock", "Geothermal plants give off little carbon dioxide.")],
            "Coal, above all soft coal, gives off the most carbon dioxide for each unit of electricity. A tax makes cleaner sources cheaper by comparison, and that is its purpose."),
     group("from-peat-to-hard-coal", "medium",
-          table("Solid fuels made from buried plants, and the heat that a kilogram gives as it comes from the ground", ["Fuel", "Buried", "MJ/kg"],
+          table("Solid fuels made from buried plants, and the heat in a kilogram as a power plant receives it", ["Fuel", "Buried", "MJ/kg"],
                 [["Peat", "surface", "8"], ["Lignite", "shallow", "15"], ["Bituminous", "deep", "27"], ["Anthracite", "deepest", "30"]]),
           (ENE, "What turned some of the plant matter into anthracite and not into lignite?",
            "More heat and pressure, from being buried more deeply",
@@ -400,7 +400,7 @@ UNIT_7 = [
            "Put fine filters in the air system and keep the windows shut",
            [("Plant a row of trees between the school and the road", "The smoke comes with the whole air mass, not from the road."),
             ("Move the school day to the afternoon", "Under an inversion the smoke can stay all day."),
-            ("Hand out sunglasses, because smoke lets more light through", "Smoke blocks light, and the harm is to the lungs.")],
+            ("Hand out cloth masks and hold the lessons outdoors", "Cloth lets many fine particles through, and outdoors the level is highest.")],
            "Fine particles go deep into the lungs. Filters take them out of the air indoors, where the students are.")),
     single("fumes-at-the-pump", "easy", AIR,
            "The nozzles at a gas station have a rubber sleeve and a hose that pulls vapor back from the tank. What is this for?",
@@ -440,9 +440,9 @@ UNIT_7 = [
            "Speakers bring the noise without the light or the exhaust. The nests that are left in silence are the control group."),
           (AIR, "Suppose that noise is the cause. How does it most likely lower the number of young?",
            "Parents and chicks cannot hear one another's calls",
-           [("Noise cools the eggs, so fewer of them hatch", "Sound at this level does not change the temperature of an egg."),
-            ("Noise breaks the shells of the eggs in the nest", "Traffic noise is far too weak for that."),
-            ("Noise makes insects grow too large for the chicks to eat", "Sound does not do that.")],
+           [("Noise adds fine particles to the air that the chicks breathe", "Exhaust does that. Sound carries no particles."),
+            ("Noise breaks the thin shells of the eggs before they can hatch", "Traffic noise is far too weak for that."),
+            ("Noise draws in other birds, which take the best places to nest", "That would change how many nests there are, not the number of young in each nest.")],
            "Noise can mask the sounds that animals use to beg, warn or hunt. It also causes stress. Both can mean fewer young.")),
     single("quiet-hours", "easy", AIR,
            "An airport stops all flights between 11 p.m. and 6 a.m. What is the main benefit to the people who live beside it?",
@@ -544,7 +544,7 @@ UNIT_8 = [
            "Months after an oil spill the surface of a bay looks clean, but clams in its mud are still dying. What explains this?",
            "Heavier parts of the oil sank and still poison the bottom",
            [("The clams are dying of old age, because the oil has gone", "Oil that has left the surface has not all left the bay."),
-            ("The oil on the surface turned into fresh water", "Oil cannot turn into water."),
+            ("The oil dried up and left salt behind, which kills the clams", "Oil leaves no salt behind. What stays is its heavier part."),
             ("The clean surface lets in too much oxygen for clams", "Clams need oxygen. More of it does not kill them.")],
            "Some of the oil evaporates or is skimmed off. Other parts sink and last for years in the sediment, where bottom dwellers live."),
     single("muddy-after-the-bulldozers", "medium", POL,
@@ -557,16 +557,16 @@ UNIT_8 = [
     single("a-sea-turtles-mistake", "easy", POL,
            "Why is a plastic bag that floats in the sea dangerous to a sea turtle?",
            "The turtle may swallow it, and it can block the gut",
-           [("The bag dissolves within a day and turns the water sour", "Most plastic lasts for many years in the sea."),
-            ("The bag gives off so much oxygen that the turtle floats", "Plastic gives off no oxygen."),
-            ("The bag feeds the algae that turtles cannot live beside", "A bag is not a nutrient.")],
+           [("The bag rots within weeks, and that poisons the water", "Most plastic lasts for many years in the sea."),
+            ("The bag shades the turtle, which needs light to make food", "Turtles eat. Plants and algae make food from light."),
+            ("The bag takes up the oxygen that the turtle breathes in the water", "Turtles come up to breathe air, and plastic takes up no oxygen.")],
            "Animals take plastic for food. It can choke them, block the gut, or carry toxic substances into the food chain."),
     single("mercury-changes", "hard", POL,
            "A gold mine lets mercury metal wash into a swamp. Tests show little mercury in the water, yet the bass there are unsafe to eat. Which step links the two?",
            "Bacteria turn it into methylmercury, which builds up in the food chain",
-           [("Plants in the swamp turn it into carbon dioxide, which the bass breathe in", "Mercury is an element. It cannot become carbon dioxide."),
-            ("Sunlight turns it into lead, which sinks into the scales of the bass", "One metal does not turn into another."),
-            ("Bacteria in the mud destroy it, and the bass eat what is left of them", "Bacteria change the form of mercury. They cannot destroy it.")],
+           [("The metal dissolves in the fat of the bass and stays there, as DDT does", "What builds up is methylmercury, which bacteria make, and it binds to proteins, not to fat."),
+            ("Bacteria turn it into lead, which is more toxic and settles on the scales", "One element does not turn into another. Bacteria change the form of mercury."),
+            ("Each bass takes in a little of it with the water that passes its gills", "There is little in the water. A bass gets most of it with its food, already concentrated.")],
            "Methylmercury is taken up easily and leaves the body slowly, so each step of the food chain holds more. A low level in the water can mean a high level in a bass."),
     group("fish-below-the-outfall", "hard",
           table("Estrogen-like chemicals in the water, and male fish that carry eggs, at four sites near a sewage outfall", ["Site", "ng/L", "Males with eggs"],
@@ -599,8 +599,8 @@ UNIT_8 = [
           (POL, "Why is the warm water hard on trout in two ways at once?",
            "Their bodies use more oxygen in warm water, and warm water holds less of it",
            [("Their bodies use less oxygen in warm water, and warm water holds more of it", "Both halves are the wrong way around."),
-            ("They can no longer see their food, and the food moves faster", "Warm water is not harder to see through."),
-            ("They lose their scales, and the warm water makes them heavier", "Warm water does neither of these.")],
+            ("Their bodies use more oxygen in warm water, and warm water holds more of it", "The first half is right. But warm water holds less: 7.6 mg/L at 30°C against 9.1 at 20°C."),
+            ("Their bodies use less oxygen in warm water, and warm water holds less of it", "The second half is right. But a fish is as warm as the water, and heat speeds up its body.")],
            "Fish are about as warm as the water around them. Heat speeds up their metabolism just as the supply of oxygen shrinks."),
           (POL, "The plant builds a tall tower in which the used water falls through a stream of air before it goes back to the river. What does the river gain, and what does it lose?",
            "It gets cooler water back, but some of the water evaporates",
@@ -627,7 +627,7 @@ UNIT_8 = [
            "Tadpoles are still developing, and the adults are not",
            [("Tadpoles breathe with lungs, and the adults breathe with gills", "It is the other way around."),
             ("The chemical is taken up only by animals that eat plants", "Adults and tadpoles both live in the same water."),
-            ("The adults were born before the lake was filled with water", "Frogs lay their eggs in water, so there was a lake.")],
+            ("The adults have learned to stay out of that part of the lake", "Nothing suggests that, and a dissolved chemical spreads through a lake.")],
            "Endocrine disruptors do the most harm during growth and development. The results may be birth defects, animals that do not mature, or too few of one sex."),
     group("behind-the-mangroves", "medium",
           table("Villages 1 to 4 on one coast: width of the mangroves, houses destroyed by one storm, and tons of fish caught in a year", ["", "Mangroves", "Houses lost", "Fish"],
@@ -835,7 +835,7 @@ UNIT_8 = [
            "A traveler comes home from a place where Zika is common. Doctors tell him to keep mosquitoes from biting him for three weeks, though he is no longer in danger. Why?",
            "A mosquito at home could pass the virus on",
            [("The mosquitoes at home would give him malaria as well", "That is a different disease, and it is not the reason."),
-            ("Mosquito bites would turn the virus into bacteria", "A virus cannot turn into bacteria."),
+            ("Another bite would make him ill a second time", "He is no longer in danger, as the question says. The risk is to other people."),
             ("The virus lives only in mosquitoes and would leave his body", "The virus is in his blood. That is why a bite matters.")],
            "Zika passes from person to mosquito to person. It can also be passed on by sexual contact, and it can harm a baby before birth."),
     single("too-many-suspects", "hard", POL,
@@ -950,7 +950,7 @@ UNIT_9 = [
     single("wetter-and-drier-soil", "medium", GLO,
            "Climate change brings one farming region longer droughts and heavier storms. What is the most likely effect on its soil?",
            "More of it washes and blows away",
-           [("It becomes deeper, because storms bring new soil from the sky", "Rain brings no soil."),
+           [("It becomes richer, because heavy rain brings nutrients with it", "Hard rain washes nutrients and soil off the field."),
             ("It holds more water, because rain falls in fewer, larger storms", "Heavy rain runs off dry ground before it can soak in."),
             ("It stays the same, because soil depends only on the rock below", "Climate, plants and weather shape soil too.")],
            "Drought kills the plants that hold the soil, and dry soil blows away. Hard rain then carries off more."),
@@ -992,8 +992,8 @@ UNIT_9 = [
           (GLO, "Which processes raise the sea at the dock, if the land itself is not moving?",
            "Ice on land melts, and seawater expands as it warms",
            [("Sea ice melts, and seawater shrinks as it warms", "Floating ice hardly changes the level, and warm water takes up more space, not less."),
-            ("More rain falls on the sea, and tides become longer", "Rain on the sea came out of the sea, and tides rise and fall."),
-            ("More fish live in the sea, and rivers carry less water", "Neither one could explain a steady rise.")],
+            ("Sea ice melts, and seawater expands as it warms", "The second half is right. But ice that floats already takes the place of its own weight of water."),
+            ("Ice on land melts, and seawater shrinks as it warms", "The first half is right. But warm water takes up more space, not less.")],
            "Warming does both. Meltwater from glaciers and ice sheets is added, and all of the water swells."),
           (GLO, "A resident who opposes the mayor wants to show that waiting is the best choice. Which fact would help her most?",
            "The state has just doubled the money it pays to such towns",
@@ -1041,7 +1041,7 @@ UNIT_9 = [
           (GLO, "The larvae build shells of calcium carbonate. Why do shells fail at a lower pH?",
            "Less carbonate is left in the water for the larvae to use",
            [("More carbonate is left in the water, so the shells grow too thick", "Hydrogen ions join with carbonate, so there is less of it."),
-            ("The larvae turn into another kind of animal that has no shell", "A lower pH does not change the species."),
+            ("The larvae grow too fast in the warmer water to finish their shells", "The tanks differed in carbon dioxide. Nothing says that one was warmer."),
             ("Calcium turns into carbon dioxide and bubbles away", "Calcium is an element and cannot become a gas made of carbon and oxygen.")],
            "Extra hydrogen ions bind to carbonate, the material that corals, oysters and many plankton need. In water that is acidic enough, shells begin to dissolve."),
           (GLO, "The tanks were alike except for one thing. Which tank was the control, and what was changed on purpose?",
@@ -1070,7 +1070,7 @@ UNIT_9 = [
            "The invader ate the algae that they needed",
            [("They ate the invader and died of a disease that it carried", "Mussels filter algae. They do not eat other mussels."),
             ("They left the lake when the water became too clear to hide in", "Mussels hardly move, and clear water by itself does not kill them."),
-            ("They turned into the invading kind after a few years", "One species does not turn into another.")],
+            ("They bred with the invader until no pure native mussels were left", "They are two species, and nothing in the table points to crosses. The clear water points to food.")],
            "The clearer water shows that algae were being removed. With thousands of invaders on each square meter, little food was left for the native mussels."),
           (GLO, "The mussels came on the hulls of boats. Which step would do the most to keep them out of the next lake?",
            "Wash and dry every boat before it goes into another lake",
@@ -1097,7 +1097,7 @@ UNIT_9 = [
            "Whether enough of its nut trees are left",
            [("Whether the deer are eating insects", "Deer eat plants, and this would not affect the parrot."),
             ("Whether the wood rat has reached other continents", "What happens on other continents does not explain the parrots of this valley."),
-            ("Whether the guards are paid as much as teachers", "The guards have stopped the poachers, so their pay is not the open question.")],
+            ("Whether tourists would pay to see the parrots", "That could help to pay the guards. It does not explain why the numbers fall.")],
            "Ending poaching removes one threat. Without its food and nesting trees, the bird still cannot recover. Protecting a species means protecting its habitat.")),
     single("a-dam-and-a-small-fish", "medium", GLO,
            "Engineers plan a federal dam on the only river in the United States where one listed endangered fish lives. What does the Endangered Species Act require?",
@@ -1114,17 +1114,17 @@ UNIT_9 = [
             ("A ban on fishing, which had taken their food", "Fishing was not banned.")],
            "DDT built up along the food chain to the top predators. Once it was banned and the birds were protected by law, their eggs hatched again."),
     group("why-species-vanish", "medium",
-          table("Main threats to 400 threatened species in one country. A species can have more than one.", ["Threat", "Species"],
+          table("Main threats to the 400 threatened species of one country", ["Threat", "Species"],
                 [["Loss of habitat", "310"], ["Invasive species", "165"], ["Pollution", "90"], ["Hunting and fishing", "70"], ["Climate change", "85"]]),
           (GLO, "Which plan would remove a threat to the most species?",
-           "Stop the clearing of forests",
+           "Stop the clearing of wild land",
            [("Ban all hunting and fishing", "That would help 70 of the 400."),
             ("Clean up the most polluted rivers", "Pollution threatens 90, and rivers are only part of it."),
             ("Trap and remove invasive animals", "That would help up to 165, about half as many.")],
            "Loss of habitat threatens 310 of the 400 species, 78%. It is the first letter of HIPPCO: habitat destruction, invasive species, population growth, pollution, climate change, overexploitation."),
           (GLO, "The numbers in the table add up to 720, though there are only 400 species. What does this show?",
            "Many of the species face more than one threat",
-           [("Some of the species have been counted in the wrong country", "The note under the title explains the sum."),
+           [("Some of the species have been counted in the wrong country", "Nothing in the table points to that. A species with two threats is counted in two rows."),
             ("There are 720 threatened species in the country", "There are 400. Some are in several rows."),
             ("Only 320 of the species face any threat", "All 400 are threatened. The difference, 320, counts extra threats, not species.")],
            "A frog can lose its pond, meet a new predator, and be poisoned as well. Threats often act together."),
@@ -1179,7 +1179,8 @@ UNIT_9 = [
 # =================================================================== computed families
 
 def _ask(rng, prompt, right, wrong, why, sub, stim=None, est=95):
-    seen, kept = {right}, []
+    """``wrong`` may hold None in place of a value that does not come out even: it would stand out among whole numbers."""
+    seen, kept = {right, None}, []
     for w, note in wrong:
         if w not in seen:
             seen.add(w)
@@ -1226,7 +1227,7 @@ mn_ore_grade.sub = "resource_math"
 
 
 def _gal(v):
-    return f"{round(v):,} gallons" if abs(v - round(v)) < 1e-9 else f"{dec(v, 1)} gallons"
+    return f"{round(v):,} gallons" if abs(v - round(v)) < 1e-9 else None
 
 
 @retrying
@@ -1312,7 +1313,7 @@ def tx_dose_curve(rng, d):
                       tags=["environmental_science", "by-topic"], why=f"Go across at 50% and down to the dose. P crosses at {mg(p50)} and Q at {mg(q50)}. The smaller LD50 belongs to the more toxic chemical.")
     g = rng.choice([200, 400, 500, 600, 800])
     ans = p50 * g / 1000
-    f = lambda v: f"{dec(v, 2)} mg"
+    f = lambda v: f"{dec(v, 1)} mg" if abs(10 * v - round(10 * v)) < 1e-9 else None
     return _ask(rng, f"About how much of Chemical P would a fish of {g} g have to take in to reach the dose that kills half of such fish?", f(ans),
                 [(f(p50), "That is the amount for each kilogram. The fish weighs less than a kilogram."), (f(q50 * g / 1000), "That is for Chemical Q."), (f(p50 / (g / 1000)), "Multiply the dose by the body mass; do not divide."),
                  (f(ans * 10), f"{g} g is {dec(g / 1000, 2)} kg."), (f(ans / 10), f"{g} g is {dec(g / 1000, 2)} kg."), (f(ans * 2), "Read the dose at 50%, not at the top of the curve."), (f(ans / 2), "Read the dose at 50%, not lower down.")],

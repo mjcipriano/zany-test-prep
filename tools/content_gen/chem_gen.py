@@ -952,8 +952,8 @@ def gs_light(rng, d):
     if d == "easy":
         c1, a1 = rng.choice([0.1, 0.2, 0.05, 0.25]), rng.choice([0.15, 0.2, 0.3, 0.25, 0.12])
         k = rng.choice([2, 3, 4, 0.5])
-        return q(rng, f"A {c1} M solution of a dye has an absorbance of {a1}. Using the same cell and wavelength, "
-                      f"what is the absorbance of a {dec(c1 * k, 3)} M solution of the dye?", a1 * k, "",
+        return q(rng, f"A {c1} mM solution of a dye has an absorbance of {a1}. Using the same cell and wavelength, "
+                      f"what is the absorbance of a {dec(c1 * k, 3)} mM solution of the dye?", a1 * k, "",
                  [(a1, "Absorbance changes with concentration."), (a1 / k, "Absorbance is directly proportional to concentration."),
                   (a1 * k * k, "The relationship is linear, not quadratic.")],
                  sub="beers_law", tags=["spectroscopy", "beers_law"],
@@ -2271,7 +2271,7 @@ def te_entropy(rng, d):
 def te_gibbs(rng, d):
     """Gibbs free energy."""
     if d == "easy":
-        kind = rng.choice(["reaction", "process", "phase change", "dissolving process"])
+        kind = rng.choice(["reaction", "process", "chemical change", "dissolving process"])     # not a phase change: its ΔH and ΔS have the same sign
         return classify(rng, [("a negative ΔH and a positive ΔS", "At all temperatures", "Both terms make ΔG = ΔH − TΔS negative."),
                               ("a positive ΔH and a negative ΔS", "At no temperature", "Both terms make ΔG positive."),
                               ("a negative ΔH and a negative ΔS", "Only at low temperatures", "The favorable ΔH outweighs the unfavorable −TΔS only when T is small."),

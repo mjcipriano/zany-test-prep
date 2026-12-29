@@ -214,7 +214,7 @@ UNITS_1_TO_3 = [
             "inconsiderable remnant of scarce Three Hundred. Nay the Isle of Cuba ... lies now uncultivated, like a Desert, and "
             "intomb'd in its own Ruins.",
             "Bartolomé de las Casas, a Spanish friar, A Brief Account of the Destruction of the Indies, written in 1542 for the court "
-            "of Charles V and printed in 1552, in an English translation of the 1600s (original spelling)"),
+            "of Charles V and printed in 1552, in an English translation of 1689 (original spelling)"),
         "questions": [
             ("eu_renaissance", "source_analysis",
              "Las Casas presented this account to the court of Charles V. What was he most likely asking for?",
@@ -388,7 +388,7 @@ UNITS_1_TO_3 = [
               ("A religious story was turned into a joke about the rich",
                "Nothing in the picture mocks the men. They witness something holy."),
               ("Laypeople learned that they should stay away from the sacraments",
-               "The church wanted the opposite, and the laymen stand close to the altar side of the scene.")],
+               "The church wanted the opposite. Here laymen of the city stand right beside the miracle.")],
              "Catholic leaders wanted religious art to move ordinary worshippers. Familiar faces brought the miracle near."),
         ],
     },
@@ -836,7 +836,7 @@ UNITS_4_TO_6 = [
              "What did Britain gain by the end of this war?",
              "The leading place in North America and India in place of France",
              [("The lands in France that English kings had held in the Middle Ages",
-               "Britain fought at sea and overseas. It took no provinces of France."),
+               "Britain took no provinces of France. Its gains were overseas."),
               ("A promise from Spain to close its American colonies",
                "Spain gave Florida to Britain and kept its large empire in America."),
               ("A share in the government of the Dutch Republic",
@@ -915,7 +915,8 @@ UNITS_4_TO_6 = [
                "He says nothing of science. The passions are for the poet to express."),
               ("The purpose of poetry is to teach respect for rank",
                "He looks for wisdom among shepherds and not among the great.")],
-             "He links simple people, strong passions and the \"permanent forms of nature.\""),
+             "He links simple people, strong passions and the \"permanent forms of nature.\" A few lines later he adds that a good poet "
+             "must also have thought long and deeply."),
             ("eu_revolution", "source_analysis",
              "Against which way of thinking was Wordsworth reacting most directly?",
              "The Enlightenment's trust in reason and in rules of taste",
@@ -1333,7 +1334,7 @@ UNITS_7_AND_8 = [
              [("the religious revival that followed the fall of Napoleon",
                "Nothing in the picture is religious."),
               ("the wish of the state for pictures of its victories",
-               "France had just lost a war, and no one ordered this painting."),
+               "No one ordered this painting, and France's last war, in 1870 and 1871, had been a defeat."),
               ("the return of nobles to their old estates in the country",
                "The scene is a public hall in the middle of a modern city.")],
              "Iron, glass, steam and crowds were the new sights of the century. Monet treated them as worth painting in their own right."),
@@ -1404,7 +1405,7 @@ UNITS_7_AND_8 = [
                  "be\nIn that rich earth a richer dust concealed;\nA dust whom England bore, shaped, made aware,\nGave, once, her flowers to "
                  "love, her ways to roam",
                  "Rupert Brooke, a British officer, \"The Soldier,\" written late in 1914. He died of an illness in April 1915, on the way to "
-                 "his first battle in Turkey."),
+                 "the landings at Gallipoli in Turkey."),
             text("Source 2",
                  "If you could hear, at every jolt, the blood\nCome gargling from the froth-corrupted lungs ...\nMy friend, you would not tell "
                  "with such high zest\nTo children ardent for some desperate glory,\nThe old Lie: Dulce et decorum est\nPro patria mori.",
@@ -1557,8 +1558,8 @@ UNITS_7_AND_8 = [
                "He represented the United States."),
               ("He wrote many years later, when nobody could check what he had said",
                "The book came out in 1918, three years after the events.")],
-             "Wartime books often served to win support, so the claims must be checked. Reports by diplomats of several countries, Germany among "
-             "them, agree with him on the deportations and the killing."),
+             "In 1918 the United States was at war with Germany, the empire's ally. Wartime books often served to win support, so the claims "
+             "must be checked. Reports by diplomats of several countries, Germany among them, agree with him on the deportations and the killing."),
             ("eu_wwi", "causation",
              "How did the war help to bring about the events in the passage?",
              "Ottoman leaders saw the Armenians as a danger behind the Russian front",
@@ -1758,7 +1759,7 @@ UNIT_9 = [
                "The students wanted a different society, not a different border."),
               ("The Berlin blockade, in which Stalin cut the roads to the western sectors",
                "This was a contest between the great powers of the Cold War.")],
-             "In both cases a minority inside a western democracy wanted to belong to another state or to have its own, and armed groups on its "
+             "In both cases a minority inside a west European state wanted to belong to another state or to have its own, and armed groups on its "
              "fringe killed for that aim for decades."),
         ],
     },
@@ -1819,8 +1820,8 @@ UNIT_9 = [
             "François Mitterrand was elected president of France in May 1981 on a promise to break with capitalism, and for two years he seemed to "
             "mean it. The state took over banks and large companies. The minimum wage went up. Workers got a fifth week of paid vacation and a "
             "shorter working week, and could retire at sixty. The plan was that people with more money would buy more and put others back to work. "
-            "They did buy more, and much of it came from abroad. Prices rose, unemployment did not fall, and the franc was devalued three "
-            "times. In March 1983 Mitterrand had to choose. He could leave the European system that tied the franc to its neighbors' currencies, "
+            "They did buy more, and much of it came from abroad. Prices rose, unemployment did not fall, and the franc was devalued "
+            "twice. In March 1983 it was in trouble again, and Mitterrand had to choose. He could leave the European system that tied the franc to its neighbors' currencies, "
             "or he could stay in it and cut spending. He stayed. The Socialists argued about it for a generation.",
             OURS),
         "questions": [
@@ -1912,8 +1913,8 @@ UNIT_9 = [
              "He feared that the peoples of the British Empire would claim the same right",
              [("He wanted to win Japan over by accepting its conquests in China",
                "The clause speaks against conquest, and Britain did not accept Japan's."),
-              ("He had agreed with Roosevelt that the clause should not cover any land outside Europe",
-               "Roosevelt read the words more widely than Churchill did, and there was no such agreement."),
+              ("He wanted to tell Germany that Britain would make peace and leave Hitler in power",
+               "The charter looks ahead to a world after Nazi rule, and Churchill refused to make peace with Hitler."),
               ("He wanted to give the countries of eastern Europe to the Soviet Union",
                "The clause speaks against changing borders without the people's consent.")],
              "\"All peoples\" could include Indians, Burmese and West Africans. Churchill wanted to defeat Hitler and to keep the empire."),
