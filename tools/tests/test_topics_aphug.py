@@ -104,7 +104,7 @@ def rules(i):
             rows = [num(r[c]) for r in i.rows]
             return sum(rows[:2]) if m[2] == "less than 300 km" else sum(rows[1:])
         if "Ravenstein" in p:
-            return lambda o: any(o.startswith(x) for x in ("Most migrants move only a short", "Women are more likely than men to move a short", "Men are more common than women among those"))
+            return lambda o: any(o.startswith(x) for x in ("Most migrants move only a short", "Women are more likely than men to move a short", "Men are more likely than women to make a long"))
     if "what happened to women's migration" in p:
         assert num(i.rows[1][1]) > num(i.rows[0][1])
         return lambda o: "took jobs" in o or "opened to women" in o
@@ -210,9 +210,10 @@ def rules(i):
         if "By how much" in p:
             a, b = work if "in paid work" in p else pay if "women's pay" in p else seats
             return b - a
-        if work[1] < work[0] + 5:
-            return "Women's pay and seats rose, but few more"
-        return "Women gained ground at work but hardly any" if seats[1] < seats[0] + 5 else "More women earned wages, though"
+        truth = {"Women's pay and seats rose, but few more": pay[1] > pay[0] and seats[1] > seats[0] + 5 and 0 < work[1] - work[0] <= 3,
+                 "Women gained ground at work but hardly any": work[1] > work[0] + 5 and seats[1] < seats[0] + 5, "More women earned wages, though": work[1] > work[0] and pay[1] < 100,
+                 "Once the country had grown rich, women were paid as much": pay[1] >= 100, "Women held half of the seats": seats[1] >= 50, "Women lost ground": pay[1] < pay[0] and seats[1] < seats[0]}
+        return lambda o: next(v for k, v in truth.items() if o.startswith(k))          # one option true, all of the others false
     if "high income alone does not bring equality" in p:
         rich = [r for r in i.rows if num(r[1]) > 30]
         return min(rich, key=lambda r: num(r[2]) + num(r[3]))[0]
