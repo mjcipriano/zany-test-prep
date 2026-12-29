@@ -22,6 +22,9 @@ and six of the eight new types and the hard tier of a seventh. Of 24,750 draws (
 24,000, and every key agreed. The 750 it does not read are written questions: `ge_construct`, and the easy
 and medium tiers of `ge_reasoning`. Their keys were worked through by hand.
 
+Later the laws of sines and cosines (`tf_triangle_laws`) were written again: 450 draws solved from coordinates.
+Box plots, dot plots and histograms (`stats_figures.py`): 1,350 draws worked out again from the graph.
+
 `tools/tests/test_hard_act.py` does the same for the 123 structures of `hard_act.py`: 24,600 draws before the
 edits of this round and 3,075 after them, no key wrong.
 
