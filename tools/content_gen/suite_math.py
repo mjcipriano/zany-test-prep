@@ -227,7 +227,7 @@ def sg_budget_line(rng, d):
         if len({up, fall, yi}) < 3:
             return sg_budget_line(rng, d)
         return _mc(rng, f"{lead} Along the line, what happens to the number of {two} when there are {up} more {one}?", f"It goes down by {fall}.",
-                   [(f"It goes down by {up}.", f"The two do not take the same amount: y falls from {yi} to 0 while x goes from 0 to {xi}."), (f"It goes up by {fall}.", "The line falls, so more of one means fewer of the other."),
+                   [(f"It goes down by {up}.", f"The two do not take the same amount: y falls from {yi} to 0 while x goes from 0 to {xi}."), (f"It goes up by {up}.", "The line falls, so more of one means fewer of the other."),
                     (f"It goes down by {yi}.", f"That is the change over the whole line, for {xi} more {one}.")], "two_variable",
                    f"The slope of the line is −{yi}/{xi} = {_m(-F(A, B))}. For {up} more {one}, the number of {two} falls by {fall}.", ["linear", "graph", "slope"], fig, 95)
     known, kn, asked, across, up, val = (one, A, two, xi, yi, B) if rng.random() < 0.5 else (two, B, one, yi, xi, A)
@@ -319,7 +319,7 @@ def le_constraint(rng, d):
                     (f"For every {x} {ones}, there are always {y} {twos}.", "That holds at this point. At other points of the line the numbers have another ratio.")],
                    "two_variable", f"The coordinates of a point on the graph make the equation true: {A}·{x} + {B}·{y} = {A * x:,} + {B * y:,} = {C:,}.", ["linear", "constraint", "interpret"], est=90)
     return _mc(rng, f"{lead} If x grows by {b}, how must y change so that the equation is still true?", f"It must fall by {a}.",
-               [(f"It must fall by {b}.", f"{b} more {ones} take {A * b:,} {unit}, but {b} fewer {twos} save {B * b:,}."), (f"It must grow by {a}.", "Then both terms would grow, and so would the total."), (f"It must fall by {a + b}.", f"{a + b} fewer {twos} save {B * (a + b):,} {unit}, but {b} more {ones} take only {A * b:,}.")],
+               [(f"It must fall by {b}.", f"{b} more {ones} take {A * b:,} {unit}, but {b} fewer {twos} save {B * b:,}."), (f"It must grow by {b}.", "Then both terms would grow, and so would the total."), (f"It must fall by {a + b}.", f"{a + b} fewer {twos} save {B * (a + b):,} {unit}, but {b} more {ones} take only {A * b:,}.")],
                "two_variable", f"{b} more in x adds {A}·{b} = {A * b:,} {unit}. For the same total, {B}y must fall by {A * b:,}, so y falls by {A * b:,}/{B} = {a}.", ["linear", "constraint", "slope"], est=105, kind="multi_step_math")
 
 
@@ -334,7 +334,7 @@ def le_solution_count(rng, d):
         prompt = f"{left} = {right}\nHow many solutions does the given equation have?"
         words = ["Zero", "Exactly one", "Infinitely many"]
         reason = f"The x-terms differ, so x can be isolated: {_t(a - a2, 'x')} = {_m(b2 - b)}{'' if a - a2 == 1 else f', or x = {_m(F(b2 - b, a - a2))}'}." if case == 1 else \
-            f"Subtract {a}x from both sides: {_m(b)} = {_m(b2)}, which is {'never' if case == 0 else 'always'} true."
+            f"Subtract {a}x from both sides. What is left is {_m(b)} on the left and {_m(b2)} on the right, " + ("two different numbers, so no value of x works." if case == 0 else "so every value of x works.")
         notes = {"Zero": "That needs equal x-terms and different constants.", "Exactly one": "That needs different x-terms on the two sides.", "Infinitely many": "That needs the same expression on both sides.",
                  "Exactly two": "An equation with x only to the first power never has exactly two solutions."}
         return _mc(rng, prompt, words[case], [(w, n) for w, n in notes.items() if w != words[case]], "one_variable", reason, ["linear", "solution-count"], est=70)
@@ -375,11 +375,12 @@ def sg_two_lines(rng, d):
         fig = _fig(fg.graph("", xl, "Cost (dollars)", (0, 10, 1), (0, hi, step), lines=[fg.line("A", [(0, f1), (10, f1 + 10 * r1)]), fg.line("B", [(0, f2), (10, f2 + 10 * r2)], dashed=True)]))
         k = rng.choice([v for v in range(1, 10) if abs(v - x0) >= 2])
         cheap, dear = (a, b) if k > x0 else (b, a)
+        k2 = rng.choice(range(1, x0) if k > x0 else range(x0 + 1, 11))          # on the other side of the meeting point
         c0 = f1 + r1 * x0
         lead = f"The graph shows the cost of x {thing}s at {a} (solid line) and at {b} (dashed line)."
-        return _mc(rng, f"{lead} Which statement is true?", f"For {k} {thing}s, {cheap} costs less than {dear}.",
-                   [(f"For {k} {thing}s, {dear} costs less than {cheap}.", f"At x = {k} the line of {cheap} is the lower one."), (f"For {x0} {thing}s, {a} costs less than {b}.", f"The two lines meet at x = {x0}, so both cost ${c0}."),
-                    (f"{a} and {b} cost the same for every number of {thing}s.", f"The lines meet only once, at x = {x0}.")], "graphing",
+        return _mc(rng, f"{lead} Which statement is true?", f"For {_count(k, thing + 's')}, {cheap} costs less than {dear}.",
+                   [(f"For {_count(k2, thing + 's')}, {cheap} costs less than {dear}.", f"At x = {k2} the line of {dear} is the lower one."), (f"For {x0} {thing}s, {dear} costs less than {cheap}.", f"The two lines meet at x = {x0}, so both cost ${c0}."),
+                    (f"{a} and {b} cost the same for every number of {thing}s.", f"The lines meet only once, at x = {x0}.")], "substitution",
                    f"The lines meet at x = {x0}, where both cost ${c0}. {'After' if k > x0 else 'Before'} that point, at x = {k}, the line of {cheap} lies lower.", ["systems", "graph", "context"], fig, 95)
     x, y = rng.randint(-5, 5), rng.randint(-5, 5)
     m1, m2 = rng.sample([F(-2), F(-1), F(-1, 2), F(1, 2), F(1), F(2), F(3), F(-3)], 2)
@@ -391,7 +392,7 @@ def sg_two_lines(rng, d):
         near = {(y, x): "The coordinates are reversed; the x-coordinate comes first.", (0, int(b1)): "That is where one of the lines crosses the y-axis.", (0, int(b2)): "That is where one of the lines crosses the y-axis.",
                 (-x, y): "The x-coordinate has the wrong sign.", (x, -y): "The y-coordinate has the wrong sign."}
         ds = [(f"({_m(u)}, {_m(v)})", why) for (u, v), why in near.items() if (u, v) != (x, y)]
-        return _mc(rng, "The graphs of the two linear equations of a system are shown in the xy-plane. What is the solution (x, y) to the system?", f"({_m(x)}, {_m(y)})", ds, "graphing",
+        return _mc(rng, "The graphs of the two linear equations of a system are shown in the xy-plane. What is the solution (x, y) to the system?", f"({_m(x)}, {_m(y)})", ds, "substitution",
                    f"The solution is the one point that lies on both lines. They cross at x = {_m(x)} and y = {_m(y)}.", ["systems", "graph"], fig, 65)
     want, val = rng.choice([("x", x), ("y", y), ("x + y", x + y)])
     fig = _plane([_straight("", m1, b1)])
@@ -400,8 +401,8 @@ def sg_two_lines(rng, d):
         A, B = -A, -B
     C = A * x + B * y
     return _mc(rng, f"The line shown is the graph of one of the two equations of a system. The other equation is {_joined(_t(A, 'x'), _t(B, 'y'))} = {_m(C)}. If (x, y) is the solution to the system, what is the value of {want}?", val,
-               [(v, f"That is the value of {n}.") for n, v in (("x", x), ("y", y), ("x + y", x + y)) if n != want] + [(int(b1), "That is where the line shown crosses the y-axis."), (-val, "The size is right, but the sign is wrong.")], "graphing",
-               f"From the graph, the line shown is y = {_line(m1, b1)}. Putting that into the other equation gives x = {_m(x)}, and then y = {_m(y)}. The point ({_m(x)}, {_m(y)}) lies on the line shown, and {_joined(_put(A, x), _put(B, y))} = {_m(C)}.",
+               [(v, f"That is the value of {n}.") for n, v in (("x", x), ("y", y), ("x + y", x + y)) if n != want] + [(int(b1), "That is where the line shown crosses the y-axis."), (-val, "The size is right, but the sign is wrong.")], "substitution",
+               f"From the graph, the line shown is y = {_line(m1, b1)}. Putting that into the other equation gives x = {_m(x)}, and then y = {_m(y)}. The point ({_m(x)}, {_m(y)}) lies on both lines, since {_joined(_put(A, x), _put(B, y))} = {_m(C)}. So {want} = {_m(val)}.",
                ["systems", "graph", "equation"], fig, 115, "multi_step_math")
 
 
@@ -611,8 +612,8 @@ def sg_height(rng, d):
     if d == "medium":
         kind = rng.choice(["rise", "fall", "axis"])
         right, wrong, why = {
-            "rise": (f"From x = 0 to x = {half}, it rises.", [(f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there."), (f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there.")], f"The graph goes up from ({0}, {f(0)}) to ({half}, {top}), so the height increases there."),
-            "fall": (f"From x = {half} to x = {land}, it falls.", [(f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there."), (f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there.")], f"The graph goes down from ({half}, {top}) to ({land}, 0), so the height decreases there."),
+            "rise": (f"From x = 0 to x = {half}, it rises.", [(f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = {half} to x = {land}, it rises.", f"The height goes from {top} to 0 there.")], f"The graph goes up from ({0}, {f(0)}) to ({half}, {top}), so the height increases there."),
+            "fall": (f"From x = {half} to x = {land}, it falls.", [(f"From x = 0 to x = {land}, it rises.", f"It rises only until x = {half}. After that it falls."), (f"From x = 0 to x = {land}, it falls.", f"It rises until x = {half}."), (f"From x = 0 to x = {half}, it falls.", f"The height grows from {f(0)} to {top} there.")], f"The graph goes down from ({half}, {top}) to ({land}, 0), so the height decreases there."),
             "axis": (f"At x = {2 * half} it is as high as at the start.", [(f"At x = {land} it is as high as at the start.", f"At x = {land} the height is 0; at the start it is {f(0)}."), (f"At x = {half} it is as high as at the start.", f"At x = {half} it is highest, {top} {unit}."), ("It is never again as high as at the start.", f"It passes the height {f(0)} again on the way down.")], f"The graph is symmetric about x = {half}. The point as far to the right of it as x = 0 is to the left is x = {2 * half}, with the same height, {f(0)}.")}[kind]
         return _mc(rng, f"{lead} Which statement is true?", right, wrong, "vertex", why, ["quadratics", "graph", "interpret"], fig, 80)
     a = scale
@@ -857,7 +858,7 @@ def sg_dot_plot(rng, d):
     if d == "easy":
         if rng.random() < 0.5:
             return _mc(rng, f"{lead} What is the median of the data?", v[n // 2],
-                       [(F(max(v) + min(v), 2), "That is halfway between the least and the greatest value. The median is the middle dot in order."), (tall, "That is the value with the most dots."), (max(v), "That is the greatest value."), (max(v) - min(v), "That is the range.")], "median",
+                       [(F(max(v) + min(v), 2), "That is halfway between the least and the greatest value. The median is the middle dot in order."), (tall, "That is the value with the most dots."), (max(v), "That is the greatest value."), (max(v) - min(v), "That is the range.")], "mean_median_mode",
                        f"The median of {n} values is the {ordinal(n // 2 + 1)} in order. Counting the dots from the left, it is {v[n // 2]}.", ["statistics", "dot-plot", "median"], fig, 75)
         return _mc(rng, f"{lead} What is the range of the data?", max(v) - min(v),
                    [(max(v), "That is the greatest value. Subtract the least one."), (len(set(v)), "That is how many different values occur."), (9, "That is the length of the axis, not of the data."), (max(v.count(x) for x in v), "That is the height of the tallest stack.")], "spread",
@@ -865,14 +866,14 @@ def sg_dot_plot(rng, d):
     sums = " + ".join(f"{x}·{v.count(x)}" for x in sorted(set(v)) if x)
     if d == "medium":
         return _mc(rng, f"{lead} What is the mean of the data?", mean,
-                   [(F(sum(set(v)), len(set(v))), "This averages the values on the axis once each. Every dot counts."), (med if med == int(med) else F(med), "That is the median."), (F(sum(v), len(set(v))), f"Divide by the number of dots, {n}, not by the number of different values."), (tall, "That is the value with the most dots.")], "mean",
+                   [(F(sum(set(v)), len(set(v))), "This averages the values on the axis once each. Every dot counts."), (med if med == int(med) else F(med), "That is the median."), (F(sum(v), len(set(v))), f"Divide by the number of dots, {n}, not by the number of different values."), (tall, "That is the value with the most dots.")], "mean_median_mode",
                    f"Each dot is one value. They add up to {sums} = {sum(v)}, and {sum(v)} ÷ {n} = {_dec(mean)}.", ["statistics", "dot-plot", "mean"], fig, 95, fmt=_short)
     goal = rng.randint(math.floor(mean) + 1, math.floor(mean) + 2)
     new = goal * (n + 1) - sum(v)
     if not 0 <= new <= 30:
         return sg_dot_plot(rng, d)
     return _mc(rng, f"{lead} One more {one} is added, and the mean of all {n + 1} values is then {goal}. What is the value for this {one}?", new,
-               [(goal, "The added value must pull the mean up, so it is greater than the new mean."), (goal * (n + 1), "That is what all the values must add up to."), (goal * n - sum(v), f"The new mean is that of {n + 1} values, not {n}."), (sum(v), f"That is the sum of the {n} values shown.")], "mean",
+               [(goal, "The added value must pull the mean up, so it is greater than the new mean."), (goal * (n + 1), "That is what all the values must add up to."), (goal * n - sum(v), f"The new mean is that of {n + 1} values, not {n}."), (sum(v), f"That is the sum of the {n} values shown.")], "mean_median_mode",
                f"The {n} dots add up to {sums} = {sum(v)}. All {n + 1} values must add up to {goal}·{n + 1} = {goal * (n + 1)}, so the new one is {goal * (n + 1)} − {sum(v)} = {new}.", ["statistics", "dot-plot", "mean"], fig, 115, "multi_step_math")
 
 
@@ -896,19 +897,19 @@ def sg_histogram(rng, d):
         i = rng.randint(1, 4)
         val = sum(counts[i:])
         return _mc(rng, f"{lead} How many of the values are at least {edges[i]}?", val,
-                   [(N - val, f"That is the number of values below {edges[i]}."), (counts[i], f"That is only the bar from {inter(i)}." if i < 4 else "That is the last bar."), (N, "That is the number of all the values."), (val + counts[i - 1], f"This counts the bar from {inter(i - 1)} as well.")], "histogram",
+                   [(N - val, f"That is the number of values below {edges[i]}."), (counts[i], f"That is only the bar from {inter(i)}." if i < 4 else "That is the last bar."), (N, "That is the number of all the values."), (val + counts[i - 1], f"This counts the bar from {inter(i - 1)} as well.")], "mean_median_mode",
                    f"Add the heights of the bars from {edges[i]} upward: {' + '.join(map(str, counts[i:]))} = {val}." if i < 4 else f"Only the last bar lies at {edges[i]} or more. Its height is {val}.", ["statistics", "histogram"], fig, 70)
     if d == "medium":
         m = next(i for i in range(5) if 2 * cums[i] > N)
         order = f"the {ordinal(N // 2 + 1)} value" if N % 2 else f"halfway between the {ordinal(N // 2)} and the {ordinal(N // 2 + 1)} value"
-        return _mc(rng, f"{lead} In which interval does the median lie?", inter(m), [(inter(i), f"Up to {edges[i + 1]} there are {cums[i]} of the {N} values, " + ("less than half." if i < m else "but the middle is reached earlier.")) for i in range(5) if i != m], "histogram",
+        return _mc(rng, f"{lead} In which interval does the median lie?", inter(m), [(inter(i), f"Up to {edges[i + 1]} there are {cums[i]} of the {N} values, " + ("less than half." if i < m else "but the middle is reached earlier.")) for i in range(5) if i != m], "mean_median_mode",
                    f"There are {N} values, so the median is {order} in order. The bars reach {', '.join(map(str, cums))} values, so it lies in the interval {inter(m)}.", ["statistics", "histogram", "median"], fig, 90)
     least = F(sum(c * e for c, e in zip(counts, edges)), N)
     mids = least + F(width, 2)
     if (least * 100).denominator != 1:
         return sg_histogram(rng, d)
     return _mc(rng, f"{lead} What is the least possible mean of the values?", least,
-               [(mids, "This takes the middle of each interval. The values could all lie at its lower end."), (least + width, "This takes the upper end of each interval."), (F(sum(edges[:5]), 5), "This averages the lower ends without counting how many values each bar has."), (edges[0], "All the values would have to be in the first bar.")], "histogram",
+               [(mids, "This takes the middle of each interval. The values could all lie at its lower end."), (least + width, "This takes the upper end of each interval."), (F(sum(edges[:5]), 5), "This averages the lower ends without counting how many values each bar has."), (edges[0], "All the values would have to be in the first bar.")], "mean_median_mode",
                f"The mean is least when every value is the lowest of its interval: ({' + '.join(f'{c}·{e}' for c, e in zip(counts, edges) if e)})/{N} = {_dec(least)}.", ["statistics", "histogram", "mean"], fig, 115, "multi_step_math", _short)
 
 
@@ -955,7 +956,7 @@ def _box_question(rng, what, unit, A, fig):
     lead = f"The box plot shows {what[0].lower() + what[1:]}."
     size = A[4] - A[0]
     if rng.random() < 0.5:
-        return _mc(rng, f"{lead} What is the median, in {unit}?", A[2], [(F(A[0] + A[4], 2), "That is halfway between the two ends. The line inside the box marks the median."), (A[1], "That is the left side of the box."), (A[3], "That is the right side of the box."), (size, "That is the range.")], "median",
+        return _mc(rng, f"{lead} What is the median, in {unit}?", A[2], [(F(A[0] + A[4], 2), "That is halfway between the two ends. The line inside the box marks the median."), (A[1], "That is the left side of the box."), (A[3], "That is the right side of the box."), (size, "That is the range.")], "mean_median_mode",
                    f"The line inside the box marks the median, {A[2]}.", ["statistics", "box-plot", "median"], fig, 60, fmt=_short)
     return _mc(rng, f"{lead} What is the range, in {unit}?", size, [(A[3] - A[1], "That is the width of the box. The range goes from one end of the whole plot to the other."), (A[4], "That is the greatest value. Subtract the least one."), (A[2], "That is the median."), (A[4] - A[2], "That is the distance from the median to the greatest value.")], "spread",
                f"The plot runs from {A[0]} to {A[4]}, so the range is {A[4]} − {A[0]} = {size}.", ["statistics", "box-plot", "range"], fig, 65)
@@ -1129,8 +1130,8 @@ def rp_growth_factor(rng, d):
         return rp_growth_factor(rng, d)
     def say(v, rises):
         return f"It {'increased' if rises else 'decreased'} by {_dec(F(v))}%."
-    wrong = [(say(abs(naive), naive > 0) if naive else "It did not change.", f"The {q}% is taken from the price after the first year, not from the first price."), (say(pct, not up), f"The product of the factors is {_dec(f)}, which is {'more' if up else 'less'} than 1."),
-             (say(p + q, True), "The second change goes the other way, so the two are not added."), (say(q, False), "That is the change of the second year only.")]
+    others = [(say(p, True), "That is the change of the first year only."), (say(p + q, True), "The second change goes the other way, so the two are not added."), (say(q, False), "That is the change of the second year only.")]
+    wrong = [(say(abs(naive), naive > 0) if naive else "It did not change.", f"The {q}% is taken from the price after the first year, not from the first price."), *rng.sample(others, 2)]
     if len({w for w, _ in wrong} - {say(pct, up)}) < 3:
         return rp_growth_factor(rng, d)
     return _mc(rng, f"The price of a share increased by {p}% in the first year and decreased by {q}% in the second year. How did the price change over the two years as a whole?", say(pct, up), wrong, "percent_change",
@@ -1153,7 +1154,7 @@ def pr_scaled(rng, d):
         f = _dec(F(100 + p if up else 100 - p, 100))
         c = rng.choice([2, 3, 5, 10])
         return _mc(rng, f"The quantity y is proportional to x: y = {c}x. If the value of x {word} by {p}%, how does the value of y change?", f"It {word} by {p}%.",
-                   [(f"It {word} by {_dec(F(p * c))}%.", f"The {c} multiplies the old and the new value alike, so it does not change the percent."), (f"It {word} by {p}.", f"The change is {p} percent of the old value, not a fixed number."), (f"It {'decreases' if up else 'increases'} by {p}%.", "In a proportional relationship both quantities change in the same direction.")], "direct_proportion",
+                   [(f"It {word} by {_dec(F(p * c))}%.", f"The {c} multiplies the old and the new value alike, so it does not change the percent."), (f"It {word} by {p}.", f"The change is {p} percent of the old value, not a fixed number."), (f"It {'decreases' if up else 'increases'} by {_dec(F(p * c))}%.", f"Both quantities change in the same direction, and the {c} does not change the percent.")], "direct_proportion",
                    f"The new x is {f} times the old one, so the new y is {c}·{f}x = {f}·({c}x), {f} times the old y.", ["proportion", "percent"], est=75)
     m, n = rng.choice([(3, 2), (5, 2), (4, 3), (5, 4), (3, 4), (2, 3)])
     s, first = rng.choice([2, 3, 5]), 12 * rng.randint(2, 7)
@@ -1180,13 +1181,13 @@ def an_congruent(rng, d):
             j, k = [v for v in range(3) if v != i]
             val = {0: a, 1: b, 2: c}[i]
             return _mc(rng, f"Triangle {T} is congruent to triangle {U}, where {T[0]}, {T[1]}, and {T[2]} correspond to {U[0]}, {U[1]}, and {U[2]}. Angle {T[0]} measures {a}° and angle {T[1]} measures {b}°. What is the measure of angle {U[i]}, in degrees?", val,
-                       [({0: a, 1: b, 2: c}[j], f"That is the measure of angle {U[j]}."), ({0: a, 1: b, 2: c}[k], f"That is the measure of angle {U[k]}."), (180 - val, f"That is what the other two angles add up to.")], "triangles",
+                       [({0: a, 1: b, 2: c}[j], f"That is the measure of angle {U[j]}."), ({0: a, 1: b, 2: c}[k], f"That is the measure of angle {U[k]}."), (180 - val, f"That is what the other two angles add up to.")], "triangle_angles",
                        f"Corresponding angles of congruent triangles are equal. Angle {U[i]} corresponds to angle {T[i]}" + (f", which measures {val}°." if i < 2 else f", and 180 − {a} − {b} = {c}."), ["triangles", "congruence"], est=70)
         i = rng.randrange(3)
         pairs = [(0, 1), (1, 2), (0, 2)]
         p = pairs[i]
         return _mc(rng, f"Triangle {T} is congruent to triangle {U}, where {T[0]}, {T[1]}, and {T[2]} correspond to {U[0]}, {U[1]}, and {U[2]}. {side(T, 0, 1)} = {s[0]}, {side(T, 1, 2)} = {s[1]}, and {side(T, 0, 2)} = {s[2]}. What is the length of {side(U, *p)}?", s[i],
-                   [(s[k], f"That is the length of {side(U, *pairs[k])}.") for k in range(3) if k != i] + [(sum(s), "That is the perimeter.")], "triangles", f"{side(U, *p)} corresponds to {side(T, *p)}, so it has the same length, {s[i]}.", ["triangles", "congruence"], est=65) if max(s) < sum(s) - max(s) else an_congruent(rng, d)
+                   [(s[k], f"That is the length of {side(U, *pairs[k])}.") for k in range(3) if k != i] + [(sum(s), "That is the perimeter.")], "triangle_angles", f"{side(U, *p)} corresponds to {side(T, *p)}, so it has the same length, {s[i]}.", ["triangles", "congruence"], est=65) if max(s) < sum(s) - max(s) else an_congruent(rng, d)
     if d == "medium":
         # one angle and one side are known to be equal, or two angles: what completes the proof
         v = rng.choice([(0, 1, 2), (1, 0, 2), (2, 0, 1)])
@@ -1197,10 +1198,10 @@ def an_congruent(rng, d):
         s3 = lambda t: "".join(sorted(t[j] + t[k], key=t.index))
         if rng.random() < 0.5:
             return _mc(rng, f"In triangles {T} and {U}, {s1(T)} = {s1(U)} and angle {T[i]} is congruent to angle {U[i]}. Which additional fact is enough to prove that the two triangles are congruent?", f"{s2(T)} = {s2(U)}",
-                       [(f"{s3(T)} = {s3(U)}", f"Angle {T[i]} does not lie between {s1(T)} and {s3(T)}. Two different triangles can have these two sides and this angle."), (f"{s1(T)} = {s2(U)}", f"This compares sides that do not correspond."), (f"Angle {T[j]} and angle {T[k]} add up to angle {U[j]} plus angle {U[k]}", f"This already follows from the equal angles at {T[i]} and {U[i]}; it adds nothing.")], "triangles",
+                       [(f"{s3(T)} = {s3(U)}", f"Angle {T[i]} does not lie between {s1(T)} and {s3(T)}. Two different triangles can have these two sides and this angle."), (f"{s1(T)} = {s2(U)}", f"This compares sides that do not correspond."), (f"Angle {T[j]} and angle {T[k]} add up to angle {U[j]} plus angle {U[k]}", f"This already follows from the equal angles at {T[i]} and {U[i]}; it adds nothing.")], "triangle_angles",
                        f"{s1(T)} and {s2(T)} are the two sides that form angle {T[i]}. Two sides and the angle between them fix a triangle (side-angle-side).", ["triangles", "congruence", "sufficiency"], est=95)
         return _mc(rng, f"In triangles {T} and {U}, {ang[0].lower() + ang[1:]}. Which additional fact is enough to prove that the two triangles are similar?", f"Angle {T[j]} is congruent to angle {U[j]}",
-                   [(f"{s1(T)} = {s1(U)}", "One pair of angles and one pair of sides leave the shape open."), (f"{s3(T)} is twice as long as {s3(U)}", "One pair of angles and the ratio of one pair of sides leave the shape open."), (f"Angle {T[j]} is congruent to angle {T[k]}", f"This says something about triangle {T} only.")], "triangles",
+                   [(f"{s1(T)} = {s1(U)}", "One pair of angles and one pair of sides leave the shape open."), (f"{s3(T)} is twice as long as {s3(U)}", "One pair of angles and the ratio of one pair of sides leave the shape open."), (f"Angle {T[j]} is congruent to angle {T[k]}", f"This says something about triangle {T} only.")], "triangle_angles",
                    "Two pairs of equal angles make the third pair equal too, because the angles of every triangle add up to 180°. Triangles with equal angles are similar.", ["triangles", "similarity", "sufficiency"], est=90)
     k = rng.choice([2, 3, F(3, 2), F(5, 2)])
     a, b = rng.choice([4, 6, 8, 10, 12]), rng.choice([5, 7, 9, 14, 16])
@@ -1209,7 +1210,7 @@ def an_congruent(rng, d):
     ang = rng.randint(35, 80)
     return _mc(rng, f"In triangles {T} and {U}, {side(T, 0, 1)} = {a}, {side(T, 0, 2)} = {b}, {side(U, 0, 1)} = {_m(a * k)}, and {side(U, 0, 2)} = {_m(b * k)}. Angle {T[0]} and angle {U[0]} each measure {ang}°. Which statement must be true?", f"{side(U, 1, 2)} is {_dec(F(k))} times as long as {side(T, 1, 2)}, and angle {T[1]} is congruent to angle {U[1]}.",
                [(f"{side(U, 1, 2)} is {_dec(F(k))} times as long as {side(T, 1, 2)}, and angle {U[1]} is {_dec(F(k))} times as large as angle {T[1]}.", "In similar triangles the lengths change by the scale factor; the angles stay the same."), (f"{side(U, 1, 2)} is as long as {side(T, 1, 2)}, and angle {T[1]} is congruent to angle {U[1]}.", f"The other sides of {U} are {_dec(F(k))} times as long, so this side is too."),
-                (f"Triangle {T} is congruent to triangle {U}.", f"Congruent triangles have equal sides, but {a} is not {_m(a * k)}.")], "triangles",
+                (f"Triangle {T} is congruent to triangle {U}.", f"Congruent triangles have equal sides, but {a} is not {_m(a * k)}.")], "triangle_angles",
                f"The two sides that form the equal angles have the same ratio: {_m(a * k)}/{a} = {_m(b * k)}/{b} = {_dec(F(k))}. So the triangles are similar. The third side has the same ratio, and corresponding angles are equal.", ["triangles", "similarity", "scale"], est=110)
 
 
@@ -1276,7 +1277,7 @@ def tr_unit_circle(rng, d):
         right = f"({c}, {s})"
         return _mc(rng, f"In the xy-plane, point P lies on the circle with center (0, 0) and radius 1. The ray from the center through P makes an angle of {ang}°, measured counterclockwise from the positive x-axis. What are the coordinates of P?", right,
                    [(f"({s}, {c})", "The coordinates are swapped: x is the cosine and y is the sine."), (f"({neg(c)}, {s})", f"At {ang}° the point lies to the {'left' if c.startswith('−') else 'right'} of the y-axis."), (f"({c}, {neg(s)})", f"At {ang}° the point lies {'below' if s.startswith('−') else 'above'} the x-axis.")] if s != c and s != neg(c) else
-                   [(f"({neg(c)}, {s})", f"At {ang}° the point lies to the {'left' if c.startswith('−') else 'right'} of the y-axis."), (f"({c}, {neg(s)})", f"At {ang}° the point lies {'below' if s.startswith('−') else 'above'} the x-axis."), (f"({neg(c)}, {neg(s)})", f"That point is at {(ang + 180) % 360}°, opposite P.")], "unit_circle",
+                   [(f"({neg(c)}, {s})", f"At {ang}° the point lies to the {'left' if c.startswith('−') else 'right'} of the y-axis."), (f"({c}, {neg(s)})", f"At {ang}° the point lies {'below' if s.startswith('−') else 'above'} the x-axis."), (f"({neg(c)}, {neg(s)})", f"That point is at {(ang + 180) % 360}°, opposite P.")], "sohcahtoa",
                    f"P is (cos {ang}°, sin {ang}°). The angle ends {base}° from the x-axis in the {where} quadrant, so the size of the coordinates is that for {base}°, and the signs are those of that quadrant.", ["trigonometry", "unit-circle"], est=85)
     fn, val = rng.choice([("sin", s), ("cos", c)] + ([("tan", t)] if d == "hard" else []))
     if d == "medium":
@@ -1287,14 +1288,14 @@ def tr_unit_circle(rng, d):
                 w = "−" + v if val.startswith("−") else v
                 if w != val:
                     opts.append((w, f"This belongs to an angle {a2 if v == row[0] and fn == 'sin' or v == row[1] and fn == 'cos' else 90 - a2}° from the x-axis; {rad} ends {base}° from it."))
-        return _mc(rng, f"What is the value of {fn}({rad})?", val, list({t_: (t_, w_) for t_, w_ in reversed(opts)}.values())[::-1], "unit_circle",
+        return _mc(rng, f"What is the value of {fn}({rad})?", val, list({t_: (t_, w_) for t_, w_ in reversed(opts)}.values())[::-1], "sohcahtoa",
                    f"{rad} radians are {ang}°. That ends {base}° from the x-axis in the {where} quadrant, where the {'sine' if fn == 'sin' else 'cosine'} is {'negative' if val.startswith('−') else 'positive'}: {val}.", ["trigonometry", "unit-circle", "radians"], est=85)
     # hard: another angle with the same sine or cosine
     a = rng.choice([v for v in range(10, 90, 5) if v != 45])
     fn = rng.choice(["sin", "cos"])
     right = 180 - a if fn == "sin" else 360 - a
     return _mc(rng, f"If 0 < x < 360 and x ≠ {a}, for what value of x is {fn} x° = {fn} {a}°?", right,
-               [(360 - a if fn == "sin" else 180 - a, f"The {'sine' if fn == 'sin' else 'cosine'} of this angle has the same size and the opposite sign."), (180 + a, f"The point lies opposite, so its {'sine' if fn == 'sin' else 'cosine'} has the opposite sign."), (90 - a, f"The {'cosine' if fn == 'sin' else 'sine'} of this angle equals {fn} {a}°.")], "unit_circle",
+               [(360 - a if fn == "sin" else 180 - a, f"The {'sine' if fn == 'sin' else 'cosine'} of this angle has the same size and the opposite sign."), (180 + a, f"The point lies opposite, so its {'sine' if fn == 'sin' else 'cosine'} has the opposite sign."), (90 - a, f"The {'cosine' if fn == 'sin' else 'sine'} of this angle equals {fn} {a}°.")], "sohcahtoa",
                f"The {'sine is the y-coordinate' if fn == 'sin' else 'cosine is the x-coordinate'} of the point on the unit circle. The other point with the same {'height lies at 180° − ' if fn == 'sin' else 'x-coordinate lies at 360° − '}{a}° = {right}°.", ["trigonometry", "unit-circle", "symmetry"], est=100)
 
 

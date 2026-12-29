@@ -2612,7 +2612,7 @@ def poly_add_sub(rng, d):
         once = [p[0] - k * q[0], p[1] - q[1], p[2] - q[2]]
         q = [k * v for v in q]
         res = [a - b for a, b in zip(p, q)]
-        parts = [_t(v, s) for a, b, s in zip(p, q, ("x²", "x", "")) for v in (a, -b)]
+        parts = [_t(v, s) if s else _m(v) for a, b, s in zip(p, q, ("x²", "x", "")) for v in (a, -b)]
         expl = (f"Multiply every term of the second polynomial by {_m(-k)}, then combine like terms: "
                 f"{_joined(*parts)} = {_poly_str(res)}.") if k > 1 else (
                 f"Change the sign of every term of the second polynomial, then combine like terms: "
@@ -5652,7 +5652,7 @@ def sys_rate_word(rng, d):
                   f"${pa * na + pb * nb}. How much money, in dollars, came from meals?")
         val = pb * nb
         expl = (f"With d drinks and m meals, d + m = {na + nb} and {pa}d + {pb}m = {pa * na + pb * nb}. Subtracting {pa} times the first equation gives "
-                f"{pb - pa}m = {pa * na + pb * nb - pa * (na + nb)}, so m = {nb}. The meals brought in {pb}·{nb} = {val} dollars.")
+                + (f"{pb - pa}m = {(pb - pa) * nb}, so m = {nb}" if pb - pa > 1 else f"m = {nb}") + f". The meals brought in {pb}·{nb} = {val} dollars.")
         ds = [(nb, "That is the number of meals, not the money."), (pa * na, "That is the money from drinks."), (pb * na, "That uses the number of drinks."), (pa * na + pb * nb, "That is the money from all the items.")]
     else:
         r1, r2 = rng.randint(4, 7), rng.randint(10, 18)      # speeds and times that a person can keep up
