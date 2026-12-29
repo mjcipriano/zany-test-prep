@@ -119,5 +119,4 @@ A few remarks only say how an option turns the facts round, or work out an inter
 The statements of the screens and of the five tasks that `frq-history.md` had left open were looked up on 29 December (pages in the log). One sentence was changed: "most Europeans in 1750
 still could not read" had no page behind it and is now "a great many Europeans, women above all" (W: Education in the Age of Enlightenment).
 
-Two screens in `topics_apeuro.py` should still be changed: Mannerism began about 1520, not "later 1500s" (W: Mannerism), and "Cities grew by drawing people from the country, not by
-births" should say "Big cities grew mainly by drawing people from the country". The file was closed to edits while a second reader worked on it.
+The two screens in `topics_apeuro.py` that were left (Mannerism's date; why cities grew) were changed later on 29 December: `v321-lookups.md`.
