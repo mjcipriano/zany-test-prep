@@ -45,12 +45,12 @@ with the pieces that test each. The skills by weight: concepts 25-36%, spatial r
 | Hearths and kinds of the six religions; Buddhism spread along the Silk Road and declined in the subcontinent; Sikhism from Punjab at the end of the 1400s | W: Buddhism; Sikhism; Judaism; Hinduism; course description, IMP-3.B.4 and 3.B.5 (which counts Sikhism as universalizing; W says that Sikhs do not actively seek converts, so no question says that they do) |
 | Diaspora | W: Jewish diaspora |
 | Number words in six languages; Finnish and Hungarian are Uralic; the steppe as the likeliest Indo-European homeland | W: Indo-European vocabulary; Finnish numerals; Hungarian language; Uralic languages; Proto-Indo-European homeland |
-| Santa Fe, "Holy Faith", founded in 1610 | W: Santa Fe, New Mexico. San Antonio, Los Angeles and San Diego as Spanish foundations: memory |
+| Santa Fe, "Holy Faith", founded in 1610 | W: Santa Fe, New Mexico. San Antonio (named 1691, founded 1718), Los Angeles (1781), San Diego (1769): W, own articles |
 | Great Mosque of Xi'an: Chinese forms, a pagoda-like tower, turned toward Mecca | W: Great Mosque of Xi'an |
 | Berlin Conference 1884-85: rules for claims, fourteen states with the United States, no African ruler invited | W: Berlin Conference |
 | Korean demilitarized zone: about 4 km wide, set up by the armistice of 1953 | W: Korean Demilitarized Zone |
 | Sea zones of 12 and 200 nautical miles; passage free in the economic zone; overlapping zones, nearest state or median line | W: United Nations Convention on the Law of the Sea; Exclusive economic zone; Territorial waters; course description, sample question 15 |
-| Navajo Nation: president, council, courts; limited tribal sovereignty under federal law | W: Navajo Nation; Indian reservation. Its police: memory |
+| Navajo Nation: president, council, courts; limited tribal sovereignty under federal law | W: Navajo Nation; Indian reservation. Its police: W: Navajo Nation |
 | Self-determination; failed state; ethnic nationalism; Nunavut | W, own articles |
 | Consequent boundary as a kind of subsequent one; geometric boundary | search (study guides; they differ on whether consequent is a kind of subsequent); geometric: W: Border |
 | Redistricting after each ten-year census | W: Redistricting |
@@ -69,7 +69,7 @@ with the pieces that test each. The skills by weight: concepts 25-36%, spatial r
 | Latin American model (Griffin and Ford 1980: center, spine, elite sector, poorer rings outward) | search |
 | Galactic city: a weakened center, suburbs with clusters along a ring highway | search (study guides; they differ on who proposed it) |
 | Bid rent | W: Bid rent theory |
-| Blockbusting, redlining, inclusionary zoning, brownfield, infill, urban growth boundary, New Urbanism, transit-oriented development, smart growth, environmental justice, ecological footprint, urban renewal | W, own articles. Contract buying in installments (the Elm Street text): memory |
+| Blockbusting, redlining, inclusionary zoning, brownfield, infill, urban growth boundary, New Urbanism, transit-oriented development, smart growth, environmental justice, ecological footprint, urban renewal | W, own articles. Contract buying in installments (the Elm Street text): W: Blockbusting |
 | Informal settlement and security of tenure | W: Slum |
 | Where and why industry began; its spread by about 1840 | W: Industrial Revolution |
 | Containers and break-bulk cargo | W: Containerization; Break-bulk cargo |
