@@ -228,16 +228,16 @@ TEACHING = {
                 "title": "What is an inference?",
                 "body": ("An inference is a conclusion the passage points to but never "
                          "says outright. It is not a wild guess and not your own outside "
-                         "knowledge — it's what the evidence in the text makes almost "
-                         "certain. If the passage doesn't support it, it's wrong, even if "
-                         "it's true in real life."),
+                         "knowledge — it's the conclusion that the evidence in the text "
+                         "supports best. If the passage doesn't support it, it's wrong, "
+                         "even if it's true in real life."),
                 "key_points": ["Supported by the text, but not stated word for word.",
                                "Use only what the passage gives you — not outside facts."],
             },
             {
                 "title": "How to do it",
                 "body": ("Find the sentence(s) that bear on the question and ask, 'Given "
-                         "this, what must be true?' Predict an answer in your own words "
+                         "this, what follows?' Predict an answer in your own words "
                          "before reading the choices, then pick the choice closest to your "
                          "prediction. The right answer is usually a small, safe step from "
                          "the text."),
@@ -250,7 +250,7 @@ TEACHING = {
                 "body": ("Wrong inferences usually go too far (a leap the text doesn't "
                          "license), use extreme words like always, never, or proves, bring "
                          "in outside knowledge, or quietly contradict the passage. 'Could "
-                         "be true' is not enough — it must be forced by the evidence."),
+                         "be true' is not enough — something in the text must point to it."),
                 "key_points": ["Too far: a bigger claim than the evidence supports.",
                                "Too extreme: always/never/proves rarely fit.",
                                "Contradiction: reverses or ignores what the text says."],
@@ -258,12 +258,12 @@ TEACHING = {
             {
                 "title": "Try the moves",
                 "body": ("A passage says an octopus is colorblind yet changes color when "
-                         "muscles widen tiny sacs of pigment under its skin. Ask what must "
-                         "be true: the color change is produced by those muscles widening "
-                         "the sacs (forced by the text). 'The octopus picks colors to match "
+                         "muscles widen tiny sacs of pigment under its skin. Ask what "
+                         "follows: it can change color without seeing its own colors (both "
+                         "facts point to this). 'The octopus picks colors to match "
                          "what it sees' contradicts the passage — it's colorblind."),
                 "worked_example": ("Find the evidence ('colorblind' + 'muscles widen sacs') "
-                                   "-> infer only what it forces, not a tempting leap."),
+                                   "-> infer only what it supports, not a tempting leap."),
             },
         ],
     },
@@ -280,11 +280,11 @@ TEACHING = {
                 "title": "What it asks",
                 "body": ("Command-of-evidence questions hand you a claim and ask which "
                          "detail best backs it up. Your job isn't to pick the most "
-                         "interesting fact — it's to pick the one that actually proves "
-                         "that specific claim. (Some questions give the "
+                         "interesting fact — it's to pick the one that gives real support "
+                         "to that specific claim. (Some questions give the "
                          "evidence in a graph or table; the skill is the same.)"),
                 "key_points": ["You're matching evidence to one exact claim.",
-                               "'Best supports' means most directly proves it."],
+                               "'Best supports' means backs it most directly. It need not prove it."],
             },
             {
                 "title": "How to do it",
@@ -293,13 +293,13 @@ TEACHING = {
                          "that claim more true? The winner connects straight to the claim, "
                          "not just to the general topic."),
                 "key_points": ["Restate the claim before reading the choices.",
-                               "Ask of each choice: does this prove *that* claim?",
+                               "Ask of each choice: does this support *that* claim?",
                                "Specific and on-point beats broad and related."],
             },
             {
                 "title": "Dodge the traps",
                 "body": ("Wrong choices are usually on-topic but off-claim (true, related, "
-                         "but proves something else), too general to pin anything down, or "
+                         "but supports something else), too general to pin anything down, or "
                          "actually point the other way and weaken the claim. Relevance to "
                          "the topic is not the same as support for the claim."),
                 "key_points": ["Off-claim: about the topic, but not the claim.",
@@ -310,11 +310,11 @@ TEACHING = {
                 "title": "Try the moves",
                 "body": ("Claim: the octopus cannot perceive its own display. The detail "
                          "'the octopus is colorblind, so it cannot see the very hues it "
-                         "produces' proves it directly. 'Muscles widen sacs of pigment' is "
+                         "produces' supports it directly. 'Muscles widen sacs of pigment' is "
                          "true and on-topic, but it supports *how* the color appears, not "
                          "that the animal can't perceive it — an off-claim trap."),
                 "worked_example": ("Restate the claim ('can't see its own colors'), then "
-                                   "pick the detail that proves exactly that."),
+                                   "pick the detail that supports exactly that."),
             },
         ],
     },
