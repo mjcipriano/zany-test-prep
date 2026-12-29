@@ -31,7 +31,7 @@ def r3(v):
     v = float(v)
     if abs(v - round(v)) < 1e-9 or not v:
         return round(v)
-    return round(v, max(0, 2 - math.floor(math.log10(abs(v)))))
+    return round(v + math.copysign(1e-9, v), max(0, 2 - math.floor(math.log10(abs(v)))))       # a half rounds up
 
 
 _FACTORS = ((2, "That is twice the answer. Look for a factor of ½ left out, or a 2 used twice."), (0.5, "That is half of the answer. Look for a factor of ½ too many."),
@@ -131,7 +131,7 @@ def one_line(rng, d):
             raise Degenerate
         return amount(rng, f"Three forces act on a cart along the x-axis. Two of them are {n_(f1)} N and {n_(f2)} N; the signs show their directions. The vector sum of all three is {n_(net)} N. "
                            "What is the third force?", f3, "N",
-                      [(-f3, "Subtract the two known forces from the sum, not the other way round."), (net - f1 + f2, "Taking away a negative force adds it."), (net + f1 + f2, "The third force is what the two known ones lack, not the total of all the numbers."),
+                      [(-f3, "Subtract the two known forces from the sum, not the other way around."), (net - f1 + f2, "Taking away a negative force adds it."), (net + f1 + f2, "The third force is what the two known ones lack, not the total of all the numbers."),
                        (f1 + f2, "That is the sum of the two forces that are given."), (net, "That is the sum of all three.")],
                       f"The third force is {n_(net)} − {n_(f1)} − ({n_(f2)}) = {signs(net, -f1, -f2)} = {n_(f3)} N.", sub="vectors_one_dimension", est=90)
     v1, v2 = rng.choice([-12, -10, -9, -8, -6, 6, 8, 9, 10, 12]), rng.choice([-7, -5, -4, -3, 3, 4, 5, 7])
@@ -161,7 +161,7 @@ def moving_frame(rng, d):
                f"The two velocities point opposite ways: {n_(max(u, v))} − {n_(min(u, v))} = {n_(val)} m/s.")
         moving, rider, name, who = name, who, "the " + name.split(" ", 1)[1].split(" that")[0].replace("moving ", ""), "the " + who.split(" ", 1)[1]
         return amount(rng, f"{moving[0].upper() + moving[1:]} moves at {n_(u)} m/s relative to the {ground}. {rider[0].upper() + rider[1:]} {verb} {on} at {n_(v)} m/s relative to {name}, "
-                           f"{'in the direction in which it moves' if same else 'against the direction in which it moves'}. How fast does {who} move relative to the {ground}?", val, "m/s",
+                           f"{'in the direction in which ' + name + ' moves' if same else 'against the direction in which ' + name + ' moves'}. How fast does {who} move relative to the {ground}?", val, "m/s",
                       [(abs(u - v) if same else u + v, "The two velocities point the same way, so they add." if same else "The two velocities point opposite ways, so one is subtracted."),
                        (u, f"That is the velocity of {name} alone."), (v, f"That is the velocity relative to {name}, not relative to the {ground}."), (u + 2 * v if same else abs(u - 2 * v), "Count the second velocity once."),
                        (r3(u * v), "Velocities along a line are added or subtracted, not multiplied.")], why, sub="relative_velocity", est=60)
@@ -239,7 +239,7 @@ STORIES = {
                 "The velocity starts upward, falls at a constant rate, passes zero at the top and ends as large as it began, downward."),
                ("A ball is thrown straight up and caught at the same height. Up is the positive direction, and there is no air resistance.", "height", "y", "hump", [("cross", "That is the velocity of the ball."), ("up-flat", "The ball does not stay up."), ("bowl", "That is lowest halfway through. The ball is highest then."), ("steeper", "The ball slows on the way up and comes back down.")],
                 "The ball rises more and more slowly, turns, and falls faster and faster: a curve with its highest point halfway."),
-               ("A car waits at a light, then speeds up at a constant rate, and then drives on at the speed it has reached.", "position", "x", "curve-line", [("up-flat", "That is its velocity."), ("line-curve", "That car drives at a steady speed first and then slows down."), ("steeper", "That car goes on speeding up."), ("flatter", "That car slows down all the way.")],
+               ("A car starts from rest at a light, speeds up at a constant rate, and then drives on at the speed it has reached.", "position", "x", "curve-line", [("up-flat", "That is its velocity."), ("line-curve", "That car drives at a steady speed first and then slows down."), ("steeper", "That car goes on speeding up."), ("flatter", "That car slows down all the way.")],
                 "While the car speeds up, the slope of its position graph grows. Afterward the slope stays the same."),
                ("A puck slides over ice at a constant velocity and then onto rough concrete, where it slows at a constant rate. It is moving in the positive direction.", "acceleration", "a", "zero-low", [("flat-down", "That is its velocity."), ("high-zero", "On the ice it does not accelerate."), ("zero-high", "Slowing down while moving in the positive direction means a negative acceleration.")],
                 "On the ice the acceleration is zero. On the concrete it is constant and points against the motion, so it is negative.")],
@@ -247,7 +247,7 @@ STORIES = {
               "The acceleration starts at g. As the speed grows, so does the air resistance; the net force shrinks to zero, and the acceleration with it."),
              ("A sky diver steps out of a hovering helicopter and falls until air resistance balances the weight. Down is the positive direction.", "velocity", "v", "level-off", [("decay", "That is the acceleration, which falls to zero."), ("up", "That is a fall without air."), ("steeper", "The acceleration shrinks during the fall, so the slope cannot grow."), ("flat", "The diver starts from rest.")],
               "The slope of the velocity graph is the acceleration. It starts at g and shrinks to zero, so the curve levels off."),
-             ("A cart is pushed up a smooth ramp, slows, stops for an instant and rolls back to where it began. Up the ramp is the positive direction.", "acceleration", "a", "low", [("cross", "That is its velocity."), ("flat-low", "The acceleration does not change when the cart turns round: gravity pulls it down the ramp all the time."), ("bowl", "It is not zero at the highest point. The velocity is.")],
+             ("A cart rolls up a smooth ramp, slows, stops for an instant and rolls back to where it began. Up the ramp is the positive direction.", "acceleration", "a", "low", [("cross", "That is its velocity."), ("flat-low", "The acceleration does not change when the cart turns around: gravity pulls it down the ramp all the time."), ("bowl", "It is not zero at the highest point. The velocity is.")],
               "Along a smooth ramp the acceleration is g sin θ down the ramp on the way up, at the top and on the way back."),
              ("The velocity of a cart on a track is negative at first and rises at a constant rate to an equal positive value.", "position", "x", "bowl", [("rise", "That is its velocity."), ("hump", "That cart moves in the positive direction first and then comes back."), ("steeper", "That cart moves in the positive direction all the time.")],
               "The slope of the position graph is the velocity. It is negative, then zero halfway, then positive: the curve falls, turns and rises.")]}
@@ -261,7 +261,7 @@ def which_graph(rng, d):
     names = [f"Graph {i + 1}" for i in range(4)]
     notes = {n: note for n, (_, note) in zip(names, chosen)}
     key = next(n for n, (s, _) in zip(names, chosen) if s == right)
-    return in_order(f"{story} Which of the four sketches could show its {what} {letter} as a function of time t?", names, key, notes, why, sub="motion_graphs", stim=sketches([s for s, _ in chosen], letter), est=75)
+    return in_order(f"{story} Which of the four sketches could show the {what} {letter} as a function of time t?", names, key, notes, why, sub="motion_graphs", stim=sketches([s for s, _ in chosen], letter), est=75)
 
 
 # ------------------------------------------------------------------ Unit 2
@@ -336,7 +336,7 @@ def hung_by_ropes(rng, d):
     return amount(rng, f"A lamp that weighs {W} N hangs at rest from a ring. A rope runs from the ring up to the ceiling, at {ang}° above the horizontal, and a second rope runs level from the ring to the wall. "
                        f"What is the tension in the {'level' if side else 'slanted'} rope? {GIVEN[ang]}", val, "N",
                   [(T if side else H, f"That is the tension in the {'slanted' if side else 'level'} rope."), (W, "The slanted rope also pulls sideways, so neither rope simply carries the weight."), (W * s_ / c_, "The upward part of the slanted tension is T sin θ, and it equals the weight."),
-                   (W * c_ if side else W * s_, "The weight is a part of the slanted tension, not the other way round."), (W / c_, "The angle is measured from the horizontal, so the upward part uses the sine.")],
+                   (W * c_ if side else W * s_, "The weight is a part of the slanted tension, not the other way around."), (W / c_, "The angle is measured from the horizontal, so the upward part uses the sine.")],
                   f"Up and down: T({s_}) = {W}, so T = {n_(r3(T))} N in the slanted rope." + (f" Sideways: the level rope balances T({c_}) = {n_(r3(H))} N." if side else " The level rope pulls only sideways and holds up nothing."), sub="equilibrium", est=120)
 
 
@@ -451,12 +451,12 @@ def speeding_on_a_curve(rng, d):
         v2 = v + at * t
         if v2 * v2 / r > (4 if thing == "cyclist" else 14) or v2 != int(v2):
             raise Degenerate
-        return amount(rng, f"A {thing} goes round a circular track of radius {r} m. In {t} s its speed grows steadily from {v} m/s to {int(v2)} m/s. What is its tangential acceleration, the part of the acceleration along the direction of motion?", at, "m/s²",
+        return amount(rng, f"A {thing} goes around a circular track of radius {r} m. In {t} s its speed grows steadily from {v} m/s to {int(v2)} m/s. What is its tangential acceleration, the part of the acceleration along the direction of motion?", at, "m/s²",
                       [(ac, "That is the centripetal acceleration at the start, v²/r. It points toward the center."), (r3(v2 * v2 / r), "That is the centripetal acceleration at the end, v²/r. It points toward the center."), (v2 / t, "Use the change in speed, not the speed at the end."), (v2 - v, "That is the change in speed. Divide it by the time.")],
                       f"The tangential acceleration is the rate at which the speed changes: ({int(v2)} − {v}) ÷ {t} = {n_(at)} m/s². The radius does not matter for it.", sub="circular_motion", est=75)
     if d == "medium":
         net = math.hypot(ac, at)
-        return amount(rng, f"A {thing} goes round a circular track of radius {r} m. At one moment its speed is {v} m/s and is growing at {n_(at)} m/s². What is the size of its acceleration at that moment?", net, "m/s²",
+        return amount(rng, f"A {thing} goes around a circular track of radius {r} m. At one moment its speed is {v} m/s and is growing at {n_(at)} m/s². What is the size of its acceleration at that moment?", net, "m/s²",
                       [(ac, "That is the part toward the center alone. The speed is changing as well."), (at, "That is the part along the motion alone. The direction is changing as well."), (ac + at, "The two parts are at a right angle, so they combine by the Pythagorean theorem."), (abs(ac - at), "The two parts are at a right angle. They neither add nor subtract as plain numbers.")],
                       f"Toward the center: v²/r = {v}² ÷ {r} = {n_(ac)} m/s². Along the motion: {n_(at)} m/s². At a right angle they make √({n_(ac)}² + {n_(at)}²) = {n_(r3(net))} m/s².", sub="circular_motion", est=100)
     side = rng.choice(["north", "east", "south", "west"])
@@ -467,7 +467,7 @@ def speeding_on_a_curve(rng, d):
     behind = ring[(ring.index(ahead) + 2) % 4]
     along = ahead if faster else behind
     diag = lambda p, q: "Toward the " + (p + q if p in ("north", "south") else q + p)
-    return ask(rng, f"Seen from above, a car drives {'clockwise' if cw else 'counterclockwise'} round a level circular track and is {'speeding up' if faster else 'slowing down'}. At the moment when it is at the {side}ernmost point of the track, in which direction does its acceleration point?",
+    return ask(rng, f"Seen from above, a car drives {'clockwise' if cw else 'counterclockwise'} around a level circular track and is {'speeding up' if faster else 'slowing down'}. At the moment when it is at the {side}ernmost point of the track, in which direction does its acceleration point?",
                diag(center, along), [(diag(center, ring[(ring.index(along) + 2) % 4]), f"The car is moving {ahead} there and {'speeding up' if faster else 'slowing down'}, so one part of the acceleration points {along}."), (diag(side, along), f"One part of the acceleration points toward the center of the track, which lies to the {center}."),
                                      (diag(side, ring[(ring.index(along) + 2) % 4]), f"The center lies to the {center}, and the car is moving {ahead} there while {'speeding up' if faster else 'slowing down'}.")],
                f"At that point the car moves {ahead}. One part of the acceleration points to the center, {center}. The other points {'along' if faster else 'against'} the motion, {along}, because the car is {'speeding up' if faster else 'slowing down'}. Together they point between the two.", sub="circular_motion", est=110, rank=False)
@@ -478,14 +478,14 @@ def bank_for_a_speed(rng, d):
     if d == "easy":
         v, r = rng.choice([(10, 40), (20, 80), (15, 30), (30, 90), (12, 36), (10, 25), (20, 50), (12, 24), (15, 45), (30, 120), (25, 125), (18, 54), (20, 100), (24, 72), (16, 64)])
         t = v * v / (10 * r)
-        return amount(rng, f"A curve in a road has a radius of {r} m. It is to be banked so that a car at {v} m/s needs no friction to go round. What must the tangent of the bank angle be? {G}", t, "",
+        return amount(rng, f"A curve in a road has a radius of {r} m. It is to be banked so that a car at {v} m/s needs no friction on it. What must the tangent of the bank angle be? {G}", t, "",
                       [(r3(1 / t), "Upside down: tan θ = v²/(rg)."), (r3(v / r), "The speed is squared, and g belongs underneath with the radius."), (r3(v * v / r), "Divide by g as well."), (r3(v / (10 * r)), "The speed is squared in v²/(rg)."), (2 * t, "There is no factor of 2 in v²/(rg)."), (t / 2, "There is no factor of ½ in v²/(rg).")],
                       f"The inward part of the normal force turns the car and the upward part holds it up, so tan θ = v²/(rg) = {v}² ÷ ({r} × 10) = {n_(r3(t))}.", sub="banked_curves", est=90)
     if d == "medium":
         ang, (s_, c_) = rng.choice([(37, TRIG[37]), (53, TRIG[53])])
         m = rng.choice([0.4, 0.6, 0.8, 1.2, 1.6, 2, 2.4, 3])
         T, F_ = m * 10 / c_, m * 10 * s_ / c_
-        return amount(rng, f"A {n_(m)} kg ball on a light string swings round in a level circle, and the string makes an angle of {ang}° with the vertical. What is the size of the net force on the ball? {GIVEN[ang]} {G}", F_, "N",
+        return amount(rng, f"A {n_(m)} kg ball on a light string swings around in a level circle, and the string makes an angle of {ang}° with the vertical. What is the size of the net force on the ball? {GIVEN[ang]} {G}", F_, "N",
                       [(T, "That is the tension in the string. Its upward part is canceled by the weight."), (m * 10, "That is the weight. It is balanced by the upward part of the tension."), (r3(m * 10 * c_ / s_), "The tangent is upside down. The angle is measured from the vertical."), (m * 10 * s_, "The weight is the upward part of the tension, so divide by the cosine to find the tension first."), (0, "The ball moves in a circle, so it is accelerating.")],
                       f"Up and down: T({c_}) = {n_(m * 10)} N, so T = {n_(r3(T))} N. The net force is the inward part of the tension, {n_(r3(T))}({s_}) = {n_(r3(F_))} N.", sub="banked_curves", est=110)
     k = rng.choice([2, 3, Fr(1, 2), Fr(3, 2)])
@@ -494,7 +494,8 @@ def bank_for_a_speed(rng, d):
     x = rng.choice(["radius", "tan"])
     vname = {2: "twice", 3: "three times", Fr(1, 2): "half", Fr(3, 2): "one and a half times"}[k]
     say = lambda q: f"{n_(r3(q))} times"
-    wrong = [(say(k), "The speed is squared in v²/(rg)."), (say(1 / sq), "Upside down: a faster road needs a wider curve." if x == "radius" else "Upside down: a faster road needs a steeper bank."), (say(1 / k), "The speed is squared, and it stands on top."), (say(2 * k) if 2 * k != sq else say(6 * k), "The factor belongs to v², so square it; do not double it.")]
+    wrong = [(say(k), "The speed is squared in v²/(rg)."), (say(1 / sq), "Upside down: a faster road needs a wider curve." if x == "radius" else "Upside down: a faster road needs a steeper bank."), (say(1 / k), "The speed is squared, and it stands on top."), (say(2 * k) if 2 * k != sq else say(6 * k), "The factor belongs to v², so square it; do not double it."),
+             (say(sq * k), "The speed is squared in v²/(rg), not cubed."), (say(2 * sq), "There is no factor of 2 in v²/(rg)."), (say(sq / 2), "There is no factor of ½ in v²/(rg).")]
     return ask(rng, f"A road curve of radius {r} m is banked so that cars at speed v need no friction on it. Engineers plan a second curve for cars at {vname} that speed, again without friction, "
                + (f"with the same bank angle. The radius of the second curve must be how many times {r} m?" if x == "radius" else "with the same radius. The tangent of its bank angle must be how many times that of the first?"), say(sq), wrong,
                f"Without friction tan θ = v²/(rg). With the {'angle' if x == 'radius' else 'radius'} unchanged, the {'radius' if x == 'radius' else 'tangent'} grows as v²: ({n_(k)})² = {n_(r3(sq))}.", sub="banked_curves", est=100)
@@ -511,14 +512,14 @@ def moons_of_one_planet(rng, d):
         long = rng.random() < 0.5
         want = max(order) if long else min(order)
         key = names[order.index(want)]
-        return ask(rng, f"The table gives the radii of the orbits of four moons of one planet. Which moon {'takes the longest time to go round the planet' if long else 'moves with the greatest speed'}?", key,
+        return ask(rng, f"The table gives the radii of the orbits of four moons of one planet. Which moon {'takes the longest time to go around the planet' if long else 'moves with the greatest speed'}?", key,
                    [(n, ("Its orbit is not the widest. The wider the orbit, the longer the period." if long else "Its orbit is not the closest. The closer the orbit, the greater the speed.")) for n in names if n != key],
                    ("T² is proportional to r³, so the moon in the widest orbit has the longest period." if long else "In a circular orbit v = √(GM/r), so the moon closest to the planet is the fastest."), sub="orbits", stim=stim, est=60, rank=False)
     if d == "medium":
         a, b = rng.choice([(1, 4), (4, 1), (1, 9), (9, 1)])
         ta, tb = T0 * round(a ** 1.5), T0 * round(b ** 1.5)
         k = Fr(b, a)
-        return amount(rng, f"Two moons go round the same planet in circles. Moon {names[0]} has an orbit of radius {r0 * a:,} thousand km and a period of {n_(ta)} day{"s" if ta != 1 else ""}. The orbit of Moon {names[1]} has a radius of {r0 * b:,} thousand km. What is the period of Moon {names[1]}?", tb, "days",
+        return amount(rng, f"Two moons go around the same planet in circles. Moon {names[0]} has an orbit of radius {r0 * a:,} thousand km and a period of {n_(ta)} day{"s" if ta != 1 else ""}. The orbit of Moon {names[1]} has a radius of {r0 * b:,} thousand km. What is the period of Moon {names[1]}?", tb, "days",
                       [(r3(ta * k), "The period is not proportional to the radius: T² goes as r³."), (r3(ta * float(k) ** 2), "T² goes as r³, so T goes as r to the power 3/2, not as r²."), (r3(ta * float(k) ** 0.5), "That takes the root of r alone. T² goes as r³."), (r3(ta * float(k) ** 3), "That is T² going as r³ with the root left out."), (ta, "The period depends on the radius of the orbit.")],
                       f"T² is proportional to r³. The radius is {k if k > 1 else f'1/{1 / k}'} {'times' if k > 1 else 'of'} that of the first orbit, so T is multiplied by {k if k > 1 else f'(1/{1 / k})'}^(3/2), which is {round(float(k) ** 1.5) if k > 1 else f'1/{round(float(1 / k) ** 1.5)}'}: {n_(tb)} day{'s' if tb != 1 else ''}.", sub="orbits", est=100)
     order = rng.sample(ks, 4)
@@ -528,7 +529,7 @@ def moons_of_one_planet(rng, d):
     stim = table("Four objects in circular orbits", ["Object", "r (thousand km)", "T (days)"], [[n, f"{r0 * k:,}", n_(T[k])] for n, k in zip(names, order)])
     key = names[order.index(odd)]
     base = rng.choice([k for k in ks if k != odd])
-    return ask(rng, "Three of the four objects in the table go round the same planet in circles. The other goes round a different planet. Which one is it?", key,
+    return ask(rng, "Three of the four objects in the table go around the same planet in circles. The other goes around a different planet. Which one is it?", key,
                [(n, f"Its T² ÷ r³ is the same as for two of the others.") for n in names if n != key],
                f"For orbits around one planet T²/r³ is the same. With the radius {r0:,} thousand km as the unit, three of the objects give T²/r³ = {n_(r3(T0 ** 2))}, and {key} gives {n_(T[odd])}² ÷ {odd}³ = {n_(r3(T[odd] ** 2 / odd ** 3))}.", sub="orbits", stim=stim, est=130, rank=False)
 
@@ -771,7 +772,7 @@ def two_directions(rng, d):
         m1, m2 = rng.sample([1, 2, 3, 4, 5, 6], 2)
         v1, vy = rng.randrange(4, 13), rng.randrange(1, 7)
         u2 = Fr(m1 * vy, m2)
-        if u2.denominator > 2 or u2 == vy:
+        if u2.denominator > 2 or u2 == vy or vy * (m1 + m2) >= m2 * v1:    # a heavy puck is not turned that far aside: the energy would not reach
             raise Degenerate
         way, back = rng.choice([("north", "south"), ("south", "north")])
         return amount(rng, f"On an air table, a {m1} kg puck moves east at {v1} m/s and hits a {m2} kg puck at rest, off center. Afterward the {m1} kg puck has a {way}ward velocity component of {vy} m/s, besides its eastward one. How large is the {back}ward velocity component of the {m2} kg puck?", u2, "m/s",
@@ -791,6 +792,9 @@ def two_directions(rng, d):
     m1, m2 = rng.sample([1, 2, 3, 4, 5], 2)
     v0 = rng.randrange(4, 13)
     A, B = rng.choice([(37, 53), (53, 37), (30, 45), (45, 30), (20, 60), (60, 20), (30, 60), (25, 50)])
+    sine = lambda x: math.sin(math.radians(x))
+    if m2 * sine(B) ** 2 + m1 * sine(A) ** 2 > m2 * sine(A + B) ** 2:       # more kinetic energy afterward than before
+        raise Degenerate
     t = lambda m, f, x, w: f"{'' if m == 1 else m}{w} {f} {x}°"
     eq = lambda f, g, sgn: f"{m1 * v0} = {t(m1, f, A, 'u')} + {t(m2, f, B, 'w')} and 0 = {t(m1, g, A, 'u')} {sgn} {t(m2, g, B, 'w')}"
     vel = f"{v0} = u + w and 0 = u sin {A}° − w sin {B}°"
@@ -1041,7 +1045,7 @@ def getting_away(rng, d):
         ask_out = rng.random() < 0.6
         val = r3(v * math.sqrt(2)) if ask_out else r3(v / math.sqrt(2))
         if ask_out:
-            return amount(rng, f"A satellite moves round a planet in a circle at {v} km/s. Its engine fires for a moment and speeds it up. What speed does it need, at that distance, to escape from the planet? (√2 = 1.414)", val, "km/s",
+            return amount(rng, f"A satellite moves around a planet in a circle at {v} km/s. Its engine fires for a moment and speeds it up. What speed does it need, at that distance, to escape from the planet? (√2 = 1.414)", val, "km/s",
                           [(2 * v, "Escaping takes twice the kinetic energy, not twice the speed."), (v, "At that speed it stays in the circle."), (4 * v, "That would be sixteen times the kinetic energy. Escaping takes twice as much."), (r3(1.2 * v), "That is not enough: the total energy would still be negative, and the orbit would be an ellipse.")],
                           f"In a circular orbit K = GMm/(2r). To escape, K must reach GMm/r, twice as much. The speed goes as the square root: 1.414 × {v} = {val} km/s.", sub="orbits", est=80, exact=False)
         return amount(rng, f"At a certain distance from a planet the escape speed is {v} km/s. What is the speed of a satellite in a circular orbit at that distance? (√2 = 1.414)", val, "km/s",
@@ -1133,12 +1137,12 @@ def which_wave(rng, d):
     what, letter, key = {"easy": ("position", "x", x), "medium": ("velocity", "v", v), "hard": rng.choice([("acceleration", "a", a), ("net force on it", "F", a)])}[d]
     order = rng.sample(list(SHM), 4)
     names = [f"Graph {i + 1}" for i in range(4)]
-    at = {"cos": "at its greatest positive value", "-cos": "at its greatest negative value", "sin": "at zero and rising", "-sin": "at zero and falling"}
+    at = {"cos": "at its greatest positive value", "-cos": "at its greatest negative value", "sin": "at zero and rises first", "-sin": "at zero and falls first"}
     notes = {}
     for n, o in zip(names, order):
         role = "position" if o == x else "velocity" if o == v else "acceleration" if o == a else ""
         notes[n] = f"That graph starts {at[o]}." + (f" It could show the {role}." if role and o != key else " Neither the position nor the velocity nor the acceleration of this block starts like that." if not role else "")
-    why = {"easy": f"At t = 0 the position is {at[x]}.", "medium": "The velocity is the slope of the position graph. " + (f"At a turning point it is zero, and the block then moves back toward equilibrium, so the velocity {'falls' if v == '-sin' else 'rises'} from zero." if x in ("cos", "-cos") else f"The block passes equilibrium at its greatest speed, moving in the {'positive' if v == 'cos' else 'negative'} direction."),
+    why = {"easy": f"The position starts {at[x]}.", "medium": "The velocity is the slope of the position graph. " + (f"At a turning point it is zero, and the block then moves back toward equilibrium, so the velocity {'falls' if v == '-sin' else 'rises'} from zero." if x in ("cos", "-cos") else f"The block passes equilibrium at its greatest speed, moving in the {'positive' if v == 'cos' else 'negative'} direction."),
            "hard": "The net force, and with it the acceleration, points back toward equilibrium and grows with the displacement. So its graph is the position graph turned upside down."}[d]
     return in_order(f"A block on a spring moves back and forth on a smooth, level table. {_START[x]} Which of the four sketches could show {'the' if 'force' in what else 'its'} {what} as a function of time t?", names, names[order.index(key)], notes, why, sub="shm_graphs", stim=sketches(order, letter), est=80)
 
@@ -1360,7 +1364,7 @@ SETS = {"apphysics1": [
         "0 N", [("600 N", "The scale reads its push on the rider. In free fall it does not have to hold the rider up."), ("More than 600 N", "The rider speeds up downward, which needs less push from below, not more."), ("Less than 600 N, but not zero", "That would fit a slower acceleration. In free fall gravity alone accelerates the rider.")],
         "Rider and scale both fall with acceleration g. Gravity alone gives the rider this acceleration, so the scale does not push at all."),
     # 2.7 friction
-    one("friction-moves-things", "medium", "friction_inclines", "static_friction", "A crate stands on the flat bed of a truck. The truck speeds up on a level road, and the crate stays in place on the bed. What does friction do to the crate?",
+    one("friction-moves-things", "medium", "friction_inclines", "static_friction", "A crate stands on the flat bed of a truck. The truck speeds up on a level road, and the crate stays in place on the bed. What is true of the friction force on the crate?",
         "It points forward and gives the crate its acceleration", [("It points backward, because friction always acts against the motion", "Friction acts against sliding between two surfaces. Without it the crate would slide back, so it points forward."), ("It is zero, because the crate does not slide", "Without static friction the crate would be left behind."), ("It points forward and equals the coefficient of static friction times the weight", "That is only the greatest possible value. Friction is as large as the acceleration of the crate requires.")],
         "The only horizontal force on the crate is static friction from the bed. It points forward, with the size ma."),
     one("wide-or-narrow-side", "easy", "friction_inclines", "static_friction", "A brick slides over a table, first on its widest side and then on its narrowest side. The sides are equally rough. How does the friction force compare?",
@@ -1373,7 +1377,7 @@ SETS = {"apphysics1": [
     one("truck-on-a-bank", "easy", "circular_gravity", "banked_curves", "A car takes a banked curve at just the speed for which no friction is needed. A loaded truck with ten times the mass comes next. At what speed does the truck need no friction on the same curve?",
         "At the same speed, because the mass cancels", [("At a lower speed, because it has more inertia", "The normal force is ten times as great as well, so the mass cancels."), ("At a higher speed, because it presses harder on the road", "It presses harder, but it also needs ten times the force toward the center."), ("At no speed, because its weight pulls it down the bank", "At the right speed the inward part of the normal force is just enough for any mass.")],
         "tan θ = v²/(rg) does not contain the mass."),
-    one("cone-swings-faster", "medium", "circular_gravity", "banked_curves", "A ball on a string swings round in a level circle, with the string at an angle to the vertical. The hand speeds the ball up, and it then moves in a higher, wider circle. How have the angle and the tension changed?",
+    one("cone-swings-faster", "medium", "circular_gravity", "banked_curves", "A ball on a string swings around in a level circle, with the string at an angle to the vertical. The hand speeds the ball up, and it then moves in a higher, wider circle. How have the angle and the tension changed?",
         "The angle and the tension are both greater", [("The angle is greater, and the tension is the same", "The upward part of the tension must still equal the weight. At a greater angle that takes a greater tension."), ("The angle is the same, and the tension is greater", "With the same angle the ball would stay in the same circle."), ("The angle is greater, and the tension is smaller", "More of the tension points inward now, and its upward part must still hold up the ball.")],
         "The upward part of the tension equals the weight: T cos θ = mg. As θ grows, cos θ shrinks, so T must grow. The inward part grows too, as the faster motion needs."),
     # 3.3 potential energy
@@ -1392,7 +1396,7 @@ SETS = {"apphysics1": [
         "Nonconservative forces do the work of bending the metal. Total energy is conserved, but part of it is no longer kinetic energy."),
     # 5.2, 5.4, 5.5
     one("two-children-on-a-ride", "easy", "rotational_dynamics", "linear_and_angular", "Two children ride on a merry-go-round, one at the rim and one halfway to the center. How do their motions compare?",
-        "They have the same angular speed, and the child at the rim has twice the linear speed", [("They have the same linear speed, and the child at the rim has twice the angular speed", "The ride turns as a whole, so both turn through the same angle in the same time."), ("They have the same angular speed and the same linear speed", "In each turn the child at the rim goes round a circle twice as large."), ("The child at the rim has twice the angular speed and twice the linear speed", "The angular speed is the same for every point of a rigid object.")],
+        "They have the same angular speed, and the child at the rim has twice the linear speed", [("They have the same linear speed, and the child at the rim has twice the angular speed", "The ride turns as a whole, so both turn through the same angle in the same time."), ("They have the same angular speed and the same linear speed", "In each turn the child at the rim goes around a circle twice as large."), ("The child at the rim has twice the angular speed and twice the linear speed", "The angular speed is the same for every point of a rigid object.")],
         "Every point of a rigid object has the same ω. The linear speed v = rω is proportional to the distance from the axis."),
     one("four-axes", "easy", "rotational_dynamics", "parallel_axis", "A uniform rod can be turned about four parallel axes at right angles to it: at one end, one fourth of the way in, one third of the way in, and in the middle. About which axis is its rotational inertia smallest?",
         "The one in the middle", [("The one at the end", "There most of the mass is far from the axis, and the rotational inertia is the largest of the four."), ("The one a fourth of the way in", "Moving the axis on toward the center of mass still lowers the rotational inertia."), ("The one a third of the way in", "The middle is the center of mass, and no parallel axis can do better.")],
@@ -1433,13 +1437,13 @@ SETS = {"apphysics1": [
         "It rises and slows, but keeps turning at the same rate", [("It rises and slows, and turns more and more slowly", "Slowing the spin takes a torque about the center, and without friction there is none."), ("It rises as high as it would if it rolled up a rough hill", "On a rough hill the energy of the turning also goes into height. Here it stays in the turning."), ("It stops turning at once and slides up the hill", "Nothing acts to stop the turning.")],
         "Without friction no torque acts about the center, so ω stays the same. Only the translational kinetic energy becomes potential energy, and the ball no longer rolls without slipping."),
     one("when-slipping-stops", "medium", "rotational_energy", "rolling", "A ball of radius R slides and turns on a level floor. Its center moves at speed v, and its angular speed is ω. How can one tell that it no longer slips?",
-        "v is equal to Rω", [("v is greater than Rω", "Then the bottom of the ball still slides forward over the floor."), ("v is less than Rω", "Then the bottom of the ball slides backward: it spins too fast for its speed."), ("v and ω are both constant, whatever their values are", "On smooth ice both can be constant while the ball still slips.")],
+        "v is equal to Rω", [("v is greater than Rω", "Then the bottom of the ball still slides forward over the floor."), ("v is less than Rω", "Then the bottom of the ball slides backward: it spins too fast for its speed."), ("v is equal to ω", "One is in meters per second and the other in radians per second. The radius ties them together.")],
         "At the bottom, the turning carries the surface of the ball backward at Rω, and the center carries it forward at v. When the two are equal, the point of contact is at rest."),
     one("car-skids", "easy", "rotational_energy", "rolling", "A driver brakes so hard that the wheels of the car lock and slide over the road without turning. How is this different from braking with wheels that keep rolling without slipping?",
         "The tires slide, so friction between tire and road turns energy into heat there", [("The tires slide, so there is no longer any friction force on them", "Kinetic friction acts on the sliding tires. It is what stops the car."), ("The car keeps its kinetic energy, because the wheels no longer turn", "The car slows down, so it loses kinetic energy."), ("The linear speed of the car is still the radius times the angular speed of the wheels", "The locked wheels have no angular speed, while the car still moves.")],
         "When a wheel slips, its linear and angular speeds are no longer tied together, and kinetic friction at the road takes energy out of the system."),
     # 6.6 satellites
-    one("what-stays-in-an-ellipse", "easy", "angular_momentum_orbits", "orbits", "A satellite moves round a planet in an ellipse. Gravity is the only force on it. Which quantities stay the same all the way round?",
+    one("what-stays-in-an-ellipse", "easy", "angular_momentum_orbits", "orbits", "A satellite moves around a planet in an ellipse. Gravity is the only force on it. Which quantities stay the same all the way around?",
         "Its angular momentum and the total mechanical energy", [("Its kinetic energy and its potential energy", "The satellite is faster when it is closer. The two energies change, and only their sum stays the same."), ("Its speed and the size of the force on it", "Both change with the distance from the planet."), ("Its linear momentum and its kinetic energy", "The direction and the size of its velocity change all the time.")],
         "Gravity points toward the planet, so it exerts no torque about it: L is constant. Gravity is conservative, so K + U is constant."),
     one("sign-of-the-total", "medium", "angular_momentum_orbits", "orbits", "The potential energy of a probe and a planet is taken as zero at an infinite distance. At one moment the kinetic energy of the probe is 30 GJ and the potential energy is −40 GJ. Its engine is off. What will the probe do?",
@@ -1466,7 +1470,7 @@ SETS = {"apphysics1": [
         "Changes in its density and friction within the water", [("Its mass and its weight", "An ideal fluid has mass and weight. Its pressure grows with depth because of them."), ("Changes in its pressure and in its speed", "These are just what the model is used to find."), ("Its volume and its shape", "The volume of an ideal fluid is fixed, and it takes the shape of its container like any fluid.")],
         "An ideal fluid is incompressible, so its density does not change, and it has no viscosity, so no energy is lost to friction within it."),
     one("cut-in-half", "easy", "pressure_buoyancy", "density", "A uniform block of plastic floats in water. It is sawed into two unequal pieces. What do the pieces do in the water?",
-        "Both float, with the same fraction under water as the whole block", [("The larger piece sinks, and the smaller one floats", "Whether something floats depends on its density, and both pieces have the same."), ("Both float, and the smaller piece lies higher in the water", "In centimeters perhaps, but the fraction under water depends only on the density."), ("Both sink, because the block has lost its shape", "The shape does not matter for a solid block. The density does.")],
+        "Both float, with the same fraction under water as the whole block", [("The larger piece sinks, and the smaller one floats", "The larger piece is heavier, but it also pushes aside more water. Its density has not changed."), ("Both float, with a smaller fraction of the smaller piece under water", "The fraction under water depends only on the density, and both pieces have the same."), ("Both sink, because the block has lost its shape", "The shape does not matter for a solid block. The density does.")],
         "Density is mass over volume, and it is the same for every piece of a uniform material. The fraction under water is ρ(block)/ρ(water)."),
     # 8.2 to 8.4
     one("straw", "medium", "pressure_buoyancy", "pressure", "A person drinks water through a straw. What pushes the water up the straw?",
@@ -1477,7 +1481,7 @@ SETS = {"apphysics1": [
         "At a constant velocity the net force is zero. Up: buoyant force and drag. Down: the weight. So drag = weight − buoyant force."),
     one("hose-pointed-up", "medium", "fluid_flow", "continuity", "Water leaves a hose that points straight up. A camera shows that the stream gets wider as it rises. Air resistance is negligible. Why does it?",
         "The water slows as it rises, so the same flow needs a larger area", [("The water speeds up as it rises, so it spreads out", "Gravity slows the water on its way up."), ("The pressure in the stream grows as it rises, and pushes it apart", "The stream is open to the air, so its pressure is that of the air all the way."), ("The volume of the water grows as it rises", "Water hardly changes its volume. The same volume passes each height every second.")],
-        "The same volume must pass each height every second, Av = constant. As gravity lowers v, the area A grows. In a falling stream it is the other way round."),
+        "The same volume must pass each height every second, Av = constant. As gravity lowers v, the area A grows. In a falling stream it is the other way around."),
 ]}
 
 SCREENS = {

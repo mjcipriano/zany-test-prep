@@ -507,7 +507,7 @@ def price_points(rng, d):
         move = "rises" if y > x else "falls" if y < x else "does not change"
         flip = {"rises": "falls", "falls": "rises"}
         kinds = [k for k in ("elastic", "inelastic", "unit elastic") if k != word]
-        opts = [(say(move, abs(y - x), k), f"The change in revenue is right. When price and revenue move {'the same way demand is inelastic' if y > x else 'opposite ways demand is elastic' if y < x else 'by offsetting percentages demand is unit elastic'}.") for k in kinds]
+        opts = [(say(move, abs(y - x), k), "The change in revenue is right. " + ("When price and revenue move the same way, demand is inelastic." if y > x else "When price and revenue move opposite ways, demand is elastic." if y < x else "When a change in price leaves revenue as it was, demand is unit elastic.")) for k in kinds]
         if y != x:
             opts += [(say(flip[move], abs(y - x), "elastic" if word == "inelastic" else "inelastic"), f"Multiply price by quantity in both rows: {usd(x)} at ${P[i]} and {usd(y)} at ${P[i + 1]}."),
                      (say(flip[move], abs(y - x), word), f"Multiply price by quantity in both rows: {usd(x)} at ${P[i]} and {usd(y)} at ${P[i + 1]}.")]
@@ -554,6 +554,8 @@ def supply_response(rng, d):
         say = lambda x, y: f"{x.capitalize()} at first and {y} later"
         k1, k2 = kind(e1), kind(e2)
         pool = [z for z in ("perfectly inelastic", "inelastic", "unit elastic", "elastic") if z not in (k1, k2)]
+        if e1 == 0:                                         # "inelastic at first" is true of a supply that does not respond at all
+            pool.sort(key=lambda z: z == "inelastic")
         n1 = f"At first the quantity rises {pct(e1)}% when the price rises {dp}%, an elasticity of {num(e1)}."
         n2 = f"Later the quantity rises {pct(e2)}%, an elasticity of {num(e2)}."
         if k1 == k2:
@@ -1103,7 +1105,7 @@ def bargain(rng, d):
     say = lambda x, y: f"{x} under either law, but {y}"
     out = f"{cap(fix)} {'are' if fix.endswith('panels') else 'is'} used" if solve else f"The {it} goes on"
     nout = f"The {it} goes on" if solve else f"{cap(fix)} {'are' if fix.endswith('panels') else 'is'} used"
-    diff = "which law holds decides who pays whom"
+    diff = "which law holds decides who has to pay"
     return ask(rng, told + f"The law may let {A} go on, or it may give {B} the right to be free of the {it}. If bargaining costs nothing, how do the two laws compare?", say(out, diff),
                [(say(nout, diff), f"The harm is {usd(harm)} and the cost of ending it {usd(cost)}. The two will not settle on the outcome that costs more."), (f"The {it} goes on under the first law and ends under the second", "That would be so if they could not bargain. With free bargaining the one who gains more can pay the other."),
                 (f"{out} under either law, and no money changes hands", "The one without the law on its side has to pay whenever it wants something that the law does not give."), (f"The {it} ends only if {B} has the right, and {A} then pays a tax", "No tax is involved. Clear rights let the two settle it between themselves.")],
@@ -1207,13 +1209,13 @@ SCREENS = {
           "A price set far from the cost of a good sends a false signal, and people act on it."]),
         ("Total or marginal?", "First ask whether the choice can be made one step at a time. If it can, go on while the next step adds more benefit than cost. If it is all or nothing, compare total benefit with total cost.",
          ["Net benefit = total benefit − total cost. The best choice makes it as large as possible.", "Total cost includes what you give up, not only what you pay.", "Money that is already spent and cannot be returned is a sunk cost. Leave it out.", "A fee that is the same at every quantity does not change the best quantity."]),
-        ("When the table gives hours", "Some tables show output per hour, and others show the hours each unit takes. Read the caption first, because the two are turned round.",
+        ("When the table gives hours", "Some tables show output per hour, and others show the hours each unit takes. Read the caption first, because in one the larger number is better and in the other the smaller.",
          ["Hours per unit: the smaller number has the absolute advantage.", "Cost of one table in chairs = hours for a table ÷ hours for a chair.", "The producer with the lower cost makes the good. Both gain at any price between the two costs."]),
     ],
     "mic_markets": [
         ("Why demand slopes down, and what moves supply", "Two effects of a lower price raise the quantity demanded. The substitution effect: the good is now cheaper than others. The income effect: the same income buys more.",
          ["Market demand and market supply: add up the quantities of all buyers, or of all sellers, at each price.", "Supply shifts with input prices, technology, taxes on sellers, the number of sellers, expected prices and what else the producer could make.", "The good's own price moves the market along the curves. It shifts neither."]),
-        ("A subsidy, step by step", "A subsidy to sellers lowers supply by the amount of the subsidy. Read the new quantity where the lower curve meets demand.",
+        ("A subsidy, step by step", "A subsidy to sellers adds to supply: the curve moves down by the amount of the subsidy. Read the new quantity where the lower curve meets demand.",
          ["Buyers pay the price at the new crossing. Sellers receive that price plus the subsidy.", "Cost to the government = subsidy × new quantity.", "In an efficient market it leads to too much output: deadweight loss = ½ × subsidy × rise in quantity.", "The steeper curve belongs to the side that gains more."]),
     ],
     "mic_elasticity": [
@@ -1248,7 +1250,7 @@ SCREENS = {
         ("Is the last unit worth it?", "Output is efficient when the last unit is worth to society exactly what it costs society. Too few or too many units both lose surplus: add up the gap between benefit and cost, unit by unit.",
          ["Market power: too little is made.", "A cost to outsiders: too much is made. A benefit to outsiders: too little.", "One side knows more than the other (asymmetric information): good trades are not made. Inspections, labels and warranties help."]),
         ("Property rights and bargaining", "External costs arise where no one has a right that must be paid for, or where making a deal costs too much. With clear rights and cheap bargaining, neighbors can reach the efficient outcome themselves.",
-         ["Compare the harm with the cost of ending it. The cheaper of the two is the efficient outcome.", "The law decides who pays whom, not which outcome is efficient.", "With thousands of people involved, a tax or a rule usually works better than a deal."]),
+         ["Compare the harm with the cost of ending it. The cheaper of the two is the efficient outcome.", "The law decides who has to pay, not which outcome is efficient.", "With thousands of people involved, a tax or a rule usually works better than a deal."]),
         ("Where unequal incomes come from", "People earn what their labor, skills, land and capital bring in. They own different amounts of each.",
          ["Human capital: schooling and training raise pay.", "Inheritance: wealth brings income year after year.", "Discrimination, access to credit, bargaining power and the tax system matter as well."]),
     ],

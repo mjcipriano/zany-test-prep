@@ -582,8 +582,8 @@ TITLES = {"mic_graphs": "Reading Graphs: Markets & Monopoly"}
 CARDS = {
     "mic_graphs": card(
         TITLES["mic_graphs"],
-        "Most of the exam's graphs are two or three straight lines. Find where they cross, read across to the price "
-        "axis and down to the quantity axis, and you have the answer to half the questions asked about them.",
+        "Many graphs in economics are two or three straight lines. Find where they cross, read across to the price "
+        "axis and down to the quantity axis, and you can answer many of the questions asked about them.",
         ["Equilibrium is where supply meets demand. A price set above it leaves a surplus; one set below it, a shortage.",
          "A shift moves the whole curve. The new equilibrium is where the new curve meets the curve that did not move.",
          "Consumer surplus is the triangle under demand and above the price; producer surplus is above supply and below the price.",
