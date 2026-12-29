@@ -92,6 +92,9 @@ def _spr_num(prompt, value, **kw):
     # A grid-in has no options, so a stem written for multiple choice is reworded.
     prompt = prompt.replace("Which of the following is the solution to",
                             "What is the solution to")
+    prompt = util.grouped(prompt)
+    if kw.get("explanation"):
+        kw["explanation"] = util.grouped(kw["explanation"])
     if isinstance(value, Fraction):
         if value.denominator == 1:
             value = int(value)
@@ -104,7 +107,7 @@ def _spr_num(prompt, value, **kw):
                 d //= 5
             if d == 1:
                 acc.append(num_str(float(value)))
-            kw.setdefault("accepted", acc)
+            kw.setdefault("accepted", [a for a in acc if util.fits_field(a)] or acc)
             value = float(value)
     return spr(prompt, value, **kw)
 
@@ -134,13 +137,14 @@ def _size(text):
 def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation,
                 est=70, tags=None, fmt=num_str, verify=None,
                 qtype="multiple_choice", correct_note="Correct.", stimulus=None,
-                pad=None):
+                pad=None, years=()):
     """Assemble a multiple-choice item with deduped distractors.
 
     ``correct`` may be a number (int/float/Fraction) or a string (expression,
     statement, '12π', ...). Numeric answers are padded with near-miss values up
     to ``OPTION_COUNT - 1`` distractors; string answers must bring at least 3
-    distinct distractors (4 preferred) or a ``pad(ds, n)`` callback.
+    distinct distractors (4 preferred) or a ``pad(ds, n)`` callback. Numbers of
+    1,000 and more get their comma here; ``years`` names those that are years.
     """
     need = _need()
     seen = {fmt(correct)}
@@ -175,7 +179,8 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     if numeric and pad is None and len(ds) == need:
         ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
-    return mc(prompt, options, ci, rats, subskill=subskill, explanation=explanation,
+    commas = lambda text: util.grouped(text, years)
+    return mc(commas(prompt), list(map(commas, options)), ci, list(map(commas, rats)), subskill=subskill, explanation=commas(explanation),
               qtype=qtype, est=est, tags=tags, verify=verify, stimulus=stimulus)
 
 
@@ -3489,7 +3494,7 @@ def da_two_year(rng, d):
                 f"more than for any other {cat.lower()}.")
     return _text_mc(rng, prompt, correct, ds, subskill="tables", explanation=expl,
                     qtype="data_interpretation", tags=["data", "table", "compare"],
-                    est=80 if d == "easy" else 100, stimulus=stim, verify=f"{correct}")
+                    est=80 if d == "easy" else 100, stimulus=stim, years=(str(y1), str(y2)), verify=f"{correct}")
 
 
 def da_rate_table(rng, d):
@@ -4981,7 +4986,8 @@ def tr_find_side(rng, d):
     other = [r for r in ("sin", "cos", "tan") if r not in (given, want)][0]
     ds = [(vals[given], f"That is {given} θ again."),
           (vals[other], f"That is {other} θ."),
-          (f"{val.split('/')[1]}/{val.split('/')[0]}", f"This is {want} θ upside down.")]
+          (f"{val.split('/')[1]}/{val.split('/')[0]}", f"This is {want} θ upside down."),
+          ("/".join(reversed(vals[given].split("/"))), f"This is {given} θ upside down.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
                        tags=["trigonometry"], fmt=str, est=95, verify=f"{want}={val}")
 
@@ -5018,13 +5024,14 @@ def tr_complementary(rng, d):
         adj, opp, hyp, fig = _trig_setup(rng)
         g = math.gcd(adj, opp)
         adj, opp, hyp = adj // g, opp // g, hyp // g
-        prompt = rng.choice([f"In a right triangle with acute angles A and B, sin A = {opp}/{hyp}. What is the value of cos B?",
-                             f"Angles A and B are the acute angles of a right triangle. If sin A = {opp}/{hyp}, what is cos B?",
-                             f"In right triangle ABC with right angle at C, sin A = {opp}/{hyp}. What is the value of cos B?"])
+        given, asked, tans = rng.choice([("sin", "cos", ("A", "B")), ("cos", "sin", ("B", "A"))])     # opp/hyp is the ratio given
+        prompt = rng.choice([f"In a right triangle with acute angles A and B, {given} A = {opp}/{hyp}. What is the value of {asked} B?",
+                             f"Angles A and B are the acute angles of a right triangle. If {given} A = {opp}/{hyp}, what is {asked} B?",
+                             f"In right triangle ABC with right angle at C, {given} A = {opp}/{hyp}. What is the value of {asked} B?"])
         val = f"{opp}/{hyp}"
-        expl = f"A and B are complementary, so cos B = sin A = {val}."
-        ds = [(f"{adj}/{hyp}", "That is cos A, not cos B."), (f"{opp}/{adj}", "That is tan A."),
-              (f"{hyp}/{opp}", "That is the reciprocal of sin A."), (f"{adj}/{opp}", "That is tan B.")]
+        expl = f"A and B are complementary, so {asked} B = {given} A = {val}."
+        ds = [(f"{adj}/{hyp}", f"That is {asked} A, not {asked} B."), (f"{opp}/{adj}", f"That is tan {tans[0]}."),
+              (f"{hyp}/{opp}", f"That is the reciprocal of {given} A."), (f"{adj}/{opp}", f"That is tan {tans[1]}.")]
         return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
                            tags=["trigonometry", "complementary"], fmt=str, est=90, verify=f"cosB={val}")
     return _numeric_mc(rng, prompt, val, ds, subskill="sohcahtoa", explanation=expl,
@@ -6267,6 +6274,8 @@ def da_two_series(rng, d):
         else:
             pct = _rounded(Fraction(100 * s1, s1 + s2))
             val = pct
+            if abs(pct - 50) < 4:              # 50% and the other column's share are among the wrong answers
+                return da_two_series(rng, d)
             prompt = f"{shows} Approximately what percent of the sum of all the values in the table is in the “{col1}” column?"
             expl = f"The “{col1}” column adds up to {s1}, and {s1}/({s1} + {s2}) × 100 {_is(Fraction(100 * s1, s1 + s2), 0)}%."
             ds = [(_rounded(Fraction(100 * s1, s2)), "Divide by the grand total, not by the other column."), (100 - pct, f"That is the share of the “{col2}” column."), (50, "That would need two columns with equal totals."), (s1, "That is the total of the column, not a percent.")]

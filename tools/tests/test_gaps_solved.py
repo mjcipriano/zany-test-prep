@@ -118,7 +118,7 @@ def margin(q, d):
 
 
 def estimate(q, d):
-    n, k = (F(v.replace(",", "")) for v in re.search(r"sample of ([\d,]+) .+?, (\d+) ", q["prompt"]).groups())
+    n, k = (F(v.replace(",", "")) for v in re.search(r"sample of ([\d,]+) .+?, ([\d,]+) ", q["prompt"]).groups())
     whole = F(re.search(r"population has ([\d,]+) members", q["prompt"]).group(1).replace(",", ""))
     if d != "hard":
         return lambda text: numbers(text) == [whole * k / n]

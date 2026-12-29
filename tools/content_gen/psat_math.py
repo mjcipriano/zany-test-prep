@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from .ap_core import F, Degenerate, by_rank, retrying, text
 from .gaps_gen import ne_system, si_margin
-from .util import num_str, spr
+from .util import spr
 
 _GROUPS = [("students", "at a school", "play a team sport"), ("households", "in a town", "have a garden"),
            ("workers", "at a factory", "take the bus to work"), ("members", "of a library", "borrowed a book last month"),
@@ -69,7 +69,7 @@ def _typed(prompt, value, wrong, why):
     out = {}
     for v, note in wrong:
         if v != value:
-            out.setdefault(num_str(v), note)
+            out.setdefault(int(v) if F(v).denominator == 1 else float(v), note)
     return spr(prompt, value, subskill="sample_estimates", explanation=why, tags=["statistics", "sample"], mistakes=list(out.items())[:4])
 
 

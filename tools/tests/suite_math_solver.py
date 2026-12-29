@@ -1528,8 +1528,8 @@ def _(q, p):
     if "acute" in p and "x +" in p:
         a, b, e = ns(p)[:3]
         return (90 - b - e) / (a + 1)
-    if "sin A" in p:
-        return _sides(p)[0] / _sides(p)[2]
+    if m := re.search(r"(?:sin|cos) A = (\d+)/(\d+)", p):       # the sine of one is the cosine of the other
+        return F(int(m.group(1)), int(m.group(2)))
     n = ns(p)
     return 90 - next(v for v in n if v not in (0, 90))
 
@@ -1883,7 +1883,7 @@ def close(option, value, places=None):
 def fault(q):
     """None when the key is the one right answer; otherwise what is wrong."""
     family = next(t[7:] for t in q["tags"] if t.startswith("family:"))
-    p = q["prompt"]
+    p = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", q["prompt"])
     want = SOLVE[family](q, p)
     rounded = bool(_ROUNDED.search(p)) or "$" in p and not callable(want)
     if q.get("choices"):

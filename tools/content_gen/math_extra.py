@@ -662,6 +662,8 @@ def ex_interpret(rng, d):
     """Read parameters of an exponential model: initial value, rate, meaning."""
     n0 = rng.choice([50, 80, 120, 150, 200, 250, 300, 400, 500, 600, 750, 800, 1000, 1200, 2000])
     pct = rng.choice([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30])
+    if d == "medium" and pct < 10 and rng.random() < 0.6:       # a percent of one digit is always the shortest choice
+        pct = rng.choice([10, 12, 15, 20, 25, 30])
     up = rng.random() < 0.5
     f = (100 + pct) / 100 if up else (100 - pct) / 100
     ctx = rng.choice([("the number of fish in a lake", "years", "fish"), ("the value, in dollars, of a collectible", "years", "dollars"),
@@ -1054,7 +1056,7 @@ def sp_interpret(rng, d):
               (f"For each increase of {_count(1, unit)} in the {yl.split(' (')[0]}, x increases by about {abs(m)}.", "This reverses the roles of x and y.")]
         expl = f"The slope {_m(m)} is the predicted change in y ({yl}) per unit of x ({xl})."
         verify = f"slope={m}"
-    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl,
+    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl, years=("2010",),
                     qtype="data_interpretation", est=85, tags=["data", "scatterplot"], verify=verify, stimulus=fig)
 
 
@@ -1185,7 +1187,7 @@ def sp_association(rng, d):
               (f"It cannot be made, because x = {k} does not appear among the data points.", "The equation gives a value of y for any x.")]
         expl = where + (" The model can be used there with some confidence." if inside else " Nothing in the data shows that the trend goes on that far.")
         verify = f"{'inside' if inside else 'outside'} x={k}"
-    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl,
+    return _text_mc(rng, prompt, correct, ds, subskill="model_interpret", explanation=expl, years=("2010",),
                     qtype="data_interpretation", est=85, tags=["data", "scatterplot", "association"], verify=verify, stimulus=fig)
 
 

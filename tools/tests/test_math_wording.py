@@ -23,7 +23,8 @@ def draws(fn, tier, n=300, options=4):
     util.set_option_count(options)
     try:
         rng = random.Random(zlib.crc32(f"{fn.__name__}/{tier}/{options}".encode()))
-        return [registry.run_family(fn, rng, tier) for _ in range(n)]
+        bodies = [registry.run_family(fn, rng, tier) for _ in range(n)]
+        return [{**b, "prompt": helpers.plain_numbers(b["prompt"])} for b in bodies]
     finally:
         util.set_option_count(4)
 
@@ -78,8 +79,9 @@ class WordProblemTests(unittest.TestCase):
 class TwoColumnTests(unittest.TestCase):
     """da_two_series, from the printed table alone."""
     FITS = {"Daily ticket sales": {"Online", "At the door", "Matinee", "Evening", "Adult", "Student"},
-            "Monthly rainfall": {"By day", "By night", "Days 1–15", "Days 16 on"}, "Bike sales by store": {"New", "Used", "Online", "In store", "Adult", "Child"},
-            "Points scored": {"At home", "Away", "First half", "Second half"}, "Growth (cm)": {"June", "July", "Week 1", "Week 2", "Month 1", "Month 2"}}
+            "Books borrowed by month": {"Adults", "Children", "Fiction", "Nonfiction"}, "Bike sales by store": {"New", "Used", "Online", "In store", "Adult", "Child"},
+            "Points scored": {"At home", "Away", "First half", "Second half"},
+            "Cans collected by club": {"Soup", "Vegetables", "Fruit", "Beans", "Week 1", "Week 2"}}
 
     def test_every_answer(self):
         for options in (4, 5):
