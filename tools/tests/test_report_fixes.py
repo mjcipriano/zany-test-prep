@@ -375,16 +375,22 @@ class PracticeTestShareTests(unittest.TestCase):
 
 
 class PresentPerfectAgreementTests(unittest.TestCase):
-    """ACT G8: hard agreement items offer the simple past beside the present perfect. With
-    'for several years' the simple past is also correct English, so the time phrase must
-    be one that begins with 'since'."""
+    """ACT G8: hard agreement items offered the simple past beside the present perfect. With
+    'for several years' the simple past is also correct English. Since v3.21 the simple past is
+    not among the options at all, and the present perfect is right only beside a phrase with 'since'."""
 
-    def test_family_uses_since_whenever_the_simple_past_is_offered(self):
+    def test_present_perfect_stands_beside_since_and_no_simple_past_is_offered(self):
         from content_gen import rw_gen
+        past = {rw_gen._forms(verb)[2] for row in rw_gen._SVA_OF for verb, *_ in row[3]}
+        seen = 0
         for body in draws(rw_gen.sva_of_phrase, "hard", 300, seed=11):
             texts = [c["text"] for c in body["choices"]]
-            self.assertTrue(any(t.startswith(("has ", "have ")) for t in texts))
-            self.assertRegex(body["prompt"].split("\n")[0], r" since (2019|last spring|the renovation)\.$")
+            key = next(c["text"] for c in body["choices"] if c["id"] == body["correct_choice"])
+            self.assertFalse(past & {t for t in texts if t not in ("cost",)}, texts)
+            if key.startswith(("has ", "have ")):
+                seen += 1
+                self.assertRegex(body["prompt"].split("\n")[0], r" since (2019|last spring|the new year)\.$")
+        self.assertGreater(seen, 40)
 
     def test_generated_content(self):
         """No generated question offers a bare simple past against 'for several years'."""
