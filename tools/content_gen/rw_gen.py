@@ -1715,7 +1715,7 @@ _ONE_COMMA = [
 def punct_no_comma(rng, difficulty):
     """No mark inside subject + verb + object; a comma after an opening clause; a semicolon
     between two full clauses. The same four marks are offered every time."""
-    kind = rng.choice({"easy": ["core", "opening", "clauses"], "medium": ["core", "opening", "clauses"], "hard": ["core", "opening", "clauses"]}[difficulty])
+    kind = rng.choices(["core", "opening", "clauses"], weights=[5, 7, 7])[0]      # "no mark" is the shortest option
     if kind == "core":
         subj, verb, obj = rng.choice(_NO_COMMA)
         if rng.random() < 0.35:
@@ -3197,7 +3197,7 @@ def punct_title_name(rng, difficulty):
     name that is added to a full phrase ("A marine biologist from Maine, Lena Marsh, ...")."""
     title, phrase, rest = rng.choice(_TITLES)
     name = f"{rng.choice(NAMES)} {rng.choice(_LAST_NAMES)}"
-    kind = rng.choice(["phrase", "title", "opening"])
+    kind = rng.choices(["phrase", "title", "opening"], weights=[34, 29, 37])[0]
     lead = phrase if kind == "phrase" else title
     if kind == "opening":           # the title and name end an opening phrase, and one comma closes that
         lead, rest = f"{rng.choice(['After a talk with', 'With help from', 'Thanks to'])} {low(title)}", rng.choice(_TITLE_AFTER)
