@@ -75,8 +75,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/psych` | AP Psychology | finished and merged; 309 sets wait for a blind reader |
 | `v321/hug` | AP Human Geography | finished and merged; waits for a blind reader |
 | `v321/ush` | AP U.S. History | merged; the helper is looking up notes that rest on memory; 52 sets wait for a blind reader |
-| `v321/world` | AP World History | merged; the helper is looking up the facts of 148 rows whose notes rest on memory; 53 new sets wait for a blind reader |
-| `v321/euro` | AP European History | merged; the helper is looking up 178 pieces that rest on memory; 51 sets wait for a blind reader |
+| `v321/world` | AP World History | finished, facts looked up, read blind, merged |
+| `v321/euro` | AP European History | finished, facts looked up, read blind, merged |
 | `v321/lang` | AP English Language | finished and merged |
 | `v321/lit` | AP English Literature | finished and merged |
 | `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | working: 175 reviews logged, 0 topics listed |
@@ -92,10 +92,10 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
 | `v321/blind-a` | blind reader: CSP, Government | finished and merged, 681 of 681 |
 | `v321/blind-b` | blind reader: Environmental Science, Biology | finished and merged, 508 of 508 |
-| `v321/blind-c` | blind reader: Macro, Micro | working since 22:00 UTC |
-| `v321/blind-d` | blind reader: Psychology, Statistics | working since 22:00 UTC |
-| `v321/blind-e` | blind reader: World and European History sets | working since 22:00 UTC |
-| `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | working since 22:00 UTC |
-| `v321/blind-g` | blind reader: Chemistry, Human Geography | working since 22:10 UTC |
-| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working since 22:10 UTC |
-| `v321/blind-i` | blind reader: Calculus, Precalculus | working since 22:20 UTC |
+| `v321/blind-c` | blind reader: Macro, Micro | finished and merged |
+| `v321/blind-d` | blind reader: Psychology, Statistics | finished and merged |
+| `v321/blind-e` | blind reader: World and European History sets | finished and merged |
+| `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | finished and merged |
+| `v321/blind-g` | blind reader: Chemistry, Human Geography | finished and merged |
+| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working |
+| `v321/blind-i` | blind reader: Calculus, Precalculus | working |

@@ -90,6 +90,9 @@ _SHAPE = {"FI": "a pause after each reward and then faster and faster responses 
           "VI": "a slow, steady climb, because a reward may come at any moment and responding faster does not bring it sooner",
           "FR": "a fast run to each reward and then a short, flat pause, which gives a line like steps",
           "VR": "a fast, steady climb with no pauses, because the very next response may be the one that pays"}
+# Both variable schedules give a steady line. Only its steepness tells them apart, and a single line has nothing to
+# compare it with, so the two are never offered for the same line.
+_STEADY = {"VI": "VR", "VR": "VI"}
 _JOBS = {"FR": [("A baker earns a bonus for every {n} loaves he shapes.", "loaves", "He has shaped {t}. How many bonuses has he earned?"), ("A shop gives a free coffee after every {n} coffees bought.", "coffees", "A customer has bought {t}. How many free coffees has she earned?"),
                 ("A game gives a new life for every {n} stars collected.", "stars", "A player has collected {t}. How many new lives has he earned?")]}
 
@@ -99,7 +102,7 @@ def schedule_graph(rng, d):
     if d == "medium" and rng.random() < 0.4:
         story, unit, tail = rng.choice(_JOBS["FR"])
         n, times = rng.choice([8, 10, 12, 15, 20]), rng.randint(4, 9)
-        extra = rng.randint(1, n - 1)
+        extra = rng.randint(2, n - 1)
         total = n * times + extra
         stim = data_table("Two ways of paying for the same work", ["Plan", "Paid"], [["A", f"every {n} {unit}"], ["B", "every Friday"]])
         return ask(rng, f"Plan A: {story.format(n=n)} {tail.format(t=f'{total} {unit}')} Which kind of schedule is plan A?", f"{times}, on a fixed-ratio schedule",
@@ -115,6 +118,8 @@ def schedule_graph(rng, d):
                                   alt="Rat A: " + ", ".join(f"({x}, {y})" for x, y in pa) + ". Rat B: " + ", ".join(f"({x}, {y})" for x, y in pb) + "."))
         lab = lambda x, y: f"Rat A: {_NAMES[x].lower()}; Rat B: {_NAMES[y].lower()}"
         c, e = [k for k in _NAMES if k not in (a, b)]
+        if c == _STEADY.get(a) or e == _STEADY.get(b):                 # see _STEADY
+            c, e = e, c
         note = lambda x, y: ("Rat A is right. " if x == a else f"Rat A's line shows {_SHAPE[a]}: {_NAMES[a].lower()}. ") + ("Rat B is right." if y == b else f"Rat B's line shows {_SHAPE[b]}: {_NAMES[b].lower()}.")
         return ask(rng, "Which schedules of reinforcement best fit the two lines?", lab(a, b), [(lab(x, y), note(x, y)) for x, y in ((a, e), (c, b), (c, e))],
                    f"Rat A shows {_SHAPE[a]} ({_NAMES[a].lower()}). Rat B shows {_SHAPE[b]} ({_NAMES[b].lower()}).", stim, tags=TAGS)
@@ -123,13 +128,16 @@ def schedule_graph(rng, d):
     stim = F.stimulus(F.graph("Pecks of one pigeon, added up over 10 minutes", "Minutes", "Total", (0, 10, 2), (0, top, 50 if top <= 200 else 100), lines=[F.line("", pts, label_at="none")], points=[F.point(x, y) for x, y in marks],
                               alt="Total pecks: " + ", ".join(f"({x}, {y})" for x, y in pts) + ". Dots mark a delivery of grain at " + ", ".join(f"minute {x}" for x, _ in marks) + "."))
     if d == "easy":
-        near = {"FI": "VI", "VI": "VR", "FR": "VR", "VR": "FR"}
-        keep = [k for k in _NAMES if k != kind]
-        return ask(rng, "Each dot marks a delivery of grain. Which schedule of reinforcement gives a record of this shape?", _NAMES[kind], [(_NAMES[k], f"That schedule gives {_SHAPE[k]}.") for k in sorted(keep, key=lambda k: k != near[kind])],
+        wrong = [(_NAMES[k], f"That schedule gives {_SHAPE[k]}.") for k in _NAMES if k != kind and k != _STEADY.get(kind)]
+        if kind in _STEADY:
+            wrong.append(("Continuous", f"Then every peck would bring grain. Here there are {len(marks)} deliveries for {pts[-1][1]} pecks."))
+        return ask(rng, "Each dot marks a delivery of grain. Which schedule of reinforcement gives a record of this shape?", _NAMES[kind], wrong,
                    f"The line shows {_SHAPE[kind]}.", stim, tags=TAGS)
     why = {"FI": ("Pecking early brings nothing, since the grain comes only after a set time", "a set time has to pass"), "VI": ("The time until the next grain keeps changing, so it pays to keep checking", "the time keeps changing"),
            "FR": ("The bird rests after grain, since a full set of pecks lies ahead again", "a set number of pecks is needed"), "VR": ("Any peck may be the one that pays, and faster pecking brings grain sooner", "the number of pecks needed keeps changing")}
-    return ask(rng, "Each dot marks a delivery of grain. What best explains the shape of the line?", why[kind][0], [(why[k][0], f"That is the pattern of a {_NAMES[k].lower()} schedule, in which {why[k][1]}. It gives {_SHAPE[k]}.") for k in _NAMES if k != kind],
+    return ask(rng, "Each dot marks a delivery of grain. What best explains the shape of the line?", why[kind][0],
+               [(why[k][0], f"That is the pattern of a {_NAMES[k].lower()} schedule, in which {why[k][1]}. It gives {_SHAPE[k]}.") for k in _NAMES if k != kind and k != _STEADY.get(kind)]
+               + ([("Every single peck brings grain, so the bird has no reason to stop or to slow down", f"That would be continuous reinforcement. Here there are only {len(marks)} deliveries for {pts[-1][1]} pecks.")] if kind in _STEADY else []),
                f"This is a {_NAMES[kind].lower()} record: {_SHAPE[kind]}.", stim, tags=TAGS)
 
 
@@ -463,8 +471,8 @@ INTELLIGENCE = [
         [("Nearly everyone in Group A scores higher than nearly everyone in Group B", "The ranges are the same, and the means differ by 2 points."), ("The difference between the groups must have been caused by their genes", "Nothing here shows a cause. Schooling, poverty and discrimination affect scores too."),
          ("The test cannot be a valid one, because the two groups have different means", "A difference of 2 points does not show that a test is invalid.")],
         "Scores vary far more within groups than between them. An average says little about any one member."),
-    one("scores-that-closed-doors", "medium", _I, "In the early 1900s, English-language intelligence tests were given to people who had just arrived in the United States, and low scores were used as an argument for keeping others out. What was the main scientific error?", "The scores measured language and familiarity with American life",
-        [("The scores were not compared with the age of the person", "Even a perfect comparison by age would not help a person who could not read the questions."), ("The scores were much too consistent from one testing to the next", "Consistency is not an error."), ("The scores were given for a group and not for each person", "They were given to people one by one, and that did not make them fair.")],
+    one("scores-that-closed-doors", "medium", _I, "During World War I, intelligence tests that assumed English were given to army recruits, many of them recent immigrants. Their low scores were then used as an argument for keeping other immigrants out. What was the main scientific error?", "The scores measured language and familiarity with American life",
+        [("The scores were not compared with the age of the person", "Even a perfect comparison by age would not help a person who could not read the questions."), ("The scores were much too consistent from one testing to the next", "Consistency is not an error."), ("The scores were given for a group and not for each person", "Each recruit had a score of his own. That did not make the scores fair.")],
         "A test that needs English cannot measure the intelligence of someone who does not speak it. Scores have also been used to limit access to jobs, military ranks and schools."),
     one("grandparents-scores", "easy", _I, "Average scores on intelligence tests rose in many countries during the 20th century. Which explanation do most psychologists give?", "Better nutrition, health and schooling",
         [("A change in human genes over a few generations", "Genes do not change so fast in a whole population."), ("A rise in the number of gifted children being born", "The rise was in the average, across the whole population."), ("Tests that have become easier with every new edition", "The rise shows when people of different generations take the same test.")],
@@ -648,7 +656,7 @@ LANGUAGE = [
     one("all-the-worlds-sounds", "hard", _D, "At 6 months, babies in Tokyo and in Chicago can both tell “r” from “l.” By 12 months, babies who hear only Japanese do much worse at it, and babies in Chicago do better than before. What does this suggest?", "Experience tunes the ear to the sounds of the language around a child",
         [("Babies in Japan are born with a weaker sense of hearing", "At 6 months they do as well as the others."), ("Children learn to hear the sounds of speech only after they can say them", "At 6 months neither group can say “r” or “l.”"), ("Babies forget most of what they have heard during the first year", "They keep the sounds they go on hearing.")],
         "Infants start with a wide range and grow better at the sounds they hear and worse at others. Early life is a sensitive period for the sounds of language."),
-    one("late-signers", "hard", _D, "Among deaf adults who have all used sign language every day for many years, those who learned it in early childhood use its grammar better than those who first met it as teenagers. Which idea does this support?", "There is a sensitive period for learning a first language",
+    one("late-signers", "hard", _D, "Among deaf adults who have all used sign language every day for many years, those who learned it in early childhood use its grammar better than those who had little language of any kind until they met it as teenagers. Which idea does this support?", "There is a sensitive period for learning a first language",
         [("Sign language has a simpler grammar than spoken language", "Sign languages have full grammars. And both groups use the same one."), ("Practice matters more than the age at which one begins", "Both groups have had many years of practice, and they still differ."), ("Adults can no longer learn anything about a language", "They have learned it. They use its grammar less well.")],
         "The years of practice are the same, so the age at the start must matter. Language is learned most completely when it is met early in life."),
     one("recordings-of-toddlers", "medium", _D, "A researcher leaves small recorders in the homes of 20 toddlers for a week, to count the words that they hear. The parents have agreed. Which ethical point needs the most care?", "The privacy of everyone who can be heard on the recordings",
@@ -756,7 +764,7 @@ LEARNING = [
     one("fear-by-order", "medium", _L, "A lab rat hears a tone, and a mild shock follows. It soon freezes at the tone. Another rat gets the shock first and the tone afterward, equally often. It hardly reacts to the tone. Why?", "The tone tells the first rat that a shock is coming; it tells the second nothing",
         [("The shock that the first rat gets is stronger than the shock that the second rat gets", "The shocks are the same."), ("The first rat has heard the tone more often than the second rat has", "The number of pairings is the same."), ("The second rat has been rewarded for keeping still when it hears the tone", "Neither rat was rewarded.")],
         "The order matters. A conditioned stimulus works best when it comes just before the unconditioned one and signals it."),
-    one("light-then-tone", "hard", _L, "A dog salivates at a tone that has been paired with food. Now a light comes just before the tone, many times, with no food at all. After a while the dog salivates at the light. What has happened?", "Higher-order conditioning: the tone served as the unconditioned stimulus",
+    one("light-then-tone", "hard", _L, "A dog salivates at a tone that has been paired with food. Now a light comes just before the tone, several times, with no food at all. The dog begins to salivate at the light. What has happened?", "Higher-order conditioning: the tone served as the unconditioned stimulus",
         [("Stimulus generalization: the light is similar to the tone", "A light is not similar to a tone."), ("Spontaneous recovery: an old response has come back after a rest", "The dog had never reacted to the light before."), ("Operant conditioning: the dog was rewarded for salivating at the light", "It got no food for it.")],
         "A conditioned stimulus that works well can be used to condition a new one. The effect is weaker than the first, since the food never comes with the light."),
     study("the-bad-shrimp", "medium", scene(

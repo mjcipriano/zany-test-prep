@@ -123,6 +123,11 @@ RADII = {"iron": 126, "copper": 128, "nickel": 124, "zinc": 134, "silver": 144, 
 SMALL = {"carbon": 76, "nitrogen": 71, "boron": 84, "hydrogen": 31}
 
 
+def _like(host):
+    """Metals whose atoms are close in size to the host's. Magnesium is left out for titanium: the two hardly mix."""
+    return [m for m, r in RADII.items() if m != host and abs(r - RADII[host]) <= 0.09 * RADII[host] and (host, m) != ("titanium", "magnesium")]
+
+
 def _lattice(kind, seed_rng):
     """A 6 by 4 sheet of metal atoms with 4 atoms of a second element: in the gaps, or in place of host atoms."""
     R, step, x0, y0 = 13, 27, 68, 22
@@ -143,7 +148,7 @@ def alloys(rng, d):
     if d == "easy":
         host = rng.choice(["iron", "copper", "nickel", "titanium"])
         inter = rng.random() < 0.5
-        close = [m for m, r in RADII.items() if m != host and abs(r - RADII[host]) <= 0.09 * RADII[host]]
+        close = _like(host)
         far = [m for m, r in RADII.items() if r >= 1.3 * RADII[host]]
         if inter:
             right, others = rng.choice(["carbon", "nitrogen", "boron"]), rng.sample(close, 2) + rng.sample([*far, *[m for m in RADII if m != host and m not in close and m not in far]], 1)
@@ -170,7 +175,7 @@ def alloys(rng, d):
             # name the second element from its size
             host = rng.choice(["iron", "copper", "nickel", "titanium", "silver", "gold", "platinum"])
             R = RADII[host]
-            close = [m for m, r in RADII.items() if m != host and abs(r - R) <= 0.09 * R]
+            close = _like(host)
             far = [m for m, r in RADII.items() if r >= 1.25 * R]
             small = ["carbon", "nitrogen", "boron"]
             right, others = (rng.choice(small), rng.sample(close, 2) + [rng.choice(far)]) if inter else (rng.choice(close), rng.sample(small, 2) + [rng.choice(far)])
@@ -196,7 +201,7 @@ def alloys(rng, d):
                    [("The added atoms form covalent bonds with the host, which turns it into a network solid", "The bonding stays metallic: all of the valence electrons are shared by the whole piece."),
                     ("The added atoms take up the delocalized electrons, so the metal ions repel one another", "The delocalized electrons are still there; the alloy conducts electricity."),
                     ("The added atoms make the alloy more dense, and a denser metal is a harder one", "Density does not decide hardness: lead is dense and soft.")],
-                   f"The atoms {'in the gaps' if inter else 'of a slightly different size'} disturb the regular layers, so the layers cannot slide as easily. The sea of electrons is still there.", stim)
+                   ("The atoms in the gaps" if inter else "The added atoms are not quite like the host's, so they") + " disturb the regular layers, and the layers cannot slide as easily. The sea of electrons is still there.", stim)
     return grid(rng, "The drawing shows the atoms in one layer of an alloy of two elements. Would a wire made of it conduct electricity?", ("Yes", "No"),
                 ("its valence electrons are still free to move", f"the added atoms {'fill the gaps the electrons moved through' if inter else 'break up the rows that the electrons moved along'}"),
                 "Alloys conduct: steel and brass both do.", "Electrons are spread over the whole metal. They do not need open gaps or straight rows of atoms.",
@@ -421,9 +426,9 @@ def reaction_pictures(rng, d):
         if (a + b) * k > 12:
             raise Degenerate
         stim = F.stimulus(F.particles([("Before", {plain(A): a * k, plain(B): b * k}), ("After", {plain(P): p * k})], seed=rng.randrange(1000)))
-        wrong = [(eqn(a * k, b * k, p * k), f"Those are the numbers in the boxes. An equation uses the smallest whole numbers, so divide them all by {k}."), (eqn(1, 1, 1), "That gives different numbers of atoms on the two sides."),
+        wrong = [(eqn(a * k, b * k, p * k), f"Those are the numbers in the boxes. Divide them all by {k} to get the smallest whole numbers."), (eqn(1, 1, 1), "That gives different numbers of atoms on the two sides."),
                  (eqn(b, a, p), f"The box holds {a * k} {A} and {b * k} {B}, not the other way round."), (eqn(a, b, a + b), f"Particles are not conserved; atoms are. The second box holds {p * k} {P}."), (eqn(a, b, 1), f"The box shows {p * k} {P} from {b * k} {B}." )]
-        return ask(rng, f"The boxes show a mixture before and after a complete reaction. Which equation do they show?", eqn(a, b, p), [w for w in wrong if w[0] != eqn(a, b, p)],
+        return ask(rng, "The boxes show a mixture before and after a complete reaction. Which equation, in the smallest whole numbers, do they show?", eqn(a, b, p), [w for w in wrong if w[0] != eqn(a, b, p)],
                    f"{a * k} {A} and {b * k} {B} became {p * k} {P}. Dividing by {k} gives {eqn(a, b, p)}, which has the same number of each kind of atom on both sides.", stim)
     xa, xb = rng.choice([(rng.choice([1, 2, 3]), 0), (0, rng.choice([1, 2, 3]))])
     na, nb = a * k + xa, b * k + xb
@@ -486,7 +491,7 @@ def half_reactions(rng, d):
     if d == "medium":
         lo, hi = sorted(rng.sample(METALS, 2), key=lambda x: x[3])
         (m1, i1, n1, _), (m2, i2, n2, _) = lo, hi                # the first is oxidized
-        if n1 == n2:
+        if n1 == n2 or m2 == "Al":                                # aluminum is not deposited from water
             raise Degenerate
         L = n1 * n2 // math.gcd(n1, n2)
         a, b = L // n1, L // n2
@@ -730,8 +735,10 @@ def energy_levels(rng, d):
     if not 0 < b <= 180:
         raise Degenerate
     if d != "hard":
-        stim = F.stimulus(F.graph("Energy before and after a change", "Progress of the change", "Energy (kJ/mol)", F.axis(0, 6, ticks=[(1.2, "Before"), (4.8, "After")]), (0, 200, 20),
-                                  lines=[F.line("", [(0.4, a), (2.0, a)], label_at="none"), F.line("", [(2.0, a), (4.0, b)], style="dashed", label_at="none"), F.line("", [(4.0, b), (5.6, b)], label_at="none")], alt=f"The energy is {a} kJ/mol before the change and {b} kJ/mol after it."))
+        # a named change has a size of its own, so the easy tier shows levels without numbers
+        named = d == "easy"
+        stim = F.stimulus(F.graph("Energy before and after a change", "Progress of the change", "Energy" if named else "Energy (kJ/mol)", F.axis(0, 6, ticks=[(1.2, "Before"), (4.8, "After")]), F.axis(0, 200, ticks=[(20, "Low"), (180, "High")]) if named else (0, 200, 20),
+                                  lines=[F.line("", [(0.4, a), (2.0, a)], label_at="none"), F.line("", [(2.0, a), (4.0, b)], style="dashed", label_at="none"), F.line("", [(4.0, b), (5.6, b)], label_at="none")], alt=f"The level after the change is {'higher' if up else 'lower'} than the level before it." if named else f"The energy is {a} kJ/mol before the change and {b} kJ/mol after it."))
         if d == "easy":
             right = rng.choice([c for c in CHANGES if c[2] == up])
             wrong = rng.sample([c for c in CHANGES if c[2] != up], 3)
@@ -915,7 +922,7 @@ def neutral_water(rng, d):
     f = lambda v: f"{v:.2f}"
     if d == "easy":
         return num(rng, f"What is the pH of pure water at {t}°C?", pk / 2, [(7.0, "Pure water has a pH of 7.00 only at 25°C, where pKw is 14.0."), (pk, "That is pKw, the sum of pH and pOH. In pure water the two are equal."), (pk - 7, f"pH and pOH add up to {pk:.2f}, but neither of them is 7 here."), (14 - pk / 2, f"At {t}°C pH and pOH add up to {pk:.2f}, not 14.")],
-                   f"In pure water [H₃O⁺] = [OH⁻], so pH = pOH = {pk:.2f} ÷ 2 = {pk / 2:.2f}. The water is still neutral.", stim, f, gap=0.005)
+                   f"In pure water [H₃O⁺] = [OH⁻], so pH = pOH = {pk:.2f} ÷ 2 {'=' if round(pk * 100) % 2 == 0 else '≈'} {pk / 2:.2f}. The water is still neutral.", stim, f, gap=0.005)
     if d == "medium":
         warm = pk < 14
         x = 7.0 if abs(pk / 2 - 7) > 0.15 else None

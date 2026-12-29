@@ -64,6 +64,20 @@ class FamilyTests(unittest.TestCase):
                     sign = {"Fixed-interval": "a set time", "Variable-interval": "keeps changing, so", "Fixed-ratio": "full set of pecks", "Variable-ratio": "Any peck"}
                     self.assertIn(sign[kinds[0]], right)
 
+    def test_the_two_steady_lines_are_never_offered_for_one_line(self):
+        """A variable-ratio and a variable-interval record are both steady; a single line has nothing to be compared with."""
+        for q, options, right in draws(topics_appsych2.schedule_graph, "easy"):
+            if right.startswith("Variable"):
+                self.assertEqual(sum(o.startswith("Variable") for o in options), 1, options)
+        for q, options, right in draws(topics_appsych2.schedule_graph, "medium"):
+            if q["stimulus"].get("figure") and ("Any peck" in right or "keeps changing" in right):
+                self.assertEqual(sum("Any peck" in o or "keeps changing" in o for o in options), 1, options)
+        for q, options, right in draws(topics_appsych2.schedule_graph, "hard"):
+            keys = re.findall(r": ([\w-]+)", right)
+            for o in options:
+                for key, offered in zip(keys, re.findall(r": ([\w-]+)", o)):
+                    self.assertFalse(key != offered and key.startswith("variable") and offered.startswith("variable"), options)
+
     def test_a_reward_is_marked_where_the_schedule_gives_it(self):
         for q, _, right in draws(topics_appsych2.schedule_graph, "easy"):
             fig = q["stimulus"]["figure"]

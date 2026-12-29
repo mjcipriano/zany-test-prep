@@ -409,7 +409,7 @@ def gs_molarity(q, d):
 @check
 def gs_light(q, d):
     if d == "easy":
-        c, a, c2 = q.f("A # M solution...absorbance of #. Using...of a # M")
+        c, a, c2 = q.f("A # mM solution...absorbance of #. Using...of a # mM")
         return a * c2 / c
     if d == "medium":
         s, a = q.f("slope of # M...absorbance of #.")

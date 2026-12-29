@@ -325,7 +325,7 @@ def distance_moved(rng, d):
             notes = ["That is only one of the two rows that count.", "That is only one of the two rows that count.", f"That is the column for {'men' if who == 'women' else 'women'}.", "That adds the wrong pair of rows."]
             return hug(rng, f"What percentage of the {who} moved {band[0]}?", f"{band[1]}%", [(f"{v}%", n) for v, n in zip(alt, notes)],
                        f"Add the two rows: {band[1]}%.", stim, rank=False)
-        right = rng.choice(["Most migrants move only a short distance from home", "Women are more likely than men to move a short distance", "Men are more common than women among those who go far"])
+        right = rng.choice(["Most migrants move only a short distance from home", "Women are more likely than men to move a short distance", "Men are more likely than women to make a long move"])
         return hug(rng, "Which of Ravenstein's statements about migration does the table support?", right,
                    [("Every stream of migrants starts a smaller one back", "He did say that, but the table counts only people who left the county."),
                     ("People from towns migrate less often than people from farms", "He did say that, but the table covers only people who left farms."),
@@ -379,6 +379,8 @@ def sea_zones(rng, d):
                 ("Turn the vessel back, because it has full sovereignty over all waters within 200 nautical miles", "Full sovereignty ends at 12 nautical miles. Farther out a state has rights to resources only."),
                 ("Nothing, because a state has no rights beyond the 12 nautical miles of its territorial sea", "Beyond 12 miles it still has rights to fish, oil and gas, as far as 200 miles."),
                 ("Charge the vessel a toll for the use of its waters", "A state does not own the open water of its exclusive economic zone.")]
+        if spot[0] == "open":
+            pool[1] = (pool[1][0], "The trawler is fishing, not passing through, and it is outside the zone.")
         if spot[0] == "passing":
             pool = [p for p in pool if not p[0].startswith("Stop the trawler")] + [("Search the ship for fish and oil, because it may have taken some from the zone", "Passing through gives no ground for that. The ship did not stop.")]
         wrong = [p for p in pool if p[0] != right][:4]
@@ -663,9 +665,11 @@ def big_cities(rng, d):
     rate = lambda i: round((b[i] / a[i] - 1) * 100)
     top0, top = a.index(max(a)), b.index(max(b))
     mega0, mega = sum(v > 10 for v in a), sum(v > 10 for v in b)
+    if not mega0:                                             # nothing to double
+        raise Degenerate
     grew = f"{CITIES[p[0]]} grew by {rate(p[0])}% and {CITIES[p[1]]} by {rate(p[1])}%, against {rate(c[0])}% and {rate(c[1])}% for the two cities of the core."
     big = f"{CITIES[top]}, in the {kinds[top]}, was the largest in 2025 with {b[top]} million."
-    count = f"{mega0 or 'None'} of the five had more than 10 million people in 2000, and {mega} had in 2025."
+    count = f"{mega0} of the five had more than 10 million people in 2000, and {mega} had in 2025."
     first = f"{CITIES[top0]}, with {a[top0]} million, was the largest in 2000. In 2025 the largest was {CITIES[top]}, with {b[top]} million."
     facts = [("The two cities of the periphery grew by the largest percentages", True, grew), ("The two cities of the core grew by the largest percentages", False, grew),
              ("The largest city in 2025 was in a country of the periphery", kinds[top] == "periphery", big), ("The largest city in 2025 was in a country of the core", kinds[top] == "core", big),
@@ -779,13 +783,13 @@ def _city(kind):
 
 
 CITY = {   # name; the idea behind it; a limit that no other of the five shares; a city that it fits
-    "concentric zone": ("Burgess's concentric zone model", "A city grows outward from one center, and newcomers push each group into the next ring", "Its rings come from Chicago in the 1920s and take no account of hills, rivers or rail lines",
+    "concentric zone": ("Burgess's concentric zone model", "A city grows outward from one center, and newcomers push each group into the next ring", "It comes from Chicago in the 1920s and takes no account of hills, rivers or rail lines",
                         "On flat land in the 1920s, each wave of newcomers settles by the factories and moves farther out as it earns more"),
-    "sector": ("Hoyt's sector model", "Land uses spread outward along rail lines and avenues, so each keeps to its own side of the city", "Its wedges follow rail lines and avenues, which matter less in a city built around highways",
+    "sector": ("Hoyt's sector model", "Land uses spread outward along rail lines and avenues, so each keeps to its own side of the city", "It is built on rail lines and avenues, which matter less in a city of highways and cars",
                "Factories followed one railroad to the edge of the city, and the rich followed an avenue on the other side of it"),
-    "multiple nuclei": ("Harris and Ullman's multiple nuclei model", "Activities gather around several centers, each near what it needs and away from what harms it", "It says that there are several centers but does not predict where each one will stand",
+    "multiple nuclei": ("Harris and Ullman's multiple nuclei model", "Activities gather around several centers, each near what it needs and away from what harms it", "It names the forces that draw activities together but does not predict where each will stand",
                        "A port, a university and an airport have each drawn their own offices and homes, miles apart from one another"),
-    "Latin American": ("The Griffin-Ford model of a Latin American city", "A strip of shops and services runs out from the center, with the homes of the rich beside it and the poorest homes at the edge", "It was made for one region and fits cities whose richest families live at the edge poorly",
+    "Latin American": ("The Griffin-Ford model of a Latin American city", "A strip of shops and services runs out from the center, with the homes of the rich beside it and the poorest homes at the edge", "It was made for one region and fits poorly where the richest families live at the edge",
                       "The rich live along one grand avenue from the old plaza to a new mall, and the newest and poorest homes are on the outskirts"),
     "galactic": ("The galactic city model", "Highways let offices and stores move to clusters at the edge, tied to the old center by roads", "It assumes that nearly everyone has a car, so it fits poorly where most people ride buses",
                  "Offices and malls have left the old downtown for the exits of a ring highway, and few people work in the center"),
@@ -859,13 +863,14 @@ def women_work(rng, d):
         if case == "seats":
             b[2] = a[2] + rng.randint(0, 2)
         if case == "work":
-            b[0] = a[0] + rng.randint(-3, 2)
+            b[0] = a[0] + rng.randint(1, 3)
         rows = [["Women in paid work (%)", a[0], b[0]], ["Women's pay (% of men's)", a[1], b[1]], ["Seats held by women (%)", a[2], b[2]]]
         stim = table("Women in one country whose income per person tripled", ["", str(y1), str(y2)], rows)
         work, pay, seats = f"Women in paid work went from {a[0]}% to {b[0]}%.", f"Women's pay went from {a[1]}% to {b[1]}% of men's.", f"Women's share of the seats went from {a[2]}% to {b[2]}%."
         say = {"pay": "More women earned wages, though they were still paid less than men", "seats": "Women gained ground at work but hardly any in parliament", "work": "Women's pay and seats rose, but few more of them had paid work"}
-        note = {"pay": work + " The first half of this is wrong.", "seats": seats + " That is more than hardly any." if case == "pay" else work + " That is no gain at work.", "work": work + " That is many more." if case != "work" else ""}
-        wrong = [(say[k], note[k]) for k in say if k != case] + [("Once the country had grown rich, women were paid as much as men", pay), ("Women held half of the seats in parliament by the end", seats), ("Women lost ground to men in both pay and politics", pay + " " + seats)]
+        note = {"seats": seats + " That is more than hardly any." if case == "pay" else work + " That is no gain at work.", "work": work + " That is many more." if case != "work" else ""}
+        # "More women earned wages, though they were still paid less" is true in all three cases, so it stands only as the right answer
+        wrong = [(say[k], note[k]) for k in say if k not in (case, "pay")] + [("Once the country had grown rich, women were paid as much as men", pay), ("Women held half of the seats in parliament by the end", seats), ("Women lost ground to men in both pay and politics", pay + " " + seats)]
         return hug(rng, "Which conclusion about development and gender does the table support?", say[case], wrong[:4],
                    f"{work} {pay} {seats} Economic growth often widens women's choices, but not in every field and not all the way to equality.", stim)
     inc = [48, 41, 14, 9, 4]
@@ -923,6 +928,12 @@ def comparative_costs(rng, d):
                f"A crate of {x} costs Country A {dec(oa, 2)} crates of {y} and Country B {dec(ob, 2)}. Country A gives up less for {good_a} and Country B for {good_b}, even though Country A is faster at both.", stim)
 
 
+def _far_off(v, f=lambda v: f"{v:,}"):
+    """Twice, ten times and a little above the answer, written like the other options; ``by_rank`` would write 2500 beside 1,000."""
+    return [(f(v * 2), "That is twice the answer: check each step."), (f(v * 10), "That is ten times too large: check the decimal point."),
+            (f(v + 10 ** (len(str(int(v))) - 1)), "Close, but not what the numbers give: work the last step again.")]
+
+
 def freight_costs(rng, d):
     """Topic 7.2: loading costs, distance and the choice of a way to ship."""
     modes = ["Truck", "Train", "Barge"]
@@ -930,11 +941,11 @@ def freight_costs(rng, d):
     per = [rng.choice([0.25, 0.30]), rng.choice([0.10, 0.12]), rng.choice([0.03, 0.04])]
     stim = table("Cost of moving one ton of goods", ["", "Loading ($)", "Per km ($)"], [[m, l, f"{p:.2f}"] for m, l, p in zip(modes, load, per)])
     cost = lambda i, km: load[i] + per[i] * km
-    f = lambda v: f"${dec(v, 2)}"
+    f = lambda v: f"${dec(v, 2)}" if v < 1000 else f"${v:,.2f}".removesuffix(".00")
     if d == "easy":
         i, km = rng.randrange(3), rng.choice([100, 200, 300, 400, 500])
         return hug(rng, f"What does it cost to load one ton on a {modes[i].lower()} and move it {km} km?", f(cost(i, km)),
-                   [(f(per[i] * km), "Add the cost of loading."), (f(load[i]), "That is the cost of loading alone."), (f((load[i] + per[i]) * km), "Loading is paid once, not for every kilometer.")] + [(f(cost(j, km)), f"That is the {modes[j].lower()}.") for j in range(3) if j != i],
+                   [(f(per[i] * km), "Add the cost of loading."), (f(load[i]), "That is the cost of loading alone."), (f((load[i] + per[i]) * km), "Loading is paid once, not for every kilometer.")] + [(f(cost(j, km)), f"That is the {modes[j].lower()}.") for j in range(3) if j != i] + _far_off(cost(i, km), f),
                    f"{load[i]} + {km} × {per[i]:.2f} = {f(cost(i, km))[1:]}.", stim)
     if d == "medium":
         k = rng.randrange(3)
@@ -979,7 +990,7 @@ def multiplier_jobs(rng, d):
         if m[i] == 1.0:
             raise Degenerate
         return hug(rng, f"How many other local jobs would {names[i].lower()} bring to the town, besides its own?", f"{extra:,}",
-                   [(f"{total[i]:,}", "That adds the jobs in the firm itself."), (f"{jobs[i]:,}", "Those are the jobs in the firm itself."), (f"{round(jobs[i] * m[i] * 2):,}", "Multiply the firm's jobs by the last column."), (f"{round(jobs[i] * m[i] / 2):,}", "Multiply the firm's jobs by the last column."), (f"{round(jobs[i] / m[i]):,}", "Multiply; do not divide.")],
+                   [(f"{total[i]:,}", "That adds the jobs in the firm itself."), (f"{jobs[i]:,}", "Those are the jobs in the firm itself."), (f"{round(jobs[i] * m[i] * 2):,}", "Multiply the firm's jobs by the last column."), (f"{round(jobs[i] * m[i] / 2):,}", "Multiply the firm's jobs by the last column."), (f"{round(jobs[i] / m[i]):,}", "Multiply; do not divide."), *_far_off(extra)],
                    f"{jobs[i]:,} × {m[i]} = {extra:,}. Workers spend their pay in local stores and the firm buys from local suppliers. This is the multiplier effect.", stim)
     if d == "medium":
         k = _clear(total, max, 1.08)
@@ -991,7 +1002,7 @@ def multiplier_jobs(rng, d):
         raise Degenerate
     lost = total[i]
     return hug(rng, f"The town chose {names[i].lower()}. Years later it closes and nothing takes its place. If the multiplier works in reverse, about how many local jobs are lost in all?", f"{lost:,}",
-               [(f"{jobs[i]:,}", "Stores and suppliers that lived from the firm lose jobs too."), (f"{round(jobs[i] * m[i]):,}", "Add the jobs in the firm itself."), (f"{round(jobs[i] * abs(1 - m[i])) or 50:,}", "Add the two losses; do not subtract them."), (f"{round(lost * 1.5):,}", "Add the firm's jobs and the others that they brought."), (f"{round(lost / 2):,}", "Add the firm's jobs and the others that they brought.")],
+               [(f"{jobs[i]:,}", "Stores and suppliers that lived from the firm lose jobs too."), (f"{round(jobs[i] * m[i]):,}", "Add the jobs in the firm itself."), (f"{round(jobs[i] * abs(1 - m[i])) or 50:,}", "Add the two losses; do not subtract them."), (f"{round(lost * 1.5):,}", "Add the firm's jobs and the others that they brought."), (f"{round(lost / 2):,}", "Add the firm's jobs and the others that they brought."), *_far_off(lost)],
                f"The firm's own {jobs[i]:,} jobs go, and with them the {round(jobs[i] * m[i]):,} jobs that they supported: {lost:,}. The loss of a large plant spreads through a town in the same way as its gain, one reason why deindustrialization hits whole regions.", stim)
 
 
@@ -1068,7 +1079,7 @@ SCREENS = {
          ["Geometric: a straight line or an arc. Consequent: drawn to fit a cultural divide.",
           "Define it in words, delimit it on a map, demarcate it with posts or walls, administer it.",
           "At sea: full control to 12 nautical miles, rights to fish and oil to 200. Ships may still pass.",
-          "Coasts less than 400 miles apart: the median line, halfway between, is the usual answer.",
+          "Coasts less than 400 nautical miles apart: the median line, halfway between, is the usual answer.",
           "After each census, voting districts are redrawn. Drawn to favor a party, that is gerrymandering."]),
         ("Between nation and state", "Not every people has a state, and not every region is ruled in the same way.",
          ["Multistate nation: one people, several states, as in Korea.", "Autonomous region: governs many of its own affairs but is not sovereign. Native American reservations are semiautonomous.",

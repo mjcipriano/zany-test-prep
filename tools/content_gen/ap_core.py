@@ -204,7 +204,7 @@ _STEP = ((1, "Follow the program one line at a time: this is off by one."),
          (-2, "Follow the program one line at a time: this is off by two."))
 
 
-def _slips(right, r, taken, slips):
+def _slips(right, r, taken, slips, commas=True):
     """Arithmetic slips of a positive numeric answer, written in the answer's own
     format: (value, text, note). Used only on the side where a family wrote too
     few wrong answers of its own."""
@@ -212,7 +212,6 @@ def _slips(right, r, taken, slips):
     digits = m.group(1)
     places = len(digits.split(".")[1]) if "." in digits else 0
     prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
-    commas = "," in digits or not any(v >= 1000 for v in taken)
     out = []
     for step, note in (_SCALE if slips == "scale" else _STEP):
         v = r * step if slips == "scale" else r + step
@@ -230,7 +229,7 @@ def _slips(right, r, taken, slips):
 _NEAR_NOTE = "Close, but not what the numbers give: work the last step again."
 
 
-def _near(right, r, taken, sign, want):
+def _near(right, r, taken, sign, want, commas=True):
     """Up to ``want`` values one, two or three steps of the answer's leading place
     below (``sign`` -1) or above it, in the answer's own format. They fill a side
     only when doubling, halving and the decimal point could not: an odd whole
@@ -240,7 +239,6 @@ def _near(right, r, taken, sign, want):
     digits = m.group(1)
     places = len(digits.split(".")[1]) if "." in digits else 0
     prefix, suffix = right[:right.index(digits[0])], right[m.end(1):]
-    commas = "," in digits or not any(v >= 1000 for v in taken)
     unit = 10.0 ** math.floor(math.log10(r))
     if sign < 0 and r - unit <= 0:
         unit /= 10                                  # 100 has no "one hundred less"
@@ -282,13 +280,15 @@ def by_rank(rng, right, wrong, slips="scale"):
     above = [pair for pair, v in zip(wrong, values) if v > r]
     if r > 0:
         taken = [r, *values]
-        for v, option, note in _slips(right, r, taken, slips):
+        # large numbers are written as the family writes them: "2,500" unless it has a bare "2500" itself
+        commas = not any(re.search(r"(?<![\d,.])\d{4,}", o) for o in (right, *(str(w) for w, _ in wrong)))
+        for v, option, note in _slips(right, r, taken, slips, commas):
             (below if v < r else above).append((option, note))
             taken.append(v)
         if slips == "scale":
             for side, sign in ((below, -1), (above, 1)):
                 if len(side) < n:
-                    side.extend(_near(right, r, taken, sign, n - len(side)))
+                    side.extend(_near(right, r, taken, sign, n - len(side), commas))
     target = rng.randrange(n + 1)           # how many wrong answers sit below the right one
     feasible = [k for k in range(n + 1) if k <= len(below) and n - k <= len(above)]
     if not feasible:
