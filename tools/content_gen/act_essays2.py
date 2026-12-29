@@ -522,7 +522,7 @@ ESSAYS2 = [
     {
         "id": "first-gear", "genre": "narrative", "title": "First Gear", "difficulty": "medium",
         "paragraphs": [
-            "My uncle Ray owns a 1988 pickup with a stick [1: shift, and] no patience, so my mother laughed "
+            "My uncle Ray has a short [1: temper, and] a 1988 pickup with a stick shift, so my mother laughed "
             "when he offered to teach me to drive it. On the first Saturday in March he stopped in the empty "
             "lot behind the feed mill, got out, and walked around to the passenger side.",
             "I knew what to do. I had watched four videos. I pushed in the clutch, found first gear, let the "
@@ -545,12 +545,12 @@ ESSAYS2 = [
         ],
         "questions": [
             (1, "punctuation", "unneeded-mark", None,
-             [NC, "shift and", "shift; and", "shift, and,"], 1,
-             ["'A stick shift' and 'no patience' are only two things, and no comma goes between two.",
+             [NC, "temper and", "temper; and", "temper, and,"], 1,
+             ["'A short temper' and 'a 1988 pickup' are only two things, and no comma goes between two.",
               "Correct. Two items joined by 'and' take no comma.",
               "A semicolon needs a complete sentence after it.",
               "Two commas cut 'and' off from the words that it joins."],
-             "The uncle owns 'a pickup ... and no patience': two items, no comma."),
+             "The uncle has 'a short temper and a 1988 pickup': two items, no comma."),
             (2, "concision", "style", "Which choice makes the truck seem most like a living creature? (Choose NO CHANGE if the "
              "portion marked [2] is best as written.)",
              [NC,
@@ -571,7 +571,7 @@ ESSAYS2 = [
              ["The lot was chosen because it was empty; the sentence does not explain that.",
               "Ray owns the truck and is teaching the narrator to drive it.",
               "The sentence says nothing about time.",
-              "Correct. A man with 'no patience' is looking very hard at something else, and 'Take your "
+              "Correct. A man with 'a short temper' is looking very hard at something else, and 'Take your "
               "time' follows."],
              "Nobody studies a feed mill like that. The sentence shows, without saying so, that Ray is "
              "holding his tongue."),
