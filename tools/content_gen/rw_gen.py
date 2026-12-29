@@ -501,7 +501,8 @@ def sva_inverted(rng, difficulty):
     cue = None
     if difficulty == "easy":
         opening = "There"
-        np_, plural, times = rng.choice(_SVA_THERE)
+        many = rng.random() < 0.6                   # "is" is the shortest option
+        np_, plural, times = rng.choice([x for x in _SVA_THERE if x[1] == many])
         text, correct, ds, pool, when = _agree(rng, f"There ___ {np_}.", plural, _BE, kinds=_kinds(times))
     else:
         wants = rng.random() < (0.38 if difficulty == "hard" else 0.45)      # the plural verb is the longest of its set
