@@ -551,7 +551,8 @@ def tf_unit_circle(rng, d):
 
 def tf_sinusoid(rng, d):
     """Amplitude, period and midline of a sinusoidal function."""
-    a, dd, k = rng.randint(2, 9), nz(rng, -8, 9), rng.randint(2, 9)
+    a = rng.randint(2, 9)
+    dd, k = rng.choice([v for v in range(-8, 10) if abs(v) not in (0, a, 2 * a)]), rng.randint(2, 9)      # or two of the wrong answers would be one number
     fn = rng.choice(["sin", "cos"])
     fx = f"{a}{fn}(πx/{k}) {sg(dd)}"
     if d == "easy":
@@ -564,7 +565,7 @@ def tf_sinusoid(rng, d):
                    sub="sinusoidal", tags=["trig", "sinusoid"], why=why)
     if d == "medium":
         return num(rng, f"What is the period of f(x) = {fx}?", 2 * k,
-                   [(k, "The period is 2π divided by the coefficient of x."), (F(k, 2), "Divide 2π by π/k."), (a, "That is the amplitude."), (2 * a, "The period comes from the coefficient of x.")],
+                   [(k, "The period is 2π divided by the coefficient of x."), (F(k, 2), f"Divide 2π by π/{k}. That divides {k} by 2."), *([(a, "That is the amplitude.")] if a not in (k, 2 * k, 4 * k) else []), (F(2, k), "That is upside down."), (4 * k, "That is two full cycles.")],
                    sub="sinusoidal", tags=["trig", "period"], why=f"Period = 2π ÷ (π/{k}) = {2 * k}.")
     b = rng.randint(2, 6)
     return text(rng, f"What is the period of f(x) = {a}tan({b}x) {sg(dd)}?", f"π/{b}",
