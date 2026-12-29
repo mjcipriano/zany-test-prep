@@ -42,7 +42,7 @@ CARDS = {
         S("Lines in the form Ax + By = C",
           "An equation such as 3x + 4y = 24 often says that two things together use up a total. To find where the line meets the axes, "
           "put y = 0 and then x = 0. For the slope, solve for y.",
-          ["x-intercept: put y = 0. y-intercept: put x = 0.", "Parallel lines have the same slope.",
+          ["x-intercept: put y = 0. y-intercept: put x = 0.", "Lines that are parallel have the same slope.",
            "Slopes of perpendicular lines multiply to −1."],
           "3x + 4y = 24\ny = 0: x = 8. x = 0: y = 6.\nSolved for y: y = −(3/4)x + 6, so the slope is −3/4.\nA perpendicular line has the slope 4/3."),
         S("None, one or infinitely many solutions",

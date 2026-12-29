@@ -61,8 +61,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 
 | Helper | Part | State |
 |---|---|---|
-| `v321/calc` | AP Calculus AB, BC | working: 0 reviews logged, 192 topics listed |
-| `v321/precalc` | AP Precalculus | working: 0 reviews logged, 53 topics listed |
+| `v321/calc` | AP Calculus AB, BC | finished and merged; with blind-i |
+| `v321/precalc` | AP Precalculus | finished and merged; with blind-i |
 | `v321/stats` | AP Statistics | finished and merged; waits for a blind reader |
 | `v321/physics` | AP Physics 1 | finished and merged; waits for a blind reader |
 | `v321/chem` | AP Chemistry | finished and merged; waits for a blind reader |
@@ -82,7 +82,7 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | working: 175 reviews logged, 0 topics listed |
 | `v321/satmath2` | SAT suite math 2: typed_gen, hard_sat, gaps_gen, psat_math | working: 175 reviews logged, 101 topics listed |
 | `v321/satrw` | SAT and ACT grammar and evidence types, lessons, coverage | working: 0 reviews logged, 0 topics listed |
-| `v321/suitetexts` | SAT passages and short texts (texts1) | working: 296 reviews logged, 53 topics listed |
+| `v321/suitetexts` | SAT passages and short texts (texts1) | finished and merged; rewritten pairs and options with blind-eng |
 | `v321/texts2` | PSAT passages and short texts | finished and merged |
 | `v321/texts3` | PSAT 8/9 passages and short texts | finished and merged; rewritten options wait for a second reader |
 | `v321/actmath` | ACT Math | working: 0 reviews logged, 101 topics listed |
@@ -98,3 +98,4 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | working since 22:00 UTC |
 | `v321/blind-g` | blind reader: Chemistry, Human Geography | working since 22:10 UTC |
 | `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working since 22:10 UTC |
+| `v321/blind-i` | blind reader: Calculus, Precalculus | working since 22:20 UTC |

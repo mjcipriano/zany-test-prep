@@ -288,7 +288,7 @@ TEACHING_AP = {
         ("How r changes", "As θ increases, the point moves away from the origin when |r| is increasing: r positive and "
          "increasing, or r negative and decreasing.",
          ["Track |r|, not r.", "r = 0 means the curve passes through the origin."]),
-        ("Limaçons", "r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
+        ("Limaçons", "Take a and b positive. Then r = a + b cos θ has an inner loop when a < b, is a cardioid when a = b, and has no loop when a > b.",
          ["a < b: inner loop.", "a = b: cardioid."])),
     # ---- SAT / ACT gap skills -------------------------------------------
     "nonlinear_equations": card(
@@ -955,7 +955,7 @@ TEACHING_AP = {
         "A tide between 2 m and 8 m every 12 hours: amplitude 3, midline y = 5, b = 2π/12 = π/6."),
     "inverse_trig_equations": card(
         "Inverse Trig Functions & Trig Equations",
-        "Inverse trig functions return one angle from a restricted range: arcsin and arctan give angles in [−π/2, π/2], "
+        "Inverse trig functions return one angle from a restricted range: arcsin gives angles in [−π/2, π/2], arctan in (−π/2, π/2), "
         "arccos in [0, π]. A trig equation usually has more solutions than that.",
         ["On [0, 2π), sin x = c and cos x = c each have two solutions when −1 < c < 1.",
          "They have one solution when c = ±1 and none when |c| > 1.",
