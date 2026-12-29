@@ -236,6 +236,8 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   together; the question names who in Text 2 is responding and to what in Text 1; wrong
   answers overstate the disagreement, reverse the two positions, or state something
   neither text says.
+- 150 words is the official limit for the text of one question, both texts of a pair together, and a word counts as
+  six characters. It holds for every pair of the suite (`test_passages.py`); 13 pairs of about 200 words were cut to it.
 - Each text of a pair speaks for itself. "The bans do reduce litter, this author agrees" is a summary, not a
   voice. When a question asks what the authors disagree about, a wrong option is something that one of them says and
   the other does not deny, or that neither takes up; "museums display objects that visitors can come to see" tests nothing.
@@ -430,6 +432,11 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
 - A wrong statement is not the right one turned round. "A is higher than B" beside "B is
   higher than A" tells the student that one of the pair is the answer; compare another
   pair in the wrong option.
+- The options alone must not give the point away: three points in one corner of the plane and
+  the right one in another can be told apart without the graph. Put a wrong point near the
+  right one and the others far from each other.
+- "Which form displays the minimum as a constant?" needs numbers of which no other form shows
+  the same one by chance: 3(x + 8)² − 3 beside 3x² + 48x + 189 shows a 3 in both. Draw again.
 - An axis title is short where the tick labels are wide. The title of the vertical axis is
   drawn beside the middle tick: beside "1,000" on a tenfold scale it has room for one
   word ("Survivors", "y"), and the unit goes in the prompt and the caption.
@@ -545,6 +552,24 @@ rule here and, where a script can catch it, a test in `tools/tests/`.
   `accepted`, the explanation names them all, and it says to type only one.
 - A family's wrong answers become `mistakes`, each with its note. "Check your arithmetic" is
   not worth a note.
+- A note says what the wrong number is, in the question's own numbers ("This is y at the other
+  solution, where x = −3"), not in a formula with letters that the question does not show.
+- Numbers of 1,000 and more have a comma in the prompt, the explanation and the notes
+  (`util.grouped`). Years do not.
+- The explanation ends in a form that fits the answer field. If the key cannot be typed as the
+  explanation writes it (168/25), it says what to type (6.72).
+
+## A second right option
+
+- No wrong option says the same as the right one in other words: a list in another order ("6 and 0"
+  beside "0 and 6"), an expression in another form, an equation solved for the other letter.
+  `tools/audit/twins.py` looks for these in every exam. December 2026: 57 shipped questions had one.
+- A question that wants one particular form or order says so ("in factored form", "from top to
+  bottom"); then an equal option is a fair trap, and the check leaves it alone.
+- Judge every option from the prompt, not only the key: a family is solved when exactly one option
+  passes (`tools/tests/test_gaps_solved.py` is an example). Checking only the key missed all 57.
+- Two estimates whose ranges overlap a little may still differ. Ask only when the gap is within one
+  margin of error or beyond both, and give each sample a margin that its size can have.
 
 ## Rules from the review of ACT Science (December 2026)
 

@@ -61,8 +61,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 
 | Helper | Part | State |
 |---|---|---|
-| `v321/calc` | AP Calculus AB, BC | finished and merged; with blind-i |
-| `v321/precalc` | AP Precalculus | finished and merged; with blind-i |
+| `v321/calc` | AP Calculus AB, BC | finished, read blind, merged |
+| `v321/precalc` | AP Precalculus | finished, read blind, merged |
 | `v321/stats` | AP Statistics | finished and merged; waits for a blind reader |
 | `v321/physics` | AP Physics 1 | finished and merged; waits for a blind reader |
 | `v321/chem` | AP Chemistry | finished and merged; waits for a blind reader |
@@ -74,21 +74,21 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/gov` | AP Government | finished and merged; 246 pieces wait for a blind reader |
 | `v321/psych` | AP Psychology | finished and merged; 309 sets wait for a blind reader |
 | `v321/hug` | AP Human Geography | finished and merged; waits for a blind reader |
-| `v321/ush` | AP U.S. History | merged; the helper is looking up notes that rest on memory; 52 sets wait for a blind reader |
+| `v321/ush` | AP U.S. History | finished and merged |
 | `v321/world` | AP World History | finished, facts looked up, read blind, merged |
 | `v321/euro` | AP European History | finished, facts looked up, read blind, merged |
 | `v321/lang` | AP English Language | finished and merged |
 | `v321/lit` | AP English Literature | finished and merged |
-| `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | working: 175 reviews logged, 0 topics listed |
-| `v321/satmath2` | SAT suite math 2: typed_gen, hard_sat, gaps_gen, psat_math | working: 175 reviews logged, 101 topics listed |
+| `v321/satmath` | SAT suite math 1: math_gen, math_extra, lessons, coverage | finished and merged |
+| `v321/satmath2` | SAT suite math 2: typed_gen, hard_sat, gaps_gen, psat_math | finished and merged; with blind-k |
 | `v321/satrw` | SAT and ACT grammar and evidence types, lessons, coverage | finished and merged; with blind-j |
 | `v321/suitetexts` | SAT passages and short texts (texts1) | finished and merged; rewritten pairs and options with blind-eng |
 | `v321/texts2` | PSAT passages and short texts | finished and merged |
 | `v321/texts3` | PSAT 8/9 passages and short texts | finished and merged; rewritten options wait for a second reader |
-| `v321/actmath` | ACT Math | working: 0 reviews logged, 101 topics listed |
+| `v321/actmath` | ACT Math | finished and merged; with blind-k |
 | `v321/actsci` | ACT Science | finished and merged; waits for a blind reader |
 | `v321/acteng` | ACT English and Reading | finished and merged; waits for a blind reader |
-| `v321/blind-eng` | blind reader: Language, PSAT pairs | finished and merged |
+| `v321/blind-eng` | blind reader: Language, PSAT and SAT pairs | finished and merged, 441 of 441 |
 | `v321/blind-lit` | blind reader: Literature | finished and merged, 630 of 630 |
 | `v321/blind-a` | blind reader: CSP, Government | finished and merged, 681 of 681 |
 | `v321/blind-b` | blind reader: Environmental Science, Biology | finished and merged, 508 of 508 |
@@ -97,6 +97,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-e` | blind reader: World and European History sets | finished and merged |
 | `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | finished and merged |
 | `v321/blind-g` | blind reader: Chemistry, Human Geography | finished and merged |
-| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | working |
-| `v321/blind-i` | blind reader: Calculus, Precalculus | working |
+| `v321/blind-h` | blind reader: U.S. History sets, ACT Science | finished and merged, 691 of 693 |
+| `v321/blind-i` | blind reader: Calculus, Precalculus | finished and merged, 1,631 of 1,631 |
 | `v321/blind-j` | blind reader: SAT and ACT grammar types | working |
+| `v321/blind-k` | blind reader: ACT Math, then SAT suite math | working |
+| `v321/lookups` | the last 45 pieces resting on memory; two European History screens | working |

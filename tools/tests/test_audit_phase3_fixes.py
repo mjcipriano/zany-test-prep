@@ -198,7 +198,8 @@ class MathTest(unittest.TestCase):
         for q in sample(math_act.ap_angle_chase, "hard", options=5):
             a, k, c = map(int, re.search(r"measures (\d+)°\. If angle AOB measures \((\d+)x \+ (\d+)\)",
                                          q["prompt"]).groups())
-            x = int(keyed(q))
+            # angle BOC is x; when angle AOB is asked for, BOC is the rest of angle AOC
+            x = int(keyed(q)) if q["prompt"].endswith("of angle BOC?") else a - int(keyed(q))
             self.assertEqual((k + 1) * x + c, a, q["prompt"])
 
     def test_two_way_how_many_more_is_positive(self):
