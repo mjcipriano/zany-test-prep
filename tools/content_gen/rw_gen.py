@@ -2076,7 +2076,7 @@ _PRON_OWN = [("praised", "careful sketch", "bright sculpture", ["The judges", "T
              ("admired", "quick start", "strong finish", ["The coach", "The announcers"]), ("photographed", "old workshop", "new studio", ["The curator", "The reporter"]),
              ("described", "calm voice", "sharp questions", ["The reporter", "The mayor"])]
 _PRON_VERBS_OBJ = ["thanked", "invited", "called", "emailed", "congratulated", "interviewed",
-                   "photographed", "reminded"]
+                   "photographed", "greeted"]
 _PRON_SUBJ_PAIRS = [("finished", "the survey"), ("presented", "the final report"),
                     ("organized", "the fundraiser"), ("led", "the cleanup"),
                     ("rehearsed", "the duet"), ("mapped", "the trail"),
@@ -2113,7 +2113,7 @@ def pron_compound(rng, difficulty):
         text = rng.choice(["According to the newsletter, ", "As everyone expected, ",
                            "To nobody's surprise, "]) + soft_low(text)
     if difficulty == "hard":
-        text = text + " " + rng.choice(["The local paper printed a photograph.", "It was the best news of the week."])
+        text = text + " " + rng.choice(["The local paper printed a photograph.", "The newsletter comes out on Fridays."])
     return build(rng, fill(text, conv_stem(rng)), correct, ds, subskill="pronouns",
                  explanation=(f"Leave out {name} and say the sentence with the pronoun alone: '{tested}'. The form that sounds right "
                               "there is right in the pair as well."),
@@ -3747,12 +3747,12 @@ _ONLY = [
       ("the only two bridges are open", "This says that there are just two bridges in all."),
       ("almost two bridges are open", "This says that fewer than two bridges are open."),
       ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
-    ("The lab's budget covers equipment and nothing else.", "Put simply, ___ equipment.",
-     "the budget covers only",
-     [("only the budget covers", "This says that no other fund covers equipment."),
-      ("the only budget covers", "This says that there is just one budget."),
-      ("only budgets cover", "This says that nothing but budgets covers equipment."),
-      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("The lab's grant covers equipment and nothing else.", "Put simply, ___ equipment.",
+     "the grant covers only",
+     [("only the grant covers", "This says that no other fund covers equipment."),
+      ("the only grant covers", "This says that there is just one grant."),
+      ("only grants cover", "This says that nothing but grants covers equipment."),
+      ("the grant nearly covers", "This says that the money falls a little short.")]),
     ("Theo has read the first chapter and no more.", "In other words, ___ the first chapter.",
      "Theo has read only",
      [("only Theo has read", "This says that nobody else has read the chapter."),
@@ -3831,12 +3831,12 @@ _ONLY.extend([
       ("the only two bridges are open", "This says that there are just two bridges in all."),
       ("almost two bridges are open", "This says that fewer than two bridges are open."),
       ("only bridges are open", "This says that nothing but bridges is open to trucks.")]),
-    ("Of all the lab's funds, the budget is the one that covers equipment.", "Put simply, ___ equipment.",
-     "only the budget covers",
-     [("the budget covers only", "This says that the budget pays for nothing except equipment."),
-      ("the only budget covers", "This says that there is just one budget."),
-      ("only budgets cover", "This speaks of budgets in general, not of this one."),
-      ("the budget nearly covers", "This says that the money falls a little short.")]),
+    ("Of all the lab's funds, the grant is the one that covers equipment.", "Put simply, ___ equipment.",
+     "only the grant covers",
+     [("the grant covers only", "This says that the grant pays for nothing except equipment."),
+      ("the only grant covers", "This says that there is just one grant."),
+      ("only grants cover", "This speaks of grants in general, not of this one."),
+      ("the grant nearly covers", "This says that the money falls a little short.")]),
     ("Nobody in the class but Theo has read the first chapter.", "In other words, ___ the first chapter.",
      "only Theo has read",
      [("Theo has read only", "This says that Theo has read the first chapter and no more."),
