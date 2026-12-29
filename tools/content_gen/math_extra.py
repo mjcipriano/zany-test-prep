@@ -442,7 +442,7 @@ def ab_inequality(rng, d):
     expl = f"|{_sh(-a)}| ≤ {c} means {_m(lo)} ≤ x ≤ {_m(hi)}, which contains {_m(hi)} − {_br(lo)} + 1 = {val} integers."
     ds = [(2 * c, "Count both endpoints: the range is inclusive, so add 1."),
           (c, "This counts only one side of the center, not the full range."),
-          (2 * c + 2, f"There are {c} integers on each side of {_m(a)}, and {_m(a)} itself."),
+          (2 * c + 2, f"This is one too many: {_m(hi)} − {_br(lo)} = {2 * c}, and only 1 is added."),
           (2 * c - 1, f"This leaves out both {_m(lo)} and {_m(hi)}, but ≤ includes them.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="solve_equations", explanation=expl,
                        tags=["algebra", "absolute-value", "inequality"], est=95, verify=f"|x-{a}|<={c}")

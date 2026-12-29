@@ -2611,7 +2611,7 @@ def poly_add_sub(rng, d):
         once = [p[0] - k * q[0], p[1] - q[1], p[2] - q[2]]
         q = [k * v for v in q]
         res = [a - b for a, b in zip(p, q)]
-        parts = [_t(v, s) for a, b, s in zip(p, q, ("x²", "x", "")) for v in (a, -b)]
+        parts = [_t(v, s) if s else _m(v) for a, b, s in zip(p, q, ("x²", "x", "")) for v in (a, -b)]
         expl = (f"Multiply every term of the second polynomial by {_m(-k)}, then combine like terms: "
                 f"{_joined(*parts)} = {_poly_str(res)}.") if k > 1 else (
                 f"Change the sign of every term of the second polynomial, then combine like terms: "
