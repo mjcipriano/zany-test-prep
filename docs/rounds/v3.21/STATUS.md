@@ -61,8 +61,8 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 
 | Helper | Part | State |
 |---|---|---|
-| `v321/calc` | AP Calculus AB, BC | finished and merged; with blind-i |
-| `v321/precalc` | AP Precalculus | finished and merged; with blind-i |
+| `v321/calc` | AP Calculus AB, BC | finished, read blind, merged |
+| `v321/precalc` | AP Precalculus | finished, read blind, merged |
 | `v321/stats` | AP Statistics | finished and merged; waits for a blind reader |
 | `v321/physics` | AP Physics 1 | finished and merged; waits for a blind reader |
 | `v321/chem` | AP Chemistry | finished and merged; waits for a blind reader |
@@ -98,6 +98,6 @@ then give a new helper the brief, the helper's row in the table below, and "cont
 | `v321/blind-f` | blind reader: Physics 1, ACT English and Reading, PSAT 8/9 options | finished and merged |
 | `v321/blind-g` | blind reader: Chemistry, Human Geography | finished and merged |
 | `v321/blind-h` | blind reader: U.S. History sets, ACT Science | finished and merged, 691 of 693 |
-| `v321/blind-i` | blind reader: Calculus, Precalculus | working |
+| `v321/blind-i` | blind reader: Calculus, Precalculus | finished and merged, 1,631 of 1,631 |
 | `v321/blind-j` | blind reader: SAT and ACT grammar types | working |
 | `v321/blind-k` | blind reader: ACT Math, then SAT suite math | working |
