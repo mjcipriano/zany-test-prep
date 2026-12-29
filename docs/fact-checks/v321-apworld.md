@@ -204,30 +204,3 @@ the Congress and its educated founders, 1885 (W: Indian National Congress); quin
 Hiroshima and Nagasaki); the Soviet test of 1949 (W: RDS-1); outside help in Korea and Vietnam (W: Korean War; W: Vietnam War); West German television in the East (W: Valley of the Clueless); 1895 (W: Treaty of Shimonoseki);
 Rajputs in Akbar's court and army (W: Akbar); religious communities with courts of their own, although not yet a fixed "system" before the 1800s (W: Millet (Ottoman Empire)); the Four Books in the Ming examinations (W: Imperial
 examination); private Chinese trade that went on after the voyages (W: Haijin); Portuguese passes, which Muslim, Hindu and Malay ships had to buy (W: Cartaz); "Coloured" as an official class (W: Coloureds).
-
-## Lesson screens
-
-The new screens (`SCREENS`) repeat claims of the new sets and rows of `fact-world.md`. Beyond those, looked up on December 28: lateen sails of the caravel (W: Caravel); Gujarati merchants (W: Indian Ocean trade);
-firearms and the rise of Asante (W: Asante Empire); a league without an army whose council and assembly needed a unanimous vote (W: League of Nations); an Inca economy largely without money (W: Inca Empire); reggae
-(W: Reggae). From the course description's own list of examples: heart disease, Alzheimer's disease, HIV/AIDS. From memory: that the methods of finding latitude came to Europe through the Islamic world, and that
-many Algerians moved to France.
-
-## The fifteen passages called "a historian's interpretation"
-
-They were written for the app earlier and nobody had looked their statements up. Read on December 28 and 29, 2026, on Wikipedia pages:
-
-| Passage | Statements | Page | Result |
-|---|---|---|---|
-| Mongols | merchants favored, postal relays (yam), engineers moved between countries, plague spread from the Mongol lands | W: Pax Mongolica; W: Mongol Empire | confirmed |
-| religion and rulers | princes chose Lutheranism or Catholicism for their lands; Akbar's Hindu nobles; Shia Islam official in Persia | W: Peace of Augsburg; W: Akbar; W: Safavid Iran | confirmed |
-| the cargo after 1492 | crops, animals, disease | W: Columbian exchange | confirmed |
-| sugar | about 12.75 million loaded; of some 10.7 million landed, 4.86 million in Brazil, most of the others in the Caribbean, 389,000 in the United States; cut cane rots within a day; shippers and insurers | W: Atlantic slave trade; W: Triangular trade (the estimates of SlaveVoyages); W: Engenho; W: Sugar plantations in the Caribbean | confirmed |
-| the peace of 1919 | self-determination "at least for European states"; mandates | W: Self-determination; `fact-world.md` | confirmed |
-| dictatorships | control of the press, film and radio, one party, police | W: Totalitarianism; W: Fascism | confirmed; the page adds that some historians think that total control was never reached |
-| Cold War | no direct fighting, support of opposite sides in other wars, Angola | W: Cold War | confirmed |
-| independence | 200,000 to 2 million deaths at partition; general strike of 1950 in the Gold Coast; settlers in Algeria and Kenya | W: Partition of India; W: Kwame Nkrumah; W: Algerian War; W: Mau Mau rebellion | confirmed |
-| globalization | standard containers; more than 850 million people in China out of extreme poverty | W: Containerization; W: Poverty in China | confirmed |
-| Britain first | high wages and cheap coal (Allen); the Yangtze delta comparable to Europe; Egypt's state mills | W: Industrial Revolution; W: Great Divergence; W: Muhammad Ali of Egypt | confirmed; Russia's imports of machines not looked up |
-| migrants | Mauritius, Fiji, the Caribbean, the Uganda Railway | W: Indian indenture system; W: Uganda Railway | confirmed; tin in Malaya and the lost passage home not looked up |
-| tools of empire | steamships, Omdurman | `frq-history.md` | quinine for European troops not confirmed on the page read |
-| states of 1200–1450; gunpowder empires; Atlantic revolutions | general statements | `fact-world.md` in part | not looked up one by one |
