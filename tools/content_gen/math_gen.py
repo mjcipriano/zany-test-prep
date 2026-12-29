@@ -25,6 +25,7 @@ import math
 import random
 import re
 import statistics as _stats
+import zlib
 from fractions import Fraction
 
 from . import util
@@ -134,10 +135,28 @@ def _size(text):
     return Fraction(re.sub(r"[^0-9./-]", "", str(text).replace("−", "-")))
 
 
+def _spread(prompt, correct, ds, need):
+    """``need`` of a family's wrong numbers. Taken in the order written they lie in the same places around the
+    right one in every draw, so that the second smallest option was right each time in 40 types; where a family
+    wrote more than enough, the place of the right one is drawn first, and each side is filled in the order written.
+    The place comes from the prompt, not from the family's stream: the numbers of the question stay as they are."""
+    if len(ds) <= need:
+        return ds
+    at = _size(correct)
+    below = [d for d in ds if _size(d[0]) < at]
+    above = [d for d in ds if _size(d[0]) > at]
+    places = [k for k in range(need + 1) if k <= len(below) and need - k <= len(above)]
+    if not places:
+        return ds[:need]
+    k = places[zlib.crc32(prompt.encode()) % len(places)]
+    chosen = below[:k] + above[:need - k]
+    return [d for d in ds if d in chosen]
+
+
 def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation,
                 est=70, tags=None, fmt=num_str, verify=None,
                 qtype="multiple_choice", correct_note="Correct.", stimulus=None,
-                pad=None, years=()):
+                pad=None, years=(), spread=True):
     """Assemble a multiple-choice item with deduped distractors.
 
     ``correct`` may be a number (int/float/Fraction) or a string (expression,
@@ -145,7 +164,8 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     to ``OPTION_COUNT - 1`` distractors; string answers must bring at least 3
     distinct distractors (4 preferred) or a ``pad(ds, n)`` callback. Numbers of
     1,000 and more get their comma here; ``years`` names those that are years, and with
-    None the text stays as it is (history and economics are full of years).
+    None the text stays as it is (history and economics are full of years). The AP courses
+    choose their wrong numbers themselves (``ap_core.by_rank``) and pass ``spread=False``.
     """
     need = _need()
     seen = {fmt(correct)}
@@ -176,7 +196,7 @@ def _numeric_mc(rng, prompt, correct, distractor_specs, *, subskill, explanation
     if len(ds) < min(3, need):
         raise RuntimeError(
             f"could not build enough distinct distractors for correct={correct!r}")
-    ds = ds[:need]
+    ds = _spread(prompt, fmt(correct), ds, need) if spread and numeric and pad is None else ds[:need]
     if numeric and pad is None and len(ds) == need:
         ds = _extreme_distractors(rng, prompt, correct, distractor_specs, ds, need, fmt) or ds
     options, ci, rats = shuffle_with_correct(rng, (fmt(correct), correct_note), ds)
@@ -234,6 +254,8 @@ def _near_values(rng, correct, taken, count, below):
         if isinstance(v, float):
             v = round(v, 6)
         if (positive and v <= 0) or (proportion and not 0 < v < 1) or v in taken or v in out:
+            continue
+        if positive and correct >= 10 and not correct <= 3 * v <= 9 * correct:         # nobody believes a perimeter of 4 beside 84
             continue
         out.append(v)
         if len(out) == count:
@@ -1396,7 +1418,9 @@ def sys_substitution(rng, d):
     """Intersection of two lines given in slope-intercept form."""
     m1 = rng.choice([v for v in range(-6, 7) if v != 0])
     m2 = rng.choice([v for v in range(-6, 7) if v not in (0, m1)])
-    x = rng.randint(-8, 10) if d != "easy" else rng.choice([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7])     # above 0 only, the answer was the shortest option
+    if d == "easy":
+        m1, m2 = max(m1, m2), min(m1, m2)
+    x = rng.randint(-8, 10) if d != "easy" else rng.randint(2, 15)
     b1 = rng.randint(-15, 15)
     y = m1 * x + b1
     b2 = y - m2 * x
@@ -1407,8 +1431,8 @@ def sys_substitution(rng, d):
         f"In the xy-plane, the lines y = {_lin(m1, b1)} and y = {_lin(m2, b2)} intersect at a single point. What is the {which}-coordinate of that point?"])
     expl = (f"Set the right sides equal: {_lin(m1, b1)} = {_lin(m2, b2)} → {_t(m1 - m2, 'x')} = "
             f"{_m(b2 - b1)} → x = {_m(x)}. Then y = {_plugged([m1, b1], x)} = {_m(y)}.")
-    ds = [(y if which == "x" else x, "That is the other coordinate of the intersection."),
-          (-val, "The size is right, but the sign is wrong.")]
+    ds = [(m1 - m2, f"That is the number in front of x. Divide {_m(b2 - b1)} by it.")] if which == "x" else []
+    ds += [(y if which == "x" else x, "That is the other coordinate of the intersection."), (-val, "The size is right, but the sign is wrong.")]
     ds += [(b2 - b1, f"This is {_t(m1 - m2, 'x')}, not x."), (b1 + b2, "The constants are subtracted, not added.")] if which == "x" else [
         (b1, "That is where the first line crosses the y-axis."), (b2, "That is where the second line crosses the y-axis.")]
     return _numeric_mc(rng, prompt, val, ds, subskill="substitution",
@@ -2395,7 +2419,7 @@ def ex_solve_exponential(rng, d):
         expl = f"{base ** e} = {base}^{e}, so x {_pm(k)} = {e} and x = {_m(val)}."
         ds = [(e, f"That is the whole exponent; still solve x {_pm(k)} = {e}."),
               (e + k, f"{'Subtract' if k > 0 else 'Add'} {abs(k)} on both sides; this does the opposite."),
-              (base ** e - k, "Match exponents first instead of subtracting from {0}.".format(base ** e)),
+              (base ** e - k, f"This sets x {_pm(k)} equal to {base ** e}. It is the exponent, and {base ** e} is {base}^{e}."),
               (-val if val else val + 1, f"With this x the exponent is {_m((-val if val else 1) + k)}, not {e}.")]
     else:
         # base^(a x) = (base^p)^? -> use different-looking bases: 4^x = 8 -> 2^(2x) = 2^3 -> x = 3/2
@@ -2846,7 +2870,7 @@ def rp_percent_change(rng, d):
     up = rng.random() < 0.5
     word = "increase" if up else "decrease"
     if d == "easy":
-        thing, least = rng.choice([("The price of a bike", 6), ("A town's population", 30), ("A monthly rent", 30), ("The number of club members", 4)])
+        thing, least = rng.choice([("The price of a bike, in dollars,", 6), ("A town's population", 30), ("A monthly rent, in dollars,", 30), ("The number of club members", 4)])
         old = rng.randint(least, 60) * 20
         new = old + old * pct // 100 if up else old - old * pct // 100
         prompt = f"{thing} was {old} and then {word}d by {pct}%. What is the new value?"
@@ -2855,7 +2879,8 @@ def rp_percent_change(rng, d):
         ds = [(old * pct // 100, "That is the amount of change, not the new value."),
               (old - old * pct // 100 if up else old + old * pct // 100, f"The value {word}s; apply the change in the right direction."),
               (old + pct if up else old - pct, "Percent means per hundred of the original, not a raw amount."),
-              (old * pct // 10, f"This divides by 10 where a percent needs 100, and it leaves out the {old} at the start.")]
+              (old * pct // 10, "That is the value before the change." if pct == 10 else
+               f"This divides by 10 where a percent needs 100, and it leaves out the {old} at the start.")]
     elif d == "medium":
         kind = rng.randrange(3)
         old = rng.randint(20 if kind == 2 else 2, 60) * 20       # a laptop costs a few hundred dollars at least
@@ -3138,7 +3163,7 @@ def pr_solve(rng, d):
         x = rng.randint(1, 20)
         p = rng.choice([v for v in range(-9, 10) if v != 0])
         # (x + p)/q = r/s -> r = s (x + p)/q ; choose q dividing s(x+p): simplest set r = s*(x+p) and denominator q*s... keep ints: let q = 1? no. Use r = (x+p)*s/q with x+p multiple of q
-        x = q * rng.randint(1, 6) - p
+        x = q * rng.randint(2, 6) - p                       # never 5/5 on the right
         if x <= 0:
             x += q * 3
         r = s * (x + p) // q
@@ -6208,7 +6233,7 @@ def da_interval_table(rng, d):
         val = sum(freqs[i:])
         prompt = f"{groups} How many {who} {at_least.format(start + i * width)}?"
         expl = f"Add the frequencies of the intervals from {labels[i]} upward: {' + '.join(map(str, freqs[i:]))} = {val}."
-        ds = [(sum(freqs[:i]), f"That counts the intervals below {start + i * width}."), (freqs[i], f"That is only the interval {labels[i]}. Include the higher ones too." if i < k - 1 else f"That is the interval {labels[i]}."), (val + freqs[i - 1], "The interval {0} is below the cutoff.".format(labels[i - 1])), (N, f"That is the number of all {who}.")]
+        ds = [(sum(freqs[:i]), f"That is the number of {who} in the intervals below {start + i * width}."), (freqs[i], f"That is only the interval {labels[i]}. Include the higher ones too." if i < k - 1 else f"That is the interval {labels[i]}."), (val + freqs[i - 1], "The interval {0} is below the cutoff.".format(labels[i - 1])), (N, f"That is the number of all {who}.")]
     elif d == "medium":
         cums = [sum(freqs[:i + 1]) for i in range(k)]
         if 2 * cums[k // 2] == N or any(2 * c == N for c in cums):     # the two middle values would lie in two intervals

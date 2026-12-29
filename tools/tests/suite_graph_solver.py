@@ -521,9 +521,10 @@ def _(q, p):
     if "If the value of x" in p:
         word, pct = re.search(r"value of x (increases|decreases) by (\d+)%", p).groups()
         return lambda o: o == f"It {word} by {pct}%."
-    if "units" in p:
-        k = next((v for w, v in (("doubled", 2), ("tripled", 3), ("halved", F(1, 2))) if w in p), None)
-        return n[0] * (k if k else n[1])
+    if "proportional to x" not in p:
+        ask = p.split(". ")[-1]
+        k = next((v for w, v in (("twice", 2), ("three times", 3), ("four times", 4), ("five times", 5), ("half", F(1, 2)), ("1.5 times", F(3, 2))) if w in ask))
+        return n[0] * k
     up, down, then, s = n[0], n[1], n[2], n[3]
     return then * down / up * s
 
